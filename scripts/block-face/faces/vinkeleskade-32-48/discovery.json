@@ -1,0 +1,1036 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "seed": "0363100012127553",
+ "members": [
+  "0363100012070403",
+  "0363100012137056",
+  "0363100012065876",
+  "0363100012146136",
+  "0363100012127553"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012070403 (face continues: 086887)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012127553 (face continues: 098685)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061655",
+   "reason": "frontage 184.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012062183",
+   "reason": "frontage 86.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012062407",
+   "reason": "frontage 162.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012063162",
+   "reason": "frontage 90.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012063451",
+   "reason": "frontage 41.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012064123",
+   "reason": "frontage 129.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012067527",
+   "reason": "frontage 162.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012068192",
+   "reason": "frontage 67.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012068902",
+   "reason": "frontage 162.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012073865",
+   "reason": "frontage 57.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012074529",
+   "reason": "frontage 55.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012078513",
+   "reason": "frontage 139.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012080229",
+   "reason": "frontage 152.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012084763",
+   "reason": "frontage 202.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012061495",
+   "reason": "frontage 72.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012066399",
+   "reason": "frontage 72.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012066400",
+   "reason": "frontage 72.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012070244",
+   "reason": "frontage 73.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012071549",
+   "reason": "frontage 123.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012073138",
+   "reason": "frontage 77.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012073143",
+   "reason": "frontage 95.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012079567",
+   "reason": "frontage 73.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012064254",
+   "reason": "frontage 64.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012066480",
+   "reason": "frontage 64.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012068211",
+   "reason": "frontage 83.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012070257",
+   "reason": "frontage 138.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012071939",
+   "reason": "frontage 139.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012073470",
+   "reason": "frontage 83.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012083243",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012085225",
+   "reason": "frontage 139.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012063222",
+   "reason": "frontage 64.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012065812",
+   "reason": "frontage 91.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012066928",
+   "reason": "frontage 66.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012069906",
+   "reason": "frontage 124.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012070818",
+   "reason": "frontage 118.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012070981",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012071771",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012075888",
+   "reason": "frontage 106.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012075943",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012077804",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012086887"
+  },
+  {
+   "pandId": "0363100012078318",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012097655"
+  },
+  {
+   "pandId": "0363100012079454",
+   "reason": "frontage 41.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012081607",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012086634",
+   "reason": "frontage 41.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012089033",
+   "reason": "frontage 162.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012092921",
+   "reason": "frontage 67.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012093605",
+   "reason": "frontage 190.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012095328",
+   "reason": "frontage 131.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012097280",
+   "reason": "frontage 131.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012097681",
+   "reason": "frontage 137.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012100469",
+   "reason": "frontage 196.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105329",
+   "reason": "frontage 57.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105814",
+   "reason": "frontage 88.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012107187",
+   "reason": "frontage 156.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012108519",
+   "reason": "frontage 131.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012086602",
+   "reason": "frontage 111.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012097867",
+   "reason": "frontage 77.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012097873",
+   "reason": "frontage 73.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012102081",
+   "reason": "frontage 95.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105459",
+   "reason": "frontage 69.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012106525",
+   "reason": "frontage 69.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012107158",
+   "reason": "frontage 69.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012107249",
+   "reason": "frontage 116.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012108164",
+   "reason": "frontage 120.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012108936",
+   "reason": "frontage 86.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012093863",
+   "reason": "frontage 84.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012102464",
+   "reason": "frontage 111.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105321",
+   "reason": "frontage 35.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105855",
+   "reason": "frontage 83.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012106506",
+   "reason": "frontage 138.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012109332",
+   "reason": "frontage 138.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012109459",
+   "reason": "frontage 139.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012085656",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012085712",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012086383",
+   "reason": "frontage 51.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012087607",
+   "reason": "frontage 32.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012088744",
+   "reason": "frontage 64.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012088868",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012090938",
+   "reason": "frontage 30.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012091723",
+   "reason": "frontage 47.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012093460",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012094340",
+   "reason": "frontage 60.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012097163",
+   "reason": "frontage 151.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012098694",
+   "reason": "frontage 34.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012101927",
+   "reason": "frontage 83.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012107746",
+   "reason": "frontage 76.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012109060",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012109689",
+   "reason": "frontage 57.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012111075",
+   "reason": "frontage 129.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012113182",
+   "reason": "frontage 55.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012113600",
+   "reason": "frontage 92.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012114129",
+   "reason": "frontage 162.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012114282",
+   "reason": "frontage 58.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012116933",
+   "reason": "frontage 55.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012119143",
+   "reason": "frontage 79.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012119205",
+   "reason": "frontage 143.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012125096",
+   "reason": "frontage 131.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012125158",
+   "reason": "frontage 58.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012125432",
+   "reason": "frontage 160.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012125658",
+   "reason": "frontage 131.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126552",
+   "reason": "frontage 57.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126942",
+   "reason": "frontage 131.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012127091",
+   "reason": "frontage 41.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012127416",
+   "reason": "frontage 85.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012127886",
+   "reason": "frontage 142.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012128668",
+   "reason": "frontage 41.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012128985",
+   "reason": "frontage 162.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130046",
+   "reason": "frontage 67.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012131296",
+   "reason": "frontage 131.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012124684",
+   "reason": "frontage 86.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126120",
+   "reason": "frontage 67.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126406",
+   "reason": "frontage 113.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012129574",
+   "reason": "frontage 69.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130575",
+   "reason": "frontage 67.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012116723",
+   "reason": "frontage 112.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012117630",
+   "reason": "frontage 36.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012118973",
+   "reason": "frontage 112.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012121537",
+   "reason": "frontage 36.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012123641",
+   "reason": "frontage 113.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012124348",
+   "reason": "frontage 139.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126447",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012129222",
+   "reason": "frontage 112.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130423",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130993",
+   "reason": "frontage 113.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012112467",
+   "reason": "frontage 137.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012119530",
+   "reason": "frontage 206.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012120055",
+   "reason": "frontage 35.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012120067",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012121249",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012122360",
+   "reason": "frontage 41.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012122501",
+   "reason": "frontage 65.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012123148",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126637",
+   "reason": "frontage 76.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012128092",
+   "reason": "frontage 138.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012128160",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012136277",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012140468",
+   "reason": "frontage 162.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012140506",
+   "reason": "frontage 41.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012143393",
+   "reason": "frontage 41.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012143538",
+   "reason": "frontage 149.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012145181",
+   "reason": "frontage 177.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149180",
+   "reason": "frontage 41.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012155231",
+   "reason": "frontage 58.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012134083",
+   "reason": "frontage 77.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012140499",
+   "reason": "frontage 66.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012141643",
+   "reason": "frontage 77.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012148369",
+   "reason": "frontage 91.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012133296",
+   "reason": "frontage 35.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012133960",
+   "reason": "frontage 84.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012135326",
+   "reason": "frontage 58.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012136943",
+   "reason": "frontage 112.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012141253",
+   "reason": "frontage 83.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012143985",
+   "reason": "frontage 57.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012146724",
+   "reason": "frontage 111.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012148010",
+   "reason": "frontage 138.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149001",
+   "reason": "frontage 83.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149961",
+   "reason": "frontage 84.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012154115",
+   "reason": "frontage 168.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012155471",
+   "reason": "frontage 168.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012157012",
+   "reason": "frontage 153.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012158462",
+   "reason": "frontage 169.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012159614",
+   "reason": "frontage 225.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012133078",
+   "reason": "frontage 90.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012134336",
+   "reason": "frontage 38.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012134792",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012135932",
+   "reason": "frontage 93.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012139722",
+   "reason": "frontage 56.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012140711",
+   "reason": "frontage 99.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012141667",
+   "reason": "frontage 36.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012142716",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012143846",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012098685"
+  },
+  {
+   "pandId": "0363100012145183",
+   "reason": "frontage 57.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012147406",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012148809",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012148909",
+   "reason": "frontage 72.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012148966",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149149",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149357",
+   "reason": "frontage 85.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149421",
+   "reason": "frontage 71.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012153998",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012154007",
+   "reason": "frontage 121.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012183548",
+   "reason": "frontage 158.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184097",
+   "reason": "frontage 155.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184132",
+   "reason": "frontage 53.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184330",
+   "reason": "frontage 155.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184603",
+   "reason": "frontage 74.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012185730",
+   "reason": "frontage 53.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012186646",
+   "reason": "frontage 150.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012187007",
+   "reason": "frontage 156.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012188433",
+   "reason": "frontage 155.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012193513",
+   "reason": "frontage 39.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012194807",
+   "reason": "frontage 53.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012196101",
+   "reason": "frontage 54.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012197186",
+   "reason": "frontage 39.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012198623",
+   "reason": "frontage 86.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012203239",
+   "reason": "frontage 81.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012203557",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012207127",
+   "reason": "frontage 39.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012208087",
+   "reason": "frontage 160.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012208211",
+   "reason": "frontage 150.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012210986",
+   "reason": "frontage 150.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012214448",
+   "reason": "frontage 150.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012217498",
+   "reason": "frontage 81.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012218428",
+   "reason": "frontage 152.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012218565",
+   "reason": "frontage 155.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012219093",
+   "reason": "frontage 53.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012219614",
+   "reason": "frontage 54.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012221318",
+   "reason": "frontage 155.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012222424",
+   "reason": "frontage 39.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012223719",
+   "reason": "frontage 152.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012225607",
+   "reason": "frontage 155.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012226222",
+   "reason": "frontage 54.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012227442",
+   "reason": "frontage 39.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012228487",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012229510",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012230648",
+   "reason": "frontage 170.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184866",
+   "reason": "frontage 102.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012189112",
+   "reason": "frontage 83.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012205234",
+   "reason": "frontage 92.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012211408",
+   "reason": "frontage 83.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012231140",
+   "reason": "frontage 92.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012161202",
+   "reason": "frontage 171.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012162410",
+   "reason": "frontage 169.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012205647",
+   "reason": "frontage 155.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012184044",
+   "reason": "frontage 39.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012186336",
+   "reason": "frontage 39.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012208002",
+   "reason": "frontage 139.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012217836",
+   "reason": "frontage 39.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012218857",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012218858",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012223816",
+   "reason": "frontage 50.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012233815",
+   "reason": "frontage 82.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012234144",
+   "reason": "frontage 39.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012235592",
+   "reason": "frontage 53.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012234290",
+   "reason": "frontage 105.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012235047",
+   "reason": "frontage 105.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012236051",
+   "reason": "frontage 171.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012236703",
+   "reason": "frontage 170.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012233138",
+   "reason": "frontage 40.1 m from Reijnier Vinkeleskade"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012070403",
+   "alongM": -71.05,
+   "widthM": 10.56,
+   "eavesM": 15.7,
+   "roofMaxM": 15.72,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012137056",
+   "alongM": -46.69,
+   "widthM": 4.52,
+   "eavesM": 15.79,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012065876",
+   "alongM": -27.25,
+   "widthM": 6.84,
+   "eavesM": 15.79,
+   "roofMaxM": 15.8,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146136",
+   "alongM": -20.46,
+   "widthM": 6.73,
+   "eavesM": 15.8,
+   "roofMaxM": 15.82,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127553",
+   "alongM": 0,
+   "widthM": 7.47,
+   "eavesM": 15.8,
+   "roofMaxM": 15.81,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

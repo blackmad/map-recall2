@@ -1,0 +1,288 @@
+{
+ "street": "Cornelis Springerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082875",
+   "addresses": [
+    "Cornelis Springerstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000610204"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271268,
+     "lngLat": [
+      4.9017666,
+      52.3507056
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    },
+    {
+     "type": "way",
+     "id": 1171271268,
+     "lngLat": [
+      4.9017666,
+      52.3507056
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012077953",
+   "addresses": [
+    "Cornelis Springerstraat 3",
+    "Cornelis Springerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610210"
+    },
+    {
+     "address": "Cornelis Springerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610220"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271267,
+     "lngLat": [
+      4.9018112,
+      52.3505898
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    },
+    {
+     "type": "way",
+     "id": 1171271267,
+     "lngLat": [
+      4.9018112,
+      52.3505898
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012112738",
+   "addresses": [
+    "Cornelis Springerstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000610228"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123832",
+   "addresses": [
+    "Cornelis Springerstraat 9",
+    "Cornelis Springerstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000610236"
+    },
+    {
+     "address": "Cornelis Springerstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610244"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070281",
+   "addresses": [
+    "Cornelis Springerstraat 13",
+    "Cornelis Springerstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000610260"
+    },
+    {
+     "address": "Cornelis Springerstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000610252"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085163",
+   "addresses": [
+    "Cornelis Springerstraat 17",
+    "Cornelis Springerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000610268"
+    },
+    {
+     "address": "Cornelis Springerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610276"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271265,
+     "lngLat": [
+      4.9019443,
+      52.3501665
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "way",
+     "id": 1171271265,
+     "lngLat": [
+      4.9019443,
+      52.3501665
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012149049",
+   "addresses": [
+    "Cornelis Springerstraat 21",
+    "Cornelis Springerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000610284"
+    },
+    {
+     "address": "Cornelis Springerstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610292"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066366",
+   "addresses": [
+    "Cornelis Springerstraat 25",
+    "Cornelis Springerstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000610300"
+    },
+    {
+     "address": "Cornelis Springerstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000610308"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113853",
+   "addresses": [
+    "Cornelis Springerstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Springerstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000610316"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

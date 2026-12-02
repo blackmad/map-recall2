@@ -1,0 +1,788 @@
+{
+ "street": "Toldwarsstraat",
+ "seed": "0363100012133439",
+ "members": [
+  "0363100012118152",
+  "0363100012117639",
+  "0363100012133439"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012133439 (face continues: 150505)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012097579",
+   "reason": "frontage 68.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012062117",
+   "reason": "frontage 64.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012063437",
+   "reason": "frontage 30.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012063892",
+   "reason": "frontage 52.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "frontage 44.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "frontage 91.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012068854",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012150505"
+  },
+  {
+   "pandId": "0363100012069390",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012123695"
+  },
+  {
+   "pandId": "0363100012069499",
+   "reason": "frontage 60.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012069793",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012071427",
+   "reason": "frontage 36.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012071989",
+   "reason": "frontage 73.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "frontage 56.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012075721",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012076003",
+   "reason": "frontage 45.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012076647",
+   "reason": "frontage 68.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012077800",
+   "reason": "frontage 67.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012078062",
+   "reason": "frontage 54.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012082359",
+   "reason": "frontage 81.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012082866",
+   "reason": "frontage 33.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012082967",
+   "reason": "frontage 62.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012084086",
+   "reason": "frontage 87.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012085981",
+   "reason": "frontage 77.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012089381",
+   "reason": "frontage 91.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 98.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012092187",
+   "reason": "frontage 57.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012093262",
+   "reason": "frontage 37.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012094248",
+   "reason": "frontage 39.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012097500",
+   "reason": "frontage 50.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012098278",
+   "reason": "frontage 66.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "frontage 81.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012099319",
+   "reason": "frontage 57.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 76.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "frontage 58.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "frontage 39.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 47.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012101268",
+   "reason": "frontage 78.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012076503"
+  },
+  {
+   "pandId": "0363100012103109",
+   "reason": "frontage 48.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012103998",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012142679"
+  },
+  {
+   "pandId": "0363100012105082",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012075721"
+  },
+  {
+   "pandId": "0363100012105086",
+   "reason": "frontage 30.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012105423",
+   "reason": "frontage 40.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 54.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012108704",
+   "reason": "frontage 82.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012110389",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012103998"
+  },
+  {
+   "pandId": "0363100012110678",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012111119",
+   "reason": "frontage 51.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012112288",
+   "reason": "frontage 41.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 32.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012114849",
+   "reason": "frontage 56.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012115372",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012103395"
+  },
+  {
+   "pandId": "0363100012116133",
+   "reason": "frontage 92.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012117195",
+   "reason": "frontage 65.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "frontage 41.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012118233",
+   "reason": "frontage 74.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012118715",
+   "reason": "frontage 57.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012120746",
+   "reason": "frontage 54.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "frontage 102.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012122009",
+   "reason": "frontage 36.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012122683",
+   "reason": "frontage 32.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012122685",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012122761",
+   "reason": "frontage 89.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012122987",
+   "reason": "frontage 42.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012123374",
+   "reason": "frontage 65.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012123695",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012150662"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "frontage 83.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012127834",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012075721"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012076503"
+  },
+  {
+   "pandId": "0363100012129418",
+   "reason": "frontage 81.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012130222",
+   "reason": "frontage 84.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012130350",
+   "reason": "frontage 32.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012130592",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012103395"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "frontage 61.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "frontage 61.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012131616",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012068854"
+  },
+  {
+   "pandId": "0363100012132922",
+   "reason": "frontage 56.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012133402",
+   "reason": "frontage 41.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012133723",
+   "reason": "frontage 86.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012134098",
+   "reason": "frontage 59.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "frontage 87.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012136043",
+   "reason": "frontage 61.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012137680",
+   "reason": "frontage 39.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 84.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012140811",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012140991",
+   "reason": "frontage 34.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "frontage 69.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012141709",
+   "reason": "frontage 45.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012142679",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012144376",
+   "reason": "frontage 41.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012144560",
+   "reason": "frontage 48.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012146295",
+   "reason": "frontage 65.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "frontage 40.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "frontage 37.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012149387",
+   "reason": "frontage 75.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012151074",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012151189",
+   "reason": "frontage 71.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012151904",
+   "reason": "frontage 37.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012153014",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012155908"
+  },
+  {
+   "pandId": "0363100012153641",
+   "reason": "frontage 35.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012154508",
+   "reason": "frontage 49.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012154627",
+   "reason": "frontage 81.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012154978",
+   "reason": "frontage 70.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012155125",
+   "reason": "frontage 70.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012155908",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012158988"
+  },
+  {
+   "pandId": "0363100012157557",
+   "reason": "frontage 42.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012159190",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012160697",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012158988"
+  },
+  {
+   "pandId": "0363100012163404",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012158988"
+  },
+  {
+   "pandId": "0363100012185047",
+   "reason": "frontage 41.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012188405",
+   "reason": "frontage 58.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012191445",
+   "reason": "frontage 89.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012192978",
+   "reason": "frontage 65.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012193106",
+   "reason": "frontage 49.1 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012195391",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012085646"
+  },
+  {
+   "pandId": "0363100012199162",
+   "reason": "frontage 30.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012203120",
+   "reason": "frontage 55.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012207467",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012233639"
+  },
+  {
+   "pandId": "0363100012208282",
+   "reason": "frontage 69.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012208575",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012103395"
+  },
+  {
+   "pandId": "0363100012209203",
+   "reason": "frontage 57.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012217915",
+   "reason": "frontage 33.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012218912",
+   "reason": "frontage 57.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012220271",
+   "reason": "frontage 83.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012222768",
+   "reason": "frontage 85.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012224752",
+   "reason": "frontage 73.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012225762",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012085646"
+  },
+  {
+   "pandId": "0363100012227543",
+   "reason": "frontage 71.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012229511",
+   "reason": "frontage 43.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "frontage 62.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012069880"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012069318"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230062",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230063",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230064",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230066",
+   "reason": "frontage 37.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230067",
+   "reason": "frontage 37.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "frontage 37.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230070",
+   "reason": "frontage 34.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230071",
+   "reason": "frontage 34.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "frontage 49.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "frontage 69.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "no frontage on Toldwarsstraat: No footprint edge faces Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "frontage 77.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230085",
+   "reason": "frontage 93.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230086",
+   "reason": "frontage 91.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "frontage 95.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012232692",
+   "reason": "frontage 81.3 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233410",
+   "reason": "frontage 63.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 53.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "frontage 89.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233483",
+   "reason": "frontage 78.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 104.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233632",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012118152"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "frontage 60.6 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233663",
+   "reason": "frontage 36.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012233687",
+   "reason": "sightline to Toldwarsstraat crosses 0363100012233639"
+  },
+  {
+   "pandId": "0363100012236723",
+   "reason": "frontage 46.2 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012236857",
+   "reason": "frontage 34.5 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012236871",
+   "reason": "frontage 31.7 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012237131",
+   "reason": "frontage 66.4 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012237197",
+   "reason": "frontage 75.0 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012249011",
+   "reason": "frontage 42.9 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012249012",
+   "reason": "frontage 42.8 m from Toldwarsstraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233639",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012118152",
+   "alongM": -19.94,
+   "widthM": 15.75,
+   "eavesM": 13.16,
+   "roofMaxM": 15.34,
+   "storeys3dbag": 5,
+   "builtYear": 1915,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012117639",
+   "alongM": -8.11,
+   "widthM": 7.91,
+   "eavesM": 12.68,
+   "roofMaxM": 15.61,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012133439",
+   "alongM": 0,
+   "widthM": 8.31,
+   "eavesM": 12.7,
+   "roofMaxM": 18.19,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  }
+ ]
+}

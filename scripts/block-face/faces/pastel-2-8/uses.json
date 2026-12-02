@@ -1,0 +1,79 @@
+{
+ "street": "Pastelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114358",
+   "addresses": [
+    "Pastelstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pastelstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000772299"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151292",
+   "addresses": [
+    "Pastelstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pastelstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012088872"
+    },
+    {
+     "address": "Pastelstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000772290"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150652",
+   "addresses": [
+    "Pastelstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pastelstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000772281"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090605",
+   "addresses": [
+    "Pastelstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pastelstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000772272"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

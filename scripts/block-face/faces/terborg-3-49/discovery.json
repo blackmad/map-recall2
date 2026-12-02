@@ -1,0 +1,1188 @@
+{
+ "street": "Gerard Terborgstraat",
+ "seed": "0363100012146709",
+ "members": [
+  "0363100012146709",
+  "0363100012096016",
+  "0363100012113685",
+  "0363100012123641",
+  "0363100012116723",
+  "0363100012118973",
+  "0363100012102464"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012120252 24.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012102464 (face continues: 130993 129222 136943 146724)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062183",
+   "reason": "frontage 215.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012063162",
+   "reason": "frontage 219.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012068192",
+   "reason": "frontage 196.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012092921",
+   "reason": "frontage 196.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012063378",
+   "reason": "frontage 106.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012065636",
+   "reason": "frontage 112.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012065675",
+   "reason": "frontage 179.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012066399",
+   "reason": "frontage 209.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012066400",
+   "reason": "frontage 204.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012067572",
+   "reason": "frontage 154.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012072216",
+   "reason": "frontage 174.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012073138",
+   "reason": "frontage 206.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012073143",
+   "reason": "frontage 224.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012075577",
+   "reason": "frontage 176.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 84.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012079377",
+   "reason": "frontage 138.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012082508",
+   "reason": "frontage 155.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012082864",
+   "reason": "frontage 91.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012084325",
+   "reason": "frontage 130.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012084501",
+   "reason": "frontage 112.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012090704",
+   "reason": "frontage 149.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012092941",
+   "reason": "frontage 161.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012093966",
+   "reason": "frontage 120.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012064254",
+   "reason": "frontage 56.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012064486",
+   "reason": "frontage 111.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012064913",
+   "reason": "frontage 132.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012066480",
+   "reason": "frontage 57.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012068211",
+   "reason": "frontage 36.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012071575",
+   "reason": "frontage 41.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012073470",
+   "reason": "frontage 34.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012076662",
+   "reason": "frontage 42.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012077153",
+   "reason": "frontage 54.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012083243",
+   "reason": "frontage 83.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012087605",
+   "reason": "frontage 35.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012091346",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012093863",
+   "reason": "frontage 34.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012095170",
+   "reason": "frontage 50.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012097067",
+   "reason": "frontage 112.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012063222",
+   "reason": "frontage 58.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012078318",
+   "reason": "frontage 93.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012083629",
+   "reason": "frontage 112.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012105814",
+   "reason": "frontage 217.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012113600",
+   "reason": "frontage 221.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012119143",
+   "reason": "frontage 208.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012097867",
+   "reason": "frontage 206.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012098496",
+   "reason": "frontage 81.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012100197",
+   "reason": "frontage 143.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012101758",
+   "reason": "frontage 112.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012102081",
+   "reason": "frontage 224.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012103567",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 97.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012105459",
+   "reason": "frontage 198.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012106525",
+   "reason": "frontage 198.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012107158",
+   "reason": "frontage 198.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012108298",
+   "reason": "frontage 141.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012109511",
+   "reason": "frontage 149.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012109891",
+   "reason": "frontage 111.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012113133",
+   "reason": "frontage 71.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012117648",
+   "reason": "frontage 84.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012118012",
+   "reason": "frontage 143.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "frontage 93.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012097582",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012104087",
+   "reason": "frontage 53.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012105321",
+   "reason": "frontage 83.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012105855",
+   "reason": "frontage 36.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "frontage 83.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012112080",
+   "reason": "sightline to Gerard Terborgstraat crosses 0363100012108217"
+  },
+  {
+   "pandId": "0363100012113108",
+   "reason": "frontage 51.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012117630",
+   "reason": "frontage 83.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012119956",
+   "reason": "frontage 34.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012120411",
+   "reason": "frontage 35.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012121537",
+   "reason": "frontage 83.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012121850",
+   "reason": "frontage 58.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012097655",
+   "reason": "frontage 112.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012101927",
+   "reason": "frontage 33.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012120055",
+   "reason": "frontage 83.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012127416",
+   "reason": "frontage 214.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012130046",
+   "reason": "frontage 196.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012136277",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012126120",
+   "reason": "frontage 196.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012128974",
+   "reason": "frontage 182.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012129574",
+   "reason": "frontage 198.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012130198",
+   "reason": "frontage 128.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012130575",
+   "reason": "frontage 196.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012134083",
+   "reason": "frontage 206.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012134720",
+   "reason": "frontage 111.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012140499",
+   "reason": "frontage 195.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012141643",
+   "reason": "frontage 206.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012143077",
+   "reason": "frontage 159.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012144657",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012146557",
+   "reason": "frontage 136.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012148369",
+   "reason": "frontage 220.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012125787",
+   "reason": "sightline to Gerard Terborgstraat crosses 0363100012146709"
+  },
+  {
+   "pandId": "0363100012126447",
+   "reason": "frontage 83.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012127908",
+   "reason": "frontage 83.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012129603",
+   "reason": "frontage 43.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012130423",
+   "reason": "frontage 83.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012133296",
+   "reason": "frontage 83.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012133551",
+   "reason": "frontage 113.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012133960",
+   "reason": "frontage 34.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "frontage 56.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012135326",
+   "reason": "frontage 64.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012136861",
+   "reason": "frontage 60.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012137815",
+   "reason": "frontage 64.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012138651",
+   "reason": "frontage 40.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012140275",
+   "reason": "frontage 66.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012140844",
+   "reason": "frontage 30.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012141253",
+   "reason": "frontage 35.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012142316",
+   "reason": "frontage 61.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012143985",
+   "reason": "frontage 64.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012144384",
+   "reason": "frontage 172.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012146435",
+   "reason": "frontage 74.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012147859",
+   "reason": "frontage 111.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012148377",
+   "reason": "frontage 57.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012149001",
+   "reason": "frontage 35.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012135932",
+   "reason": "sightline to Gerard Terborgstraat crosses 0363100012146724"
+  },
+  {
+   "pandId": "0363100012140711",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012141667",
+   "reason": "frontage 83.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012145183",
+   "reason": "frontage 64.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012154686",
+   "reason": "frontage 167.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012149961",
+   "reason": "frontage 35.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152455",
+   "reason": "frontage 122.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152551",
+   "reason": "frontage 139.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152578",
+   "reason": "frontage 128.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152798",
+   "reason": "frontage 181.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152837",
+   "reason": "frontage 181.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152951",
+   "reason": "frontage 136.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012152978",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012153124",
+   "reason": "frontage 150.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012153772",
+   "reason": "frontage 62.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012154115",
+   "reason": "frontage 39.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012154126",
+   "reason": "frontage 99.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012154156",
+   "reason": "frontage 102.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012155332",
+   "reason": "frontage 59.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012155471",
+   "reason": "frontage 39.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012155660",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156400",
+   "reason": "frontage 160.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156418",
+   "reason": "frontage 166.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156712",
+   "reason": "frontage 97.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156832",
+   "reason": "frontage 69.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156867",
+   "reason": "frontage 119.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156879",
+   "reason": "frontage 42.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156965",
+   "reason": "frontage 124.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012156966",
+   "reason": "frontage 127.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157012",
+   "reason": "sightline to Gerard Terborgstraat crosses 0363100012124348"
+  },
+  {
+   "pandId": "0363100012157086",
+   "reason": "frontage 149.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157146",
+   "reason": "frontage 129.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157185",
+   "reason": "frontage 174.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157569",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157787",
+   "reason": "frontage 143.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012157920",
+   "reason": "frontage 64.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158047",
+   "reason": "frontage 137.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158122",
+   "reason": "frontage 143.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158462",
+   "reason": "frontage 40.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158479",
+   "reason": "frontage 89.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158545",
+   "reason": "frontage 140.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158714",
+   "reason": "frontage 185.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012158817",
+   "reason": "frontage 152.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159048",
+   "reason": "frontage 100.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159065",
+   "reason": "frontage 115.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159183",
+   "reason": "frontage 142.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159355",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "frontage 87.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159614",
+   "reason": "frontage 96.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159731",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159910",
+   "reason": "frontage 146.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012159970",
+   "reason": "frontage 131.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160017",
+   "reason": "frontage 178.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160300",
+   "reason": "frontage 133.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160591",
+   "reason": "frontage 112.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160618",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "frontage 81.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160803",
+   "reason": "frontage 101.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160872",
+   "reason": "frontage 74.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012160960",
+   "reason": "frontage 163.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161001",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "frontage 65.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161202",
+   "reason": "frontage 42.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161443",
+   "reason": "frontage 148.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161543",
+   "reason": "frontage 151.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161623",
+   "reason": "frontage 175.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012161776",
+   "reason": "frontage 92.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162129",
+   "reason": "frontage 170.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162131",
+   "reason": "frontage 79.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162188",
+   "reason": "frontage 134.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162410",
+   "reason": "frontage 40.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162481",
+   "reason": "frontage 39.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162519",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162624",
+   "reason": "frontage 116.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012162853",
+   "reason": "frontage 145.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163058",
+   "reason": "frontage 103.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163213",
+   "reason": "frontage 123.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163221",
+   "reason": "frontage 112.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163670",
+   "reason": "frontage 106.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163763",
+   "reason": "frontage 105.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163864",
+   "reason": "frontage 101.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "frontage 71.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164388",
+   "reason": "frontage 169.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164462",
+   "reason": "frontage 113.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164606",
+   "reason": "frontage 61.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164729",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164821",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012164869",
+   "reason": "frontage 164.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165229",
+   "reason": "frontage 134.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165285",
+   "reason": "frontage 112.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165388",
+   "reason": "frontage 114.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165635",
+   "reason": "frontage 175.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165887",
+   "reason": "frontage 93.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165946",
+   "reason": "frontage 157.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "frontage 68.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "frontage 63.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166201",
+   "reason": "frontage 137.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166217",
+   "reason": "frontage 104.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166412",
+   "reason": "frontage 151.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166637",
+   "reason": "frontage 140.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166699",
+   "reason": "frontage 94.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012184603",
+   "reason": "frontage 203.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012198623",
+   "reason": "frontage 215.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012203239",
+   "reason": "frontage 210.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012217498",
+   "reason": "frontage 210.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012233815",
+   "reason": "frontage 211.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012189112",
+   "reason": "frontage 212.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "frontage 153.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "frontage 154.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "frontage 169.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012211408",
+   "reason": "frontage 212.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "frontage 151.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "frontage 171.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "frontage 175.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "frontage 173.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166782",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012166864",
+   "reason": "frontage 135.1 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012167407",
+   "reason": "frontage 187.7 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012167452",
+   "reason": "frontage 91.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012188743",
+   "reason": "frontage 31.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012192181",
+   "reason": "frontage 87.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012196251",
+   "reason": "frontage 78.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012196867",
+   "reason": "frontage 86.8 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012200334",
+   "reason": "frontage 158.2 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012205647",
+   "reason": "sightline to Gerard Terborgstraat crosses 0363100012124348"
+  },
+  {
+   "pandId": "0363100012218117",
+   "reason": "frontage 165.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012221439",
+   "reason": "frontage 88.4 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012227185",
+   "reason": "frontage 160.3 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012233499",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012235993",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012236051",
+   "reason": "frontage 42.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012236100",
+   "reason": "frontage 125.9 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012236120",
+   "reason": "no frontage on Gerard Terborgstraat: No footprint edge faces Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012236703",
+   "reason": "frontage 41.6 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012237161",
+   "reason": "frontage 90.5 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012237188",
+   "reason": "frontage 105.0 m from Gerard Terborgstraat"
+  },
+  {
+   "pandId": "0363100012070169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070257",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078923",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095133",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233853",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012146709",
+   "alongM": 0,
+   "widthM": 11.62,
+   "eavesM": 9.71,
+   "roofMaxM": 12.56,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012096016",
+   "alongM": 15.71,
+   "widthM": 7.17,
+   "eavesM": 9.8,
+   "roofMaxM": 12.64,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012113685",
+   "alongM": 33.1,
+   "widthM": 8.61,
+   "eavesM": 9.81,
+   "roofMaxM": 12.66,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123641",
+   "alongM": 48.92,
+   "widthM": 8.63,
+   "eavesM": 9.75,
+   "roofMaxM": 12.6,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116723",
+   "alongM": 64.45,
+   "widthM": 15.99,
+   "eavesM": 9.78,
+   "roofMaxM": 12.95,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118973",
+   "alongM": 80.52,
+   "widthM": 16.17,
+   "eavesM": 9.93,
+   "roofMaxM": 13.05,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102464",
+   "alongM": 96.54,
+   "widthM": 15.87,
+   "eavesM": 9.86,
+   "roofMaxM": 13.04,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  }
+ ]
+}

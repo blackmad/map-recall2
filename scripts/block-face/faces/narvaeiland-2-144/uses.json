@@ -1,0 +1,857 @@
+{
+ "street": "Narva-eiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012247047",
+   "addresses": [
+    "Narva-eiland 2",
+    "Narva-eiland 4",
+    "Narva-eiland 6",
+    "Narva-eiland 8",
+    "Narva-eiland 10",
+    "Narva-eiland 12",
+    "Narva-eiland 14",
+    "Narva-eiland 16",
+    "Narva-eiland 18",
+    "Narva-eiland 20",
+    "Narva-eiland 22",
+    "Narva-eiland 24",
+    "Narva-eiland 26",
+    "Narva-eiland 28",
+    "Narva-eiland 30",
+    "Narva-eiland 32",
+    "Narva-eiland 34",
+    "Narva-eiland 36",
+    "Narva-eiland 38",
+    "Narva-eiland 40",
+    "Narva-eiland 42",
+    "Narva-eiland 44",
+    "Narva-eiland 46",
+    "Narva-eiland 48",
+    "Narva-eiland 50",
+    "Narva-eiland 52",
+    "Narva-eiland 54",
+    "Narva-eiland 56",
+    "Narva-eiland 58",
+    "Narva-eiland 60",
+    "Narva-eiland 62",
+    "Narva-eiland 64",
+    "Narva-eiland 66",
+    "Narva-eiland 68",
+    "Narva-eiland 70",
+    "Narva-eiland 72",
+    "Narva-eiland 74",
+    "Narva-eiland 76",
+    "Narva-eiland 78",
+    "Narva-eiland 80",
+    "Narva-eiland 82",
+    "Narva-eiland 84",
+    "Narva-eiland 86",
+    "Narva-eiland 88",
+    "Narva-eiland 90",
+    "Narva-eiland 92",
+    "Narva-eiland 94",
+    "Narva-eiland 96",
+    "Narva-eiland 98",
+    "Narva-eiland 100",
+    "Narva-eiland 102",
+    "Narva-eiland 104",
+    "Narva-eiland 106",
+    "Narva-eiland 108",
+    "Narva-eiland 110",
+    "Narva-eiland 112",
+    "Narva-eiland 114",
+    "Narva-eiland 116",
+    "Narva-eiland 118",
+    "Narva-eiland 120",
+    "Narva-eiland 122",
+    "Narva-eiland 124",
+    "Narva-eiland 126",
+    "Narva-eiland 128",
+    "Narva-eiland 130",
+    "Narva-eiland 132",
+    "Narva-eiland 134",
+    "Narva-eiland 136",
+    "Narva-eiland 138",
+    "Narva-eiland 140",
+    "Narva-eiland 142",
+    "Narva-eiland 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stavangerweg 35",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001963171"
+    },
+    {
+     "address": "Narva-eiland 120",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012105399"
+    },
+    {
+     "address": "Narva-eiland 122",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012105400"
+    },
+    {
+     "address": "Narva-eiland 124",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012105413"
+    },
+    {
+     "address": "Narva-eiland 126",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012105414"
+    },
+    {
+     "address": "Narva-eiland 128",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012105415"
+    },
+    {
+     "address": "Narva-eiland 130",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012105416"
+    },
+    {
+     "address": "Narva-eiland 132",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012105417"
+    },
+    {
+     "address": "Narva-eiland 134",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012105418"
+    },
+    {
+     "address": "Narva-eiland 136",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012105419"
+    },
+    {
+     "address": "Narva-eiland 138",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105420"
+    },
+    {
+     "address": "Narva-eiland 140",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105421"
+    },
+    {
+     "address": "Narva-eiland 142",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105422"
+    },
+    {
+     "address": "Narva-eiland 144",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012105423"
+    },
+    {
+     "address": "Narva-eiland 116",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012105424"
+    },
+    {
+     "address": "Narva-eiland 114",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012105425"
+    },
+    {
+     "address": "Narva-eiland 112",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012105426"
+    },
+    {
+     "address": "Narva-eiland 110",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012105427"
+    },
+    {
+     "address": "Narva-eiland 108",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012105428"
+    },
+    {
+     "address": "Narva-eiland 106",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012105429"
+    },
+    {
+     "address": "Narva-eiland 104",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105430"
+    },
+    {
+     "address": "Narva-eiland 102",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012105431"
+    },
+    {
+     "address": "Narva-eiland 100",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012105432"
+    },
+    {
+     "address": "Narva-eiland 72",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012105434"
+    },
+    {
+     "address": "Narva-eiland 74",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012105435"
+    },
+    {
+     "address": "Narva-eiland 76",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012105436"
+    },
+    {
+     "address": "Narva-eiland 78",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012105437"
+    },
+    {
+     "address": "Narva-eiland 80",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012105438"
+    },
+    {
+     "address": "Narva-eiland 82",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012105439"
+    },
+    {
+     "address": "Narva-eiland 84",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105440"
+    },
+    {
+     "address": "Narva-eiland 86",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105441"
+    },
+    {
+     "address": "Narva-eiland 88",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105442"
+    },
+    {
+     "address": "Narva-eiland 90",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105443"
+    },
+    {
+     "address": "Narva-eiland 92",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105444"
+    },
+    {
+     "address": "Narva-eiland 94",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105445"
+    },
+    {
+     "address": "Narva-eiland 96",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105446"
+    },
+    {
+     "address": "Narva-eiland 98",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012105447"
+    },
+    {
+     "address": "Narva-eiland 68",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012105448"
+    },
+    {
+     "address": "Narva-eiland 66",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012105449"
+    },
+    {
+     "address": "Narva-eiland 64",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105450"
+    },
+    {
+     "address": "Narva-eiland 62",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105451"
+    },
+    {
+     "address": "Narva-eiland 60",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012105452"
+    },
+    {
+     "address": "Narva-eiland 58",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012105453"
+    },
+    {
+     "address": "Narva-eiland 56",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105454"
+    },
+    {
+     "address": "Narva-eiland 54",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012105455"
+    },
+    {
+     "address": "Narva-eiland 52",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012105456"
+    },
+    {
+     "address": "Narva-eiland 50",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012105457"
+    },
+    {
+     "address": "Narva-eiland 48",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012105458"
+    },
+    {
+     "address": "Narva-eiland 46",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105459"
+    },
+    {
+     "address": "Narva-eiland 44",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012105460"
+    },
+    {
+     "address": "Narva-eiland 42",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012105461"
+    },
+    {
+     "address": "Narva-eiland 40",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012105462"
+    },
+    {
+     "address": "Narva-eiland 38",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012105463"
+    },
+    {
+     "address": "Narva-eiland 36",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012105468"
+    },
+    {
+     "address": "Narva-eiland 34",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012105469"
+    },
+    {
+     "address": "Narva-eiland 32",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012105470"
+    },
+    {
+     "address": "Narva-eiland 30",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012105471"
+    },
+    {
+     "address": "Narva-eiland 28",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012105472"
+    },
+    {
+     "address": "Narva-eiland 26",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105473"
+    },
+    {
+     "address": "Narva-eiland 24",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012105474"
+    },
+    {
+     "address": "Narva-eiland 2",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012105475"
+    },
+    {
+     "address": "Narva-eiland 6",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012105477"
+    },
+    {
+     "address": "Narva-eiland 8",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012105478"
+    },
+    {
+     "address": "Narva-eiland 10",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012105479"
+    },
+    {
+     "address": "Narva-eiland 12",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012105480"
+    },
+    {
+     "address": "Narva-eiland 14",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012105481"
+    },
+    {
+     "address": "Narva-eiland 16",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105482"
+    },
+    {
+     "address": "Narva-eiland 18",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105483"
+    },
+    {
+     "address": "Narva-eiland 20",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012105484"
+    },
+    {
+     "address": "Narva-eiland 22",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012105485"
+    },
+    {
+     "address": "Narva-eiland 118",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1747,
+     "bagId": "0363010012105493"
+    },
+    {
+     "address": "Stavangerweg 10",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033820"
+    },
+    {
+     "address": "Stavangerweg 11",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033821"
+    },
+    {
+     "address": "Stavangerweg 12",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033822"
+    },
+    {
+     "address": "Stavangerweg 13",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033823"
+    },
+    {
+     "address": "Stavangerweg 26",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001033837"
+    },
+    {
+     "address": "Stavangerweg 27",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033838"
+    },
+    {
+     "address": "Stavangerweg 28",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033839"
+    },
+    {
+     "address": "Stavangerweg 29",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033840"
+    },
+    {
+     "address": "Stavangerweg 30",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033841"
+    },
+    {
+     "address": "Stavangerweg 31",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033842"
+    },
+    {
+     "address": "Stavangerweg 32",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033843"
+    },
+    {
+     "address": "Stavangerweg 33",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033844"
+    },
+    {
+     "address": "Stavangerweg 34",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001033845"
+    },
+    {
+     "address": "Stavangerweg 36",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033855"
+    },
+    {
+     "address": "Stavangerweg 37",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033856"
+    },
+    {
+     "address": "Stavangerweg 38",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033857"
+    },
+    {
+     "address": "Stavangerweg 39",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001033858"
+    },
+    {
+     "address": "Stavangerweg 40",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033859"
+    },
+    {
+     "address": "Stavangerweg 41",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001033860"
+    },
+    {
+     "address": "Narva-eiland 4",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012105476"
+    },
+    {
+     "address": "Narva-eiland 70",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012105433"
+    }
+   ],
+   "units": 92,
+   "osm": [
+    {
+     "type": "way",
+     "id": 528660071,
+     "lngLat": [
+      4.8808652,
+      52.3927056
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012247047",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2018"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 528660071,
+     "lngLat": [
+      4.8808652,
+      52.3927056
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012247047",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2018"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012247038",
+   "addresses": [
+    "Narva-eiland 100",
+    "Narva-eiland 102",
+    "Narva-eiland 104",
+    "Narva-eiland 106",
+    "Narva-eiland 108",
+    "Narva-eiland 110",
+    "Narva-eiland 112",
+    "Narva-eiland 114",
+    "Narva-eiland 116",
+    "Narva-eiland 118",
+    "Narva-eiland 120",
+    "Narva-eiland 122",
+    "Narva-eiland 124",
+    "Narva-eiland 126",
+    "Narva-eiland 128",
+    "Narva-eiland 130",
+    "Narva-eiland 132",
+    "Narva-eiland 134",
+    "Narva-eiland 136",
+    "Narva-eiland 138",
+    "Narva-eiland 140",
+    "Narva-eiland 142",
+    "Narva-eiland 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Narva-eiland 120",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012105399"
+    },
+    {
+     "address": "Narva-eiland 122",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012105400"
+    },
+    {
+     "address": "Narva-eiland 124",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012105413"
+    },
+    {
+     "address": "Narva-eiland 126",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012105414"
+    },
+    {
+     "address": "Narva-eiland 128",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012105415"
+    },
+    {
+     "address": "Narva-eiland 130",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012105416"
+    },
+    {
+     "address": "Narva-eiland 132",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012105417"
+    },
+    {
+     "address": "Narva-eiland 134",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012105418"
+    },
+    {
+     "address": "Narva-eiland 136",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012105419"
+    },
+    {
+     "address": "Narva-eiland 138",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105420"
+    },
+    {
+     "address": "Narva-eiland 140",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012105421"
+    },
+    {
+     "address": "Narva-eiland 142",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012105422"
+    },
+    {
+     "address": "Narva-eiland 144",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012105423"
+    },
+    {
+     "address": "Narva-eiland 116",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012105424"
+    },
+    {
+     "address": "Narva-eiland 114",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012105425"
+    },
+    {
+     "address": "Narva-eiland 112",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012105426"
+    },
+    {
+     "address": "Narva-eiland 110",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012105427"
+    },
+    {
+     "address": "Narva-eiland 108",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012105428"
+    },
+    {
+     "address": "Narva-eiland 106",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012105429"
+    },
+    {
+     "address": "Narva-eiland 104",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012105430"
+    },
+    {
+     "address": "Narva-eiland 102",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012105431"
+    },
+    {
+     "address": "Narva-eiland 100",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012105432"
+    },
+    {
+     "address": "Narva-eiland 118",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1747,
+     "bagId": "0363010012105493"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  }
+ ]
+}

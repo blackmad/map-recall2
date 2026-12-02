@@ -1,0 +1,73 @@
+{
+ "street": "Houthavenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012243799",
+   "addresses": [
+    "Houthavenkade 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 45",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012087563"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243797",
+   "addresses": [
+    "Houthavenkade 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 47",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012087564"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243795",
+   "addresses": [
+    "Houthavenkade 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 49",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012087565"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243793",
+   "addresses": [
+    "Houthavenkade 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 51",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012087566"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

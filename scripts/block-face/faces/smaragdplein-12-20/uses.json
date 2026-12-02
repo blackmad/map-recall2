@@ -1,0 +1,117 @@
+{
+ "street": "Smaragdplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012102474",
+   "addresses": [
+    "Smaragdplein 20A",
+    "Smaragdplein 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 20A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000960375"
+    },
+    {
+     "address": "Smaragdplein 20B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000960376"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140206",
+   "addresses": [
+    "Smaragdplein 16D",
+    "Smaragdplein 18B",
+    "Smaragdplein 18C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 18B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000812599"
+    },
+    {
+     "address": "Smaragdplein 18C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000812600"
+    },
+    {
+     "address": "Smaragdplein 16D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000960380"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114930",
+   "addresses": [
+    "Smaragdplein 16B",
+    "Smaragdplein 16C",
+    "Smaragdplein 16A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 16B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000812597"
+    },
+    {
+     "address": "Smaragdplein 16C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000812598"
+    },
+    {
+     "address": "Smaragdplein 16A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000960379"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101414",
+   "addresses": [
+    "Smaragdplein 14"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145526",
+   "addresses": [
+    "Smaragdplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000812592"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

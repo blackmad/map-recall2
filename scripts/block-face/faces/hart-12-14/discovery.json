@@ -1,0 +1,283 @@
+{
+ "street": "Roelof Hartstraat",
+ "seed": "0363100012236051",
+ "members": [
+  "0363100012161202",
+  "0363100012236051"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012161202 (face continues: 076662 162481 156879 236703 157012 154115 155471 162410 158462)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064913",
+   "reason": "frontage 48.9 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012068211",
+   "reason": "frontage 106.2 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012070169",
+   "reason": "frontage 44.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012070257",
+   "reason": "frontage 47.5 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012071939",
+   "reason": "frontage 41.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012073470",
+   "reason": "frontage 101.0 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012085225",
+   "reason": "frontage 42.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012095133",
+   "reason": "frontage 42.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012096016",
+   "reason": "frontage 71.9 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012096292",
+   "reason": "frontage 43.5 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012102464",
+   "reason": "frontage 72.6 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012105855",
+   "reason": "frontage 103.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012106506",
+   "reason": "frontage 46.3 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012109332",
+   "reason": "frontage 50.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012109459",
+   "reason": "frontage 45.9 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012113685",
+   "reason": "frontage 69.9 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012116723",
+   "reason": "frontage 67.8 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012118973",
+   "reason": "frontage 69.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012123641",
+   "reason": "frontage 68.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012124348",
+   "reason": "frontage 42.8 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012129222",
+   "reason": "frontage 76.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012130993",
+   "reason": "frontage 74.3 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012136943",
+   "reason": "frontage 78.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012141253",
+   "reason": "frontage 104.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012146724",
+   "reason": "frontage 82.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012149001",
+   "reason": "frontage 110.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012152578",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012152951",
+   "reason": "frontage 52.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012157182",
+   "reason": "frontage 79.0 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012157787",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012158047",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012159008",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012159970",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012160591",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012161443",
+   "reason": "frontage 64.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012070818",
+   "reason": "frontage 77.7 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012101927",
+   "reason": "frontage 106.9 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012119530",
+   "reason": "frontage 49.6 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012135932",
+   "reason": "frontage 92.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012140711",
+   "reason": "frontage 86.2 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012149149",
+   "reason": "frontage 72.3 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012162188",
+   "reason": "frontage 50.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012162853",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012164000",
+   "reason": "frontage 70.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012164462",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012165229",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012165285",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012165388",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012166412",
+   "reason": "frontage 67.1 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012166458",
+   "reason": "frontage 76.5 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012166637",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012167342",
+   "reason": "frontage 73.4 m from Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012188743",
+   "reason": "sightline to Roelof Hartstraat crosses 0363100012076662"
+  },
+  {
+   "pandId": "0363100012200899",
+   "reason": "no frontage on Roelof Hartstraat: No footprint edge faces Roelof Hartstraat"
+  },
+  {
+   "pandId": "0363100012205647",
+   "reason": "sightline to Roelof Hartstraat crosses 0363100012236703"
+  },
+  {
+   "pandId": "0363100012148010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012192181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012196867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012221439",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161202",
+   "alongM": -5.61,
+   "widthM": 5.79,
+   "eavesM": 15.17,
+   "roofMaxM": 20.42,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236051",
+   "alongM": 0,
+   "widthM": 5.43,
+   "eavesM": 15.15,
+   "roofMaxM": 19.91,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  }
+ ]
+}

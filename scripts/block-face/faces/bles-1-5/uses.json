@@ -1,0 +1,88 @@
+{
+ "street": "David Blesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080724",
+   "addresses": [
+    "David Blesstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000615840"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092741",
+   "addresses": [
+    "David Blesstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000615847"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271260,
+     "lngLat": [
+      4.9017389,
+      52.3495039
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1171271260,
+     "lngLat": [
+      4.9017389,
+      52.3495039
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012129655",
+   "addresses": [
+    "David Blesstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000615856"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

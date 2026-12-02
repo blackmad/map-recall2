@@ -1,0 +1,57 @@
+{
+ "street": "Smaragdplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072867",
+   "addresses": [
+    "Smaragdplein 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 30-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000812609"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099268",
+   "addresses": [
+    "Smaragdplein 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 28-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000812607"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072051",
+   "addresses": [
+    "Smaragdplein 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdplein 26-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000812605"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

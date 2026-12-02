@@ -1,0 +1,108 @@
+{
+ "street": "Henrick de Keijserplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236817",
+   "addresses": [
+    "Henrick de Keijserplein 31A",
+    "Henrick de Keijserplein 31B",
+    "Henrick de Keijserplein 31C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 31A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001975674"
+    },
+    {
+     "address": "Henrick de Keijserplein 31B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001975675"
+    },
+    {
+     "address": "Henrick de Keijserplein 31C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001975676"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139245",
+   "addresses": [
+    "Henrick de Keijserplein 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 33-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000663462"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138025",
+   "addresses": [
+    "Henrick de Keijserplein 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 35-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663469"
+    },
+    {
+     "address": "Henrick de Keijserplein 35-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012117766"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405524,
+     "lngLat": [
+      4.898941,
+      52.351449
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1157405524,
+     "lngLat": [
+      4.898941,
+      52.351449
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

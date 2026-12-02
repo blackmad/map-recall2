@@ -1,0 +1,1728 @@
+{
+ "street": "Jozef Israëlskade",
+ "seed": "0363100012133006",
+ "members": [
+  "0363100012133006",
+  "0363100012139499",
+  "0363100012132692",
+  "0363100012103554",
+  "0363100012076172"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012080354 28.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012113199 35.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061208",
+   "reason": "frontage 53.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012061638",
+   "reason": "frontage 41.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012061708",
+   "reason": "frontage 55.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012061917",
+   "reason": "frontage 108.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012061975",
+   "reason": "frontage 96.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012062200",
+   "reason": "frontage 121.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012062737",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012133006"
+  },
+  {
+   "pandId": "0363100012063051",
+   "reason": "frontage 54.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012063092",
+   "reason": "frontage 74.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012063366",
+   "reason": "frontage 42.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012063923",
+   "reason": "frontage 126.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012064976",
+   "reason": "frontage 54.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012064995",
+   "reason": "frontage 34.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "frontage 163.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065470",
+   "reason": "frontage 69.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065480",
+   "reason": "frontage 65.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065533",
+   "reason": "frontage 64.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065750",
+   "reason": "frontage 135.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012065930",
+   "reason": "no frontage on Jozef Israëlskade: No footprint edge faces Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012066101",
+   "reason": "frontage 63.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012066163",
+   "reason": "frontage 62.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012066952",
+   "reason": "frontage 161.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012067225",
+   "reason": "frontage 65.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012067896",
+   "reason": "frontage 54.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068349",
+   "reason": "frontage 49.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068595",
+   "reason": "frontage 86.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068711",
+   "reason": "frontage 35.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068946",
+   "reason": "frontage 109.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012069247",
+   "reason": "frontage 64.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012069446",
+   "reason": "frontage 128.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012069968",
+   "reason": "frontage 54.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012070575",
+   "reason": "frontage 108.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012070920",
+   "reason": "frontage 41.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012071200",
+   "reason": "frontage 162.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012071895",
+   "reason": "frontage 108.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012072051",
+   "reason": "frontage 103.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012062091",
+   "reason": "frontage 180.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 190.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012066159",
+   "reason": "frontage 147.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068599",
+   "reason": "frontage 178.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012068805",
+   "reason": "frontage 164.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012069587",
+   "reason": "frontage 100.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012070076",
+   "reason": "frontage 150.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 190.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012070819",
+   "reason": "frontage 189.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012071818",
+   "reason": "frontage 178.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012071988",
+   "reason": "frontage 179.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012072087",
+   "reason": "frontage 120.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012072867",
+   "reason": "frontage 116.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012072958",
+   "reason": "frontage 65.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012073155",
+   "reason": "frontage 62.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012073606",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012076614"
+  },
+  {
+   "pandId": "0363100012073881",
+   "reason": "frontage 35.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012074921",
+   "reason": "frontage 120.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012075212",
+   "reason": "frontage 88.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012075596",
+   "reason": "frontage 101.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012076800",
+   "reason": "frontage 54.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012076909",
+   "reason": "frontage 73.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012076974",
+   "reason": "frontage 33.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012077205",
+   "reason": "frontage 64.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012077366",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080811"
+  },
+  {
+   "pandId": "0363100012077588",
+   "reason": "frontage 85.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012077635",
+   "reason": "frontage 119.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012077762",
+   "reason": "frontage 109.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012078640",
+   "reason": "frontage 85.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012078782",
+   "reason": "frontage 126.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012079249",
+   "reason": "frontage 115.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012079310",
+   "reason": "frontage 76.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012079685",
+   "reason": "frontage 82.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012079866",
+   "reason": "frontage 179.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012080338",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012080592",
+   "reason": "frontage 82.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012081435",
+   "reason": "frontage 64.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012081866",
+   "reason": "frontage 68.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012082163",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080811"
+  },
+  {
+   "pandId": "0363100012082526",
+   "reason": "frontage 54.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012082661",
+   "reason": "frontage 85.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012082838",
+   "reason": "frontage 36.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012084122",
+   "reason": "frontage 108.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012084760",
+   "reason": "frontage 70.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012085644",
+   "reason": "frontage 84.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012086044",
+   "reason": "frontage 77.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 212.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012076640",
+   "reason": "frontage 168.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 212.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 218.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 211.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 190.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 188.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012085230",
+   "reason": "frontage 151.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012086286",
+   "reason": "frontage 108.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012086290",
+   "reason": "frontage 65.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012087217",
+   "reason": "frontage 108.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012087294",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012069306"
+  },
+  {
+   "pandId": "0363100012087740",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012132692"
+  },
+  {
+   "pandId": "0363100012088125",
+   "reason": "frontage 85.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012088548",
+   "reason": "frontage 135.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012088574",
+   "reason": "frontage 84.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012088770",
+   "reason": "frontage 53.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012088835",
+   "reason": "no frontage on Jozef Israëlskade: No footprint edge faces Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012089177",
+   "reason": "frontage 88.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012089575",
+   "reason": "frontage 136.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090024",
+   "reason": "frontage 53.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090068",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012132692"
+  },
+  {
+   "pandId": "0363100012090287",
+   "reason": "frontage 77.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090310",
+   "reason": "frontage 35.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090523",
+   "reason": "frontage 104.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090545",
+   "reason": "frontage 55.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012090944",
+   "reason": "frontage 112.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091194",
+   "reason": "frontage 171.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091197",
+   "reason": "frontage 84.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091237",
+   "reason": "frontage 180.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091955",
+   "reason": "frontage 161.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092110",
+   "reason": "frontage 115.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092262",
+   "reason": "frontage 82.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092752",
+   "reason": "frontage 74.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092767",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092919",
+   "reason": "frontage 136.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092990",
+   "reason": "frontage 159.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012093382",
+   "reason": "frontage 167.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012093866",
+   "reason": "frontage 108.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012095122",
+   "reason": "frontage 84.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012095777",
+   "reason": "frontage 94.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012095810",
+   "reason": "frontage 136.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096123",
+   "reason": "frontage 100.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096418",
+   "reason": "frontage 101.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096514",
+   "reason": "frontage 117.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096711",
+   "reason": "frontage 53.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 227.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091423",
+   "reason": "frontage 173.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012091802",
+   "reason": "frontage 110.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092188",
+   "reason": "frontage 147.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012092881",
+   "reason": "frontage 172.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012093330",
+   "reason": "frontage 152.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012094596",
+   "reason": "frontage 166.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012095096",
+   "reason": "frontage 175.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096056",
+   "reason": "frontage 178.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096819",
+   "reason": "frontage 69.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012096970",
+   "reason": "frontage 81.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012097139",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080354"
+  },
+  {
+   "pandId": "0363100012097955",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012076172"
+  },
+  {
+   "pandId": "0363100012098036",
+   "reason": "frontage 34.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012098493",
+   "reason": "frontage 69.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012099268",
+   "reason": "frontage 109.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012099329",
+   "reason": "frontage 59.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012100649",
+   "reason": "frontage 64.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012100696",
+   "reason": "frontage 95.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012100751",
+   "reason": "frontage 34.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012100970",
+   "reason": "frontage 141.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012101414",
+   "reason": "frontage 91.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012101573",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012069306"
+  },
+  {
+   "pandId": "0363100012101650",
+   "reason": "frontage 53.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012101727",
+   "reason": "frontage 54.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012101800",
+   "reason": "frontage 54.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012101801",
+   "reason": "frontage 103.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102066",
+   "reason": "frontage 85.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102131",
+   "reason": "frontage 113.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "frontage 44.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102398",
+   "reason": "frontage 128.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102463",
+   "reason": "frontage 129.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012102474",
+   "reason": "frontage 91.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103091",
+   "reason": "frontage 115.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103190",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103322",
+   "reason": "frontage 70.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103599",
+   "reason": "frontage 55.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103937",
+   "reason": "frontage 82.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104301",
+   "reason": "frontage 145.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104483",
+   "reason": "frontage 53.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104680",
+   "reason": "frontage 35.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012105258",
+   "reason": "frontage 91.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012105744",
+   "reason": "frontage 53.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012106321",
+   "reason": "frontage 109.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012106432",
+   "reason": "frontage 95.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012107017",
+   "reason": "frontage 52.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012107256",
+   "reason": "frontage 54.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012107586",
+   "reason": "frontage 68.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012107863",
+   "reason": "frontage 126.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012097338",
+   "reason": "frontage 179.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 211.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 212.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104527",
+   "reason": "frontage 146.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104588",
+   "reason": "frontage 147.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012104789",
+   "reason": "frontage 179.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012105798",
+   "reason": "frontage 154.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012108284",
+   "reason": "frontage 188.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012109009",
+   "reason": "frontage 43.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012109244",
+   "reason": "frontage 127.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012109521",
+   "reason": "frontage 55.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012109912",
+   "reason": "frontage 83.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012110634",
+   "reason": "frontage 134.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012110907",
+   "reason": "frontage 82.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012112058",
+   "reason": "frontage 109.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012112329",
+   "reason": "frontage 108.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012113738",
+   "reason": "frontage 108.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012114655",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080811"
+  },
+  {
+   "pandId": "0363100012114930",
+   "reason": "frontage 91.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115203",
+   "reason": "frontage 149.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115584",
+   "reason": "frontage 54.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115881",
+   "reason": "frontage 42.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115963",
+   "reason": "frontage 108.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115978",
+   "reason": "frontage 82.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "frontage 150.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012116261",
+   "reason": "frontage 82.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012116845",
+   "reason": "frontage 82.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012117385",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012076614"
+  },
+  {
+   "pandId": "0363100012117395",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012118746",
+   "reason": "frontage 53.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012118765",
+   "reason": "frontage 127.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012119393",
+   "reason": "frontage 154.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012119438",
+   "reason": "frontage 34.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012119528",
+   "reason": "frontage 53.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012119569",
+   "reason": "frontage 76.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012119631",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012087740"
+  },
+  {
+   "pandId": "0363100012119775",
+   "reason": "frontage 85.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012120109",
+   "reason": "frontage 53.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012120672",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012129887"
+  },
+  {
+   "pandId": "0363100012121476",
+   "reason": "frontage 35.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012121948",
+   "reason": "frontage 70.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012122899",
+   "reason": "frontage 85.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012122992",
+   "reason": "frontage 129.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012108354",
+   "reason": "frontage 146.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012109161",
+   "reason": "frontage 178.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 190.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012111180",
+   "reason": "frontage 178.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012114994",
+   "reason": "frontage 179.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012115140",
+   "reason": "frontage 160.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012116243",
+   "reason": "frontage 172.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012118057",
+   "reason": "frontage 179.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012118298",
+   "reason": "frontage 188.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012121059",
+   "reason": "frontage 152.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012121423",
+   "reason": "frontage 146.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012122124",
+   "reason": "frontage 146.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012123057",
+   "reason": "frontage 86.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012123617",
+   "reason": "frontage 70.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012123691",
+   "reason": "frontage 68.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012123729",
+   "reason": "frontage 119.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124445",
+   "reason": "frontage 137.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124873",
+   "reason": "frontage 102.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124978",
+   "reason": "frontage 92.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124982",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124984",
+   "reason": "frontage 137.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125018",
+   "reason": "frontage 178.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125345",
+   "reason": "frontage 147.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125367",
+   "reason": "frontage 144.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125431",
+   "reason": "frontage 72.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125630",
+   "reason": "frontage 109.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125652",
+   "reason": "frontage 187.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012126269",
+   "reason": "frontage 68.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012126537",
+   "reason": "frontage 97.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012126647",
+   "reason": "frontage 110.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012126717",
+   "reason": "frontage 84.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012127290",
+   "reason": "frontage 54.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012127490",
+   "reason": "frontage 108.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012127704",
+   "reason": "frontage 108.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012128387",
+   "reason": "frontage 34.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012128443",
+   "reason": "frontage 37.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "frontage 146.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012129650",
+   "reason": "frontage 108.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012130601",
+   "reason": "frontage 136.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012130999",
+   "reason": "frontage 163.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012131055",
+   "reason": "frontage 146.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012131378",
+   "reason": "frontage 77.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012131562",
+   "reason": "frontage 53.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012132336",
+   "reason": "frontage 54.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012132982",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080354"
+  },
+  {
+   "pandId": "0363100012133267",
+   "reason": "frontage 34.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012133365",
+   "reason": "frontage 85.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012133438",
+   "reason": "frontage 126.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012133955",
+   "reason": "frontage 108.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012134334",
+   "reason": "frontage 83.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012134407",
+   "reason": "frontage 82.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012134511",
+   "reason": "frontage 109.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012124217",
+   "reason": "frontage 110.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "frontage 211.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012128416",
+   "reason": "frontage 172.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012130964",
+   "reason": "frontage 154.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012132033",
+   "reason": "frontage 176.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 211.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012133832",
+   "reason": "frontage 155.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012135006",
+   "reason": "frontage 112.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012135055",
+   "reason": "frontage 125.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012135126",
+   "reason": "frontage 83.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012135723",
+   "reason": "frontage 89.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012136223",
+   "reason": "frontage 135.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012136707",
+   "reason": "frontage 103.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012137584",
+   "reason": "frontage 42.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012137786",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012113199"
+  },
+  {
+   "pandId": "0363100012137923",
+   "reason": "frontage 89.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012138494",
+   "reason": "frontage 54.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012139034",
+   "reason": "frontage 80.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012139085",
+   "reason": "frontage 188.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012139121",
+   "reason": "frontage 92.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012139441",
+   "reason": "frontage 36.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140169",
+   "reason": "frontage 110.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140206",
+   "reason": "frontage 91.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140390",
+   "reason": "frontage 108.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140520",
+   "reason": "frontage 116.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140565",
+   "reason": "frontage 54.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140602",
+   "reason": "frontage 119.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140667",
+   "reason": "frontage 161.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012140753",
+   "reason": "frontage 84.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012141420",
+   "reason": "frontage 137.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012141425",
+   "reason": "frontage 188.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012141789",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012090068"
+  },
+  {
+   "pandId": "0363100012141885",
+   "reason": "frontage 108.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012142014",
+   "reason": "frontage 53.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012142298",
+   "reason": "frontage 102.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012142351",
+   "reason": "frontage 54.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012142526",
+   "reason": "frontage 66.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012143120",
+   "reason": "frontage 197.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012143583",
+   "reason": "frontage 82.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144342",
+   "reason": "frontage 104.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144424",
+   "reason": "frontage 101.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144694",
+   "reason": "frontage 83.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144809",
+   "reason": "frontage 63.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144834",
+   "reason": "frontage 94.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012144977",
+   "reason": "frontage 54.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012145261",
+   "reason": "frontage 45.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012145526",
+   "reason": "frontage 92.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012145661",
+   "reason": "frontage 113.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012145840",
+   "reason": "frontage 65.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012145966",
+   "reason": "frontage 54.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012137340",
+   "reason": "frontage 157.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012138521",
+   "reason": "frontage 152.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 190.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 212.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 212.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012146798",
+   "reason": "frontage 103.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012146964",
+   "reason": "frontage 111.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012147414",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012113199"
+  },
+  {
+   "pandId": "0363100012147435",
+   "reason": "frontage 152.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012147655",
+   "reason": "frontage 88.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012147734",
+   "reason": "frontage 128.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012147743",
+   "reason": "sightline to Jozef Israëlskade crosses 0363100012080354"
+  },
+  {
+   "pandId": "0363100012147916",
+   "reason": "frontage 78.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012148418",
+   "reason": "frontage 69.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012148985",
+   "reason": "frontage 65.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012149055",
+   "reason": "frontage 134.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012149398",
+   "reason": "frontage 102.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012149612",
+   "reason": "frontage 54.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012149865",
+   "reason": "frontage 93.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012150149",
+   "reason": "frontage 92.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012150185",
+   "reason": "frontage 69.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012150210",
+   "reason": "frontage 85.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012150393",
+   "reason": "frontage 65.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012150896",
+   "reason": "frontage 171.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012151054",
+   "reason": "frontage 43.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012151135",
+   "reason": "frontage 65.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012151555",
+   "reason": "frontage 119.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012151557",
+   "reason": "frontage 65.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012151757",
+   "reason": "frontage 82.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012183742",
+   "reason": "frontage 129.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012184787",
+   "reason": "frontage 109.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012185954",
+   "reason": "frontage 135.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012189385",
+   "reason": "frontage 48.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012191773",
+   "reason": "frontage 119.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "frontage 151.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012193852",
+   "reason": "frontage 38.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012193853",
+   "reason": "frontage 38.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012194144",
+   "reason": "frontage 125.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012194722",
+   "reason": "frontage 186.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012195381",
+   "reason": "frontage 126.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012195382",
+   "reason": "frontage 126.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012198513",
+   "reason": "frontage 136.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012199791",
+   "reason": "frontage 173.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012200857",
+   "reason": "frontage 145.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012200896",
+   "reason": "frontage 71.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012201661",
+   "reason": "frontage 70.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012203646",
+   "reason": "frontage 130.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012203820",
+   "reason": "frontage 118.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012205209",
+   "reason": "frontage 71.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012147597",
+   "reason": "frontage 162.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012149685",
+   "reason": "frontage 146.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "frontage 175.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012206002",
+   "reason": "frontage 73.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012206607",
+   "reason": "frontage 70.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012207593",
+   "reason": "frontage 126.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012207594",
+   "reason": "frontage 71.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012207595",
+   "reason": "frontage 120.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012210092",
+   "reason": "frontage 110.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012210960",
+   "reason": "frontage 174.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012211131",
+   "reason": "frontage 109.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012213401",
+   "reason": "frontage 93.9 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012214443",
+   "reason": "frontage 127.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012214828",
+   "reason": "frontage 95.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012216888",
+   "reason": "frontage 37.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012216986",
+   "reason": "frontage 58.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012216987",
+   "reason": "frontage 112.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012219469",
+   "reason": "frontage 169.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012219740",
+   "reason": "frontage 71.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012220362",
+   "reason": "frontage 143.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012221179",
+   "reason": "frontage 71.7 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012222433",
+   "reason": "frontage 34.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012223273",
+   "reason": "frontage 71.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012223361",
+   "reason": "frontage 34.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012224854",
+   "reason": "frontage 93.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012225025",
+   "reason": "frontage 77.4 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012225443",
+   "reason": "frontage 128.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012225519",
+   "reason": "frontage 81.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012226221",
+   "reason": "frontage 154.1 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012226436",
+   "reason": "frontage 71.3 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012227589",
+   "reason": "frontage 109.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012229101",
+   "reason": "frontage 74.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012230608",
+   "reason": "frontage 152.2 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012231721",
+   "reason": "frontage 126.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012232915",
+   "reason": "frontage 126.6 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012233977",
+   "reason": "no frontage on Jozef Israëlskade: No footprint edge faces Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012234276",
+   "reason": "frontage 71.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012234549",
+   "reason": "frontage 126.5 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012234671",
+   "reason": "no frontage on Jozef Israëlskade: No footprint edge faces Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012254291",
+   "reason": "frontage 160.8 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012224520",
+   "reason": "frontage 135.0 m from Jozef Israëlskade"
+  },
+  {
+   "pandId": "0363100012211136",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012133006",
+   "alongM": 0,
+   "widthM": 10.47,
+   "eavesM": 11.94,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139499",
+   "alongM": 11.47,
+   "widthM": 12.47,
+   "eavesM": 9.6,
+   "roofMaxM": 14.15,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012132692",
+   "alongM": 21.51,
+   "widthM": 7.64,
+   "eavesM": 10.16,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012103554",
+   "alongM": 64.86,
+   "widthM": 12.4,
+   "eavesM": 9.43,
+   "roofMaxM": 14.23,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076172",
+   "alongM": 76.34,
+   "widthM": 10.56,
+   "eavesM": 11.9,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

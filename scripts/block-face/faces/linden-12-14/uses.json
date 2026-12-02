@@ -1,0 +1,41 @@
+{
+ "street": "Cornelis van der Lindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137815",
+   "addresses": [
+    "Cornelis van der Lindenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000610773"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134997",
+   "addresses": [
+    "Cornelis van der Lindenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000610771"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

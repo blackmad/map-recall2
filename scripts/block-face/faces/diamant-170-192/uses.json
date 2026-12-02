@@ -1,0 +1,129 @@
+{
+ "street": "Diamantstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012147743",
+   "addresses": [
+    "Diamantstraat 188",
+    "Diamantstraat 190",
+    "Diamantstraat 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000622229"
+    },
+    {
+     "address": "Diamantstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000622233"
+    },
+    {
+     "address": "Diamantstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000622231"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132982",
+   "addresses": [
+    "Diamantstraat 182",
+    "Diamantstraat 184",
+    "Diamantstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622225"
+    },
+    {
+     "address": "Diamantstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622227"
+    },
+    {
+     "address": "Diamantstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000622223"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097139",
+   "addresses": [
+    "Diamantstraat 176",
+    "Diamantstraat 178",
+    "Diamantstraat 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000622219"
+    },
+    {
+     "address": "Diamantstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000622221"
+    },
+    {
+     "address": "Diamantstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622217"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133267",
+   "addresses": [
+    "Diamantstraat 170",
+    "Diamantstraat 172",
+    "Diamantstraat 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000622215"
+    },
+    {
+     "address": "Diamantstraat 170",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000622211"
+    },
+    {
+     "address": "Diamantstraat 172",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000622213"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

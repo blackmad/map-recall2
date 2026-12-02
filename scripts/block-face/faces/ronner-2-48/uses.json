@@ -1,0 +1,284 @@
+{
+ "street": "Henriëtte Ronnerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068069",
+   "addresses": [
+    "Henriëtte Ronnerstraat 44",
+    "Henriëtte Ronnerstraat 46",
+    "Henriëtte Ronnerstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000663854"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000663855"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000663856"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084696",
+   "addresses": [
+    "Henriëtte Ronnerstraat 38",
+    "Henriëtte Ronnerstraat 40",
+    "Henriëtte Ronnerstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663851"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000663852"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000663853"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140973",
+   "addresses": [
+    "Henriëtte Ronnerstraat 26",
+    "Henriëtte Ronnerstraat 28",
+    "Henriëtte Ronnerstraat 30",
+    "Henriëtte Ronnerstraat 32",
+    "Henriëtte Ronnerstraat 34",
+    "Henriëtte Ronnerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000663845"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000663846"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000663847"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000663848"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000663849"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000663850"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271250,
+     "lngLat": [
+      4.9009545,
+      52.3503339
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1171271250,
+     "lngLat": [
+      4.9009545,
+      52.3503339
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012142626",
+   "addresses": [
+    "Henriëtte Ronnerstraat 14",
+    "Henriëtte Ronnerstraat 16",
+    "Henriëtte Ronnerstraat 18",
+    "Henriëtte Ronnerstraat 20",
+    "Henriëtte Ronnerstraat 22",
+    "Henriëtte Ronnerstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000663823"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000663828"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000663833"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000663838"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000663843"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000663844"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090265",
+   "addresses": [
+    "Henriëtte Ronnerstraat 2",
+    "Henriëtte Ronnerstraat 4",
+    "Henriëtte Ronnerstraat 6",
+    "Henriëtte Ronnerstraat 8",
+    "Henriëtte Ronnerstraat 10",
+    "Henriëtte Ronnerstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000663793"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000663798"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000663803"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000663808"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000663813"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000663818"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271251,
+     "lngLat": [
+      4.9008967,
+      52.3505349
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1171271251,
+     "lngLat": [
+      4.9008967,
+      52.3505349
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "street": "Gerard Terborgstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012070818",
+   "addresses": [
+    "Gerard Terborgstraat 51",
+    "Gerard Terborgstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000644419"
+    },
+    {
+     "address": "Gerard Terborgstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000644423"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149149",
+   "addresses": [
+    "Gerard Terborgstraat 55",
+    "Gerard Terborgstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000644427"
+    },
+    {
+     "address": "Gerard Terborgstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000644431"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

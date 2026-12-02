@@ -1,0 +1,255 @@
+{
+ "street": "Talmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124691",
+   "addresses": [
+    "Talmastraat 10A",
+    "Talmastraat 10B",
+    "Talmastraat 10C",
+    "Talmastraat 12A",
+    "Talmastraat 12B",
+    "Talmastraat 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000824727"
+    },
+    {
+     "address": "Talmastraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000824728"
+    },
+    {
+     "address": "Talmastraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000824729"
+    },
+    {
+     "address": "Talmastraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000824734"
+    },
+    {
+     "address": "Talmastraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000824735"
+    },
+    {
+     "address": "Talmastraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000824736"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405494,
+     "lngLat": [
+      4.9006853,
+      52.3506995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1157405494,
+     "lngLat": [
+      4.9006853,
+      52.3506995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110847",
+   "addresses": [
+    "Talmastraat 6A",
+    "Talmastraat 6B",
+    "Talmastraat 6C",
+    "Talmastraat 8A",
+    "Talmastraat 8B",
+    "Talmastraat 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000824713"
+    },
+    {
+     "address": "Talmastraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000824714"
+    },
+    {
+     "address": "Talmastraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000824715"
+    },
+    {
+     "address": "Talmastraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000824720"
+    },
+    {
+     "address": "Talmastraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000824721"
+    },
+    {
+     "address": "Talmastraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000824722"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405493,
+     "lngLat": [
+      4.900472,
+      52.3506694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1157405493,
+     "lngLat": [
+      4.900472,
+      52.3506694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012108291",
+   "addresses": [
+    "Talmastraat 2A",
+    "Talmastraat 2B",
+    "Talmastraat 2C",
+    "Talmastraat 4A",
+    "Talmastraat 4B",
+    "Talmastraat 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000824706"
+    },
+    {
+     "address": "Talmastraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000824702"
+    },
+    {
+     "address": "Talmastraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000824703"
+    },
+    {
+     "address": "Talmastraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000824704"
+    },
+    {
+     "address": "Talmastraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000824707"
+    },
+    {
+     "address": "Talmastraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000824708"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405492,
+     "lngLat": [
+      4.9002364,
+      52.3506368
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1157405492,
+     "lngLat": [
+      4.9002364,
+      52.3506368
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

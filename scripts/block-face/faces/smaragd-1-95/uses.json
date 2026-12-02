@@ -1,0 +1,456 @@
+{
+ "street": "Smaragdstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012149685",
+   "addresses": [
+    "Smaragdstraat 1",
+    "Smaragdstraat 3",
+    "Smaragdstraat 5",
+    "Smaragdstraat 7",
+    "Smaragdstraat 9",
+    "Smaragdstraat 11",
+    "Smaragdstraat 13",
+    "Smaragdstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000812612"
+    },
+    {
+     "address": "Smaragdstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000812622"
+    },
+    {
+     "address": "Smaragdstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000812624"
+    },
+    {
+     "address": "Smaragdstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000812626"
+    },
+    {
+     "address": "Smaragdstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000812620"
+    },
+    {
+     "address": "Smaragdstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812618"
+    },
+    {
+     "address": "Smaragdstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000812616"
+    },
+    {
+     "address": "Smaragdstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000812614"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122124",
+   "addresses": [
+    "Smaragdstraat 17",
+    "Smaragdstraat 19",
+    "Smaragdstraat 21",
+    "Smaragdstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000812628"
+    },
+    {
+     "address": "Smaragdstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000812632"
+    },
+    {
+     "address": "Smaragdstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000812630"
+    },
+    {
+     "address": "Smaragdstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000812634"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108354",
+   "addresses": [
+    "Smaragdstraat 25",
+    "Smaragdstraat 27",
+    "Smaragdstraat 29",
+    "Smaragdstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812636"
+    },
+    {
+     "address": "Smaragdstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812642"
+    },
+    {
+     "address": "Smaragdstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000812638"
+    },
+    {
+     "address": "Smaragdstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812640"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104588",
+   "addresses": [
+    "Smaragdstraat 33",
+    "Smaragdstraat 35",
+    "Smaragdstraat 37",
+    "Smaragdstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000812644"
+    },
+    {
+     "address": "Smaragdstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812650"
+    },
+    {
+     "address": "Smaragdstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812648"
+    },
+    {
+     "address": "Smaragdstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812646"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121423",
+   "addresses": [
+    "Smaragdstraat 41",
+    "Smaragdstraat 43",
+    "Smaragdstraat 45",
+    "Smaragdstraat 47",
+    "Smaragdstraat 49",
+    "Smaragdstraat 51",
+    "Smaragdstraat 53",
+    "Smaragdstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000812654"
+    },
+    {
+     "address": "Smaragdstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000812656"
+    },
+    {
+     "address": "Smaragdstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000812662"
+    },
+    {
+     "address": "Smaragdstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000812652"
+    },
+    {
+     "address": "Smaragdstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000812658"
+    },
+    {
+     "address": "Smaragdstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000812660"
+    },
+    {
+     "address": "Smaragdstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000812666"
+    },
+    {
+     "address": "Smaragdstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000812664"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105798",
+   "addresses": [
+    "Smaragdstraat 57",
+    "Smaragdstraat 59",
+    "Smaragdstraat 61",
+    "Smaragdstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812674"
+    },
+    {
+     "address": "Smaragdstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812672"
+    },
+    {
+     "address": "Smaragdstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812670"
+    },
+    {
+     "address": "Smaragdstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000812668"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11310572221,
+     "lngLat": [
+      4.9071241,
+      52.3510672
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012130964",
+   "addresses": [
+    "Smaragdstraat 65",
+    "Smaragdstraat 67",
+    "Smaragdstraat 69",
+    "Smaragdstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000812680"
+    },
+    {
+     "address": "Smaragdstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000812682"
+    },
+    {
+     "address": "Smaragdstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812676"
+    },
+    {
+     "address": "Smaragdstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000812678"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11310572207,
+     "lngLat": [
+      4.9072147,
+      52.3510781
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092188",
+   "addresses": [
+    "Smaragdstraat 73",
+    "Smaragdstraat 75",
+    "Smaragdstraat 77",
+    "Smaragdstraat 79",
+    "Smaragdstraat 81",
+    "Smaragdstraat 83",
+    "Smaragdstraat 85",
+    "Smaragdstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000812690"
+    },
+    {
+     "address": "Smaragdstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000812694"
+    },
+    {
+     "address": "Smaragdstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000812688"
+    },
+    {
+     "address": "Smaragdstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000812686"
+    },
+    {
+     "address": "Smaragdstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000812692"
+    },
+    {
+     "address": "Smaragdstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000812696"
+    },
+    {
+     "address": "Smaragdstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000812684"
+    },
+    {
+     "address": "Smaragdstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000812698"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066159",
+   "addresses": [
+    "Smaragdstraat 89",
+    "Smaragdstraat 91",
+    "Smaragdstraat 93",
+    "Smaragdstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000812706"
+    },
+    {
+     "address": "Smaragdstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000812700"
+    },
+    {
+     "address": "Smaragdstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000812702"
+    },
+    {
+     "address": "Smaragdstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000812704"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

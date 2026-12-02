@@ -1,0 +1,376 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128739",
+   "addresses": [
+    "Van Woustraat 242"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 242-H",
+     "use": "winkelfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000849429"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817882710,
+     "lngLat": [
+      4.9037958,
+      52.3494315
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "242-H",
+      "addr:postcode": "1073NC",
+      "addr:street": "Van Woustraat",
+      "name": "CameraNU.nl",
+      "opening_hours": "Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa 09:00-17:00; Su 12:00-17:00",
+      "shop": "photo",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148385",
+   "addresses": [
+    "Van Woustraat 238",
+    "Van Woustraat 240"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 240-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000849421"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9929424672,
+     "lngLat": [
+      4.9037613,
+      52.3495211
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "bar": "yes",
+      "check_date": "2025-08-17",
+      "cuisine": "indian",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "internet_access": "no",
+      "name": "Pind Punjabi",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012097355",
+   "addresses": [
+    "Van Woustraat 236"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 236-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000849407"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13076266422,
+     "lngLat": [
+      4.9037344,
+      52.3496279
+     ],
+     "tags": {
+      "beauty": "nails",
+      "check_date": "2025-08-17",
+      "name": "Annilash",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012071708",
+   "addresses": [
+    "Van Woustraat 234"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 234-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000849399"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817882654,
+     "lngLat": [
+      4.9037096,
+      52.3496892
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "234-H",
+      "addr:postcode": "1073NC",
+      "addr:street": "Van Woustraat",
+      "check_date": "2025-08-17",
+      "name": "Hoppa!",
+      "opening_hours": "We-Sa 12:00-18:00",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://hoppakringloop.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012079601",
+   "addresses": [
+    "Van Woustraat 232"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 232-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000849392"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 916341139,
+     "lngLat": [
+      4.9035997,
+      52.3497742
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-08-17",
+      "cuisine": "sushi",
+      "name": "AM Sushi"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012151344",
+   "addresses": [
+    "Van Woustraat 230"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 230-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000849384"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129611",
+   "addresses": [
+    "Van Woustraat 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 228-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000849377"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150793",
+   "addresses": [
+    "Van Woustraat 226"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 226-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000849369"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4744112216,
+     "lngLat": [
+      4.9035945,
+      52.3499601
+     ],
+     "tags": {
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012131198",
+   "addresses": [
+    "Van Woustraat 224"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 224-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000849361"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077909",
+   "addresses": [
+    "Van Woustraat 222"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 222-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000849354"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120129,
+     "lngLat": [
+      4.9036976,
+      52.3500819
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "way",
+     "id": 1155120129,
+     "lngLat": [
+      4.9036976,
+      52.3500819
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012070614",
+   "addresses": [
+    "Van Woustraat 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 220-H",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000849347"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148918",
+   "addresses": [
+    "Van Woustraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 218-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000849340"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129907",
+   "addresses": [
+    "Van Woustraat 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 216-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000849315"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

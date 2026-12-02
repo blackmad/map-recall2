@@ -1,0 +1,600 @@
+{
+ "street": "Jan Lievensstraat",
+ "seed": "0363100012131062",
+ "members": [
+  "0363100012131062",
+  "0363100012089562",
+  "0363100012078168"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012131062 (face continues: 093982)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012078168 (face continues: 132209)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068158",
+   "reason": "frontage 40.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012091110",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012095787",
+   "reason": "frontage 40.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012114331",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012129064"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "frontage 39.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 57.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 61.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 66.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012070819",
+   "reason": "frontage 87.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 55.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 38.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012125561"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 73.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012093982"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012080877"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "frontage 82.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "frontage 69.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 31.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "frontage 91.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 46.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012082545"
+  },
+  {
+   "pandId": "0363100012111045",
+   "reason": "frontage 54.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "frontage 39.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "frontage 54.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012061589",
+   "reason": "frontage 73.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "frontage 50.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012067820",
+   "reason": "frontage 38.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "frontage 81.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012083265",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012084974",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 39.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012093316",
+   "reason": "frontage 81.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 40.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012145149"
+  },
+  {
+   "pandId": "0363100012104669",
+   "reason": "frontage 36.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012104291"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 36.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012113529",
+   "reason": "frontage 79.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012116459",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012125675",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012135271",
+   "reason": "frontage 38.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "frontage 89.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "frontage 84.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012122833",
+   "reason": "frontage 96.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012132209"
+  },
+  {
+   "pandId": "0363100012130160",
+   "reason": "frontage 90.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "frontage 63.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 37.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 31.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 64.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "frontage 90.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "frontage 92.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 73.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "frontage 77.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "frontage 46.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "frontage 53.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "frontage 56.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "frontage 93.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 110.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "frontage 112.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 109.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "frontage 36.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 41.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012123909",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 40.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 81.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 43.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 35.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012135687",
+   "reason": "frontage 47.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 35.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012104291"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "frontage 81.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 30.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012148987",
+   "reason": "frontage 42.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012150190",
+   "reason": "frontage 79.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "frontage 69.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 37.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 36.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012131055"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 108.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "frontage 85.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "frontage 60.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 86.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 86.7 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 84.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 89.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "frontage 85.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 108.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "frontage 40.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "frontage 55.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "frontage 54.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 111.0 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012166245",
+   "reason": "frontage 87.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "frontage 58.4 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "frontage 88.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "frontage 75.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012190087",
+   "reason": "frontage 76.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "frontage 75.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "frontage 68.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "frontage 79.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "frontage 75.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "frontage 77.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "frontage 75.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "frontage 108.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "frontage 79.6 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 87.9 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "frontage 86.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012233686"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "frontage 80.8 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "frontage 71.5 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "frontage 39.2 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012166930",
+   "reason": "frontage 68.3 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012230555",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012149364"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012149364"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012062754"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "sightline to Jan Lievensstraat crosses 0363100012062754"
+  },
+  {
+   "pandId": "0363100012233555",
+   "reason": "frontage 41.1 m from Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012236304",
+   "reason": "no frontage on Jan Lievensstraat: No footprint edge faces Jan Lievensstraat"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012131062",
+   "alongM": 0,
+   "widthM": 9.23,
+   "eavesM": 11.8,
+   "roofMaxM": 11.81,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012089562",
+   "alongM": 9.86,
+   "widthM": 10.48,
+   "eavesM": 11.75,
+   "roofMaxM": 11.76,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012078168",
+   "alongM": 19.71,
+   "widthM": 9.23,
+   "eavesM": 11.82,
+   "roofMaxM": 11.84,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

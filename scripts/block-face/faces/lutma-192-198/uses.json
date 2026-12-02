@@ -1,0 +1,73 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012104291",
+   "addresses": [
+    "Lutmastraat 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 198-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730760"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140897",
+   "addresses": [
+    "Lutmastraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 196-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730756"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106841",
+   "addresses": [
+    "Lutmastraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 194-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001018467"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110205",
+   "addresses": [
+    "Lutmastraat 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 192-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000730748"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

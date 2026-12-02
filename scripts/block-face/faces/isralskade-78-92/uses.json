@@ -1,0 +1,279 @@
+{
+ "street": "Jozef Israëlskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012081429",
+   "addresses": [
+    "Jozef Israëlskade 78",
+    "Jozef Israëlskade 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 79-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695780"
+    },
+    {
+     "address": "Jozef Israëlskade 78-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000695776"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173169567,
+     "lngLat": [
+      4.9014654,
+      52.3489339
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1173169567,
+     "lngLat": [
+      4.9014654,
+      52.3489339
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113494",
+   "addresses": [
+    "Jozef Israëlskade 80",
+    "Jozef Israëlskade 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 80-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000695784"
+    },
+    {
+     "address": "Jozef Israëlskade 81-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000695788"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106110",
+   "addresses": [
+    "Jozef Israëlskade 82",
+    "Jozef Israëlskade 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 82-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000695792"
+    },
+    {
+     "address": "Jozef Israëlskade 83-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695796"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136007",
+   "addresses": [
+    "Jozef Israëlskade 84",
+    "Jozef Israëlskade 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 84-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000695800"
+    },
+    {
+     "address": "Jozef Israëlskade 85-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000695804"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173169571,
+     "lngLat": [
+      4.901992,
+      52.3490067
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1173169571,
+     "lngLat": [
+      4.901992,
+      52.3490067
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090717",
+   "addresses": [
+    "Jozef Israëlskade 86",
+    "Jozef Israëlskade 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 87-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000695812"
+    },
+    {
+     "address": "Jozef Israëlskade 86-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695808"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121510",
+   "addresses": [
+    "Jozef Israëlskade 88",
+    "Jozef Israëlskade 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 88-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000695816"
+    },
+    {
+     "address": "Jozef Israëlskade 89-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695820"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149314",
+   "addresses": [
+    "Jozef Israëlskade 90",
+    "Jozef Israëlskade 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 90-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695824"
+    },
+    {
+     "address": "Jozef Israëlskade 91-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000695828"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173169572,
+     "lngLat": [
+      4.9026455,
+      52.3490972
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1173169572,
+     "lngLat": [
+      4.9026455,
+      52.3490972
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012107785",
+   "addresses": [
+    "Jozef Israëlskade 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 92-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000695832"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

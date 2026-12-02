@@ -1,0 +1,273 @@
+{
+ "street": "Henriëtte Ronnerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012144789",
+   "addresses": [
+    "Henriëtte Ronnerstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000663790"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271252,
+     "lngLat": [
+      4.9009541,
+      52.350574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "way",
+     "id": 1171271252,
+     "lngLat": [
+      4.9009541,
+      52.350574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012074602",
+   "addresses": [
+    "Henriëtte Ronnerstraat 3",
+    "Henriëtte Ronnerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663794"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663799"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271253,
+     "lngLat": [
+      4.9009917,
+      52.3504827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1171271253,
+     "lngLat": [
+      4.9009917,
+      52.3504827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068084",
+   "addresses": [
+    "Henriëtte Ronnerstraat 7",
+    "Henriëtte Ronnerstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663809"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663804"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271254,
+     "lngLat": [
+      4.9010314,
+      52.3503693
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1171271254,
+     "lngLat": [
+      4.9010314,
+      52.3503693
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140651",
+   "addresses": [
+    "Henriëtte Ronnerstraat 11",
+    "Henriëtte Ronnerstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663814"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663819"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070353",
+   "addresses": [
+    "Henriëtte Ronnerstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663824"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077270",
+   "addresses": [
+    "Henriëtte Ronnerstraat 17",
+    "Henriëtte Ronnerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000663829"
+    },
+    {
+     "address": "Henriëtte Ronnerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000663834"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271256,
+     "lngLat": [
+      4.9011075,
+      52.3501068
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1171271256,
+     "lngLat": [
+      4.9011075,
+      52.3501068
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154427",
+   "addresses": [
+    "Henriëtte Ronnerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663839"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

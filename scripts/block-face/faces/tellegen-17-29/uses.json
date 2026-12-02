@@ -1,0 +1,168 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072859",
+   "addresses": [
+    "Burgemeester Tellegenstraat 17",
+    "Burgemeester Tellegenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 19",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000600006"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133789",
+   "addresses": [
+    "Burgemeester Tellegenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600008"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061585",
+   "addresses": [
+    "Burgemeester Tellegenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000600012"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283114,
+     "lngLat": [
+      4.898603,
+      52.3500782
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    },
+    {
+     "type": "way",
+     "id": 1171283114,
+     "lngLat": [
+      4.898603,
+      52.3500782
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012071313",
+   "addresses": [
+    "Burgemeester Tellegenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000600016"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283114,
+     "lngLat": [
+      4.898603,
+      52.3500782
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    },
+    {
+     "type": "way",
+     "id": 1171283114,
+     "lngLat": [
+      4.898603,
+      52.3500782
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067830",
+   "addresses": [
+    "Burgemeester Tellegenstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600020"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139985",
+   "addresses": [
+    "Burgemeester Tellegenstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000600023"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

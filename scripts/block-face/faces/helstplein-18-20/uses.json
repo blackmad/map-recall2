@@ -1,0 +1,41 @@
+{
+ "street": "Van der Helstplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126289",
+   "addresses": [
+    "Van der Helstplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 20-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000837474"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114478",
+   "addresses": [
+    "Van der Helstplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 18-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000837470"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

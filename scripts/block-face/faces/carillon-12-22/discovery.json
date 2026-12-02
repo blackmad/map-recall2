@@ -1,0 +1,672 @@
+{
+ "street": "Carillonstraat",
+ "seed": "0363100012145055",
+ "members": [
+  "0363100012079249",
+  "0363100012096514",
+  "0363100012087347",
+  "0363100012131326",
+  "0363100012145055"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012137236 46.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061930",
+   "reason": "frontage 55.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012065643",
+   "reason": "frontage 43.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012068158",
+   "reason": "frontage 41.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012068804",
+   "reason": "frontage 40.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012070614",
+   "reason": "sightline to Carillonstraat crosses 0363100012129907"
+  },
+  {
+   "pandId": "0363100012071708",
+   "reason": "frontage 79.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012074537",
+   "reason": "sightline to Carillonstraat crosses 0363100012078300"
+  },
+  {
+   "pandId": "0363100012074986",
+   "reason": "frontage 64.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012077909",
+   "reason": "frontage 36.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012078300",
+   "reason": "sightline to Carillonstraat crosses 0363100012083955"
+  },
+  {
+   "pandId": "0363100012079601",
+   "reason": "frontage 72.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012082188",
+   "reason": "sightline to Carillonstraat crosses 0363100012145055"
+  },
+  {
+   "pandId": "0363100012082743",
+   "reason": "frontage 70.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012085040",
+   "reason": "frontage 35.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012090909",
+   "reason": "frontage 47.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012091110",
+   "reason": "frontage 39.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012092529",
+   "reason": "frontage 57.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012095787",
+   "reason": "sightline to Carillonstraat crosses 0363100012135271"
+  },
+  {
+   "pandId": "0363100012097355",
+   "reason": "frontage 86.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012063092",
+   "reason": "frontage 55.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "sightline to Carillonstraat crosses 0363100012129064"
+  },
+  {
+   "pandId": "0363100012065533",
+   "reason": "frontage 67.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012070920",
+   "reason": "frontage 91.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012073606",
+   "reason": "frontage 100.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012073881",
+   "reason": "frontage 92.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012077205",
+   "reason": "frontage 73.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012077366",
+   "reason": "frontage 100.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012082163",
+   "reason": "frontage 108.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012089177",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012090523",
+   "reason": "sightline to Carillonstraat crosses 0363100012090944"
+  },
+  {
+   "pandId": "0363100012090944",
+   "reason": "sightline to Carillonstraat crosses 0363100012151555"
+  },
+  {
+   "pandId": "0363100012092110",
+   "reason": "frontage 35.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012099329",
+   "reason": "frontage 63.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012076640",
+   "reason": "frontage 34.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 53.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012067672",
+   "reason": "frontage 76.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012067820",
+   "reason": "frontage 48.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012079718",
+   "reason": "frontage 68.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012083265",
+   "reason": "frontage 53.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012084974",
+   "reason": "frontage 82.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012093316",
+   "reason": "frontage 60.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 77.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012104342",
+   "reason": "frontage 62.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012107451",
+   "reason": "frontage 54.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012107856",
+   "reason": "frontage 91.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012108069",
+   "reason": "frontage 34.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012110604",
+   "reason": "sightline to Carillonstraat crosses 0363100012074537"
+  },
+  {
+   "pandId": "0363100012114331",
+   "reason": "frontage 32.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012117077",
+   "reason": "sightline to Carillonstraat crosses 0363100012129208"
+  },
+  {
+   "pandId": "0363100012122459",
+   "reason": "frontage 71.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012125675",
+   "reason": "frontage 46.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012129611",
+   "reason": "frontage 58.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012129907",
+   "reason": "sightline to Carillonstraat crosses 0363100012137236"
+  },
+  {
+   "pandId": "0363100012130939",
+   "reason": "frontage 79.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012130951",
+   "reason": "frontage 57.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012131198",
+   "reason": "frontage 43.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012131685",
+   "reason": "frontage 50.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012132241",
+   "reason": "sightline to Carillonstraat crosses 0363100012117077"
+  },
+  {
+   "pandId": "0363100012133417",
+   "reason": "frontage 63.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012138177",
+   "reason": "frontage 45.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012139258",
+   "reason": "frontage 32.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012141719",
+   "reason": "frontage 33.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012100649",
+   "reason": "frontage 68.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012100751",
+   "reason": "frontage 88.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012101573",
+   "reason": "frontage 99.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "frontage 85.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012105258",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012106432",
+   "reason": "sightline to Carillonstraat crosses 0363100012079249"
+  },
+  {
+   "pandId": "0363100012109009",
+   "reason": "frontage 84.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012114655",
+   "reason": "frontage 114.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "frontage 45.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012116261",
+   "reason": "frontage 48.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012121948",
+   "reason": "frontage 50.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012125630",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012126537",
+   "reason": "frontage 34.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012126647",
+   "reason": "sightline to Carillonstraat crosses 0363100012079249"
+  },
+  {
+   "pandId": "0363100012126717",
+   "reason": "frontage 38.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012131055",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012135723",
+   "reason": "frontage 41.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 60.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 63.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012124907",
+   "reason": "frontage 90.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 89.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012130496",
+   "reason": "frontage 83.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012146834",
+   "reason": "frontage 48.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012148385",
+   "reason": "frontage 94.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012148918",
+   "reason": "sightline to Carillonstraat crosses 0363100012129907"
+  },
+  {
+   "pandId": "0363100012149140",
+   "reason": "frontage 61.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012150793",
+   "reason": "frontage 50.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012151344",
+   "reason": "frontage 65.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012183252",
+   "reason": "frontage 32.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012187958",
+   "reason": "sightline to Carillonstraat crosses 0363100012144218"
+  },
+  {
+   "pandId": "0363100012189978",
+   "reason": "frontage 58.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012191264",
+   "reason": "frontage 36.2 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012195660",
+   "reason": "frontage 31.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012195889",
+   "reason": "frontage 43.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012198795",
+   "reason": "frontage 44.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012199833",
+   "reason": "frontage 30.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012200218",
+   "reason": "frontage 43.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012200779",
+   "reason": "frontage 46.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012205382",
+   "reason": "frontage 30.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012208865",
+   "reason": "frontage 46.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012211207",
+   "reason": "sightline to Carillonstraat crosses 0363100012069296"
+  },
+  {
+   "pandId": "0363100012214142",
+   "reason": "frontage 32.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012215662",
+   "reason": "sightline to Carillonstraat crosses 0363100012069296"
+  },
+  {
+   "pandId": "0363100012218292",
+   "reason": "frontage 61.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012219074",
+   "reason": "sightline to Carillonstraat crosses 0363100012146229"
+  },
+  {
+   "pandId": "0363100012142526",
+   "reason": "frontage 63.4 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012145261",
+   "reason": "frontage 75.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012149398",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012151054",
+   "reason": "frontage 87.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012151555",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012154044",
+   "reason": "frontage 77.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012184787",
+   "reason": "sightline to Carillonstraat crosses 0363100012096514"
+  },
+  {
+   "pandId": "0363100012187142",
+   "reason": "sightline to Carillonstraat crosses 0363100012087347"
+  },
+  {
+   "pandId": "0363100012189385",
+   "reason": "frontage 85.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "no frontage on Carillonstraat: No footprint edge faces Carillonstraat"
+  },
+  {
+   "pandId": "0363100012216888",
+   "reason": "frontage 96.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012223361",
+   "reason": "frontage 99.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "frontage 38.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012149364",
+   "reason": "frontage 51.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012150190",
+   "reason": "frontage 68.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012186188",
+   "reason": "frontage 94.1 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012197778",
+   "reason": "frontage 70.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012199274",
+   "reason": "frontage 82.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012200082",
+   "reason": "frontage 92.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012202875",
+   "reason": "frontage 70.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012208932",
+   "reason": "frontage 79.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012211598",
+   "reason": "frontage 82.9 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012223728",
+   "reason": "frontage 79.7 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012227177",
+   "reason": "frontage 54.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012227331",
+   "reason": "sightline to Carillonstraat crosses 0363100012144218"
+  },
+  {
+   "pandId": "0363100012229718",
+   "reason": "frontage 73.0 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012234293",
+   "reason": "frontage 86.6 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012230555",
+   "reason": "frontage 59.8 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "frontage 53.5 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 76.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012234809",
+   "reason": "frontage 61.3 m from Carillonstraat"
+  },
+  {
+   "pandId": "0363100012069296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135271",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144218",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012079249",
+   "alongM": -32.02,
+   "widthM": 8,
+   "eavesM": 13.1,
+   "roofMaxM": 13.21,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012096514",
+   "alongM": -23.65,
+   "widthM": 8.75,
+   "eavesM": 13.12,
+   "roofMaxM": 13.13,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087347",
+   "alongM": -16.57,
+   "widthM": 5.5,
+   "eavesM": 13.03,
+   "roofMaxM": 13.07,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131326",
+   "alongM": -11.07,
+   "widthM": 5.5,
+   "eavesM": 13.08,
+   "roofMaxM": 13.1,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145055",
+   "alongM": 0,
+   "widthM": 16.77,
+   "eavesM": 13,
+   "roofMaxM": 13.15,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

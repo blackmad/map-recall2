@@ -1,0 +1,87 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012136508",
+   "addresses": [
+    "Lutmastraat 134C",
+    "Lutmastraat 134D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 134C-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730586"
+    },
+    {
+     "address": "Lutmastraat 134D-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000730590"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405528,
+     "lngLat": [
+      4.8993551,
+      52.3511204
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1157405528,
+     "lngLat": [
+      4.8993551,
+      52.3511204
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012069405",
+   "addresses": [
+    "Lutmastraat 134",
+    "Lutmastraat 134B",
+    "Lutmastraat 134A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 134",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000730578"
+    },
+    {
+     "address": "Lutmastraat 134B-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000730582"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

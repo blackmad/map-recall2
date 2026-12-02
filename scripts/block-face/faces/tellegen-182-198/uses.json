@@ -1,0 +1,90 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137574",
+   "addresses": [
+    "Burgemeester Tellegenstraat 194",
+    "Burgemeester Tellegenstraat 196",
+    "Burgemeester Tellegenstraat 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 194",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000600135"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 196",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000600136"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000600137"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079302",
+   "addresses": [
+    "Burgemeester Tellegenstraat 182",
+    "Burgemeester Tellegenstraat 184",
+    "Burgemeester Tellegenstraat 186",
+    "Burgemeester Tellegenstraat 188",
+    "Burgemeester Tellegenstraat 190",
+    "Burgemeester Tellegenstraat 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000600129"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000600130"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000600132"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000600133"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000600131"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000600134"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

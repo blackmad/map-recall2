@@ -1,0 +1,157 @@
+{
+ "street": "Mesdagstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103498",
+   "addresses": [
+    "Mesdagstraat 1A",
+    "Mesdagstraat 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000742590"
+    },
+    {
+     "address": "Lutmastraat 50",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000730368"
+    },
+    {
+     "address": "Mesdagstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000742591"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106093",
+   "addresses": [
+    "Mesdagstraat 3A",
+    "Mesdagstraat 3C",
+    "Mesdagstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742597"
+    },
+    {
+     "address": "Mesdagstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000742599"
+    },
+    {
+     "address": "Mesdagstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742598"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085023",
+   "addresses": [
+    "Mesdagstraat 5B",
+    "Mesdagstraat 5A",
+    "Mesdagstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000742605"
+    },
+    {
+     "address": "Mesdagstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000742609"
+    },
+    {
+     "address": "Mesdagstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000742604"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096227",
+   "addresses": [
+    "Mesdagstraat 9C",
+    "Mesdagstraat 9A",
+    "Mesdagstraat 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742615"
+    },
+    {
+     "address": "Mesdagstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742613"
+    },
+    {
+     "address": "Mesdagstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000742614"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096108",
+   "addresses": [
+    "Mesdagstraat 11A",
+    "Mesdagstraat 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000742619"
+    },
+    {
+     "address": "Willem Passtoorsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000872411"
+    },
+    {
+     "address": "Mesdagstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000742620"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

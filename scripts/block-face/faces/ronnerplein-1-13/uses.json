@@ -1,0 +1,125 @@
+{
+ "street": "Henriëtte Ronnerplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111327",
+   "addresses": [
+    "Henriëtte Ronnerplein 1",
+    "Henriëtte Ronnerplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 3-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663698"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 1-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663693"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070261",
+   "addresses": [
+    "Henriëtte Ronnerplein 5",
+    "Henriëtte Ronnerplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000663703"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 7-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663708"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083235",
+   "addresses": [
+    "Henriëtte Ronnerplein 9",
+    "Henriëtte Ronnerplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663713"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 11-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000663718"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271238,
+     "lngLat": [
+      4.901284,
+      52.3496796
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "way",
+     "id": 1171271238,
+     "lngLat": [
+      4.901284,
+      52.3496796
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080543",
+   "addresses": [
+    "Henriëtte Ronnerplein 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 13-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000663723"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "street": "Robijnstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134264",
+   "addresses": [
+    "Robijnstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000794422"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161060",
+   "addresses": [
+    "Robijnstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 3",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000794423"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166858",
+   "addresses": [
+    "Robijnstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000794424"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153847",
+   "addresses": [
+    "Robijnstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000794426"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164284",
+   "addresses": [
+    "Robijnstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000794427"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165199",
+   "addresses": [
+    "Robijnstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Robijnstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000794431"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

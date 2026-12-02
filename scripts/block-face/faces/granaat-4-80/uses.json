@@ -1,0 +1,106 @@
+{
+ "street": "Granaatstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012070920",
+   "addresses": [
+    "Granaatstraat 16",
+    "Granaatstraat 18",
+    "Granaatstraat 20",
+    "Granaatstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000649853"
+    },
+    {
+     "address": "Granaatstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000649855"
+    },
+    {
+     "address": "Granaatstraat 16",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012084608"
+    },
+    {
+     "address": "Granaatstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000649851"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151054",
+   "addresses": [
+    "Granaatstraat 10",
+    "Granaatstraat 12",
+    "Granaatstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000649845"
+    },
+    {
+     "address": "Granaatstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000649847"
+    },
+    {
+     "address": "Granaatstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000649843"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109009",
+   "addresses": [
+    "Granaatstraat 4",
+    "Granaatstraat 6",
+    "Granaatstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000965160"
+    },
+    {
+     "address": "Granaatstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000649840"
+    },
+    {
+     "address": "Granaatstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000649838"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

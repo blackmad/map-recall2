@@ -1,0 +1,217 @@
+{
+ "street": "Poggenbeekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142785",
+   "addresses": [
+    "Poggenbeekstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778868"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131195",
+   "addresses": [
+    "Poggenbeekstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778865"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150875",
+   "addresses": [
+    "Poggenbeekstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778859"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128936",
+   "addresses": [
+    "Poggenbeekstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000778853"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101173",
+   "addresses": [
+    "Poggenbeekstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000778847"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087922",
+   "addresses": [
+    "Poggenbeekstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778841"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069523",
+   "addresses": [
+    "Poggenbeekstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778835"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099820",
+   "addresses": [
+    "Poggenbeekstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778829"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128585",
+   "addresses": [
+    "Poggenbeekstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778823"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101666",
+   "addresses": [
+    "Poggenbeekstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778817"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110050",
+   "addresses": [
+    "Poggenbeekstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778811"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103206",
+   "addresses": [
+    "Poggenbeekstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000991601"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067377",
+   "addresses": [
+    "Poggenbeekstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000778799"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

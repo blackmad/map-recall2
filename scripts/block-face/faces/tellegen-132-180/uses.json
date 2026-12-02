@@ -1,0 +1,251 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012140896",
+   "addresses": [
+    "Burgemeester Tellegenstraat 170",
+    "Burgemeester Tellegenstraat 172",
+    "Burgemeester Tellegenstraat 174",
+    "Burgemeester Tellegenstraat 176",
+    "Burgemeester Tellegenstraat 178",
+    "Burgemeester Tellegenstraat 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 170",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000600123"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 172",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600124"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000600125"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000600126"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000600127"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000600128"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151758",
+   "addresses": [
+    "Burgemeester Tellegenstraat 158",
+    "Burgemeester Tellegenstraat 160",
+    "Burgemeester Tellegenstraat 162",
+    "Burgemeester Tellegenstraat 164",
+    "Burgemeester Tellegenstraat 166",
+    "Burgemeester Tellegenstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000600117"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600118"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000600119"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000600120"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000600121"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000600122"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283119,
+     "lngLat": [
+      4.8997956,
+      52.3502182
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "way",
+     "id": 1171283119,
+     "lngLat": [
+      4.8997956,
+      52.3502182
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012123546",
+   "addresses": [
+    "Burgemeester Tellegenstraat 146",
+    "Burgemeester Tellegenstraat 148",
+    "Burgemeester Tellegenstraat 150",
+    "Burgemeester Tellegenstraat 152",
+    "Burgemeester Tellegenstraat 154",
+    "Burgemeester Tellegenstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000600111"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600112"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000600113"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000600114"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000600115"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000600116"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133212",
+   "addresses": [
+    "Burgemeester Tellegenstraat 132",
+    "Burgemeester Tellegenstraat 134",
+    "Burgemeester Tellegenstraat 136",
+    "Burgemeester Tellegenstraat 138",
+    "Burgemeester Tellegenstraat 140",
+    "Burgemeester Tellegenstraat 142",
+    "Burgemeester Tellegenstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000600104"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000600105"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000600106"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000600107"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000600108"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000600109"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000600110"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

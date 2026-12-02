@@ -1,0 +1,311 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012108069",
+   "addresses": [
+    "Van Woustraat 221"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082188",
+   "addresses": [
+    "Van Woustraat 219",
+    "Van Woustraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 223-H",
+     "use": "kantoorfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001006468"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146834",
+   "addresses": [
+    "Van Woustraat 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 225-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000849365"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120130,
+     "lngLat": [
+      4.90396,
+      52.3499933
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    },
+    {
+     "type": "way",
+     "id": 1155120130,
+     "lngLat": [
+      4.90396,
+      52.3499933
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012061930",
+   "addresses": [
+    "Van Woustraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 227-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000849373"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120130,
+     "lngLat": [
+      4.90396,
+      52.3499933
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    },
+    {
+     "type": "way",
+     "id": 1155120130,
+     "lngLat": [
+      4.90396,
+      52.3499933
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012104342",
+   "addresses": [
+    "Van Woustraat 229"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10689150040,
+     "lngLat": [
+      4.9040973,
+      52.3499248
+     ],
+     "tags": {
+      "amenity": "clock",
+      "display": "digital",
+      "faces": "1",
+      "panoramax": "f771c953-e924-422e-8997-cb6e03104eb6",
+      "support": "wall_mounted",
+      "thermometer": "yes",
+      "visibility": "street"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012082743",
+   "addresses": [
+    "Van Woustraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 231-H",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000849388"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154044",
+   "addresses": [
+    "Van Woustraat 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 233-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001956377"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102223",
+   "addresses": [
+    "Van Woustraat 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 235-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000849403"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13076266421,
+     "lngLat": [
+      4.904181,
+      52.3497276
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-08-17",
+      "cuisine": "pizza;steak_house",
+      "name": "Van Woustraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012107856",
+   "addresses": [
+    "Van Woustraat 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 237-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000849411"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101573",
+   "addresses": [
+    "Van Woustraat 239"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716248,
+     "lngLat": [
+      4.9042397,
+      52.3495904
+     ],
+     "tags": {
+      "check_date": "2025-08-17",
+      "shop": "vacant",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087294",
+   "addresses": [
+    "Van Woustraat 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 241-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000849425"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716249,
+     "lngLat": [
+      4.904308,
+      52.3495403
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "241",
+      "addr:postcode": "1074AS",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "check_date": "2025-08-17",
+      "cuisine": "thai",
+      "email": "info@krua-buppha.nl",
+      "name": "Kruabuppha",
+      "opening_hours": "Mo,We-Su 17:00-21:30; Tu off; We[1,2] off",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 670 2103",
+      "website": "https://krua-buppha.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

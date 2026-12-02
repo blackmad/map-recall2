@@ -1,0 +1,90 @@
+{
+ "street": "Roelof Hartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161202",
+   "addresses": [
+    "Roelof Hartstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000794976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236051",
+   "addresses": [
+    "Roelof Hartstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 12-H",
+     "use": "kantoorfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000794968"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816537539,
+     "lngLat": [
+      4.883117,
+      52.3524593
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1071VH",
+      "addr:street": "Roelof Hartstraat",
+      "check_date": "2024-01-23",
+      "name": "Monique Gottmer",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://moniquegottmer.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 2816538139,
+     "lngLat": [
+      4.8831903,
+      52.3524322
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1071VH",
+      "addr:street": "Roelof Hartstraat",
+      "amenity": "dentist",
+      "check_date": "2024-01-23",
+      "healthcare": "dentist",
+      "name": "Tandartsenpraktijk Roelof Hart",
+      "opening_hours": "Mo-Th 08:30-17:00; Fr 08:30-14:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.tandartsenroelofhart.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

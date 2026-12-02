@@ -1,0 +1,744 @@
+{
+ "street": "Mauvestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098278",
+   "addresses": [
+    "Mauvestraat 3A",
+    "Mauvestraat 3B",
+    "Mauvestraat 3C",
+    "Mauvestraat 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834430"
+    },
+    {
+     "address": "Mauvestraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834673"
+    },
+    {
+     "address": "Mauvestraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000834674"
+    },
+    {
+     "address": "Mauvestraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000544401"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120128,
+     "lngLat": [
+      4.9023667,
+      52.3513716
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1155120128,
+     "lngLat": [
+      4.9023667,
+      52.3513716
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012076647",
+   "addresses": [
+    "Mauvestraat 5A",
+    "Mauvestraat 5B",
+    "Mauvestraat 5C",
+    "Mauvestraat 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000837027"
+    },
+    {
+     "address": "Mauvestraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837028"
+    },
+    {
+     "address": "Mauvestraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837029"
+    },
+    {
+     "address": "Mauvestraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837030"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120128,
+     "lngLat": [
+      4.9023667,
+      52.3513716
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1155120128,
+     "lngLat": [
+      4.9023667,
+      52.3513716
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012151189",
+   "addresses": [
+    "Mauvestraat 7A",
+    "Mauvestraat 7D",
+    "Mauvestraat 7B",
+    "Mauvestraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000851910"
+    },
+    {
+     "address": "Mauvestraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000862133"
+    },
+    {
+     "address": "Mauvestraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000862134"
+    },
+    {
+     "address": "Mauvestraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000864798"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149156",
+   "addresses": [
+    "Mauvestraat 9A",
+    "Mauvestraat 9C",
+    "Mauvestraat 9D",
+    "Mauvestraat 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867675"
+    },
+    {
+     "address": "Mauvestraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873281"
+    },
+    {
+     "address": "Mauvestraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873282"
+    },
+    {
+     "address": "Mauvestraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000870096"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120127,
+     "lngLat": [
+      4.902438,
+      52.3511827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "way",
+     "id": 1155120127,
+     "lngLat": [
+      4.902438,
+      52.3511827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012124907",
+   "addresses": [
+    "Mauvestraat 11D",
+    "Mauvestraat 11A",
+    "Mauvestraat 11B",
+    "Mauvestraat 11C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000873283"
+    },
+    {
+     "address": "Mauvestraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873284"
+    },
+    {
+     "address": "Mauvestraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873285"
+    },
+    {
+     "address": "Mauvestraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873286"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120127,
+     "lngLat": [
+      4.902438,
+      52.3511827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "way",
+     "id": 1155120127,
+     "lngLat": [
+      4.902438,
+      52.3511827
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012130496",
+   "addresses": [
+    "Mauvestraat 13A",
+    "Mauvestraat 13B",
+    "Mauvestraat 13C",
+    "Mauvestraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000867646"
+    },
+    {
+     "address": "Mauvestraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000867672"
+    },
+    {
+     "address": "Mauvestraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000867673"
+    },
+    {
+     "address": "Mauvestraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000867674"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067672",
+   "addresses": [
+    "Mauvestraat 15D",
+    "Mauvestraat 15A",
+    "Mauvestraat 15B",
+    "Mauvestraat 15C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000914287"
+    },
+    {
+     "address": "Mauvestraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000914288"
+    },
+    {
+     "address": "Mauvestraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000914289"
+    },
+    {
+     "address": "Mauvestraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000914290"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079718",
+   "addresses": [
+    "Mauvestraat 17D",
+    "Mauvestraat 17B",
+    "Mauvestraat 17C",
+    "Mauvestraat 17A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000914291"
+    },
+    {
+     "address": "Mauvestraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000918193"
+    },
+    {
+     "address": "Mauvestraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000918194"
+    },
+    {
+     "address": "Mauvestraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000914292"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149140",
+   "addresses": [
+    "Mauvestraat 19A",
+    "Mauvestraat 19B",
+    "Mauvestraat 19C",
+    "Mauvestraat 19D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000918195"
+    },
+    {
+     "address": "Mauvestraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000925825"
+    },
+    {
+     "address": "Mauvestraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000925826"
+    },
+    {
+     "address": "Mauvestraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000925856"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107451",
+   "addresses": [
+    "Mauvestraat 21A",
+    "Mauvestraat 21B",
+    "Mauvestraat 21C",
+    "Mauvestraat 21D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000927808"
+    },
+    {
+     "address": "Mauvestraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000927809"
+    },
+    {
+     "address": "Mauvestraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000930228"
+    },
+    {
+     "address": "Mauvestraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000925857"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120125,
+     "lngLat": [
+      4.9025802,
+      52.3508006
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1155120125,
+     "lngLat": [
+      4.9025802,
+      52.3508006
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090909",
+   "addresses": [
+    "Mauvestraat 23A",
+    "Mauvestraat 23B",
+    "Mauvestraat 23C",
+    "Mauvestraat 23D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000930229"
+    },
+    {
+     "address": "Mauvestraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933200"
+    },
+    {
+     "address": "Mauvestraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933201"
+    },
+    {
+     "address": "Mauvestraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933202"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120125,
+     "lngLat": [
+      4.9025802,
+      52.3508006
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1155120125,
+     "lngLat": [
+      4.9025802,
+      52.3508006
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068804",
+   "addresses": [
+    "Mauvestraat 25C",
+    "Mauvestraat 25A",
+    "Mauvestraat 25B",
+    "Mauvestraat 25D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000543970"
+    },
+    {
+     "address": "Mauvestraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933234"
+    },
+    {
+     "address": "Mauvestraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000933235"
+    },
+    {
+     "address": "Mauvestraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000933203"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139258",
+   "addresses": [
+    "Mauvestraat 27A",
+    "Mauvestraat 27B",
+    "Mauvestraat 27C",
+    "Mauvestraat 27D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000545884"
+    },
+    {
+     "address": "Mauvestraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545885"
+    },
+    {
+     "address": "Mauvestraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545886"
+    },
+    {
+     "address": "Mauvestraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545887"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132241",
+   "addresses": [
+    "Mauvestraat 29A",
+    "Mauvestraat 29B",
+    "Mauvestraat 29D",
+    "Mauvestraat 29C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000549330"
+    },
+    {
+     "address": "Mauvestraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000549331"
+    },
+    {
+     "address": "Mauvestraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547595"
+    },
+    {
+     "address": "Mauvestraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000552518"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120123,
+     "lngLat": [
+      4.9026696,
+      52.3505627
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1155120123,
+     "lngLat": [
+      4.9026696,
+      52.3505627
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  }
+ ]
+}

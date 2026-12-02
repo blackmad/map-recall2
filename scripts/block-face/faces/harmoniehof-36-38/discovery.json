@@ -1,0 +1,263 @@
+{
+ "street": "Harmoniehof",
+ "seed": "0363100012134336",
+ "members": [
+  "0363100012098694",
+  "0363100012134336"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012120055 37.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012134336 (face continues: 091723 086383 139722)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012074529",
+   "reason": "frontage 123.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012086634",
+   "reason": "frontage 107.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012116933",
+   "reason": "frontage 124.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012128668",
+   "reason": "frontage 117.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012140506",
+   "reason": "frontage 115.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012143393",
+   "reason": "frontage 104.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012097067",
+   "reason": "frontage 35.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012133551",
+   "reason": "frontage 35.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012136943",
+   "reason": "frontage 35.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012065876",
+   "reason": "frontage 53.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012070403",
+   "reason": "frontage 67.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012070818",
+   "reason": "frontage 42.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012071771",
+   "reason": "no frontage on Harmoniehof: No footprint edge faces Harmoniehof"
+  },
+  {
+   "pandId": "0363100012075943",
+   "reason": "no frontage on Harmoniehof: No footprint edge faces Harmoniehof"
+  },
+  {
+   "pandId": "0363100012077804",
+   "reason": "frontage 67.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012078318",
+   "reason": "sightline to Harmoniehof crosses 0363100012120055"
+  },
+  {
+   "pandId": "0363100012083629",
+   "reason": "frontage 35.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012086887",
+   "reason": "frontage 70.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012090938",
+   "reason": "frontage 58.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012097655",
+   "reason": "frontage 34.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012098685",
+   "reason": "frontage 36.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012109060",
+   "reason": "sightline to Harmoniehof crosses 0363100012088868"
+  },
+  {
+   "pandId": "0363100012120067",
+   "reason": "frontage 42.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012122501",
+   "reason": "frontage 37.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012127553",
+   "reason": "frontage 45.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012135932",
+   "reason": "sightline to Harmoniehof crosses 0363100012149001"
+  },
+  {
+   "pandId": "0363100012137056",
+   "reason": "frontage 58.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012140711",
+   "reason": "sightline to Harmoniehof crosses 0363100012101927"
+  },
+  {
+   "pandId": "0363100012142716",
+   "reason": "frontage 41.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012143846",
+   "reason": "sightline to Harmoniehof crosses 0363100012087607"
+  },
+  {
+   "pandId": "0363100012193513",
+   "reason": "frontage 101.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012196101",
+   "reason": "frontage 120.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012197186",
+   "reason": "frontage 111.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012207127",
+   "reason": "frontage 93.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012219614",
+   "reason": "frontage 124.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012222424",
+   "reason": "frontage 105.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012146724",
+   "reason": "frontage 33.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012148010",
+   "reason": "frontage 60.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012146136",
+   "reason": "frontage 47.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012148809",
+   "reason": "sightline to Harmoniehof crosses 0363100012149357"
+  },
+  {
+   "pandId": "0363100012149149",
+   "reason": "frontage 60.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012217836",
+   "reason": "frontage 116.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012068211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087607",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101927",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145183",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149001",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149357",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012098694",
+   "alongM": -20.03,
+   "widthM": 1.72,
+   "eavesM": 15.73,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134336",
+   "alongM": 0,
+   "widthM": 11.83,
+   "eavesM": 15.74,
+   "roofMaxM": 15.77,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

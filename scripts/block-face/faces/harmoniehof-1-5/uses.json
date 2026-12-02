@@ -1,0 +1,68 @@
+{
+ "street": "Harmoniehof",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012087605",
+   "addresses": [
+    "Harmoniehof 3",
+    "Harmoniehof 4",
+    "Harmoniehof 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 3-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000658709"
+    },
+    {
+     "address": "Harmoniehof 4",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000658711"
+    },
+    {
+     "address": "Harmoniehof 5-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000658712"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119956",
+   "addresses": [
+    "Harmoniehof 1",
+    "Harmoniehof 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 1",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000658707"
+    },
+    {
+     "address": "Harmoniehof 2",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000658708"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000610766"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

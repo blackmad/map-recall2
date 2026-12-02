@@ -1,0 +1,137 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115826",
+   "addresses": [
+    "Burgemeester Tellegenstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600026"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065496",
+   "addresses": [
+    "Burgemeester Tellegenstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000600029"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113883",
+   "addresses": [
+    "Burgemeester Tellegenstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600032"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067087",
+   "addresses": [
+    "Burgemeester Tellegenstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000600035"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283120,
+     "lngLat": [
+      4.8997579,
+      52.350242
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1171283120,
+     "lngLat": [
+      4.8997579,
+      52.350242
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110143",
+   "addresses": [
+    "Burgemeester Tellegenstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600038"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126661",
+   "addresses": [
+    "Burgemeester Tellegenstraat 41",
+    "Burgemeester Tellegenstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 41",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000600041"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

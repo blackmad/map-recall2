@@ -1,0 +1,439 @@
+{
+ "street": "Jozef Israëlskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080811",
+   "addresses": [
+    "Jozef Israëlskade 362",
+    "Jozef Israëlskade 363",
+    "Jozef Israëlskade 364",
+    "Jozef Israëlskade 365"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 362",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695873"
+    },
+    {
+     "address": "Jozef Israëlskade 364",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695875"
+    },
+    {
+     "address": "Jozef Israëlskade 365",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000695876"
+    },
+    {
+     "address": "Jozef Israëlskade 363",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695874"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107628",
+   "addresses": [
+    "Jozef Israëlskade 366",
+    "Jozef Israëlskade 367",
+    "Jozef Israëlskade 368",
+    "Jozef Israëlskade 369"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 366",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000695877"
+    },
+    {
+     "address": "Jozef Israëlskade 367",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000695878"
+    },
+    {
+     "address": "Jozef Israëlskade 368",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000695879"
+    },
+    {
+     "address": "Jozef Israëlskade 369",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000695880"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083134",
+   "addresses": [
+    "Jozef Israëlskade 370",
+    "Jozef Israëlskade 371",
+    "Jozef Israëlskade 372",
+    "Jozef Israëlskade 373"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 370",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695881"
+    },
+    {
+     "address": "Jozef Israëlskade 371",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695882"
+    },
+    {
+     "address": "Jozef Israëlskade 372",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695883"
+    },
+    {
+     "address": "Jozef Israëlskade 373",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000695884"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087734",
+   "addresses": [
+    "Jozef Israëlskade 374",
+    "Jozef Israëlskade 375"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 374",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000695885"
+    },
+    {
+     "address": "Jozef Israëlskade 375",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000695886"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077594",
+   "addresses": [
+    "Jozef Israëlskade 376",
+    "Jozef Israëlskade 377",
+    "Jozef Israëlskade 378",
+    "Jozef Israëlskade 379"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 376",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695887"
+    },
+    {
+     "address": "Jozef Israëlskade 377",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695888"
+    },
+    {
+     "address": "Jozef Israëlskade 379",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695890"
+    },
+    {
+     "address": "Jozef Israëlskade 378",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000695889"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062316",
+   "addresses": [
+    "Jozef Israëlskade 380",
+    "Jozef Israëlskade 381",
+    "Jozef Israëlskade 382",
+    "Jozef Israëlskade 383"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 383",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000695894"
+    },
+    {
+     "address": "Jozef Israëlskade 382",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695893"
+    },
+    {
+     "address": "Jozef Israëlskade 381",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695892"
+    },
+    {
+     "address": "Jozef Israëlskade 380",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695891"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137130",
+   "addresses": [
+    "Jozef Israëlskade 384",
+    "Jozef Israëlskade 385",
+    "Jozef Israëlskade 386",
+    "Jozef Israëlskade 387"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 384",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000695895"
+    },
+    {
+     "address": "Jozef Israëlskade 387",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000695898"
+    },
+    {
+     "address": "Jozef Israëlskade 385",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000695896"
+    },
+    {
+     "address": "Jozef Israëlskade 386",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000695897"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070355",
+   "addresses": [
+    "Jozef Israëlskade 388",
+    "Jozef Israëlskade 389",
+    "Jozef Israëlskade 390",
+    "Jozef Israëlskade 391"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 388",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000695899"
+    },
+    {
+     "address": "Jozef Israëlskade 390",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000695901"
+    },
+    {
+     "address": "Jozef Israëlskade 389",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695900"
+    },
+    {
+     "address": "Jozef Israëlskade 391",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695902"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091392",
+   "addresses": [
+    "Jozef Israëlskade 392",
+    "Jozef Israëlskade 393",
+    "Jozef Israëlskade 394",
+    "Jozef Israëlskade 395"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 393",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695904"
+    },
+    {
+     "address": "Jozef Israëlskade 394",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695905"
+    },
+    {
+     "address": "Jozef Israëlskade 395",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000695906"
+    },
+    {
+     "address": "Jozef Israëlskade 392",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000695903"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155157",
+   "addresses": [
+    "Jozef Israëlskade 396",
+    "Jozef Israëlskade 397",
+    "Jozef Israëlskade 398",
+    "Jozef Israëlskade 399"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 396",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000695907"
+    },
+    {
+     "address": "Jozef Israëlskade 397",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695908"
+    },
+    {
+     "address": "Jozef Israëlskade 399",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695910"
+    },
+    {
+     "address": "Jozef Israëlskade 398",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695909"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148597",
+   "addresses": [
+    "Jozef Israëlskade 400",
+    "Jozef Israëlskade 401",
+    "Jozef Israëlskade 402",
+    "Jozef Israëlskade 403"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 400",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695911"
+    },
+    {
+     "address": "Jozef Israëlskade 401",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695912"
+    },
+    {
+     "address": "Jozef Israëlskade 402",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695913"
+    },
+    {
+     "address": "Jozef Israëlskade 403",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000695914"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095792",
+   "addresses": [
+    "Jozef Israëlskade 404",
+    "Jozef Israëlskade 405",
+    "Jozef Israëlskade 406",
+    "Jozef Israëlskade 407"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 404",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000695915"
+    },
+    {
+     "address": "Jozef Israëlskade 405",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000695916"
+    },
+    {
+     "address": "Jozef Israëlskade 407",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000695918"
+    },
+    {
+     "address": "Jozef Israëlskade 406",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000695917"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

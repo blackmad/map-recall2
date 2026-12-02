@@ -1,0 +1,286 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012109755",
+   "addresses": [
+    "Lutmastraat 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 215",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000943729"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12873592362,
+     "lngLat": [
+      4.9056917,
+      52.3519962
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162308",
+   "addresses": [
+    "Lutmastraat 217"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 217-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000730837"
+    },
+    {
+     "address": "Lutmastraat 217-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012574926"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166566",
+   "addresses": [
+    "Lutmastraat 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 219",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000730843"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236174",
+   "addresses": [
+    "Lutmastraat 221"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 221",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730848"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160330",
+   "addresses": [
+    "Lutmastraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 223",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000730850"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158322",
+   "addresses": [
+    "Lutmastraat 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 225",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730852"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163187",
+   "addresses": [
+    "Lutmastraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 227",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000730854"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166974",
+   "addresses": [
+    "Lutmastraat 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 229",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000730856"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157912",
+   "addresses": [
+    "Lutmastraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 231",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730858"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161101",
+   "addresses": [
+    "Lutmastraat 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 233",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730860"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153330",
+   "addresses": [
+    "Lutmastraat 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 235",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000730863"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156818",
+   "addresses": [
+    "Lutmastraat 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 237",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000730866"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158784",
+   "addresses": [
+    "Lutmastraat 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 239",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010010953679"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236362",
+   "addresses": [
+    "Lutmastraat 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 241",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000730871"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157882",
+   "addresses": [
+    "Lutmastraat 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 243",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000730873"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153159",
+   "addresses": [
+    "Lutmastraat 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 245",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000730875"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

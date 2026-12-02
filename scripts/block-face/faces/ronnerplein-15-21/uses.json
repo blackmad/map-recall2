@@ -1,0 +1,126 @@
+{
+ "street": "Henriëtte Ronnerplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089011",
+   "addresses": [
+    "Henriëtte Ronnerplein 15",
+    "Henriëtte Ronnerplein 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 15-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663727"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 17-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663732"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146458",
+   "addresses": [
+    "Henriëtte Ronnerplein 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 19-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000663737"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271236,
+     "lngLat": [
+      4.9011324,
+      52.3493694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "way",
+     "id": 1171271236,
+     "lngLat": [
+      4.9011324,
+      52.3493694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012096090",
+   "addresses": [
+    "Henriëtte Ronnerplein 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 21-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000663742"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271236,
+     "lngLat": [
+      4.9011324,
+      52.3493694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "way",
+     "id": 1171271236,
+     "lngLat": [
+      4.9011324,
+      52.3493694
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    }
+   ]
+  }
+ ]
+}

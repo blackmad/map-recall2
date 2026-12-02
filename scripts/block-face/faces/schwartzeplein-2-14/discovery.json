@@ -1,0 +1,1094 @@
+{
+ "street": "Thérèse Schwartzeplein",
+ "seed": "0363100012144871",
+ "members": [
+  "0363100012081844",
+  "0363100012110936",
+  "0363100012145731",
+  "0363100012084109",
+  "0363100012064439",
+  "0363100012100263",
+  "0363100012144871"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012081844 (face continues: 112082)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061585",
+   "reason": "frontage 76.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012066772",
+   "reason": "frontage 36.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012068663",
+   "reason": "frontage 39.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012069523",
+   "reason": "frontage 48.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012070139",
+   "reason": "frontage 39.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012071313",
+   "reason": "frontage 77.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012072859",
+   "reason": "frontage 77.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012073376",
+   "reason": "frontage 43.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012074298",
+   "reason": "frontage 39.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012074434",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012075728"
+  },
+  {
+   "pandId": "0363100012075728",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012141111"
+  },
+  {
+   "pandId": "0363100012076311",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012113009"
+  },
+  {
+   "pandId": "0363100012076842",
+   "reason": "frontage 60.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012079762",
+   "reason": "frontage 82.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012083116",
+   "reason": "frontage 58.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012083486",
+   "reason": "frontage 39.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012085521",
+   "reason": "frontage 41.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012085670",
+   "reason": "frontage 40.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012087922",
+   "reason": "frontage 42.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012089753",
+   "reason": "frontage 79.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012092850",
+   "reason": "frontage 31.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012095887",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012095943",
+   "reason": "frontage 80.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012095993",
+   "reason": "frontage 52.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012061932",
+   "reason": "frontage 65.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012062600",
+   "reason": "frontage 76.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012065985",
+   "reason": "frontage 67.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012066492",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012067169",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012067377",
+   "reason": "frontage 86.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012069911",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012071197",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012073614",
+   "reason": "frontage 88.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012073677",
+   "reason": "frontage 107.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012074117",
+   "reason": "frontage 83.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012074695",
+   "reason": "frontage 96.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012076711",
+   "reason": "frontage 84.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012080803",
+   "reason": "frontage 97.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012082357",
+   "reason": "frontage 102.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012082524",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012083256",
+   "reason": "frontage 96.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012085657",
+   "reason": "frontage 81.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012088427",
+   "reason": "frontage 65.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012092069",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012096318",
+   "reason": "frontage 96.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012096501",
+   "reason": "frontage 44.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012096566",
+   "reason": "frontage 72.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012097939",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012098946",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012098987",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012100764"
+  },
+  {
+   "pandId": "0363100012099820",
+   "reason": "frontage 54.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012100764",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012112082"
+  },
+  {
+   "pandId": "0363100012101173",
+   "reason": "frontage 36.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012102466",
+   "reason": "frontage 71.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012107664",
+   "reason": "frontage 79.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012109132",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012133274"
+  },
+  {
+   "pandId": "0363100012110517",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012109132"
+  },
+  {
+   "pandId": "0363100012113009",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012097939"
+  },
+  {
+   "pandId": "0363100012114046",
+   "reason": "frontage 40.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012119431",
+   "reason": "frontage 66.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012119622",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012119870",
+   "reason": "frontage 79.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012120054",
+   "reason": "frontage 54.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012126562",
+   "reason": "frontage 81.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012127647",
+   "reason": "frontage 51.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012096927",
+   "reason": "frontage 94.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012097400",
+   "reason": "frontage 92.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012101590",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012101666",
+   "reason": "frontage 67.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012103112",
+   "reason": "frontage 95.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012103206",
+   "reason": "frontage 80.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012104120",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012104971",
+   "reason": "frontage 94.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012105126",
+   "reason": "frontage 100.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012106099",
+   "reason": "frontage 110.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012110050",
+   "reason": "frontage 73.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012110729",
+   "reason": "frontage 67.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012111283",
+   "reason": "frontage 92.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012111561",
+   "reason": "frontage 79.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012113049",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012113404",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012114589",
+   "reason": "frontage 37.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012117292",
+   "reason": "frontage 96.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012121168",
+   "reason": "frontage 79.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012123083",
+   "reason": "frontage 68.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012123364",
+   "reason": "frontage 74.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012127642",
+   "reason": "frontage 86.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012128585",
+   "reason": "frontage 61.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012128936",
+   "reason": "frontage 30.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012130799",
+   "reason": "frontage 66.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012131195",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012098946"
+  },
+  {
+   "pandId": "0363100012132776",
+   "reason": "frontage 54.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012133722",
+   "reason": "frontage 36.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012133789",
+   "reason": "frontage 76.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012137541",
+   "reason": "frontage 84.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012137729",
+   "reason": "frontage 38.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012139013",
+   "reason": "frontage 36.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012142407",
+   "reason": "frontage 79.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012142467",
+   "reason": "frontage 32.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012142785",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012145939",
+   "reason": "frontage 53.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012148459",
+   "reason": "frontage 82.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012149717",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012112082"
+  },
+  {
+   "pandId": "0363100012150425",
+   "reason": "frontage 35.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012150487",
+   "reason": "frontage 47.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012150875",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012131195"
+  },
+  {
+   "pandId": "0363100012154663",
+   "reason": "frontage 35.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188921",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012098946"
+  },
+  {
+   "pandId": "0363100012188922",
+   "reason": "frontage 30.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188924",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012118266"
+  },
+  {
+   "pandId": "0363100012188927",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188928",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188929",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012127681",
+   "reason": "frontage 104.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012128826",
+   "reason": "frontage 96.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012129230",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012132514",
+   "reason": "frontage 67.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012133504",
+   "reason": "frontage 91.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012136582",
+   "reason": "frontage 71.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012138629",
+   "reason": "frontage 67.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012139912",
+   "reason": "frontage 100.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012143113",
+   "reason": "frontage 73.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012144275",
+   "reason": "frontage 109.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012144433",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012144582",
+   "reason": "frontage 65.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012145985",
+   "reason": "frontage 71.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012150770",
+   "reason": "frontage 65.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012151453",
+   "reason": "frontage 100.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012154739",
+   "reason": "frontage 69.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188930",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188931",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012098946"
+  },
+  {
+   "pandId": "0363100012188945",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012188987",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012198451",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012133396"
+  },
+  {
+   "pandId": "0363100012198452",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012120422"
+  },
+  {
+   "pandId": "0363100012198453",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012120422"
+  },
+  {
+   "pandId": "0363100012201648",
+   "reason": "frontage 31.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012217529",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193601",
+   "reason": "frontage 87.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193602",
+   "reason": "frontage 87.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193603",
+   "reason": "frontage 99.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193604",
+   "reason": "frontage 97.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193605",
+   "reason": "frontage 89.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193608",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193609",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193610",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193611",
+   "reason": "frontage 105.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193612",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193613",
+   "reason": "frontage 104.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193614",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193615",
+   "reason": "frontage 102.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193616",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193617",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193618",
+   "reason": "frontage 90.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193619",
+   "reason": "frontage 93.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193620",
+   "reason": "frontage 91.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193621",
+   "reason": "frontage 93.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193623",
+   "reason": "frontage 96.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193624",
+   "reason": "frontage 98.4 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193625",
+   "reason": "frontage 87.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193626",
+   "reason": "frontage 87.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193627",
+   "reason": "frontage 87.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193628",
+   "reason": "frontage 85.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193629",
+   "reason": "frontage 87.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193630",
+   "reason": "frontage 85.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193631",
+   "reason": "frontage 86.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193632",
+   "reason": "frontage 84.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193633",
+   "reason": "frontage 86.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193634",
+   "reason": "frontage 84.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193635",
+   "reason": "frontage 85.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193636",
+   "reason": "frontage 85.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193637",
+   "reason": "frontage 92.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193638",
+   "reason": "frontage 92.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193639",
+   "reason": "frontage 78.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193640",
+   "reason": "frontage 86.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193641",
+   "reason": "frontage 84.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193642",
+   "reason": "frontage 78.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193643",
+   "reason": "frontage 86.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012193644",
+   "reason": "frontage 84.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221252",
+   "reason": "frontage 51.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221253",
+   "reason": "frontage 53.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221255",
+   "reason": "frontage 46.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221256",
+   "reason": "frontage 71.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221257",
+   "reason": "frontage 43.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221258",
+   "reason": "frontage 43.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221260",
+   "reason": "frontage 40.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221261",
+   "reason": "frontage 38.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221263",
+   "reason": "frontage 44.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221264",
+   "reason": "frontage 47.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221265",
+   "reason": "frontage 48.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221276",
+   "reason": "frontage 62.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221277",
+   "reason": "frontage 71.0 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012221278",
+   "reason": "frontage 64.5 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227885",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227886",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227887",
+   "reason": "frontage 34.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227888",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227889",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227890",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227891",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227892",
+   "reason": "no frontage on Thérèse Schwartzeplein: No footprint edge faces Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227893",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012144871"
+  },
+  {
+   "pandId": "0363100012227894",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012144871"
+  },
+  {
+   "pandId": "0363100012227895",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012144871"
+  },
+  {
+   "pandId": "0363100012227896",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012144871"
+  },
+  {
+   "pandId": "0363100012227897",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012100263"
+  },
+  {
+   "pandId": "0363100012227898",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012064439"
+  },
+  {
+   "pandId": "0363100012227899",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012100263"
+  },
+  {
+   "pandId": "0363100012227900",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012064439"
+  },
+  {
+   "pandId": "0363100012227902",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012084109"
+  },
+  {
+   "pandId": "0363100012227903",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012145731"
+  },
+  {
+   "pandId": "0363100012227904",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012084109"
+  },
+  {
+   "pandId": "0363100012227971",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012110936"
+  },
+  {
+   "pandId": "0363100012227972",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012145731"
+  },
+  {
+   "pandId": "0363100012227973",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012081844"
+  },
+  {
+   "pandId": "0363100012227974",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012110936"
+  },
+  {
+   "pandId": "0363100012227975",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012081844"
+  },
+  {
+   "pandId": "0363100012227976",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012081844"
+  },
+  {
+   "pandId": "0363100012227977",
+   "reason": "sightline to Thérèse Schwartzeplein crosses 0363100012081844"
+  },
+  {
+   "pandId": "0363100012227978",
+   "reason": "frontage 35.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227981",
+   "reason": "frontage 77.6 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227982",
+   "reason": "frontage 76.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227983",
+   "reason": "frontage 76.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227984",
+   "reason": "frontage 75.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227985",
+   "reason": "frontage 64.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227986",
+   "reason": "frontage 63.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227987",
+   "reason": "frontage 65.7 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227979",
+   "reason": "frontage 82.1 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227980",
+   "reason": "frontage 80.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227988",
+   "reason": "frontage 64.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227989",
+   "reason": "frontage 74.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227990",
+   "reason": "frontage 76.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227991",
+   "reason": "frontage 52.9 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227992",
+   "reason": "frontage 51.8 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227993",
+   "reason": "frontage 54.3 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012227994",
+   "reason": "frontage 53.2 m from Thérèse Schwartzeplein"
+  },
+  {
+   "pandId": "0363100012063697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091419",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111500",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120422",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133396",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150597",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153885",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012081844",
+   "alongM": -38.98,
+   "widthM": 7.57,
+   "eavesM": 10.13,
+   "roofMaxM": 15.3,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110936",
+   "alongM": -32,
+   "widthM": 6.4,
+   "eavesM": 10.17,
+   "roofMaxM": 15.33,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145731",
+   "alongM": -25.6,
+   "widthM": 6.4,
+   "eavesM": 10.14,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012084109",
+   "alongM": -19.2,
+   "widthM": 6.4,
+   "eavesM": 10.11,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064439",
+   "alongM": -12.8,
+   "widthM": 6.4,
+   "eavesM": 10.1,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100263",
+   "alongM": -6.4,
+   "widthM": 6.4,
+   "eavesM": 10.01,
+   "roofMaxM": 15.16,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144871",
+   "alongM": 0,
+   "widthM": 6.4,
+   "eavesM": 10,
+   "roofMaxM": 15.15,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  }
+ ]
+}

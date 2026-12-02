@@ -1,0 +1,390 @@
+{
+ "street": "David Blesstraat",
+ "seed": "0363100012080724",
+ "members": [
+  "0363100012080724",
+  "0363100012092741",
+  "0363100012129655"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012080724 (face continues: 080543)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012129655 (face continues: 071443)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062041",
+   "reason": "frontage 80.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012066366",
+   "reason": "frontage 44.7 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012067987",
+   "reason": "frontage 31.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012068069",
+   "reason": "frontage 80.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "frontage 101.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "frontage 33.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012070281",
+   "reason": "frontage 82.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "frontage 83.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012074537",
+   "reason": "frontage 47.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "frontage 65.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012077305",
+   "reason": "frontage 37.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012077907",
+   "reason": "frontage 80.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012078300",
+   "reason": "frontage 54.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "frontage 122.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012081429",
+   "reason": "frontage 39.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012081805",
+   "reason": "frontage 41.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "sightline to David Blesstraat crosses 0363100012080543"
+  },
+  {
+   "pandId": "0363100012083955",
+   "reason": "frontage 61.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012084696",
+   "reason": "frontage 86.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 70.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012085163",
+   "reason": "frontage 70.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "no frontage on David Blesstraat: No footprint edge faces David Blesstraat"
+  },
+  {
+   "pandId": "0363100012090717",
+   "reason": "frontage 39.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012094389",
+   "reason": "frontage 67.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012096090",
+   "reason": "sightline to David Blesstraat crosses 0363100012146458"
+  },
+  {
+   "pandId": "0363100012096536",
+   "reason": "frontage 43.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "no frontage on David Blesstraat: No footprint edge faces David Blesstraat"
+  },
+  {
+   "pandId": "0363100012099880",
+   "reason": "frontage 46.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 74.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012106110",
+   "reason": "frontage 40.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012107785",
+   "reason": "frontage 39.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "frontage 46.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012113058",
+   "reason": "frontage 57.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012113494",
+   "reason": "frontage 39.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012113853",
+   "reason": "frontage 36.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012116633",
+   "reason": "sightline to David Blesstraat crosses 0363100012069756"
+  },
+  {
+   "pandId": "0363100012120207",
+   "reason": "sightline to David Blesstraat crosses 0363100012064702"
+  },
+  {
+   "pandId": "0363100012121510",
+   "reason": "frontage 36.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012125816",
+   "reason": "frontage 64.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012127997",
+   "reason": "frontage 53.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012128121",
+   "reason": "frontage 39.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012128287",
+   "reason": "frontage 34.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012128933",
+   "reason": "frontage 61.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012129935",
+   "reason": "frontage 93.2 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012131962",
+   "reason": "sightline to David Blesstraat crosses 0363100012071443"
+  },
+  {
+   "pandId": "0363100012136007",
+   "reason": "frontage 39.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012138177",
+   "reason": "sightline to David Blesstraat crosses 0363100012092529"
+  },
+  {
+   "pandId": "0363100012138964",
+   "reason": "frontage 54.7 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "frontage 90.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012140973",
+   "reason": "frontage 94.5 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 64.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012141719",
+   "reason": "frontage 32.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012141851",
+   "reason": "frontage 45.1 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012142626",
+   "reason": "frontage 108.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012143607",
+   "reason": "frontage 66.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012146458",
+   "reason": "no frontage on David Blesstraat: No footprint edge faces David Blesstraat"
+  },
+  {
+   "pandId": "0363100012147294",
+   "reason": "frontage 58.7 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012148358",
+   "reason": "frontage 59.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012149049",
+   "reason": "frontage 57.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012149314",
+   "reason": "frontage 36.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012150755",
+   "reason": "sightline to David Blesstraat crosses 0363100012089011"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "frontage 59.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012154784",
+   "reason": "no frontage on David Blesstraat: No footprint edge faces David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "frontage 96.8 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "frontage 107.9 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "frontage 94.7 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194549",
+   "reason": "frontage 73.5 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194550",
+   "reason": "frontage 73.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "frontage 110.0 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 112.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 112.6 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 86.4 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 83.3 m from David Blesstraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "no frontage on David Blesstraat: No footprint edge faces David Blesstraat"
+  },
+  {
+   "pandId": "0363100012069756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089011",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104489",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135352",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012080724",
+   "alongM": 0,
+   "widthM": 2.37,
+   "eavesM": 11.82,
+   "roofMaxM": 16.13,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012092741",
+   "alongM": 4.7,
+   "widthM": 7.04,
+   "eavesM": 11.82,
+   "roofMaxM": 16.09,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012129655",
+   "alongM": 9.38,
+   "widthM": 2.31,
+   "eavesM": 11.85,
+   "roofMaxM": 16.1,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "street": "Diamantstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012070633",
+   "addresses": [
+    "Diamantstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000622087"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158048",
+   "addresses": [
+    "Diamantstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000622089"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165576",
+   "addresses": [
+    "Diamantstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000622091"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157202",
+   "addresses": [
+    "Diamantstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000622093"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158137",
+   "addresses": [
+    "Diamantstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000622095"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163060",
+   "addresses": [
+    "Diamantstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000622097"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158467",
+   "addresses": [
+    "Diamantstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000622099"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236478",
+   "addresses": [
+    "Diamantstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000622101"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12873700939,
+     "lngLat": [
+      4.9056276,
+      52.3520979
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  }
+ ]
+}

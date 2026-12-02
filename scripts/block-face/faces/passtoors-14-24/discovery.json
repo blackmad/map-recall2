@@ -1,0 +1,1085 @@
+{
+ "street": "Willem Passtoorsstraat",
+ "seed": "0363100012133504",
+ "members": [
+  "0363100012142407",
+  "0363100012079762",
+  "0363100012148459",
+  "0363100012074117",
+  "0363100012073614",
+  "0363100012133504"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012095943 21.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012082524 21.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064439",
+   "reason": "frontage 103.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012066772",
+   "reason": "frontage 97.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012068175",
+   "reason": "frontage 46.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012073944",
+   "reason": "frontage 47.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012074298",
+   "reason": "frontage 84.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012074434",
+   "reason": "frontage 66.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012075728",
+   "reason": "frontage 72.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012076311",
+   "reason": "frontage 65.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012076842",
+   "reason": "frontage 33.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012083047",
+   "reason": "frontage 47.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012083116",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012102466"
+  },
+  {
+   "pandId": "0363100012083486",
+   "reason": "frontage 78.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012084109",
+   "reason": "frontage 110.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012085521",
+   "reason": "frontage 52.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012086900",
+   "reason": "frontage 47.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012092850",
+   "reason": "frontage 58.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012062600",
+   "reason": "frontage 58.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012065985",
+   "reason": "frontage 90.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012067169",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012082524"
+  },
+  {
+   "pandId": "0363100012069253",
+   "reason": "frontage 73.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012069911",
+   "reason": "frontage 39.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012071197",
+   "reason": "frontage 33.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012073677",
+   "reason": "frontage 45.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012074427",
+   "reason": "frontage 72.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012076711",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012133504"
+  },
+  {
+   "pandId": "0363100012077964",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012115643"
+  },
+  {
+   "pandId": "0363100012078844",
+   "reason": "frontage 83.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012080162",
+   "reason": "frontage 73.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012081284",
+   "reason": "frontage 47.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012082357",
+   "reason": "frontage 58.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012084417",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012085023",
+   "reason": "frontage 32.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012085657",
+   "reason": "frontage 46.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012087259",
+   "reason": "frontage 72.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012090605",
+   "reason": "frontage 91.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012092069",
+   "reason": "frontage 58.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012092460",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012096501",
+   "reason": "frontage 71.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012096566",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012142407"
+  },
+  {
+   "pandId": "0363100012097939",
+   "reason": "frontage 84.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012100263",
+   "reason": "frontage 97.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012102429",
+   "reason": "frontage 32.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012102466",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012126562"
+  },
+  {
+   "pandId": "0363100012103304",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012113009",
+   "reason": "frontage 71.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012114046",
+   "reason": "frontage 44.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012119431",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012096566"
+  },
+  {
+   "pandId": "0363100012119622",
+   "reason": "frontage 78.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012093626",
+   "reason": "frontage 32.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012096227",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012096108"
+  },
+  {
+   "pandId": "0363100012096927",
+   "reason": "frontage 84.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012097222",
+   "reason": "frontage 72.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012099352",
+   "reason": "frontage 60.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012099367",
+   "reason": "frontage 47.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012099818",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012101590",
+   "reason": "frontage 46.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012102210",
+   "reason": "frontage 43.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012103112",
+   "reason": "frontage 77.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012103498",
+   "reason": "frontage 47.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012104049",
+   "reason": "frontage 50.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012104120",
+   "reason": "frontage 39.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012105126",
+   "reason": "frontage 65.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012106093",
+   "reason": "frontage 40.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012106099",
+   "reason": "frontage 39.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012106821",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012107227",
+   "reason": "frontage 72.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012111561",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012076711"
+  },
+  {
+   "pandId": "0363100012113404",
+   "reason": "frontage 65.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012114358",
+   "reason": "frontage 85.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012114589",
+   "reason": "frontage 90.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012115643",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012115983",
+   "reason": "frontage 57.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012117292",
+   "reason": "frontage 90.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012120320",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012113835"
+  },
+  {
+   "pandId": "0363100012121258",
+   "reason": "frontage 39.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012121311",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012113835"
+  },
+  {
+   "pandId": "0363100012123083",
+   "reason": "frontage 84.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012126516",
+   "reason": "frontage 47.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012126935",
+   "reason": "frontage 40.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012130799",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012095943"
+  },
+  {
+   "pandId": "0363100012132776",
+   "reason": "frontage 39.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012133396",
+   "reason": "frontage 81.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012133722",
+   "reason": "frontage 103.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012141111",
+   "reason": "frontage 79.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012144871",
+   "reason": "frontage 90.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012145939",
+   "reason": "frontage 31.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012150425",
+   "reason": "frontage 58.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012150487",
+   "reason": "frontage 46.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012151911",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012091184"
+  },
+  {
+   "pandId": "0363100012143104",
+   "reason": "frontage 88.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012123364",
+   "reason": "frontage 65.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012125139",
+   "reason": "frontage 72.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012127681",
+   "reason": "frontage 52.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012129230",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012067169"
+  },
+  {
+   "pandId": "0363100012129288",
+   "reason": "frontage 47.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012132514",
+   "reason": "frontage 97.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012135158",
+   "reason": "frontage 45.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012136498",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012138408",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012136498"
+  },
+  {
+   "pandId": "0363100012139912",
+   "reason": "frontage 71.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012143113",
+   "reason": "frontage 33.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012143974",
+   "reason": "frontage 58.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012144433",
+   "reason": "frontage 52.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012145985",
+   "reason": "frontage 71.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012147878",
+   "reason": "frontage 72.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012149960",
+   "reason": "frontage 33.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012150342",
+   "reason": "frontage 72.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012150652",
+   "reason": "frontage 89.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012151292",
+   "reason": "frontage 87.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012154739",
+   "reason": "frontage 78.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193601",
+   "reason": "frontage 78.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193602",
+   "reason": "frontage 76.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193603",
+   "reason": "frontage 50.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193604",
+   "reason": "frontage 50.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193605",
+   "reason": "frontage 77.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193606",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012093606"
+  },
+  {
+   "pandId": "0363100012193607",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012093606"
+  },
+  {
+   "pandId": "0363100012193608",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012113049"
+  },
+  {
+   "pandId": "0363100012193609",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012113049"
+  },
+  {
+   "pandId": "0363100012193610",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012066492"
+  },
+  {
+   "pandId": "0363100012193611",
+   "reason": "frontage 38.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193612",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012066492"
+  },
+  {
+   "pandId": "0363100012193613",
+   "reason": "frontage 39.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193614",
+   "reason": "frontage 38.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193615",
+   "reason": "frontage 39.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193616",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012144275"
+  },
+  {
+   "pandId": "0363100012193617",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012144275"
+  },
+  {
+   "pandId": "0363100012193618",
+   "reason": "frontage 76.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193619",
+   "reason": "frontage 65.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193620",
+   "reason": "frontage 65.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193621",
+   "reason": "frontage 63.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193623",
+   "reason": "frontage 52.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193624",
+   "reason": "frontage 52.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193627",
+   "reason": "frontage 90.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193628",
+   "reason": "frontage 90.8 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193629",
+   "reason": "frontage 89.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012193630",
+   "reason": "frontage 89.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194285",
+   "reason": "frontage 46.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194302",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194303",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194408",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194409",
+   "reason": "no frontage on Willem Passtoorsstraat: No footprint edge faces Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194413",
+   "reason": "frontage 52.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194414",
+   "reason": "frontage 51.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194415",
+   "reason": "frontage 47.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194419",
+   "reason": "frontage 56.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012194420",
+   "reason": "frontage 55.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012205008",
+   "reason": "frontage 86.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012208904",
+   "reason": "frontage 86.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216076",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216077",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216078",
+   "reason": "frontage 34.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216079",
+   "reason": "frontage 36.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216080",
+   "reason": "frontage 34.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216081",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216082",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216083",
+   "reason": "frontage 40.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216084",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216085",
+   "reason": "frontage 40.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216086",
+   "reason": "frontage 31.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216087",
+   "reason": "frontage 31.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216088",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216089",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216090",
+   "reason": "frontage 36.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216091",
+   "reason": "frontage 36.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216092",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216093",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216094",
+   "reason": "frontage 36.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216105",
+   "reason": "frontage 40.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216106",
+   "reason": "frontage 40.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216108",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216109",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216110",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216111",
+   "reason": "frontage 34.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216112",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216113",
+   "reason": "frontage 34.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216114",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216115",
+   "reason": "frontage 34.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216116",
+   "reason": "frontage 31.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216117",
+   "reason": "frontage 31.0 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216118",
+   "reason": "frontage 36.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216119",
+   "reason": "frontage 34.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216120",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216121",
+   "reason": "frontage 34.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216122",
+   "reason": "frontage 36.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216123",
+   "reason": "frontage 34.6 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216124",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221252",
+   "reason": "frontage 44.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221253",
+   "reason": "frontage 42.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221256",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012107664"
+  },
+  {
+   "pandId": "0363100012221260",
+   "reason": "frontage 56.2 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221261",
+   "reason": "frontage 58.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221276",
+   "reason": "frontage 34.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012221277",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012107664"
+  },
+  {
+   "pandId": "0363100012221278",
+   "reason": "frontage 31.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227885",
+   "reason": "frontage 63.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227886",
+   "reason": "frontage 63.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227887",
+   "reason": "frontage 78.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227888",
+   "reason": "frontage 78.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227889",
+   "reason": "frontage 76.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227890",
+   "reason": "frontage 76.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227891",
+   "reason": "frontage 65.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227892",
+   "reason": "frontage 65.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227893",
+   "reason": "frontage 89.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227894",
+   "reason": "frontage 90.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227895",
+   "reason": "frontage 89.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227896",
+   "reason": "frontage 90.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227897",
+   "reason": "frontage 102.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227898",
+   "reason": "frontage 103.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227899",
+   "reason": "frontage 102.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227900",
+   "reason": "frontage 103.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216095",
+   "reason": "frontage 34.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216096",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216097",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216098",
+   "reason": "frontage 36.4 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216099",
+   "reason": "frontage 34.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216102",
+   "reason": "frontage 36.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012216104",
+   "reason": "frontage 34.3 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227981",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012074117"
+  },
+  {
+   "pandId": "0363100012227982",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012074117"
+  },
+  {
+   "pandId": "0363100012227983",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012148459"
+  },
+  {
+   "pandId": "0363100012227984",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012148459"
+  },
+  {
+   "pandId": "0363100012227985",
+   "reason": "frontage 39.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227986",
+   "reason": "frontage 39.7 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227987",
+   "reason": "frontage 38.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227988",
+   "reason": "frontage 38.1 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227989",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012079762"
+  },
+  {
+   "pandId": "0363100012227990",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012079762"
+  },
+  {
+   "pandId": "0363100012227991",
+   "reason": "frontage 52.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227992",
+   "reason": "frontage 52.5 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227993",
+   "reason": "frontage 50.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227994",
+   "reason": "frontage 50.9 m from Willem Passtoorsstraat"
+  },
+  {
+   "pandId": "0363100012227979",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012073614"
+  },
+  {
+   "pandId": "0363100012227980",
+   "reason": "sightline to Willem Passtoorsstraat crosses 0363100012073614"
+  },
+  {
+   "pandId": "0363100012073570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012062469",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108307",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149741",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137881",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012142407",
+   "alongM": -35.49,
+   "widthM": 6.6,
+   "eavesM": 9.86,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079762",
+   "alongM": -28.16,
+   "widthM": 8.05,
+   "eavesM": 9.8,
+   "roofMaxM": 15.16,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148459",
+   "alongM": -20.94,
+   "widthM": 6.39,
+   "eavesM": 12.29,
+   "roofMaxM": 15.32,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012074117",
+   "alongM": -14.55,
+   "widthM": 6.39,
+   "eavesM": 12.29,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012073614",
+   "alongM": -7.33,
+   "widthM": 8.05,
+   "eavesM": 9.8,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012133504",
+   "alongM": 0,
+   "widthM": 6.61,
+   "eavesM": 9.81,
+   "roofMaxM": 15.54,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

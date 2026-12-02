@@ -1,0 +1,148 @@
+{
+ "street": "Cornelis van der Lindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120252",
+   "addresses": [
+    "Cornelis van der Lindenstraat 1",
+    "Cornelis van der Lindenstraat 3",
+    "Cornelis van der Lindenstraat 5",
+    "Cornelis van der Lindenstraat 7",
+    "Cornelis van der Lindenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000610748"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000610753"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610765"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129603",
+   "addresses": [
+    "Cornelis van der Lindenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000610767"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104087",
+   "addresses": [
+    "Cornelis van der Lindenstraat 13",
+    "Cornelis van der Lindenstraat 15",
+    "Cornelis van der Lindenstraat 17",
+    "Cornelis van der Lindenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000610772"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000610783"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146435",
+   "addresses": [
+    "Cornelis van der Lindenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000610785"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117648",
+   "addresses": [
+    "Cornelis van der Lindenstraat 23",
+    "Cornelis van der Lindenstraat 25",
+    "Cornelis van der Lindenstraat 27",
+    "Cornelis van der Lindenstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610791"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610799"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063378",
+   "addresses": [
+    "Cornelis van der Lindenstraat 31",
+    "Cornelis van der Lindenstraat 33",
+    "Cornelis van der Lindenstraat 35",
+    "Cornelis van der Lindenstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610800"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610807"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

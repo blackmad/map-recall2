@@ -1,0 +1,374 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128221",
+   "addresses": [
+    "Van Woustraat 179",
+    "Van Woustraat 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 179",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000849210"
+    },
+    {
+     "address": "Van Woustraat 181-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000997901"
+    },
+    {
+     "address": "Van Woustraat 181-5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000997902"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2662199462,
+     "lngLat": [
+      4.9034988,
+      52.3516276
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "179",
+      "addr:postcode": "1074AM",
+      "addr:street": "Van Woustraat",
+      "name": "Roti corner",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012123160",
+   "addresses": [
+    "Van Woustraat 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 183-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000849215"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146002",
+   "addresses": [
+    "Van Woustraat 185",
+    "Van Woustraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 185-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000849219"
+    },
+    {
+     "address": "Van Woustraat 187-H",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000849223"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249628962,
+     "lngLat": [
+      4.9034904,
+      52.3514674
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Phukradung",
+      "note": "Thai",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012104669",
+   "addresses": [
+    "Van Woustraat 189",
+    "Van Woustraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 189-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 192,
+     "bagId": "0363010001977297"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716237,
+     "lngLat": [
+      4.9035721,
+      52.3513038
+     ],
+     "tags": {
+      "name": "Louise",
+      "shop": "florist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    },
+    {
+     "type": "node",
+     "id": 2817854292,
+     "lngLat": [
+      4.9035967,
+      52.3513482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "189-H",
+      "addr:postcode": "1074AM",
+      "addr:street": "Van Woustraat",
+      "amenity": "cafe",
+      "branch": "Van Woustraat",
+      "brand:website": "https://www.joejuice.com",
+      "brand:wikidata": "Q26221514",
+      "contact:facebook": "joeandthejuice",
+      "contact:instagram": "joeandthejuice",
+      "cuisine": "coffee_shop;sandwich;tea",
+      "internet_access": "wlan",
+      "name": "Joe & The Juice",
+      "opening_hours": "Mo-Su 08:00-19:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.joejuice.com/store/847",
+      "website:menu": "https://www.joejuice.com/store/847"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012098576",
+   "addresses": [
+    "Van Woustraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 193-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000849251"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817854636,
+     "lngLat": [
+      4.9036364,
+      52.3512223
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "193-H",
+      "addr:postcode": "1074AN",
+      "addr:street": "Van Woustraat",
+      "alt_name": "Coffeeshop SuperFly",
+      "branch": "Amsterdam",
+      "name": "SuperFly",
+      "old_name": "De Keeper",
+      "opening_hours": "Mo-Su 07:00-01:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://coffeeshopsuperfly.nl/location/amsterdam",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067820",
+   "addresses": [
+    "Van Woustraat 195",
+    "Van Woustraat 197",
+    "Van Woustraat 199",
+    "Van Woustraat 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 195-H",
+     "use": "winkelfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000849255"
+    },
+    {
+     "address": "Van Woustraat 201-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001006469"
+    },
+    {
+     "address": "Van Woustraat 199-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001031095"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716246,
+     "lngLat": [
+      4.9036345,
+      52.3511775
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2011-04-15",
+      "cuisine": "coffee_shop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068158",
+   "addresses": [
+    "Van Woustraat 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 203-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000849286"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120133,
+     "lngLat": [
+      4.9036282,
+      52.3508772
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    },
+    {
+     "type": "way",
+     "id": 1155120133,
+     "lngLat": [
+      4.9036282,
+      52.3508772
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012095787",
+   "addresses": [
+    "Van Woustraat 205",
+    "Van Woustraat 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 205-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000849290"
+    },
+    {
+     "address": "Van Woustraat 207-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000849310"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716234,
+     "lngLat": [
+      4.9037631,
+      52.3508635
+     ],
+     "tags": {
+      "name": "Elektrovisie",
+      "shop": "mobile_phone"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1245716251,
+     "lngLat": [
+      4.9037928,
+      52.3507712
+     ],
+     "tags": {
+      "shop": "electronics"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

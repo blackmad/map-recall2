@@ -1,0 +1,365 @@
+{
+ "street": "David Blesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069756",
+   "addresses": [
+    "David Blesstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000615914"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1169428505,
+     "lngLat": [
+      4.9027678,
+      52.3495807
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "way",
+     "id": 1169428505,
+     "lngLat": [
+      4.9027678,
+      52.3495807
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080891",
+   "addresses": [
+    "David Blesstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000615910"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1169428503,
+     "lngLat": [
+      4.9026054,
+      52.3495569
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1169428503,
+     "lngLat": [
+      4.9026054,
+      52.3495569
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012093855",
+   "addresses": [
+    "David Blesstraat 22",
+    "David Blesstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615902"
+    },
+    {
+     "address": "David Blesstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000615906"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1169428502,
+     "lngLat": [
+      4.9024306,
+      52.3495331
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1169428502,
+     "lngLat": [
+      4.9024306,
+      52.3495331
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012135352",
+   "addresses": [
+    "David Blesstraat 18",
+    "David Blesstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615898"
+    },
+    {
+     "address": "David Blesstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000615894"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1169428501,
+     "lngLat": [
+      4.9022659,
+      52.3495087
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1169428501,
+     "lngLat": [
+      4.9022659,
+      52.3495087
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012095971",
+   "addresses": [
+    "David Blesstraat 14",
+    "David Blesstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615886"
+    },
+    {
+     "address": "David Blesstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000615890"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113557",
+   "addresses": [
+    "David Blesstraat 10",
+    "David Blesstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615875"
+    },
+    {
+     "address": "David Blesstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000615882"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271257,
+     "lngLat": [
+      4.9019147,
+      52.3494837
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1171271257,
+     "lngLat": [
+      4.9019147,
+      52.3494837
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012104489",
+   "addresses": [
+    "David Blesstraat 6",
+    "David Blesstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000615859"
+    },
+    {
+     "address": "David Blesstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615866"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271258,
+     "lngLat": [
+      4.9016001,
+      52.3494312
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1171271258,
+     "lngLat": [
+      4.9016001,
+      52.3494312
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012135111",
+   "addresses": [
+    "David Blesstraat 2",
+    "David Blesstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "David Blesstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000615843"
+    },
+    {
+     "address": "David Blesstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000615852"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

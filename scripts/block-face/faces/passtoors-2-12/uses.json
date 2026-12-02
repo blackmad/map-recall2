@@ -1,0 +1,105 @@
+{
+ "street": "Willem Passtoorsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082524",
+   "addresses": [
+    "Willem Passtoorsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000872432"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144275",
+   "addresses": [
+    "Willem Passtoorsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000872428"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066492",
+   "addresses": [
+    "Willem Passtoorsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000872424"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113049",
+   "addresses": [
+    "Willem Passtoorsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000872420"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093606",
+   "addresses": [
+    "Willem Passtoorsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000872416"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113835",
+   "addresses": [
+    "Willem Passtoorsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000872412"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

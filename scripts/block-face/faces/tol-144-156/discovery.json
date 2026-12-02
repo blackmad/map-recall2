@@ -1,0 +1,611 @@
+{
+ "street": "Tolstraat",
+ "seed": "0363100012158927",
+ "members": [
+  "0363100012096704",
+  "0363100012158551",
+  "0363100012159472",
+  "0363100012166439",
+  "0363100012154128",
+  "0363100012158927"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012155412 22.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012235919 20.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066262",
+   "reason": "frontage 129.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 92.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012070633",
+   "reason": "sightline to Tolstraat crosses 0363100012158927"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "sightline to Tolstraat crosses 0363100012165737"
+  },
+  {
+   "pandId": "0363100012075500",
+   "reason": "frontage 93.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012087084",
+   "reason": "frontage 113.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "frontage 93.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012098169",
+   "reason": "frontage 93.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "frontage 58.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012109755",
+   "reason": "frontage 69.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012111045",
+   "reason": "frontage 65.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012115502",
+   "reason": "frontage 95.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012117250",
+   "reason": "frontage 51.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012118900",
+   "reason": "frontage 98.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "frontage 98.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "frontage 93.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "sightline to Tolstraat crosses 0363100012235910"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 81.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "sightline to Tolstraat crosses 0363100012227997"
+  },
+  {
+   "pandId": "0363100012143952",
+   "reason": "frontage 100.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012145583",
+   "reason": "frontage 106.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012147779",
+   "reason": "frontage 94.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "frontage 93.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "sightline to Tolstraat crosses 0363100012071314"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "frontage 52.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012153159",
+   "reason": "frontage 73.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012153330",
+   "reason": "frontage 72.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012153340",
+   "reason": "frontage 88.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "frontage 37.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "frontage 35.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012156509",
+   "reason": "frontage 73.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "sightline to Tolstraat crosses 0363100012143221"
+  },
+  {
+   "pandId": "0363100012156818",
+   "reason": "frontage 70.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 38.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157204",
+   "reason": "frontage 96.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157484",
+   "reason": "frontage 95.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "frontage 38.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157882",
+   "reason": "frontage 73.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012157912",
+   "reason": "frontage 72.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012062438",
+   "reason": "frontage 63.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "sightline to Tolstraat crosses 0363100012070633"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 42.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158241",
+   "reason": "frontage 95.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158322",
+   "reason": "frontage 71.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 52.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "frontage 62.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012158784",
+   "reason": "frontage 72.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012159661",
+   "reason": "frontage 93.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012159976",
+   "reason": "frontage 78.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "frontage 38.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012160330",
+   "reason": "frontage 69.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012160898",
+   "reason": "frontage 61.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012161036",
+   "reason": "frontage 95.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "sightline to Tolstraat crosses 0363100012134264"
+  },
+  {
+   "pandId": "0363100012161101",
+   "reason": "frontage 72.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 47.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 43.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "frontage 38.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 52.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162308",
+   "reason": "frontage 70.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 38.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162361",
+   "reason": "frontage 83.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "frontage 57.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162781",
+   "reason": "frontage 74.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012162800",
+   "reason": "frontage 95.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 47.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012163187",
+   "reason": "frontage 71.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "frontage 42.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012164520",
+   "reason": "frontage 95.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "frontage 47.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 33.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166245",
+   "reason": "frontage 76.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166360",
+   "reason": "frontage 68.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166361",
+   "reason": "frontage 61.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166566",
+   "reason": "frontage 69.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "frontage 32.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012166974",
+   "reason": "frontage 71.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012167009",
+   "reason": "frontage 95.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "frontage 71.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 66.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "frontage 52.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012190087",
+   "reason": "frontage 77.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "frontage 66.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "frontage 65.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012197052",
+   "reason": "frontage 110.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012197053",
+   "reason": "frontage 110.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012197054",
+   "reason": "frontage 110.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012197055",
+   "reason": "frontage 104.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012197366",
+   "reason": "frontage 35.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "sightline to Tolstraat crosses 0363100012236480"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "frontage 61.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206501",
+   "reason": "frontage 122.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206502",
+   "reason": "frontage 122.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206503",
+   "reason": "frontage 120.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206504",
+   "reason": "frontage 120.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206508",
+   "reason": "frontage 117.1 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206509",
+   "reason": "frontage 118.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012206603",
+   "reason": "frontage 118.8 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "sightline to Tolstraat crosses 0363100012200543"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "frontage 48.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "sightline to Tolstraat crosses 0363100012235919"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "sightline to Tolstraat crosses 0363100012167249"
+  },
+  {
+   "pandId": "0363100012236174",
+   "reason": "frontage 71.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236362",
+   "reason": "frontage 72.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236406",
+   "reason": "frontage 96.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "frontage 57.3 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 33.4 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "frontage 67.0 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "frontage 48.6 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "sightline to Tolstraat crosses 0363100012246229"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "frontage 51.9 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012243679",
+   "reason": "frontage 80.7 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012243680",
+   "reason": "frontage 70.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012243681",
+   "reason": "frontage 67.5 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012246190",
+   "reason": "frontage 46.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012246234",
+   "reason": "sightline to Tolstraat crosses 0363100012246229"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "sightline to Tolstraat crosses 0363100012236480"
+  },
+  {
+   "pandId": "0363100100092325",
+   "reason": "frontage 62.2 m from Tolstraat"
+  },
+  {
+   "pandId": "0363100012131061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012218280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246229",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012096704",
+   "alongM": -28.37,
+   "widthM": 8.84,
+   "eavesM": 10.63,
+   "roofMaxM": 10.64,
+   "storeys3dbag": 3,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158551",
+   "alongM": -21.22,
+   "widthM": 5.48,
+   "eavesM": 10.24,
+   "roofMaxM": 12.74,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159472",
+   "alongM": -15.84,
+   "widthM": 5.27,
+   "eavesM": 10.12,
+   "roofMaxM": 12.74,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166439",
+   "alongM": -10.57,
+   "widthM": 5.27,
+   "eavesM": 9.95,
+   "roofMaxM": 12.5,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154128",
+   "alongM": -5.3,
+   "widthM": 5.27,
+   "eavesM": 9.83,
+   "roofMaxM": 12.49,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158927",
+   "alongM": 0,
+   "widthM": 5.33,
+   "eavesM": 9.84,
+   "roofMaxM": 12.45,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  }
+ ]
+}

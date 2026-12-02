@@ -1,0 +1,590 @@
+{
+ "street": "Saffierstraat",
+ "seed": "0363100012128416",
+ "members": [
+  "0363100012104527",
+  "0363100012115140",
+  "0363100012128416"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012127704 43.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012075596",
+   "reason": "frontage 61.1 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012077762",
+   "reason": "frontage 75.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012078640",
+   "reason": "frontage 38.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012096418",
+   "reason": "frontage 39.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012103091",
+   "reason": "frontage 73.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012065574",
+   "reason": "frontage 54.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012066159",
+   "reason": "sightline to Saffierstraat crosses 0363100012104527"
+  },
+  {
+   "pandId": "0363100012069587",
+   "reason": "frontage 44.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012076683",
+   "reason": "no frontage on Saffierstraat: No footprint edge faces Saffierstraat"
+  },
+  {
+   "pandId": "0363100012086225",
+   "reason": "frontage 41.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012087084",
+   "reason": "sightline to Saffierstraat crosses 0363100012127135"
+  },
+  {
+   "pandId": "0363100012089068",
+   "reason": "frontage 48.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012089131",
+   "reason": "frontage 37.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012091423",
+   "reason": "sightline to Saffierstraat crosses 0363100012118057"
+  },
+  {
+   "pandId": "0363100012091802",
+   "reason": "sightline to Saffierstraat crosses 0363100012101801"
+  },
+  {
+   "pandId": "0363100012092188",
+   "reason": "sightline to Saffierstraat crosses 0363100012066159"
+  },
+  {
+   "pandId": "0363100012093330",
+   "reason": "frontage 42.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012100070",
+   "reason": "frontage 57.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012104588",
+   "reason": "frontage 41.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012105072",
+   "reason": "frontage 46.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012105798",
+   "reason": "frontage 35.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012108058",
+   "reason": "frontage 46.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012108354",
+   "reason": "frontage 43.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012115963",
+   "reason": "frontage 33.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012125431",
+   "reason": "frontage 56.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012139121",
+   "reason": "frontage 56.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012140520",
+   "reason": "sightline to Saffierstraat crosses 0363100012127704"
+  },
+  {
+   "pandId": "0363100012141885",
+   "reason": "frontage 60.8 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012115502",
+   "reason": "frontage 43.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012121059",
+   "reason": "frontage 32.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012121423",
+   "reason": "frontage 34.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012122124",
+   "reason": "frontage 44.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012124217",
+   "reason": "frontage 34.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012130964",
+   "reason": "frontage 33.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012133832",
+   "reason": "frontage 37.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012136257",
+   "reason": "frontage 45.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012138521",
+   "reason": "sightline to Saffierstraat crosses 0363100012085230"
+  },
+  {
+   "pandId": "0363100012147456",
+   "reason": "frontage 44.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012147597",
+   "reason": "sightline to Saffierstraat crosses 0363100012091423"
+  },
+  {
+   "pandId": "0363100012149685",
+   "reason": "frontage 45.1 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012152327",
+   "reason": "frontage 49.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012152557",
+   "reason": "frontage 52.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012152590",
+   "reason": "no frontage on Saffierstraat: No footprint edge faces Saffierstraat"
+  },
+  {
+   "pandId": "0363100012153072",
+   "reason": "frontage 70.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012153073",
+   "reason": "frontage 66.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012153159",
+   "reason": "frontage 71.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012153330",
+   "reason": "frontage 68.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012154308",
+   "reason": "frontage 52.3 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012156818",
+   "reason": "frontage 69.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157204",
+   "reason": "frontage 46.3 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157343",
+   "reason": "frontage 49.3 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157412",
+   "reason": "frontage 74.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157484",
+   "reason": "frontage 43.8 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157882",
+   "reason": "frontage 71.8 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012157912",
+   "reason": "frontage 67.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012158241",
+   "reason": "frontage 44.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012158784",
+   "reason": "frontage 69.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012159042",
+   "reason": "frontage 76.2 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012159439",
+   "reason": "frontage 74.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012160352",
+   "reason": "frontage 75.1 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161036",
+   "reason": "frontage 49.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161101",
+   "reason": "frontage 68.1 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161403",
+   "reason": "frontage 75.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161540",
+   "reason": "frontage 53.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161743",
+   "reason": "frontage 50.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012161781",
+   "reason": "frontage 55.1 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012162256",
+   "reason": "frontage 51.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012162442",
+   "reason": "frontage 73.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012162781",
+   "reason": "frontage 72.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012162800",
+   "reason": "frontage 45.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012163933",
+   "reason": "frontage 48.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012164520",
+   "reason": "frontage 48.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012164705",
+   "reason": "frontage 50.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012164882",
+   "reason": "frontage 51.7 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012165146",
+   "reason": "frontage 72.9 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012165842",
+   "reason": "frontage 51.6 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012166697",
+   "reason": "frontage 52.8 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012167009",
+   "reason": "frontage 44.5 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012167227",
+   "reason": "frontage 75.8 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012206500",
+   "reason": "sightline to Saffierstraat crosses 0363100012065822"
+  },
+  {
+   "pandId": "0363100012206501",
+   "reason": "frontage 31.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012206502",
+   "reason": "frontage 30.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012206503",
+   "reason": "sightline to Saffierstraat crosses 0363100012127135"
+  },
+  {
+   "pandId": "0363100012206504",
+   "reason": "sightline to Saffierstraat crosses 0363100012081063"
+  },
+  {
+   "pandId": "0363100012206505",
+   "reason": "sightline to Saffierstraat crosses 0363100012081652"
+  },
+  {
+   "pandId": "0363100012206506",
+   "reason": "sightline to Saffierstraat crosses 0363100012146073"
+  },
+  {
+   "pandId": "0363100012206507",
+   "reason": "sightline to Saffierstraat crosses 0363100012066456"
+  },
+  {
+   "pandId": "0363100012206509",
+   "reason": "sightline to Saffierstraat crosses 0363100012122624"
+  },
+  {
+   "pandId": "0363100012206603",
+   "reason": "sightline to Saffierstraat crosses 0363100012115172"
+  },
+  {
+   "pandId": "0363100012220997",
+   "reason": "sightline to Saffierstraat crosses 0363100012134398"
+  },
+  {
+   "pandId": "0363100012220998",
+   "reason": "sightline to Saffierstraat crosses 0363100012117301"
+  },
+  {
+   "pandId": "0363100012236362",
+   "reason": "frontage 71.0 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012236406",
+   "reason": "frontage 48.4 m from Saffierstraat"
+  },
+  {
+   "pandId": "0363100012061975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012063164",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065822",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066456",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068599",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085230",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094596",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097338",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109161",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115172",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137923",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143583",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116243",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116464",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117301",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122624",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127135",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141647",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142159",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146073",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146128",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012224520",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012104527",
+   "alongM": -19.27,
+   "widthM": 6.38,
+   "eavesM": 12.36,
+   "roofMaxM": 17.16,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012115140",
+   "alongM": -10.03,
+   "widthM": 12.08,
+   "eavesM": 12.35,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128416",
+   "alongM": 0,
+   "widthM": 7.99,
+   "eavesM": 12.32,
+   "roofMaxM": 15.15,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  }
+ ]
+}

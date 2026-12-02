@@ -1,0 +1,170 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133551",
+   "addresses": [
+    "Reijnier Vinkeleskade 24",
+    "Reijnier Vinkeleskade 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 24-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789606"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 25-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000789608"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097067",
+   "addresses": [
+    "Reijnier Vinkeleskade 22",
+    "Reijnier Vinkeleskade 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 22-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789602"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 23-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000789604"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064486",
+   "addresses": [
+    "Reijnier Vinkeleskade 20",
+    "Reijnier Vinkeleskade 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 20-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000789598"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 21-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000789600"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147859",
+   "addresses": [
+    "Reijnier Vinkeleskade 18",
+    "Reijnier Vinkeleskade 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 18-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000789594"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 19-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000789596"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109891",
+   "addresses": [
+    "Reijnier Vinkeleskade 16",
+    "Reijnier Vinkeleskade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 16-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000789590"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 17-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000789592"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084501",
+   "addresses": [
+    "Reijnier Vinkeleskade 14",
+    "Reijnier Vinkeleskade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 14-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789586"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 15-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000789588"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065636",
+   "addresses": [
+    "Reijnier Vinkeleskade 12",
+    "Reijnier Vinkeleskade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 12-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789582"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000789584"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

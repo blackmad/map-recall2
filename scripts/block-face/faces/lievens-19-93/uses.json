@@ -1,0 +1,321 @@
+{
+ "street": "Jan Lievensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076640",
+   "addresses": [
+    "Jan Lievensstraat 19",
+    "Jan Lievensstraat 21",
+    "Jan Lievensstraat 23",
+    "Jan Lievensstraat 25",
+    "Jan Lievensstraat 27",
+    "Jan Lievensstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685278"
+    },
+    {
+     "address": "Jan Lievensstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685283"
+    },
+    {
+     "address": "Jan Lievensstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000685288"
+    },
+    {
+     "address": "Jan Lievensstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000685293"
+    },
+    {
+     "address": "Jan Lievensstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000685298"
+    },
+    {
+     "address": "Jan Lievensstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000685274"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131055",
+   "addresses": [
+    "Jan Lievensstraat 31",
+    "Jan Lievensstraat 33",
+    "Jan Lievensstraat 35",
+    "Jan Lievensstraat 37",
+    "Jan Lievensstraat 39",
+    "Jan Lievensstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000685304"
+    },
+    {
+     "address": "Jan Lievensstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000685309"
+    },
+    {
+     "address": "Jan Lievensstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000685314"
+    },
+    {
+     "address": "Jan Lievensstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685315"
+    },
+    {
+     "address": "Jan Lievensstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685316"
+    },
+    {
+     "address": "Jan Lievensstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685317"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118765",
+   "addresses": [
+    "Jan Lievensstraat 43",
+    "Jan Lievensstraat 45",
+    "Jan Lievensstraat 47",
+    "Jan Lievensstraat 49",
+    "Jan Lievensstraat 51",
+    "Jan Lievensstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000685322"
+    },
+    {
+     "address": "Jan Lievensstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685335"
+    },
+    {
+     "address": "Jan Lievensstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000685345"
+    },
+    {
+     "address": "Jan Lievensstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685350"
+    },
+    {
+     "address": "Jan Lievensstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000685340"
+    },
+    {
+     "address": "Jan Lievensstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000685355"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151555",
+   "addresses": [
+    "Jan Lievensstraat 55",
+    "Jan Lievensstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000685365"
+    },
+    {
+     "address": "Jan Lievensstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000685360"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090944",
+   "addresses": [
+    "Jan Lievensstraat 59",
+    "Jan Lievensstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000685370"
+    },
+    {
+     "address": "Jan Lievensstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000685375"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090523",
+   "addresses": [
+    "Jan Lievensstraat 63",
+    "Jan Lievensstraat 65",
+    "Jan Lievensstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000685385"
+    },
+    {
+     "address": "Jan Lievensstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000685390"
+    },
+    {
+     "address": "Jan Lievensstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000685380"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126537",
+   "addresses": [
+    "Jan Lievensstraat 69",
+    "Jan Lievensstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000685395"
+    },
+    {
+     "address": "Jan Lievensstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000685400"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135723",
+   "addresses": [
+    "Jan Lievensstraat 73",
+    "Jan Lievensstraat 75",
+    "Jan Lievensstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685405"
+    },
+    {
+     "address": "Jan Lievensstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685406"
+    },
+    {
+     "address": "Jan Lievensstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685407"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116261",
+   "addresses": [
+    "Jan Lievensstraat 79",
+    "Jan Lievensstraat 81",
+    "Jan Lievensstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685408"
+    },
+    {
+     "address": "Jan Lievensstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685409"
+    },
+    {
+     "address": "Jan Lievensstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685410"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

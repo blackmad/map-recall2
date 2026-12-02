@@ -1,0 +1,222 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127608",
+   "addresses": [
+    "Tolstraat 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 198-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001020794"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062689",
+   "addresses": [
+    "Tolstraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 196-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000992146"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233459",
+   "addresses": [
+    "Tolstraat 190",
+    "Tolstraat 192",
+    "Tolstraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 194-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000829384"
+    },
+    {
+     "address": "Tolstraat 190-H",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010012578004"
+    },
+    {
+     "address": "Tolstraat 190-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000829376"
+    },
+    {
+     "address": "Tolstraat 192-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000829380"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094395",
+   "addresses": [
+    "Tolstraat 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 188-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000829372"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112864",
+   "addresses": [
+    "Tolstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 186-H",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000829368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233667",
+   "addresses": [
+    "Tolstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 182",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 888,
+     "bagId": "0363010000829367"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6945774465,
+     "lngLat": [
+      4.90661,
+      52.3528
+     ],
+     "tags": {
+      "addr:postcode": "1074VM",
+      "amenity": "restaurant",
+      "contact:instagram": "tolbaramsterdam",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "email": "info@tolbar.nl",
+      "level": "0",
+      "name": "Tolbar",
+      "opening_hours": "Tu 10:00-00:00; We-Th 10:00-01:00; Fr 10:00-03:00; Sa 11:00-03:00; Su 11:00-23:00",
+      "phone": "+31 20 261 5689",
+      "self_service": "no",
+      "website": "https://www.tolbar.nl",
+      "website:menu": "https://cdn.prod.website-files.com/67ebef54f9b050b9cc29f84e/6814ba8fb3b41b5bf1ffc8de_Tolbar-menu.pdf"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 277260037,
+     "lngLat": [
+      4.9066822,
+      52.3527388
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "182",
+      "addr:postcode": "1074VM",
+      "addr:street": "Tolstraat",
+      "amenity": "arts_centre",
+      "building": "yes",
+      "contact:bluesky": "cinetolamsterdam.bsky.social",
+      "contact:facebook": "Cinetol",
+      "contact:instagram": "cinetolamsterdam",
+      "contact:spotify": "https://open.spotify.com/user/frhc1h4y29qmofj4ya6yfdk0w",
+      "email": "info@cinetol.nl",
+      "height": "12.2",
+      "level": "0",
+      "name": "Cinetol",
+      "phone": "+31 20 248 0186",
+      "ref:bag": "0363100012233667",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1983",
+      "website": "https://www.cinetol.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 277260037,
+     "lngLat": [
+      4.9066822,
+      52.3527388
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "182",
+      "addr:postcode": "1074VM",
+      "addr:street": "Tolstraat",
+      "amenity": "arts_centre",
+      "building": "yes",
+      "contact:bluesky": "cinetolamsterdam.bsky.social",
+      "contact:facebook": "Cinetol",
+      "contact:instagram": "cinetolamsterdam",
+      "contact:spotify": "https://open.spotify.com/user/frhc1h4y29qmofj4ya6yfdk0w",
+      "email": "info@cinetol.nl",
+      "height": "12.2",
+      "level": "0",
+      "name": "Cinetol",
+      "phone": "+31 20 248 0186",
+      "ref:bag": "0363100012233667",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1983",
+      "website": "https://www.cinetol.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

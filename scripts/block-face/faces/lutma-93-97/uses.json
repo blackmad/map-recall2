@@ -1,0 +1,88 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083231",
+   "addresses": [
+    "Lutmastraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730482"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144940",
+   "addresses": [
+    "Lutmastraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 95-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730487"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405518,
+     "lngLat": [
+      4.8974811,
+      52.3509024
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "way",
+     "id": 1157405518,
+     "lngLat": [
+      4.8974811,
+      52.3509024
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012064850",
+   "addresses": [
+    "Lutmastraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730496"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,657 @@
+{
+ "street": "Van Woustraat",
+ "seed": "0363100012116459",
+ "members": [
+  "0363100012116459",
+  "0363100012123909",
+  "0363100012135687",
+  "0363100012148987"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012116459 (face continues: 236304)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012148987 (face continues: 233555)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071314",
+   "reason": "frontage 123.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 65.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 86.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "frontage 76.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "frontage 83.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 65.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "frontage 65.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012061589",
+   "reason": "sightline to Van Woustraat crosses 0363100012113529"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "frontage 44.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "sightline to Van Woustraat crosses 0363100012116459"
+  },
+  {
+   "pandId": "0363100012063892",
+   "reason": "frontage 64.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "frontage 70.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012071131",
+   "reason": "frontage 45.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012076647",
+   "reason": "frontage 44.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012077634",
+   "reason": "frontage 39.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012077800",
+   "reason": "frontage 50.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012079012",
+   "reason": "frontage 42.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012089381",
+   "reason": "sightline to Van Woustraat crosses 0363100012084940"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 44.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "frontage 70.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012091671",
+   "reason": "frontage 63.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "frontage 70.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012098278",
+   "reason": "frontage 45.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "frontage 71.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 38.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012106060",
+   "reason": "frontage 56.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "sightline to Van Woustraat crosses 0363100012110205"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 45.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012108704",
+   "reason": "frontage 35.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012109438",
+   "reason": "sightline to Van Woustraat crosses 0363100012237113"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "sightline to Van Woustraat crosses 0363100012128221"
+  },
+  {
+   "pandId": "0363100012112523",
+   "reason": "frontage 50.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012113348",
+   "reason": "sightline to Van Woustraat crosses 0363100012085287"
+  },
+  {
+   "pandId": "0363100012116877",
+   "reason": "frontage 34.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "frontage 77.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "frontage 65.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 66.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 91.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "frontage 122.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "frontage 112.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "frontage 90.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012118233",
+   "reason": "frontage 43.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 43.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "sightline to Van Woustraat crosses 0363100012233555"
+  },
+  {
+   "pandId": "0363100012123374",
+   "reason": "frontage 55.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 37.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "sightline to Van Woustraat crosses 0363100012236304"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "sightline to Van Woustraat crosses 0363100012142968"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 51.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012133723",
+   "reason": "frontage 34.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012134098",
+   "reason": "frontage 56.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012134909",
+   "reason": "sightline to Van Woustraat crosses 0363100012119476"
+  },
+  {
+   "pandId": "0363100012136043",
+   "reason": "frontage 52.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 59.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 31.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 43.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 45.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012146295",
+   "reason": "frontage 40.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012148170",
+   "reason": "frontage 35.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012149156",
+   "reason": "frontage 45.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012149387",
+   "reason": "frontage 45.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012150867",
+   "reason": "frontage 49.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012151189",
+   "reason": "frontage 44.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "frontage 43.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012152597",
+   "reason": "frontage 74.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012153453",
+   "reason": "frontage 45.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012154190",
+   "reason": "frontage 57.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "frontage 125.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "frontage 71.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "frontage 106.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "frontage 85.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "frontage 110.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "frontage 101.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "frontage 117.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "frontage 120.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "frontage 81.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "frontage 96.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "frontage 86.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 67.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012154606",
+   "reason": "frontage 32.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012154627",
+   "reason": "frontage 39.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012155125",
+   "reason": "frontage 50.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "frontage 39.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 71.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012157557",
+   "reason": "frontage 57.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "frontage 32.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 66.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012158918",
+   "reason": "frontage 51.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "frontage 34.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "frontage 76.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012162689",
+   "reason": "frontage 51.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012163960",
+   "reason": "frontage 33.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012164332",
+   "reason": "frontage 39.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012164410",
+   "reason": "frontage 62.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012164463",
+   "reason": "frontage 68.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012165883",
+   "reason": "frontage 79.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012166930",
+   "reason": "frontage 45.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012190798",
+   "reason": "frontage 50.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012192476",
+   "reason": "frontage 33.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012194036",
+   "reason": "frontage 33.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012195361",
+   "reason": "frontage 61.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012199829",
+   "reason": "sightline to Van Woustraat crosses 0363100012233541"
+  },
+  {
+   "pandId": "0363100012202213",
+   "reason": "frontage 44.5 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012205348",
+   "reason": "frontage 33.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012207767",
+   "reason": "frontage 33.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012207986",
+   "reason": "frontage 30.9 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012208656",
+   "reason": "frontage 72.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012209390",
+   "reason": "frontage 33.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012211889",
+   "reason": "frontage 56.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012214861",
+   "reason": "sightline to Van Woustraat crosses 0363100012071186"
+  },
+  {
+   "pandId": "0363100012218036",
+   "reason": "sightline to Van Woustraat crosses 0363100012091261"
+  },
+  {
+   "pandId": "0363100012219795",
+   "reason": "sightline to Van Woustraat crosses 0363100012071186"
+  },
+  {
+   "pandId": "0363100012221530",
+   "reason": "sightline to Van Woustraat crosses 0363100012079221"
+  },
+  {
+   "pandId": "0363100012224007",
+   "reason": "frontage 33.1 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012229035",
+   "reason": "sightline to Van Woustraat crosses 0363100012071186"
+  },
+  {
+   "pandId": "0363100012230253",
+   "reason": "frontage 38.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "frontage 31.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "frontage 69.0 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "frontage 114.7 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "frontage 87.4 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 32.2 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012233247",
+   "reason": "sightline to Van Woustraat crosses 0363100012142792"
+  },
+  {
+   "pandId": "0363100012233483",
+   "reason": "sightline to Van Woustraat crosses 0363100012237194"
+  },
+  {
+   "pandId": "0363100012236931",
+   "reason": "sightline to Van Woustraat crosses 0363100012221530"
+  },
+  {
+   "pandId": "0363100012237131",
+   "reason": "frontage 40.3 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012249011",
+   "reason": "frontage 56.6 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012249012",
+   "reason": "frontage 56.8 m from Van Woustraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077141",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084940",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113766",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119476",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119873",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134085",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237003",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237194",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012116459",
+   "alongM": 0,
+   "widthM": 6.46,
+   "eavesM": 12.16,
+   "roofMaxM": 16.21,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012123909",
+   "alongM": 6.86,
+   "widthM": 7.29,
+   "eavesM": 11.63,
+   "roofMaxM": 16.46,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012135687",
+   "alongM": 14.14,
+   "widthM": 7.29,
+   "eavesM": 11.82,
+   "roofMaxM": 16.43,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148987",
+   "alongM": 21,
+   "widthM": 6.46,
+   "eavesM": 12.08,
+   "roofMaxM": 16.17,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  }
+ ]
+}

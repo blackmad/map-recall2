@@ -1,0 +1,438 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233687",
+   "addresses": [
+    "Lutmastraat 169",
+    "Lutmastraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 169-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000730701"
+    },
+    {
+     "address": "Lutmastraat 171-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000989018"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120141,
+     "lngLat": [
+      4.901859,
+      52.3515121
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1155120141,
+     "lngLat": [
+      4.901859,
+      52.3515121
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233663",
+   "addresses": [
+    "Lutmastraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 173-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000989019"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249011",
+   "addresses": [
+    "Lutmastraat 175",
+    "Lutmastraat 175A",
+    "Lutmastraat 175C",
+    "Lutmastraat 175E",
+    "Lutmastraat 175G",
+    "Lutmastraat 175K",
+    "Lutmastraat 175M",
+    "Lutmastraat 175P",
+    "Lutmastraat 175R",
+    "Lutmastraat 175U",
+    "Lutmastraat 175L",
+    "Lutmastraat 175S",
+    "Lutmastraat 175D",
+    "Lutmastraat 175B",
+    "Lutmastraat 175H",
+    "Lutmastraat 175N",
+    "Lutmastraat 175T",
+    "Lutmastraat 175F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 175",
+     "use": "kantoorfunctie",
+     "areaM2": 347,
+     "bagId": "0363010000829153"
+    },
+    {
+     "address": "Lutmastraat 175A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012116280"
+    },
+    {
+     "address": "Lutmastraat 175C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116282"
+    },
+    {
+     "address": "Lutmastraat 175E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116284"
+    },
+    {
+     "address": "Lutmastraat 175G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116286"
+    },
+    {
+     "address": "Lutmastraat 175K",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116288"
+    },
+    {
+     "address": "Lutmastraat 175M",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116290"
+    },
+    {
+     "address": "Lutmastraat 175P",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116292"
+    },
+    {
+     "address": "Lutmastraat 175R",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012116293"
+    },
+    {
+     "address": "Lutmastraat 175U",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 313,
+     "bagId": "0363010012116296"
+    },
+    {
+     "address": "Lutmastraat 175L",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116289"
+    },
+    {
+     "address": "Lutmastraat 175S",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012116294"
+    },
+    {
+     "address": "Lutmastraat 175D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116283"
+    },
+    {
+     "address": "Lutmastraat 175B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116281"
+    },
+    {
+     "address": "Lutmastraat 175H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116287"
+    },
+    {
+     "address": "Lutmastraat 175N",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116291"
+    },
+    {
+     "address": "Lutmastraat 175T",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012116295"
+    },
+    {
+     "address": "Lutmastraat 175F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116285"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249012",
+   "addresses": [
+    "Lutmastraat 175",
+    "Lutmastraat 175A",
+    "Lutmastraat 175C",
+    "Lutmastraat 175E",
+    "Lutmastraat 175G",
+    "Lutmastraat 175K",
+    "Lutmastraat 175M",
+    "Lutmastraat 175P",
+    "Lutmastraat 175R",
+    "Lutmastraat 175U",
+    "Lutmastraat 175L",
+    "Lutmastraat 175S",
+    "Lutmastraat 175D",
+    "Lutmastraat 175B",
+    "Lutmastraat 175H",
+    "Lutmastraat 175N",
+    "Lutmastraat 175T",
+    "Lutmastraat 175F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 175",
+     "use": "kantoorfunctie",
+     "areaM2": 347,
+     "bagId": "0363010000829153"
+    },
+    {
+     "address": "Lutmastraat 175A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012116280"
+    },
+    {
+     "address": "Lutmastraat 175C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116282"
+    },
+    {
+     "address": "Lutmastraat 175E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116284"
+    },
+    {
+     "address": "Lutmastraat 175G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116286"
+    },
+    {
+     "address": "Lutmastraat 175K",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116288"
+    },
+    {
+     "address": "Lutmastraat 175M",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116290"
+    },
+    {
+     "address": "Lutmastraat 175P",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012116292"
+    },
+    {
+     "address": "Lutmastraat 175R",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012116293"
+    },
+    {
+     "address": "Lutmastraat 175U",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 313,
+     "bagId": "0363010012116296"
+    },
+    {
+     "address": "Lutmastraat 175L",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116289"
+    },
+    {
+     "address": "Lutmastraat 175S",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012116294"
+    },
+    {
+     "address": "Lutmastraat 175D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116283"
+    },
+    {
+     "address": "Lutmastraat 175B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116281"
+    },
+    {
+     "address": "Lutmastraat 175H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116287"
+    },
+    {
+     "address": "Lutmastraat 175N",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012116291"
+    },
+    {
+     "address": "Lutmastraat 175T",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012116295"
+    },
+    {
+     "address": "Lutmastraat 175F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012116285"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130814",
+   "addresses": [
+    "Lutmastraat 181",
+    "Lutmastraat 183A",
+    "Lutmastraat 183B",
+    "Lutmastraat 183C",
+    "Lutmastraat 183D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 181",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001002758"
+    },
+    {
+     "address": "Lutmastraat 181",
+     "use": "onderwijsfunctie",
+     "areaM2": 465,
+     "bagId": "0363010012118962"
+    }
+   ],
+   "units": 38,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10742423545,
+     "lngLat": [
+      4.9026924,
+      52.3516352
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1155120139,
+     "lngLat": [
+      4.9024995,
+      52.3516016
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "way",
+     "id": 1155120139,
+     "lngLat": [
+      4.9024995,
+      52.3516016
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012119873",
+   "addresses": [
+    "Lutmastraat 185",
+    "Lutmastraat 185A",
+    "Lutmastraat 185B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 178",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000849209"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

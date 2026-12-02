@@ -1,0 +1,1143 @@
+{
+ "street": "Cornelis van der Lindenstraat",
+ "seed": "0363100012120252",
+ "members": [
+  "0363100012120252",
+  "0363100012129603",
+  "0363100012104087",
+  "0363100012146435",
+  "0363100012117648",
+  "0363100012063378"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012063378 (face continues: 130198 079377)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065636",
+   "reason": "frontage 37.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012065675",
+   "reason": "frontage 200.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012066399",
+   "reason": "frontage 73.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012066400",
+   "reason": "frontage 72.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012067572",
+   "reason": "frontage 181.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012071316",
+   "reason": "frontage 223.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012072216",
+   "reason": "frontage 186.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012073138",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012073143",
+   "reason": "frontage 114.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012075577",
+   "reason": "frontage 194.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 160.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012082508",
+   "reason": "frontage 49.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012082864",
+   "reason": "frontage 59.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012084325",
+   "reason": "frontage 68.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012084501",
+   "reason": "frontage 52.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012086602",
+   "reason": "frontage 125.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012087887",
+   "reason": "frontage 181.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012090704",
+   "reason": "frontage 38.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012092012",
+   "reason": "frontage 212.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012092941",
+   "reason": "frontage 182.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012093540",
+   "reason": "frontage 191.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012093966",
+   "reason": "frontage 190.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012097867",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012098496",
+   "reason": "frontage 55.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012064254",
+   "reason": "frontage 42.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012064486",
+   "reason": "frontage 97.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012064913",
+   "reason": "frontage 153.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012066480",
+   "reason": "frontage 133.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012068211",
+   "reason": "frontage 148.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012070169",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012140466"
+  },
+  {
+   "pandId": "0363100012070257",
+   "reason": "frontage 120.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012071575",
+   "reason": "frontage 43.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012071939",
+   "reason": "frontage 67.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012073470",
+   "reason": "frontage 101.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012076662",
+   "reason": "frontage 65.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012077153",
+   "reason": "frontage 55.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012078923",
+   "reason": "frontage 49.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012083243",
+   "reason": "frontage 53.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012085225",
+   "reason": "frontage 77.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012087605",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012119956"
+  },
+  {
+   "pandId": "0363100012091346",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012093863",
+   "reason": "frontage 68.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012095133",
+   "reason": "frontage 56.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012095170",
+   "reason": "frontage 71.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012096016",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012146709"
+  },
+  {
+   "pandId": "0363100012096292",
+   "reason": "frontage 46.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012097067",
+   "reason": "frontage 112.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012097582",
+   "reason": "frontage 145.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012100197",
+   "reason": "frontage 178.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012101758",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012134720"
+  },
+  {
+   "pandId": "0363100012102011",
+   "reason": "frontage 218.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012102081",
+   "reason": "frontage 133.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012103567",
+   "reason": "frontage 162.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 177.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012105459",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "frontage 171.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012106525",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012107158",
+   "reason": "frontage 71.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012108298",
+   "reason": "frontage 188.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012108936",
+   "reason": "frontage 88.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012109002",
+   "reason": "frontage 200.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012109511",
+   "reason": "frontage 65.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012109891",
+   "reason": "frontage 67.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012113133",
+   "reason": "frontage 52.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012118012",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012079377"
+  },
+  {
+   "pandId": "0363100012120351",
+   "reason": "frontage 187.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012126120",
+   "reason": "frontage 109.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012128974",
+   "reason": "frontage 206.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012102464",
+   "reason": "frontage 101.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012105321",
+   "reason": "frontage 101.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012105855",
+   "reason": "frontage 117.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012106506",
+   "reason": "frontage 109.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012108217",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012111391"
+  },
+  {
+   "pandId": "0363100012109332",
+   "reason": "frontage 131.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012109459",
+   "reason": "frontage 99.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012111391",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012120252"
+  },
+  {
+   "pandId": "0363100012112080",
+   "reason": "frontage 38.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012113108",
+   "reason": "frontage 58.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012113685",
+   "reason": "frontage 37.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012116723",
+   "reason": "frontage 68.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012117630",
+   "reason": "frontage 133.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012118871",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012150915"
+  },
+  {
+   "pandId": "0363100012118973",
+   "reason": "frontage 84.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012120411",
+   "reason": "frontage 37.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012121537",
+   "reason": "frontage 117.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012121850",
+   "reason": "frontage 142.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012123641",
+   "reason": "frontage 53.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012124348",
+   "reason": "frontage 88.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012126447",
+   "reason": "frontage 85.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012127908",
+   "reason": "sightline to Cornelis van der Lindenstraat crosses 0363100012111965"
+  },
+  {
+   "pandId": "0363100012129574",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012130575",
+   "reason": "frontage 118.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012134083",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012139182",
+   "reason": "frontage 195.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012140499",
+   "reason": "frontage 123.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012141643",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012143077",
+   "reason": "frontage 59.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012144657",
+   "reason": "frontage 165.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012146557",
+   "reason": "frontage 175.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012148369",
+   "reason": "frontage 116.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012129222",
+   "reason": "frontage 133.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012130423",
+   "reason": "frontage 69.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012130993",
+   "reason": "frontage 116.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012133296",
+   "reason": "frontage 37.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012133551",
+   "reason": "frontage 128.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012133960",
+   "reason": "frontage 85.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012135326",
+   "reason": "frontage 133.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012136861",
+   "reason": "frontage 64.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012136943",
+   "reason": "frontage 148.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012138651",
+   "reason": "frontage 60.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012140275",
+   "reason": "frontage 149.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012140466",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012140844",
+   "reason": "frontage 56.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012141253",
+   "reason": "frontage 133.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012142316",
+   "reason": "frontage 50.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012143985",
+   "reason": "frontage 43.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012146724",
+   "reason": "frontage 167.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012147859",
+   "reason": "frontage 82.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012148010",
+   "reason": "frontage 142.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012148377",
+   "reason": "frontage 57.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012149961",
+   "reason": "frontage 53.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012150915",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012152455",
+   "reason": "frontage 122.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012152510",
+   "reason": "frontage 210.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012152551",
+   "reason": "frontage 152.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012152666",
+   "reason": "frontage 176.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012152951",
+   "reason": "frontage 151.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012153124",
+   "reason": "frontage 152.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012153176",
+   "reason": "frontage 179.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012153707",
+   "reason": "frontage 166.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012153772",
+   "reason": "frontage 146.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012135932",
+   "reason": "frontage 169.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012141667",
+   "reason": "frontage 149.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012154686",
+   "reason": "frontage 184.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012154889",
+   "reason": "frontage 205.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012154115",
+   "reason": "frontage 113.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012154126",
+   "reason": "frontage 99.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012154156",
+   "reason": "frontage 104.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012155332",
+   "reason": "frontage 144.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012155471",
+   "reason": "frontage 118.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012155660",
+   "reason": "frontage 167.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156658",
+   "reason": "frontage 174.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156712",
+   "reason": "frontage 155.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156807",
+   "reason": "frontage 194.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156832",
+   "reason": "frontage 152.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156867",
+   "reason": "frontage 125.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156879",
+   "reason": "frontage 88.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156965",
+   "reason": "frontage 130.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012156966",
+   "reason": "frontage 135.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012157012",
+   "reason": "frontage 99.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012157086",
+   "reason": "frontage 149.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012157146",
+   "reason": "frontage 135.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012157850",
+   "reason": "frontage 186.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012157920",
+   "reason": "frontage 147.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158013",
+   "reason": "frontage 205.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158122",
+   "reason": "frontage 151.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158462",
+   "reason": "frontage 129.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158479",
+   "reason": "frontage 101.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158545",
+   "reason": "frontage 145.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012158962",
+   "reason": "frontage 185.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159048",
+   "reason": "frontage 100.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159065",
+   "reason": "frontage 120.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159183",
+   "reason": "frontage 153.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159355",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "frontage 163.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159614",
+   "reason": "frontage 131.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159688",
+   "reason": "frontage 224.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159731",
+   "reason": "frontage 208.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012159910",
+   "reason": "frontage 150.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160300",
+   "reason": "frontage 140.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160408",
+   "reason": "frontage 212.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160618",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "frontage 157.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160667",
+   "reason": "frontage 169.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160803",
+   "reason": "frontage 102.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160872",
+   "reason": "frontage 157.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012160960",
+   "reason": "frontage 164.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161001",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161032",
+   "reason": "frontage 218.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "frontage 140.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161202",
+   "reason": "frontage 135.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161397",
+   "reason": "frontage 214.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161543",
+   "reason": "frontage 155.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012184920",
+   "reason": "frontage 216.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012184984",
+   "reason": "frontage 202.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012189112",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "frontage 194.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "frontage 197.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "frontage 194.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012211408",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012161776",
+   "reason": "frontage 97.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162129",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162131",
+   "reason": "frontage 162.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162188",
+   "reason": "frontage 150.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162410",
+   "reason": "frontage 124.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162481",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162519",
+   "reason": "frontage 187.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162624",
+   "reason": "frontage 116.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162915",
+   "reason": "frontage 183.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012162954",
+   "reason": "frontage 200.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163058",
+   "reason": "frontage 107.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163213",
+   "reason": "frontage 130.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163221",
+   "reason": "frontage 116.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163670",
+   "reason": "frontage 117.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163763",
+   "reason": "frontage 113.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163864",
+   "reason": "frontage 161.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "frontage 141.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012164606",
+   "reason": "frontage 145.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "frontage 142.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012164821",
+   "reason": "frontage 148.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165250",
+   "reason": "frontage 230.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165887",
+   "reason": "frontage 96.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165946",
+   "reason": "frontage 161.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "frontage 140.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "frontage 140.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166201",
+   "reason": "frontage 145.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166217",
+   "reason": "frontage 110.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166222",
+   "reason": "frontage 188.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166487",
+   "reason": "frontage 194.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166508",
+   "reason": "frontage 171.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "frontage 144.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166699",
+   "reason": "frontage 96.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166719",
+   "reason": "frontage 181.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166782",
+   "reason": "frontage 182.1 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012166864",
+   "reason": "frontage 140.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167303",
+   "reason": "frontage 177.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167452",
+   "reason": "frontage 98.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012185930",
+   "reason": "frontage 188.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012188743",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012192181",
+   "reason": "frontage 110.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012196251",
+   "reason": "frontage 163.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012196867",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012205647",
+   "reason": "frontage 92.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "frontage 189.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "frontage 198.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012217252",
+   "reason": "frontage 214.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012217253",
+   "reason": "frontage 205.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012219099",
+   "reason": "frontage 209.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "frontage 206.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "frontage 202.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012233636",
+   "reason": "frontage 201.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012237005",
+   "reason": "frontage 197.3 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012215166",
+   "reason": "frontage 188.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012221439",
+   "reason": "frontage 104.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012222982",
+   "reason": "frontage 214.7 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012227185",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012231206",
+   "reason": "frontage 219.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012233499",
+   "reason": "frontage 200.5 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012233853",
+   "reason": "frontage 89.6 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012236051",
+   "reason": "frontage 140.4 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012236100",
+   "reason": "frontage 126.2 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012236120",
+   "reason": "no frontage on Cornelis van der Lindenstraat: No footprint edge faces Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012236703",
+   "reason": "frontage 93.8 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012237161",
+   "reason": "frontage 99.9 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012237188",
+   "reason": "frontage 143.0 m from Cornelis van der Lindenstraat"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125787",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134720",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146709",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012120252",
+   "alongM": 0,
+   "widthM": 7.35,
+   "eavesM": 15.99,
+   "roofMaxM": 16,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012129603",
+   "alongM": 10.72,
+   "widthM": 6.27,
+   "eavesM": 15.85,
+   "roofMaxM": 15.86,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104087",
+   "alongM": 31.47,
+   "widthM": 6.86,
+   "eavesM": 15.9,
+   "roofMaxM": 15.91,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146435",
+   "alongM": 38.27,
+   "widthM": 6.73,
+   "eavesM": 15.91,
+   "roofMaxM": 15.95,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117648",
+   "alongM": 63.41,
+   "widthM": 7.16,
+   "eavesM": 15.93,
+   "roofMaxM": 15.96,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012063378",
+   "alongM": 84.89,
+   "widthM": 7.03,
+   "eavesM": 15.94,
+   "roofMaxM": 16.02,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

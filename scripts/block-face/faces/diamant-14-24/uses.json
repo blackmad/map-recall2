@@ -1,0 +1,105 @@
+{
+ "street": "Diamantstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166245",
+   "addresses": [
+    "Diamantstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000622126"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167092",
+   "addresses": [
+    "Diamantstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000622125"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236601",
+   "addresses": [
+    "Diamantstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000622120"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158745",
+   "addresses": [
+    "Diamantstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000622116"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162446",
+   "addresses": [
+    "Diamantstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000622102"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162216",
+   "addresses": [
+    "Diamantstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000622100"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

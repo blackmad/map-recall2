@@ -1,0 +1,676 @@
+{
+ "street": "Narva-eiland",
+ "seed": "0363100012247047",
+ "members": [
+  "0363100012247047",
+  "0363100012247038"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061924",
+   "reason": "frontage 236.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012068760",
+   "reason": "frontage 253.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012069328",
+   "reason": "frontage 239.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012080663",
+   "reason": "frontage 242.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012113961",
+   "reason": "frontage 233.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012116085",
+   "reason": "frontage 249.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012131614",
+   "reason": "frontage 246.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012062847",
+   "reason": "frontage 254.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012063104",
+   "reason": "frontage 280.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012067164",
+   "reason": "frontage 223.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012067192",
+   "reason": "frontage 219.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012069048",
+   "reason": "frontage 243.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012074397",
+   "reason": "frontage 291.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012076143",
+   "reason": "frontage 282.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012076599",
+   "reason": "frontage 220.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012079831",
+   "reason": "frontage 239.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012081709",
+   "reason": "frontage 228.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012083783",
+   "reason": "frontage 221.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012083987",
+   "reason": "frontage 249.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012084026",
+   "reason": "frontage 238.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012089654",
+   "reason": "frontage 227.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012089691",
+   "reason": "frontage 220.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012090137",
+   "reason": "frontage 285.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012090888",
+   "reason": "frontage 219.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012094679",
+   "reason": "frontage 261.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012096322",
+   "reason": "frontage 231.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012098853",
+   "reason": "frontage 219.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012100088",
+   "reason": "frontage 230.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012102107",
+   "reason": "frontage 236.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012102111",
+   "reason": "frontage 287.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012106230",
+   "reason": "frontage 246.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012106378",
+   "reason": "frontage 254.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012108554",
+   "reason": "frontage 232.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012110322",
+   "reason": "frontage 235.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012110529",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012113138",
+   "reason": "frontage 240.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012113225",
+   "reason": "frontage 248.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012114450",
+   "reason": "frontage 221.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012120649",
+   "reason": "frontage 222.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012125726",
+   "reason": "frontage 219.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012125921",
+   "reason": "frontage 224.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012126286",
+   "reason": "frontage 261.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012131153",
+   "reason": "frontage 230.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012131414",
+   "reason": "frontage 238.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012134681",
+   "reason": "frontage 233.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012136524",
+   "reason": "frontage 257.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012137432",
+   "reason": "frontage 226.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012137722",
+   "reason": "frontage 241.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012140523",
+   "reason": "frontage 233.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012140717",
+   "reason": "frontage 220.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012144319",
+   "reason": "frontage 296.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012144503",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012145635",
+   "reason": "frontage 247.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012145777",
+   "reason": "frontage 302.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012146948",
+   "reason": "frontage 232.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012151090",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012151850",
+   "reason": "frontage 268.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012152109",
+   "reason": "frontage 241.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012153710",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012154537",
+   "reason": "frontage 236.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012155677",
+   "reason": "frontage 316.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012159153",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012161452",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012164772",
+   "reason": "frontage 314.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012166161",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012183605",
+   "reason": "frontage 262.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012183906",
+   "reason": "frontage 256.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012186008",
+   "reason": "frontage 252.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012196151",
+   "reason": "frontage 248.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012204252",
+   "reason": "frontage 289.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012204253",
+   "reason": "frontage 280.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012204505",
+   "reason": "frontage 233.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012205827",
+   "reason": "frontage 276.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012205828",
+   "reason": "frontage 278.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012206889",
+   "reason": "frontage 237.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012212829",
+   "reason": "frontage 268.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012219113",
+   "reason": "frontage 270.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012225223",
+   "reason": "frontage 237.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012229045",
+   "reason": "frontage 277.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012231574",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012231575",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012244739",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012246062",
+   "reason": "frontage 171.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247036",
+   "reason": "frontage 101.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247037",
+   "reason": "frontage 37.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247158",
+   "reason": "frontage 101.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247159",
+   "reason": "frontage 41.2 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247250",
+   "reason": "frontage 50.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247612",
+   "reason": "frontage 160.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247621",
+   "reason": "frontage 173.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247622",
+   "reason": "frontage 174.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247623",
+   "reason": "frontage 174.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247624",
+   "reason": "frontage 175.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247625",
+   "reason": "frontage 176.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247626",
+   "reason": "frontage 178.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247627",
+   "reason": "frontage 180.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247628",
+   "reason": "frontage 183.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247629",
+   "reason": "frontage 189.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247630",
+   "reason": "frontage 188.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247631",
+   "reason": "frontage 191.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247632",
+   "reason": "frontage 194.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247633",
+   "reason": "frontage 196.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247634",
+   "reason": "frontage 199.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247635",
+   "reason": "frontage 202.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247636",
+   "reason": "frontage 205.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247637",
+   "reason": "frontage 208.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247638",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247639",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247640",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247641",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247642",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247643",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247648",
+   "reason": "frontage 150.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247649",
+   "reason": "frontage 150.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247650",
+   "reason": "frontage 150.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247651",
+   "reason": "frontage 150.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247652",
+   "reason": "frontage 152.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247653",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247654",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247655",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247656",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247657",
+   "reason": "frontage 150.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247658",
+   "reason": "frontage 158.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247659",
+   "reason": "frontage 157.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247660",
+   "reason": "frontage 155.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247661",
+   "reason": "frontage 154.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247662",
+   "reason": "frontage 153.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247663",
+   "reason": "frontage 170.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247664",
+   "reason": "frontage 173.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247665",
+   "reason": "frontage 176.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247666",
+   "reason": "frontage 179.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247667",
+   "reason": "frontage 182.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247668",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247669",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247670",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247671",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247672",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247673",
+   "reason": "frontage 158.4 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012247674",
+   "reason": "frontage 167.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012249707",
+   "reason": "frontage 203.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012250156",
+   "reason": "frontage 87.3 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012250186",
+   "reason": "frontage 62.0 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012250187",
+   "reason": "frontage 96.9 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012251849",
+   "reason": "frontage 90.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012252366",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012253898",
+   "reason": "frontage 37.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012254563",
+   "reason": "frontage 123.6 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012570379",
+   "reason": "frontage 85.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012570384",
+   "reason": "frontage 95.8 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100100091376",
+   "reason": "frontage 151.5 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100100091377",
+   "reason": "frontage 157.7 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012252868",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012252869",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012252870",
+   "reason": "no frontage on Narva-eiland: No footprint edge faces Narva-eiland"
+  },
+  {
+   "pandId": "0363100012253889",
+   "reason": "frontage 58.1 m from Narva-eiland"
+  },
+  {
+   "pandId": "0363100012250155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012250162",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012247047",
+   "alongM": 0,
+   "widthM": 22.23,
+   "eavesM": 4.37,
+   "roofMaxM": 17.69,
+   "storeys3dbag": 0,
+   "builtYear": 2018,
+   "uncertainty": [
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain."
+   ]
+  },
+  {
+   "pandId": "0363100012247038",
+   "alongM": 0.04,
+   "widthM": 22.32,
+   "eavesM": 8.84,
+   "roofMaxM": 17.07,
+   "storeys3dbag": 5,
+   "builtYear": 2018,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

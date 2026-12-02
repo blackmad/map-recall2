@@ -1,0 +1,75 @@
+{
+ "street": "Jozef Israëlskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069306",
+   "addresses": [
+    "Jozef Israëlskade 98",
+    "Jozef Israëlskade 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 243-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000849433"
+    },
+    {
+     "address": "Van Woustraat 245-H",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000849441"
+    },
+    {
+     "address": "Jozef Israëlskade 99-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000695856"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14026130284,
+     "lngLat": [
+      4.9042977,
+      52.349462
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "243",
+      "addr:postcode": "1074AS",
+      "addr:street": "Van Woustraat",
+      "opening_hours": "Mo-Su 17:00-02:00",
+      "phone": "+31 20 662 1493",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110853",
+   "addresses": [
+    "Jozef Israëlskade 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 100-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695860"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

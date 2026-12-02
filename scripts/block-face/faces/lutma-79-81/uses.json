@@ -1,0 +1,47 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080162",
+   "addresses": [
+    "Lutmastraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000730445"
+    },
+    {
+     "address": "Lutmastraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012581827"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080403",
+   "addresses": [
+    "Lutmastraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 81",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 998,
+     "bagId": "0363010000730452"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "street": "Stettineiland",
+ "seed": "0363100012249610",
+ "members": [
+  "0363100012249606",
+  "0363100012249607",
+  "0363100012249608",
+  "0363100012249609",
+  "0363100012249552",
+  "0363100012249610"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012247673 25.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012244592",
+   "reason": "frontage 100.4 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247612",
+   "reason": "frontage 57.8 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247614",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247615",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247616",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247617",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247618",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247619",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012247620",
+   "reason": "sightline to Stettineiland crosses 0363100012247619"
+  },
+  {
+   "pandId": "0363100012247621",
+   "reason": "sightline to Stettineiland crosses 0363100012247619"
+  },
+  {
+   "pandId": "0363100012247622",
+   "reason": "sightline to Stettineiland crosses 0363100012247620"
+  },
+  {
+   "pandId": "0363100012247623",
+   "reason": "frontage 34.1 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247624",
+   "reason": "frontage 38.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247625",
+   "reason": "frontage 44.1 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247626",
+   "reason": "frontage 49.6 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247627",
+   "reason": "frontage 55.2 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247628",
+   "reason": "frontage 61.0 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247644",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247645",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247646",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247647",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247648",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247649",
+   "reason": "sightline to Stettineiland crosses 0363100012247673"
+  },
+  {
+   "pandId": "0363100012247650",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012247651",
+   "reason": "sightline to Stettineiland crosses 0363100012247650"
+  },
+  {
+   "pandId": "0363100012247652",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012247657",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012247658",
+   "reason": "frontage 52.3 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247659",
+   "reason": "frontage 47.5 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247660",
+   "reason": "frontage 42.9 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247661",
+   "reason": "frontage 38.2 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247662",
+   "reason": "frontage 33.6 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247663",
+   "reason": "frontage 44.1 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247674",
+   "reason": "frontage 49.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247676",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012249553",
+   "reason": "frontage 41.6 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249560",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012249561",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012250188",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012249562",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249563",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249564",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249565",
+   "reason": "frontage 33.0 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249566",
+   "reason": "frontage 37.5 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249567",
+   "reason": "frontage 55.3 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249568",
+   "reason": "frontage 61.1 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249569",
+   "reason": "frontage 65.8 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249570",
+   "reason": "frontage 70.5 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249571",
+   "reason": "frontage 75.2 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249572",
+   "reason": "frontage 80.0 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249573",
+   "reason": "frontage 84.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249574",
+   "reason": "frontage 89.3 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249575",
+   "reason": "frontage 94.2 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249576",
+   "reason": "frontage 98.9 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249589",
+   "reason": "frontage 98.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249590",
+   "reason": "frontage 94.0 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249591",
+   "reason": "frontage 89.0 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249592",
+   "reason": "frontage 84.4 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249593",
+   "reason": "frontage 79.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249594",
+   "reason": "frontage 74.9 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249595",
+   "reason": "frontage 70.2 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249596",
+   "reason": "frontage 65.4 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249597",
+   "reason": "frontage 60.7 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249598",
+   "reason": "frontage 54.8 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249599",
+   "reason": "frontage 36.9 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249600",
+   "reason": "frontage 32.3 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012249601",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249602",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249603",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249604",
+   "reason": "sightline to Stettineiland crosses 0363100012249553"
+  },
+  {
+   "pandId": "0363100012249605",
+   "reason": "no frontage on Stettineiland: No footprint edge faces Stettineiland"
+  },
+  {
+   "pandId": "0363100012249707",
+   "reason": "frontage 36.8 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012250186",
+   "reason": "frontage 50.4 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012253889",
+   "reason": "frontage 50.6 m from Stettineiland"
+  },
+  {
+   "pandId": "0363100012247613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249554",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249558",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012249559",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253602",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012249606",
+   "alongM": -21.5,
+   "widthM": 5.7,
+   "eavesM": 9.09,
+   "roofMaxM": 14.55,
+   "storeys3dbag": 3,
+   "builtYear": 2020,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012249607",
+   "alongM": -15.8,
+   "widthM": 5.7,
+   "eavesM": 9.19,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 3,
+   "builtYear": 2020,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012249608",
+   "alongM": -11.22,
+   "widthM": 4.33,
+   "eavesM": 6.71,
+   "roofMaxM": 13.62,
+   "storeys3dbag": 4,
+   "builtYear": 2020,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012249609",
+   "alongM": -7.11,
+   "widthM": 3.9,
+   "eavesM": 6.71,
+   "roofMaxM": 13.6,
+   "storeys3dbag": 4,
+   "builtYear": 2020,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012249552",
+   "alongM": -3.21,
+   "widthM": 3.9,
+   "eavesM": 6.7,
+   "roofMaxM": 13.55,
+   "storeys3dbag": 4,
+   "builtYear": 2020,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012249610",
+   "alongM": 0,
+   "widthM": 2.52,
+   "eavesM": 6.61,
+   "roofMaxM": 13.55,
+   "storeys3dbag": 4,
+   "builtYear": 2020,
+   "uncertainty": []
+  }
+ ]
+}

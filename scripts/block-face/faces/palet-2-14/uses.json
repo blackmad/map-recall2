@@ -1,0 +1,91 @@
+{
+ "street": "Paletstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137729",
+   "addresses": [
+    "Paletstraat 12",
+    "Paletstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paletstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000770727"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142467",
+   "addresses": [
+    "Paletstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paletstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000770722"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110517",
+   "addresses": [
+    "Paletstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paletstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000770719"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109132",
+   "addresses": [
+    "Paletstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paletstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000770716"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133274",
+   "addresses": [
+    "Paletstraat 2",
+    "Paletstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paletstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000770711"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

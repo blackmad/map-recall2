@@ -1,0 +1,179 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012143313",
+   "addresses": [
+    "Tweede Van der Helststraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000554113"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115102",
+   "addresses": [
+    "Tweede Van der Helststraat 47",
+    "Tweede Van der Helststraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000554121"
+    },
+    {
+     "address": "Tweede Van der Helststraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000554129"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086751",
+   "addresses": [
+    "Tweede Van der Helststraat 51",
+    "Tweede Van der Helststraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554137"
+    },
+    {
+     "address": "Tweede Van der Helststraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000554146"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132532",
+   "addresses": [
+    "Tweede Van der Helststraat 55",
+    "Tweede Van der Helststraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554150"
+    },
+    {
+     "address": "Tweede Van der Helststraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000554154"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097566",
+   "addresses": [
+    "Tweede Van der Helststraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554158"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083021",
+   "addresses": [
+    "Tweede Van der Helststraat 61",
+    "Tweede Van der Helststraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000554162"
+    },
+    {
+     "address": "Tweede Van der Helststraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000554166"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096025",
+   "addresses": [
+    "Tweede Van der Helststraat 65",
+    "Tweede Van der Helststraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000554170"
+    },
+    {
+     "address": "Tweede Van der Helststraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554174"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095928",
+   "addresses": [
+    "Tweede Van der Helststraat 69",
+    "Tweede Van der Helststraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000554178"
+    },
+    {
+     "address": "Tweede Van der Helststraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554183"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

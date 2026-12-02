@@ -1,0 +1,117 @@
+{
+ "street": "Mesdagstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097400",
+   "addresses": [
+    "Mesdagstraat 49",
+    "Mesdagstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000742736"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078414",
+   "addresses": [
+    "Mesdagstraat 53",
+    "Mesdagstraat 53A",
+    "Mesdagstraat 53B",
+    "Mesdagstraat 53C",
+    "Mesdagstraat 53D",
+    "Mesdagstraat 53E",
+    "Mesdagstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 53",
+     "use": "kantoorfunctie",
+     "areaM2": 429,
+     "bagId": "0363010000742748"
+    },
+    {
+     "address": "Mesdagstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000996904"
+    },
+    {
+     "address": "Mesdagstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012076403"
+    },
+    {
+     "address": "Mesdagstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012076404"
+    },
+    {
+     "address": "Mesdagstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012076405"
+    },
+    {
+     "address": "Mesdagstraat 53D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012076406"
+    },
+    {
+     "address": "Mesdagstraat 53E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076407"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066015",
+   "addresses": [
+    "Mesdagstraat 57",
+    "Mesdagstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000742764"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11073686770,
+     "lngLat": [
+      4.8964921,
+      52.3482077
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  }
+ ]
+}

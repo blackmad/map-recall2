@@ -1,0 +1,120 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090253",
+   "addresses": [
+    "Lutmastraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000730454"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405516,
+     "lngLat": [
+      4.8969061,
+      52.3508231
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1157405516,
+     "lngLat": [
+      4.8969061,
+      52.3508231
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113324",
+   "addresses": [
+    "Lutmastraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730460"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081383",
+   "addresses": [
+    "Lutmastraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730468"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111051",
+   "addresses": [
+    "Lutmastraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000730473"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068843",
+   "addresses": [
+    "Lutmastraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 91-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000730477"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012101758",
+   "addresses": [
+    "Reijnier Vinkeleskade 9",
+    "Reijnier Vinkeleskade 10",
+    "Reijnier Vinkeleskade 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 9-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000789577"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 10",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000789579"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000789580"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134720",
+   "addresses": [
+    "Reijnier Vinkeleskade 7",
+    "Reijnier Vinkeleskade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis van der Lindenstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000610792"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 7",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000789575"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 8",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000789576"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

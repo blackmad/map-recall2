@@ -1,0 +1,72 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012119571",
+   "addresses": [
+    "Burgemeester Tellegenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000599995"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137541",
+   "addresses": [
+    "Burgemeester Tellegenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000599999"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283112,
+     "lngLat": [
+      4.8982102,
+      52.3502524
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1171283112,
+     "lngLat": [
+      4.8982102,
+      52.3502524
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

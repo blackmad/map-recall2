@@ -1,0 +1,140 @@
+{
+ "street": "Diamantstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122833",
+   "addresses": [
+    "Diamantstraat 94",
+    "Diamantstraat 96",
+    "Diamantstraat 98",
+    "Diamantstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622142"
+    },
+    {
+     "address": "Diamantstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622143"
+    },
+    {
+     "address": "Diamantstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622144"
+    },
+    {
+     "address": "Diamantstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622145"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100810",
+   "addresses": [
+    "Diamantstraat 88",
+    "Diamantstraat 90",
+    "Diamantstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000622139"
+    },
+    {
+     "address": "Diamantstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000622140"
+    },
+    {
+     "address": "Diamantstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000622141"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141969",
+   "addresses": [
+    "Diamantstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622135"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120960",
+   "addresses": [
+    "Diamantstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622131"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120961",
+   "addresses": [
+    "Diamantstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 26-H",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000622127"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12873607626,
+     "lngLat": [
+      4.9056343,
+      52.3518272
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  }
+ ]
+}

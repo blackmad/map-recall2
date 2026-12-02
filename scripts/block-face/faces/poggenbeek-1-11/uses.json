@@ -1,0 +1,105 @@
+{
+ "street": "Poggenbeekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151453",
+   "addresses": [
+    "Poggenbeekstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778796"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111283",
+   "addresses": [
+    "Poggenbeekstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778802"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127642",
+   "addresses": [
+    "Poggenbeekstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000778808"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121168",
+   "addresses": [
+    "Poggenbeekstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000778814"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136582",
+   "addresses": [
+    "Poggenbeekstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000778820"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150770",
+   "addresses": [
+    "Poggenbeekstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000778826"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

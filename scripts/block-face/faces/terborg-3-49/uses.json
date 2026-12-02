@@ -1,0 +1,183 @@
+{
+ "street": "Gerard Terborgstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146709",
+   "addresses": [
+    "Gerard Terborgstraat 3",
+    "Gerard Terborgstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000644309"
+    },
+    {
+     "address": "Gerard Terborgstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000644313"
+    },
+    {
+     "address": "Cornelis van der Lindenstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000610752"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096016",
+   "addresses": [
+    "Gerard Terborgstraat 7",
+    "Gerard Terborgstraat 9",
+    "Gerard Terborgstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000644317"
+    },
+    {
+     "address": "Gerard Terborgstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000644320"
+    },
+    {
+     "address": "Gerard Terborgstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000644325"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113685",
+   "addresses": [
+    "Gerard Terborgstraat 13",
+    "Gerard Terborgstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000644331"
+    },
+    {
+     "address": "Gerard Terborgstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000644337"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123641",
+   "addresses": [
+    "Gerard Terborgstraat 17",
+    "Gerard Terborgstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000644343"
+    },
+    {
+     "address": "Gerard Terborgstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000644346"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116723",
+   "addresses": [
+    "Gerard Terborgstraat 21",
+    "Gerard Terborgstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000644351"
+    },
+    {
+     "address": "Gerard Terborgstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000644356"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118973",
+   "addresses": [
+    "Gerard Terborgstraat 25",
+    "Gerard Terborgstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000644359"
+    },
+    {
+     "address": "Gerard Terborgstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000644365"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102464",
+   "addresses": [
+    "Gerard Terborgstraat 29",
+    "Gerard Terborgstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Terborgstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000644371"
+    },
+    {
+     "address": "Gerard Terborgstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000644377"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

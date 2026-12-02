@@ -1,0 +1,526 @@
+{
+ "street": "Pieter Lodewijk Takstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012132188",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 1A",
+    "Pieter Lodewijk Takstraat 1B",
+    "Pieter Lodewijk Takstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000600103"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000775522"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000775523"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000775524"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173160846,
+     "lngLat": [
+      4.8993616,
+      52.3498458
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "way",
+     "id": 1173160846,
+     "lngLat": [
+      4.8993616,
+      52.3498458
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012117924",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 3A",
+    "Pieter Lodewijk Takstraat 3B",
+    "Pieter Lodewijk Takstraat 3C",
+    "Pieter Lodewijk Takstraat 3D",
+    "Pieter Lodewijk Takstraat 5A",
+    "Pieter Lodewijk Takstraat 5B",
+    "Pieter Lodewijk Takstraat 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000775528"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000775529"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000775530"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000775531"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775536"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775537"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775538"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173160846,
+     "lngLat": [
+      4.8993616,
+      52.3498458
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "way",
+     "id": 1173160846,
+     "lngLat": [
+      4.8993616,
+      52.3498458
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140507",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 7A",
+    "Pieter Lodewijk Takstraat 7B",
+    "Pieter Lodewijk Takstraat 7C",
+    "Pieter Lodewijk Takstraat 9A",
+    "Pieter Lodewijk Takstraat 9B",
+    "Pieter Lodewijk Takstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000775542"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775543"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775544"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775548"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775549"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775550"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114550",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 11A",
+    "Pieter Lodewijk Takstraat 11B",
+    "Pieter Lodewijk Takstraat 11C",
+    "Pieter Lodewijk Takstraat 13A",
+    "Pieter Lodewijk Takstraat 13B",
+    "Pieter Lodewijk Takstraat 13C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000775554"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775555"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775556"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775560"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775561"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775562"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074646",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 15A",
+    "Pieter Lodewijk Takstraat 15B",
+    "Pieter Lodewijk Takstraat 15C",
+    "Pieter Lodewijk Takstraat 17A",
+    "Pieter Lodewijk Takstraat 17B",
+    "Pieter Lodewijk Takstraat 17C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000775566"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775567"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775568"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775572"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775573"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775574"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145598",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 19A",
+    "Pieter Lodewijk Takstraat 19B",
+    "Pieter Lodewijk Takstraat 19C",
+    "Pieter Lodewijk Takstraat 21A",
+    "Pieter Lodewijk Takstraat 21B",
+    "Pieter Lodewijk Takstraat 21C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000775578"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775579"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775580"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775584"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775585"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775586"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096531",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 23A",
+    "Pieter Lodewijk Takstraat 23B",
+    "Pieter Lodewijk Takstraat 23C",
+    "Pieter Lodewijk Takstraat 25A",
+    "Pieter Lodewijk Takstraat 25B",
+    "Pieter Lodewijk Takstraat 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000775590"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775591"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775592"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000775596"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000775597"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000775598"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173160836,
+     "lngLat": [
+      4.8995786,
+      52.3492638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 1173160836,
+     "lngLat": [
+      4.8995786,
+      52.3492638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012101824",
+   "addresses": [
+    "Pieter Lodewijk Takstraat 27A",
+    "Pieter Lodewijk Takstraat 27B",
+    "Pieter Lodewijk Takstraat 27C",
+    "Pieter Lodewijk Takstraat 29",
+    "Pieter Lodewijk Takstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Lodewijk Takstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000775602"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000775603"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000775604"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000775608"
+    },
+    {
+     "address": "Pieter Lodewijk Takstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000775610"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1173160834,
+     "lngLat": [
+      4.8996226,
+      52.3491442
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "way",
+     "id": 1173160834,
+     "lngLat": [
+      4.8996226,
+      52.3491442
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

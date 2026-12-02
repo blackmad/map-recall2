@@ -1,0 +1,129 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012116459",
+   "addresses": [
+    "Van Woustraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 169-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000849176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123909",
+   "addresses": [
+    "Van Woustraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 171-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001018469"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120131,
+     "lngLat": [
+      4.9032151,
+      52.3519599
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "way",
+     "id": 1155120131,
+     "lngLat": [
+      4.9032151,
+      52.3519599
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012135687",
+   "addresses": [
+    "Van Woustraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 173-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000849193"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817853997,
+     "lngLat": [
+      4.9033706,
+      52.351936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "173-H",
+      "addr:postcode": "1074AL",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "check_date": "2024-12-20",
+      "cuisine": "indian",
+      "name": "Namaste",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.namasteindiaamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148987",
+   "addresses": [
+    "Van Woustraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 175-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000849200"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

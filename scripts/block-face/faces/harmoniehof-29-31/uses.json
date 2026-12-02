@@ -1,0 +1,55 @@
+{
+ "street": "Harmoniehof",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012149357",
+   "addresses": [
+    "Harmoniehof 31",
+    "Harmoniehof 31A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 31-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000658773"
+    },
+    {
+     "address": "Harmoniehof 31A-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000658777"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107746",
+   "addresses": [
+    "Harmoniehof 29",
+    "Harmoniehof 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 29-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000658765"
+    },
+    {
+     "address": "Harmoniehof 30-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000658769"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

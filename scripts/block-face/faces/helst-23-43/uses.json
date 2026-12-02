@@ -1,0 +1,230 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122049",
+   "addresses": [
+    "Tweede Van der Helststraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 16",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000837466"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1749450014,
+     "lngLat": [
+      4.894842,
+      52.3512681
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "fountain": "bubbler",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 2817777775,
+     "lngLat": [
+      4.8949903,
+      52.351224
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1073AS",
+      "addr:street": "Van der Helstplein",
+      "check_date": "2026-01-01",
+      "email": "info@wasserettequickclean.nl",
+      "name": "Quick Clean",
+      "opening_hours": "Mo-Fr 08:00-18:00; Sa 09:00-18:00",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://wasserettequickclean.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012095350",
+   "addresses": [
+    "Tweede Van der Helststraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 25-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000554047"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817779771,
+     "lngLat": [
+      4.8948901,
+      52.351134
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1073AG",
+      "addr:street": "Tweede Van der Helststraat",
+      "check_date": "2024-07-19",
+      "name": "Kapsalon Naomi",
+      "opening_hours": "Mo-Th 08:30-17:00; Sa 08:00-16:00",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012064737",
+   "addresses": [
+    "Tweede Van der Helststraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000554055"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119961",
+   "addresses": [
+    "Tweede Van der Helststraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000554063"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112663",
+   "addresses": [
+    "Tweede Van der Helststraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000554071"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061554",
+   "addresses": [
+    "Tweede Van der Helststraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000554078"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146637",
+   "addresses": [
+    "Tweede Van der Helststraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000554082"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134704",
+   "addresses": [
+    "Tweede Van der Helststraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000554090"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116413",
+   "addresses": [
+    "Tweede Van der Helststraat 39",
+    "Tweede Van der Helststraat 41",
+    "Tweede Van der Helststraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 43",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000993244"
+    },
+    {
+     "address": "Tweede Van der Helststraat 41",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000554098"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

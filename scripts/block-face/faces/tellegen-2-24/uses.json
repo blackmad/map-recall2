@@ -1,0 +1,216 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151911",
+   "addresses": [
+    "Burgemeester Tellegenstraat 20",
+    "Burgemeester Tellegenstraat 22",
+    "Burgemeester Tellegenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600015"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000600011"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600007"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283109,
+     "lngLat": [
+      4.8979896,
+      52.3506559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1171283109,
+     "lngLat": [
+      4.8979896,
+      52.3506559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012102429",
+   "addresses": [
+    "Burgemeester Tellegenstraat 12",
+    "Burgemeester Tellegenstraat 14",
+    "Burgemeester Tellegenstraat 16",
+    "Burgemeester Tellegenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000599998"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000600005"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000600002"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000599994"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283109,
+     "lngLat": [
+      4.8979896,
+      52.3506559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1171283109,
+     "lngLat": [
+      4.8979896,
+      52.3506559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012126935",
+   "addresses": [
+    "Burgemeester Tellegenstraat 6",
+    "Burgemeester Tellegenstraat 8",
+    "Burgemeester Tellegenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000599981"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000599986"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000599990"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083047",
+   "addresses": [
+    "Burgemeester Tellegenstraat 2",
+    "Burgemeester Tellegenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 2",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001040433"
+    },
+    {
+     "address": "Lutmastraat 130",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000730569"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001040434"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3922140087,
+     "lngLat": [
+      4.8977881,
+      52.3508366
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Paskamer",
+      "name:ja": "パスカメール ワインバー",
+      "phone": "+31 20 362 7468",
+      "website": "https://www.paskamer.nu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

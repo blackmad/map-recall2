@@ -1,0 +1,2128 @@
+{
+ "street": "Granaatstraat",
+ "seed": "0363100012065533",
+ "members": [
+  "0363100012065533",
+  "0363100012100649",
+  "0363100012077205",
+  "0363100012150393",
+  "0363100012145840",
+  "0363100012151557",
+  "0363100012067225",
+  "0363100012086290",
+  "0363100012072958",
+  "0363100012065480",
+  "0363100012069247",
+  "0363100012081435",
+  "0363100012066101"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012065533 (face continues: 142526)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012066101 (face continues: 144809)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061930",
+   "reason": "frontage 39.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012065643",
+   "reason": "frontage 115.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012067987",
+   "reason": "frontage 149.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068158",
+   "reason": "frontage 127.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068226",
+   "reason": "frontage 119.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068804",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012069035",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012069296",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012069756",
+   "reason": "frontage 149.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070614",
+   "reason": "frontage 90.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012071708",
+   "reason": "frontage 80.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012061208",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012062200",
+   "reason": "frontage 180.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012062316",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012062737",
+   "reason": "sightline to Granaatstraat crosses 0363100012139441"
+  },
+  {
+   "pandId": "0363100012063092",
+   "reason": "sightline to Granaatstraat crosses 0363100012142526"
+  },
+  {
+   "pandId": "0363100012063923",
+   "reason": "frontage 185.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "frontage 104.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012065930",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068711",
+   "reason": "sightline to Granaatstraat crosses 0363100012070920"
+  },
+  {
+   "pandId": "0363100012069306",
+   "reason": "frontage 58.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070355",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070575",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012062091",
+   "reason": "frontage 122.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012065822",
+   "reason": "frontage 171.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012066159",
+   "reason": "frontage 123.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012066262",
+   "reason": "frontage 160.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012066456",
+   "reason": "frontage 169.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 180.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068599",
+   "reason": "frontage 131.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012068805",
+   "reason": "frontage 106.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070076",
+   "reason": "frontage 92.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012070819",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012071818",
+   "reason": "frontage 135.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "frontage 154.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012067672",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012067820",
+   "reason": "frontage 133.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "frontage 206.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012072543",
+   "reason": "frontage 218.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012073244",
+   "reason": "frontage 106.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012074537",
+   "reason": "frontage 124.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012074986",
+   "reason": "frontage 116.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077907",
+   "reason": "frontage 162.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077909",
+   "reason": "frontage 88.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077981",
+   "reason": "frontage 120.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012078300",
+   "reason": "frontage 129.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012079601",
+   "reason": "frontage 80.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080383",
+   "reason": "frontage 139.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080891",
+   "reason": "frontage 157.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012081212",
+   "reason": "frontage 169.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012081276",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012071895",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012072051",
+   "reason": "frontage 43.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012072867",
+   "reason": "frontage 56.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012073606",
+   "reason": "sightline to Granaatstraat crosses 0363100012100751"
+  },
+  {
+   "pandId": "0363100012073881",
+   "reason": "sightline to Granaatstraat crosses 0363100012109009"
+  },
+  {
+   "pandId": "0363100012075212",
+   "reason": "frontage 147.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012075596",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012076614",
+   "reason": "frontage 45.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012076800",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012076909",
+   "reason": "frontage 132.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077366",
+   "reason": "sightline to Granaatstraat crosses 0363100012073881"
+  },
+  {
+   "pandId": "0363100012077588",
+   "reason": "frontage 151.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077594",
+   "reason": "frontage 43.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012077762",
+   "reason": "frontage 53.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012078640",
+   "reason": "frontage 70.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012079249",
+   "reason": "frontage 60.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080338",
+   "reason": "frontage 120.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080354",
+   "reason": "frontage 44.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080592",
+   "reason": "frontage 141.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080811",
+   "reason": "frontage 43.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012081866",
+   "reason": "frontage 43.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012071988",
+   "reason": "frontage 144.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012076640",
+   "reason": "frontage 110.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 159.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "frontage 185.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012081063",
+   "reason": "frontage 159.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012081652",
+   "reason": "frontage 164.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "frontage 193.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012076647",
+   "reason": "frontage 222.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012079718",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012082188",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012082743",
+   "reason": "frontage 38.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012083955",
+   "reason": "frontage 128.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012084857",
+   "reason": "frontage 90.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012085040",
+   "reason": "frontage 120.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012088659",
+   "reason": "frontage 149.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012089794",
+   "reason": "frontage 113.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090909",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091110",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092529",
+   "reason": "frontage 140.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092591",
+   "reason": "frontage 123.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092748",
+   "reason": "frontage 165.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012093855",
+   "reason": "frontage 164.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012082163",
+   "reason": "sightline to Granaatstraat crosses 0363100012073881"
+  },
+  {
+   "pandId": "0363100012082661",
+   "reason": "frontage 143.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012082838",
+   "reason": "frontage 66.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012083134",
+   "reason": "frontage 43.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012086044",
+   "reason": "frontage 135.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012087217",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012087294",
+   "reason": "frontage 52.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012087347",
+   "reason": "frontage 62.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012087734",
+   "reason": "frontage 43.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012087740",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012088770",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012089177",
+   "reason": "sightline to Granaatstraat crosses 0363100012077205"
+  },
+  {
+   "pandId": "0363100012090024",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090068",
+   "reason": "frontage 70.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090287",
+   "reason": "sightline to Granaatstraat crosses 0363100012123617"
+  },
+  {
+   "pandId": "0363100012090310",
+   "reason": "sightline to Granaatstraat crosses 0363100012061638"
+  },
+  {
+   "pandId": "0363100012090523",
+   "reason": "frontage 45.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090545",
+   "reason": "frontage 113.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090944",
+   "reason": "frontage 53.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091197",
+   "reason": "frontage 143.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091392",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092110",
+   "reason": "frontage 56.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092262",
+   "reason": "frontage 141.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092767",
+   "reason": "frontage 115.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 130.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "frontage 185.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 168.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012090335",
+   "reason": "frontage 152.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091423",
+   "reason": "frontage 116.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091889",
+   "reason": "frontage 152.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012091997",
+   "reason": "frontage 162.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092188",
+   "reason": "frontage 116.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012092881",
+   "reason": "frontage 114.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012083265",
+   "reason": "frontage 155.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012084974",
+   "reason": "frontage 180.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012093316",
+   "reason": "frontage 162.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012093891",
+   "reason": "frontage 174.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012093936",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012094467",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012095787",
+   "reason": "frontage 113.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096126",
+   "reason": "frontage 156.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012097355",
+   "reason": "frontage 81.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012098276",
+   "reason": "frontage 158.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012098561",
+   "reason": "frontage 180.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104094",
+   "reason": "frontage 116.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104342",
+   "reason": "frontage 40.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012095792",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096123",
+   "reason": "frontage 42.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096418",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096514",
+   "reason": "frontage 61.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096711",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096970",
+   "reason": "frontage 140.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012097139",
+   "reason": "sightline to Granaatstraat crosses 0363100012115881"
+  },
+  {
+   "pandId": "0363100012099268",
+   "reason": "frontage 50.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "frontage 92.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012100696",
+   "reason": "frontage 154.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012100751",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012101414",
+   "reason": "frontage 32.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012101573",
+   "reason": "frontage 46.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012101727",
+   "reason": "frontage 113.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012102131",
+   "reason": "frontage 55.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "frontage 37.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012102463",
+   "reason": "frontage 188.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012102474",
+   "reason": "frontage 32.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012103091",
+   "reason": "frontage 64.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012103599",
+   "reason": "frontage 118.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012103937",
+   "reason": "frontage 141.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "frontage 186.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012095096",
+   "reason": "frontage 122.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "frontage 153.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "frontage 178.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012096056",
+   "reason": "frontage 134.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012097338",
+   "reason": "frontage 147.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "frontage 164.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104527",
+   "reason": "frontage 126.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104588",
+   "reason": "frontage 93.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104789",
+   "reason": "frontage 140.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012098278",
+   "reason": "frontage 229.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 162.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 198.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012104669",
+   "reason": "frontage 167.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012106952",
+   "reason": "frontage 213.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107451",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107785",
+   "reason": "frontage 163.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107856",
+   "reason": "frontage 42.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012108069",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012109121",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110604",
+   "reason": "frontage 123.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110807",
+   "reason": "frontage 121.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012111637",
+   "reason": "frontage 146.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012112619",
+   "reason": "frontage 94.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012113058",
+   "reason": "frontage 152.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114331",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114804",
+   "reason": "frontage 115.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012115611",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012116633",
+   "reason": "frontage 148.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012117077",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012105258",
+   "reason": "frontage 32.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012106321",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012106432",
+   "reason": "frontage 38.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107017",
+   "reason": "frontage 38.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107628",
+   "reason": "frontage 43.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012107863",
+   "reason": "frontage 184.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012109521",
+   "reason": "frontage 113.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110853",
+   "reason": "frontage 50.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110907",
+   "reason": "frontage 141.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012113738",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114655",
+   "reason": "frontage 35.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114930",
+   "reason": "frontage 32.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012115963",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012115978",
+   "reason": "frontage 141.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "frontage 91.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012116261",
+   "reason": "sightline to Granaatstraat crosses 0363100012063092"
+  },
+  {
+   "pandId": "0363100012116845",
+   "reason": "frontage 141.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012105798",
+   "reason": "frontage 109.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012108354",
+   "reason": "frontage 92.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012109161",
+   "reason": "frontage 122.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012111180",
+   "reason": "frontage 126.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "frontage 179.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "frontage 179.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012114994",
+   "reason": "frontage 128.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012115140",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012115172",
+   "reason": "frontage 156.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "frontage 199.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 142.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 201.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012113766",
+   "reason": "frontage 212.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012121510",
+   "reason": "frontage 182.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012122459",
+   "reason": "frontage 114.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012125675",
+   "reason": "frontage 150.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012125816",
+   "reason": "frontage 158.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012128121",
+   "reason": "frontage 156.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012128656",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012128739",
+   "reason": "frontage 87.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012129208",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012117385",
+   "reason": "frontage 37.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012117395",
+   "reason": "frontage 117.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012118746",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012118765",
+   "reason": "frontage 68.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012119528",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012119631",
+   "reason": "frontage 45.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012119775",
+   "reason": "frontage 144.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012120109",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012121476",
+   "reason": "frontage 41.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012121948",
+   "reason": "sightline to Granaatstraat crosses 0363100012099329"
+  },
+  {
+   "pandId": "0363100012122899",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012123057",
+   "reason": "frontage 31.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012123617",
+   "reason": "sightline to Granaatstraat crosses 0363100012144809"
+  },
+  {
+   "pandId": "0363100012123691",
+   "reason": "frontage 135.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012124873",
+   "reason": "frontage 46.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012124978",
+   "reason": "frontage 32.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012124982",
+   "reason": "frontage 113.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012125630",
+   "reason": "frontage 50.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012126269",
+   "reason": "frontage 127.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012126537",
+   "reason": "frontage 38.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012126647",
+   "reason": "frontage 52.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012126717",
+   "reason": "sightline to Granaatstraat crosses 0363100012121948"
+  },
+  {
+   "pandId": "0363100012127490",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "frontage 88.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012117427",
+   "reason": "frontage 168.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012118057",
+   "reason": "frontage 121.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012118298",
+   "reason": "frontage 130.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012121423",
+   "reason": "frontage 96.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012122124",
+   "reason": "frontage 90.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012122624",
+   "reason": "frontage 155.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012122833",
+   "reason": "frontage 153.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "frontage 152.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012127135",
+   "reason": "frontage 157.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012128416",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012119476",
+   "reason": "frontage 219.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 192.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 197.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012124907",
+   "reason": "frontage 205.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 186.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 204.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012129611",
+   "reason": "frontage 81.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012129907",
+   "reason": "frontage 97.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130617",
+   "reason": "frontage 171.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130939",
+   "reason": "frontage 114.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130951",
+   "reason": "frontage 115.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131198",
+   "reason": "frontage 84.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131326",
+   "reason": "frontage 65.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131685",
+   "reason": "frontage 116.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012132241",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012133417",
+   "reason": "frontage 149.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134191",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134311",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012135271",
+   "reason": "frontage 97.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012137236",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012138177",
+   "reason": "frontage 142.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012139258",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131055",
+   "reason": "frontage 87.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131378",
+   "reason": "frontage 136.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131562",
+   "reason": "frontage 64.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012132692",
+   "reason": "frontage 57.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012132982",
+   "reason": "sightline to Granaatstraat crosses 0363100012097139"
+  },
+  {
+   "pandId": "0363100012133006",
+   "reason": "frontage 39.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012133267",
+   "reason": "sightline to Granaatstraat crosses 0363100012115881"
+  },
+  {
+   "pandId": "0363100012133365",
+   "reason": "sightline to Granaatstraat crosses 0363100012090287"
+  },
+  {
+   "pandId": "0363100012133438",
+   "reason": "frontage 186.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012133955",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134334",
+   "reason": "frontage 142.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134407",
+   "reason": "frontage 141.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134511",
+   "reason": "frontage 168.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012135055",
+   "reason": "frontage 183.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012135723",
+   "reason": "frontage 30.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012136707",
+   "reason": "frontage 162.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012137130",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012138494",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012139034",
+   "reason": "frontage 139.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130160",
+   "reason": "frontage 153.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130964",
+   "reason": "frontage 113.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "frontage 177.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012132033",
+   "reason": "frontage 121.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 153.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012133372",
+   "reason": "frontage 161.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012133832",
+   "reason": "frontage 97.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012137340",
+   "reason": "frontage 99.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 131.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 183.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 152.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130496",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "frontage 250.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012134909",
+   "reason": "frontage 221.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012140460",
+   "reason": "frontage 118.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012141719",
+   "reason": "frontage 145.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012141851",
+   "reason": "frontage 149.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144018",
+   "reason": "frontage 120.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144218",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144583",
+   "reason": "frontage 225.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012145055",
+   "reason": "frontage 66.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012146229",
+   "reason": "frontage 113.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012146834",
+   "reason": "frontage 46.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148248",
+   "reason": "frontage 191.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148385",
+   "reason": "frontage 83.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148918",
+   "reason": "frontage 94.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149140",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149314",
+   "reason": "frontage 170.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012139499",
+   "reason": "frontage 50.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012140206",
+   "reason": "frontage 32.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012140390",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012140520",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012141789",
+   "reason": "frontage 69.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012141885",
+   "reason": "frontage 67.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012142014",
+   "reason": "frontage 113.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144342",
+   "reason": "frontage 46.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144694",
+   "reason": "frontage 142.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012144977",
+   "reason": "frontage 113.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012145261",
+   "reason": "sightline to Granaatstraat crosses 0363100012099329"
+  },
+  {
+   "pandId": "0363100012145526",
+   "reason": "frontage 32.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012145661",
+   "reason": "frontage 173.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012147116",
+   "reason": "frontage 47.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012147655",
+   "reason": "sightline to Granaatstraat crosses 0363100012065480"
+  },
+  {
+   "pandId": "0363100012147743",
+   "reason": "frontage 36.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148418",
+   "reason": "frontage 67.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148597",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148985",
+   "reason": "frontage 124.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "frontage 172.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012142159",
+   "reason": "frontage 154.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 152.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012146073",
+   "reason": "frontage 167.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012147597",
+   "reason": "frontage 104.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "frontage 179.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 198.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "frontage 200.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 179.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 199.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 181.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012146295",
+   "reason": "frontage 233.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149156",
+   "reason": "frontage 210.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149364",
+   "reason": "frontage 129.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012150793",
+   "reason": "frontage 83.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012151344",
+   "reason": "frontage 80.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012151979",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012183252",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012187958",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012189978",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012190369",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012190663",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012191264",
+   "reason": "frontage 105.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012191266",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012195660",
+   "reason": "frontage 107.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012195889",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012197269",
+   "reason": "frontage 100.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012197599",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012198151",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012198795",
+   "reason": "frontage 108.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012199833",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012200218",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012200779",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149398",
+   "reason": "frontage 43.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149612",
+   "reason": "frontage 113.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149865",
+   "reason": "frontage 159.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012150149",
+   "reason": "frontage 34.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012150185",
+   "reason": "frontage 127.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012150210",
+   "reason": "frontage 145.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012151555",
+   "reason": "frontage 60.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012154044",
+   "reason": "frontage 35.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012155157",
+   "reason": "frontage 43.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012184787",
+   "reason": "frontage 55.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012187142",
+   "reason": "frontage 56.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012189385",
+   "reason": "sightline to Granaatstraat crosses 0363100012145261"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "frontage 92.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012193852",
+   "reason": "frontage 108.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012200896",
+   "reason": "frontage 130.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "frontage 180.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012149685",
+   "reason": "frontage 89.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "frontage 117.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012150190",
+   "reason": "frontage 167.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012151189",
+   "reason": "frontage 217.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "frontage 167.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012154606",
+   "reason": "frontage 225.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012186188",
+   "reason": "frontage 199.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012192476",
+   "reason": "frontage 213.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012194036",
+   "reason": "frontage 216.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012197778",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012199274",
+   "reason": "frontage 188.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012200082",
+   "reason": "frontage 196.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012203081",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012204555",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012205382",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012208865",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012211207",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012212628",
+   "reason": "frontage 183.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012214142",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012215334",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012215662",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012218292",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012219074",
+   "reason": "frontage 109.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012220852",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012224234",
+   "reason": "frontage 102.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012226213",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012227177",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012227331",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012229718",
+   "reason": "frontage 100.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012201661",
+   "reason": "frontage 130.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012205209",
+   "reason": "frontage 131.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012206002",
+   "reason": "frontage 134.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012206607",
+   "reason": "frontage 129.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012207594",
+   "reason": "frontage 130.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012213401",
+   "reason": "frontage 155.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012214828",
+   "reason": "frontage 156.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012216888",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012216986",
+   "reason": "frontage 118.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012219740",
+   "reason": "frontage 130.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012221179",
+   "reason": "frontage 130.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012222433",
+   "reason": "sightline to Granaatstraat crosses 0363100012061638"
+  },
+  {
+   "pandId": "0363100012223273",
+   "reason": "frontage 130.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012223361",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012224854",
+   "reason": "frontage 154.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012225025",
+   "reason": "frontage 136.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012225519",
+   "reason": "frontage 142.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012226436",
+   "reason": "frontage 130.3 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012229101",
+   "reason": "frontage 133.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012206604",
+   "reason": "frontage 169.8 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012202875",
+   "reason": "frontage 178.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012205348",
+   "reason": "frontage 202.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012207986",
+   "reason": "frontage 201.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012208932",
+   "reason": "frontage 187.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012209390",
+   "reason": "frontage 218.7 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012211598",
+   "reason": "frontage 190.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012214861",
+   "reason": "frontage 217.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012219795",
+   "reason": "frontage 215.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012223728",
+   "reason": "frontage 186.2 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012224007",
+   "reason": "frontage 215.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012229035",
+   "reason": "frontage 213.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012230555",
+   "reason": "frontage 140.1 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "frontage 134.0 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "frontage 162.6 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012234293",
+   "reason": "frontage 100.5 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012234276",
+   "reason": "frontage 130.9 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 156.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012233247",
+   "reason": "frontage 210.4 m from Granaatstraat"
+  },
+  {
+   "pandId": "0363100012234809",
+   "reason": "no frontage on Granaatstraat: No footprint edge faces Granaatstraat"
+  },
+  {
+   "pandId": "0363100012061638",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012063366",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109009",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151054",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012065533",
+   "alongM": 0,
+   "widthM": 8.47,
+   "eavesM": 11.86,
+   "roofMaxM": 11.87,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100649",
+   "alongM": 7.71,
+   "widthM": 6.96,
+   "eavesM": 11.87,
+   "roofMaxM": 11.89,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012077205",
+   "alongM": 14.67,
+   "widthM": 6.96,
+   "eavesM": 11.8,
+   "roofMaxM": 11.82,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012150393",
+   "alongM": 22.4,
+   "widthM": 8.49,
+   "eavesM": 11.68,
+   "roofMaxM": 15.16,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145840",
+   "alongM": 31.26,
+   "widthM": 3.51,
+   "eavesM": 14.69,
+   "roofMaxM": 14.74,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012151557",
+   "alongM": 36.2,
+   "widthM": 6.37,
+   "eavesM": 14.71,
+   "roofMaxM": 14.73,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067225",
+   "alongM": 44.25,
+   "widthM": 9.72,
+   "eavesM": 14.77,
+   "roofMaxM": 14.82,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086290",
+   "alongM": 52.29,
+   "widthM": 6.37,
+   "eavesM": 14.77,
+   "roofMaxM": 14.82,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012072958",
+   "alongM": 57.23,
+   "widthM": 3.51,
+   "eavesM": 14.86,
+   "roofMaxM": 14.93,
+   "storeys3dbag": 5,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012065480",
+   "alongM": 65.9,
+   "widthM": 8.11,
+   "eavesM": 11.76,
+   "roofMaxM": 16.37,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012069247",
+   "alongM": 74.01,
+   "widthM": 8.11,
+   "eavesM": 11.73,
+   "roofMaxM": 11.73,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081435",
+   "alongM": 81.48,
+   "widthM": 6.83,
+   "eavesM": 11.7,
+   "roofMaxM": 11.72,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012066101",
+   "alongM": 88.35,
+   "widthM": 6.91,
+   "eavesM": 11.71,
+   "roofMaxM": 11.71,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  }
+ ]
+}

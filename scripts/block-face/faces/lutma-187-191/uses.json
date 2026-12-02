@@ -1,0 +1,180 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233555",
+   "addresses": [
+    "Lutmastraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 177",
+     "use": "winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000849208"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 461797232,
+     "lngLat": [
+      4.9033414,
+      52.3517514
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "payment:coins": "yes",
+      "ref:mobile-payment": "13087",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 2817854208,
+     "lngLat": [
+      4.9034234,
+      52.3518071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "177",
+      "addr:postcode": "1074AL",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "check_date": "2024-12-20",
+      "cuisine": "lebanese",
+      "name": "Le Falafel",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.lefalafel-amsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012119913",
+   "addresses": [
+    "Lutmastraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 189-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730743"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817854291,
+     "lngLat": [
+      4.9036094,
+      52.3518261
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "189-H",
+      "addr:postcode": "1074TV",
+      "addr:street": "Lutmastraat",
+      "amenity": "restaurant",
+      "check_date": "2024-12-20",
+      "cuisine": "italian",
+      "name": "GialloArancio",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157671",
+   "addresses": [
+    "Lutmastraat 191A",
+    "Lutmastraat 191B",
+    "Lutmastraat 191C",
+    "Lutmastraat 191D",
+    "Lutmastraat 191E",
+    "Lutmastraat 191F",
+    "Lutmastraat 191G",
+    "Lutmastraat 191H",
+    "Lutmastraat 191K",
+    "Lutmastraat 191L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 191A",
+     "use": "industriefunctie",
+     "areaM2": 130,
+     "bagId": "0363010000992129"
+    },
+    {
+     "address": "Lutmastraat 191B",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010000992130"
+    },
+    {
+     "address": "Lutmastraat 191C",
+     "use": "industriefunctie",
+     "areaM2": 135,
+     "bagId": "0363010000992131"
+    },
+    {
+     "address": "Lutmastraat 191D",
+     "use": "industriefunctie",
+     "areaM2": 125,
+     "bagId": "0363010000992132"
+    },
+    {
+     "address": "Lutmastraat 191E",
+     "use": "industriefunctie",
+     "areaM2": 200,
+     "bagId": "0363010000992133"
+    },
+    {
+     "address": "Lutmastraat 191F",
+     "use": "industriefunctie",
+     "areaM2": 213,
+     "bagId": "0363010000992134"
+    },
+    {
+     "address": "Lutmastraat 191G",
+     "use": "industriefunctie",
+     "areaM2": 445,
+     "bagId": "0363010000992135"
+    },
+    {
+     "address": "Lutmastraat 191H",
+     "use": "industriefunctie",
+     "areaM2": 667,
+     "bagId": "0363010000992136"
+    },
+    {
+     "address": "Lutmastraat 191L",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000992138"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

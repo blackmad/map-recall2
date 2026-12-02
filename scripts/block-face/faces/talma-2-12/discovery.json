@@ -1,0 +1,649 @@
+{
+ "street": "Talmastraat",
+ "seed": "0363100012108291",
+ "members": [
+  "0363100012124691",
+  "0363100012110847",
+  "0363100012108291"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012144789 32.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065125",
+   "reason": "frontage 37.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012065496",
+   "reason": "frontage 49.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012067087",
+   "reason": "frontage 37.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012067432",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012067830",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012068069",
+   "reason": "frontage 67.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "frontage 35.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "frontage 104.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "frontage 60.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012072869",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012074602",
+   "reason": "sightline to Talmastraat crosses 0363100012144789"
+  },
+  {
+   "pandId": "0363100012075029",
+   "reason": "sightline to Talmastraat crosses 0363100012067432"
+  },
+  {
+   "pandId": "0363100012075169",
+   "reason": "frontage 106.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012076951",
+   "reason": "frontage 104.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "frontage 67.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012078929",
+   "reason": "sightline to Talmastraat crosses 0363100012098746"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "sightline to Talmastraat crosses 0363100012108291"
+  },
+  {
+   "pandId": "0363100012080019",
+   "reason": "frontage 30.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012082317",
+   "reason": "frontage 37.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "frontage 116.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012084096",
+   "reason": "sightline to Talmastraat crosses 0363100012098746"
+  },
+  {
+   "pandId": "0363100012084295",
+   "reason": "frontage 61.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012084696",
+   "reason": "frontage 58.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 81.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "frontage 44.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 81.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012090265",
+   "reason": "sightline to Talmastraat crosses 0363100012124691"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 91.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012098279",
+   "reason": "frontage 49.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012100564",
+   "reason": "frontage 55.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 98.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012062120",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 46.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012069405",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012085547",
+   "reason": "frontage 35.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 45.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 46.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012103542",
+   "reason": "frontage 98.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012109662",
+   "reason": "frontage 73.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012109756",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012110143",
+   "reason": "frontage 31.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "frontage 91.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012113883",
+   "reason": "frontage 43.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012115826",
+   "reason": "frontage 56.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012117924",
+   "reason": "frontage 87.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012123546",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012126661",
+   "reason": "sightline to Talmastraat crosses 0363100012072869"
+  },
+  {
+   "pandId": "0363100012127281",
+   "reason": "sightline to Talmastraat crosses 0363100012067432"
+  },
+  {
+   "pandId": "0363100012130351",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012132188",
+   "reason": "frontage 79.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012133212",
+   "reason": "frontage 68.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012137574",
+   "reason": "sightline to Talmastraat crosses 0363100012108291"
+  },
+  {
+   "pandId": "0363100012139866",
+   "reason": "sightline to Talmastraat crosses 0363100012137859"
+  },
+  {
+   "pandId": "0363100012139985",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012140507",
+   "reason": "frontage 101.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "frontage 48.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012140896",
+   "reason": "frontage 37.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012140973",
+   "reason": "frontage 45.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 73.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012142626",
+   "reason": "frontage 31.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012144332",
+   "reason": "frontage 67.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012150156",
+   "reason": "frontage 30.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012151609",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012151758",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "frontage 84.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "frontage 46.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 45.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012111393",
+   "reason": "frontage 41.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 46.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "sightline to Talmastraat crosses 0363100012096072"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "frontage 45.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012136508",
+   "reason": "frontage 52.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 76.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "frontage 45.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "frontage 56.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "frontage 45.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "frontage 58.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194554",
+   "reason": "sightline to Talmastraat crosses 0363100012108291"
+  },
+  {
+   "pandId": "0363100012194555",
+   "reason": "sightline to Talmastraat crosses 0363100012110847"
+  },
+  {
+   "pandId": "0363100012194556",
+   "reason": "frontage 32.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194557",
+   "reason": "frontage 34.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "frontage 43.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194651",
+   "reason": "frontage 99.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194652",
+   "reason": "frontage 97.2 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194653",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012194654",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 49.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 49.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194657",
+   "reason": "frontage 57.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194658",
+   "reason": "frontage 55.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012194662",
+   "reason": "frontage 94.1 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012194663",
+   "reason": "frontage 96.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 73.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 73.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 73.6 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200492",
+   "reason": "frontage 59.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200493",
+   "reason": "frontage 62.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200494",
+   "reason": "frontage 61.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200495",
+   "reason": "frontage 73.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200496",
+   "reason": "frontage 72.5 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200510",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200511",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200512",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200513",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200514",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200515",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200598",
+   "reason": "frontage 43.0 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012200599",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200600",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012200601",
+   "reason": "sightline to Talmastraat crosses 0363100012098746"
+  },
+  {
+   "pandId": "0363100012200602",
+   "reason": "no frontage on Talmastraat: No footprint edge faces Talmastraat"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "frontage 42.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "frontage 42.7 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "frontage 42.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "sightline to Talmastraat crosses 0363100012117215"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "frontage 42.9 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "sightline to Talmastraat crosses 0363100012062439"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "sightline to Talmastraat crosses 0363100012096233"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "frontage 42.8 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "frontage 42.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230085",
+   "reason": "frontage 42.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230086",
+   "reason": "frontage 42.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "sightline to Talmastraat crosses 0363100012127292"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "frontage 72.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012233494",
+   "reason": "frontage 85.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 72.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "frontage 72.3 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012237197",
+   "reason": "frontage 72.4 m from Talmastraat"
+  },
+  {
+   "pandId": "0363100012096072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146578",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012124691",
+   "alongM": -26.47,
+   "widthM": 9.65,
+   "eavesM": 9.68,
+   "roofMaxM": 18.54,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110847",
+   "alongM": -15.01,
+   "widthM": 13.28,
+   "eavesM": 9.85,
+   "roofMaxM": 12.68,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012108291",
+   "alongM": 0,
+   "widthM": 16.74,
+   "eavesM": 9.98,
+   "roofMaxM": 18.5,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

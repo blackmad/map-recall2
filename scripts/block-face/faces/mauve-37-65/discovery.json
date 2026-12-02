@@ -1,0 +1,2015 @@
+{
+ "street": "Mauvestraat",
+ "seed": "0363100012078300",
+ "members": [
+  "0363100012078300",
+  "0363100012074537",
+  "0363100012110604",
+  "0363100012085040",
+  "0363100012065643",
+  "0363100012131685",
+  "0363100012130951",
+  "0363100012074986",
+  "0363100012122459",
+  "0363100012130939",
+  "0363100012114804",
+  "0363100012104094",
+  "0363100012140460",
+  "0363100012068226"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012078300 (face continues: 083955)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012068226 (face continues: 092591 110807)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061930",
+   "reason": "frontage 83.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012062041",
+   "reason": "frontage 67.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012064702",
+   "reason": "frontage 39.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012066366",
+   "reason": "frontage 38.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012067109",
+   "reason": "sightline to Mauvestraat crosses 0363100012085283"
+  },
+  {
+   "pandId": "0363100012068069",
+   "reason": "frontage 122.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "frontage 97.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012068158",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012069035",
+   "reason": "frontage 59.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012069296",
+   "reason": "sightline to Mauvestraat crosses 0363100012129208"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "frontage 95.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012070281",
+   "reason": "frontage 36.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "frontage 97.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012070614",
+   "reason": "frontage 40.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012071443",
+   "reason": "frontage 62.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012071708",
+   "reason": "frontage 40.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012072525",
+   "reason": "frontage 33.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012073244",
+   "reason": "sightline to Mauvestraat crosses 0363100012089794"
+  },
+  {
+   "pandId": "0363100012074602",
+   "reason": "frontage 95.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012063092",
+   "reason": "frontage 139.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012064995",
+   "reason": "frontage 177.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012065533",
+   "reason": "frontage 148.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012068711",
+   "reason": "frontage 168.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012069306",
+   "reason": "frontage 81.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012070920",
+   "reason": "frontage 161.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012073606",
+   "reason": "frontage 117.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012073881",
+   "reason": "frontage 138.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 190.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 194.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 199.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 188.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "frontage 118.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012067820",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 73.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012068854",
+   "reason": "frontage 87.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "frontage 50.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 58.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "frontage 40.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "frontage 88.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "frontage 95.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077305",
+   "reason": "frontage 128.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077909",
+   "reason": "frontage 40.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077953",
+   "reason": "frontage 39.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077981",
+   "reason": "sightline to Mauvestraat crosses 0363100012078300"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "frontage 158.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012079601",
+   "reason": "frontage 40.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080383",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080543",
+   "reason": "frontage 96.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080724",
+   "reason": "frontage 87.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080891",
+   "reason": "sightline to Mauvestraat crosses 0363100012069756"
+  },
+  {
+   "pandId": "0363100012081429",
+   "reason": "frontage 109.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012081805",
+   "reason": "frontage 67.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012082188",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012082743",
+   "reason": "frontage 82.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012082875",
+   "reason": "frontage 41.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "frontage 94.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012084696",
+   "reason": "frontage 122.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 139.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012084857",
+   "reason": "frontage 41.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012075212",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012076614",
+   "reason": "frontage 115.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012076800",
+   "reason": "frontage 165.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012076909",
+   "reason": "frontage 139.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077205",
+   "reason": "frontage 163.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077366",
+   "reason": "frontage 138.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012077588",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012079249",
+   "reason": "frontage 115.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080338",
+   "reason": "frontage 99.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080811",
+   "reason": "frontage 138.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012082163",
+   "reason": "frontage 138.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012083134",
+   "reason": "frontage 159.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012076640",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 171.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 157.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 206.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "frontage 148.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "frontage 40.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012076003",
+   "reason": "sightline to Mauvestraat crosses 0363100012110678"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "frontage 43.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012083265",
+   "reason": "frontage 40.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012084974",
+   "reason": "frontage 40.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012085163",
+   "reason": "frontage 37.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012085283",
+   "reason": "sightline to Mauvestraat crosses 0363100012143374"
+  },
+  {
+   "pandId": "0363100012088659",
+   "reason": "frontage 80.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012089011",
+   "reason": "frontage 108.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012089794",
+   "reason": "sightline to Mauvestraat crosses 0363100012110807"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 154.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012090265",
+   "reason": "frontage 122.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012090717",
+   "reason": "frontage 56.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012091110",
+   "reason": "frontage 40.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012092741",
+   "reason": "frontage 80.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012092748",
+   "reason": "frontage 31.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012093855",
+   "reason": "frontage 32.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012093936",
+   "reason": "frontage 69.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012094389",
+   "reason": "frontage 67.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012094467",
+   "reason": "frontage 60.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012094842",
+   "reason": "frontage 83.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012095787",
+   "reason": "frontage 81.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012095971",
+   "reason": "frontage 57.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096090",
+   "reason": "frontage 129.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096126",
+   "reason": "frontage 86.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096536",
+   "reason": "frontage 121.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012097355",
+   "reason": "frontage 40.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012097579",
+   "reason": "frontage 110.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 171.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012087294",
+   "reason": "frontage 81.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012087347",
+   "reason": "frontage 103.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012087734",
+   "reason": "frontage 167.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012089177",
+   "reason": "frontage 160.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012090523",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012090944",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012092110",
+   "reason": "frontage 161.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012092767",
+   "reason": "frontage 120.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096514",
+   "reason": "frontage 109.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096970",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "frontage 155.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "frontage 214.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "frontage 202.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 163.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012093262",
+   "reason": "frontage 50.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012093316",
+   "reason": "frontage 40.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012094248",
+   "reason": "frontage 43.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "frontage 103.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012098119",
+   "reason": "frontage 65.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012098276",
+   "reason": "sightline to Mauvestraat crosses 0363100012092529"
+  },
+  {
+   "pandId": "0363100012098561",
+   "reason": "frontage 55.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012099880",
+   "reason": "frontage 129.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 171.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012104342",
+   "reason": "frontage 83.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012104489",
+   "reason": "frontage 83.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012106110",
+   "reason": "frontage 85.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012106952",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012107785",
+   "reason": "sightline to Mauvestraat crosses 0363100012128121"
+  },
+  {
+   "pandId": "0363100012107856",
+   "reason": "frontage 82.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012108069",
+   "reason": "frontage 81.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012108291",
+   "reason": "frontage 151.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012110847",
+   "reason": "frontage 138.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012099329",
+   "reason": "frontage 116.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "frontage 94.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012100649",
+   "reason": "frontage 156.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012100751",
+   "reason": "frontage 117.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012101414",
+   "reason": "frontage 180.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012101573",
+   "reason": "frontage 81.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012101727",
+   "reason": "frontage 154.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "frontage 82.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012105258",
+   "reason": "frontage 167.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012106432",
+   "reason": "frontage 117.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012107628",
+   "reason": "frontage 149.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012109009",
+   "reason": "frontage 138.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012110853",
+   "reason": "frontage 101.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 179.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 156.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "frontage 125.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 133.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "frontage 124.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 103.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "frontage 35.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 110.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012104669",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "frontage 96.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "frontage 65.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 110.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 89.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012110678",
+   "reason": "sightline to Mauvestraat crosses 0363100012120746"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "frontage 96.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012112619",
+   "reason": "frontage 37.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012112738",
+   "reason": "frontage 40.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012113494",
+   "reason": "frontage 97.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012113557",
+   "reason": "frontage 70.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012113853",
+   "reason": "frontage 39.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012114331",
+   "reason": "frontage 40.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012120207",
+   "reason": "frontage 37.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012121510",
+   "reason": "frontage 44.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012123832",
+   "reason": "frontage 38.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012124691",
+   "reason": "frontage 122.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012125675",
+   "reason": "frontage 40.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012114655",
+   "reason": "frontage 138.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012114930",
+   "reason": "frontage 187.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "frontage 171.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012116261",
+   "reason": "frontage 138.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012117385",
+   "reason": "frontage 117.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012117395",
+   "reason": "frontage 113.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012118765",
+   "reason": "frontage 139.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012119775",
+   "reason": "frontage 168.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012121948",
+   "reason": "frontage 117.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012123691",
+   "reason": "frontage 110.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012125630",
+   "reason": "frontage 161.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012126269",
+   "reason": "frontage 159.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012111045",
+   "reason": "frontage 186.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "frontage 171.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "frontage 187.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "frontage 217.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "frontage 149.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012113766",
+   "reason": "frontage 41.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 88.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "frontage 73.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012117639",
+   "reason": "frontage 71.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012118152",
+   "reason": "frontage 67.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012119476",
+   "reason": "frontage 36.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012119873",
+   "reason": "frontage 34.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 115.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "frontage 93.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012122683",
+   "reason": "frontage 101.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012127997",
+   "reason": "frontage 157.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128287",
+   "reason": "frontage 63.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128656",
+   "reason": "frontage 64.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128739",
+   "reason": "frontage 40.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128933",
+   "reason": "frontage 170.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012129611",
+   "reason": "frontage 42.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012129655",
+   "reason": "frontage 72.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012129907",
+   "reason": "frontage 41.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012129935",
+   "reason": "frontage 67.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012130617",
+   "reason": "frontage 66.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131198",
+   "reason": "frontage 40.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131326",
+   "reason": "frontage 98.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131962",
+   "reason": "frontage 63.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012133417",
+   "reason": "sightline to Mauvestraat crosses 0363100012092529"
+  },
+  {
+   "pandId": "0363100012134311",
+   "reason": "frontage 55.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012135111",
+   "reason": "frontage 95.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012135271",
+   "reason": "frontage 81.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012135352",
+   "reason": "frontage 44.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012136007",
+   "reason": "frontage 68.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012137236",
+   "reason": "frontage 37.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012137574",
+   "reason": "frontage 158.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012137859",
+   "reason": "frontage 65.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012126537",
+   "reason": "frontage 138.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012126647",
+   "reason": "frontage 116.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012126717",
+   "reason": "frontage 116.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "frontage 112.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131055",
+   "reason": "frontage 138.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131378",
+   "reason": "frontage 163.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012135723",
+   "reason": "frontage 138.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "frontage 138.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 138.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "frontage 140.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012127292",
+   "reason": "frontage 140.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 40.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 81.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "sightline to Mauvestraat crosses 0363100012100735"
+  },
+  {
+   "pandId": "0363100012130350",
+   "reason": "sightline to Mauvestraat crosses 0363100012100735"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "frontage 118.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012131616",
+   "reason": "frontage 94.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012133439",
+   "reason": "frontage 75.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012134909",
+   "reason": "sightline to Mauvestraat crosses 0363100012146295"
+  },
+  {
+   "pandId": "0363100012138964",
+   "reason": "frontage 66.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012139866",
+   "reason": "frontage 65.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "frontage 95.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012140973",
+   "reason": "frontage 122.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 122.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012142626",
+   "reason": "frontage 122.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012143507",
+   "reason": "frontage 90.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012143607",
+   "reason": "frontage 170.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012144018",
+   "reason": "frontage 36.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012144218",
+   "reason": "sightline to Mauvestraat crosses 0363100012129208"
+  },
+  {
+   "pandId": "0363100012144789",
+   "reason": "frontage 98.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012145055",
+   "reason": "frontage 80.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012146229",
+   "reason": "sightline to Mauvestraat crosses 0363100012077981"
+  },
+  {
+   "pandId": "0363100012146458",
+   "reason": "frontage 121.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012146578",
+   "reason": "frontage 148.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012146834",
+   "reason": "frontage 82.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012147294",
+   "reason": "frontage 170.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148358",
+   "reason": "frontage 171.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148385",
+   "reason": "frontage 40.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "frontage 133.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148918",
+   "reason": "frontage 40.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012142526",
+   "reason": "frontage 139.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012144977",
+   "reason": "frontage 158.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012145261",
+   "reason": "frontage 117.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012145526",
+   "reason": "frontage 174.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012145840",
+   "reason": "frontage 177.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012147116",
+   "reason": "frontage 110.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148985",
+   "reason": "frontage 135.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 170.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 164.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 197.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 206.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "frontage 210.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 103.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "frontage 125.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "frontage 35.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012142968",
+   "reason": "frontage 39.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012144376",
+   "reason": "frontage 35.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012144560",
+   "reason": "frontage 115.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 117.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 81.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "frontage 65.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "frontage 58.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149049",
+   "reason": "frontage 35.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149314",
+   "reason": "frontage 31.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150755",
+   "reason": "frontage 128.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150791",
+   "reason": "frontage 74.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150793",
+   "reason": "frontage 42.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151344",
+   "reason": "frontage 43.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151979",
+   "reason": "frontage 57.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "frontage 96.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012154784",
+   "reason": "frontage 127.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012183252",
+   "reason": "sightline to Mauvestraat crosses 0363100012139258"
+  },
+  {
+   "pandId": "0363100012187958",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012189978",
+   "reason": "sightline to Mauvestraat crosses 0363100012107451"
+  },
+  {
+   "pandId": "0363100012191264",
+   "reason": "sightline to Mauvestraat crosses 0363100012085040"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "frontage 137.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "frontage 137.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "frontage 136.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194549",
+   "reason": "frontage 185.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194550",
+   "reason": "frontage 185.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194554",
+   "reason": "frontage 150.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149398",
+   "reason": "frontage 160.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149612",
+   "reason": "frontage 127.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150393",
+   "reason": "frontage 170.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151054",
+   "reason": "frontage 151.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151555",
+   "reason": "frontage 137.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012154044",
+   "reason": "frontage 81.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012184787",
+   "reason": "frontage 109.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012187142",
+   "reason": "frontage 106.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012189385",
+   "reason": "frontage 102.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "frontage 155.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012193852",
+   "reason": "frontage 91.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "frontage 179.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "frontage 115.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 138.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012149364",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150190",
+   "reason": "frontage 39.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012150505",
+   "reason": "frontage 79.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012151904",
+   "reason": "frontage 105.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012153014",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012154606",
+   "reason": "sightline to Mauvestraat crosses 0363100012146295"
+  },
+  {
+   "pandId": "0363100012155908",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012157557",
+   "reason": "frontage 36.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012158988",
+   "reason": "frontage 59.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012160697",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012163404",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012186188",
+   "reason": "sightline to Mauvestraat crosses 0363100012124907"
+  },
+  {
+   "pandId": "0363100012192476",
+   "reason": "sightline to Mauvestraat crosses 0363100012151189"
+  },
+  {
+   "pandId": "0363100012194036",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012194555",
+   "reason": "frontage 137.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194556",
+   "reason": "frontage 137.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194557",
+   "reason": "frontage 137.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "frontage 137.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 164.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 162.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 152.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 145.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 166.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012195660",
+   "reason": "sightline to Mauvestraat crosses 0363100012110604"
+  },
+  {
+   "pandId": "0363100012195889",
+   "reason": "sightline to Mauvestraat crosses 0363100012068804"
+  },
+  {
+   "pandId": "0363100012197269",
+   "reason": "sightline to Mauvestraat crosses 0363100012104094"
+  },
+  {
+   "pandId": "0363100012198795",
+   "reason": "sightline to Mauvestraat crosses 0363100012065643"
+  },
+  {
+   "pandId": "0363100012199833",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012200218",
+   "reason": "sightline to Mauvestraat crosses 0363100012068804"
+  },
+  {
+   "pandId": "0363100012200779",
+   "reason": "sightline to Mauvestraat crosses 0363100012090909"
+  },
+  {
+   "pandId": "0363100012203081",
+   "reason": "frontage 79.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012205382",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012208865",
+   "reason": "sightline to Mauvestraat crosses 0363100012090909"
+  },
+  {
+   "pandId": "0363100012211207",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012214142",
+   "reason": "sightline to Mauvestraat crosses 0363100012139258"
+  },
+  {
+   "pandId": "0363100012215662",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012218292",
+   "reason": "sightline to Mauvestraat crosses 0363100012149140"
+  },
+  {
+   "pandId": "0363100012219074",
+   "reason": "sightline to Mauvestraat crosses 0363100012074537"
+  },
+  {
+   "pandId": "0363100012224234",
+   "reason": "sightline to Mauvestraat crosses 0363100012140460"
+  },
+  {
+   "pandId": "0363100012227177",
+   "reason": "sightline to Mauvestraat crosses 0363100012107451"
+  },
+  {
+   "pandId": "0363100012227331",
+   "reason": "sightline to Mauvestraat crosses 0363100012132241"
+  },
+  {
+   "pandId": "0363100012229718",
+   "reason": "frontage 30.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012206002",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012216888",
+   "reason": "frontage 102.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012223361",
+   "reason": "frontage 102.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012225519",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012197778",
+   "reason": "sightline to Mauvestraat crosses 0363100012079718"
+  },
+  {
+   "pandId": "0363100012199274",
+   "reason": "sightline to Mauvestraat crosses 0363100012130496"
+  },
+  {
+   "pandId": "0363100012200082",
+   "reason": "sightline to Mauvestraat crosses 0363100012124907"
+  },
+  {
+   "pandId": "0363100012202875",
+   "reason": "sightline to Mauvestraat crosses 0363100012079718"
+  },
+  {
+   "pandId": "0363100012205348",
+   "reason": "sightline to Mauvestraat crosses 0363100012149156"
+  },
+  {
+   "pandId": "0363100012207467",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012207986",
+   "reason": "sightline to Mauvestraat crosses 0363100012149156"
+  },
+  {
+   "pandId": "0363100012208932",
+   "reason": "sightline to Mauvestraat crosses 0363100012067672"
+  },
+  {
+   "pandId": "0363100012209390",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012211598",
+   "reason": "sightline to Mauvestraat crosses 0363100012130496"
+  },
+  {
+   "pandId": "0363100012214861",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012219795",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012223728",
+   "reason": "sightline to Mauvestraat crosses 0363100012067672"
+  },
+  {
+   "pandId": "0363100012224007",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012229035",
+   "reason": "sightline to Mauvestraat crosses 0363100012076647"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "frontage 117.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "frontage 71.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "frontage 58.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012234293",
+   "reason": "sightline to Mauvestraat crosses 0363100012114804"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "frontage 56.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "frontage 43.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "frontage 41.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230062",
+   "reason": "sightline to Mauvestraat crosses 0363100012095424"
+  },
+  {
+   "pandId": "0363100012230063",
+   "reason": "sightline to Mauvestraat crosses 0363100012095424"
+  },
+  {
+   "pandId": "0363100012230064",
+   "reason": "sightline to Mauvestraat crosses 0363100012095424"
+  },
+  {
+   "pandId": "0363100012230066",
+   "reason": "frontage 43.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230067",
+   "reason": "frontage 42.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "frontage 73.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230070",
+   "reason": "frontage 58.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230071",
+   "reason": "frontage 57.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "frontage 102.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "frontage 118.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "frontage 103.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "sightline to Mauvestraat crosses 0363100012064201"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "frontage 73.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "frontage 132.2 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "frontage 147.0 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230555",
+   "reason": "frontage 103.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "frontage 103.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "frontage 103.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 103.5 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233247",
+   "reason": "sightline to Mauvestraat crosses 0363100012151189"
+  },
+  {
+   "pandId": "0363100012233410",
+   "reason": "frontage 129.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 116.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233555",
+   "reason": "frontage 80.9 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233632",
+   "reason": "frontage 73.3 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "frontage 120.4 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233639",
+   "reason": "frontage 37.6 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233663",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012233687",
+   "reason": "sightline to Mauvestraat crosses 0363100012233663"
+  },
+  {
+   "pandId": "0363100012234809",
+   "reason": "sightline to Mauvestraat crosses 0363100012149140"
+  },
+  {
+   "pandId": "0363100012236723",
+   "reason": "frontage 106.1 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012236871",
+   "reason": "frontage 91.8 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012237197",
+   "reason": "frontage 134.7 m from Mauvestraat"
+  },
+  {
+   "pandId": "0363100012249011",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012249012",
+   "reason": "no frontage on Mauvestraat: No footprint edge faces Mauvestraat"
+  },
+  {
+   "pandId": "0363100012067987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077907",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092529",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113058",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116633",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143374",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012078300",
+   "alongM": 0,
+   "widthM": 7.26,
+   "eavesM": 12.93,
+   "roofMaxM": 12.98,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012074537",
+   "alongM": 7.24,
+   "widthM": 7.27,
+   "eavesM": 12.76,
+   "roofMaxM": 12.81,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012110604",
+   "alongM": 14.45,
+   "widthM": 7.2,
+   "eavesM": 12.78,
+   "roofMaxM": 12.81,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012085040",
+   "alongM": 21.65,
+   "widthM": 7.23,
+   "eavesM": 12.73,
+   "roofMaxM": 12.73,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012065643",
+   "alongM": 28.85,
+   "widthM": 7.22,
+   "eavesM": 12.79,
+   "roofMaxM": 12.81,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012131685",
+   "alongM": 36.04,
+   "widthM": 7.19,
+   "eavesM": 12.79,
+   "roofMaxM": 12.8,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012130951",
+   "alongM": 43.23,
+   "widthM": 7.22,
+   "eavesM": 12.77,
+   "roofMaxM": 12.8,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012074986",
+   "alongM": 50.43,
+   "widthM": 7.2,
+   "eavesM": 12.75,
+   "roofMaxM": 12.77,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012122459",
+   "alongM": 57.63,
+   "widthM": 7.2,
+   "eavesM": 12.8,
+   "roofMaxM": 12.81,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012130939",
+   "alongM": 64.83,
+   "widthM": 7.2,
+   "eavesM": 12.71,
+   "roofMaxM": 12.76,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114804",
+   "alongM": 72.03,
+   "widthM": 7.2,
+   "eavesM": 12.75,
+   "roofMaxM": 12.78,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104094",
+   "alongM": 79.23,
+   "widthM": 7.2,
+   "eavesM": 12.74,
+   "roofMaxM": 12.77,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140460",
+   "alongM": 86.43,
+   "widthM": 7.2,
+   "eavesM": 12.68,
+   "roofMaxM": 12.71,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068226",
+   "alongM": 93.63,
+   "widthM": 7.2,
+   "eavesM": 12.74,
+   "roofMaxM": 12.76,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

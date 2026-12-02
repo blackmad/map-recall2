@@ -1,0 +1,172 @@
+{
+ "street": "Smaragdstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124217",
+   "addresses": [
+    "Smaragdstraat 98",
+    "Smaragdstraat 100",
+    "Smaragdstraat 102",
+    "Smaragdstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812713"
+    },
+    {
+     "address": "Smaragdstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812715"
+    },
+    {
+     "address": "Smaragdstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812711"
+    },
+    {
+     "address": "Smaragdstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000812709"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091802",
+   "addresses": [
+    "Smaragdstraat 90",
+    "Smaragdstraat 92",
+    "Smaragdstraat 94",
+    "Smaragdstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812705"
+    },
+    {
+     "address": "Smaragdstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000812701"
+    },
+    {
+     "address": "Smaragdstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812707"
+    },
+    {
+     "address": "Smaragdstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000812703"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101801",
+   "addresses": [
+    "Smaragdstraat 74",
+    "Smaragdstraat 76",
+    "Smaragdstraat 78",
+    "Smaragdstraat 80",
+    "Smaragdstraat 82",
+    "Smaragdstraat 84",
+    "Smaragdstraat 86",
+    "Smaragdstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802972"
+    },
+    {
+     "address": "Smaragdstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000812691"
+    },
+    {
+     "address": "Smaragdstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000812699"
+    },
+    {
+     "address": "Saffierstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802973"
+    },
+    {
+     "address": "Smaragdstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000812685"
+    },
+    {
+     "address": "Smaragdstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000812695"
+    },
+    {
+     "address": "Smaragdstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000812693"
+    },
+    {
+     "address": "Saffierstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000802971"
+    },
+    {
+     "address": "Saffierstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802974"
+    },
+    {
+     "address": "Smaragdstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000812697"
+    },
+    {
+     "address": "Smaragdstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000812689"
+    },
+    {
+     "address": "Smaragdstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000812687"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "street": "Amsteldijk",
+ "seed": "0363100012125431",
+ "members": [
+  "0363100012120672",
+  "0363100012076974",
+  "0363100012104483",
+  "0363100012125431"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012120672 (face continues: 129887)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012125431 (face continues: 139121 069587)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061708",
+   "reason": "frontage 54.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012061975",
+   "reason": "frontage 52.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012066163",
+   "reason": "frontage 54.9 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012068349",
+   "reason": "frontage 56.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012076172",
+   "reason": "frontage 84.5 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012079364",
+   "reason": "frontage 34.2 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012082838",
+   "reason": "frontage 112.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012088125",
+   "reason": "frontage 78.5 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012090068",
+   "reason": "frontage 115.2 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012096819",
+   "reason": "frontage 79.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012097955",
+   "reason": "frontage 83.5 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012098493",
+   "reason": "frontage 53.7 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012101650",
+   "reason": "frontage 81.0 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012101801",
+   "reason": "frontage 46.1 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012102479",
+   "reason": "sightline to Amsteldijk crosses 0363100012129887"
+  },
+  {
+   "pandId": "0363100012103554",
+   "reason": "frontage 99.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012104680",
+   "reason": "frontage 57.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012113199",
+   "reason": "frontage 55.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012119569",
+   "reason": "frontage 53.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012127704",
+   "reason": "frontage 77.0 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012128443",
+   "reason": "frontage 82.3 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012132692",
+   "reason": "frontage 111.9 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012137584",
+   "reason": "frontage 55.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012137786",
+   "reason": "frontage 56.9 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012137923",
+   "reason": "frontage 53.2 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012140520",
+   "reason": "frontage 90.8 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012141789",
+   "reason": "frontage 113.0 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012143583",
+   "reason": "frontage 52.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012144424",
+   "reason": "frontage 77.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012147414",
+   "reason": "frontage 58.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012085230",
+   "reason": "frontage 42.1 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012091802",
+   "reason": "frontage 35.5 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012094596",
+   "reason": "frontage 46.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012104527",
+   "reason": "frontage 71.9 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012115140",
+   "reason": "frontage 70.7 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012116243",
+   "reason": "frontage 44.1 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012121059",
+   "reason": "sightline to Amsteldijk crosses 0363100012093330"
+  },
+  {
+   "pandId": "0363100012124217",
+   "reason": "sightline to Amsteldijk crosses 0363100012069587"
+  },
+  {
+   "pandId": "0363100012128416",
+   "reason": "frontage 69.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012133881",
+   "reason": "frontage 44.6 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012138521",
+   "reason": "frontage 32.4 m from Amsteldijk"
+  },
+  {
+   "pandId": "0363100012224520",
+   "reason": "frontage 42.2 m from Amsteldijk"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012120672",
+   "alongM": -54.88,
+   "widthM": 8.1,
+   "eavesM": 14.86,
+   "roofMaxM": 18.56,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076974",
+   "alongM": -40.96,
+   "widthM": 11.75,
+   "eavesM": 14.69,
+   "roofMaxM": 18.44,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104483",
+   "alongM": -21.3,
+   "widthM": 11.57,
+   "eavesM": 14.72,
+   "roofMaxM": 18.49,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012125431",
+   "alongM": 0,
+   "widthM": 15.04,
+   "eavesM": 14.72,
+   "roofMaxM": 18.52,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

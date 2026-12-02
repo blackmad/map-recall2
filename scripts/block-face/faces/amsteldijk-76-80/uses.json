@@ -1,0 +1,143 @@
+{
+ "street": "Amsteldijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160707",
+   "addresses": [
+    "Amsteldijk 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 80-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010011211066"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160265",
+   "addresses": [
+    "Amsteldijk 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 79",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000567310"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817856719,
+     "lngLat": [
+      4.9079354,
+      52.3526073
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1074JA",
+      "addr:street": "Amsteldijk",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158946",
+   "addresses": [
+    "Amsteldijk 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 78-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000567307"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237368",
+   "addresses": [
+    "Amsteldijk 76A",
+    "Amsteldijk 76B",
+    "Amsteldijk 76C",
+    "Amsteldijk 76D",
+    "Amsteldijk 77B",
+    "Amsteldijk 77D",
+    "Amsteldijk 77A",
+    "Amsteldijk 77C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 77B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000567304"
+    },
+    {
+     "address": "Amsteldijk 77D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000567306"
+    },
+    {
+     "address": "Amsteldijk 76A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000567299"
+    },
+    {
+     "address": "Amsteldijk 76B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000567300"
+    },
+    {
+     "address": "Amsteldijk 76C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000567301"
+    },
+    {
+     "address": "Amsteldijk 76D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000567302"
+    },
+    {
+     "address": "Amsteldijk 77A",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000567303"
+    },
+    {
+     "address": "Amsteldijk 77C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000567305"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "street": "Joh.M. Coenenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077804",
+   "addresses": [
+    "Joh.M. Coenenstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joh.M. Coenenstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000691631"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086887",
+   "addresses": [
+    "Joh.M. Coenenstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joh.M. Coenenstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000691635"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

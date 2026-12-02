@@ -1,0 +1,221 @@
+{
+ "street": "Jan Lievensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012065408",
+   "addresses": [
+    "Jan Lievensstraat 32",
+    "Jan Lievensstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685305"
+    },
+    {
+     "address": "Jan Lievensstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685310"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153993",
+   "addresses": [
+    "Jan Lievensstraat 28",
+    "Jan Lievensstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000685299"
+    },
+    {
+     "address": "Jan Lievensstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000685294"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149364",
+   "addresses": [
+    "Jan Lievensstraat 24",
+    "Jan Lievensstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685284"
+    },
+    {
+     "address": "Jan Lievensstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685289"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108512",
+   "addresses": [
+    "Jan Lievensstraat 20",
+    "Jan Lievensstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685279"
+    },
+    {
+     "address": "Jan Lievensstraat 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000991494"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 461797229,
+     "lngLat": [
+      4.9043402,
+      52.3512049
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "payment:coins": "yes",
+      "ref:mobile-payment": "13140",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012062754",
+   "addresses": [
+    "Jan Lievensstraat 16",
+    "Jan Lievensstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685270"
+    },
+    {
+     "address": "Jan Lievensstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000982054"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151897",
+   "addresses": [
+    "Jan Lievensstraat 12",
+    "Jan Lievensstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685255"
+    },
+    {
+     "address": "Jan Lievensstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685260"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142920",
+   "addresses": [
+    "Jan Lievensstraat 8",
+    "Jan Lievensstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685245"
+    },
+    {
+     "address": "Jan Lievensstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000685250"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119906",
+   "addresses": [
+    "Jan Lievensstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000685240"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145149",
+   "addresses": [
+    "Jan Lievensstraat 2",
+    "Jan Lievensstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000685234"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

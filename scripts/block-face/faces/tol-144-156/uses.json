@@ -1,0 +1,157 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096704",
+   "addresses": [
+    "Tolstraat 154",
+    "Tolstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 156",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 361,
+     "bagId": "0363010000829364"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 44451478,
+     "lngLat": [
+      4.9059443,
+      52.3525817
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "check_date": "2025-05-23",
+      "height": "10.6",
+      "name": "Theosophische Vereniging",
+      "ref:bag": "0363100012096704",
+      "religion": "theosophist",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1929"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 44451478,
+     "lngLat": [
+      4.9059443,
+      52.3525817
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "check_date": "2025-05-23",
+      "height": "10.6",
+      "name": "Theosophische Vereniging",
+      "ref:bag": "0363100012096704",
+      "religion": "theosophist",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1929"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158551",
+   "addresses": [
+    "Tolstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000829358"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159472",
+   "addresses": [
+    "Tolstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000829355"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166439",
+   "addresses": [
+    "Tolstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000829352"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154128",
+   "addresses": [
+    "Tolstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000829349"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158927",
+   "addresses": [
+    "Tolstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000829346"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

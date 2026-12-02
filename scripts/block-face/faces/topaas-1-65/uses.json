@@ -1,0 +1,303 @@
+{
+ "street": "Topaasstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096418",
+   "addresses": [
+    "Topaasstraat 1",
+    "Topaasstraat 3",
+    "Topaasstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000829617"
+    },
+    {
+     "address": "Topaasstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000829613"
+    },
+    {
+     "address": "Topaasstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000829615"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078640",
+   "addresses": [
+    "Topaasstraat 7",
+    "Topaasstraat 9",
+    "Topaasstraat 11",
+    "Topaasstraat 13",
+    "Topaasstraat 15",
+    "Topaasstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829629"
+    },
+    {
+     "address": "Topaasstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000829623"
+    },
+    {
+     "address": "Topaasstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000829619"
+    },
+    {
+     "address": "Topaasstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000829621"
+    },
+    {
+     "address": "Topaasstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829625"
+    },
+    {
+     "address": "Topaasstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829627"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148418",
+   "addresses": [
+    "Topaasstraat 19",
+    "Topaasstraat 21",
+    "Topaasstraat 23",
+    "Topaasstraat 25",
+    "Topaasstraat 27",
+    "Topaasstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829635"
+    },
+    {
+     "address": "Topaasstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829641"
+    },
+    {
+     "address": "Topaasstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829637"
+    },
+    {
+     "address": "Topaasstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829633"
+    },
+    {
+     "address": "Topaasstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829631"
+    },
+    {
+     "address": "Topaasstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829639"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131562",
+   "addresses": [
+    "Topaasstraat 31",
+    "Topaasstraat 33",
+    "Topaasstraat 35",
+    "Topaasstraat 37",
+    "Topaasstraat 39",
+    "Topaasstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829647"
+    },
+    {
+     "address": "Topaasstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829653"
+    },
+    {
+     "address": "Topaasstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829649"
+    },
+    {
+     "address": "Topaasstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829643"
+    },
+    {
+     "address": "Topaasstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829645"
+    },
+    {
+     "address": "Topaasstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829651"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082838",
+   "addresses": [
+    "Topaasstraat 43",
+    "Topaasstraat 45",
+    "Topaasstraat 47",
+    "Topaasstraat 49",
+    "Topaasstraat 51",
+    "Topaasstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829659"
+    },
+    {
+     "address": "Topaasstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000829665"
+    },
+    {
+     "address": "Topaasstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829661"
+    },
+    {
+     "address": "Topaasstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829657"
+    },
+    {
+     "address": "Topaasstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829663"
+    },
+    {
+     "address": "Topaasstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000829655"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141789",
+   "addresses": [
+    "Topaasstraat 55",
+    "Topaasstraat 57",
+    "Topaasstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000829667"
+    },
+    {
+     "address": "Topaasstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000829669"
+    },
+    {
+     "address": "Topaasstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000829671"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090068",
+   "addresses": [
+    "Topaasstraat 61",
+    "Topaasstraat 63",
+    "Topaasstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Topaasstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000829675"
+    },
+    {
+     "address": "Topaasstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000829677"
+    },
+    {
+     "address": "Topaasstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000829673"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

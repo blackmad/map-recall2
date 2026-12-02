@@ -1,0 +1,840 @@
+{
+ "street": "Mesdagstraat",
+ "seed": "0363100012103498",
+ "members": [
+  "0363100012103498",
+  "0363100012106093",
+  "0363100012085023",
+  "0363100012096227",
+  "0363100012096108"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012113835 35.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068175",
+   "reason": "frontage 101.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012073570",
+   "reason": "frontage 87.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012062719",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012064737",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012070807",
+   "reason": "frontage 90.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012071010",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012073549",
+   "reason": "frontage 74.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012076522",
+   "reason": "frontage 80.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012080403",
+   "reason": "frontage 64.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012084176",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012090253",
+   "reason": "frontage 104.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012091624",
+   "reason": "frontage 80.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012092126",
+   "reason": "frontage 76.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012095350",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012061393",
+   "reason": "sightline to Mesdagstraat crosses 0363100012135158"
+  },
+  {
+   "pandId": "0363100012061554",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012062469",
+   "reason": "sightline to Mesdagstraat crosses 0363100012096108"
+  },
+  {
+   "pandId": "0363100012066492",
+   "reason": "sightline to Mesdagstraat crosses 0363100012093606"
+  },
+  {
+   "pandId": "0363100012067169",
+   "reason": "frontage 39.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012069911",
+   "reason": "frontage 33.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012071197",
+   "reason": "frontage 36.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012073614",
+   "reason": "frontage 71.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012074117",
+   "reason": "frontage 79.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012074427",
+   "reason": "frontage 49.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012076711",
+   "reason": "frontage 64.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012080162",
+   "reason": "frontage 55.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012081284",
+   "reason": "frontage 73.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012082524",
+   "reason": "frontage 42.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012083021",
+   "reason": "frontage 40.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012084417",
+   "reason": "frontage 59.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012085581",
+   "reason": "frontage 31.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012086751",
+   "reason": "frontage 40.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012088887",
+   "reason": "frontage 66.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012091937",
+   "reason": "frontage 67.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012092460",
+   "reason": "frontage 31.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012093606",
+   "reason": "sightline to Mesdagstraat crosses 0363100012113835"
+  },
+  {
+   "pandId": "0363100012096025",
+   "reason": "frontage 40.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012097566",
+   "reason": "frontage 40.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012099367",
+   "reason": "frontage 87.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012099818",
+   "reason": "frontage 45.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012100487",
+   "reason": "frontage 70.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012100984",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012102106",
+   "reason": "frontage 112.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012104419",
+   "reason": "frontage 71.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012104990",
+   "reason": "frontage 44.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012111494",
+   "reason": "frontage 69.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012111631",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012112663",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012114478",
+   "reason": "frontage 68.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012119961",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012122049",
+   "reason": "frontage 69.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012125912",
+   "reason": "frontage 73.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012126289",
+   "reason": "frontage 68.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012131569",
+   "reason": "frontage 116.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012099868",
+   "reason": "frontage 45.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012101590",
+   "reason": "frontage 66.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012104120",
+   "reason": "frontage 66.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012106253",
+   "reason": "frontage 68.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012106821",
+   "reason": "sightline to Mesdagstraat crosses 0363100012103498"
+  },
+  {
+   "pandId": "0363100012107227",
+   "reason": "sightline to Mesdagstraat crosses 0363100012087259"
+  },
+  {
+   "pandId": "0363100012108307",
+   "reason": "frontage 73.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012111561",
+   "reason": "frontage 64.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012113049",
+   "reason": "sightline to Mesdagstraat crosses 0363100012093606"
+  },
+  {
+   "pandId": "0363100012113954",
+   "reason": "frontage 76.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012115102",
+   "reason": "frontage 42.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012116413",
+   "reason": "frontage 31.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012124464",
+   "reason": "frontage 75.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012124494",
+   "reason": "frontage 67.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012125139",
+   "reason": "frontage 31.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012125491",
+   "reason": "frontage 39.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012129230",
+   "reason": "frontage 38.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012129288",
+   "reason": "sightline to Mesdagstraat crosses 0363100012103498"
+  },
+  {
+   "pandId": "0363100012132009",
+   "reason": "sightline to Mesdagstraat crosses 0363100012061393"
+  },
+  {
+   "pandId": "0363100012132532",
+   "reason": "frontage 40.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012133031",
+   "reason": "frontage 69.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012133504",
+   "reason": "frontage 64.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012134704",
+   "reason": "frontage 39.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012135128",
+   "reason": "frontage 88.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012135225",
+   "reason": "frontage 30.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012135466",
+   "reason": "sightline to Mesdagstraat crosses 0363100012096108"
+  },
+  {
+   "pandId": "0363100012148459",
+   "reason": "frontage 85.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012143104",
+   "reason": "sightline to Mesdagstraat crosses 0363100012069253"
+  },
+  {
+   "pandId": "0363100012148412",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012187676",
+   "reason": "frontage 62.7 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194322",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012137881",
+   "reason": "frontage 59.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012138303",
+   "reason": "sightline to Mesdagstraat crosses 0363100012064515"
+  },
+  {
+   "pandId": "0363100012143113",
+   "reason": "frontage 64.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012143313",
+   "reason": "frontage 42.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012144275",
+   "reason": "frontage 34.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012146637",
+   "reason": "frontage 38.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012147878",
+   "reason": "frontage 37.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012150342",
+   "reason": "frontage 43.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012187239",
+   "reason": "frontage 47.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012193606",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121311"
+  },
+  {
+   "pandId": "0363100012193607",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121311"
+  },
+  {
+   "pandId": "0363100012193608",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121311"
+  },
+  {
+   "pandId": "0363100012193609",
+   "reason": "sightline to Mesdagstraat crosses 0363100012120320"
+  },
+  {
+   "pandId": "0363100012193610",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121311"
+  },
+  {
+   "pandId": "0363100012193611",
+   "reason": "sightline to Mesdagstraat crosses 0363100012149960"
+  },
+  {
+   "pandId": "0363100012193612",
+   "reason": "sightline to Mesdagstraat crosses 0363100012120320"
+  },
+  {
+   "pandId": "0363100012193614",
+   "reason": "sightline to Mesdagstraat crosses 0363100012149960"
+  },
+  {
+   "pandId": "0363100012193615",
+   "reason": "sightline to Mesdagstraat crosses 0363100012193613"
+  },
+  {
+   "pandId": "0363100012193616",
+   "reason": "frontage 34.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012193617",
+   "reason": "frontage 34.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194286",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194287",
+   "reason": "sightline to Mesdagstraat crosses 0363100012115643"
+  },
+  {
+   "pandId": "0363100012194288",
+   "reason": "sightline to Mesdagstraat crosses 0363100012077964"
+  },
+  {
+   "pandId": "0363100012194289",
+   "reason": "sightline to Mesdagstraat crosses 0363100012077964"
+  },
+  {
+   "pandId": "0363100012194290",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121258"
+  },
+  {
+   "pandId": "0363100012194291",
+   "reason": "sightline to Mesdagstraat crosses 0363100012121258"
+  },
+  {
+   "pandId": "0363100012194294",
+   "reason": "sightline to Mesdagstraat crosses 0363100012136498"
+  },
+  {
+   "pandId": "0363100012194295",
+   "reason": "sightline to Mesdagstraat crosses 0363100012113387"
+  },
+  {
+   "pandId": "0363100012194296",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194297",
+   "reason": "sightline to Mesdagstraat crosses 0363100012113387"
+  },
+  {
+   "pandId": "0363100012194298",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194299",
+   "reason": "sightline to Mesdagstraat crosses 0363100012115643"
+  },
+  {
+   "pandId": "0363100012194300",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194301",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194302",
+   "reason": "sightline to Mesdagstraat crosses 0363100012138408"
+  },
+  {
+   "pandId": "0363100012194303",
+   "reason": "sightline to Mesdagstraat crosses 0363100012136498"
+  },
+  {
+   "pandId": "0363100012194304",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194305",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194306",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194307",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194404",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012158651",
+   "reason": "frontage 101.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012227981",
+   "reason": "frontage 83.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012227982",
+   "reason": "frontage 83.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012195753",
+   "reason": "frontage 60.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012198407",
+   "reason": "frontage 78.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012200477",
+   "reason": "frontage 58.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012213001",
+   "reason": "frontage 56.0 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012213004",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012220492",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012229538",
+   "reason": "frontage 59.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194405",
+   "reason": "frontage 33.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194406",
+   "reason": "frontage 30.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194407",
+   "reason": "frontage 35.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012194409",
+   "reason": "sightline to Mesdagstraat crosses 0363100012138408"
+  },
+  {
+   "pandId": "0363100012194412",
+   "reason": "sightline to Mesdagstraat crosses 0363100012113387"
+  },
+  {
+   "pandId": "0363100012195302",
+   "reason": "frontage 78.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012205008",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012207613",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012208904",
+   "reason": "no frontage on Mesdagstraat: No footprint edge faces Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012211074",
+   "reason": "frontage 56.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012213002",
+   "reason": "sightline to Mesdagstraat crosses 0363100012064515"
+  },
+  {
+   "pandId": "0363100012214965",
+   "reason": "frontage 68.9 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216076",
+   "reason": "frontage 92.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216077",
+   "reason": "frontage 94.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216078",
+   "reason": "frontage 94.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216079",
+   "reason": "frontage 52.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216080",
+   "reason": "frontage 52.6 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216081",
+   "reason": "frontage 51.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216082",
+   "reason": "frontage 37.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216083",
+   "reason": "sightline to Mesdagstraat crosses 0363100012106093"
+  },
+  {
+   "pandId": "0363100012216084",
+   "reason": "frontage 38.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216085",
+   "reason": "sightline to Mesdagstraat crosses 0363100012106093"
+  },
+  {
+   "pandId": "0363100012216086",
+   "reason": "sightline to Mesdagstraat crosses 0363100012096227"
+  },
+  {
+   "pandId": "0363100012216087",
+   "reason": "sightline to Mesdagstraat crosses 0363100012096227"
+  },
+  {
+   "pandId": "0363100012216088",
+   "reason": "sightline to Mesdagstraat crosses 0363100012085023"
+  },
+  {
+   "pandId": "0363100012216089",
+   "reason": "sightline to Mesdagstraat crosses 0363100012085023"
+  },
+  {
+   "pandId": "0363100012216090",
+   "reason": "sightline to Mesdagstraat crosses 0363100012085023"
+  },
+  {
+   "pandId": "0363100012216091",
+   "reason": "sightline to Mesdagstraat crosses 0363100012085023"
+  },
+  {
+   "pandId": "0363100012216092",
+   "reason": "frontage 37.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216093",
+   "reason": "frontage 38.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216094",
+   "reason": "frontage 51.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216095",
+   "reason": "frontage 48.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216096",
+   "reason": "frontage 65.1 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216097",
+   "reason": "frontage 65.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216098",
+   "reason": "frontage 66.4 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216099",
+   "reason": "frontage 66.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216102",
+   "reason": "frontage 80.3 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012216104",
+   "reason": "frontage 92.8 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012227979",
+   "reason": "frontage 77.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012227980",
+   "reason": "frontage 77.5 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012217829",
+   "reason": "frontage 110.2 m from Mesdagstraat"
+  },
+  {
+   "pandId": "0363100012064515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077964",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093626",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097222",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115643",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121258",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135158",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136498",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138408",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012103498",
+   "alongM": 0,
+   "widthM": 9.03,
+   "eavesM": 9.97,
+   "roofMaxM": 14.3,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012106093",
+   "alongM": 8.14,
+   "widthM": 7.26,
+   "eavesM": 11.26,
+   "roofMaxM": 13.38,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012085023",
+   "alongM": 15.61,
+   "widthM": 7.68,
+   "eavesM": 12.51,
+   "roofMaxM": 12.56,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096227",
+   "alongM": 23.08,
+   "widthM": 7.26,
+   "eavesM": 11.25,
+   "roofMaxM": 13.53,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096108",
+   "alongM": 31.26,
+   "widthM": 9.11,
+   "eavesM": 10,
+   "roofMaxM": 14.21,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

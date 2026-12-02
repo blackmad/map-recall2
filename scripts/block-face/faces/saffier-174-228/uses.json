@@ -1,0 +1,249 @@
+{
+ "street": "Saffierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012104527",
+   "addresses": [
+    "Saffierstraat 214",
+    "Saffierstraat 216",
+    "Saffierstraat 218",
+    "Saffierstraat 220",
+    "Saffierstraat 224",
+    "Saffierstraat 226",
+    "Saffierstraat 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000803092"
+    },
+    {
+     "address": "Saffierstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000803093"
+    },
+    {
+     "address": "Saffierstraat 224",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000803096"
+    },
+    {
+     "address": "Saffierstraat 228",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000803098"
+    },
+    {
+     "address": "Smaragdstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000812710"
+    },
+    {
+     "address": "Smaragdstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000812712"
+    },
+    {
+     "address": "Saffierstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000803094"
+    },
+    {
+     "address": "Saffierstraat 226",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000803097"
+    },
+    {
+     "address": "Saffierstraat 220",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000803095"
+    },
+    {
+     "address": "Smaragdstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000812708"
+    },
+    {
+     "address": "Smaragdstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000812714"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115140",
+   "addresses": [
+    "Saffierstraat 198",
+    "Saffierstraat 200",
+    "Saffierstraat 202",
+    "Saffierstraat 204",
+    "Saffierstraat 206",
+    "Saffierstraat 208",
+    "Saffierstraat 210",
+    "Saffierstraat 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000803088"
+    },
+    {
+     "address": "Saffierstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000803089"
+    },
+    {
+     "address": "Saffierstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000803090"
+    },
+    {
+     "address": "Saffierstraat 200",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000803085"
+    },
+    {
+     "address": "Saffierstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000803091"
+    },
+    {
+     "address": "Saffierstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000803087"
+    },
+    {
+     "address": "Saffierstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000803084"
+    },
+    {
+     "address": "Saffierstraat 202",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000803086"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128416",
+   "addresses": [
+    "Saffierstraat 174",
+    "Saffierstraat 176",
+    "Saffierstraat 178",
+    "Saffierstraat 180",
+    "Saffierstraat 182",
+    "Saffierstraat 184",
+    "Saffierstraat 186",
+    "Saffierstraat 188",
+    "Saffierstraat 190",
+    "Saffierstraat 192",
+    "Saffierstraat 194",
+    "Saffierstraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000803074"
+    },
+    {
+     "address": "Saffierstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000803080"
+    },
+    {
+     "address": "Saffierstraat 194",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000803082"
+    },
+    {
+     "address": "Saffierstraat 196",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000803083"
+    },
+    {
+     "address": "Saffierstraat 176",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000803073"
+    },
+    {
+     "address": "Saffierstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000803078"
+    },
+    {
+     "address": "Saffierstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000803077"
+    },
+    {
+     "address": "Saffierstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000803079"
+    },
+    {
+     "address": "Saffierstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000803075"
+    },
+    {
+     "address": "Saffierstraat 174",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000803072"
+    },
+    {
+     "address": "Saffierstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000803076"
+    },
+    {
+     "address": "Saffierstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000803081"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

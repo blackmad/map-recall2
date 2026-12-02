@@ -1,0 +1,665 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "seed": "0363100012083047",
+ "members": [
+  "0363100012151911",
+  "0363100012102429",
+  "0363100012126935",
+  "0363100012083047"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012151911 (face continues: 091184)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068175",
+   "reason": "frontage 59.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012073570",
+   "reason": "frontage 73.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012073944",
+   "reason": "frontage 45.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012075010",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012115475"
+  },
+  {
+   "pandId": "0363100012075611",
+   "reason": "frontage 32.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012079762",
+   "reason": "frontage 75.1 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012082713",
+   "reason": "frontage 34.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012083697",
+   "reason": "frontage 59.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012084184",
+   "reason": "frontage 45.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012084295",
+   "reason": "frontage 57.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012086900",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012083047"
+  },
+  {
+   "pandId": "0363100012089753",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012126562"
+  },
+  {
+   "pandId": "0363100012089906",
+   "reason": "frontage 45.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012093810",
+   "reason": "frontage 30.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012093989",
+   "reason": "frontage 34.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012095943",
+   "reason": "frontage 44.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012096566",
+   "reason": "frontage 68.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012080403",
+   "reason": "frontage 75.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012085773",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012086263",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012090253",
+   "reason": "frontage 66.1 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012073614",
+   "reason": "frontage 95.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012074117",
+   "reason": "frontage 89.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012081284",
+   "reason": "frontage 87.1 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012084417",
+   "reason": "frontage 101.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012062120",
+   "reason": "frontage 48.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012063086",
+   "reason": "frontage 61.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012064067",
+   "reason": "frontage 79.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012064850",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012095139"
+  },
+  {
+   "pandId": "0363100012067926",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012095139"
+  },
+  {
+   "pandId": "0363100012068843",
+   "reason": "frontage 41.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012069405",
+   "reason": "frontage 33.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012074485",
+   "reason": "frontage 74.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012081383",
+   "reason": "frontage 53.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012083231",
+   "reason": "frontage 35.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012084272",
+   "reason": "frontage 81.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012086614",
+   "reason": "frontage 40.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012087698",
+   "reason": "frontage 74.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012090832",
+   "reason": "frontage 54.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012091249",
+   "reason": "frontage 68.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012095139",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012097150",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012061585"
+  },
+  {
+   "pandId": "0363100012100564",
+   "reason": "frontage 51.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012103304",
+   "reason": "frontage 31.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012107664",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012089753"
+  },
+  {
+   "pandId": "0363100012109662",
+   "reason": "frontage 51.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012119870",
+   "reason": "frontage 37.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012126516",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012083047"
+  },
+  {
+   "pandId": "0363100012130799",
+   "reason": "frontage 44.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012133185",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012141945"
+  },
+  {
+   "pandId": "0363100012135547",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012119571"
+  },
+  {
+   "pandId": "0363100012142407",
+   "reason": "frontage 68.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012144332",
+   "reason": "frontage 57.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012146889",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012091184"
+  },
+  {
+   "pandId": "0363100012148459",
+   "reason": "frontage 83.1 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012149741",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012091184"
+  },
+  {
+   "pandId": "0363100012154433",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012107140"
+  },
+  {
+   "pandId": "0363100012146182",
+   "reason": "frontage 84.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012148412",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012099367",
+   "reason": "frontage 73.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012108307",
+   "reason": "frontage 87.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012133504",
+   "reason": "frontage 104.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012137881",
+   "reason": "frontage 101.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012103542",
+   "reason": "frontage 47.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012111051",
+   "reason": "frontage 47.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012113324",
+   "reason": "frontage 59.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012119721",
+   "reason": "frontage 73.1 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012138025",
+   "reason": "frontage 45.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012139245",
+   "reason": "frontage 45.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012140669",
+   "reason": "frontage 47.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012144940",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012064850"
+  },
+  {
+   "pandId": "0363100012145637",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012067926"
+  },
+  {
+   "pandId": "0363100012158651",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012167309",
+   "reason": "frontage 52.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200491",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012115475"
+  },
+  {
+   "pandId": "0363100012200493",
+   "reason": "frontage 52.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200494",
+   "reason": "frontage 50.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200495",
+   "reason": "frontage 52.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200496",
+   "reason": "frontage 62.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200498",
+   "reason": "frontage 49.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200499",
+   "reason": "frontage 51.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200500",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200501",
+   "reason": "frontage 33.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200502",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012128110"
+  },
+  {
+   "pandId": "0363100012200503",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012128110"
+  },
+  {
+   "pandId": "0363100012200504",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012128110"
+  },
+  {
+   "pandId": "0363100012200505",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012122233"
+  },
+  {
+   "pandId": "0363100012200506",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012122233"
+  },
+  {
+   "pandId": "0363100012200507",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012122233"
+  },
+  {
+   "pandId": "0363100012200508",
+   "reason": "frontage 37.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012200509",
+   "reason": "frontage 41.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216105",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012126935"
+  },
+  {
+   "pandId": "0363100012216106",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012126935"
+  },
+  {
+   "pandId": "0363100012216108",
+   "reason": "frontage 38.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216109",
+   "reason": "frontage 38.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216110",
+   "reason": "frontage 37.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216111",
+   "reason": "frontage 37.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216112",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012102429"
+  },
+  {
+   "pandId": "0363100012216113",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012102429"
+  },
+  {
+   "pandId": "0363100012216114",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012102429"
+  },
+  {
+   "pandId": "0363100012216115",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012102429"
+  },
+  {
+   "pandId": "0363100012216116",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012151911"
+  },
+  {
+   "pandId": "0363100012216117",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012151911"
+  },
+  {
+   "pandId": "0363100012216118",
+   "reason": "frontage 66.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216119",
+   "reason": "frontage 66.5 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216120",
+   "reason": "frontage 65.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216121",
+   "reason": "frontage 65.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216122",
+   "reason": "frontage 52.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216123",
+   "reason": "frontage 52.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216124",
+   "reason": "frontage 51.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012221256",
+   "reason": "sightline to Burgemeester Tellegenstraat crosses 0363100012102466"
+  },
+  {
+   "pandId": "0363100012221277",
+   "reason": "frontage 35.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012220492",
+   "reason": "no frontage on Burgemeester Tellegenstraat: No footprint edge faces Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216076",
+   "reason": "frontage 80.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216077",
+   "reason": "frontage 79.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216078",
+   "reason": "frontage 79.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216098",
+   "reason": "frontage 106.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216099",
+   "reason": "frontage 106.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216102",
+   "reason": "frontage 92.8 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012216104",
+   "reason": "frontage 80.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012191820",
+   "reason": "frontage 46.7 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012208000",
+   "reason": "frontage 49.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012209275",
+   "reason": "frontage 56.2 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012217829",
+   "reason": "frontage 68.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012221278",
+   "reason": "frontage 37.4 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012227990",
+   "reason": "frontage 81.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012232826",
+   "reason": "frontage 57.9 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012233494",
+   "reason": "frontage 45.3 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012233535",
+   "reason": "frontage 33.6 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012236817",
+   "reason": "frontage 49.0 m from Burgemeester Tellegenstraat"
+  },
+  {
+   "pandId": "0363100012061585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083116",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085323",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107140",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120054",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122233",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139985",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012151911",
+   "alongM": -23.05,
+   "widthM": 7.26,
+   "eavesM": 11.22,
+   "roofMaxM": 13.42,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102429",
+   "alongM": -15.58,
+   "widthM": 7.68,
+   "eavesM": 12.56,
+   "roofMaxM": 12.58,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012126935",
+   "alongM": -8.11,
+   "widthM": 7.26,
+   "eavesM": 11.33,
+   "roofMaxM": 13.65,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012083047",
+   "alongM": 0,
+   "widthM": 8.95,
+   "eavesM": 10.31,
+   "roofMaxM": 14.45,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

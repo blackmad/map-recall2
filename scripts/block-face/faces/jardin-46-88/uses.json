@@ -1,0 +1,305 @@
+{
+ "street": "Karel du Jardinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086263",
+   "addresses": [
+    "Karel du Jardinstraat 68A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 68A-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000698456"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085773",
+   "addresses": [
+    "Karel du Jardinstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000698452"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148412",
+   "addresses": [
+    "Karel du Jardinstraat 66A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 66A-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000698448"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111631",
+   "addresses": [
+    "Karel du Jardinstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000698444"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085886,
+     "lngLat": [
+      4.8962614,
+      52.3515129
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "way",
+     "id": 1155085886,
+     "lngLat": [
+      4.8962614,
+      52.3515129
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100984",
+   "addresses": [
+    "Karel du Jardinstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000698439"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084176",
+   "addresses": [
+    "Karel du Jardinstraat 62A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 62A-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000698435"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062719",
+   "addresses": [
+    "Karel du Jardinstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000698431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091624",
+   "addresses": [
+    "Karel du Jardinstraat 50A",
+    "Karel du Jardinstraat 52",
+    "Karel du Jardinstraat 58",
+    "Karel du Jardinstraat 58A",
+    "Karel du Jardinstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 52",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000698401"
+    },
+    {
+     "address": "Karel du Jardinstraat 60",
+     "use": "winkelfunctie,bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000698430"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125912",
+   "addresses": [
+    "Karel du Jardinstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000698397"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2647227087,
+     "lngLat": [
+      4.8956261,
+      52.3512821
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "Shri Vishnu Mandir",
+      "religion": "hindu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100487",
+   "addresses": [
+    "Karel du Jardinstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000698388"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085883,
+     "lngLat": [
+      4.8953624,
+      52.3513876
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "way",
+     "id": 1155085883,
+     "lngLat": [
+      4.8953624,
+      52.3513876
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012111494",
+   "addresses": [
+    "Karel du Jardinstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000698380"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085883,
+     "lngLat": [
+      4.8953624,
+      52.3513876
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "way",
+     "id": 1155085883,
+     "lngLat": [
+      4.8953624,
+      52.3513876
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

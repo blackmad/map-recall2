@@ -1,0 +1,158 @@
+{
+ "face": "granaat-4-80",
+ "image": "staging/block-face/granaat-4-80/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1353,
+ "height": 548,
+ "groundNAP": 0.468,
+ "heightM": 13.71,
+ "frame": {
+  "midRD": [
+   122159.93277083333,
+   484777.4998333333
+  ],
+  "uRD": [
+   -0.9776765432302266,
+   -0.21011562725650612
+  ],
+  "nRD": [
+   -0.21011562725650612,
+   0.9776765432302266
+  ]
+ },
+ "x0M": -16.76,
+ "x1M": 17.06,
+ "date": "2022-03-23",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012070920",
+   "x0M": -16.76,
+   "x1M": -5.28,
+   "px": [
+    0,
+    459
+   ],
+   "date": "2022-03-23",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004212",
+     "timestamp": "2022-03-23T08:53:36.161380Z",
+     "distanceM": 6.5,
+     "obliquityDeg": 16.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004211",
+     "timestamp": "2022-03-23T08:53:35.531350Z",
+     "distanceM": 7,
+     "obliquityDeg": 26.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012151054",
+   "x0M": -5.28,
+   "x1M": 5.13,
+   "px": [
+    459,
+    876
+   ],
+   "date": "2022-03-23",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004209",
+     "timestamp": "2022-03-23T08:53:34.196640Z",
+     "distanceM": 6.6,
+     "obliquityDeg": 20.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004210",
+     "timestamp": "2022-03-23T08:53:34.871390Z",
+     "distanceM": 6.8,
+     "obliquityDeg": 23.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012109009",
+   "x0M": 5.13,
+   "x1M": 17.06,
+   "px": [
+    876,
+    1353
+   ],
+   "date": "2022-03-23",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004207",
+     "timestamp": "2022-03-23T08:53:32.796450Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 11.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004208",
+     "timestamp": "2022-03-23T08:53:33.521380Z",
+     "distanceM": 7.1,
+     "obliquityDeg": 32.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002469_pano_0000_004202",
+     "timestamp": "2022-03-23T08:53:22.841660Z",
+     "distanceM": 22.6,
+     "obliquityDeg": 34.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2021-07-09": 3,
+  "2024-09-04": 3,
+  "2017-04-07": 3,
+  "2022-03-23": 3,
+  "2019-05-08": 3,
+  "2018-06-08": 3,
+  "2025-07-14": 3,
+  "2016-08-02": 3,
+  "2020-07-07": 3,
+  "2021-04-21": 1
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012109009": [
+    "recording_2025-07-14_08-27-06_01328 2025-07-14 2/5",
+    "TMX7316010203-001792_pano_0000_004276 2020-07-07 3/5",
+    "TMX7316010203-000782_pano_0000_000383 2018-06-08 3/5",
+    "TMX7316060226-000011_pano_0000_006706 2016-08-02 3/5",
+    "TMX7316010203-001168_pano_0000_001994 2019-05-08 3/5",
+    "TMX7316010203-002112_pano_0001_002945 2021-04-21 3/5",
+    "TMX7316010203-000251_pano_0000_003873 2017-04-07 3/5",
+    "TMX7316010203-002225_pano_0001_000376 2021-07-09 3/5",
+    "recording_2025-07-14_08-27-06_01329 2025-07-14 3/5",
+    "TMX7316010203-002469_pano_0000_004201 2022-03-23 3/5",
+    "recording_2024-09-04_05-35-54_08158 2024-09-04 3/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

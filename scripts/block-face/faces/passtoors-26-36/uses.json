@@ -1,0 +1,180 @@
+{
+ "street": "Willem Passtoorsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126562",
+   "addresses": [
+    "Willem Passtoorsstraat 36A",
+    "Willem Passtoorsstraat 36B",
+    "Willem Passtoorsstraat 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000872480"
+    },
+    {
+     "address": "Willem Passtoorsstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000872481"
+    },
+    {
+     "address": "Willem Passtoorsstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000872482"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089753",
+   "addresses": [
+    "Willem Passtoorsstraat 34A",
+    "Willem Passtoorsstraat 34B",
+    "Willem Passtoorsstraat 34C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000872476"
+    },
+    {
+     "address": "Willem Passtoorsstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000872477"
+    },
+    {
+     "address": "Willem Passtoorsstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000872478"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107664",
+   "addresses": [
+    "Willem Passtoorsstraat 30A",
+    "Willem Passtoorsstraat 30B",
+    "Willem Passtoorsstraat 30C",
+    "Willem Passtoorsstraat 32A",
+    "Willem Passtoorsstraat 32B",
+    "Willem Passtoorsstraat 32C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000872468"
+    },
+    {
+     "address": "Willem Passtoorsstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000872469"
+    },
+    {
+     "address": "Willem Passtoorsstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000872470"
+    },
+    {
+     "address": "Willem Passtoorsstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000872472"
+    },
+    {
+     "address": "Willem Passtoorsstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000872473"
+    },
+    {
+     "address": "Willem Passtoorsstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000872474"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119870",
+   "addresses": [
+    "Willem Passtoorsstraat 28C",
+    "Willem Passtoorsstraat 28A",
+    "Willem Passtoorsstraat 28B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000872466"
+    },
+    {
+     "address": "Willem Passtoorsstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000872464"
+    },
+    {
+     "address": "Willem Passtoorsstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000872465"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095943",
+   "addresses": [
+    "Willem Passtoorsstraat 26A",
+    "Willem Passtoorsstraat 26B",
+    "Willem Passtoorsstraat 26C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000872460"
+    },
+    {
+     "address": "Willem Passtoorsstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000872461"
+    },
+    {
+     "address": "Willem Passtoorsstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000872462"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

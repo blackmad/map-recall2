@@ -1,0 +1,181 @@
+{
+ "street": "Carillonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012129208",
+   "addresses": [
+    "Carillonstraat 1C",
+    "Carillonstraat 1A",
+    "Carillonstraat 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000793536"
+    },
+    {
+     "address": "Carillonstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000786377"
+    },
+    {
+     "address": "Carillonstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000786378"
+    },
+    {
+     "address": "Mauvestraat 33",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000939149"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144218",
+   "addresses": [
+    "Carillonstraat 3A",
+    "Carillonstraat 3D",
+    "Carillonstraat 3C",
+    "Carillonstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000793537"
+    },
+    {
+     "address": "Carillonstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809975"
+    },
+    {
+     "address": "Carillonstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809974"
+    },
+    {
+     "address": "Carillonstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809973"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120121,
+     "lngLat": [
+      4.9031251,
+      52.3504304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "way",
+     "id": 1155120121,
+     "lngLat": [
+      4.9031251,
+      52.3504304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012069296",
+   "addresses": [
+    "Carillonstraat 5D",
+    "Carillonstraat 5A",
+    "Carillonstraat 5C",
+    "Carillonstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000809976"
+    },
+    {
+     "address": "Carillonstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809977"
+    },
+    {
+     "address": "Carillonstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000812180"
+    },
+    {
+     "address": "Carillonstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809978"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120121,
+     "lngLat": [
+      4.9031251,
+      52.3504304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "way",
+     "id": 1155120121,
+     "lngLat": [
+      4.9031251,
+      52.3504304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  }
+ ]
+}

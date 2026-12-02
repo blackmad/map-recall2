@@ -1,0 +1,72 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151609",
+   "addresses": [
+    "Burgemeester Tellegenstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600044"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283122,
+     "lngLat": [
+      4.899972,
+      52.3504995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "way",
+     "id": 1171283122,
+     "lngLat": [
+      4.899972,
+      52.3504995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012072869",
+   "addresses": [
+    "Burgemeester Tellegenstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000600047"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

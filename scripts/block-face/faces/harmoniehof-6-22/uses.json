@@ -1,0 +1,170 @@
+{
+ "street": "Harmoniehof",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012141253",
+   "addresses": [
+    "Harmoniehof 18",
+    "Harmoniehof 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 18-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000658738"
+    },
+    {
+     "address": "Harmoniehof 19-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000658740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105855",
+   "addresses": [
+    "Harmoniehof 16",
+    "Harmoniehof 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 16-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000658734"
+    },
+    {
+     "address": "Harmoniehof 17-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000658736"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073470",
+   "addresses": [
+    "Harmoniehof 14",
+    "Harmoniehof 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 14-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000658730"
+    },
+    {
+     "address": "Harmoniehof 15-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000658732"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133960",
+   "addresses": [
+    "Harmoniehof 12",
+    "Harmoniehof 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 12-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000658726"
+    },
+    {
+     "address": "Harmoniehof 13-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000658728"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093863",
+   "addresses": [
+    "Harmoniehof 10",
+    "Harmoniehof 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 11-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000658724"
+    },
+    {
+     "address": "Harmoniehof 10-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000658722"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149961",
+   "addresses": [
+    "Harmoniehof 8",
+    "Harmoniehof 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 8-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000658718"
+    },
+    {
+     "address": "Harmoniehof 9-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000658720"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120411",
+   "addresses": [
+    "Harmoniehof 6",
+    "Harmoniehof 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 6-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000658714"
+    },
+    {
+     "address": "Harmoniehof 7-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000658716"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

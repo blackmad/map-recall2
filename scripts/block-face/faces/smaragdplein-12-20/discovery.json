@@ -1,0 +1,604 @@
+{
+ "street": "Smaragdplein",
+ "seed": "0363100012145526",
+ "members": [
+  "0363100012102474",
+  "0363100012140206",
+  "0363100012114930",
+  "0363100012101414",
+  "0363100012145526"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061930",
+   "reason": "frontage 83.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012082188",
+   "reason": "frontage 76.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012082743",
+   "reason": "frontage 91.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012061638",
+   "reason": "frontage 53.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012062316",
+   "reason": "frontage 87.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012063092",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012063366",
+   "reason": "frontage 58.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012064995",
+   "reason": "frontage 59.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012065408",
+   "reason": "frontage 54.0 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012065470",
+   "reason": "frontage 63.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012065480",
+   "reason": "frontage 31.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012065533",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012065930",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012066101",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012067225",
+   "reason": "sightline to Smaragdplein crosses 0363100012140206"
+  },
+  {
+   "pandId": "0363100012068711",
+   "reason": "frontage 62.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012069247",
+   "reason": "frontage 35.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012069306",
+   "reason": "frontage 121.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012070355",
+   "reason": "frontage 87.3 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012070920",
+   "reason": "frontage 51.3 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012072958",
+   "reason": "sightline to Smaragdplein crosses 0363100012102474"
+  },
+  {
+   "pandId": "0363100012073606",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012073881",
+   "reason": "frontage 67.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012076614",
+   "reason": "frontage 104.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012077205",
+   "reason": "frontage 31.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012077366",
+   "reason": "frontage 73.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012077594",
+   "reason": "frontage 87.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012077762",
+   "reason": "frontage 30.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012079249",
+   "reason": "frontage 46.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012080354",
+   "reason": "frontage 97.3 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012080811",
+   "reason": "frontage 93.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012081435",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012082163",
+   "reason": "frontage 81.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012083134",
+   "reason": "frontage 88.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012086290",
+   "reason": "sightline to Smaragdplein crosses 0363100012102474"
+  },
+  {
+   "pandId": "0363100012087294",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012087347",
+   "reason": "frontage 63.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012087734",
+   "reason": "frontage 87.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012089177",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012090287",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012090310",
+   "reason": "frontage 57.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012090523",
+   "reason": "sightline to Smaragdplein crosses 0363100012149398"
+  },
+  {
+   "pandId": "0363100012090944",
+   "reason": "sightline to Smaragdplein crosses 0363100012092110"
+  },
+  {
+   "pandId": "0363100012091392",
+   "reason": "frontage 87.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012068805",
+   "reason": "sightline to Smaragdplein crosses 0363100012070076"
+  },
+  {
+   "pandId": "0363100012076640",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 53.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012104342",
+   "reason": "frontage 88.0 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012107856",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012108069",
+   "reason": "frontage 84.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012131326",
+   "reason": "frontage 69.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012095792",
+   "reason": "frontage 91.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012096123",
+   "reason": "sightline to Smaragdplein crosses 0363100012072051"
+  },
+  {
+   "pandId": "0363100012096514",
+   "reason": "frontage 54.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012097139",
+   "reason": "frontage 78.0 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012098036",
+   "reason": "frontage 59.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012099329",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "frontage 61.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012100649",
+   "reason": "frontage 35.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012100751",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012101573",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012102131",
+   "reason": "sightline to Smaragdplein crosses 0363100012072867"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012105258",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012106432",
+   "reason": "frontage 46.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012107628",
+   "reason": "frontage 89.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012109009",
+   "reason": "frontage 59.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012114655",
+   "reason": "frontage 87.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012115881",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012116261",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012117385",
+   "reason": "frontage 97.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012119438",
+   "reason": "frontage 59.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012121948",
+   "reason": "frontage 54.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012123057",
+   "reason": "frontage 48.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012123617",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012124873",
+   "reason": "frontage 42.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012124978",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012126537",
+   "reason": "sightline to Smaragdplein crosses 0363100012149398"
+  },
+  {
+   "pandId": "0363100012126647",
+   "reason": "frontage 46.5 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012126717",
+   "reason": "frontage 49.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012128387",
+   "reason": "frontage 59.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012129064",
+   "reason": "frontage 48.3 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012132982",
+   "reason": "frontage 85.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012133267",
+   "reason": "frontage 72.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012092881",
+   "reason": "sightline to Smaragdplein crosses 0363100012068805"
+  },
+  {
+   "pandId": "0363100012108354",
+   "reason": "sightline to Smaragdplein crosses 0363100012122124"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 46.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012122124",
+   "reason": "sightline to Smaragdplein crosses 0363100012149685"
+  },
+  {
+   "pandId": "0363100012145055",
+   "reason": "frontage 74.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012146834",
+   "reason": "frontage 79.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012133365",
+   "reason": "frontage 38.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012135723",
+   "reason": "sightline to Smaragdplein crosses 0363100012089177"
+  },
+  {
+   "pandId": "0363100012137130",
+   "reason": "frontage 87.4 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012142526",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012144342",
+   "reason": "sightline to Smaragdplein crosses 0363100012099268"
+  },
+  {
+   "pandId": "0363100012144809",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012145261",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012145840",
+   "reason": "sightline to Smaragdplein crosses 0363100012145526"
+  },
+  {
+   "pandId": "0363100012147655",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012147743",
+   "reason": "frontage 90.8 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012148597",
+   "reason": "frontage 91.0 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012150149",
+   "reason": "frontage 35.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012150393",
+   "reason": "sightline to Smaragdplein crosses 0363100012145526"
+  },
+  {
+   "pandId": "0363100012151054",
+   "reason": "frontage 54.6 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012151555",
+   "reason": "sightline to Smaragdplein crosses 0363100012092110"
+  },
+  {
+   "pandId": "0363100012151557",
+   "reason": "sightline to Smaragdplein crosses 0363100012114930"
+  },
+  {
+   "pandId": "0363100012154044",
+   "reason": "frontage 91.9 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012155157",
+   "reason": "frontage 88.2 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012184787",
+   "reason": "frontage 61.1 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012187142",
+   "reason": "frontage 63.7 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012189385",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012192486",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012216888",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012222433",
+   "reason": "frontage 69.0 m from Smaragdplein"
+  },
+  {
+   "pandId": "0363100012223361",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012133832",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012137340",
+   "reason": "sightline to Smaragdplein crosses 0363100012070076"
+  },
+  {
+   "pandId": "0363100012147597",
+   "reason": "sightline to Smaragdplein crosses 0363100012133832"
+  },
+  {
+   "pandId": "0363100012153993",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012149364",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "no frontage on Smaragdplein: No footprint edge faces Smaragdplein"
+  },
+  {
+   "pandId": "0363100012072051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099268",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116035",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125630",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131055",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149685",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012102474",
+   "alongM": -26.08,
+   "widthM": 6.39,
+   "eavesM": 6.75,
+   "roofMaxM": 12.13,
+   "storeys3dbag": 3,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140206",
+   "alongM": -19.6,
+   "widthM": 6.56,
+   "eavesM": 9.7,
+   "roofMaxM": 15.08,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114930",
+   "alongM": -13.04,
+   "widthM": 6.56,
+   "eavesM": 12.12,
+   "roofMaxM": 15.68,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012101414",
+   "alongM": -6.48,
+   "widthM": 6.56,
+   "eavesM": 9.86,
+   "roofMaxM": 15.19,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145526",
+   "alongM": 0,
+   "widthM": 6.4,
+   "eavesM": 6.95,
+   "roofMaxM": 12.28,
+   "storeys3dbag": 3,
+   "builtYear": 1932,
+   "uncertainty": []
+  }
+ ]
+}

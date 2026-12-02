@@ -1,0 +1,241 @@
+{
+ "street": "Amsteldijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120672",
+   "addresses": [
+    "Amsteldijk 105B",
+    "Amsteldijk 105D",
+    "Amsteldijk 105A",
+    "Amsteldijk 105C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 105B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000567396"
+    },
+    {
+     "address": "Amsteldijk 105D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000567398"
+    },
+    {
+     "address": "Amsteldijk 105A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000567395"
+    },
+    {
+     "address": "Amsteldijk 105C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000567397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076974",
+   "addresses": [
+    "Amsteldijk 103B",
+    "Amsteldijk 103C",
+    "Amsteldijk 103D",
+    "Amsteldijk 103A",
+    "Amsteldijk 104B",
+    "Amsteldijk 104C",
+    "Amsteldijk 104D",
+    "Amsteldijk 104A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 103B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567388"
+    },
+    {
+     "address": "Amsteldijk 103C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567389"
+    },
+    {
+     "address": "Amsteldijk 103D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567390"
+    },
+    {
+     "address": "Amsteldijk 104B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567392"
+    },
+    {
+     "address": "Amsteldijk 104C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567393"
+    },
+    {
+     "address": "Amsteldijk 104D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567394"
+    },
+    {
+     "address": "Amsteldijk 104A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567391"
+    },
+    {
+     "address": "Amsteldijk 103A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000567387"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104483",
+   "addresses": [
+    "Amsteldijk 101A",
+    "Amsteldijk 101B",
+    "Amsteldijk 101C",
+    "Amsteldijk 101D",
+    "Amsteldijk 102B",
+    "Amsteldijk 102C",
+    "Amsteldijk 102D",
+    "Amsteldijk 102A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 101A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000567379"
+    },
+    {
+     "address": "Amsteldijk 101B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000567380"
+    },
+    {
+     "address": "Amsteldijk 101C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000567381"
+    },
+    {
+     "address": "Amsteldijk 102B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567384"
+    },
+    {
+     "address": "Amsteldijk 102C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567385"
+    },
+    {
+     "address": "Amsteldijk 102D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567386"
+    },
+    {
+     "address": "Amsteldijk 102A",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000567383"
+    },
+    {
+     "address": "Amsteldijk 101D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000567382"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125431",
+   "addresses": [
+    "Amsteldijk 99B",
+    "Amsteldijk 99D",
+    "Amsteldijk 99C",
+    "Amsteldijk 99A",
+    "Amsteldijk 100B",
+    "Amsteldijk 100D",
+    "Amsteldijk 100C",
+    "Amsteldijk 100A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 100B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000567376"
+    },
+    {
+     "address": "Amsteldijk 100D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000567378"
+    },
+    {
+     "address": "Amsteldijk 100C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000567377"
+    },
+    {
+     "address": "Amsteldijk 99B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567372"
+    },
+    {
+     "address": "Amsteldijk 99D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567374"
+    },
+    {
+     "address": "Amsteldijk 99C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567373"
+    },
+    {
+     "address": "Amsteldijk 99A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000567371"
+    },
+    {
+     "address": "Amsteldijk 100A",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000567375"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

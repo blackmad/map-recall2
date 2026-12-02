@@ -1,0 +1,284 @@
+{
+ "street": "Carillonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135271",
+   "addresses": [
+    "Carillonstraat 39",
+    "Carillonstraat 41",
+    "Carillonstraat 43",
+    "Carillonstraat 45",
+    "Carillonstraat 47",
+    "Carillonstraat 49",
+    "Carillonstraat 51",
+    "Carillonstraat 53",
+    "Carillonstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938512"
+    },
+    {
+     "address": "Carillonstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938513"
+    },
+    {
+     "address": "Carillonstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938514"
+    },
+    {
+     "address": "Carillonstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938515"
+    },
+    {
+     "address": "Carillonstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938516"
+    },
+    {
+     "address": "Carillonstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938517"
+    },
+    {
+     "address": "Van Woustraat 209",
+     "use": "kantoorfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938540"
+    },
+    {
+     "address": "Carillonstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000938518"
+    },
+    {
+     "address": "Carillonstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000938520"
+    },
+    {
+     "address": "Carillonstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000938519"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1245716253,
+     "lngLat": [
+      4.9038468,
+      52.3506673
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "209",
+      "addr:postcode": "1074AP",
+      "addr:street": "Van Woustraat",
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "TTH van Wou",
+      "phone": "+31 20 6629485",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://tthvanwou.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012099436",
+   "addresses": [
+    "Carillonstraat 57",
+    "Carillonstraat 59",
+    "Carillonstraat 61",
+    "Carillonstraat 63",
+    "Carillonstraat 65",
+    "Carillonstraat 67",
+    "Carillonstraat 69",
+    "Carillonstraat 71",
+    "Carillonstraat 73",
+    "Carillonstraat 75",
+    "Carillonstraat 77",
+    "Carillonstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000987295"
+    },
+    {
+     "address": "Carillonstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000987296"
+    },
+    {
+     "address": "Carillonstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938521"
+    },
+    {
+     "address": "Carillonstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938522"
+    },
+    {
+     "address": "Carillonstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938523"
+    },
+    {
+     "address": "Carillonstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938524"
+    },
+    {
+     "address": "Carillonstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000938525"
+    },
+    {
+     "address": "Carillonstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938526"
+    },
+    {
+     "address": "Carillonstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938527"
+    },
+    {
+     "address": "Carillonstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938528"
+    },
+    {
+     "address": "Carillonstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000938529"
+    },
+    {
+     "address": "Carillonstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000938530"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129064",
+   "addresses": [
+    "Carillonstraat 81",
+    "Carillonstraat 83",
+    "Carillonstraat 85",
+    "Carillonstraat 87",
+    "Carillonstraat 89",
+    "Carillonstraat 91",
+    "Carillonstraat 93",
+    "Carillonstraat 95",
+    "Carillonstraat 97",
+    "Carillonstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000938531"
+    },
+    {
+     "address": "Carillonstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000938532"
+    },
+    {
+     "address": "Carillonstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000938533"
+    },
+    {
+     "address": "Carillonstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938534"
+    },
+    {
+     "address": "Carillonstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938535"
+    },
+    {
+     "address": "Carillonstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000938536"
+    },
+    {
+     "address": "Carillonstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000938539"
+    },
+    {
+     "address": "Carillonstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000938537"
+    },
+    {
+     "address": "Carillonstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000585882"
+    },
+    {
+     "address": "Carillonstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000938538"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

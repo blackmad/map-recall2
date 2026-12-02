@@ -1,0 +1,188 @@
+{
+ "street": "Smaragdstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012085230",
+   "addresses": [
+    "Smaragdstraat 105",
+    "Smaragdstraat 107",
+    "Smaragdstraat 109",
+    "Smaragdstraat 111",
+    "Smaragdstraat 113",
+    "Smaragdstraat 115",
+    "Smaragdstraat 117",
+    "Smaragdstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802964"
+    },
+    {
+     "address": "Smaragdstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000812717"
+    },
+    {
+     "address": "Smaragdstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000812720"
+    },
+    {
+     "address": "Smaragdstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000812721"
+    },
+    {
+     "address": "Smaragdstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000812722"
+    },
+    {
+     "address": "Smaragdstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000812723"
+    },
+    {
+     "address": "Smaragdstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000812719"
+    },
+    {
+     "address": "Saffierstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802965"
+    },
+    {
+     "address": "Smaragdstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000812716"
+    },
+    {
+     "address": "Saffierstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802966"
+    },
+    {
+     "address": "Saffierstraat 77D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000802967"
+    },
+    {
+     "address": "Smaragdstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000812718"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138521",
+   "addresses": [
+    "Smaragdstraat 121",
+    "Smaragdstraat 123",
+    "Smaragdstraat 125",
+    "Smaragdstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000812726"
+    },
+    {
+     "address": "Smaragdstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000812727"
+    },
+    {
+     "address": "Smaragdstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000812724"
+    },
+    {
+     "address": "Smaragdstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000812725"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12092836701,
+     "lngLat": [
+      4.9083983,
+      52.3512145
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "operator": "Municipality of Amsterdam - public use"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012121059",
+   "addresses": [
+    "Smaragdstraat 129",
+    "Smaragdstraat 131",
+    "Smaragdstraat 133",
+    "Smaragdstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Smaragdstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000812729"
+    },
+    {
+     "address": "Smaragdstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000812730"
+    },
+    {
+     "address": "Smaragdstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000812731"
+    },
+    {
+     "address": "Smaragdstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000812728"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

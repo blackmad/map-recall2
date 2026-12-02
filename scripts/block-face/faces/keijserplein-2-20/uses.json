@@ -1,0 +1,254 @@
+{
+ "street": "Henrick de Keijserplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095139",
+   "addresses": [
+    "Henrick de Keijserplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 99",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000730501"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11473944945,
+     "lngLat": [
+      4.8976827,
+      52.3510248
+     ],
+     "tags": {
+      "addr:housenumber": "99",
+      "addr:street": "Lutmastraat",
+      "amenity": "cafe",
+      "check_date": "2023-12-31",
+      "level": "0",
+      "name": "Poppy's de Pijp",
+      "opening_hours": "Mo off; Tu-Fr 16:00+; Sa-Su 12:00+",
+      "phone": "+31 20 341 8799",
+      "website": "https://www.poppysamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067926",
+   "addresses": [
+    "Henrick de Keijserplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 18-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663423"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145637",
+   "addresses": [
+    "Henrick de Keijserplein 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 16-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000663415"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157421207,
+     "lngLat": [
+      4.897775,
+      52.3511785
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1157421207,
+     "lngLat": [
+      4.897775,
+      52.3511785
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233535",
+   "addresses": [
+    "Henrick de Keijserplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 14-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000663407"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086614",
+   "addresses": [
+    "Henrick de Keijserplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000663399"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140669",
+   "addresses": [
+    "Henrick de Keijserplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000663391"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090832",
+   "addresses": [
+    "Henrick de Keijserplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 8-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000692769"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063086",
+   "addresses": [
+    "Henrick de Keijserplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 6-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000663373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091249",
+   "addresses": [
+    "Henrick de Keijserplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 4-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663365"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157421204,
+     "lngLat": [
+      4.8976448,
+      52.3515292
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "way",
+     "id": 1157421204,
+     "lngLat": [
+      4.8976448,
+      52.3515292
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087698",
+   "addresses": [
+    "Henrick de Keijserplein 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001023663"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

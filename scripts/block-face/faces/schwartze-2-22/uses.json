@@ -1,0 +1,185 @@
+{
+ "street": "Thérèse Schwartzestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097939",
+   "addresses": [
+    "Thérèse Schwartzestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827115"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119622",
+   "addresses": [
+    "Thérèse Schwartzestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000827112"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113009",
+   "addresses": [
+    "Thérèse Schwartzestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827106"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076311",
+   "addresses": [
+    "Thérèse Schwartzestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000827100"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150425",
+   "addresses": [
+    "Thérèse Schwartzestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827094"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085521",
+   "addresses": [
+    "Thérèse Schwartzestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827088"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150487",
+   "addresses": [
+    "Thérèse Schwartzestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827082"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132776",
+   "addresses": [
+    "Thérèse Schwartzestraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000827076"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076842",
+   "addresses": [
+    "Thérèse Schwartzestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827070"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119431",
+   "addresses": [
+    "Thérèse Schwartzestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000827064"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096566",
+   "addresses": [
+    "Thérèse Schwartzestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzestraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000827058"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

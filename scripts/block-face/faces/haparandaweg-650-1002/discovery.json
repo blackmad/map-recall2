@@ -1,0 +1,499 @@
+{
+ "street": "Haparandaweg",
+ "seed": "0363100012242823",
+ "members": [
+  "0363100012244592",
+  "0363100012243479",
+  "0363100012244558",
+  "0363100012243309",
+  "0363100012243162",
+  "0363100012242477",
+  "0363100012243292",
+  "0363100012242823"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012244592 (face continues: 247438)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012080324",
+   "reason": "no frontage on Haparandaweg: No footprint edge faces Haparandaweg"
+  },
+  {
+   "pandId": "0363100012091590",
+   "reason": "frontage 54.7 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012133795",
+   "reason": "frontage 51.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012232689",
+   "reason": "no frontage on Haparandaweg: No footprint edge faces Haparandaweg"
+  },
+  {
+   "pandId": "0363100012242809",
+   "reason": "frontage 30.7 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012243793",
+   "reason": "frontage 44.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012243795",
+   "reason": "frontage 44.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012243797",
+   "reason": "frontage 44.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012243798",
+   "reason": "frontage 39.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012243799",
+   "reason": "frontage 39.9 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012246062",
+   "reason": "frontage 220.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247551",
+   "reason": "frontage 100.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247612",
+   "reason": "frontage 174.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247616",
+   "reason": "frontage 152.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247617",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247618",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247619",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247620",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247621",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247622",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247623",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247624",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247625",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247626",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247627",
+   "reason": "frontage 152.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247628",
+   "reason": "frontage 152.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247629",
+   "reason": "frontage 152.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247630",
+   "reason": "frontage 152.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012102631",
+   "reason": "frontage 144.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012116573",
+   "reason": "frontage 71.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012143489",
+   "reason": "frontage 92.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012154507",
+   "reason": "frontage 112.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012194187",
+   "reason": "frontage 126.7 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012214697",
+   "reason": "frontage 109.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247357",
+   "reason": "frontage 53.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247631",
+   "reason": "frontage 152.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247632",
+   "reason": "frontage 152.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247633",
+   "reason": "frontage 151.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247634",
+   "reason": "frontage 150.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247635",
+   "reason": "frontage 150.5 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247636",
+   "reason": "frontage 150.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247637",
+   "reason": "frontage 150.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247638",
+   "reason": "frontage 150.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247639",
+   "reason": "frontage 150.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247640",
+   "reason": "frontage 150.5 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247641",
+   "reason": "frontage 150.5 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247642",
+   "reason": "frontage 150.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247643",
+   "reason": "frontage 150.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247651",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247652",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247653",
+   "reason": "frontage 172.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247654",
+   "reason": "frontage 172.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247655",
+   "reason": "frontage 172.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247656",
+   "reason": "frontage 172.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247657",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247658",
+   "reason": "frontage 173.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247659",
+   "reason": "frontage 174.0 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247660",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247661",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247662",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247663",
+   "reason": "frontage 173.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247664",
+   "reason": "frontage 173.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247665",
+   "reason": "frontage 172.9 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247666",
+   "reason": "frontage 172.7 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247667",
+   "reason": "frontage 172.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247668",
+   "reason": "frontage 172.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247669",
+   "reason": "frontage 172.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247670",
+   "reason": "frontage 172.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247671",
+   "reason": "frontage 172.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247672",
+   "reason": "frontage 172.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247673",
+   "reason": "frontage 158.8 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247674",
+   "reason": "frontage 174.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012247676",
+   "reason": "frontage 114.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012249707",
+   "reason": "frontage 112.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012250187",
+   "reason": "frontage 217.9 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252863",
+   "reason": "frontage 151.9 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252864",
+   "reason": "frontage 152.6 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252865",
+   "reason": "frontage 176.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252866",
+   "reason": "frontage 153.2 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252867",
+   "reason": "frontage 154.1 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252868",
+   "reason": "frontage 173.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012248827",
+   "reason": "frontage 76.7 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012249737",
+   "reason": "no frontage on Haparandaweg: No footprint edge faces Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252869",
+   "reason": "frontage 173.9 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252870",
+   "reason": "frontage 174.5 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252871",
+   "reason": "frontage 175.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012252872",
+   "reason": "frontage 177.4 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012253602",
+   "reason": "frontage 116.3 m from Haparandaweg"
+  },
+  {
+   "pandId": "0363100012071094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108505",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012247232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252993",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012244592",
+   "alongM": -138.47,
+   "widthM": 30.24,
+   "eavesM": 28.76,
+   "roofMaxM": 32.22,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012243479",
+   "alongM": -111.35,
+   "widthM": 23.99,
+   "eavesM": 28.79,
+   "roofMaxM": 32.26,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012244558",
+   "alongM": -89.31,
+   "widthM": 20.1,
+   "eavesM": 28.44,
+   "roofMaxM": 30.52,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012243309",
+   "alongM": -69.2,
+   "widthM": 20.12,
+   "eavesM": 28.92,
+   "roofMaxM": 31.93,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012243162",
+   "alongM": -52.09,
+   "widthM": 14.09,
+   "eavesM": 28.43,
+   "roofMaxM": 29.19,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012242477",
+   "alongM": -36.91,
+   "widthM": 16.19,
+   "eavesM": 28.75,
+   "roofMaxM": 31.69,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012243292",
+   "alongM": -22.36,
+   "widthM": 12.9,
+   "eavesM": 28.94,
+   "roofMaxM": 30.8,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012242823",
+   "alongM": 0,
+   "widthM": 31.8,
+   "eavesM": 26.46,
+   "roofMaxM": 29.88,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

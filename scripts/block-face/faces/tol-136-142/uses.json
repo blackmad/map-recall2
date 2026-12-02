@@ -1,0 +1,45 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012235919",
+   "addresses": [
+    "Tolstraat 142"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236090",
+   "addresses": [
+    "Tolstraat 140"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236480",
+   "addresses": [
+    "Tolstraat 138"
+   ],
+   "groundUnits": [],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235910",
+   "addresses": [
+    "Tolstraat 136"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

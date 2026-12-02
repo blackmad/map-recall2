@@ -1,0 +1,123 @@
+{
+ "street": "Stettineiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012249606",
+   "addresses": [
+    "Stettineiland 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 88",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012119901"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13991957264,
+     "lngLat": [
+      4.8804697,
+      52.3946254
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "motor_vehicle": "yes",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012249607",
+   "addresses": [
+    "Stettineiland 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 86",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012119900"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249608",
+   "addresses": [
+    "Stettineiland 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 84",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012119899"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249609",
+   "addresses": [
+    "Stettineiland 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 82",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012119898"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249552",
+   "addresses": [
+    "Stettineiland 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 80",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012119897"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249610",
+   "addresses": [
+    "Stettineiland 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 78",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012119896"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

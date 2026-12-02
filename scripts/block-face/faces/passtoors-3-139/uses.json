@@ -1,0 +1,417 @@
+{
+ "street": "Willem Passtoorsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135466",
+   "addresses": [
+    "Willem Passtoorsstraat 3",
+    "Willem Passtoorsstraat 5",
+    "Willem Passtoorsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000872415"
+    },
+    {
+     "address": "Willem Passtoorsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000872423"
+    },
+    {
+     "address": "Willem Passtoorsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000872419"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062469",
+   "addresses": [
+    "Willem Passtoorsstraat 9",
+    "Willem Passtoorsstraat 11",
+    "Willem Passtoorsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000872435"
+    },
+    {
+     "address": "Willem Passtoorsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000872427"
+    },
+    {
+     "address": "Willem Passtoorsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000872431"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085581",
+   "addresses": [
+    "Willem Passtoorsstraat 15",
+    "Willem Passtoorsstraat 17",
+    "Willem Passtoorsstraat 19",
+    "Willem Passtoorsstraat 21",
+    "Willem Passtoorsstraat 23",
+    "Willem Passtoorsstraat 25",
+    "Willem Passtoorsstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872443"
+    },
+    {
+     "address": "Willem Passtoorsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872447"
+    },
+    {
+     "address": "Willem Passtoorsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000872451"
+    },
+    {
+     "address": "Willem Passtoorsstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872455"
+    },
+    {
+     "address": "Willem Passtoorsstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000872459"
+    },
+    {
+     "address": "Willem Passtoorsstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000872463"
+    },
+    {
+     "address": "Willem Passtoorsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000872439"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099868",
+   "addresses": [
+    "Willem Passtoorsstraat 29",
+    "Willem Passtoorsstraat 31",
+    "Willem Passtoorsstraat 33",
+    "Willem Passtoorsstraat 35",
+    "Willem Passtoorsstraat 37",
+    "Willem Passtoorsstraat 39",
+    "Willem Passtoorsstraat 41B",
+    "Willem Passtoorsstraat 41A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000872467"
+    },
+    {
+     "address": "Willem Passtoorsstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000872471"
+    },
+    {
+     "address": "Willem Passtoorsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872475"
+    },
+    {
+     "address": "Willem Passtoorsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872479"
+    },
+    {
+     "address": "Willem Passtoorsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000872483"
+    },
+    {
+     "address": "Willem Passtoorsstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872484"
+    },
+    {
+     "address": "Willem Passtoorsstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000960343"
+    },
+    {
+     "address": "Willem Passtoorsstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000960342"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137881",
+   "addresses": [
+    "Willem Passtoorsstraat 43",
+    "Willem Passtoorsstraat 45",
+    "Willem Passtoorsstraat 47",
+    "Willem Passtoorsstraat 49",
+    "Willem Passtoorsstraat 51",
+    "Willem Passtoorsstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872487"
+    },
+    {
+     "address": "Willem Passtoorsstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872488"
+    },
+    {
+     "address": "Willem Passtoorsstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872489"
+    },
+    {
+     "address": "Willem Passtoorsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872490"
+    },
+    {
+     "address": "Willem Passtoorsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872491"
+    },
+    {
+     "address": "Willem Passtoorsstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000872486"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108307",
+   "addresses": [
+    "Willem Passtoorsstraat 55",
+    "Willem Passtoorsstraat 57",
+    "Willem Passtoorsstraat 59",
+    "Willem Passtoorsstraat 61",
+    "Willem Passtoorsstraat 63",
+    "Willem Passtoorsstraat 65",
+    "Willem Passtoorsstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000872492"
+    },
+    {
+     "address": "Willem Passtoorsstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000872493"
+    },
+    {
+     "address": "Willem Passtoorsstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872494"
+    },
+    {
+     "address": "Willem Passtoorsstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872495"
+    },
+    {
+     "address": "Willem Passtoorsstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000872496"
+    },
+    {
+     "address": "Willem Passtoorsstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872497"
+    },
+    {
+     "address": "Willem Passtoorsstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000872498"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073570",
+   "addresses": [
+    "Willem Passtoorsstraat 69",
+    "Willem Passtoorsstraat 71",
+    "Willem Passtoorsstraat 73",
+    "Willem Passtoorsstraat 75",
+    "Willem Passtoorsstraat 77",
+    "Willem Passtoorsstraat 79",
+    "Willem Passtoorsstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872500"
+    },
+    {
+     "address": "Willem Passtoorsstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872501"
+    },
+    {
+     "address": "Willem Passtoorsstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000872502"
+    },
+    {
+     "address": "Willem Passtoorsstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872503"
+    },
+    {
+     "address": "Willem Passtoorsstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000872504"
+    },
+    {
+     "address": "Willem Passtoorsstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000872505"
+    },
+    {
+     "address": "Willem Passtoorsstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000872499"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083697",
+   "addresses": [
+    "Willem Passtoorsstraat 83",
+    "Willem Passtoorsstraat 85",
+    "Willem Passtoorsstraat 87",
+    "Willem Passtoorsstraat 89",
+    "Willem Passtoorsstraat 91",
+    "Willem Passtoorsstraat 93",
+    "Willem Passtoorsstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem Passtoorsstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000872506"
+    },
+    {
+     "address": "Willem Passtoorsstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000872507"
+    },
+    {
+     "address": "Willem Passtoorsstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000872508"
+    },
+    {
+     "address": "Willem Passtoorsstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000872509"
+    },
+    {
+     "address": "Willem Passtoorsstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000872510"
+    },
+    {
+     "address": "Willem Passtoorsstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000872511"
+    },
+    {
+     "address": "Willem Passtoorsstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000872512"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

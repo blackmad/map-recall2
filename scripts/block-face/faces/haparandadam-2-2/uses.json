@@ -1,0 +1,345 @@
+{
+ "street": "Haparandadam",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012248827",
+   "addresses": [
+    "Haparandadam 2F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 103",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 493,
+     "bagId": "0363010012115085"
+    },
+    {
+     "address": "Houthavenkade 101",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012118638"
+    }
+   ],
+   "units": 30,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12794969812,
+     "lngLat": [
+      4.8800158,
+      52.3960144
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1014ZB",
+      "addr:street": "Houthavenkade",
+      "amenity": "restaurant",
+      "name": "Brasserie George",
+      "opening_hours": "Tu-Su 11:00-00:00",
+      "phone": "+31 20 2470395",
+      "website": "https://www.george.amsterdam/brasserie"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12794978702,
+     "lngLat": [
+      4.8798679,
+      52.3961171
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1014ZB",
+      "addr:street": "Houthavenkade",
+      "amenity": "cafe",
+      "check_date": "2026-07-23",
+      "name": "George Deli",
+      "opening_hours": "Mo-Fr 08:00-19:00; Sa, Su 09:00-19:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "website": "https://www.george.amsterdam/deli"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134344976,
+     "lngLat": [
+      4.8797049,
+      52.3961313
+     ],
+     "tags": {
+      "amenity": "parking_space"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1134344976,
+     "lngLat": [
+      4.8797049,
+      52.3961313
+     ],
+     "tags": {
+      "amenity": "parking_space"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012247357",
+   "addresses": [
+    "Haparandadam 2E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 95",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012107828"
+    },
+    {
+     "address": "Houthavenkade 97",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012107829"
+    },
+    {
+     "address": "Houthavenkade 99",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010012107830"
+    }
+   ],
+   "units": 29,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10575185842,
+     "lngLat": [
+      4.879628,
+      52.396087
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 10575185851,
+     "lngLat": [
+      4.8794309,
+      52.3959845
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1134344977,
+     "lngLat": [
+      4.8795681,
+      52.39606
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "capacity": "8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 1134344978,
+     "lngLat": [
+      4.8794823,
+      52.3960151
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "capacity": "8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1134344977,
+     "lngLat": [
+      4.8795681,
+      52.39606
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "capacity": "8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 1134344978,
+     "lngLat": [
+      4.8794823,
+      52.3960151
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "capacity": "8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012247438",
+   "addresses": [
+    "Haparandadam 2B",
+    "Haparandadam 2A",
+    "Haparandadam 2C",
+    "Haparandadam 2D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 85",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012108743"
+    },
+    {
+     "address": "Houthavenkade 87",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012108764"
+    },
+    {
+     "address": "Houthavenkade 89",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012108765"
+    },
+    {
+     "address": "Houthavenkade 91",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012108766"
+    },
+    {
+     "address": "Houthavenkade 93",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012108767"
+    },
+    {
+     "address": "Haparandadam 2C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 839,
+     "bagId": "0363010012111876"
+    },
+    {
+     "address": "Haparandadam 2D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1571,
+     "bagId": "0363010012111877"
+    }
+   ],
+   "units": 47,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10575083365,
+     "lngLat": [
+      4.8792339,
+      52.3958136
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10575083366,
+     "lngLat": [
+      4.8791927,
+      52.3957922
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134333768,
+     "lngLat": [
+      4.8789317,
+      52.3955675
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134333768,
+     "lngLat": [
+      4.8789317,
+      52.3955675
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

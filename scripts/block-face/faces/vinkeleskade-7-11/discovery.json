@@ -1,0 +1,235 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "seed": "0363100012134720",
+ "members": [
+  "0363100012101758",
+  "0363100012134720"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012101758 (face continues: 064486 147859 109891 084501 065636)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063378",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012130198"
+  },
+  {
+   "pandId": "0363100012066399",
+   "reason": "frontage 72.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012066400",
+   "reason": "frontage 72.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012082864",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012084325",
+   "reason": "frontage 35.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012098496",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105459",
+   "reason": "frontage 69.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012106525",
+   "reason": "frontage 69.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012107158",
+   "reason": "frontage 69.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012109511",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012143077"
+  },
+  {
+   "pandId": "0363100012113133",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012117648",
+   "reason": "frontage 42.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012101758"
+  },
+  {
+   "pandId": "0363100012129574",
+   "reason": "frontage 69.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130198",
+   "reason": "sightline to Reijnier Vinkeleskade crosses 0363100012079377"
+  },
+  {
+   "pandId": "0363100012064254",
+   "reason": "frontage 64.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012071575",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012083243",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012087605",
+   "reason": "frontage 84.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012093863",
+   "reason": "frontage 84.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012104087",
+   "reason": "frontage 71.8 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012105321",
+   "reason": "frontage 35.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012108217",
+   "reason": "frontage 127.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012111391",
+   "reason": "frontage 123.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "frontage 40.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012112080",
+   "reason": "no frontage on Reijnier Vinkeleskade: No footprint edge faces Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012119956",
+   "reason": "frontage 86.7 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012120252",
+   "reason": "frontage 97.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012120411",
+   "reason": "frontage 84.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012125787",
+   "reason": "frontage 96.5 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012126447",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012127908",
+   "reason": "frontage 36.9 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012129603",
+   "reason": "frontage 90.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012130423",
+   "reason": "frontage 35.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012133296",
+   "reason": "frontage 35.6 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012133960",
+   "reason": "frontage 84.0 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "frontage 67.2 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012137815",
+   "reason": "frontage 59.4 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012142316",
+   "reason": "frontage 96.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012143985",
+   "reason": "frontage 57.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012146435",
+   "reason": "frontage 62.3 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012149961",
+   "reason": "frontage 84.1 m from Reijnier Vinkeleskade"
+  },
+  {
+   "pandId": "0363100012079377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090704",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118012",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143077",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012101758",
+   "alongM": -20.88,
+   "widthM": 1.93,
+   "eavesM": 9.21,
+   "roofMaxM": 12.57,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012134720",
+   "alongM": 0,
+   "widthM": 11.32,
+   "eavesM": 9.61,
+   "roofMaxM": 12.58,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "street": "Carillonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012079249",
+   "addresses": [
+    "Carillonstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000602167"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096514",
+   "addresses": [
+    "Carillonstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000602163"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087347",
+   "addresses": [
+    "Carillonstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000602159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131326",
+   "addresses": [
+    "Carillonstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000602155"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145055",
+   "addresses": [
+    "Carillonstraat 12",
+    "Carillonstraat 12A",
+    "Carillonstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 217",
+     "use": "winkelfunctie",
+     "areaM2": 590,
+     "bagId": "0363010000849339"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 238036258,
+     "lngLat": [
+      4.9038293,
+      52.3504276
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "location": "underground",
+      "recycling:glass_bottles": "yes",
+      "recycling_type": "container",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 14026225585,
+     "lngLat": [
+      4.9038226,
+      52.3504463
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:cardboard": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container",
+      "source": "survey;node 238036258"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

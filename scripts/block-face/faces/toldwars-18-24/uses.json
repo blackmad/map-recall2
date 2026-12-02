@@ -1,0 +1,89 @@
+{
+ "street": "Toldwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118152",
+   "addresses": [
+    "Toldwarsstraat 22",
+    "Toldwarsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000828755"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117639",
+   "addresses": [
+    "Toldwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000828748"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120142,
+     "lngLat": [
+      4.9013092,
+      52.3516738
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1155120142,
+     "lngLat": [
+      4.9013092,
+      52.3516738
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012133439",
+   "addresses": [
+    "Toldwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000828744"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,765 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "seed": "0363100012122049",
+ "members": [
+  "0363100012122049",
+  "0363100012095350",
+  "0363100012064737",
+  "0363100012119961",
+  "0363100012112663",
+  "0363100012061554",
+  "0363100012146637",
+  "0363100012134704",
+  "0363100012116413"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012132916 35.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012143313 28.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062719",
+   "reason": "frontage 76.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012065100",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012081511"
+  },
+  {
+   "pandId": "0363100012068876",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012070807",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012076522"
+  },
+  {
+   "pandId": "0363100012071523",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012094145"
+  },
+  {
+   "pandId": "0363100012078019",
+   "reason": "frontage 53.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012080403",
+   "reason": "frontage 100.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012081511",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012082569",
+   "reason": "frontage 33.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012083969",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012084176",
+   "reason": "frontage 83.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012088615",
+   "reason": "frontage 40.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012091624",
+   "reason": "frontage 56.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012092625",
+   "reason": "frontage 35.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012098533",
+   "reason": "frontage 53.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012099192",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012116513"
+  },
+  {
+   "pandId": "0363100012100487",
+   "reason": "frontage 41.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012100984",
+   "reason": "frontage 90.0 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012101327",
+   "reason": "frontage 69.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012102106",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012099192"
+  },
+  {
+   "pandId": "0363100012061393",
+   "reason": "frontage 35.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012064515",
+   "reason": "frontage 33.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012069253",
+   "reason": "frontage 39.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012074427",
+   "reason": "frontage 91.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012078883",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012116413"
+  },
+  {
+   "pandId": "0363100012080162",
+   "reason": "frontage 97.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012080593",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012113954"
+  },
+  {
+   "pandId": "0363100012084117",
+   "reason": "frontage 48.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012085023",
+   "reason": "frontage 66.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012087259",
+   "reason": "frontage 55.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012090490",
+   "reason": "frontage 57.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012092460",
+   "reason": "frontage 86.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012097222",
+   "reason": "frontage 61.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012098138",
+   "reason": "frontage 33.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012099818",
+   "reason": "frontage 99.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012102325",
+   "reason": "frontage 73.0 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012102846",
+   "reason": "frontage 31.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012104990",
+   "reason": "frontage 54.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012109875",
+   "reason": "frontage 41.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012111422",
+   "reason": "frontage 42.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012111494",
+   "reason": "frontage 33.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012111631",
+   "reason": "frontage 97.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012114478",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012122049"
+  },
+  {
+   "pandId": "0363100012118277",
+   "reason": "frontage 47.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012122305",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012065100"
+  },
+  {
+   "pandId": "0363100012125912",
+   "reason": "frontage 49.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012126289",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012114478"
+  },
+  {
+   "pandId": "0363100012128091",
+   "reason": "frontage 38.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012128529",
+   "reason": "frontage 50.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012131569",
+   "reason": "frontage 34.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012135094",
+   "reason": "frontage 57.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012136203",
+   "reason": "frontage 68.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012138313",
+   "reason": "frontage 64.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012141682",
+   "reason": "frontage 47.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012142429",
+   "reason": "frontage 72.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012143104",
+   "reason": "frontage 42.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012103498",
+   "reason": "frontage 63.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012106093",
+   "reason": "frontage 65.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012106821",
+   "reason": "frontage 80.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012107227",
+   "reason": "frontage 67.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012113954",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012124494"
+  },
+  {
+   "pandId": "0363100012125139",
+   "reason": "frontage 73.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012125491",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012143313"
+  },
+  {
+   "pandId": "0363100012129288",
+   "reason": "frontage 73.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012130142",
+   "reason": "frontage 61.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012132009",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012125491"
+  },
+  {
+   "pandId": "0363100012135158",
+   "reason": "frontage 41.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012135225",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012125491"
+  },
+  {
+   "pandId": "0363100012138303",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012116413"
+  },
+  {
+   "pandId": "0363100012138949",
+   "reason": "frontage 45.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012144552",
+   "reason": "frontage 38.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012152472",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012237374"
+  },
+  {
+   "pandId": "0363100012152514",
+   "reason": "frontage 49.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012153687",
+   "reason": "frontage 47.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012156003",
+   "reason": "frontage 77.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012157523",
+   "reason": "frontage 72.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012157867",
+   "reason": "frontage 70.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012158357",
+   "reason": "frontage 70.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012159719",
+   "reason": "frontage 52.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012159752",
+   "reason": "frontage 91.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012160767",
+   "reason": "frontage 36.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012161520",
+   "reason": "frontage 59.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012161999",
+   "reason": "frontage 42.0 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012162132",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012162150",
+   "reason": "frontage 39.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012162184",
+   "reason": "frontage 32.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012163434",
+   "reason": "frontage 57.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012163463",
+   "reason": "frontage 64.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012164015",
+   "reason": "frontage 64.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012164330",
+   "reason": "frontage 53.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012165571",
+   "reason": "frontage 67.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012165878",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012165889",
+   "reason": "frontage 62.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012165940",
+   "reason": "frontage 31.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012166030",
+   "reason": "frontage 42.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012187072",
+   "reason": "frontage 50.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012187676",
+   "reason": "frontage 95.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012188974",
+   "reason": "frontage 53.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012194322",
+   "reason": "frontage 87.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012195753",
+   "reason": "frontage 37.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012198407",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012200477",
+   "reason": "frontage 94.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012208006",
+   "reason": "frontage 38.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012208468",
+   "reason": "frontage 33.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012213001",
+   "reason": "no frontage on Tweede Van der Helststraat: No footprint edge faces Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012146765",
+   "reason": "frontage 51.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012147878",
+   "reason": "frontage 79.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012150342",
+   "reason": "frontage 85.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012184859",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012088887"
+  },
+  {
+   "pandId": "0363100012187239",
+   "reason": "frontage 82.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012189266",
+   "reason": "frontage 56.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012195302",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012088887"
+  },
+  {
+   "pandId": "0363100012196022",
+   "reason": "frontage 58.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012205008",
+   "reason": "frontage 61.5 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012207613",
+   "reason": "frontage 74.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012208903",
+   "reason": "frontage 32.2 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012208904",
+   "reason": "frontage 64.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012211074",
+   "reason": "frontage 92.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012213004",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012119961"
+  },
+  {
+   "pandId": "0363100012225538",
+   "reason": "frontage 33.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012229538",
+   "reason": "frontage 35.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012235980",
+   "reason": "frontage 76.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012236414",
+   "reason": "frontage 82.0 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012237227",
+   "reason": "frontage 60.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012213002",
+   "reason": "sightline to Tweede Van der Helststraat crosses 0363100012146637"
+  },
+  {
+   "pandId": "0363100012216079",
+   "reason": "frontage 111.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216080",
+   "reason": "frontage 111.6 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216081",
+   "reason": "frontage 110.3 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216082",
+   "reason": "frontage 96.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216083",
+   "reason": "frontage 79.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216084",
+   "reason": "frontage 97.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216085",
+   "reason": "frontage 81.8 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216091",
+   "reason": "frontage 83.9 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216092",
+   "reason": "frontage 96.4 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216093",
+   "reason": "frontage 97.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216094",
+   "reason": "frontage 110.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012216095",
+   "reason": "frontage 107.1 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012221192",
+   "reason": "frontage 50.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012229700",
+   "reason": "frontage 33.7 m from Tweede Van der Helststraat"
+  },
+  {
+   "pandId": "0363100012067000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073549",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092126",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094145",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096749",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104419",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116513",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142164",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155156",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012214965",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012122049",
+   "alongM": 0,
+   "widthM": 9.53,
+   "eavesM": 12.42,
+   "roofMaxM": 12.55,
+   "storeys3dbag": 4,
+   "builtYear": 1920,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012095350",
+   "alongM": 9.01,
+   "widthM": 8.52,
+   "eavesM": 12.53,
+   "roofMaxM": 12.53,
+   "storeys3dbag": 4,
+   "builtYear": 1920,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012064737",
+   "alongM": 15.5,
+   "widthM": 1.51,
+   "eavesM": 14.91,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012119961",
+   "alongM": 22.07,
+   "widthM": 1.54,
+   "eavesM": 14.83,
+   "roofMaxM": 14.83,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112663",
+   "alongM": 28.82,
+   "widthM": 1.53,
+   "eavesM": 14.9,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061554",
+   "alongM": 36.64,
+   "widthM": 6.68,
+   "eavesM": 14.95,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012146637",
+   "alongM": 43.32,
+   "widthM": 6.68,
+   "eavesM": 14.97,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134704",
+   "alongM": 50,
+   "widthM": 6.68,
+   "eavesM": 14.81,
+   "roofMaxM": 14.81,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116413",
+   "alongM": 60.36,
+   "widthM": 14.05,
+   "eavesM": 14.79,
+   "roofMaxM": 14.84,
+   "storeys3dbag": 5,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

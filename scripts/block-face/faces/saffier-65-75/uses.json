@@ -1,0 +1,231 @@
+{
+ "street": "Saffierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117301",
+   "addresses": [
+    "Saffierstraat 65D",
+    "Saffierstraat 65A",
+    "Saffierstraat 65C",
+    "Saffierstraat 65B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802939"
+    },
+    {
+     "address": "Saffierstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802936"
+    },
+    {
+     "address": "Saffierstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802938"
+    },
+    {
+     "address": "Saffierstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802937"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146128",
+   "addresses": [
+    "Saffierstraat 67A",
+    "Saffierstraat 67D",
+    "Saffierstraat 67C",
+    "Saffierstraat 67B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802940"
+    },
+    {
+     "address": "Saffierstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802943"
+    },
+    {
+     "address": "Saffierstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802942"
+    },
+    {
+     "address": "Saffierstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802941"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134398",
+   "addresses": [
+    "Saffierstraat 69D",
+    "Saffierstraat 69A",
+    "Saffierstraat 69B",
+    "Saffierstraat 69C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802947"
+    },
+    {
+     "address": "Saffierstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802944"
+    },
+    {
+     "address": "Saffierstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802945"
+    },
+    {
+     "address": "Saffierstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000802946"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133881",
+   "addresses": [
+    "Saffierstraat 71A",
+    "Saffierstraat 71D",
+    "Saffierstraat 71C",
+    "Saffierstraat 71B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802949"
+    },
+    {
+     "address": "Saffierstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802952"
+    },
+    {
+     "address": "Saffierstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802951"
+    },
+    {
+     "address": "Saffierstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802950"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116243",
+   "addresses": [
+    "Saffierstraat 73D",
+    "Saffierstraat 73C",
+    "Saffierstraat 73B",
+    "Saffierstraat 73A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 73D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802957"
+    },
+    {
+     "address": "Saffierstraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802956"
+    },
+    {
+     "address": "Saffierstraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802955"
+    },
+    {
+     "address": "Saffierstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802954"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094596",
+   "addresses": [
+    "Saffierstraat 75A",
+    "Saffierstraat 75B",
+    "Saffierstraat 75C",
+    "Saffierstraat 75D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Saffierstraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000802959"
+    },
+    {
+     "address": "Saffierstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000802960"
+    },
+    {
+     "address": "Saffierstraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000802961"
+    },
+    {
+     "address": "Saffierstraat 75D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000802962"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

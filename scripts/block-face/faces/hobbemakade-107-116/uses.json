@@ -1,0 +1,73 @@
+{
+ "street": "Hobbemakade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084325",
+   "addresses": [
+    "Hobbemakade 115",
+    "Hobbemakade 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemakade 115-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000667900"
+    },
+    {
+     "address": "Hobbemakade 116-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000667904"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082864",
+   "addresses": [
+    "Hobbemakade 107",
+    "Hobbemakade 108",
+    "Hobbemakade 109",
+    "Hobbemakade 110",
+    "Hobbemakade 111",
+    "Hobbemakade 112",
+    "Hobbemakade 113",
+    "Hobbemakade 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemakade 107",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000667884"
+    },
+    {
+     "address": "Hobbemakade 110",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000667891"
+    },
+    {
+     "address": "Hobbemakade 111",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000667892"
+    },
+    {
+     "address": "Hobbemakade 114",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000667899"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  }
+ ]
+}

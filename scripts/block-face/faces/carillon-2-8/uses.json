@@ -1,0 +1,150 @@
+{
+ "street": "Carillonstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137236",
+   "addresses": [
+    "Carillonstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 214",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000849314"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4744112215,
+     "lngLat": [
+      4.9034604,
+      52.3503221
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1155120119,
+     "lngLat": [
+      4.9032881,
+      52.3503798
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 1155120119,
+     "lngLat": [
+      4.9032881,
+      52.3503798
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012146229",
+   "addresses": [
+    "Carillonstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000602125"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077981",
+   "addresses": [
+    "Carillonstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000602113"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083955",
+   "addresses": [
+    "Carillonstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 2-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000602109"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120120,
+     "lngLat": [
+      4.9029943,
+      52.3503361
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1155120120,
+     "lngLat": [
+      4.9029943,
+      52.3503361
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

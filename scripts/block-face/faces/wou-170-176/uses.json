@@ -1,0 +1,106 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142968",
+   "addresses": [
+    "Van Woustraat 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 176-H",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000849204"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091261",
+   "addresses": [
+    "Van Woustraat 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 174-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000849197"
+    },
+    {
+     "address": "Van Woustraat 174-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012080284"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233541",
+   "addresses": [
+    "Van Woustraat 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 172-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000849189"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817777908,
+     "lngLat": [
+      4.902849,
+      52.3519304
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "172-H",
+      "addr:postcode": "1073LX",
+      "addr:street": "Van Woustraat",
+      "name": "ZUID Stomerijen & Tailoring",
+      "name:en": "ZUID Dry Cleaning & Tailoring",
+      "name:nl": "ZUID Stomerijen & Tailoring",
+      "operator": "Mo-Fr 08:00-18:00;Sa 09:00-17:00",
+      "phone": "+31 20 66 222 73",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.zuidstomerijen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237194",
+   "addresses": [
+    "Van Woustraat 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 170-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000849180"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "street": "Diamantstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012070076",
+   "addresses": [
+    "Diamantstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000622173"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137340",
+   "addresses": [
+    "Diamantstraat 128",
+    "Diamantstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000622169"
+    },
+    {
+     "address": "Diamantstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000622171"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068805",
+   "addresses": [
+    "Diamantstraat 122",
+    "Diamantstraat 124",
+    "Diamantstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000622165"
+    },
+    {
+     "address": "Diamantstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000622163"
+    },
+    {
+     "address": "Diamantstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000622167"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092881",
+   "addresses": [
+    "Diamantstraat 116",
+    "Diamantstraat 118",
+    "Diamantstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000622157"
+    },
+    {
+     "address": "Diamantstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000622159"
+    },
+    {
+     "address": "Diamantstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000622161"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062091",
+   "addresses": [
+    "Diamantstraat 110",
+    "Diamantstraat 112",
+    "Diamantstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622151"
+    },
+    {
+     "address": "Diamantstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000622153"
+    },
+    {
+     "address": "Diamantstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000622155"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118298",
+   "addresses": [
+    "Diamantstraat 102",
+    "Diamantstraat 104",
+    "Diamantstraat 106",
+    "Diamantstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Diamantstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000622146"
+    },
+    {
+     "address": "Diamantstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000622147"
+    },
+    {
+     "address": "Diamantstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000622148"
+    },
+    {
+     "address": "Diamantstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000622149"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,2068 @@
+{
+ "street": "Haparandaweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012244592",
+   "addresses": [
+    "Haparandaweg 952",
+    "Haparandaweg 954",
+    "Haparandaweg 956",
+    "Haparandaweg 958",
+    "Haparandaweg 960",
+    "Haparandaweg 962",
+    "Haparandaweg 964",
+    "Haparandaweg 966",
+    "Haparandaweg 968",
+    "Haparandaweg 970",
+    "Haparandaweg 972",
+    "Haparandaweg 974",
+    "Haparandaweg 976",
+    "Haparandaweg 978",
+    "Haparandaweg 980",
+    "Haparandaweg 982",
+    "Haparandaweg 984",
+    "Haparandaweg 986",
+    "Haparandaweg 988",
+    "Haparandaweg 990",
+    "Haparandaweg 992",
+    "Haparandaweg 994",
+    "Haparandaweg 996",
+    "Haparandaweg 998",
+    "Haparandaweg 1000",
+    "Haparandaweg 1002"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 952",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012092514"
+    },
+    {
+     "address": "Haparandaweg 954",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092515"
+    },
+    {
+     "address": "Haparandaweg 956",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012092516"
+    },
+    {
+     "address": "Haparandaweg 958",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092517"
+    },
+    {
+     "address": "Haparandaweg 960",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092518"
+    },
+    {
+     "address": "Haparandaweg 962",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092519"
+    },
+    {
+     "address": "Haparandaweg 964",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092520"
+    },
+    {
+     "address": "Haparandaweg 966",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092521"
+    },
+    {
+     "address": "Haparandaweg 968",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092522"
+    },
+    {
+     "address": "Haparandaweg 970",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012092523"
+    },
+    {
+     "address": "Haparandaweg 972",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 738,
+     "bagId": "0363010012092524"
+    },
+    {
+     "address": "Haparandaweg 974",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012092525"
+    },
+    {
+     "address": "Haparandaweg 976",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012092526"
+    },
+    {
+     "address": "Haparandaweg 978",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012092527"
+    },
+    {
+     "address": "Haparandaweg 980",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012092528"
+    },
+    {
+     "address": "Haparandaweg 982",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012092529"
+    },
+    {
+     "address": "Haparandaweg 984",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012092530"
+    },
+    {
+     "address": "Haparandaweg 986",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012092531"
+    },
+    {
+     "address": "Haparandaweg 988",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012092532"
+    },
+    {
+     "address": "Haparandaweg 990",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012092533"
+    },
+    {
+     "address": "Haparandaweg 992",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012092534"
+    },
+    {
+     "address": "Haparandaweg 994",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012092535"
+    },
+    {
+     "address": "Haparandaweg 996",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012092536"
+    },
+    {
+     "address": "Haparandaweg 998",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012092537"
+    },
+    {
+     "address": "Haparandaweg 1000",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012092538"
+    },
+    {
+     "address": "Haparandaweg 1002",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012092539"
+    },
+    {
+     "address": "Houthavenkade 77",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012092540"
+    },
+    {
+     "address": "Houthavenkade 69",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012092541"
+    },
+    {
+     "address": "Houthavenkade 71",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012092542"
+    },
+    {
+     "address": "Houthavenkade 75",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012092544"
+    },
+    {
+     "address": "Houthavenkade 73",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010012092543"
+    }
+   ],
+   "units": 31,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10575083430,
+     "lngLat": [
+      4.8784138,
+      52.3953954
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012243479",
+   "addresses": [
+    "Haparandaweg 930A",
+    "Haparandaweg 930B",
+    "Haparandaweg 932A",
+    "Haparandaweg 932B",
+    "Haparandaweg 932C",
+    "Haparandaweg 932D",
+    "Haparandaweg 934A",
+    "Haparandaweg 934B",
+    "Haparandaweg 936A",
+    "Haparandaweg 936B",
+    "Haparandaweg 938",
+    "Haparandaweg 940",
+    "Haparandaweg 942A",
+    "Haparandaweg 942B",
+    "Haparandaweg 944A",
+    "Haparandaweg 944B",
+    "Haparandaweg 944C",
+    "Haparandaweg 944D",
+    "Haparandaweg 946A",
+    "Haparandaweg 946B",
+    "Haparandaweg 948A",
+    "Haparandaweg 948B",
+    "Haparandaweg 950"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 61",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010012085766"
+    },
+    {
+     "address": "Houthavenkade 63",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012085767"
+    },
+    {
+     "address": "Houthavenkade 65",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012085768"
+    },
+    {
+     "address": "Haparandaweg 940",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 405,
+     "bagId": "0363010012085770"
+    },
+    {
+     "address": "Haparandaweg 930A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085772"
+    },
+    {
+     "address": "Haparandaweg 930B",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012085773"
+    },
+    {
+     "address": "Haparandaweg 932A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085774"
+    },
+    {
+     "address": "Haparandaweg 932B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012085775"
+    },
+    {
+     "address": "Haparandaweg 932C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012085776"
+    },
+    {
+     "address": "Haparandaweg 932D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085777"
+    },
+    {
+     "address": "Haparandaweg 934A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012085778"
+    },
+    {
+     "address": "Haparandaweg 934B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085779"
+    },
+    {
+     "address": "Haparandaweg 936A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085780"
+    },
+    {
+     "address": "Haparandaweg 936B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085781"
+    },
+    {
+     "address": "Haparandaweg 938",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012085782"
+    },
+    {
+     "address": "Haparandaweg 942A",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012085783"
+    },
+    {
+     "address": "Haparandaweg 942B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085784"
+    },
+    {
+     "address": "Haparandaweg 944A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085785"
+    },
+    {
+     "address": "Haparandaweg 944B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012085786"
+    },
+    {
+     "address": "Haparandaweg 944C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012085787"
+    },
+    {
+     "address": "Haparandaweg 944D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085788"
+    },
+    {
+     "address": "Haparandaweg 946A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085789"
+    },
+    {
+     "address": "Haparandaweg 946B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085790"
+    },
+    {
+     "address": "Haparandaweg 948A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085791"
+    },
+    {
+     "address": "Haparandaweg 948B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085792"
+    },
+    {
+     "address": "Haparandaweg 950",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012085793"
+    },
+    {
+     "address": "Houthavenkade 67",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010012085769"
+    }
+   ],
+   "units": 27,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7912532963,
+     "lngLat": [
+      4.8781445,
+      52.3952554
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012244558",
+   "addresses": [
+    "Haparandaweg 902",
+    "Haparandaweg 904",
+    "Haparandaweg 906",
+    "Haparandaweg 908",
+    "Haparandaweg 910A",
+    "Haparandaweg 910B",
+    "Haparandaweg 910C",
+    "Haparandaweg 910D",
+    "Haparandaweg 910E",
+    "Haparandaweg 912A",
+    "Haparandaweg 912B",
+    "Haparandaweg 912C",
+    "Haparandaweg 912D",
+    "Haparandaweg 912E",
+    "Haparandaweg 914A",
+    "Haparandaweg 914B",
+    "Haparandaweg 914C",
+    "Haparandaweg 914D",
+    "Haparandaweg 914E",
+    "Haparandaweg 916A",
+    "Haparandaweg 916B",
+    "Haparandaweg 916C",
+    "Haparandaweg 916D",
+    "Haparandaweg 916E",
+    "Haparandaweg 918A",
+    "Haparandaweg 918B",
+    "Haparandaweg 918C",
+    "Haparandaweg 918D",
+    "Haparandaweg 918E",
+    "Haparandaweg 920A",
+    "Haparandaweg 920B",
+    "Haparandaweg 920C",
+    "Haparandaweg 920D",
+    "Haparandaweg 920E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 902",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012092237"
+    },
+    {
+     "address": "Haparandaweg 904",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012092238"
+    },
+    {
+     "address": "Haparandaweg 908",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012092240"
+    },
+    {
+     "address": "Haparandaweg 910A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012092242"
+    },
+    {
+     "address": "Haparandaweg 910B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092243"
+    },
+    {
+     "address": "Haparandaweg 910C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092244"
+    },
+    {
+     "address": "Haparandaweg 910D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092245"
+    },
+    {
+     "address": "Haparandaweg 910E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092246"
+    },
+    {
+     "address": "Haparandaweg 912A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012092247"
+    },
+    {
+     "address": "Haparandaweg 912B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092248"
+    },
+    {
+     "address": "Haparandaweg 912C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092249"
+    },
+    {
+     "address": "Haparandaweg 912D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092250"
+    },
+    {
+     "address": "Haparandaweg 912E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092251"
+    },
+    {
+     "address": "Haparandaweg 914A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012092252"
+    },
+    {
+     "address": "Haparandaweg 914B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092253"
+    },
+    {
+     "address": "Haparandaweg 914C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092254"
+    },
+    {
+     "address": "Haparandaweg 914D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092255"
+    },
+    {
+     "address": "Haparandaweg 914E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092256"
+    },
+    {
+     "address": "Haparandaweg 916A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012092257"
+    },
+    {
+     "address": "Haparandaweg 916B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092258"
+    },
+    {
+     "address": "Haparandaweg 916C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092259"
+    },
+    {
+     "address": "Haparandaweg 916D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092260"
+    },
+    {
+     "address": "Haparandaweg 916E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092261"
+    },
+    {
+     "address": "Haparandaweg 918A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012092262"
+    },
+    {
+     "address": "Haparandaweg 918B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092263"
+    },
+    {
+     "address": "Haparandaweg 918C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092264"
+    },
+    {
+     "address": "Haparandaweg 918D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092265"
+    },
+    {
+     "address": "Haparandaweg 918E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012092266"
+    },
+    {
+     "address": "Haparandaweg 920A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012092267"
+    },
+    {
+     "address": "Haparandaweg 920B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012092268"
+    },
+    {
+     "address": "Haparandaweg 920C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012092269"
+    },
+    {
+     "address": "Haparandaweg 920D",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012092270"
+    },
+    {
+     "address": "Haparandaweg 920E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012092271"
+    },
+    {
+     "address": "Haparandaweg 906",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012092239"
+    }
+   ],
+   "units": 34,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012243309",
+   "addresses": [
+    "Haparandaweg 870",
+    "Haparandaweg 872",
+    "Haparandaweg 874",
+    "Haparandaweg 876",
+    "Haparandaweg 878",
+    "Haparandaweg 880",
+    "Haparandaweg 882",
+    "Haparandaweg 884",
+    "Haparandaweg 886",
+    "Haparandaweg 888",
+    "Haparandaweg 890",
+    "Haparandaweg 892",
+    "Haparandaweg 894",
+    "Haparandaweg 896",
+    "Haparandaweg 898",
+    "Haparandaweg 900"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houthavenkade 37",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012085794"
+    },
+    {
+     "address": "Haparandaweg 900",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 514,
+     "bagId": "0363010012085450"
+    },
+    {
+     "address": "Haparandaweg 870",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012085451"
+    },
+    {
+     "address": "Haparandaweg 872",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010012085452"
+    },
+    {
+     "address": "Haparandaweg 874",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012085453"
+    },
+    {
+     "address": "Haparandaweg 876",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012085454"
+    },
+    {
+     "address": "Haparandaweg 878",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012085455"
+    },
+    {
+     "address": "Haparandaweg 880",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012085456"
+    },
+    {
+     "address": "Haparandaweg 882",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012085457"
+    },
+    {
+     "address": "Haparandaweg 884",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012085458"
+    },
+    {
+     "address": "Haparandaweg 886",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012085459"
+    },
+    {
+     "address": "Haparandaweg 888",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012085460"
+    },
+    {
+     "address": "Haparandaweg 890",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012085461"
+    },
+    {
+     "address": "Haparandaweg 892",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012085462"
+    },
+    {
+     "address": "Haparandaweg 894",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012085463"
+    },
+    {
+     "address": "Haparandaweg 896",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012085464"
+    },
+    {
+     "address": "Haparandaweg 898",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012085465"
+    },
+    {
+     "address": "Houthavenkade 41",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012085467"
+    },
+    {
+     "address": "Houthavenkade 43",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012085468"
+    },
+    {
+     "address": "Houthavenkade 39",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012085466"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7912532975,
+     "lngLat": [
+      4.87778,
+      52.3950686
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012243162",
+   "addresses": [
+    "Haparandaweg 788A",
+    "Haparandaweg 788B",
+    "Haparandaweg 790",
+    "Haparandaweg 792",
+    "Haparandaweg 794",
+    "Haparandaweg 796",
+    "Haparandaweg 798",
+    "Haparandaweg 800",
+    "Haparandaweg 802",
+    "Haparandaweg 804",
+    "Haparandaweg 806",
+    "Haparandaweg 808",
+    "Haparandaweg 810",
+    "Haparandaweg 812",
+    "Haparandaweg 814",
+    "Haparandaweg 816",
+    "Haparandaweg 818",
+    "Haparandaweg 820",
+    "Haparandaweg 822",
+    "Haparandaweg 824",
+    "Haparandaweg 826",
+    "Haparandaweg 828",
+    "Haparandaweg 830",
+    "Haparandaweg 832",
+    "Haparandaweg 834",
+    "Haparandaweg 836",
+    "Haparandaweg 838",
+    "Haparandaweg 840",
+    "Haparandaweg 842",
+    "Haparandaweg 844",
+    "Haparandaweg 846",
+    "Haparandaweg 848",
+    "Haparandaweg 850",
+    "Haparandaweg 852",
+    "Haparandaweg 854",
+    "Haparandaweg 856",
+    "Haparandaweg 858",
+    "Haparandaweg 860",
+    "Haparandaweg 862",
+    "Haparandaweg 864",
+    "Haparandaweg 866",
+    "Haparandaweg 868"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 788A",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012084839"
+    },
+    {
+     "address": "Haparandaweg 790",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084840"
+    },
+    {
+     "address": "Haparandaweg 792",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084841"
+    },
+    {
+     "address": "Haparandaweg 794",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084842"
+    },
+    {
+     "address": "Haparandaweg 796",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084843"
+    },
+    {
+     "address": "Haparandaweg 798",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084844"
+    },
+    {
+     "address": "Haparandaweg 800",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084845"
+    },
+    {
+     "address": "Haparandaweg 802",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084846"
+    },
+    {
+     "address": "Haparandaweg 804",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084847"
+    },
+    {
+     "address": "Haparandaweg 806",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084848"
+    },
+    {
+     "address": "Haparandaweg 808",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084849"
+    },
+    {
+     "address": "Haparandaweg 810",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084850"
+    },
+    {
+     "address": "Haparandaweg 812",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084851"
+    },
+    {
+     "address": "Haparandaweg 814",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084854"
+    },
+    {
+     "address": "Haparandaweg 816",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084855"
+    },
+    {
+     "address": "Haparandaweg 818",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084856"
+    },
+    {
+     "address": "Haparandaweg 820",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084857"
+    },
+    {
+     "address": "Haparandaweg 822",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084858"
+    },
+    {
+     "address": "Haparandaweg 824",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084859"
+    },
+    {
+     "address": "Haparandaweg 826",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084860"
+    },
+    {
+     "address": "Haparandaweg 828",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084861"
+    },
+    {
+     "address": "Haparandaweg 830",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084862"
+    },
+    {
+     "address": "Haparandaweg 832",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084863"
+    },
+    {
+     "address": "Haparandaweg 834",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084864"
+    },
+    {
+     "address": "Haparandaweg 836",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084865"
+    },
+    {
+     "address": "Haparandaweg 838",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084866"
+    },
+    {
+     "address": "Haparandaweg 840",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084867"
+    },
+    {
+     "address": "Haparandaweg 842",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084868"
+    },
+    {
+     "address": "Haparandaweg 844",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084869"
+    },
+    {
+     "address": "Haparandaweg 850",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084871"
+    },
+    {
+     "address": "Haparandaweg 852",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084872"
+    },
+    {
+     "address": "Haparandaweg 854",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084873"
+    },
+    {
+     "address": "Haparandaweg 856",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084874"
+    },
+    {
+     "address": "Haparandaweg 858",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084875"
+    },
+    {
+     "address": "Haparandaweg 860",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084876"
+    },
+    {
+     "address": "Haparandaweg 862",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084877"
+    },
+    {
+     "address": "Haparandaweg 864",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084878"
+    },
+    {
+     "address": "Haparandaweg 866",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012084879"
+    },
+    {
+     "address": "Haparandaweg 868",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012084880"
+    },
+    {
+     "address": "Haparandaweg 788B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012084881"
+    },
+    {
+     "address": "Houthavenkade 23A",
+     "use": "winkelfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012084882"
+    },
+    {
+     "address": "Houthavenkade 25",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084883"
+    },
+    {
+     "address": "Houthavenkade 29",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084884"
+    },
+    {
+     "address": "Houthavenkade 33",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084885"
+    },
+    {
+     "address": "Houthavenkade 35",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084886"
+    },
+    {
+     "address": "Houthavenkade 31",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084887"
+    },
+    {
+     "address": "Houthavenkade 27",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012084888"
+    },
+    {
+     "address": "Houthavenkade 23B",
+     "use": "winkelfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012084889"
+    },
+    {
+     "address": "Haparandaweg 848",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012095464"
+    }
+   ],
+   "units": 51,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4038535781,
+     "lngLat": [
+      4.8778595,
+      52.3946386
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23A",
+      "addr:postcode": "1014ZB",
+      "addr:street": "Houthavenkade",
+      "email": "info@sumsumma.nl",
+      "healthcare": "alternative",
+      "healthcare:speciality": "coaching",
+      "name": "SumSumma",
+      "office": "company",
+      "opening_hours": "Mo-Fr 09:00-17:00",
+      "operator": "Sarah Ketel",
+      "phone": "+31 6 52883366",
+      "source": "BAG",
+      "source:date": "2016-03-03",
+      "website": "https://www.sumsumma.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4038542881,
+     "lngLat": [
+      4.8774626,
+      52.3948921
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "788A",
+      "addr:postcode": "1013BD",
+      "addr:street": "Haparandaweg",
+      "contact:mobile": "+31 6 18189005",
+      "email": "info@hetstrijkkwartet.nl",
+      "name": "Het Strijkkwartet",
+      "office": "company",
+      "operator": "Scarlett Arts Muziek",
+      "shop": "musical_instrument",
+      "source": "BAG",
+      "source:date": "2016-03-03",
+      "website": "https://hetstrijkkwartet.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10575002910,
+     "lngLat": [
+      4.8775543,
+      52.39495
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.2
+    },
+    {
+     "type": "node",
+     "id": 10575360324,
+     "lngLat": [
+      4.8779415,
+      52.3946753
+     ],
+     "tags": {
+      "contact:mobile": "+31 6 29320303",
+      "email": "info@ateliervanwageningen.nl",
+      "name": "Atelier van Wageningen",
+      "office": "company",
+      "phone": "+31 20 679 7088",
+      "website": "https://www.ateliervanwageningen.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10575360325,
+     "lngLat": [
+      4.8779359,
+      52.3946731
+     ],
+     "tags": {
+      "email": "info@novotypo.nl",
+      "name": "Novo Typo",
+      "office": "company",
+      "website": "https://www.novotypo.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012242477",
+   "addresses": [
+    "Haparandaweg 746",
+    "Haparandaweg 748",
+    "Haparandaweg 750",
+    "Haparandaweg 752",
+    "Haparandaweg 754",
+    "Haparandaweg 756",
+    "Haparandaweg 758",
+    "Haparandaweg 760",
+    "Haparandaweg 762",
+    "Haparandaweg 764",
+    "Haparandaweg 766",
+    "Haparandaweg 768",
+    "Haparandaweg 770",
+    "Haparandaweg 772",
+    "Haparandaweg 774",
+    "Haparandaweg 774A",
+    "Haparandaweg 776",
+    "Haparandaweg 778",
+    "Haparandaweg 780",
+    "Haparandaweg 782",
+    "Haparandaweg 784",
+    "Haparandaweg 786"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 748",
+     "use": "sportfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080157"
+    },
+    {
+     "address": "Haparandaweg 752",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012080158"
+    },
+    {
+     "address": "Haparandaweg 754",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080160"
+    },
+    {
+     "address": "Haparandaweg 756",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012080161"
+    },
+    {
+     "address": "Haparandaweg 758",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080162"
+    },
+    {
+     "address": "Haparandaweg 760",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010012080163"
+    },
+    {
+     "address": "Haparandaweg 762",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012080164"
+    },
+    {
+     "address": "Haparandaweg 764",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080165"
+    },
+    {
+     "address": "Haparandaweg 766",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080166"
+    },
+    {
+     "address": "Haparandaweg 768",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012080167"
+    },
+    {
+     "address": "Haparandaweg 770",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080168"
+    },
+    {
+     "address": "Haparandaweg 772",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080169"
+    },
+    {
+     "address": "Haparandaweg 776",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012080171"
+    },
+    {
+     "address": "Haparandaweg 778",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012080172"
+    },
+    {
+     "address": "Haparandaweg 780",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012080173"
+    },
+    {
+     "address": "Haparandaweg 782",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012080174"
+    },
+    {
+     "address": "Haparandaweg 784",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012080175"
+    },
+    {
+     "address": "Haparandaweg 786",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 409,
+     "bagId": "0363010012080176"
+    },
+    {
+     "address": "Houthavenkade 19",
+     "use": "woonfunctie",
+     "areaM2": 223,
+     "bagId": "0363010012080177"
+    },
+    {
+     "address": "Houthavenkade 21",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012080178"
+    },
+    {
+     "address": "Haparandaweg 774A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012602445"
+    },
+    {
+     "address": "Haparandaweg 746",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012080156"
+    },
+    {
+     "address": "Haparandaweg 750",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012080159"
+    }
+   ],
+   "units": 25,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10574212220,
+     "lngLat": [
+      4.8773927,
+      52.3948638
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10575002913,
+     "lngLat": [
+      4.8773263,
+      52.3948216
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "sushi",
+      "delivery": "yes",
+      "name": "A-Fushion",
+      "note": "tijdelijk gesloten wegens personeelstekort",
+      "opening_hours": "closed",
+      "phone": "+31 20 354 7068",
+      "takeaway": "yes",
+      "website": "https://a-fusion.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012243292",
+   "addresses": [
+    "Haparandaweg 708A",
+    "Haparandaweg 708B",
+    "Haparandaweg 710",
+    "Haparandaweg 712",
+    "Haparandaweg 714",
+    "Haparandaweg 716",
+    "Haparandaweg 718",
+    "Haparandaweg 720",
+    "Haparandaweg 722",
+    "Haparandaweg 724",
+    "Haparandaweg 726",
+    "Haparandaweg 728",
+    "Haparandaweg 730",
+    "Haparandaweg 732",
+    "Haparandaweg 734",
+    "Haparandaweg 736",
+    "Haparandaweg 738",
+    "Haparandaweg 740",
+    "Haparandaweg 742",
+    "Haparandaweg 744"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 708A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 261,
+     "bagId": "0363010012085366"
+    },
+    {
+     "address": "Haparandaweg 708B",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012085367"
+    },
+    {
+     "address": "Houthavenkade 17A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012085376"
+    },
+    {
+     "address": "Houthavenkade 17B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012085377"
+    },
+    {
+     "address": "Houthavenkade 15A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012085378"
+    },
+    {
+     "address": "Houthavenkade 15B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012085379"
+    },
+    {
+     "address": "Haparandaweg 710",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012085386"
+    },
+    {
+     "address": "Haparandaweg 712",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012085387"
+    },
+    {
+     "address": "Haparandaweg 714",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012085388"
+    },
+    {
+     "address": "Haparandaweg 716",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012085389"
+    },
+    {
+     "address": "Haparandaweg 718",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085390"
+    },
+    {
+     "address": "Haparandaweg 720",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012085391"
+    },
+    {
+     "address": "Haparandaweg 724",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012085393"
+    },
+    {
+     "address": "Haparandaweg 726",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012085394"
+    },
+    {
+     "address": "Haparandaweg 732",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012085397"
+    },
+    {
+     "address": "Haparandaweg 734",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012085398"
+    },
+    {
+     "address": "Haparandaweg 736",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012085399"
+    },
+    {
+     "address": "Haparandaweg 738",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012085400"
+    },
+    {
+     "address": "Haparandaweg 740",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012085401"
+    },
+    {
+     "address": "Haparandaweg 742",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012085402"
+    },
+    {
+     "address": "Haparandaweg 744",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012085403"
+    },
+    {
+     "address": "Haparandaweg 728",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012085395"
+    },
+    {
+     "address": "Haparandaweg 730",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085396"
+    },
+    {
+     "address": "Haparandaweg 722",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012085392"
+    }
+   ],
+   "units": 24,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10574192299,
+     "lngLat": [
+      4.8771176,
+      52.3947207
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134219548,
+     "lngLat": [
+      4.8773587,
+      52.3946179
+     ],
+     "tags": {
+      "amenity": "parking",
+      "ref:bag": "0363100012243292",
+      "source": "BAG",
+      "source:date": "2016-03-03",
+      "start_date": "2015"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134219548,
+     "lngLat": [
+      4.8773587,
+      52.3946179
+     ],
+     "tags": {
+      "amenity": "parking",
+      "ref:bag": "0363100012243292",
+      "source": "BAG",
+      "source:date": "2016-03-03",
+      "start_date": "2015"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012242823",
+   "addresses": [
+    "Haparandaweg 650",
+    "Haparandaweg 652",
+    "Haparandaweg 654",
+    "Haparandaweg 656",
+    "Haparandaweg 658",
+    "Haparandaweg 660",
+    "Haparandaweg 662",
+    "Haparandaweg 664",
+    "Haparandaweg 666",
+    "Haparandaweg 668",
+    "Haparandaweg 670",
+    "Haparandaweg 672",
+    "Haparandaweg 674",
+    "Haparandaweg 676",
+    "Haparandaweg 678",
+    "Haparandaweg 680",
+    "Haparandaweg 682",
+    "Haparandaweg 684",
+    "Haparandaweg 686",
+    "Haparandaweg 688",
+    "Haparandaweg 690",
+    "Haparandaweg 692",
+    "Haparandaweg 694",
+    "Haparandaweg 696",
+    "Haparandaweg 698",
+    "Haparandaweg 700",
+    "Haparandaweg 702",
+    "Haparandaweg 704",
+    "Haparandaweg 706"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haparandaweg 680",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 538,
+     "bagId": "0363010012080882"
+    },
+    {
+     "address": "Haparandaweg 678",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 495,
+     "bagId": "0363010012080883"
+    },
+    {
+     "address": "Houthavenkade 7",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012080886"
+    },
+    {
+     "address": "Houthavenkade 9",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012080887"
+    },
+    {
+     "address": "Houthavenkade 11",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012080888"
+    },
+    {
+     "address": "Houthavenkade 13",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012080889"
+    },
+    {
+     "address": "Houthavenkade 5",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012080890"
+    },
+    {
+     "address": "Haparandaweg 650",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012080891"
+    },
+    {
+     "address": "Haparandaweg 652",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012080892"
+    },
+    {
+     "address": "Haparandaweg 682",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080893"
+    },
+    {
+     "address": "Haparandaweg 684",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080894"
+    },
+    {
+     "address": "Haparandaweg 654",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012080895"
+    },
+    {
+     "address": "Haparandaweg 656",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012080896"
+    },
+    {
+     "address": "Haparandaweg 686",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080897"
+    },
+    {
+     "address": "Haparandaweg 688",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080898"
+    },
+    {
+     "address": "Haparandaweg 690",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080899"
+    },
+    {
+     "address": "Haparandaweg 692",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080900"
+    },
+    {
+     "address": "Haparandaweg 658",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012080901"
+    },
+    {
+     "address": "Haparandaweg 660",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012080902"
+    },
+    {
+     "address": "Haparandaweg 662",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012080903"
+    },
+    {
+     "address": "Haparandaweg 664",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012080904"
+    },
+    {
+     "address": "Haparandaweg 694",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080905"
+    },
+    {
+     "address": "Haparandaweg 696",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080906"
+    },
+    {
+     "address": "Haparandaweg 698",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080907"
+    },
+    {
+     "address": "Haparandaweg 700",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080908"
+    },
+    {
+     "address": "Haparandaweg 666",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012080909"
+    },
+    {
+     "address": "Haparandaweg 668",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012080910"
+    },
+    {
+     "address": "Haparandaweg 670",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012080911"
+    },
+    {
+     "address": "Haparandaweg 672",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012080912"
+    },
+    {
+     "address": "Haparandaweg 702",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012080913"
+    },
+    {
+     "address": "Haparandaweg 674",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012080914"
+    },
+    {
+     "address": "Haparandaweg 704",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010012080915"
+    },
+    {
+     "address": "Haparandaweg 676",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012080916"
+    },
+    {
+     "address": "Haparandaweg 706",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012080917"
+    }
+   ],
+   "units": 34,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10573584618,
+     "lngLat": [
+      4.8769554,
+      52.3946236
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10573584619,
+     "lngLat": [
+      4.876904,
+      52.394597
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134219563,
+     "lngLat": [
+      4.8770951,
+      52.3944795
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "parking": "underground",
+      "ref:bag": "0363100012242823",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2015"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1134219563,
+     "lngLat": [
+      4.8770951,
+      52.3944795
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "parking": "underground",
+      "ref:bag": "0363100012242823",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2015"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

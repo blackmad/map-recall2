@@ -1,0 +1,141 @@
+{
+ "street": "Stettineiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012249554",
+   "addresses": [
+    "Stettineiland 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 77",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012119867"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249555",
+   "addresses": [
+    "Stettineiland 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 79",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012119868"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249556",
+   "addresses": [
+    "Stettineiland 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 81",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012119869"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249557",
+   "addresses": [
+    "Stettineiland 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 83",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012119870"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249558",
+   "addresses": [
+    "Stettineiland 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 85",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012119871"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13991957264,
+     "lngLat": [
+      4.8804697,
+      52.3946254
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "motor_vehicle": "yes",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012249559",
+   "addresses": [
+    "Stettineiland 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stettineiland 87",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012119872"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13991957264,
+     "lngLat": [
+      4.8804697,
+      52.3946254
+     ],
+     "tags": {
+      "access": "private",
+      "amenity": "parking_entrance",
+      "motor_vehicle": "yes",
+      "parking": "underground"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

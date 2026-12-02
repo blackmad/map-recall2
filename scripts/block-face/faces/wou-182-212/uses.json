@@ -1,0 +1,680 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012144018",
+   "addresses": [
+    "Van Woustraat 208A",
+    "Van Woustraat 208B",
+    "Van Woustraat 208C",
+    "Van Woustraat 210A",
+    "Van Woustraat 210C",
+    "Van Woustraat 210B",
+    "Van Woustraat 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Carillonstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000817631"
+    },
+    {
+     "address": "Carillonstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000817632"
+    },
+    {
+     "address": "Carillonstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000834428"
+    },
+    {
+     "address": "Van Woustraat 212",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 230,
+     "bagId": "0363010001170399"
+    },
+    {
+     "address": "Van Woustraat 210A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939122"
+    },
+    {
+     "address": "Van Woustraat 210C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939124"
+    },
+    {
+     "address": "Van Woustraat 208A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939119"
+    },
+    {
+     "address": "Van Woustraat 208B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939120"
+    },
+    {
+     "address": "Van Woustraat 210B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939123"
+    },
+    {
+     "address": "Van Woustraat 208C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939121"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114331",
+   "addresses": [
+    "Van Woustraat 206D",
+    "Van Woustraat 206B",
+    "Van Woustraat 206C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 206D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939118"
+    },
+    {
+     "address": "Van Woustraat 206B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939116"
+    },
+    {
+     "address": "Van Woustraat 206C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939117"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091110",
+   "addresses": [
+    "Van Woustraat 204D",
+    "Van Woustraat 204A",
+    "Van Woustraat 204B",
+    "Van Woustraat 204C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 204D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000939145"
+    },
+    {
+     "address": "Van Woustraat 204A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939113"
+    },
+    {
+     "address": "Van Woustraat 204B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939114"
+    },
+    {
+     "address": "Van Woustraat 204C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939115"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125675",
+   "addresses": [
+    "Van Woustraat 202A",
+    "Van Woustraat 202D",
+    "Van Woustraat 202B",
+    "Van Woustraat 202C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 202A",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000939144"
+    },
+    {
+     "address": "Van Woustraat 202D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939112"
+    },
+    {
+     "address": "Van Woustraat 202B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939110"
+    },
+    {
+     "address": "Van Woustraat 202C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939111"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4744112219,
+     "lngLat": [
+      4.90327,
+      52.3508563
+     ],
+     "tags": {
+      "amenity": "fast_food"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012083265",
+   "addresses": [
+    "Van Woustraat 200D",
+    "Van Woustraat 200A",
+    "Van Woustraat 200B",
+    "Van Woustraat 200C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 200D",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000939143"
+    },
+    {
+     "address": "Van Woustraat 200A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939107"
+    },
+    {
+     "address": "Van Woustraat 200B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939108"
+    },
+    {
+     "address": "Van Woustraat 200C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939109"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817882472,
+     "lngLat": [
+      4.9032275,
+      52.3509255
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "200D",
+      "addr:postcode": "1073NA",
+      "addr:street": "Van Woustraat",
+      "name": "Vis Van Wou",
+      "shop": "seafood",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "http://visvanwou.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012093316",
+   "addresses": [
+    "Van Woustraat 198A",
+    "Van Woustraat 198D",
+    "Van Woustraat 198B",
+    "Van Woustraat 198C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 198A",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000939142"
+    },
+    {
+     "address": "Van Woustraat 198D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939106"
+    },
+    {
+     "address": "Van Woustraat 198B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939104"
+    },
+    {
+     "address": "Van Woustraat 198C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939105"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120132,
+     "lngLat": [
+      4.9033557,
+      52.3510005
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 1155120132,
+     "lngLat": [
+      4.9033557,
+      52.3510005
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012150190",
+   "addresses": [
+    "Van Woustraat 194D",
+    "Van Woustraat 194C",
+    "Van Woustraat 194B",
+    "Van Woustraat 194A",
+    "Van Woustraat 196C",
+    "Van Woustraat 196A",
+    "Van Woustraat 196B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 194D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000939141"
+    },
+    {
+     "address": "Van Woustraat 196C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939103"
+    },
+    {
+     "address": "Van Woustraat 196A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939101"
+    },
+    {
+     "address": "Van Woustraat 194C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939100"
+    },
+    {
+     "address": "Van Woustraat 194B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939099"
+    },
+    {
+     "address": "Van Woustraat 196B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939102"
+    },
+    {
+     "address": "Van Woustraat 194A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939098"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4744112213,
+     "lngLat": [
+      4.9032217,
+      52.351084
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "chinese;indonesian",
+      "name": "New China Town",
+      "phone": "+31 20 676 1613",
+      "website": "https://www.restaurantnewchinatown.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084974",
+   "addresses": [
+    "Van Woustraat 192A",
+    "Van Woustraat 192C",
+    "Van Woustraat 192D",
+    "Van Woustraat 192B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 192A",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000939140"
+    },
+    {
+     "address": "Van Woustraat 192C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939096"
+    },
+    {
+     "address": "Van Woustraat 192D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939097"
+    },
+    {
+     "address": "Van Woustraat 192B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939095"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127314",
+   "addresses": [
+    "Van Woustraat 190D",
+    "Van Woustraat 190A",
+    "Van Woustraat 190B",
+    "Van Woustraat 190C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 190D",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000939139"
+    },
+    {
+     "address": "Van Woustraat 190A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939092"
+    },
+    {
+     "address": "Van Woustraat 190B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939093"
+    },
+    {
+     "address": "Van Woustraat 190C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939094"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817882143,
+     "lngLat": [
+      4.9031173,
+      52.3512378
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "190D",
+      "addr:postcode": "1073LZ",
+      "addr:street": "Van Woustraat",
+      "craft": "electronics_repair",
+      "name": "ThePhoneLab",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012075507",
+   "addresses": [
+    "Van Woustraat 188A",
+    "Van Woustraat 188D",
+    "Van Woustraat 188B",
+    "Van Woustraat 188C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 188A",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000939131"
+    },
+    {
+     "address": "Van Woustraat 188D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939091"
+    },
+    {
+     "address": "Van Woustraat 188B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939089"
+    },
+    {
+     "address": "Van Woustraat 188C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939090"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817882103,
+     "lngLat": [
+      4.9030763,
+      52.3513383
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "188A",
+      "addr:postcode": "1073LZ",
+      "addr:street": "Van Woustraat",
+      "cuisine": "organic",
+      "name": "Bettina Bakt",
+      "opening_hours": "Tu-Sa 10:30-18:00",
+      "phone": "+31 20 6627079",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bettinabakt.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012142792",
+   "addresses": [
+    "Van Woustraat 186D",
+    "Van Woustraat 186B",
+    "Van Woustraat 186A",
+    "Van Woustraat 186C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 186D",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000939129"
+    },
+    {
+     "address": "Van Woustraat 186B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939087"
+    },
+    {
+     "address": "Van Woustraat 186A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939086"
+    },
+    {
+     "address": "Van Woustraat 186C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939088"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071186",
+   "addresses": [
+    "Van Woustraat 184A",
+    "Van Woustraat 184B",
+    "Van Woustraat 184C",
+    "Van Woustraat 184D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 184A",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000939082"
+    },
+    {
+     "address": "Van Woustraat 184B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939083"
+    },
+    {
+     "address": "Van Woustraat 184C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939084"
+    },
+    {
+     "address": "Van Woustraat 184D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113766",
+   "addresses": [
+    "Van Woustraat 182D",
+    "Van Woustraat 182A",
+    "Van Woustraat 182B",
+    "Van Woustraat 182C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 182D",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000822034"
+    },
+    {
+     "address": "Van Woustraat 182A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000756535"
+    },
+    {
+     "address": "Van Woustraat 182B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000822035"
+    },
+    {
+     "address": "Van Woustraat 182C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939081"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

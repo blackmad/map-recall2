@@ -1,0 +1,2383 @@
+{
+ "street": "Pieter Lodewijk Takstraat",
+ "seed": "0363100012132188",
+ "members": [
+  "0363100012132188",
+  "0363100012117924",
+  "0363100012140507",
+  "0363100012114550",
+  "0363100012074646",
+  "0363100012145598",
+  "0363100012096531",
+  "0363100012101824"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012127997 28.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061264",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012061585",
+   "reason": "frontage 51.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012062041",
+   "reason": "frontage 160.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012063079",
+   "reason": "frontage 110.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012063697",
+   "reason": "frontage 58.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012064439",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012065125",
+   "reason": "frontage 85.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012065268",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012065496",
+   "reason": "frontage 38.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012066366",
+   "reason": "frontage 191.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012066772",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067087",
+   "reason": "frontage 51.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067109",
+   "reason": "frontage 213.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067307",
+   "reason": "frontage 184.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067432",
+   "reason": "frontage 97.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067830",
+   "reason": "frontage 38.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068069",
+   "reason": "frontage 107.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "frontage 134.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068175",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068663",
+   "reason": "frontage 163.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012069523",
+   "reason": "frontage 171.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012070139",
+   "reason": "frontage 163.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012070281",
+   "reason": "frontage 191.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "frontage 132.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012071313",
+   "reason": "frontage 45.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012071443",
+   "reason": "frontage 165.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012071908",
+   "reason": "frontage 156.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012072525",
+   "reason": "frontage 205.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012072859",
+   "reason": "frontage 64.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012072869",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012073263",
+   "reason": "frontage 146.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012073376",
+   "reason": "frontage 167.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012073570",
+   "reason": "frontage 164.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012062120",
+   "reason": "frontage 112.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012063086",
+   "reason": "frontage 206.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012064067",
+   "reason": "frontage 226.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "frontage 247.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012064850",
+   "reason": "frontage 165.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012067926",
+   "reason": "frontage 167.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "frontage 145.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 200.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068612",
+   "reason": "frontage 148.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068843",
+   "reason": "frontage 177.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "frontage 218.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012069405",
+   "reason": "frontage 118.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 212.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "frontage 163.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012073944",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074298",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074434",
+   "reason": "frontage 107.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074516",
+   "reason": "frontage 105.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074602",
+   "reason": "frontage 137.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012075010",
+   "reason": "frontage 80.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012075029",
+   "reason": "frontage 103.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012075169",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012076951"
+  },
+  {
+   "pandId": "0363100012075611",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012075728",
+   "reason": "frontage 108.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012076311",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012076842",
+   "reason": "frontage 136.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012077305",
+   "reason": "frontage 99.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012077953",
+   "reason": "frontage 193.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012078929",
+   "reason": "frontage 84.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "frontage 75.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012079762",
+   "reason": "frontage 149.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012080019",
+   "reason": "frontage 63.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012080543",
+   "reason": "frontage 132.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012080724",
+   "reason": "frontage 141.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012081429",
+   "reason": "frontage 117.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012081805",
+   "reason": "frontage 162.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012081844",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012082085",
+   "reason": "frontage 152.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012082317",
+   "reason": "frontage 57.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012082713",
+   "reason": "frontage 111.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012082875",
+   "reason": "frontage 194.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083047",
+   "reason": "frontage 139.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083116",
+   "reason": "frontage 75.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083275",
+   "reason": "frontage 139.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083486",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083697",
+   "reason": "frontage 152.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084096",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084109",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084184",
+   "reason": "frontage 86.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084295",
+   "reason": "frontage 85.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084696",
+   "reason": "frontage 108.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 84.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012080403",
+   "reason": "frontage 213.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074117",
+   "reason": "frontage 162.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012074485",
+   "reason": "frontage 220.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012076003",
+   "reason": "frontage 222.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "frontage 225.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012081383",
+   "reason": "frontage 185.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012083231",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012084272",
+   "reason": "frontage 228.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012085163",
+   "reason": "frontage 191.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012085323",
+   "reason": "frontage 115.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012085521",
+   "reason": "frontage 133.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012085670",
+   "reason": "frontage 164.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012086900",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012087922",
+   "reason": "frontage 165.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012089011",
+   "reason": "frontage 118.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "frontage 32.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012089753",
+   "reason": "frontage 97.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012089906",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 59.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090265",
+   "reason": "frontage 117.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090717",
+   "reason": "frontage 171.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012091184",
+   "reason": "frontage 111.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012091419",
+   "reason": "frontage 58.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012091588",
+   "reason": "frontage 149.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012092741",
+   "reason": "frontage 149.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012092850",
+   "reason": "frontage 108.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012093810",
+   "reason": "frontage 63.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012093989",
+   "reason": "frontage 85.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012094389",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012094842",
+   "reason": "frontage 159.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095887",
+   "reason": "frontage 58.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095943",
+   "reason": "frontage 121.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095971",
+   "reason": "frontage 169.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095993",
+   "reason": "frontage 35.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096072",
+   "reason": "frontage 117.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096090",
+   "reason": "frontage 102.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096501",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096536",
+   "reason": "frontage 110.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096566",
+   "reason": "frontage 140.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012097150",
+   "reason": "frontage 57.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012097579",
+   "reason": "frontage 151.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012097939",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090253",
+   "reason": "frontage 193.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012092069",
+   "reason": "frontage 161.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012085547",
+   "reason": "frontage 115.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012086614",
+   "reason": "frontage 187.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012087698",
+   "reason": "frontage 219.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "frontage 244.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 138.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012090832",
+   "reason": "frontage 200.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012091249",
+   "reason": "frontage 213.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012093262",
+   "reason": "frontage 202.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012094248",
+   "reason": "frontage 209.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095139",
+   "reason": "frontage 161.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "frontage 242.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "frontage 156.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098119",
+   "reason": "frontage 166.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098279",
+   "reason": "frontage 86.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098746",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098946",
+   "reason": "frontage 127.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098987",
+   "reason": "frontage 153.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012099820",
+   "reason": "frontage 177.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012099880",
+   "reason": "frontage 102.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100263",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100564",
+   "reason": "frontage 85.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100764",
+   "reason": "frontage 147.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012101173",
+   "reason": "frontage 158.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012102429",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012102466",
+   "reason": "frontage 85.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012102615",
+   "reason": "frontage 143.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012103304",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012103463",
+   "reason": "frontage 177.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012104489",
+   "reason": "frontage 143.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012104998",
+   "reason": "frontage 171.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012105231",
+   "reason": "frontage 158.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012106110",
+   "reason": "frontage 142.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012106950",
+   "reason": "frontage 147.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012107140",
+   "reason": "frontage 121.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012107664",
+   "reason": "frontage 103.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012107934",
+   "reason": "frontage 58.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012108291",
+   "reason": "frontage 95.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012109132",
+   "reason": "frontage 97.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012109506",
+   "reason": "frontage 98.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012109662",
+   "reason": "frontage 85.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012109756",
+   "reason": "frontage 91.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012110143",
+   "reason": "frontage 57.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012110517",
+   "reason": "frontage 97.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012110847",
+   "reason": "frontage 103.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012110936",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012099367",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012101590",
+   "reason": "frontage 162.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012101666",
+   "reason": "frontage 190.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012104120",
+   "reason": "frontage 162.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 154.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "frontage 250.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 176.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "frontage 231.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012103542",
+   "reason": "frontage 157.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012110678",
+   "reason": "frontage 229.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012111031",
+   "reason": "frontage 58.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012111500",
+   "reason": "frontage 58.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012112082",
+   "reason": "frontage 132.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012112738",
+   "reason": "frontage 191.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113009",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113407",
+   "reason": "frontage 165.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113494",
+   "reason": "frontage 130.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113557",
+   "reason": "frontage 156.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113853",
+   "reason": "frontage 189.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113883",
+   "reason": "frontage 44.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012114046",
+   "reason": "frontage 109.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012115475",
+   "reason": "frontage 91.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012115826",
+   "reason": "frontage 32.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012118266",
+   "reason": "frontage 114.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012119431",
+   "reason": "frontage 138.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012119571",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012119622",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012119870",
+   "reason": "frontage 115.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012120054",
+   "reason": "frontage 62.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012120422",
+   "reason": "frontage 60.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012122233",
+   "reason": "frontage 109.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012123546",
+   "reason": "frontage 35.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012123832",
+   "reason": "frontage 192.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012124691",
+   "reason": "frontage 115.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012126516",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012126562",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012126661",
+   "reason": "frontage 64.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012126733",
+   "reason": "frontage 121.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012126935",
+   "reason": "frontage 133.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012127281",
+   "reason": "frontage 109.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012112931",
+   "reason": "frontage 190.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113404",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012114589",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012125851",
+   "reason": "frontage 197.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012111051",
+   "reason": "frontage 181.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012111393",
+   "reason": "frontage 121.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012113324",
+   "reason": "frontage 189.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "frontage 177.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012118152",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012119721",
+   "reason": "frontage 219.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012120746",
+   "reason": "frontage 236.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "frontage 122.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012127647",
+   "reason": "frontage 49.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128110",
+   "reason": "frontage 103.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128287",
+   "reason": "frontage 164.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128585",
+   "reason": "frontage 184.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128933",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128936",
+   "reason": "frontage 152.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012129655",
+   "reason": "frontage 156.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012129935",
+   "reason": "frontage 162.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012130799",
+   "reason": "frontage 117.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012131125",
+   "reason": "frontage 97.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012131195",
+   "reason": "frontage 139.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012131607",
+   "reason": "frontage 127.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012131962",
+   "reason": "frontage 162.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012132105",
+   "reason": "frontage 163.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012132776",
+   "reason": "frontage 135.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012133185",
+   "reason": "frontage 84.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012133212",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012132188"
+  },
+  {
+   "pandId": "0363100012133274",
+   "reason": "frontage 97.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012133396",
+   "reason": "frontage 85.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012133722",
+   "reason": "frontage 161.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012133789",
+   "reason": "frontage 57.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012134317",
+   "reason": "frontage 107.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012135111",
+   "reason": "frontage 130.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012135547",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012135652",
+   "reason": "frontage 116.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012136007",
+   "reason": "frontage 154.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012137541",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012137574",
+   "reason": "frontage 85.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012137729",
+   "reason": "frontage 97.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012137859",
+   "reason": "frontage 172.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012138964",
+   "reason": "frontage 162.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012139013",
+   "reason": "frontage 161.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012139866",
+   "reason": "frontage 167.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012139985",
+   "reason": "frontage 32.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "frontage 133.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012140896",
+   "reason": "frontage 62.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012127292",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "frontage 237.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012130350",
+   "reason": "frontage 244.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "frontage 165.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012136508",
+   "reason": "frontage 122.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012138025",
+   "reason": "frontage 166.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012139245",
+   "reason": "frontage 171.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 147.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012140669",
+   "reason": "frontage 193.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012140973",
+   "reason": "frontage 109.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012141111",
+   "reason": "frontage 99.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012141263",
+   "reason": "frontage 114.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 99.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012141945",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012142407",
+   "reason": "frontage 143.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012142467",
+   "reason": "frontage 97.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012142626",
+   "reason": "frontage 112.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012142785",
+   "reason": "frontage 133.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012143507",
+   "reason": "frontage 151.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012143607",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144332",
+   "reason": "frontage 85.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144789",
+   "reason": "frontage 140.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144871",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012145205",
+   "reason": "frontage 133.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012145731",
+   "reason": "frontage 132.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012145939",
+   "reason": "frontage 112.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012146458",
+   "reason": "frontage 110.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012146578",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012146889",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012147294",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012148282",
+   "reason": "frontage 123.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012148358",
+   "reason": "frontage 58.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012148459",
+   "reason": "frontage 156.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012149049",
+   "reason": "frontage 191.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012149673",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012149717",
+   "reason": "frontage 139.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012149741",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150156",
+   "reason": "frontage 80.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150425",
+   "reason": "frontage 132.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150487",
+   "reason": "frontage 133.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150597",
+   "reason": "frontage 107.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150755",
+   "reason": "frontage 99.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150791",
+   "reason": "frontage 166.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012150875",
+   "reason": "frontage 146.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012151609",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012151758",
+   "reason": "frontage 49.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012151911",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012153885",
+   "reason": "frontage 120.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012146182",
+   "reason": "frontage 231.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144433",
+   "reason": "frontage 161.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144376",
+   "reason": "frontage 216.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012144940",
+   "reason": "frontage 168.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012145637",
+   "reason": "frontage 175.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "frontage 189.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "frontage 195.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "frontage 131.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012154433",
+   "reason": "frontage 114.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012154663",
+   "reason": "frontage 159.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012154784",
+   "reason": "frontage 99.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188921",
+   "reason": "frontage 132.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188922",
+   "reason": "frontage 132.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188924",
+   "reason": "frontage 119.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188927",
+   "reason": "frontage 146.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188928",
+   "reason": "frontage 146.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188929",
+   "reason": "frontage 144.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188930",
+   "reason": "frontage 144.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188931",
+   "reason": "frontage 133.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188937",
+   "reason": "frontage 184.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188938",
+   "reason": "frontage 184.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188939",
+   "reason": "frontage 182.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188940",
+   "reason": "frontage 182.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188941",
+   "reason": "frontage 171.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188942",
+   "reason": "frontage 171.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188943",
+   "reason": "frontage 169.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188944",
+   "reason": "frontage 169.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188945",
+   "reason": "frontage 158.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188946",
+   "reason": "frontage 158.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188987",
+   "reason": "frontage 157.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012188988",
+   "reason": "frontage 157.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "frontage 100.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "frontage 102.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "frontage 100.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194547",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194548",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194549",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194550",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194551",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012114550"
+  },
+  {
+   "pandId": "0363100012194552",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012074646"
+  },
+  {
+   "pandId": "0363100012194553",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012074646"
+  },
+  {
+   "pandId": "0363100012194554",
+   "reason": "frontage 96.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194555",
+   "reason": "frontage 108.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194556",
+   "reason": "frontage 106.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194557",
+   "reason": "frontage 105.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "frontage 103.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194651",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194652",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194653",
+   "reason": "frontage 51.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194654",
+   "reason": "frontage 52.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 76.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 78.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194657",
+   "reason": "frontage 63.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194658",
+   "reason": "frontage 65.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012158651",
+   "reason": "frontage 199.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012167309",
+   "reason": "frontage 188.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012191820",
+   "reason": "frontage 193.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "frontage 39.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "frontage 41.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194661",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012140507"
+  },
+  {
+   "pandId": "0363100012194662",
+   "reason": "frontage 30.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194663",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012140507"
+  },
+  {
+   "pandId": "0363100012194664",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194665",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194666",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194667",
+   "reason": "frontage 50.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012194668",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012145598"
+  },
+  {
+   "pandId": "0363100012194669",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012145598"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 84.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 91.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 70.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012195597",
+   "reason": "frontage 164.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012198451",
+   "reason": "frontage 85.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012198452",
+   "reason": "frontage 77.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012198453",
+   "reason": "frontage 70.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200491",
+   "reason": "frontage 90.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200492",
+   "reason": "frontage 103.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200493",
+   "reason": "frontage 102.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200494",
+   "reason": "frontage 102.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200495",
+   "reason": "frontage 102.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200496",
+   "reason": "frontage 102.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200498",
+   "reason": "frontage 103.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200499",
+   "reason": "frontage 102.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200500",
+   "reason": "frontage 104.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200501",
+   "reason": "frontage 103.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200502",
+   "reason": "frontage 96.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200503",
+   "reason": "frontage 95.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200504",
+   "reason": "frontage 98.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200505",
+   "reason": "frontage 97.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200506",
+   "reason": "frontage 103.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200507",
+   "reason": "frontage 105.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200508",
+   "reason": "frontage 102.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200509",
+   "reason": "frontage 101.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200510",
+   "reason": "frontage 103.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200511",
+   "reason": "frontage 97.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200512",
+   "reason": "frontage 98.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200513",
+   "reason": "frontage 105.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200514",
+   "reason": "frontage 105.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200515",
+   "reason": "frontage 106.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200598",
+   "reason": "frontage 106.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200599",
+   "reason": "frontage 96.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200600",
+   "reason": "frontage 96.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200601",
+   "reason": "frontage 90.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012200602",
+   "reason": "frontage 102.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012201648",
+   "reason": "frontage 37.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012208000",
+   "reason": "frontage 189.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012209275",
+   "reason": "frontage 203.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216105",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216106",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216108",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216109",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216110",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216111",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216112",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216113",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216114",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216115",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216116",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216117",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216118",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216119",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216120",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216121",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216122",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216123",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216124",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012217529",
+   "reason": "frontage 67.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221252",
+   "reason": "frontage 102.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221253",
+   "reason": "frontage 103.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221254",
+   "reason": "frontage 39.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221255",
+   "reason": "frontage 41.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221256",
+   "reason": "frontage 96.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221257",
+   "reason": "frontage 52.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221258",
+   "reason": "frontage 51.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221260",
+   "reason": "frontage 100.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221261",
+   "reason": "frontage 100.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221263",
+   "reason": "frontage 63.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221264",
+   "reason": "frontage 76.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221265",
+   "reason": "frontage 78.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221266",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012112193"
+  },
+  {
+   "pandId": "0363100012221268",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012068818"
+  },
+  {
+   "pandId": "0363100012221270",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012123576"
+  },
+  {
+   "pandId": "0363100012221275",
+   "reason": "sightline to Pieter Lodewijk Takstraat crosses 0363100012150654"
+  },
+  {
+   "pandId": "0363100012221276",
+   "reason": "frontage 105.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221277",
+   "reason": "frontage 108.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012221278",
+   "reason": "frontage 106.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012225537",
+   "reason": "frontage 167.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227885",
+   "reason": "frontage 152.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227886",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227887",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227888",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227889",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216076",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216077",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216078",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012216104",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012217829",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227890",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227891",
+   "reason": "frontage 152.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227892",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227893",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227894",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227895",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227896",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227897",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227898",
+   "reason": "frontage 152.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227899",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227900",
+   "reason": "frontage 150.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227902",
+   "reason": "frontage 152.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227903",
+   "reason": "frontage 152.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227904",
+   "reason": "frontage 150.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227971",
+   "reason": "frontage 153.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227972",
+   "reason": "frontage 150.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227973",
+   "reason": "frontage 153.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227974",
+   "reason": "frontage 151.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227975",
+   "reason": "frontage 151.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227976",
+   "reason": "frontage 145.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227977",
+   "reason": "frontage 145.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227978",
+   "reason": "frontage 159.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227981",
+   "reason": "frontage 159.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227982",
+   "reason": "frontage 158.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227983",
+   "reason": "frontage 157.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227984",
+   "reason": "frontage 156.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227985",
+   "reason": "frontage 155.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227986",
+   "reason": "frontage 153.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227987",
+   "reason": "frontage 155.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227988",
+   "reason": "frontage 153.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227989",
+   "reason": "frontage 151.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227990",
+   "reason": "frontage 152.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227991",
+   "reason": "frontage 153.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227992",
+   "reason": "frontage 150.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227993",
+   "reason": "frontage 153.1 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227994",
+   "reason": "frontage 151.0 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012227980",
+   "reason": "frontage 165.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "frontage 201.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "frontage 212.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "frontage 213.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "frontage 225.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "frontage 226.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230062",
+   "reason": "frontage 232.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230063",
+   "reason": "frontage 233.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230064",
+   "reason": "frontage 240.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230066",
+   "reason": "frontage 218.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230067",
+   "reason": "frontage 219.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "frontage 192.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230070",
+   "reason": "frontage 205.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012232297",
+   "reason": "frontage 166.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230071",
+   "reason": "frontage 206.5 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "frontage 238.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "frontage 200.2 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230085",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230086",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012232826",
+   "reason": "frontage 204.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233410",
+   "reason": "frontage 189.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 208.8 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "frontage 165.6 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233494",
+   "reason": "frontage 143.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233535",
+   "reason": "frontage 180.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 157.9 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233632",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233639",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012233687",
+   "reason": "frontage 254.3 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012236723",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012236817",
+   "reason": "frontage 176.7 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012236871",
+   "reason": "no frontage on Pieter Lodewijk Takstraat: No footprint edge faces Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012237197",
+   "reason": "frontage 173.4 m from Pieter Lodewijk Takstraat"
+  },
+  {
+   "pandId": "0363100012068818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123576",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130351",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150654",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012132188",
+   "alongM": 0,
+   "widthM": 8.59,
+   "eavesM": 4.32,
+   "roofMaxM": 21.23,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117924",
+   "alongM": 7.78,
+   "widthM": 7,
+   "eavesM": 17.67,
+   "roofMaxM": 19.08,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012140507",
+   "alongM": 21.43,
+   "widthM": 6.71,
+   "eavesM": 10.19,
+   "roofMaxM": 12.73,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114550",
+   "alongM": 41.64,
+   "widthM": 6.49,
+   "eavesM": 9.9,
+   "roofMaxM": 12.72,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012074646",
+   "alongM": 55.05,
+   "widthM": 6.49,
+   "eavesM": 0.35,
+   "roofMaxM": 12.8,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145598",
+   "alongM": 61.65,
+   "widthM": 6.7,
+   "eavesM": 10.12,
+   "roofMaxM": 13.36,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012096531",
+   "alongM": 75.07,
+   "widthM": 6.72,
+   "eavesM": 10.34,
+   "roofMaxM": 15.93,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012101824",
+   "alongM": 91.55,
+   "widthM": 12.84,
+   "eavesM": 10.56,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

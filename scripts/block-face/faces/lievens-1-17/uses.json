@@ -1,0 +1,99 @@
+{
+ "street": "Jan Lievensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012131062",
+   "addresses": [
+    "Jan Lievensstraat 1",
+    "Jan Lievensstraat 3",
+    "Jan Lievensstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000685233"
+    },
+    {
+     "address": "Jan Lievensstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000685235"
+    },
+    {
+     "address": "Jan Lievensstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000685239"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089562",
+   "addresses": [
+    "Jan Lievensstraat 7",
+    "Jan Lievensstraat 9",
+    "Jan Lievensstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000685254"
+    },
+    {
+     "address": "Jan Lievensstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000685244"
+    },
+    {
+     "address": "Jan Lievensstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000685249"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078168",
+   "addresses": [
+    "Jan Lievensstraat 13",
+    "Jan Lievensstraat 15",
+    "Jan Lievensstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Lievensstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000685259"
+    },
+    {
+     "address": "Jan Lievensstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000685269"
+    },
+    {
+     "address": "Jan Lievensstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000685264"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

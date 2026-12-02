@@ -1,0 +1,245 @@
+{
+ "street": "Joh.M. Coenenstraat",
+ "seed": "0363100012147406",
+ "members": [
+  "0363100012147406",
+  "0363100012109060",
+  "0363100012142716",
+  "0363100012090938"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012147406 (face continues: 088868)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065812",
+   "reason": "frontage 42.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012065876",
+   "reason": "frontage 42.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012066928",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012094340"
+  },
+  {
+   "pandId": "0363100012069906",
+   "reason": "frontage 69.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012070403",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012086887"
+  },
+  {
+   "pandId": "0363100012070818",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012149149"
+  },
+  {
+   "pandId": "0363100012070981",
+   "reason": "frontage 42.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012075888",
+   "reason": "frontage 42.7 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012078318",
+   "reason": "no frontage on Joh.M. Coenenstraat: No footprint edge faces Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012083629",
+   "reason": "frontage 134.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012085656",
+   "reason": "frontage 69.5 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012086383",
+   "reason": "frontage 37.1 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012087607",
+   "reason": "frontage 90.5 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012091723",
+   "reason": "frontage 47.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012097655",
+   "reason": "no frontage on Joh.M. Coenenstraat: No footprint edge faces Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012098685",
+   "reason": "frontage 104.3 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012098694",
+   "reason": "frontage 80.4 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012101927",
+   "reason": "no frontage on Joh.M. Coenenstraat: No footprint edge faces Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012107746",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012149357"
+  },
+  {
+   "pandId": "0363100012112467",
+   "reason": "frontage 42.7 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012120055",
+   "reason": "no frontage on Joh.M. Coenenstraat: No footprint edge faces Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012121249",
+   "reason": "frontage 69.5 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012126637",
+   "reason": "frontage 42.4 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012127553",
+   "reason": "frontage 82.2 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012128092",
+   "reason": "frontage 69.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012133078",
+   "reason": "frontage 69.5 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012134336",
+   "reason": "frontage 56.8 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012137056",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012070403"
+  },
+  {
+   "pandId": "0363100012139722",
+   "reason": "sightline to Joh.M. Coenenstraat crosses 0363100012088868"
+  },
+  {
+   "pandId": "0363100012140711",
+   "reason": "frontage 42.9 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012143846",
+   "reason": "no frontage on Joh.M. Coenenstraat: No footprint edge faces Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012146136",
+   "reason": "frontage 62.4 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012148909",
+   "reason": "frontage 43.1 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012149421",
+   "reason": "frontage 33.6 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012153998",
+   "reason": "frontage 76.5 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012154007",
+   "reason": "frontage 42.7 m from Joh.M. Coenenstraat"
+  },
+  {
+   "pandId": "0363100012071771",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077804",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085712",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094340",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122501",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134792",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012147406",
+   "alongM": 0,
+   "widthM": 10.49,
+   "eavesM": 15.51,
+   "roofMaxM": 15.59,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109060",
+   "alongM": 14.71,
+   "widthM": 10.13,
+   "eavesM": 15.6,
+   "roofMaxM": 15.63,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142716",
+   "alongM": 32.71,
+   "widthM": 10.14,
+   "eavesM": 15.78,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090938",
+   "alongM": 46.55,
+   "widthM": 10.62,
+   "eavesM": 15.86,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+{
+ "street": "Granaatstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012065533",
+   "addresses": [
+    "Granaatstraat 1",
+    "Granaatstraat 3",
+    "Granaatstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000649835"
+    },
+    {
+     "address": "Granaatstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000649837"
+    },
+    {
+     "address": "Granaatstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000649839"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100649",
+   "addresses": [
+    "Granaatstraat 7",
+    "Granaatstraat 9",
+    "Granaatstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000649841"
+    },
+    {
+     "address": "Granaatstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000649842"
+    },
+    {
+     "address": "Granaatstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000649844"
+    },
+    {
+     "address": "Smaragdplein 7",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000812588"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077205",
+   "addresses": [
+    "Granaatstraat 13",
+    "Granaatstraat 15",
+    "Granaatstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000649846"
+    },
+    {
+     "address": "Granaatstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000649848"
+    },
+    {
+     "address": "Granaatstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000649850"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150393",
+   "addresses": [
+    "Granaatstraat 19",
+    "Granaatstraat 21",
+    "Granaatstraat 23",
+    "Granaatstraat 23A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649854"
+    },
+    {
+     "address": "Granaatstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649856"
+    },
+    {
+     "address": "Granaatstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000649852"
+    },
+    {
+     "address": "Granaatstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012591638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145840",
+   "addresses": [
+    "Granaatstraat 25",
+    "Granaatstraat 27",
+    "Granaatstraat 29",
+    "Granaatstraat 29A",
+    "Granaatstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000649864"
+    },
+    {
+     "address": "Granaatstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000649862"
+    },
+    {
+     "address": "Granaatstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000649860"
+    },
+    {
+     "address": "Granaatstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000649858"
+    },
+    {
+     "address": "Granaatstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012591639"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151557",
+   "addresses": [
+    "Granaatstraat 33",
+    "Granaatstraat 35",
+    "Granaatstraat 37",
+    "Granaatstraat 39",
+    "Granaatstraat 39A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000649866"
+    },
+    {
+     "address": "Granaatstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649872"
+    },
+    {
+     "address": "Granaatstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649870"
+    },
+    {
+     "address": "Granaatstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649868"
+    },
+    {
+     "address": "Granaatstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012591640"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067225",
+   "addresses": [
+    "Granaatstraat 41",
+    "Granaatstraat 43",
+    "Granaatstraat 45",
+    "Granaatstraat 47",
+    "Granaatstraat 47A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000649874"
+    },
+    {
+     "address": "Granaatstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000649876"
+    },
+    {
+     "address": "Granaatstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000649880"
+    },
+    {
+     "address": "Granaatstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000649878"
+    },
+    {
+     "address": "Granaatstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012591641"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086290",
+   "addresses": [
+    "Granaatstraat 49",
+    "Granaatstraat 51",
+    "Granaatstraat 53",
+    "Granaatstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649882"
+    },
+    {
+     "address": "Granaatstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649884"
+    },
+    {
+     "address": "Granaatstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649886"
+    },
+    {
+     "address": "Granaatstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000649888"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072958",
+   "addresses": [
+    "Granaatstraat 57",
+    "Granaatstraat 59",
+    "Granaatstraat 61",
+    "Granaatstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000649890"
+    },
+    {
+     "address": "Granaatstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000649892"
+    },
+    {
+     "address": "Granaatstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000649893"
+    },
+    {
+     "address": "Granaatstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000649895"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065480",
+   "addresses": [
+    "Granaatstraat 65",
+    "Granaatstraat 67",
+    "Granaatstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649897"
+    },
+    {
+     "address": "Granaatstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000649899"
+    },
+    {
+     "address": "Granaatstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000649901"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069247",
+   "addresses": [
+    "Granaatstraat 71",
+    "Granaatstraat 73",
+    "Granaatstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000649903"
+    },
+    {
+     "address": "Granaatstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000649907"
+    },
+    {
+     "address": "Granaatstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000649905"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081435",
+   "addresses": [
+    "Granaatstraat 77",
+    "Granaatstraat 79",
+    "Granaatstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000649909"
+    },
+    {
+     "address": "Granaatstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000649911"
+    },
+    {
+     "address": "Granaatstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000649913"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066101",
+   "addresses": [
+    "Granaatstraat 83",
+    "Granaatstraat 85",
+    "Granaatstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Granaatstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649914"
+    },
+    {
+     "address": "Granaatstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000649915"
+    },
+    {
+     "address": "Granaatstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000649916"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

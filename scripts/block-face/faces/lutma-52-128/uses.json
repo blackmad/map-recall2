@@ -1,0 +1,479 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068175",
+   "addresses": [
+    "Lutmastraat 100",
+    "Lutmastraat 102",
+    "Lutmastraat 104A",
+    "Lutmastraat 104B",
+    "Lutmastraat 106A",
+    "Lutmastraat 106B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 102",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730503"
+    },
+    {
+     "address": "Lutmastraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730507"
+    },
+    {
+     "address": "Lutmastraat 104B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730508"
+    },
+    {
+     "address": "Lutmastraat 106A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730513"
+    },
+    {
+     "address": "Lutmastraat 100",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000730502"
+    },
+    {
+     "address": "Lutmastraat 106B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000730514"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099367",
+   "addresses": [
+    "Lutmastraat 92",
+    "Lutmastraat 94",
+    "Lutmastraat 96A",
+    "Lutmastraat 96B",
+    "Lutmastraat 96C",
+    "Lutmastraat 96D",
+    "Lutmastraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 94",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730486"
+    },
+    {
+     "address": "Lutmastraat 96A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730492"
+    },
+    {
+     "address": "Lutmastraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730493"
+    },
+    {
+     "address": "Lutmastraat 96C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730494"
+    },
+    {
+     "address": "Lutmastraat 96D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730495"
+    },
+    {
+     "address": "Lutmastraat 98",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730500"
+    },
+    {
+     "address": "Lutmastraat 92",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000730481"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081284",
+   "addresses": [
+    "Lutmastraat 84",
+    "Lutmastraat 86A",
+    "Lutmastraat 86B",
+    "Lutmastraat 86C",
+    "Lutmastraat 86D",
+    "Lutmastraat 88",
+    "Lutmastraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 84",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730459"
+    },
+    {
+     "address": "Lutmastraat 86A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730464"
+    },
+    {
+     "address": "Lutmastraat 86B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730465"
+    },
+    {
+     "address": "Lutmastraat 86C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730466"
+    },
+    {
+     "address": "Lutmastraat 86D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730467"
+    },
+    {
+     "address": "Lutmastraat 88",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730472"
+    },
+    {
+     "address": "Lutmastraat 90",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000730476"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405515,
+     "lngLat": [
+      4.8966427,
+      52.3507425
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1157405515,
+     "lngLat": [
+      4.8966427,
+      52.3507425
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084417",
+   "addresses": [
+    "Lutmastraat 76",
+    "Lutmastraat 78A",
+    "Lutmastraat 78B",
+    "Lutmastraat 78C",
+    "Lutmastraat 80B",
+    "Lutmastraat 80C",
+    "Lutmastraat 80A",
+    "Lutmastraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 76",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730437"
+    },
+    {
+     "address": "Lutmastraat 78A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730442"
+    },
+    {
+     "address": "Lutmastraat 78B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730443"
+    },
+    {
+     "address": "Lutmastraat 78C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730444"
+    },
+    {
+     "address": "Lutmastraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730450"
+    },
+    {
+     "address": "Lutmastraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730451"
+    },
+    {
+     "address": "Lutmastraat 82",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730453"
+    },
+    {
+     "address": "Lutmastraat 80A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730449"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099818",
+   "addresses": [
+    "Lutmastraat 68",
+    "Lutmastraat 70A",
+    "Lutmastraat 70B",
+    "Lutmastraat 70D",
+    "Lutmastraat 70C",
+    "Lutmastraat 72",
+    "Lutmastraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 70A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730420"
+    },
+    {
+     "address": "Lutmastraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730421"
+    },
+    {
+     "address": "Lutmastraat 70D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730423"
+    },
+    {
+     "address": "Lutmastraat 72",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730428"
+    },
+    {
+     "address": "Lutmastraat 68",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730415"
+    },
+    {
+     "address": "Lutmastraat 70C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730422"
+    },
+    {
+     "address": "Lutmastraat 74",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000730433"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092460",
+   "addresses": [
+    "Lutmastraat 60",
+    "Lutmastraat 62",
+    "Lutmastraat 64A",
+    "Lutmastraat 64B",
+    "Lutmastraat 64C",
+    "Lutmastraat 64D",
+    "Lutmastraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 62",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730397"
+    },
+    {
+     "address": "Lutmastraat 64A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000730402"
+    },
+    {
+     "address": "Lutmastraat 64B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730403"
+    },
+    {
+     "address": "Lutmastraat 64C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730404"
+    },
+    {
+     "address": "Lutmastraat 64D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730405"
+    },
+    {
+     "address": "Lutmastraat 66",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730410"
+    },
+    {
+     "address": "Lutmastraat 60",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000730391"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106821",
+   "addresses": [
+    "Lutmastraat 56",
+    "Lutmastraat 58B",
+    "Lutmastraat 58A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 56",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730380"
+    },
+    {
+     "address": "Lutmastraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000730386"
+    },
+    {
+     "address": "Lutmastraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000730385"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129288",
+   "addresses": [
+    "Lutmastraat 52",
+    "Lutmastraat 54B",
+    "Lutmastraat 54A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 52",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000730369"
+    },
+    {
+     "address": "Lutmastraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000730375"
+    },
+    {
+     "address": "Lutmastraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000730374"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405512,
+     "lngLat": [
+      4.8957643,
+      52.3506206
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1157405512,
+     "lngLat": [
+      4.8957643,
+      52.3506206
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  }
+ ]
+}

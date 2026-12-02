@@ -1,0 +1,829 @@
+{
+ "street": "Pastelstraat",
+ "seed": "0363100012090605",
+ "members": [
+  "0363100012114358",
+  "0363100012151292",
+  "0363100012150652",
+  "0363100012090605"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012114358 (face continues: 078844)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012090605 (face continues: 155262)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061932",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012061957",
+   "reason": "frontage 52.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012062600",
+   "reason": "frontage 37.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012065985",
+   "reason": "frontage 40.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012066015",
+   "reason": "frontage 115.7 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012066492",
+   "reason": "frontage 56.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012067169",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012067377",
+   "reason": "frontage 87.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012069911",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012070530",
+   "reason": "frontage 97.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012071197",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012072601",
+   "reason": "frontage 37.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012073677",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012074695",
+   "reason": "sightline to Pastelstraat crosses 0363100012096927"
+  },
+  {
+   "pandId": "0363100012076711",
+   "reason": "frontage 79.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012078414",
+   "reason": "frontage 97.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012080803",
+   "reason": "frontage 53.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012082357",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012082524",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012083021",
+   "reason": "frontage 48.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012083256",
+   "reason": "frontage 41.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012085657",
+   "reason": "frontage 38.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012085798",
+   "reason": "frontage 91.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012086513",
+   "reason": "sightline to Pastelstraat crosses 0363100012155262"
+  },
+  {
+   "pandId": "0363100012087057",
+   "reason": "frontage 99.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012088427",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012092095",
+   "reason": "frontage 84.7 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012093606",
+   "reason": "frontage 54.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012093626",
+   "reason": "sightline to Pastelstraat crosses 0363100012102210"
+  },
+  {
+   "pandId": "0363100012094891",
+   "reason": "frontage 107.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012095271",
+   "reason": "sightline to Pastelstraat crosses 0363100012078844"
+  },
+  {
+   "pandId": "0363100012095928",
+   "reason": "sightline to Pastelstraat crosses 0363100012109154"
+  },
+  {
+   "pandId": "0363100012096025",
+   "reason": "frontage 34.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012096318",
+   "reason": "frontage 47.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012096927",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012096994",
+   "reason": "frontage 63.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012097400",
+   "reason": "frontage 85.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012097566",
+   "reason": "frontage 62.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012097736",
+   "reason": "frontage 92.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012102210",
+   "reason": "sightline to Pastelstraat crosses 0363100012104049"
+  },
+  {
+   "pandId": "0363100012102261",
+   "reason": "frontage 56.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012103206",
+   "reason": "frontage 89.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012104971",
+   "reason": "frontage 35.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012106099",
+   "reason": "sightline to Pastelstraat crosses 0363100012073677"
+  },
+  {
+   "pandId": "0363100012110729",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012111283",
+   "reason": "frontage 63.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012113049",
+   "reason": "frontage 54.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012113387",
+   "reason": "frontage 62.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012113835",
+   "reason": "frontage 50.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012116065",
+   "reason": "sightline to Pastelstraat crosses 0363100012078844"
+  },
+  {
+   "pandId": "0363100012117292",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012119140",
+   "reason": "frontage 84.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012119349",
+   "reason": "frontage 70.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012120320",
+   "reason": "frontage 37.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012121168",
+   "reason": "frontage 65.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012121311",
+   "reason": "frontage 43.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012122933",
+   "reason": "frontage 67.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012123083",
+   "reason": "frontage 38.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012123364",
+   "reason": "frontage 37.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012124464",
+   "reason": "frontage 86.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012125895",
+   "reason": "frontage 99.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012127642",
+   "reason": "frontage 64.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012127681",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012127814",
+   "reason": "sightline to Pastelstraat crosses 0363100012086513"
+  },
+  {
+   "pandId": "0363100012128826",
+   "reason": "sightline to Pastelstraat crosses 0363100012074695"
+  },
+  {
+   "pandId": "0363100012129230",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012132514",
+   "reason": "frontage 42.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012132532",
+   "reason": "frontage 69.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012133504",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012135128",
+   "reason": "frontage 48.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012136469",
+   "reason": "frontage 91.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012136498",
+   "reason": "frontage 50.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012136512",
+   "reason": "frontage 35.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012136582",
+   "reason": "frontage 71.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012138408",
+   "reason": "frontage 38.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012138475",
+   "reason": "frontage 59.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012138629",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012140218",
+   "reason": "frontage 40.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012141000",
+   "reason": "frontage 49.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012144275",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012144582",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012145985",
+   "reason": "frontage 37.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012149960",
+   "reason": "frontage 32.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012150422",
+   "reason": "frontage 56.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012151453",
+   "reason": "frontage 60.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012154739",
+   "reason": "frontage 37.7 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193601",
+   "reason": "sightline to Pastelstraat crosses 0363100012103112"
+  },
+  {
+   "pandId": "0363100012193602",
+   "reason": "sightline to Pastelstraat crosses 0363100012139912"
+  },
+  {
+   "pandId": "0363100012193603",
+   "reason": "frontage 31.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193604",
+   "reason": "frontage 33.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193605",
+   "reason": "sightline to Pastelstraat crosses 0363100012103112"
+  },
+  {
+   "pandId": "0363100012193606",
+   "reason": "frontage 49.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193607",
+   "reason": "frontage 47.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193608",
+   "reason": "frontage 50.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193609",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193610",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193611",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193612",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193613",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193614",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193615",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193616",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193617",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193618",
+   "reason": "sightline to Pastelstraat crosses 0363100012139912"
+  },
+  {
+   "pandId": "0363100012193619",
+   "reason": "sightline to Pastelstraat crosses 0363100012105126"
+  },
+  {
+   "pandId": "0363100012193620",
+   "reason": "sightline to Pastelstraat crosses 0363100012105126"
+  },
+  {
+   "pandId": "0363100012193621",
+   "reason": "sightline to Pastelstraat crosses 0363100012105126"
+  },
+  {
+   "pandId": "0363100012193623",
+   "reason": "frontage 32.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193624",
+   "reason": "frontage 30.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193625",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193626",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193627",
+   "reason": "sightline to Pastelstraat crosses 0363100012096927"
+  },
+  {
+   "pandId": "0363100012193628",
+   "reason": "frontage 31.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193629",
+   "reason": "sightline to Pastelstraat crosses 0363100012096927"
+  },
+  {
+   "pandId": "0363100012193630",
+   "reason": "frontage 31.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193631",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193632",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193633",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193634",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193635",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193636",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193637",
+   "reason": "frontage 58.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193638",
+   "reason": "frontage 56.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193639",
+   "reason": "frontage 65.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193640",
+   "reason": "frontage 59.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193641",
+   "reason": "frontage 60.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193642",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193643",
+   "reason": "frontage 57.7 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012193644",
+   "reason": "frontage 58.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194285",
+   "reason": "sightline to Pastelstraat crosses 0363100012143974"
+  },
+  {
+   "pandId": "0363100012194286",
+   "reason": "frontage 46.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194294",
+   "reason": "frontage 60.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194295",
+   "reason": "frontage 62.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194296",
+   "reason": "frontage 69.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194301",
+   "reason": "frontage 48.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194302",
+   "reason": "frontage 48.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194303",
+   "reason": "frontage 50.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194304",
+   "reason": "frontage 60.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194305",
+   "reason": "frontage 62.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194408",
+   "reason": "frontage 36.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194409",
+   "reason": "frontage 38.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194410",
+   "reason": "frontage 34.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194411",
+   "reason": "frontage 32.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194412",
+   "reason": "frontage 61.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194413",
+   "reason": "sightline to Pastelstraat crosses 0363100012143974"
+  },
+  {
+   "pandId": "0363100012194414",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194415",
+   "reason": "sightline to Pastelstraat crosses 0363100012143974"
+  },
+  {
+   "pandId": "0363100012194416",
+   "reason": "sightline to Pastelstraat crosses 0363100012099352"
+  },
+  {
+   "pandId": "0363100012194417",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012194418",
+   "reason": "sightline to Pastelstraat crosses 0363100012099352"
+  },
+  {
+   "pandId": "0363100012194419",
+   "reason": "sightline to Pastelstraat crosses 0363100012099352"
+  },
+  {
+   "pandId": "0363100012194420",
+   "reason": "sightline to Pastelstraat crosses 0363100012143974"
+  },
+  {
+   "pandId": "0363100012215168",
+   "reason": "frontage 102.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215170",
+   "reason": "frontage 95.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215173",
+   "reason": "frontage 83.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215174",
+   "reason": "frontage 81.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215175",
+   "reason": "frontage 68.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215176",
+   "reason": "frontage 65.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215178",
+   "reason": "frontage 90.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215249",
+   "reason": "frontage 76.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215250",
+   "reason": "frontage 74.6 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215251",
+   "reason": "frontage 68.3 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215252",
+   "reason": "frontage 101.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215253",
+   "reason": "sightline to Pastelstraat crosses 0363100012150652"
+  },
+  {
+   "pandId": "0363100012215254",
+   "reason": "sightline to Pastelstraat crosses 0363100012150652"
+  },
+  {
+   "pandId": "0363100012215255",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215256",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215257",
+   "reason": "sightline to Pastelstraat crosses 0363100012150652"
+  },
+  {
+   "pandId": "0363100012215258",
+   "reason": "sightline to Pastelstraat crosses 0363100012151292"
+  },
+  {
+   "pandId": "0363100012215259",
+   "reason": "frontage 56.4 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215260",
+   "reason": "frontage 54.5 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215261",
+   "reason": "frontage 42.8 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215262",
+   "reason": "frontage 40.9 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215263",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215264",
+   "reason": "no frontage on Pastelstraat: No footprint edge faces Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215265",
+   "reason": "frontage 52.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215266",
+   "reason": "frontage 50.2 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215268",
+   "reason": "frontage 38.0 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012215269",
+   "reason": "sightline to Pastelstraat crosses 0363100012114358"
+  },
+  {
+   "pandId": "0363100012215270",
+   "reason": "sightline to Pastelstraat crosses 0363100012114358"
+  },
+  {
+   "pandId": "0363100012230945",
+   "reason": "frontage 42.1 m from Pastelstraat"
+  },
+  {
+   "pandId": "0363100012068461",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099352",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105126",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115983",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139912",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143974",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012114358",
+   "alongM": -19.31,
+   "widthM": 5.45,
+   "eavesM": 16.08,
+   "roofMaxM": 20.34,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012151292",
+   "alongM": -12.98,
+   "widthM": 7.21,
+   "eavesM": 16.21,
+   "roofMaxM": 20.51,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012150652",
+   "alongM": -6.02,
+   "widthM": 6.7,
+   "eavesM": 16.27,
+   "roofMaxM": 20.5,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090605",
+   "alongM": 0,
+   "widthM": 5.35,
+   "eavesM": 16.14,
+   "roofMaxM": 20.63,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

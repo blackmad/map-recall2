@@ -1,0 +1,135 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061393",
+   "addresses": [
+    "Lutmastraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000730361"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132009",
+   "addresses": [
+    "Lutmastraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730353"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405510,
+     "lngLat": [
+      4.8949969,
+      52.3505117
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1157405510,
+     "lngLat": [
+      4.8949969,
+      52.3505117
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012135225",
+   "addresses": [
+    "Lutmastraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730345"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405510,
+     "lngLat": [
+      4.8949969,
+      52.3505117
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1157405510,
+     "lngLat": [
+      4.8949969,
+      52.3505117
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012125491",
+   "addresses": [
+    "Lutmastraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000730337"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

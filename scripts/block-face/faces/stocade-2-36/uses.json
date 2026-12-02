@@ -1,0 +1,256 @@
+{
+ "street": "Van Helt Stocadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061932",
+   "addresses": [
+    "Van Helt Stocadestraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840011"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110729",
+   "addresses": [
+    "Van Helt Stocadestraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000840005"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138629",
+   "addresses": [
+    "Van Helt Stocadestraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000839999"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132514",
+   "addresses": [
+    "Van Helt Stocadestraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839993"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065985",
+   "addresses": [
+    "Van Helt Stocadestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000839987"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123083",
+   "addresses": [
+    "Van Helt Stocadestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839981"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154739",
+   "addresses": [
+    "Van Helt Stocadestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000839975"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145985",
+   "addresses": [
+    "Van Helt Stocadestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000839969"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123364",
+   "addresses": [
+    "Van Helt Stocadestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839963"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062600",
+   "addresses": [
+    "Van Helt Stocadestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000839957"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085657",
+   "addresses": [
+    "Van Helt Stocadestraat 10",
+    "Van Helt Stocadestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839951"
+    },
+    {
+     "address": "Van Helt Stocadestraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000839945"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069911",
+   "addresses": [
+    "Van Helt Stocadestraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000839939"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071197",
+   "addresses": [
+    "Van Helt Stocadestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000839933"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129230",
+   "addresses": [
+    "Van Helt Stocadestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000839927"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067169",
+   "addresses": [
+    "Van Helt Stocadestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Helt Stocadestraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000839921"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

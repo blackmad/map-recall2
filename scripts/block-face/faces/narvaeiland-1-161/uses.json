@@ -1,0 +1,2406 @@
+{
+ "street": "Narva-eiland",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012250155",
+   "addresses": [
+    "Narva-eiland 55",
+    "Narva-eiland 57",
+    "Narva-eiland 59",
+    "Narva-eiland 61",
+    "Narva-eiland 63",
+    "Narva-eiland 65",
+    "Narva-eiland 67",
+    "Narva-eiland 69",
+    "Narva-eiland 71",
+    "Narva-eiland 73",
+    "Narva-eiland 75",
+    "Narva-eiland 77",
+    "Narva-eiland 79",
+    "Narva-eiland 81",
+    "Narva-eiland 83",
+    "Narva-eiland 85",
+    "Narva-eiland 87",
+    "Narva-eiland 89",
+    "Narva-eiland 91",
+    "Narva-eiland 93",
+    "Narva-eiland 95",
+    "Narva-eiland 97",
+    "Narva-eiland 99",
+    "Narva-eiland 101",
+    "Narva-eiland 103",
+    "Narva-eiland 105",
+    "Narva-eiland 107",
+    "Narva-eiland 109",
+    "Narva-eiland 111",
+    "Narva-eiland 113",
+    "Narva-eiland 115",
+    "Narva-eiland 117",
+    "Narva-eiland 119",
+    "Narva-eiland 121",
+    "Narva-eiland 123",
+    "Narva-eiland 125",
+    "Narva-eiland 127",
+    "Narva-eiland 129",
+    "Narva-eiland 131",
+    "Narva-eiland 133",
+    "Narva-eiland 135",
+    "Narva-eiland 137",
+    "Narva-eiland 139",
+    "Narva-eiland 141",
+    "Narva-eiland 143",
+    "Narva-eiland 145",
+    "Narva-eiland 147",
+    "Narva-eiland 149",
+    "Narva-eiland 151",
+    "Narva-eiland 153",
+    "Narva-eiland 155",
+    "Narva-eiland 157",
+    "Narva-eiland 159",
+    "Narva-eiland 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stavangerweg 299",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977328"
+    },
+    {
+     "address": "Stavangerweg 300",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977329"
+    },
+    {
+     "address": "Stavangerweg 301",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977330"
+    },
+    {
+     "address": "Stavangerweg 302",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977331"
+    },
+    {
+     "address": "Stavangerweg 307",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977332"
+    },
+    {
+     "address": "Stavangerweg 308",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977333"
+    },
+    {
+     "address": "Stavangerweg 310",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977334"
+    },
+    {
+     "address": "Stavangerweg 314",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977335"
+    },
+    {
+     "address": "Stavangerweg 316",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977336"
+    },
+    {
+     "address": "Stavangerweg 318",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977337"
+    },
+    {
+     "address": "Stavangerweg 319",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977338"
+    },
+    {
+     "address": "Stavangerweg 322",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977339"
+    },
+    {
+     "address": "Stavangerweg 324",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977340"
+    },
+    {
+     "address": "Stavangerweg 326",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977341"
+    },
+    {
+     "address": "Stavangerweg 328",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977342"
+    },
+    {
+     "address": "Stavangerweg 329",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977343"
+    },
+    {
+     "address": "Stavangerweg 330",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977344"
+    },
+    {
+     "address": "Stavangerweg 331",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977345"
+    },
+    {
+     "address": "Stavangerweg 332",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977346"
+    },
+    {
+     "address": "Stavangerweg 333",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977347"
+    },
+    {
+     "address": "Stavangerweg 335",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977348"
+    },
+    {
+     "address": "Stavangerweg 341",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977349"
+    },
+    {
+     "address": "Stavangerweg 352",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977350"
+    },
+    {
+     "address": "Stavangerweg 355",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977351"
+    },
+    {
+     "address": "Stavangerweg 358",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977352"
+    },
+    {
+     "address": "Stavangerweg 359",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977353"
+    },
+    {
+     "address": "Stavangerweg 360",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977354"
+    },
+    {
+     "address": "Narva-eiland 85",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124522"
+    },
+    {
+     "address": "Narva-eiland 83",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124523"
+    },
+    {
+     "address": "Narva-eiland 81",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124524"
+    },
+    {
+     "address": "Narva-eiland 79",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124525"
+    },
+    {
+     "address": "Narva-eiland 77",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124526"
+    },
+    {
+     "address": "Narva-eiland 75",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124527"
+    },
+    {
+     "address": "Narva-eiland 73",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124528"
+    },
+    {
+     "address": "Narva-eiland 71",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012124529"
+    },
+    {
+     "address": "Narva-eiland 55",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124530"
+    },
+    {
+     "address": "Narva-eiland 57",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012124531"
+    },
+    {
+     "address": "Narva-eiland 59",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012124532"
+    },
+    {
+     "address": "Narva-eiland 61",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124533"
+    },
+    {
+     "address": "Narva-eiland 63",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012124534"
+    },
+    {
+     "address": "Narva-eiland 65",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124535"
+    },
+    {
+     "address": "Narva-eiland 67",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012124536"
+    },
+    {
+     "address": "Narva-eiland 69",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012124537"
+    },
+    {
+     "address": "Narva-eiland 161",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012124480"
+    },
+    {
+     "address": "Narva-eiland 159",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010012124481"
+    },
+    {
+     "address": "Narva-eiland 157",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012124482"
+    },
+    {
+     "address": "Narva-eiland 121",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124483"
+    },
+    {
+     "address": "Narva-eiland 119",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012124484"
+    },
+    {
+     "address": "Narva-eiland 125",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124485"
+    },
+    {
+     "address": "Narva-eiland 123",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012124486"
+    },
+    {
+     "address": "Narva-eiland 127",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012124487"
+    },
+    {
+     "address": "Narva-eiland 129",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012124488"
+    },
+    {
+     "address": "Narva-eiland 131",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012124493"
+    },
+    {
+     "address": "Narva-eiland 133",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124494"
+    },
+    {
+     "address": "Narva-eiland 135",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124495"
+    },
+    {
+     "address": "Narva-eiland 137",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012124496"
+    },
+    {
+     "address": "Narva-eiland 139",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124497"
+    },
+    {
+     "address": "Narva-eiland 147",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124501"
+    },
+    {
+     "address": "Narva-eiland 149",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124502"
+    },
+    {
+     "address": "Narva-eiland 151",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124503"
+    },
+    {
+     "address": "Narva-eiland 115",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012124507"
+    },
+    {
+     "address": "Narva-eiland 113",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124508"
+    },
+    {
+     "address": "Narva-eiland 111",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124509"
+    },
+    {
+     "address": "Narva-eiland 109",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124510"
+    },
+    {
+     "address": "Narva-eiland 107",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124511"
+    },
+    {
+     "address": "Narva-eiland 101",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124514"
+    },
+    {
+     "address": "Narva-eiland 99",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124515"
+    },
+    {
+     "address": "Narva-eiland 97",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124516"
+    },
+    {
+     "address": "Narva-eiland 95",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012124517"
+    },
+    {
+     "address": "Narva-eiland 93",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124518"
+    },
+    {
+     "address": "Narva-eiland 91",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124519"
+    },
+    {
+     "address": "Narva-eiland 89",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124520"
+    },
+    {
+     "address": "Narva-eiland 87",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124521"
+    },
+    {
+     "address": "Stavangerweg 268",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034096"
+    },
+    {
+     "address": "Stavangerweg 269",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034097"
+    },
+    {
+     "address": "Stavangerweg 270",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034099"
+    },
+    {
+     "address": "Stavangerweg 271",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034100"
+    },
+    {
+     "address": "Stavangerweg 272",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034101"
+    },
+    {
+     "address": "Stavangerweg 273",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034102"
+    },
+    {
+     "address": "Stavangerweg 274",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034103"
+    },
+    {
+     "address": "Stavangerweg 275",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034104"
+    },
+    {
+     "address": "Stavangerweg 277",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034105"
+    },
+    {
+     "address": "Stavangerweg 278",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034106"
+    },
+    {
+     "address": "Stavangerweg 279",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034107"
+    },
+    {
+     "address": "Stavangerweg 280",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034108"
+    },
+    {
+     "address": "Stavangerweg 281",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034109"
+    },
+    {
+     "address": "Stavangerweg 282",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034110"
+    },
+    {
+     "address": "Stavangerweg 283",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034111"
+    },
+    {
+     "address": "Stavangerweg 285",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034112"
+    },
+    {
+     "address": "Stavangerweg 286",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034113"
+    },
+    {
+     "address": "Stavangerweg 287",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034114"
+    },
+    {
+     "address": "Stavangerweg 288",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034115"
+    },
+    {
+     "address": "Stavangerweg 289",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034116"
+    },
+    {
+     "address": "Stavangerweg 290",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034117"
+    },
+    {
+     "address": "Stavangerweg 291",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034118"
+    },
+    {
+     "address": "Stavangerweg 292",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034119"
+    },
+    {
+     "address": "Stavangerweg 294",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034120"
+    },
+    {
+     "address": "Stavangerweg 295",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034121"
+    },
+    {
+     "address": "Stavangerweg 296",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034122"
+    },
+    {
+     "address": "Stavangerweg 297",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034123"
+    },
+    {
+     "address": "Stavangerweg 298",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034124"
+    },
+    {
+     "address": "Stavangerweg 303",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034197"
+    },
+    {
+     "address": "Stavangerweg 304",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034198"
+    },
+    {
+     "address": "Stavangerweg 305",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034199"
+    },
+    {
+     "address": "Stavangerweg 306",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034200"
+    },
+    {
+     "address": "Stavangerweg 309",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034201"
+    },
+    {
+     "address": "Stavangerweg 311",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034202"
+    },
+    {
+     "address": "Stavangerweg 312",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034203"
+    },
+    {
+     "address": "Stavangerweg 313",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034204"
+    },
+    {
+     "address": "Stavangerweg 320",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034205"
+    },
+    {
+     "address": "Stavangerweg 321",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034206"
+    },
+    {
+     "address": "Stavangerweg 323",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034216"
+    },
+    {
+     "address": "Stavangerweg 327",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034217"
+    },
+    {
+     "address": "Stavangerweg 334",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034218"
+    },
+    {
+     "address": "Stavangerweg 336",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034219"
+    },
+    {
+     "address": "Stavangerweg 337",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034220"
+    },
+    {
+     "address": "Stavangerweg 338",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034221"
+    },
+    {
+     "address": "Stavangerweg 340",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034222"
+    },
+    {
+     "address": "Stavangerweg 342",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034224"
+    },
+    {
+     "address": "Stavangerweg 343",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034225"
+    },
+    {
+     "address": "Stavangerweg 344",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034226"
+    },
+    {
+     "address": "Stavangerweg 345",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034227"
+    },
+    {
+     "address": "Stavangerweg 346",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034228"
+    },
+    {
+     "address": "Stavangerweg 348",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034229"
+    },
+    {
+     "address": "Stavangerweg 349",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034230"
+    },
+    {
+     "address": "Stavangerweg 350",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034231"
+    },
+    {
+     "address": "Stavangerweg 351",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034232"
+    },
+    {
+     "address": "Stavangerweg 354",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034233"
+    },
+    {
+     "address": "Stavangerweg 357",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034234"
+    },
+    {
+     "address": "Narva-eiland 145",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124500"
+    },
+    {
+     "address": "Narva-eiland 153",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124504"
+    },
+    {
+     "address": "Narva-eiland 117",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012124506"
+    },
+    {
+     "address": "Narva-eiland 155",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124505"
+    },
+    {
+     "address": "Narva-eiland 143",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124499"
+    },
+    {
+     "address": "Narva-eiland 141",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124498"
+    }
+   ],
+   "units": 139,
+   "osm": [
+    {
+     "type": "way",
+     "id": 528660073,
+     "lngLat": [
+      4.880536,
+      52.3928717
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012250162",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2019"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 528660073,
+     "lngLat": [
+      4.880536,
+      52.3928717
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012250162",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2019"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012250162",
+   "addresses": [
+    "Narva-eiland 1",
+    "Narva-eiland 3",
+    "Narva-eiland 5",
+    "Narva-eiland 7",
+    "Narva-eiland 9",
+    "Narva-eiland 11",
+    "Narva-eiland 13",
+    "Narva-eiland 15",
+    "Narva-eiland 17",
+    "Narva-eiland 19",
+    "Narva-eiland 21",
+    "Narva-eiland 23",
+    "Narva-eiland 25",
+    "Narva-eiland 27",
+    "Narva-eiland 29",
+    "Narva-eiland 31",
+    "Narva-eiland 33",
+    "Narva-eiland 35",
+    "Narva-eiland 37",
+    "Narva-eiland 39",
+    "Narva-eiland 41",
+    "Narva-eiland 43",
+    "Narva-eiland 45",
+    "Narva-eiland 47",
+    "Narva-eiland 49",
+    "Narva-eiland 51",
+    "Narva-eiland 53",
+    "Narva-eiland 55",
+    "Narva-eiland 57",
+    "Narva-eiland 59",
+    "Narva-eiland 61",
+    "Narva-eiland 63",
+    "Narva-eiland 65",
+    "Narva-eiland 67",
+    "Narva-eiland 69",
+    "Narva-eiland 71",
+    "Narva-eiland 73",
+    "Narva-eiland 75",
+    "Narva-eiland 77",
+    "Narva-eiland 79",
+    "Narva-eiland 81",
+    "Narva-eiland 83",
+    "Narva-eiland 85",
+    "Narva-eiland 87",
+    "Narva-eiland 89",
+    "Narva-eiland 91",
+    "Narva-eiland 93",
+    "Narva-eiland 95",
+    "Narva-eiland 97",
+    "Narva-eiland 99",
+    "Narva-eiland 101",
+    "Narva-eiland 103",
+    "Narva-eiland 105",
+    "Narva-eiland 107",
+    "Narva-eiland 109",
+    "Narva-eiland 111",
+    "Narva-eiland 113",
+    "Narva-eiland 115",
+    "Narva-eiland 117",
+    "Narva-eiland 119",
+    "Narva-eiland 121",
+    "Narva-eiland 123",
+    "Narva-eiland 125",
+    "Narva-eiland 127",
+    "Narva-eiland 129",
+    "Narva-eiland 131",
+    "Narva-eiland 133",
+    "Narva-eiland 135",
+    "Narva-eiland 137",
+    "Narva-eiland 139",
+    "Narva-eiland 141",
+    "Narva-eiland 143",
+    "Narva-eiland 145",
+    "Narva-eiland 147",
+    "Narva-eiland 149",
+    "Narva-eiland 151",
+    "Narva-eiland 153",
+    "Narva-eiland 155",
+    "Narva-eiland 157",
+    "Narva-eiland 159",
+    "Narva-eiland 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stavangerweg 224",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977327"
+    },
+    {
+     "address": "Stavangerweg 299",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977328"
+    },
+    {
+     "address": "Stavangerweg 300",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977329"
+    },
+    {
+     "address": "Stavangerweg 301",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977330"
+    },
+    {
+     "address": "Stavangerweg 302",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977331"
+    },
+    {
+     "address": "Stavangerweg 307",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977332"
+    },
+    {
+     "address": "Stavangerweg 308",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977333"
+    },
+    {
+     "address": "Stavangerweg 310",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977334"
+    },
+    {
+     "address": "Stavangerweg 314",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977335"
+    },
+    {
+     "address": "Stavangerweg 316",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977336"
+    },
+    {
+     "address": "Stavangerweg 318",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977337"
+    },
+    {
+     "address": "Stavangerweg 319",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977338"
+    },
+    {
+     "address": "Stavangerweg 322",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977339"
+    },
+    {
+     "address": "Stavangerweg 324",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977340"
+    },
+    {
+     "address": "Stavangerweg 326",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977341"
+    },
+    {
+     "address": "Stavangerweg 328",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977342"
+    },
+    {
+     "address": "Stavangerweg 329",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977343"
+    },
+    {
+     "address": "Stavangerweg 330",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977344"
+    },
+    {
+     "address": "Stavangerweg 331",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977345"
+    },
+    {
+     "address": "Stavangerweg 332",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977346"
+    },
+    {
+     "address": "Stavangerweg 333",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977347"
+    },
+    {
+     "address": "Stavangerweg 335",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977348"
+    },
+    {
+     "address": "Stavangerweg 341",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977349"
+    },
+    {
+     "address": "Stavangerweg 352",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977350"
+    },
+    {
+     "address": "Stavangerweg 355",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977351"
+    },
+    {
+     "address": "Stavangerweg 358",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977352"
+    },
+    {
+     "address": "Stavangerweg 359",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977353"
+    },
+    {
+     "address": "Stavangerweg 360",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001977354"
+    },
+    {
+     "address": "Narva-eiland 85",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124522"
+    },
+    {
+     "address": "Narva-eiland 83",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124523"
+    },
+    {
+     "address": "Narva-eiland 81",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124524"
+    },
+    {
+     "address": "Narva-eiland 79",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124525"
+    },
+    {
+     "address": "Narva-eiland 77",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124526"
+    },
+    {
+     "address": "Narva-eiland 75",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124527"
+    },
+    {
+     "address": "Narva-eiland 73",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124528"
+    },
+    {
+     "address": "Narva-eiland 71",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012124529"
+    },
+    {
+     "address": "Narva-eiland 55",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124530"
+    },
+    {
+     "address": "Narva-eiland 57",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012124531"
+    },
+    {
+     "address": "Narva-eiland 59",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012124532"
+    },
+    {
+     "address": "Narva-eiland 61",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124533"
+    },
+    {
+     "address": "Narva-eiland 63",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012124534"
+    },
+    {
+     "address": "Narva-eiland 65",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124535"
+    },
+    {
+     "address": "Narva-eiland 67",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012124536"
+    },
+    {
+     "address": "Narva-eiland 69",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012124537"
+    },
+    {
+     "address": "Narva-eiland 53",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012124538"
+    },
+    {
+     "address": "Narva-eiland 51",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124539"
+    },
+    {
+     "address": "Narva-eiland 49",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124540"
+    },
+    {
+     "address": "Narva-eiland 47",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124541"
+    },
+    {
+     "address": "Narva-eiland 45",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124542"
+    },
+    {
+     "address": "Narva-eiland 41",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012124544"
+    },
+    {
+     "address": "Narva-eiland 39",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124545"
+    },
+    {
+     "address": "Narva-eiland 37",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124546"
+    },
+    {
+     "address": "Narva-eiland 35",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012124547"
+    },
+    {
+     "address": "Narva-eiland 33",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012124548"
+    },
+    {
+     "address": "Narva-eiland 1",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012124549"
+    },
+    {
+     "address": "Narva-eiland 3",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012124550"
+    },
+    {
+     "address": "Narva-eiland 5",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124551"
+    },
+    {
+     "address": "Narva-eiland 7",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012124552"
+    },
+    {
+     "address": "Narva-eiland 9",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124553"
+    },
+    {
+     "address": "Narva-eiland 13",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012124555"
+    },
+    {
+     "address": "Narva-eiland 15",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012124556"
+    },
+    {
+     "address": "Narva-eiland 17",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124557"
+    },
+    {
+     "address": "Narva-eiland 21",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124559"
+    },
+    {
+     "address": "Narva-eiland 23",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012124560"
+    },
+    {
+     "address": "Narva-eiland 29",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012124563"
+    },
+    {
+     "address": "Narva-eiland 31",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012124564"
+    },
+    {
+     "address": "Narva-eiland 161",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012124480"
+    },
+    {
+     "address": "Narva-eiland 159",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010012124481"
+    },
+    {
+     "address": "Narva-eiland 157",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012124482"
+    },
+    {
+     "address": "Narva-eiland 121",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124483"
+    },
+    {
+     "address": "Narva-eiland 119",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012124484"
+    },
+    {
+     "address": "Narva-eiland 125",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012124485"
+    },
+    {
+     "address": "Narva-eiland 123",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012124486"
+    },
+    {
+     "address": "Narva-eiland 127",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012124487"
+    },
+    {
+     "address": "Narva-eiland 129",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012124488"
+    },
+    {
+     "address": "Narva-eiland 131",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012124493"
+    },
+    {
+     "address": "Narva-eiland 133",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124494"
+    },
+    {
+     "address": "Narva-eiland 135",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124495"
+    },
+    {
+     "address": "Narva-eiland 137",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012124496"
+    },
+    {
+     "address": "Narva-eiland 139",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124497"
+    },
+    {
+     "address": "Narva-eiland 147",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124501"
+    },
+    {
+     "address": "Narva-eiland 149",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124502"
+    },
+    {
+     "address": "Narva-eiland 151",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124503"
+    },
+    {
+     "address": "Narva-eiland 115",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012124507"
+    },
+    {
+     "address": "Narva-eiland 113",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124508"
+    },
+    {
+     "address": "Narva-eiland 111",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124509"
+    },
+    {
+     "address": "Narva-eiland 109",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010012124510"
+    },
+    {
+     "address": "Narva-eiland 107",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012124511"
+    },
+    {
+     "address": "Narva-eiland 101",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124514"
+    },
+    {
+     "address": "Narva-eiland 99",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124515"
+    },
+    {
+     "address": "Narva-eiland 97",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124516"
+    },
+    {
+     "address": "Narva-eiland 95",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010012124517"
+    },
+    {
+     "address": "Narva-eiland 93",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124518"
+    },
+    {
+     "address": "Narva-eiland 91",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124519"
+    },
+    {
+     "address": "Narva-eiland 89",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012124520"
+    },
+    {
+     "address": "Narva-eiland 87",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012124521"
+    },
+    {
+     "address": "Stavangerweg 200",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034018"
+    },
+    {
+     "address": "Stavangerweg 201",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034019"
+    },
+    {
+     "address": "Stavangerweg 202",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034020"
+    },
+    {
+     "address": "Stavangerweg 203",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034021"
+    },
+    {
+     "address": "Stavangerweg 204",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034022"
+    },
+    {
+     "address": "Stavangerweg 205",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034023"
+    },
+    {
+     "address": "Stavangerweg 206",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034024"
+    },
+    {
+     "address": "Stavangerweg 207",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034025"
+    },
+    {
+     "address": "Stavangerweg 208",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034026"
+    },
+    {
+     "address": "Stavangerweg 209",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034027"
+    },
+    {
+     "address": "Stavangerweg 210",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034028"
+    },
+    {
+     "address": "Stavangerweg 211",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034029"
+    },
+    {
+     "address": "Stavangerweg 212",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034030"
+    },
+    {
+     "address": "Stavangerweg 213",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034031"
+    },
+    {
+     "address": "Stavangerweg 214",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034032"
+    },
+    {
+     "address": "Stavangerweg 215",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034033"
+    },
+    {
+     "address": "Stavangerweg 216",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034034"
+    },
+    {
+     "address": "Stavangerweg 217",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034035"
+    },
+    {
+     "address": "Stavangerweg 219",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034037"
+    },
+    {
+     "address": "Stavangerweg 220",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034038"
+    },
+    {
+     "address": "Stavangerweg 221",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034039"
+    },
+    {
+     "address": "Stavangerweg 222",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034040"
+    },
+    {
+     "address": "Stavangerweg 223",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034041"
+    },
+    {
+     "address": "Stavangerweg 225",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034042"
+    },
+    {
+     "address": "Stavangerweg 226",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034043"
+    },
+    {
+     "address": "Stavangerweg 227",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034044"
+    },
+    {
+     "address": "Stavangerweg 228",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034045"
+    },
+    {
+     "address": "Stavangerweg 229",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034046"
+    },
+    {
+     "address": "Stavangerweg 230",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034047"
+    },
+    {
+     "address": "Stavangerweg 231",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034048"
+    },
+    {
+     "address": "Stavangerweg 232",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034049"
+    },
+    {
+     "address": "Stavangerweg 234",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034050"
+    },
+    {
+     "address": "Stavangerweg 235",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034051"
+    },
+    {
+     "address": "Stavangerweg 236",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034052"
+    },
+    {
+     "address": "Stavangerweg 237",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034053"
+    },
+    {
+     "address": "Stavangerweg 238",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034054"
+    },
+    {
+     "address": "Stavangerweg 239",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034055"
+    },
+    {
+     "address": "Stavangerweg 240",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034056"
+    },
+    {
+     "address": "Stavangerweg 241",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034057"
+    },
+    {
+     "address": "Stavangerweg 242",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034058"
+    },
+    {
+     "address": "Stavangerweg 243",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034059"
+    },
+    {
+     "address": "Stavangerweg 244",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034060"
+    },
+    {
+     "address": "Stavangerweg 245",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034061"
+    },
+    {
+     "address": "Stavangerweg 246",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034062"
+    },
+    {
+     "address": "Stavangerweg 247",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034063"
+    },
+    {
+     "address": "Stavangerweg 248",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034064"
+    },
+    {
+     "address": "Stavangerweg 249",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034065"
+    },
+    {
+     "address": "Stavangerweg 250",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034066"
+    },
+    {
+     "address": "Stavangerweg 251",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034067"
+    },
+    {
+     "address": "Stavangerweg 253",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034082"
+    },
+    {
+     "address": "Stavangerweg 254",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034083"
+    },
+    {
+     "address": "Stavangerweg 255",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034084"
+    },
+    {
+     "address": "Stavangerweg 256",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034085"
+    },
+    {
+     "address": "Stavangerweg 257",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034086"
+    },
+    {
+     "address": "Stavangerweg 258",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034087"
+    },
+    {
+     "address": "Stavangerweg 259",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034088"
+    },
+    {
+     "address": "Stavangerweg 260",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034089"
+    },
+    {
+     "address": "Stavangerweg 262",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034090"
+    },
+    {
+     "address": "Stavangerweg 263",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034091"
+    },
+    {
+     "address": "Stavangerweg 264",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034092"
+    },
+    {
+     "address": "Stavangerweg 266",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034093"
+    },
+    {
+     "address": "Stavangerweg 267",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034095"
+    },
+    {
+     "address": "Stavangerweg 268",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034096"
+    },
+    {
+     "address": "Stavangerweg 269",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034097"
+    },
+    {
+     "address": "Stavangerweg 270",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034099"
+    },
+    {
+     "address": "Stavangerweg 271",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034100"
+    },
+    {
+     "address": "Stavangerweg 272",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034101"
+    },
+    {
+     "address": "Stavangerweg 273",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034102"
+    },
+    {
+     "address": "Stavangerweg 274",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034103"
+    },
+    {
+     "address": "Stavangerweg 275",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034104"
+    },
+    {
+     "address": "Stavangerweg 277",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034105"
+    },
+    {
+     "address": "Stavangerweg 278",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034106"
+    },
+    {
+     "address": "Stavangerweg 279",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034107"
+    },
+    {
+     "address": "Stavangerweg 280",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034108"
+    },
+    {
+     "address": "Stavangerweg 281",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034109"
+    },
+    {
+     "address": "Stavangerweg 282",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034110"
+    },
+    {
+     "address": "Stavangerweg 283",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034111"
+    },
+    {
+     "address": "Stavangerweg 285",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034112"
+    },
+    {
+     "address": "Stavangerweg 286",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034113"
+    },
+    {
+     "address": "Stavangerweg 287",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034114"
+    },
+    {
+     "address": "Stavangerweg 288",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034115"
+    },
+    {
+     "address": "Stavangerweg 289",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034116"
+    },
+    {
+     "address": "Stavangerweg 290",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034117"
+    },
+    {
+     "address": "Stavangerweg 291",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034118"
+    },
+    {
+     "address": "Stavangerweg 292",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034119"
+    },
+    {
+     "address": "Stavangerweg 294",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034120"
+    },
+    {
+     "address": "Stavangerweg 295",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034121"
+    },
+    {
+     "address": "Stavangerweg 296",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034122"
+    },
+    {
+     "address": "Stavangerweg 297",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034123"
+    },
+    {
+     "address": "Stavangerweg 298",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034124"
+    },
+    {
+     "address": "Stavangerweg 303",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034197"
+    },
+    {
+     "address": "Stavangerweg 304",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034198"
+    },
+    {
+     "address": "Stavangerweg 305",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034199"
+    },
+    {
+     "address": "Stavangerweg 306",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034200"
+    },
+    {
+     "address": "Stavangerweg 309",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034201"
+    },
+    {
+     "address": "Stavangerweg 311",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034202"
+    },
+    {
+     "address": "Stavangerweg 312",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034203"
+    },
+    {
+     "address": "Stavangerweg 313",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034204"
+    },
+    {
+     "address": "Stavangerweg 320",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034205"
+    },
+    {
+     "address": "Stavangerweg 321",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034206"
+    },
+    {
+     "address": "Stavangerweg 323",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034216"
+    },
+    {
+     "address": "Stavangerweg 327",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034217"
+    },
+    {
+     "address": "Stavangerweg 334",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034218"
+    },
+    {
+     "address": "Stavangerweg 336",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034219"
+    },
+    {
+     "address": "Stavangerweg 337",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034220"
+    },
+    {
+     "address": "Stavangerweg 338",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034221"
+    },
+    {
+     "address": "Stavangerweg 340",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034222"
+    },
+    {
+     "address": "Stavangerweg 342",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034224"
+    },
+    {
+     "address": "Stavangerweg 343",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034225"
+    },
+    {
+     "address": "Stavangerweg 344",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034226"
+    },
+    {
+     "address": "Stavangerweg 345",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034227"
+    },
+    {
+     "address": "Stavangerweg 346",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034228"
+    },
+    {
+     "address": "Stavangerweg 348",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034229"
+    },
+    {
+     "address": "Stavangerweg 349",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034230"
+    },
+    {
+     "address": "Stavangerweg 350",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034231"
+    },
+    {
+     "address": "Stavangerweg 351",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034232"
+    },
+    {
+     "address": "Stavangerweg 354",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034233"
+    },
+    {
+     "address": "Stavangerweg 357",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001034234"
+    },
+    {
+     "address": "Narva-eiland 145",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124500"
+    },
+    {
+     "address": "Narva-eiland 25",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124561"
+    },
+    {
+     "address": "Narva-eiland 153",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124504"
+    },
+    {
+     "address": "Narva-eiland 117",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012124506"
+    },
+    {
+     "address": "Narva-eiland 27",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124562"
+    },
+    {
+     "address": "Narva-eiland 155",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010012124505"
+    },
+    {
+     "address": "Narva-eiland 19",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124558"
+    },
+    {
+     "address": "Narva-eiland 143",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012124499"
+    },
+    {
+     "address": "Narva-eiland 141",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012124498"
+    },
+    {
+     "address": "Narva-eiland 11",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012124554"
+    }
+   ],
+   "units": 230,
+   "osm": [
+    {
+     "type": "way",
+     "id": 528660073,
+     "lngLat": [
+      4.880536,
+      52.3928717
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012250162",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2019"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 528660073,
+     "lngLat": [
+      4.880536,
+      52.3928717
+     ],
+     "tags": {
+      "amenity": "parking",
+      "layer": "-1",
+      "level": "-1",
+      "location": "underground",
+      "parking": "underground",
+      "ref:bag": "0363100012250162",
+      "source": "BAG",
+      "source:date": "2026-07-06",
+      "start_date": "2019"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

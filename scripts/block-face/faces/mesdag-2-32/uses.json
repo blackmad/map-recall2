@@ -1,0 +1,207 @@
+{
+ "street": "Mesdagstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012093626",
+   "addresses": [
+    "Mesdagstraat 26",
+    "Mesdagstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742663"
+    },
+    {
+     "address": "Mesdagstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000742669"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138408",
+   "addresses": [
+    "Mesdagstraat 22",
+    "Mesdagstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742651"
+    },
+    {
+     "address": "Mesdagstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000742657"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136498",
+   "addresses": [
+    "Mesdagstraat 18",
+    "Mesdagstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742639"
+    },
+    {
+     "address": "Mesdagstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000742645"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113387",
+   "addresses": [
+    "Mesdagstraat 14",
+    "Mesdagstraat 14F",
+    "Mesdagstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000742627"
+    },
+    {
+     "address": "Mesdagstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000742633"
+    },
+    {
+     "address": "Mesdagstraat 14F",
+     "use": "industriefunctie",
+     "areaM2": 300,
+     "bagId": "0363010012130751"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11480635488,
+     "lngLat": [
+      4.8954845,
+      52.3500188
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1073HL",
+      "addr:street": "Mesdagstraat",
+      "name": "Jons Rijwielhandel en Stalling",
+      "phone": "+31 20 6719731",
+      "shop": "bicycle_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012115643",
+   "addresses": [
+    "Mesdagstraat 10",
+    "Mesdagstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000742616"
+    },
+    {
+     "address": "Mesdagstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000742621"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077964",
+   "addresses": [
+    "Mesdagstraat 6",
+    "Mesdagstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000742610"
+    },
+    {
+     "address": "Mesdagstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000742606"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121258",
+   "addresses": [
+    "Mesdagstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000742600"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135158",
+   "addresses": [
+    "Mesdagstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000742592"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

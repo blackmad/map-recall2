@@ -1,0 +1,289 @@
+{
+ "street": "Harmoniehof",
+ "seed": "0363100012119956",
+ "members": [
+  "0363100012087605",
+  "0363100012119956"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012087605 (face continues: 073470 133960 093863 149961 120411)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012120252 22.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063378",
+   "reason": "frontage 33.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012065636",
+   "reason": "frontage 35.2 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012082864",
+   "reason": "no frontage on Harmoniehof: No footprint edge faces Harmoniehof"
+  },
+  {
+   "pandId": "0363100012084501",
+   "reason": "frontage 35.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012098496",
+   "reason": "frontage 56.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012101758",
+   "reason": "frontage 35.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012109891",
+   "reason": "frontage 34.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012113133",
+   "reason": "frontage 52.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "sightline to Harmoniehof crosses 0363100012111965"
+  },
+  {
+   "pandId": "0363100012070169",
+   "reason": "frontage 60.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012070257",
+   "reason": "frontage 62.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012071575",
+   "reason": "frontage 43.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012071939",
+   "reason": "frontage 61.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012077153",
+   "reason": "frontage 105.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012078923",
+   "reason": "no frontage on Harmoniehof: No footprint edge faces Harmoniehof"
+  },
+  {
+   "pandId": "0363100012085225",
+   "reason": "frontage 61.2 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012095133",
+   "reason": "frontage 61.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012095170",
+   "reason": "frontage 118.2 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012096016",
+   "reason": "frontage 34.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012096292",
+   "reason": "frontage 61.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012102464",
+   "reason": "frontage 34.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012105207",
+   "reason": "frontage 66.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012106506",
+   "reason": "frontage 62.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012108217",
+   "reason": "frontage 47.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012109459",
+   "reason": "frontage 61.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012111391",
+   "reason": "frontage 39.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012112080",
+   "reason": "frontage 41.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012113108",
+   "reason": "frontage 102.4 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012113685",
+   "reason": "frontage 35.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012116723",
+   "reason": "frontage 34.2 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012118871",
+   "reason": "frontage 66.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012118973",
+   "reason": "frontage 34.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012123641",
+   "reason": "frontage 34.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012124348",
+   "reason": "frontage 61.5 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012125787",
+   "reason": "sightline to Harmoniehof crosses 0363100012119956"
+  },
+  {
+   "pandId": "0363100012134720",
+   "reason": "frontage 34.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012130993",
+   "reason": "frontage 36.2 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012136861",
+   "reason": "frontage 113.8 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012138651",
+   "reason": "frontage 107.1 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012140466",
+   "reason": "frontage 62.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012140844",
+   "reason": "no frontage on Harmoniehof: No footprint edge faces Harmoniehof"
+  },
+  {
+   "pandId": "0363100012142316",
+   "reason": "frontage 50.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012146709",
+   "reason": "frontage 34.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012147859",
+   "reason": "frontage 34.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012148377",
+   "reason": "frontage 108.6 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012150915",
+   "reason": "frontage 66.0 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012157012",
+   "reason": "frontage 75.9 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012188743",
+   "reason": "frontage 82.7 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012205647",
+   "reason": "frontage 78.3 m from Harmoniehof"
+  },
+  {
+   "pandId": "0363100012117648",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064254",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083243",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126447",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129603",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130423",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146435",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012087605",
+   "alongM": -15.77,
+   "widthM": 7.19,
+   "eavesM": 9.64,
+   "roofMaxM": 12.59,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012119956",
+   "alongM": 0,
+   "widthM": 11.49,
+   "eavesM": 9.62,
+   "roofMaxM": 12.83,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

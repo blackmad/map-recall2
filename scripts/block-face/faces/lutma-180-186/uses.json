@@ -1,0 +1,217 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012119476",
+   "addresses": [
+    "Lutmastraat 186A",
+    "Lutmastraat 186B",
+    "Lutmastraat 186C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 186A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000786374"
+    },
+    {
+     "address": "Lutmastraat 186B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000786375"
+    },
+    {
+     "address": "Lutmastraat 186C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000786376"
+    },
+    {
+     "address": "Van Woustraat 180",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000939125"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134909",
+   "addresses": [
+    "Lutmastraat 184D",
+    "Lutmastraat 184B",
+    "Lutmastraat 184C",
+    "Lutmastraat 184A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 184D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000786371"
+    },
+    {
+     "address": "Lutmastraat 184B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786372"
+    },
+    {
+     "address": "Lutmastraat 184C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786373"
+    },
+    {
+     "address": "Lutmastraat 184A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786347"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120138,
+     "lngLat": [
+      4.9026833,
+      52.3515832
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1155120138,
+     "lngLat": [
+      4.9026833,
+      52.3515832
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154606",
+   "addresses": [
+    "Lutmastraat 182A",
+    "Lutmastraat 182D",
+    "Lutmastraat 182C",
+    "Lutmastraat 182B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 182A",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000786343"
+    },
+    {
+     "address": "Lutmastraat 182D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786346"
+    },
+    {
+     "address": "Lutmastraat 182C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786345"
+    },
+    {
+     "address": "Lutmastraat 182B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000786344"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120138,
+     "lngLat": [
+      4.9026833,
+      52.3515832
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1155120138,
+     "lngLat": [
+      4.9026833,
+      52.3515832
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012146295",
+   "addresses": [
+    "Lutmastraat 180A",
+    "Lutmastraat 180B",
+    "Lutmastraat 180C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000834429"
+    },
+    {
+     "address": "Lutmastraat 180A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000784383"
+    },
+    {
+     "address": "Lutmastraat 180B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000786315"
+    },
+    {
+     "address": "Lutmastraat 180C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000786342"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

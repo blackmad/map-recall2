@@ -1,0 +1,837 @@
+{
+ "street": "Lutmastraat",
+ "seed": "0363100012109755",
+ "members": [
+  "0363100012109755",
+  "0363100012162308",
+  "0363100012166566",
+  "0363100012236174",
+  "0363100012160330",
+  "0363100012158322",
+  "0363100012163187",
+  "0363100012166974",
+  "0363100012157912",
+  "0363100012161101",
+  "0363100012153330",
+  "0363100012156818",
+  "0363100012158784",
+  "0363100012236362",
+  "0363100012157882",
+  "0363100012153159"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012166245 19.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012153159 (face continues: 162781 165146 162442 157412 159439)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062091",
+   "reason": "frontage 66.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 54.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012066262",
+   "reason": "frontage 39.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012068599",
+   "reason": "frontage 74.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 55.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012070633",
+   "reason": "frontage 59.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012070819",
+   "reason": "frontage 56.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "frontage 89.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 33.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 35.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 44.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 41.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 55.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012081063",
+   "reason": "frontage 38.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012081652",
+   "reason": "frontage 41.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012082545",
+   "reason": "frontage 67.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "sightline to Lutmastraat crosses 0363100012138711"
+  },
+  {
+   "pandId": "0363100012087084",
+   "reason": "sightline to Lutmastraat crosses 0363100012167009"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 35.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012090335",
+   "reason": "frontage 35.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012091423",
+   "reason": "frontage 76.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012091889",
+   "reason": "frontage 38.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012091997",
+   "reason": "frontage 39.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012092881",
+   "reason": "frontage 72.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012095096",
+   "reason": "frontage 72.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "frontage 34.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012096056",
+   "reason": "frontage 75.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012096704",
+   "reason": "frontage 56.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 37.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "sightline to Lutmastraat crosses 0363100012120960"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 34.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012105798",
+   "reason": "frontage 101.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012109161",
+   "reason": "frontage 70.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012110691",
+   "reason": "frontage 59.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012111180",
+   "reason": "frontage 72.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "sightline to Lutmastraat crosses 0363100012149545"
+  },
+  {
+   "pandId": "0363100012112864",
+   "reason": "frontage 73.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012114994",
+   "reason": "frontage 73.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012115172",
+   "reason": "frontage 37.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012117250",
+   "reason": "sightline to Lutmastraat crosses 0363100012166974"
+  },
+  {
+   "pandId": "0363100012117427",
+   "reason": "sightline to Lutmastraat crosses 0363100012098169"
+  },
+  {
+   "pandId": "0363100012118057",
+   "reason": "frontage 68.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012118298",
+   "reason": "frontage 56.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "sightline to Lutmastraat crosses 0363100012120961"
+  },
+  {
+   "pandId": "0363100012122624",
+   "reason": "frontage 36.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012122833",
+   "reason": "frontage 33.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012127135",
+   "reason": "frontage 38.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012130160",
+   "reason": "frontage 34.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "sightline to Lutmastraat crosses 0363100012093982"
+  },
+  {
+   "pandId": "0363100012132033",
+   "reason": "frontage 71.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 55.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012133372",
+   "reason": "frontage 31.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "frontage 38.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 55.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "sightline to Lutmastraat crosses 0363100012111502"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 33.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "sightline to Lutmastraat crosses 0363100012120960"
+  },
+  {
+   "pandId": "0363100012142159",
+   "reason": "frontage 35.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "frontage 58.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 34.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012143952",
+   "reason": "sightline to Lutmastraat crosses 0363100012098169"
+  },
+  {
+   "pandId": "0363100012145583",
+   "reason": "sightline to Lutmastraat crosses 0363100012098169"
+  },
+  {
+   "pandId": "0363100012146073",
+   "reason": "frontage 41.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012147597",
+   "reason": "frontage 83.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "frontage 96.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "frontage 73.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "sightline to Lutmastraat crosses 0363100012164284"
+  },
+  {
+   "pandId": "0363100012154128",
+   "reason": "frontage 69.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012155412",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "frontage 54.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 45.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "frontage 100.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "frontage 54.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 40.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 30.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158551",
+   "reason": "frontage 69.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "sightline to Lutmastraat crosses 0363100012166245"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "frontage 72.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012158927",
+   "reason": "frontage 69.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012159472",
+   "reason": "frontage 69.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "frontage 34.4 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "frontage 71.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 34.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 39.6 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 30.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 44.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "sightline to Lutmastraat crosses 0363100012158745"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "frontage 75.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 35.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "sightline to Lutmastraat crosses 0363100012151490"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "frontage 71.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 49.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "frontage 78.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012166439",
+   "reason": "frontage 69.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "sightline to Lutmastraat crosses 0363100012153847"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "sightline to Lutmastraat crosses 0363100012166245"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "frontage 38.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "frontage 30.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "sightline to Lutmastraat crosses 0363100012190087"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "sightline to Lutmastraat crosses 0363100012111045"
+  },
+  {
+   "pandId": "0363100012197052",
+   "reason": "sightline to Lutmastraat crosses 0363100012075500"
+  },
+  {
+   "pandId": "0363100012197053",
+   "reason": "sightline to Lutmastraat crosses 0363100012147779"
+  },
+  {
+   "pandId": "0363100012197054",
+   "reason": "sightline to Lutmastraat crosses 0363100012075500"
+  },
+  {
+   "pandId": "0363100012197055",
+   "reason": "sightline to Lutmastraat crosses 0363100012098169"
+  },
+  {
+   "pandId": "0363100012197366",
+   "reason": "frontage 48.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "sightline to Lutmastraat crosses 0363100012190087"
+  },
+  {
+   "pandId": "0363100012206501",
+   "reason": "frontage 32.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206502",
+   "reason": "frontage 33.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206503",
+   "reason": "frontage 31.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206504",
+   "reason": "frontage 31.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206505",
+   "reason": "frontage 34.3 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206506",
+   "reason": "frontage 34.7 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206508",
+   "reason": "sightline to Lutmastraat crosses 0363100012087084"
+  },
+  {
+   "pandId": "0363100012206509",
+   "reason": "sightline to Lutmastraat crosses 0363100012087084"
+  },
+  {
+   "pandId": "0363100012206603",
+   "reason": "frontage 30.2 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012206604",
+   "reason": "sightline to Lutmastraat crosses 0363100012087084"
+  },
+  {
+   "pandId": "0363100012206605",
+   "reason": "sightline to Lutmastraat crosses 0363100012075500"
+  },
+  {
+   "pandId": "0363100012206606",
+   "reason": "sightline to Lutmastraat crosses 0363100012075500"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "frontage 32.5 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012233667",
+   "reason": "frontage 52.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "frontage 48.8 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012235919",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012236090",
+   "reason": "no frontage on Lutmastraat: No footprint edge faces Lutmastraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "sightline to Lutmastraat crosses 0363100012162308"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "frontage 53.0 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 49.1 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "sightline to Lutmastraat crosses 0363100012166245"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "frontage 97.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "frontage 50.9 m from Lutmastraat"
+  },
+  {
+   "pandId": "0363100100092325",
+   "reason": "sightline to Lutmastraat crosses 0363100012162308"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075500",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147779",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157204",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157343",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158241",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164705",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167009",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236406",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012109755",
+   "alongM": 0,
+   "widthM": 4.92,
+   "eavesM": 7.08,
+   "roofMaxM": 10.41,
+   "storeys3dbag": 3,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162308",
+   "alongM": 4.92,
+   "widthM": 4.92,
+   "eavesM": 7.08,
+   "roofMaxM": 10.39,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166566",
+   "alongM": 9.66,
+   "widthM": 4.8,
+   "eavesM": 4.03,
+   "roofMaxM": 7,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236174",
+   "alongM": 14.46,
+   "widthM": 4.8,
+   "eavesM": 3.88,
+   "roofMaxM": 6.96,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160330",
+   "alongM": 19.26,
+   "widthM": 4.8,
+   "eavesM": 3.93,
+   "roofMaxM": 7.01,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158322",
+   "alongM": 24.06,
+   "widthM": 4.8,
+   "eavesM": 3.89,
+   "roofMaxM": 6.99,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163187",
+   "alongM": 28.86,
+   "widthM": 4.8,
+   "eavesM": 4,
+   "roofMaxM": 7.06,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166974",
+   "alongM": 33.66,
+   "widthM": 4.8,
+   "eavesM": 4.04,
+   "roofMaxM": 7.09,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157912",
+   "alongM": 38.46,
+   "widthM": 4.8,
+   "eavesM": 4.06,
+   "roofMaxM": 7.12,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161101",
+   "alongM": 43.26,
+   "widthM": 4.8,
+   "eavesM": 4.13,
+   "roofMaxM": 7.22,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153330",
+   "alongM": 48.06,
+   "widthM": 4.8,
+   "eavesM": 4.35,
+   "roofMaxM": 7.44,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156818",
+   "alongM": 52.86,
+   "widthM": 4.8,
+   "eavesM": 4.37,
+   "roofMaxM": 7.41,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158784",
+   "alongM": 57.59,
+   "widthM": 4.91,
+   "eavesM": 7.33,
+   "roofMaxM": 10.71,
+   "storeys3dbag": 3,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236362",
+   "alongM": 62.52,
+   "widthM": 4.91,
+   "eavesM": 7.35,
+   "roofMaxM": 10.68,
+   "storeys3dbag": 3,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157882",
+   "alongM": 67.23,
+   "widthM": 4.8,
+   "eavesM": 4.17,
+   "roofMaxM": 7.16,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153159",
+   "alongM": 72.03,
+   "widthM": 4.8,
+   "eavesM": 4.27,
+   "roofMaxM": 7.26,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  }
+ ]
+}

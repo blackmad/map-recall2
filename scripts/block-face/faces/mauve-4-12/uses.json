@@ -1,0 +1,102 @@
+{
+ "street": "Mauvestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095424",
+   "addresses": [
+    "Mauvestraat 8",
+    "Mauvestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000739250"
+    },
+    {
+     "address": "Mauvestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000739247"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090280",
+   "addresses": [
+    "Mauvestraat 6",
+    "Mauvestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 6",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000739238"
+    },
+    {
+     "address": "Mauvestraat 10",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000739249"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120126,
+     "lngLat": [
+      4.9023314,
+      52.3512738
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1155120126,
+     "lngLat": [
+      4.9023314,
+      52.3512738
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012064201",
+   "addresses": [
+    "Mauvestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauvestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000739234"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

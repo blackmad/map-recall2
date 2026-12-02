@@ -1,0 +1,197 @@
+{
+ "street": "Mesdagstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012125895",
+   "addresses": [
+    "Mesdagstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000742771"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097736",
+   "addresses": [
+    "Mesdagstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000742767"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092095",
+   "addresses": [
+    "Mesdagstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000742761"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122933",
+   "addresses": [
+    "Mesdagstraat 54",
+    "Mesdagstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000742749"
+    },
+    {
+     "address": "Mesdagstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000742755"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138475",
+   "addresses": [
+    "Mesdagstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000742745"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061957",
+   "addresses": [
+    "Mesdagstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000742739"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140218",
+   "addresses": [
+    "Mesdagstraat 46",
+    "Mesdagstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000742726"
+    },
+    {
+     "address": "Mesdagstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000742732"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095271",
+   "addresses": [
+    "Mesdagstraat 42",
+    "Mesdagstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000742712"
+    },
+    {
+     "address": "Mesdagstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000742720"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116065",
+   "addresses": [
+    "Mesdagstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000742704"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078844",
+   "addresses": [
+    "Mesdagstraat 36",
+    "Mesdagstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mesdagstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000742692"
+    },
+    {
+     "address": "Mesdagstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000742696"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

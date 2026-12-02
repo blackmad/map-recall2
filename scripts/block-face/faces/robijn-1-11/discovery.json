@@ -1,0 +1,743 @@
+{
+ "street": "Robijnstraat",
+ "seed": "0363100012134264",
+ "members": [
+  "0363100012134264",
+  "0363100012161060",
+  "0363100012166858",
+  "0363100012153847",
+  "0363100012164284",
+  "0363100012165199"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012570405 6.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012165199 (face continues: 151490 111045)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067418",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012070633",
+   "reason": "frontage 60.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "sightline to Robijnstraat crosses 0363100012152948"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 54.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012075500",
+   "reason": "frontage 85.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "sightline to Robijnstraat crosses 0363100012138711"
+  },
+  {
+   "pandId": "0363100012087084",
+   "reason": "frontage 87.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012091889",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012096704",
+   "reason": "frontage 86.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012098169",
+   "reason": "frontage 70.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012109755",
+   "reason": "frontage 63.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012117250",
+   "reason": "frontage 95.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012117427",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012122833",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012130160",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012133372",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012062438",
+   "reason": "frontage 63.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "frontage 72.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012069214",
+   "reason": "frontage 77.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012071131",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012079012",
+   "reason": "frontage 70.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 57.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012091671",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012097590",
+   "reason": "frontage 68.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 62.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012106060",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "frontage 76.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 83.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012112523",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 56.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "frontage 79.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 90.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 64.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012126746",
+   "reason": "frontage 74.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 90.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "frontage 79.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 50.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 55.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "frontage 38.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 60.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012143952",
+   "reason": "frontage 72.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012145583",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012147779",
+   "reason": "frontage 91.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012154128",
+   "reason": "frontage 65.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012155412",
+   "reason": "frontage 103.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "frontage 41.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 61.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "frontage 39.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "frontage 60.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 61.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158322",
+   "reason": "frontage 86.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 61.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158551",
+   "reason": "frontage 81.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "frontage 39.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158927",
+   "reason": "frontage 60.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012159472",
+   "reason": "frontage 75.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012135687",
+   "reason": "frontage 83.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 42.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 69.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 60.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 54.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 83.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012148170",
+   "reason": "frontage 76.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012148855",
+   "reason": "frontage 71.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012148987",
+   "reason": "frontage 84.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012150867",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012152597",
+   "reason": "frontage 30.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012154190",
+   "reason": "frontage 45.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "frontage 63.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 33.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "frontage 42.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 37.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012158918",
+   "reason": "frontage 52.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "frontage 40.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012160330",
+   "reason": "frontage 82.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012160898",
+   "reason": "frontage 63.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 38.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 38.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "frontage 43.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 37.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162308",
+   "reason": "frontage 68.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 39.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "frontage 39.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "sightline to Robijnstraat crosses 0363100012152948"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 61.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "sightline to Robijnstraat crosses 0363100012167249"
+  },
+  {
+   "pandId": "0363100012163187",
+   "reason": "frontage 91.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 61.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "sightline to Robijnstraat crosses 0363100012152948"
+  },
+  {
+   "pandId": "0363100012166245",
+   "reason": "frontage 41.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012166360",
+   "reason": "frontage 71.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012166361",
+   "reason": "frontage 65.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012166439",
+   "reason": "frontage 70.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012166566",
+   "reason": "frontage 72.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "frontage 42.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 38.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "sightline to Robijnstraat crosses 0363100012151490"
+  },
+  {
+   "pandId": "0363100012190087",
+   "reason": "frontage 32.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "sightline to Robijnstraat crosses 0363100012111045"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "sightline to Robijnstraat crosses 0363100012111045"
+  },
+  {
+   "pandId": "0363100012197054",
+   "reason": "frontage 91.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012197055",
+   "reason": "frontage 86.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012197366",
+   "reason": "frontage 96.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "sightline to Robijnstraat crosses 0363100012134264"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "sightline to Robijnstraat crosses 0363100012151490"
+  },
+  {
+   "pandId": "0363100012206604",
+   "reason": "frontage 91.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "frontage 68.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "sightline to Robijnstraat crosses 0363100012163105"
+  },
+  {
+   "pandId": "0363100012164410",
+   "reason": "frontage 41.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012164463",
+   "reason": "frontage 35.6 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012165883",
+   "reason": "sightline to Robijnstraat crosses 0363100012153426"
+  },
+  {
+   "pandId": "0363100012166930",
+   "reason": "frontage 57.1 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012190798",
+   "reason": "frontage 56.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012195361",
+   "reason": "frontage 46.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012202213",
+   "reason": "frontage 61.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012204402",
+   "reason": "frontage 93.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012206605",
+   "reason": "frontage 93.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "sightline to Robijnstraat crosses 0363100012161060"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "sightline to Robijnstraat crosses 0363100012165199"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "frontage 42.5 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012235919",
+   "reason": "frontage 37.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012236090",
+   "reason": "sightline to Robijnstraat crosses 0363100012235910"
+  },
+  {
+   "pandId": "0363100012236174",
+   "reason": "frontage 77.4 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "frontage 62.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "sightline to Robijnstraat crosses 0363100012235910"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 37.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "frontage 39.7 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "frontage 53.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "frontage 128.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100100092325",
+   "reason": "frontage 66.9 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012208656",
+   "reason": "no frontage on Robijnstraat: No footprint edge faces Robijnstraat"
+  },
+  {
+   "pandId": "0363100012211889",
+   "reason": "frontage 51.8 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012220912",
+   "reason": "frontage 97.3 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012230253",
+   "reason": "frontage 67.2 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012233555",
+   "reason": "frontage 85.0 m from Robijnstraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012134264",
+   "alongM": 0,
+   "widthM": 4.94,
+   "eavesM": 3.57,
+   "roofMaxM": 6.93,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161060",
+   "alongM": 4.87,
+   "widthM": 4.8,
+   "eavesM": 5.6,
+   "roofMaxM": 6.86,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166858",
+   "alongM": 9.67,
+   "widthM": 4.8,
+   "eavesM": 5.59,
+   "roofMaxM": 6.87,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153847",
+   "alongM": 14.47,
+   "widthM": 4.8,
+   "eavesM": 3.55,
+   "roofMaxM": 6.84,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164284",
+   "alongM": 19.27,
+   "widthM": 4.8,
+   "eavesM": 3.59,
+   "roofMaxM": 6.93,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165199",
+   "alongM": 24.14,
+   "widthM": 4.94,
+   "eavesM": 3.62,
+   "roofMaxM": 6.9,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "street": "Penseelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150755",
+   "addresses": [
+    "Penseelstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Penseelstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000772855"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154784",
+   "addresses": [
+    "Penseelstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Penseelstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000772859"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171272589,
+     "lngLat": [
+      4.9009776,
+      52.3491047
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "way",
+     "id": 1171272589,
+     "lngLat": [
+      4.9009776,
+      52.3491047
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012077305",
+   "addresses": [
+    "Penseelstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Penseelstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000772863"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12855438383,
+     "lngLat": [
+      4.9010435,
+      52.348988
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  }
+ ]
+}

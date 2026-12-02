@@ -1,0 +1,131 @@
+{
+ "street": "Hobbemakade",
+ "seed": "0363100012082864",
+ "members": [
+  "0363100012084325",
+  "0363100012082864"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012082864 (face continues: 098496 113133 142316 071575 112080)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063378",
+   "reason": "frontage 57.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012079377",
+   "reason": "frontage 53.8 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012082508",
+   "reason": "sightline to Hobbemakade crosses 0363100012143077"
+  },
+  {
+   "pandId": "0363100012090704",
+   "reason": "frontage 32.6 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012101758",
+   "reason": "frontage 96.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012117648",
+   "reason": "frontage 51.8 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012118012",
+   "reason": "frontage 43.3 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "frontage 79.5 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012130198",
+   "reason": "frontage 60.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012134720",
+   "reason": "frontage 85.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012087605",
+   "reason": "frontage 75.9 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012104087",
+   "reason": "frontage 39.4 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "frontage 77.8 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012119956",
+   "reason": "frontage 64.6 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012120252",
+   "reason": "frontage 35.1 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012127908",
+   "reason": "frontage 88.6 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012129603",
+   "reason": "frontage 38.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "frontage 72.8 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012137815",
+   "reason": "frontage 75.2 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012146435",
+   "reason": "frontage 45.7 m from Hobbemakade"
+  },
+  {
+   "pandId": "0363100012109511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143077",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012084325",
+   "alongM": -6.76,
+   "widthM": 7.12,
+   "eavesM": 16.76,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012082864",
+   "alongM": 0,
+   "widthM": 6.41,
+   "eavesM": 16.31,
+   "roofMaxM": 16.32,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

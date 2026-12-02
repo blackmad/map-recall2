@@ -1,0 +1,366 @@
+{
+ "street": "Penseelstraat",
+ "seed": "0363100012150755",
+ "members": [
+  "0363100012150755",
+  "0363100012154784",
+  "0363100012077305"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012150755 (face continues: 096090)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012077305 (face continues: 099880)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063079",
+   "reason": "frontage 54.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012064702",
+   "reason": "frontage 100.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012066366",
+   "reason": "frontage 111.8 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012071443",
+   "reason": "frontage 76.0 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012071908",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012074646",
+   "reason": "frontage 74.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012080543",
+   "reason": "frontage 45.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012080724",
+   "reason": "frontage 51.9 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012081429",
+   "reason": "sightline to Penseelstraat crosses 0363100012096536"
+  },
+  {
+   "pandId": "0363100012081805",
+   "reason": "frontage 84.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "frontage 49.8 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 61.7 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012089011",
+   "reason": "sightline to Penseelstraat crosses 0363100012096090"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 64.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012090717",
+   "reason": "frontage 80.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012091588",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012092741",
+   "reason": "frontage 60.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012092748",
+   "reason": "frontage 108.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012093294",
+   "reason": "frontage 91.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012093855",
+   "reason": "frontage 103.8 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012093945",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012095971",
+   "reason": "frontage 78.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012096531",
+   "reason": "frontage 68.9 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012096536",
+   "reason": "sightline to Penseelstraat crosses 0363100012099880"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 61.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 48.8 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012101824",
+   "reason": "frontage 69.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012102615",
+   "reason": "frontage 67.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012104489",
+   "reason": "frontage 52.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012106110",
+   "reason": "frontage 51.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012113494",
+   "reason": "frontage 39.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012113557",
+   "reason": "frontage 65.4 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012113853",
+   "reason": "frontage 104.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012120207",
+   "reason": "frontage 102.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012121510",
+   "reason": "frontage 92.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012128287",
+   "reason": "frontage 83.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012129655",
+   "reason": "frontage 67.1 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012131962",
+   "reason": "frontage 77.4 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012132105",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012135111",
+   "reason": "frontage 39.8 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012135352",
+   "reason": "frontage 90.9 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012135652",
+   "reason": "frontage 55.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012136007",
+   "reason": "frontage 63.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012138964",
+   "reason": "frontage 93.4 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 63.9 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012143607",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012144583",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012145598",
+   "reason": "frontage 70.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012146458",
+   "reason": "sightline to Penseelstraat crosses 0363100012096090"
+  },
+  {
+   "pandId": "0363100012148282",
+   "reason": "frontage 57.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194547",
+   "reason": "frontage 40.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194548",
+   "reason": "frontage 39.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194549",
+   "reason": "frontage 38.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194550",
+   "reason": "frontage 38.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194551",
+   "reason": "frontage 69.4 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194552",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194553",
+   "reason": "frontage 63.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194651",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194652",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "frontage 94.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "frontage 94.3 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194661",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194662",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194663",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194664",
+   "reason": "frontage 45.5 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194665",
+   "reason": "frontage 46.7 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194666",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194667",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194668",
+   "reason": "no frontage on Penseelstraat: No footprint edge faces Penseelstraat"
+  },
+  {
+   "pandId": "0363100012194669",
+   "reason": "frontage 61.2 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 79.6 m from Penseelstraat"
+  },
+  {
+   "pandId": "0363100012127997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128933",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148358",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012150755",
+   "alongM": 0,
+   "widthM": 3.17,
+   "eavesM": 11.39,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154784",
+   "alongM": 11.03,
+   "widthM": 6.71,
+   "eavesM": 11.41,
+   "roofMaxM": 15.81,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012077305",
+   "alongM": 22.8,
+   "widthM": 3.28,
+   "eavesM": 11.36,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

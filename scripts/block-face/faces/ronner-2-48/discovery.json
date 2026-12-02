@@ -1,0 +1,724 @@
+{
+ "street": "Henriëtte Ronnerstraat",
+ "seed": "0363100012090265",
+ "members": [
+  "0363100012068069",
+  "0363100012084696",
+  "0363100012140973",
+  "0363100012142626",
+  "0363100012090265"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012068069 (face continues: 141704)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012090265 (face continues: 124691)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062041",
+   "reason": "frontage 36.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012065125",
+   "reason": "frontage 97.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012065496",
+   "reason": "frontage 97.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012067087",
+   "reason": "frontage 85.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012067109",
+   "reason": "frontage 80.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012067432",
+   "reason": "frontage 71.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012070281",
+   "reason": "frontage 66.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012072525",
+   "reason": "frontage 72.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012072869",
+   "reason": "frontage 69.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012075029",
+   "reason": "frontage 72.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012077953",
+   "reason": "frontage 63.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012078929",
+   "reason": "frontage 83.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "frontage 45.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012080019",
+   "reason": "frontage 91.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012081805",
+   "reason": "frontage 36.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012082317",
+   "reason": "frontage 96.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012082875",
+   "reason": "frontage 62.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012070261"
+  },
+  {
+   "pandId": "0363100012084096",
+   "reason": "frontage 83.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012141704"
+  },
+  {
+   "pandId": "0363100012085163",
+   "reason": "frontage 66.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "frontage 103.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 40.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012094389",
+   "reason": "frontage 36.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012094842",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012143507"
+  },
+  {
+   "pandId": "0363100012096072",
+   "reason": "frontage 46.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 57.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012098119",
+   "reason": "frontage 38.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 53.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 69.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012076003",
+   "reason": "frontage 80.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "frontage 81.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012085547",
+   "reason": "frontage 78.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 63.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012093262",
+   "reason": "frontage 58.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012094248",
+   "reason": "frontage 65.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012098746",
+   "reason": "frontage 69.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 58.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012108291",
+   "reason": "frontage 37.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012109756",
+   "reason": "frontage 69.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012110143",
+   "reason": "frontage 79.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012110847",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012124691"
+  },
+  {
+   "pandId": "0363100012112738",
+   "reason": "frontage 63.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012113883",
+   "reason": "frontage 91.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012115826",
+   "reason": "frontage 102.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012117924",
+   "reason": "frontage 100.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012123546",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012123832",
+   "reason": "frontage 65.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012126661",
+   "reason": "frontage 69.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012127281",
+   "reason": "frontage 75.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012128287",
+   "reason": "frontage 41.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012129935",
+   "reason": "frontage 36.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012131962",
+   "reason": "frontage 44.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012132188",
+   "reason": "frontage 99.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012133212",
+   "reason": "frontage 90.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012137574",
+   "reason": "frontage 44.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012137859",
+   "reason": "frontage 39.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012138964",
+   "reason": "frontage 36.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012139866",
+   "reason": "frontage 36.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012140507",
+   "reason": "frontage 102.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012140896",
+   "reason": "frontage 56.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012143507",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012144789"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 50.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 46.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 45.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012110678",
+   "reason": "frontage 87.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012111393",
+   "reason": "frontage 80.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 47.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "frontage 33.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "frontage 53.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "frontage 55.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012127292",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "frontage 93.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "frontage 46.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012136508",
+   "reason": "frontage 96.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 99.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "frontage 48.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012144376",
+   "reason": "frontage 73.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012146578",
+   "reason": "frontage 40.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012149049",
+   "reason": "frontage 66.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012150156",
+   "reason": "frontage 91.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012150791",
+   "reason": "frontage 30.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012151609",
+   "reason": "frontage 69.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012151758",
+   "reason": "frontage 67.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012084696"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012140973"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012084696"
+  },
+  {
+   "pandId": "0363100012194554",
+   "reason": "frontage 36.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194555",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012090265"
+  },
+  {
+   "pandId": "0363100012194556",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012142626"
+  },
+  {
+   "pandId": "0363100012194557",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012142626"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012142626"
+  },
+  {
+   "pandId": "0363100012194651",
+   "reason": "frontage 73.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194652",
+   "reason": "frontage 72.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194653",
+   "reason": "frontage 72.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194654",
+   "reason": "frontage 70.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 50.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 48.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194657",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194658",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "frontage 83.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "frontage 82.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194662",
+   "reason": "frontage 92.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012194663",
+   "reason": "frontage 93.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 37.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 30.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 52.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200510",
+   "reason": "frontage 91.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200511",
+   "reason": "frontage 93.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200512",
+   "reason": "frontage 92.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200513",
+   "reason": "frontage 92.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200515",
+   "reason": "frontage 98.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200598",
+   "reason": "frontage 96.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200599",
+   "reason": "frontage 93.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200600",
+   "reason": "frontage 91.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200601",
+   "reason": "frontage 85.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012200602",
+   "reason": "frontage 98.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "frontage 45.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "frontage 51.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "frontage 42.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "frontage 81.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "frontage 82.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230062",
+   "reason": "frontage 88.9 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230063",
+   "reason": "frontage 90.1 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230066",
+   "reason": "frontage 74.8 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230067",
+   "reason": "frontage 76.0 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230070",
+   "reason": "frontage 61.3 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230071",
+   "reason": "frontage 62.4 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "frontage 43.7 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012097579"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "sightline to Henriëtte Ronnerstraat crosses 0363100012096233"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "frontage 94.6 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "frontage 46.5 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230085",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230086",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "no frontage on Henriëtte Ronnerstraat: No footprint edge faces Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "frontage 83.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 92.2 m from Henriëtte Ronnerstraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074602",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012068069",
+   "alongM": -45.56,
+   "widthM": 5.91,
+   "eavesM": 9.84,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 4,
+   "builtYear": 1930,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012084696",
+   "alongM": -39.02,
+   "widthM": 6.48,
+   "eavesM": 11.32,
+   "roofMaxM": 14.18,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140973",
+   "alongM": -27.25,
+   "widthM": 13.62,
+   "eavesM": 9.83,
+   "roofMaxM": 16.2,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142626",
+   "alongM": -13.63,
+   "widthM": 13.62,
+   "eavesM": 9.71,
+   "roofMaxM": 12.68,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090265",
+   "alongM": 0,
+   "widthM": 13.64,
+   "eavesM": 9.62,
+   "roofMaxM": 18.58,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

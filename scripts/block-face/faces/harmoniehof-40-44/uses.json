@@ -1,0 +1,68 @@
+{
+ "street": "Harmoniehof",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012141667",
+   "addresses": [
+    "Harmoniehof 42",
+    "Harmoniehof 43",
+    "Harmoniehof 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 42-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000658815"
+    },
+    {
+     "address": "Harmoniehof 43",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000658817"
+    },
+    {
+     "address": "Harmoniehof 44-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000658818"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120055",
+   "addresses": [
+    "Harmoniehof 40",
+    "Harmoniehof 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Harmoniehof 40",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000658813"
+    },
+    {
+     "address": "Harmoniehof 41",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000658814"
+    },
+    {
+     "address": "Daniël de Langestraat 11",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000614965"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

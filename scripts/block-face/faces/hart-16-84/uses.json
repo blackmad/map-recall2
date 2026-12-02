@@ -1,0 +1,466 @@
+{
+ "street": "Roelof Hartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095170",
+   "addresses": [
+    "Roelof Hartstraat 80",
+    "Roelof Hartstraat 82",
+    "Roelof Hartstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hobbemakade 89",
+     "use": "winkelfunctie",
+     "areaM2": 384,
+     "bagId": "0363010000667831"
+    },
+    {
+     "address": "Roelof Hartstraat 80",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012156115"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4051951350,
+     "lngLat": [
+      4.885578,
+      52.3521245
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80",
+      "addr:postcode": "1071VM",
+      "addr:street": "Roelof Hartstraat",
+      "check_date": "2025-12-05",
+      "check_date:opening_hours": "2025-05-21",
+      "email": "info@friendsfoes.nl",
+      "name": "Friends & Foes Amsterdam",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:00",
+      "shop": "games",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.shopfriendsfoes.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105630232,
+     "lngLat": [
+      4.8858436,
+      52.3521113
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 13105637237,
+     "lngLat": [
+      4.8856647,
+      52.3521847
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012136861",
+   "addresses": [
+    "Roelof Hartstraat 72",
+    "Roelof Hartstraat 74",
+    "Roelof Hartstraat 76",
+    "Roelof Hartstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795090"
+    },
+    {
+     "address": "Roelof Hartstraat 74-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000795091"
+    },
+    {
+     "address": "Roelof Hartstraat 76-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000795094"
+    },
+    {
+     "address": "Roelof Hartstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000795097"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816542961,
+     "lngLat": [
+      4.8853814,
+      52.3521271
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74-H",
+      "addr:postcode": "1071VM",
+      "addr:street": "Roelof Hartstraat",
+      "amenity": "conference_centre",
+      "name": "Room of Ideas",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://roomofideas.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2816542965,
+     "lngLat": [
+      4.8854248,
+      52.3521184
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76-H",
+      "addr:postcode": "1071VM",
+      "addr:street": "Roelof Hartstraat",
+      "name": "Overmars Opticiens",
+      "opening_hours": "Tu-Fr 10:00-18:00; Sa 10:00-17:00",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.overmars-opticiens.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148377",
+   "addresses": [
+    "Roelof Hartstraat 64",
+    "Roelof Hartstraat 66",
+    "Roelof Hartstraat 68",
+    "Roelof Hartstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795082"
+    },
+    {
+     "address": "Roelof Hartstraat 66-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000795083"
+    },
+    {
+     "address": "Roelof Hartstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000795086"
+    },
+    {
+     "address": "Roelof Hartstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795089"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816542942,
+     "lngLat": [
+      4.8851898,
+      52.3521355
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "68-H",
+      "addr:postcode": "1071VM",
+      "addr:street": "Roelof Hartstraat",
+      "amenity": "cafe",
+      "diet:vegetarian": "yes",
+      "name": "De Bakkerswinkel",
+      "opening_hours": "Tu-Sa 08:00-17:00; Su 09:00-16:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.debakkerswinkel.nl/amsterdam-zuid"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012077153",
+   "addresses": [
+    "Roelof Hartstraat 56",
+    "Roelof Hartstraat 58",
+    "Roelof Hartstraat 60",
+    "Roelof Hartstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795074"
+    },
+    {
+     "address": "Roelof Hartstraat 58-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000795075"
+    },
+    {
+     "address": "Roelof Hartstraat 60-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000795078"
+    },
+    {
+     "address": "Roelof Hartstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795081"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816542907,
+     "lngLat": [
+      4.8848673,
+      52.352161
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1071VL",
+      "addr:street": "Roelof Hartstraat",
+      "name": "Imiho",
+      "phone": "+31 20 820 2304",
+      "shop": "interior_decoration",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://imiho.eu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2816542919,
+     "lngLat": [
+      4.8849258,
+      52.3521524
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1071VL",
+      "addr:street": "Roelof Hartstraat",
+      "name": "Sabor de Maria",
+      "opening_hours": "Mo-Fr 11:30-18:30; Sa 11:30-17:30",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113108",
+   "addresses": [
+    "Roelof Hartstraat 48",
+    "Roelof Hartstraat 50",
+    "Roelof Hartstraat 52",
+    "Roelof Hartstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795067"
+    },
+    {
+     "address": "Roelof Hartstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795073"
+    },
+    {
+     "address": "Roelof Hartstraat 52-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001014037"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816542175,
+     "lngLat": [
+      4.8846757,
+      52.352178
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52-H",
+      "addr:postcode": "1071VL",
+      "addr:street": "Roelof Hartstraat",
+      "computer:repair": "yes",
+      "computer:sales": "no",
+      "name": "WhatTheF",
+      "opening_hours": "We-Fr 11:00-18:00; Sa 11:00-17:00",
+      "phone": "+31 6 83521767",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://whatthef.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012076662",
+   "addresses": [
+    "Roelof Hartstraat 36",
+    "Roelof Hartstraat 38",
+    "Roelof Hartstraat 40",
+    "Roelof Hartstraat 42",
+    "Roelof Hartstraat 44",
+    "Roelof Hartstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roelof Hartstraat 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000795051"
+    },
+    {
+     "address": "Roelof Hartstraat 38-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000795055"
+    },
+    {
+     "address": "Roelof Hartstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000795060"
+    },
+    {
+     "address": "Roelof Hartstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000795066"
+    },
+    {
+     "address": "Roelof Hartstraat 42-H",
+     "use": "kantoorfunctie",
+     "areaM2": 330,
+     "bagId": "0363010001014035"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816541403,
+     "lngLat": [
+      4.8841182,
+      52.3522208
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36-H",
+      "addr:postcode": "1071VK",
+      "addr:street": "Roelof Hartstraat",
+      "name": "Karosa",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2816541438,
+     "lngLat": [
+      4.8842063,
+      52.352221
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38-H",
+      "addr:postcode": "1071VK",
+      "addr:street": "Roelof Hartstraat",
+      "check_date": "2024-01-23",
+      "name": "Tobacco Shop Atlantic",
+      "shop": "tobacco",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.facebook.com/pages/Tobacco-Shop-Atlantic/227356504123593"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

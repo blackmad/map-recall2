@@ -1,0 +1,136 @@
+{
+ "street": "Burgemeester Tellegenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107140",
+   "addresses": [
+    "Burgemeester Tellegenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 22",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000556387"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085323",
+   "addresses": [
+    "Burgemeester Tellegenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000599975"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122233",
+   "addresses": [
+    "Burgemeester Tellegenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000599978"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171283110,
+     "lngLat": [
+      4.8980554,
+      52.3506651
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    },
+    {
+     "type": "way",
+     "id": 1171283110,
+     "lngLat": [
+      4.8980554,
+      52.3506651
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128110",
+   "addresses": [
+    "Burgemeester Tellegenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000599982"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131125",
+   "addresses": [
+    "Burgemeester Tellegenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000599987"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115475",
+   "addresses": [
+    "Burgemeester Tellegenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burgemeester Tellegenstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000599991"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

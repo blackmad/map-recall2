@@ -1,0 +1,236 @@
+{
+ "street": "Thérèse Schwartzeplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111500",
+   "addresses": [
+    "Thérèse Schwartzeplein 15A",
+    "Thérèse Schwartzeplein 15B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzeplein 15A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000827015"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 15B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000827016"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091419",
+   "addresses": [
+    "Thérèse Schwartzeplein 17A",
+    "Thérèse Schwartzeplein 17B",
+    "Thérèse Schwartzeplein 17C",
+    "Thérèse Schwartzeplein 19A",
+    "Thérèse Schwartzeplein 19B",
+    "Thérèse Schwartzeplein 19C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzeplein 17A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827020"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 17B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000827021"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 17C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827022"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 19A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827026"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 19B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827027"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 19C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827028"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107934",
+   "addresses": [
+    "Thérèse Schwartzeplein 21A",
+    "Thérèse Schwartzeplein 21B",
+    "Thérèse Schwartzeplein 21C",
+    "Thérèse Schwartzeplein 23A",
+    "Thérèse Schwartzeplein 23B",
+    "Thérèse Schwartzeplein 23C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzeplein 21A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827032"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 21B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827033"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 21C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827034"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 23A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827038"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 23B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827039"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 23C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000827040"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063697",
+   "addresses": [
+    "Thérèse Schwartzeplein 25A",
+    "Thérèse Schwartzeplein 25C",
+    "Thérèse Schwartzeplein 25B",
+    "Thérèse Schwartzeplein 27C",
+    "Thérèse Schwartzeplein 27B",
+    "Thérèse Schwartzeplein 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzeplein 25A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827041"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 25C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827043"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 27C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827046"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 27B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827045"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 25B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827042"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 27A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827044"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111031",
+   "addresses": [
+    "Thérèse Schwartzeplein 29C",
+    "Thérèse Schwartzeplein 29B",
+    "Thérèse Schwartzeplein 29A",
+    "Thérèse Schwartzeplein 31B",
+    "Thérèse Schwartzeplein 31C",
+    "Thérèse Schwartzeplein 31A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Thérèse Schwartzeplein 29C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827049"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 31B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827051"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 31C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000827052"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 29B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827048"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 31A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827050"
+    },
+    {
+     "address": "Thérèse Schwartzeplein 29A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000827047"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

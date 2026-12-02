@@ -1,0 +1,119 @@
+{
+ "street": "Talmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150791",
+   "addresses": [
+    "Talmastraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000824757"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405501,
+     "lngLat": [
+      4.9013546,
+      52.3507931
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1157405501,
+     "lngLat": [
+      4.9013546,
+      52.3507931
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012094842",
+   "addresses": [
+    "Talmastraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000824748"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143507",
+   "addresses": [
+    "Talmastraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000824741"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405500,
+     "lngLat": [
+      4.9011242,
+      52.3507596
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "way",
+     "id": 1157405500,
+     "lngLat": [
+      4.9011242,
+      52.3507596
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  }
+ ]
+}

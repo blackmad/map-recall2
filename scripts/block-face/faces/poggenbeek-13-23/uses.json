@@ -1,0 +1,123 @@
+{
+ "street": "Poggenbeekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012073376",
+   "addresses": [
+    "Poggenbeekstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778832"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154663",
+   "addresses": [
+    "Poggenbeekstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778838"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098987",
+   "addresses": [
+    "Poggenbeekstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000778844"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100764",
+   "addresses": [
+    "Poggenbeekstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000778850"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149717",
+   "addresses": [
+    "Poggenbeekstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778856"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10875860391,
+     "lngLat": [
+      4.8975024,
+      52.3489389
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "40",
+      "noname": "yes",
+      "panoramax": "de3a15bc-98d8-4152-b575-111fd82131e6"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012112082",
+   "addresses": [
+    "Poggenbeekstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Poggenbeekstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000778862"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

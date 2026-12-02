@@ -1,0 +1,709 @@
+{
+ "street": "Diamantstraat",
+ "seed": "0363100012070633",
+ "members": [
+  "0363100012070633",
+  "0363100012158048",
+  "0363100012165576",
+  "0363100012157202",
+  "0363100012158137",
+  "0363100012163060",
+  "0363100012158467",
+  "0363100012236478"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012158927 14.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236478 (face continues: 092325)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066262",
+   "reason": "frontage 57.7 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 34.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012075500",
+   "reason": "sightline to Diamantstraat crosses 0363100012098169"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "frontage 81.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012081063",
+   "reason": "frontage 51.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012081652",
+   "reason": "frontage 70.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "frontage 71.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012087084",
+   "reason": "sightline to Diamantstraat crosses 0363100012117427"
+  },
+  {
+   "pandId": "0363100012091997",
+   "reason": "frontage 64.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "frontage 87.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012094395",
+   "reason": "frontage 107.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "sightline to Diamantstraat crosses 0363100012120961"
+  },
+  {
+   "pandId": "0363100012096704",
+   "reason": "frontage 32.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "frontage 59.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012111045",
+   "reason": "sightline to Diamantstraat crosses 0363100012167092"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "frontage 58.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012112864",
+   "reason": "frontage 99.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "frontage 43.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012115172",
+   "reason": "frontage 39.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012115502",
+   "reason": "frontage 35.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012117250",
+   "reason": "frontage 39.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012122624",
+   "reason": "frontage 32.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012127135",
+   "reason": "frontage 45.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012131061",
+   "reason": "frontage 112.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "frontage 37.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 64.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012142159",
+   "reason": "sightline to Diamantstraat crosses 0363100012090335"
+  },
+  {
+   "pandId": "0363100012147779",
+   "reason": "sightline to Diamantstraat crosses 0363100012075500"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "sightline to Diamantstraat crosses 0363100012120961"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "frontage 49.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "frontage 37.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "frontage 42.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012153159",
+   "reason": "frontage 79.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012153330",
+   "reason": "frontage 55.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012062438",
+   "reason": "frontage 117.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "frontage 66.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "frontage 37.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012154128",
+   "reason": "sightline to Diamantstraat crosses 0363100012158927"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "frontage 46.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012155412",
+   "reason": "frontage 48.7 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012156509",
+   "reason": "frontage 80.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012156818",
+   "reason": "frontage 59.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157204",
+   "reason": "frontage 59.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157343",
+   "reason": "frontage 83.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157484",
+   "reason": "frontage 40.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157882",
+   "reason": "frontage 74.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012157912",
+   "reason": "frontage 45.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012158241",
+   "reason": "frontage 49.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012158322",
+   "reason": "frontage 31.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012158551",
+   "reason": "sightline to Diamantstraat crosses 0363100012154128"
+  },
+  {
+   "pandId": "0363100012158784",
+   "reason": "frontage 64.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "frontage 50.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012159472",
+   "reason": "sightline to Diamantstraat crosses 0363100012154128"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "frontage 71.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012159976",
+   "reason": "frontage 85.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012160330",
+   "reason": "sightline to Diamantstraat crosses 0363100012109755"
+  },
+  {
+   "pandId": "0363100012160898",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012161036",
+   "reason": "frontage 64.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "frontage 37.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012161101",
+   "reason": "frontage 50.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "frontage 55.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012162308",
+   "reason": "sightline to Diamantstraat crosses 0363100012109755"
+  },
+  {
+   "pandId": "0363100012162361",
+   "reason": "frontage 90.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "frontage 34.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012162781",
+   "reason": "frontage 83.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012162800",
+   "reason": "frontage 54.7 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "frontage 78.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012163187",
+   "reason": "frontage 35.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012163933",
+   "reason": "frontage 78.7 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "frontage 37.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012164520",
+   "reason": "frontage 69.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012165146",
+   "reason": "frontage 88.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "frontage 37.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "frontage 60.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012166360",
+   "reason": "frontage 76.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012166361",
+   "reason": "frontage 68.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012166439",
+   "reason": "sightline to Diamantstraat crosses 0363100012154128"
+  },
+  {
+   "pandId": "0363100012166566",
+   "reason": "sightline to Diamantstraat crosses 0363100012109755"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "frontage 37.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012166974",
+   "reason": "frontage 40.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012167009",
+   "reason": "frontage 45.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "frontage 61.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 93.7 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "sightline to Diamantstraat crosses 0363100012162216"
+  },
+  {
+   "pandId": "0363100012190087",
+   "reason": "sightline to Diamantstraat crosses 0363100012166245"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "sightline to Diamantstraat crosses 0363100012236601"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "frontage 31.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012197052",
+   "reason": "sightline to Diamantstraat crosses 0363100012145583"
+  },
+  {
+   "pandId": "0363100012197053",
+   "reason": "sightline to Diamantstraat crosses 0363100012145583"
+  },
+  {
+   "pandId": "0363100012197054",
+   "reason": "sightline to Diamantstraat crosses 0363100012145583"
+  },
+  {
+   "pandId": "0363100012197055",
+   "reason": "sightline to Diamantstraat crosses 0363100012143952"
+  },
+  {
+   "pandId": "0363100012197366",
+   "reason": "frontage 41.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "sightline to Diamantstraat crosses 0363100012143221"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "sightline to Diamantstraat crosses 0363100012158745"
+  },
+  {
+   "pandId": "0363100012206501",
+   "reason": "frontage 62.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206502",
+   "reason": "frontage 65.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206503",
+   "reason": "frontage 50.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206504",
+   "reason": "frontage 53.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206508",
+   "reason": "sightline to Diamantstraat crosses 0363100012117427"
+  },
+  {
+   "pandId": "0363100012206509",
+   "reason": "frontage 37.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206603",
+   "reason": "frontage 40.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012206604",
+   "reason": "sightline to Diamantstraat crosses 0363100012117427"
+  },
+  {
+   "pandId": "0363100012206605",
+   "reason": "sightline to Diamantstraat crosses 0363100012117427"
+  },
+  {
+   "pandId": "0363100012206606",
+   "reason": "sightline to Diamantstraat crosses 0363100012117427"
+  },
+  {
+   "pandId": "0363100012218280",
+   "reason": "frontage 74.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "sightline to Diamantstraat crosses 0363100012156588"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "sightline to Diamantstraat crosses 0363100012161664"
+  },
+  {
+   "pandId": "0363100012233459",
+   "reason": "frontage 115.1 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012233667",
+   "reason": "frontage 85.9 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "frontage 60.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "frontage 38.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012236090",
+   "reason": "sightline to Diamantstraat crosses 0363100012235919"
+  },
+  {
+   "pandId": "0363100012236174",
+   "reason": "sightline to Diamantstraat crosses 0363100012109755"
+  },
+  {
+   "pandId": "0363100012236362",
+   "reason": "frontage 69.4 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012236406",
+   "reason": "frontage 74.0 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "sightline to Diamantstraat crosses 0363100012235919"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "frontage 60.5 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "frontage 55.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "frontage 53.2 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012243680",
+   "reason": "frontage 70.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012243681",
+   "reason": "frontage 67.8 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012246190",
+   "reason": "no frontage on Diamantstraat: No footprint edge faces Diamantstraat"
+  },
+  {
+   "pandId": "0363100012246229",
+   "reason": "frontage 88.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012246234",
+   "reason": "frontage 95.6 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "frontage 31.3 m from Diamantstraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235919",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012070633",
+   "alongM": 0,
+   "widthM": 4.91,
+   "eavesM": 3.73,
+   "roofMaxM": 7.09,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158048",
+   "alongM": 4.86,
+   "widthM": 4.8,
+   "eavesM": 3.76,
+   "roofMaxM": 7.03,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165576",
+   "alongM": 9.66,
+   "widthM": 4.8,
+   "eavesM": 3.77,
+   "roofMaxM": 7.02,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157202",
+   "alongM": 14.46,
+   "widthM": 4.8,
+   "eavesM": 3.71,
+   "roofMaxM": 6.88,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158137",
+   "alongM": 19.26,
+   "widthM": 4.8,
+   "eavesM": 3.68,
+   "roofMaxM": 6.92,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163060",
+   "alongM": 24.06,
+   "widthM": 4.8,
+   "eavesM": 3.86,
+   "roofMaxM": 7.07,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158467",
+   "alongM": 28.86,
+   "widthM": 4.8,
+   "eavesM": 3.66,
+   "roofMaxM": 8.21,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236478",
+   "alongM": 33.71,
+   "widthM": 4.92,
+   "eavesM": 3.64,
+   "roofMaxM": 7.1,
+   "storeys3dbag": 2,
+   "builtYear": 1891,
+   "uncertainty": []
+  }
+ ]
+}

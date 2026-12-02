@@ -1,0 +1,244 @@
+{
+ "street": "Henriëtte Ronnerplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012147294",
+   "addresses": [
+    "Henriëtte Ronnerplein 86",
+    "Henriëtte Ronnerplein 88",
+    "Henriëtte Ronnerplein 90",
+    "Henriëtte Ronnerplein 92",
+    "Henriëtte Ronnerplein 94",
+    "Henriëtte Ronnerplein 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 86",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663777"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 88",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663778"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 90",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663779"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 92",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663780"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 94",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663781"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 96",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663782"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128933",
+   "addresses": [
+    "Henriëtte Ronnerplein 74",
+    "Henriëtte Ronnerplein 76",
+    "Henriëtte Ronnerplein 78",
+    "Henriëtte Ronnerplein 80",
+    "Henriëtte Ronnerplein 82",
+    "Henriëtte Ronnerplein 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 74",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663771"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 76",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663772"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 78",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663773"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 80",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663774"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 82",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663775"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 84",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663776"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143607",
+   "addresses": [
+    "Henriëtte Ronnerplein 62",
+    "Henriëtte Ronnerplein 64",
+    "Henriëtte Ronnerplein 66",
+    "Henriëtte Ronnerplein 68",
+    "Henriëtte Ronnerplein 70",
+    "Henriëtte Ronnerplein 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 62",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663765"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 64",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663766"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 66",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663767"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 68",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663768"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 70",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663769"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 72",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663770"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1171271234,
+     "lngLat": [
+      4.9004974,
+      52.3495525
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "way",
+     "id": 1171271234,
+     "lngLat": [
+      4.9004974,
+      52.3495525
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100583",
+   "addresses": [
+    "Henriëtte Ronnerplein 50",
+    "Henriëtte Ronnerplein 52",
+    "Henriëtte Ronnerplein 54",
+    "Henriëtte Ronnerplein 56",
+    "Henriëtte Ronnerplein 58",
+    "Henriëtte Ronnerplein 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henriëtte Ronnerplein 50",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663759"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 52",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663760"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 54",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663761"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 56",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663762"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 58",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663763"
+    },
+    {
+     "address": "Henriëtte Ronnerplein 60",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000663764"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "street": "Talmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146578",
+   "addresses": [
+    "Talmastraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000824709"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127292",
+   "addresses": [
+    "Talmastraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000824716"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148781",
+   "addresses": [
+    "Talmastraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000824723"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098586",
+   "addresses": [
+    "Talmastraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000824730"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062439",
+   "addresses": [
+    "Talmastraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000824737"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097579",
+   "addresses": [
+    "Talmastraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000824744"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096233",
+   "addresses": [
+    "Talmastraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000824753"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073896",
+   "addresses": [
+    "Talmastraat 19",
+    "Talmastraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 19-H",
+     "use": "kantoorfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000824760"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117215",
+   "addresses": [
+    "Talmastraat 23",
+    "Talmastraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000824775"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147651",
+   "addresses": [
+    "Talmastraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000824785"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148929",
+   "addresses": [
+    "Talmastraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Talmastraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000824789"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

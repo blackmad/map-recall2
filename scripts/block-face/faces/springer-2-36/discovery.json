@@ -1,0 +1,2421 @@
+{
+ "street": "Cornelis Springerstraat",
+ "seed": "0363100012137859",
+ "members": [
+  "0363100012081805",
+  "0363100012138964",
+  "0363100012094389",
+  "0363100012062041",
+  "0363100012129935",
+  "0363100012098119",
+  "0363100012139866",
+  "0363100012137859"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012081805 (face continues: 071443 131962 128287)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061930",
+   "reason": "frontage 141.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012065125",
+   "reason": "frontage 155.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012065496",
+   "reason": "frontage 153.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012065643",
+   "reason": "frontage 66.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012067087",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012067109",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012072525"
+  },
+  {
+   "pandId": "0363100012067432",
+   "reason": "frontage 127.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012067987",
+   "reason": "frontage 48.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068069",
+   "reason": "frontage 65.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068084",
+   "reason": "frontage 38.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068158",
+   "reason": "frontage 137.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068226",
+   "reason": "frontage 74.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068804",
+   "reason": "frontage 62.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068818",
+   "reason": "frontage 194.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069296",
+   "reason": "frontage 86.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069756",
+   "reason": "frontage 37.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012070261",
+   "reason": "frontage 37.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012070353",
+   "reason": "frontage 39.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012070614",
+   "reason": "frontage 98.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012071708",
+   "reason": "frontage 99.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012061589",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012061752",
+   "reason": "frontage 138.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012062117",
+   "reason": "frontage 145.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012062120",
+   "reason": "frontage 175.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012062439",
+   "reason": "frontage 65.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "frontage 172.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012063059",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "frontage 185.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012063437",
+   "reason": "frontage 158.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012063892",
+   "reason": "frontage 137.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012066781",
+   "reason": "frontage 206.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012067672",
+   "reason": "frontage 62.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012067820",
+   "reason": "frontage 137.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068027",
+   "reason": "frontage 160.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "frontage 105.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 49.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012068854",
+   "reason": "frontage 105.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "frontage 45.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069390",
+   "reason": "frontage 130.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069405",
+   "reason": "frontage 162.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069793",
+   "reason": "frontage 156.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 46.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "frontage 103.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012071427",
+   "reason": "frontage 134.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012072525",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012082875"
+  },
+  {
+   "pandId": "0363100012072869",
+   "reason": "frontage 126.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012073244",
+   "reason": "frontage 99.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012074537",
+   "reason": "frontage 64.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012074602",
+   "reason": "frontage 39.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012074646",
+   "reason": "frontage 157.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012074986",
+   "reason": "frontage 66.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012075029",
+   "reason": "frontage 128.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012075169",
+   "reason": "frontage 205.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012076951",
+   "reason": "frontage 194.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077270",
+   "reason": "frontage 37.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077305",
+   "reason": "frontage 77.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077907",
+   "reason": "frontage 39.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077909",
+   "reason": "frontage 98.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077981",
+   "reason": "frontage 78.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012078300",
+   "reason": "frontage 64.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012078929",
+   "reason": "frontage 141.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012079302",
+   "reason": "frontage 102.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012079601",
+   "reason": "frontage 99.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012080019",
+   "reason": "frontage 149.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012080543",
+   "reason": "frontage 38.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012080724",
+   "reason": "frontage 30.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012080891",
+   "reason": "frontage 30.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012081212",
+   "reason": "frontage 37.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012082188",
+   "reason": "frontage 139.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012082317",
+   "reason": "frontage 153.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012082743",
+   "reason": "frontage 141.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012083235",
+   "reason": "frontage 36.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012083955",
+   "reason": "frontage 64.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012071989",
+   "reason": "frontage 173.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012073896",
+   "reason": "frontage 38.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012074514",
+   "reason": "frontage 213.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012075225",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "frontage 100.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012076003",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "frontage 47.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012076647",
+   "reason": "frontage 74.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077141",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077304",
+   "reason": "frontage 207.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012077800",
+   "reason": "frontage 144.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012078914",
+   "reason": "frontage 133.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012079221",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012079718",
+   "reason": "frontage 62.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012080698",
+   "reason": "frontage 184.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012081252",
+   "reason": "frontage 184.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012082866",
+   "reason": "frontage 160.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012083265",
+   "reason": "frontage 96.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084096",
+   "reason": "frontage 141.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084295",
+   "reason": "frontage 178.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084696",
+   "reason": "frontage 64.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084774",
+   "reason": "frontage 82.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084857",
+   "reason": "frontage 109.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012085040",
+   "reason": "frontage 65.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012085283",
+   "reason": "frontage 30.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012089011",
+   "reason": "frontage 51.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "frontage 160.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012089794",
+   "reason": "frontage 92.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090094",
+   "reason": "frontage 97.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090265",
+   "reason": "frontage 66.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090717",
+   "reason": "frontage 40.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090909",
+   "reason": "frontage 62.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012091110",
+   "reason": "frontage 96.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012092529",
+   "reason": "frontage 42.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012092591",
+   "reason": "frontage 78.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012092741",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012071443"
+  },
+  {
+   "pandId": "0363100012092748",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012064702"
+  },
+  {
+   "pandId": "0363100012093855",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012135352"
+  },
+  {
+   "pandId": "0363100012094842",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012137859"
+  },
+  {
+   "pandId": "0363100012095787",
+   "reason": "frontage 137.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012096072",
+   "reason": "frontage 101.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012096090",
+   "reason": "frontage 71.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012096531",
+   "reason": "frontage 158.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012097355",
+   "reason": "frontage 100.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012097579",
+   "reason": "frontage 58.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012097694",
+   "reason": "frontage 114.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084312",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012084974",
+   "reason": "frontage 97.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012085547",
+   "reason": "frontage 132.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012085646",
+   "reason": "frontage 144.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012085981",
+   "reason": "frontage 197.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 197.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 112.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012091261",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012092187",
+   "reason": "frontage 189.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012092241",
+   "reason": "frontage 149.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012093316",
+   "reason": "frontage 96.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012096233",
+   "reason": "frontage 51.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012096633",
+   "reason": "frontage 215.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012097500",
+   "reason": "frontage 138.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012098276",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012064702"
+  },
+  {
+   "pandId": "0363100012098279",
+   "reason": "frontage 165.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012098746",
+   "reason": "frontage 126.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012100564",
+   "reason": "frontage 172.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012100583",
+   "reason": "frontage 112.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012101824",
+   "reason": "frontage 158.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104094",
+   "reason": "frontage 68.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104342",
+   "reason": "frontage 141.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104489",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012113557"
+  },
+  {
+   "pandId": "0363100012106110",
+   "reason": "frontage 49.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012106639",
+   "reason": "frontage 193.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012107451",
+   "reason": "frontage 62.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012107785",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012108069",
+   "reason": "frontage 139.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012108291",
+   "reason": "frontage 95.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012109121",
+   "reason": "frontage 36.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012109662",
+   "reason": "frontage 191.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012109756",
+   "reason": "frontage 127.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110143",
+   "reason": "frontage 136.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110604",
+   "reason": "frontage 64.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110807",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110847",
+   "reason": "frontage 82.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012111327",
+   "reason": "frontage 38.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012111637",
+   "reason": "frontage 42.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012099436",
+   "reason": "frontage 152.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012102223",
+   "reason": "frontage 141.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012098278",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 137.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012098586",
+   "reason": "frontage 72.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012099342",
+   "reason": "frontage 93.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012099494",
+   "reason": "frontage 209.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "frontage 111.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "frontage 59.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012101268",
+   "reason": "frontage 152.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "frontage 48.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012103395",
+   "reason": "frontage 127.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012103542",
+   "reason": "frontage 183.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 174.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104669",
+   "reason": "frontage 138.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012104815",
+   "reason": "frontage 187.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012105086",
+   "reason": "frontage 131.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "frontage 160.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "frontage 48.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 74.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 172.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012108704",
+   "reason": "frontage 152.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 154.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012110678",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012111393",
+   "reason": "frontage 133.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012112193",
+   "reason": "frontage 193.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012112619",
+   "reason": "frontage 107.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113058",
+   "reason": "frontage 39.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113494",
+   "reason": "frontage 58.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113557",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113883",
+   "reason": "frontage 147.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012114331",
+   "reason": "frontage 97.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012114550",
+   "reason": "frontage 157.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012114804",
+   "reason": "frontage 67.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012115611",
+   "reason": "frontage 37.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012115826",
+   "reason": "frontage 159.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012116633",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012117077",
+   "reason": "frontage 64.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012117924",
+   "reason": "frontage 157.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012121510",
+   "reason": "frontage 40.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012122459",
+   "reason": "frontage 65.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012123546",
+   "reason": "frontage 135.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012123576",
+   "reason": "frontage 193.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012124112",
+   "reason": "frontage 193.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012112288",
+   "reason": "frontage 136.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113529",
+   "reason": "frontage 184.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012113766",
+   "reason": "frontage 108.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 63.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012115372",
+   "reason": "frontage 159.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012116133",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012116459",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012117195",
+   "reason": "frontage 169.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012117215",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012117639",
+   "reason": "frontage 90.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012118070",
+   "reason": "frontage 204.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012118152",
+   "reason": "frontage 73.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012118233",
+   "reason": "frontage 148.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012118715",
+   "reason": "frontage 166.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012119476",
+   "reason": "frontage 106.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012119873",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 176.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "frontage 167.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012120746",
+   "reason": "frontage 40.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "frontage 106.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012122009",
+   "reason": "frontage 159.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012122683",
+   "reason": "frontage 106.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012122761",
+   "reason": "frontage 180.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012122987",
+   "reason": "frontage 162.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 144.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012123695",
+   "reason": "frontage 129.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012123909",
+   "reason": "frontage 167.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012124691",
+   "reason": "frontage 66.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012125675",
+   "reason": "frontage 97.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012125816",
+   "reason": "frontage 37.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012126661",
+   "reason": "frontage 126.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012127281",
+   "reason": "frontage 130.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012127997",
+   "reason": "frontage 102.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012128121",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012128739",
+   "reason": "frontage 104.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012128933",
+   "reason": "frontage 112.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012129208",
+   "reason": "frontage 64.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012129611",
+   "reason": "frontage 99.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012129655",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012071443"
+  },
+  {
+   "pandId": "0363100012129907",
+   "reason": "frontage 99.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130351",
+   "reason": "frontage 194.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130939",
+   "reason": "frontage 66.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130951",
+   "reason": "frontage 66.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012131198",
+   "reason": "frontage 99.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012131326",
+   "reason": "frontage 156.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012131685",
+   "reason": "frontage 66.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012132188",
+   "reason": "frontage 156.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012132241",
+   "reason": "frontage 63.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012133212",
+   "reason": "frontage 147.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012133417",
+   "reason": "frontage 33.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012124907",
+   "reason": "frontage 65.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012124961",
+   "reason": "frontage 188.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 192.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012126256",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012127116",
+   "reason": "frontage 99.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012127292",
+   "reason": "frontage 86.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 98.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 146.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "frontage 51.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012129418",
+   "reason": "frontage 176.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "frontage 181.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130222",
+   "reason": "frontage 156.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130350",
+   "reason": "frontage 54.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130496",
+   "reason": "frontage 63.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130592",
+   "reason": "frontage 132.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012131616",
+   "reason": "frontage 104.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 205.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012132922",
+   "reason": "frontage 141.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012133402",
+   "reason": "frontage 159.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012133439",
+   "reason": "frontage 98.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012134085",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012134098",
+   "reason": "frontage 141.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012135111",
+   "reason": "frontage 39.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012135271",
+   "reason": "frontage 138.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012136007",
+   "reason": "frontage 40.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012137236",
+   "reason": "frontage 94.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012137574",
+   "reason": "frontage 102.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012138177",
+   "reason": "frontage 39.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012139258",
+   "reason": "frontage 62.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012139985",
+   "reason": "frontage 198.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140460",
+   "reason": "frontage 71.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140507",
+   "reason": "frontage 158.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140651",
+   "reason": "frontage 38.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140896",
+   "reason": "frontage 112.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140973",
+   "reason": "frontage 64.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012141704",
+   "reason": "frontage 65.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012141719",
+   "reason": "frontage 38.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012141851",
+   "reason": "frontage 39.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012142626",
+   "reason": "frontage 65.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012143374",
+   "reason": "frontage 38.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012143507",
+   "reason": "frontage 33.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012143607",
+   "reason": "frontage 112.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144018",
+   "reason": "frontage 94.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144218",
+   "reason": "frontage 78.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144332",
+   "reason": "frontage 184.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144789",
+   "reason": "frontage 42.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012145055",
+   "reason": "frontage 139.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012145598",
+   "reason": "frontage 158.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146229",
+   "reason": "frontage 86.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012134909",
+   "reason": "frontage 99.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012135687",
+   "reason": "frontage 162.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012136043",
+   "reason": "frontage 111.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 210.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012136508",
+   "reason": "frontage 148.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012138025",
+   "reason": "frontage 180.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012139245",
+   "reason": "frontage 180.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 148.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 167.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "frontage 87.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "frontage 97.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 175.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012142968",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012143087",
+   "reason": "frontage 154.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144376",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012144560",
+   "reason": "frontage 112.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 181.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 141.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146295",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146458",
+   "reason": "frontage 63.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146578",
+   "reason": "frontage 94.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012146834",
+   "reason": "frontage 140.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012147294",
+   "reason": "frontage 112.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012148358",
+   "reason": "frontage 113.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012148385",
+   "reason": "frontage 101.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012148781",
+   "reason": "frontage 79.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012148918",
+   "reason": "frontage 98.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012149140",
+   "reason": "frontage 62.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012149314",
+   "reason": "frontage 44.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150156",
+   "reason": "frontage 149.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150654",
+   "reason": "frontage 193.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150755",
+   "reason": "frontage 73.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150791",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012137859"
+  },
+  {
+   "pandId": "0363100012150793",
+   "reason": "frontage 99.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151344",
+   "reason": "frontage 101.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151609",
+   "reason": "frontage 126.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151758",
+   "reason": "frontage 123.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154427",
+   "reason": "frontage 39.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154784",
+   "reason": "frontage 74.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154044",
+   "reason": "frontage 141.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012147651",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012148987",
+   "reason": "frontage 159.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012149156",
+   "reason": "frontage 67.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012149574",
+   "reason": "frontage 212.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150190",
+   "reason": "frontage 95.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150505",
+   "reason": "frontage 106.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012150662",
+   "reason": "frontage 127.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151189",
+   "reason": "frontage 70.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "frontage 173.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012151904",
+   "reason": "frontage 107.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012153014",
+   "reason": "frontage 102.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012153641",
+   "reason": "frontage 104.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154508",
+   "reason": "frontage 164.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154606",
+   "reason": "frontage 92.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012154978",
+   "reason": "frontage 148.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012155908",
+   "reason": "frontage 101.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 222.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012157557",
+   "reason": "frontage 111.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "frontage 172.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 218.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012158988",
+   "reason": "frontage 95.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012159190",
+   "reason": "frontage 158.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "frontage 226.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012160697",
+   "reason": "frontage 99.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012163404",
+   "reason": "frontage 98.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012183252",
+   "reason": "frontage 82.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012187958",
+   "reason": "frontage 82.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012189978",
+   "reason": "frontage 82.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012191264",
+   "reason": "frontage 87.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194543",
+   "reason": "frontage 79.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194544",
+   "reason": "frontage 79.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194546",
+   "reason": "frontage 79.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194547",
+   "reason": "frontage 127.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194548",
+   "reason": "frontage 127.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194549",
+   "reason": "frontage 127.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194550",
+   "reason": "frontage 127.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194551",
+   "reason": "frontage 148.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194552",
+   "reason": "frontage 149.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194553",
+   "reason": "frontage 148.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194554",
+   "reason": "frontage 94.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194555",
+   "reason": "frontage 80.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194556",
+   "reason": "frontage 80.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194557",
+   "reason": "frontage 80.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194558",
+   "reason": "frontage 79.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194651",
+   "reason": "frontage 128.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194652",
+   "reason": "frontage 128.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194653",
+   "reason": "frontage 129.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194654",
+   "reason": "frontage 127.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194655",
+   "reason": "frontage 106.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194656",
+   "reason": "frontage 104.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194657",
+   "reason": "frontage 117.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194658",
+   "reason": "frontage 115.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "frontage 141.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "frontage 139.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194661",
+   "reason": "frontage 148.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194662",
+   "reason": "frontage 149.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194663",
+   "reason": "frontage 150.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194664",
+   "reason": "frontage 127.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194665",
+   "reason": "frontage 127.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194666",
+   "reason": "frontage 127.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194667",
+   "reason": "frontage 127.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194668",
+   "reason": "frontage 149.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194669",
+   "reason": "frontage 149.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195160",
+   "reason": "frontage 95.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195161",
+   "reason": "frontage 87.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195163",
+   "reason": "frontage 109.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012185047",
+   "reason": "frontage 149.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012186188",
+   "reason": "frontage 85.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012188405",
+   "reason": "frontage 157.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012191445",
+   "reason": "frontage 173.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012192476",
+   "reason": "frontage 88.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012192978",
+   "reason": "frontage 162.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012193106",
+   "reason": "frontage 156.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012194036",
+   "reason": "frontage 90.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195391",
+   "reason": "frontage 146.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195660",
+   "reason": "frontage 86.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195889",
+   "reason": "frontage 82.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197269",
+   "reason": "frontage 90.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012198795",
+   "reason": "frontage 84.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012199833",
+   "reason": "frontage 85.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200218",
+   "reason": "frontage 85.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200492",
+   "reason": "frontage 172.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200493",
+   "reason": "frontage 175.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200494",
+   "reason": "frontage 173.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200495",
+   "reason": "frontage 188.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200496",
+   "reason": "frontage 186.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200510",
+   "reason": "frontage 147.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200511",
+   "reason": "frontage 149.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200512",
+   "reason": "frontage 148.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200513",
+   "reason": "frontage 147.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200514",
+   "reason": "frontage 156.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200515",
+   "reason": "frontage 153.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200598",
+   "reason": "frontage 151.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200599",
+   "reason": "frontage 150.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200600",
+   "reason": "frontage 148.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200601",
+   "reason": "frontage 142.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200602",
+   "reason": "frontage 153.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200779",
+   "reason": "frontage 85.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012205382",
+   "reason": "frontage 82.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012208865",
+   "reason": "frontage 82.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012211207",
+   "reason": "frontage 85.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012195916",
+   "reason": "frontage 180.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197636",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197637",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197638",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197640",
+   "reason": "frontage 180.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012197778",
+   "reason": "frontage 82.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012199162",
+   "reason": "frontage 146.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012199274",
+   "reason": "frontage 85.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012199829",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200082",
+   "reason": "frontage 87.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012200167",
+   "reason": "frontage 173.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012202875",
+   "reason": "frontage 84.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012203120",
+   "reason": "frontage 154.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012205348",
+   "reason": "frontage 85.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012207467",
+   "reason": "frontage 94.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012207986",
+   "reason": "frontage 87.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012208282",
+   "reason": "frontage 159.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012208575",
+   "reason": "frontage 149.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012208932",
+   "reason": "frontage 82.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012209203",
+   "reason": "frontage 158.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012209390",
+   "reason": "frontage 91.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012211072",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012211073",
+   "reason": "frontage 174.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012211598",
+   "reason": "frontage 83.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012214142",
+   "reason": "frontage 85.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012215662",
+   "reason": "frontage 85.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012218292",
+   "reason": "frontage 82.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012219074",
+   "reason": "frontage 86.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012221268",
+   "reason": "frontage 210.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012221270",
+   "reason": "frontage 210.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012221275",
+   "reason": "frontage 209.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012224234",
+   "reason": "frontage 92.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012227177",
+   "reason": "frontage 84.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012227331",
+   "reason": "frontage 82.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012229718",
+   "reason": "frontage 89.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012214861",
+   "reason": "frontage 94.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012216597",
+   "reason": "frontage 177.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012217915",
+   "reason": "frontage 151.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012218036",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012218912",
+   "reason": "frontage 154.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012219795",
+   "reason": "frontage 93.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012220271",
+   "reason": "frontage 166.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012221530",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012222768",
+   "reason": "frontage 167.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012223728",
+   "reason": "frontage 85.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012224007",
+   "reason": "frontage 89.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012224752",
+   "reason": "frontage 165.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012225762",
+   "reason": "frontage 149.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012227543",
+   "reason": "frontage 160.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012228729",
+   "reason": "frontage 209.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012229035",
+   "reason": "frontage 92.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012229511",
+   "reason": "frontage 150.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230056",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230057",
+   "reason": "frontage 45.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "frontage 42.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "frontage 42.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "frontage 44.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "frontage 44.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230062",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230063",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230064",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230066",
+   "reason": "frontage 30.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230067",
+   "reason": "frontage 31.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230068",
+   "reason": "frontage 33.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230070",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012093262"
+  },
+  {
+   "pandId": "0363100012230071",
+   "reason": "sightline to Cornelis Springerstraat crosses 0363100012093262"
+  },
+  {
+   "pandId": "0363100012230073",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230074",
+   "reason": "frontage 68.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230076",
+   "reason": "frontage 55.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "frontage 50.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230080",
+   "reason": "frontage 46.0 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230081",
+   "reason": "frontage 87.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230085",
+   "reason": "frontage 101.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230086",
+   "reason": "frontage 100.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012234293",
+   "reason": "frontage 89.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "frontage 208.5 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230088",
+   "reason": "frontage 95.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230555",
+   "reason": "frontage 159.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230556",
+   "reason": "frontage 159.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "frontage 160.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 159.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012232692",
+   "reason": "frontage 169.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233247",
+   "reason": "frontage 91.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233410",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 107.3 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233483",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233494",
+   "reason": "frontage 180.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233541",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233555",
+   "reason": "frontage 155.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 131.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233632",
+   "reason": "frontage 76.4 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233639",
+   "reason": "frontage 73.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233663",
+   "reason": "frontage 81.6 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012233687",
+   "reason": "frontage 77.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012234809",
+   "reason": "frontage 84.9 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236304",
+   "reason": "frontage 174.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236723",
+   "reason": "frontage 91.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236790",
+   "reason": "frontage 188.8 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236817",
+   "reason": "frontage 182.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236864",
+   "reason": "frontage 215.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236871",
+   "reason": "frontage 80.7 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012236931",
+   "reason": "frontage 155.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012237003",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012237131",
+   "reason": "frontage 113.1 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012237194",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012237197",
+   "reason": "no frontage on Cornelis Springerstraat: No footprint edge faces Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012249011",
+   "reason": "frontage 88.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012249012",
+   "reason": "frontage 88.2 m from Cornelis Springerstraat"
+  },
+  {
+   "pandId": "0363100012064702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066366",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082875",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094248",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113853",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123832",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135352",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148929",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012081805",
+   "alongM": -83.19,
+   "widthM": 12.78,
+   "eavesM": 10.95,
+   "roofMaxM": 16.04,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012138964",
+   "alongM": -70.36,
+   "widthM": 12.86,
+   "eavesM": 10.95,
+   "roofMaxM": 16.01,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012094389",
+   "alongM": -57.51,
+   "widthM": 12.84,
+   "eavesM": 11.97,
+   "roofMaxM": 16.03,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012062041",
+   "alongM": -44.68,
+   "widthM": 12.83,
+   "eavesM": 10.88,
+   "roofMaxM": 16.01,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012129935",
+   "alongM": -31.89,
+   "widthM": 12.75,
+   "eavesM": 10.9,
+   "roofMaxM": 15.99,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012098119",
+   "alongM": -20.84,
+   "widthM": 4.28,
+   "eavesM": 11.79,
+   "roofMaxM": 16.07,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139866",
+   "alongM": -10.45,
+   "widthM": 12.84,
+   "eavesM": 12,
+   "roofMaxM": 16.06,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012137859",
+   "alongM": 0,
+   "widthM": 4.2,
+   "eavesM": 11.89,
+   "roofMaxM": 16.14,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107093",
+   "addresses": [
+    "Lutmastraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 162-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730684"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068577",
+   "addresses": [
+    "Lutmastraat 158",
+    "Lutmastraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000730673"
+    },
+    {
+     "address": "Lutmastraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012138196"
+    },
+    {
+     "address": "Lutmastraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012138197"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114485",
+   "addresses": [
+    "Lutmastraat 154",
+    "Lutmastraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 154-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000730656"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405533,
+     "lngLat": [
+      4.9007909,
+      52.3513215
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1157405533,
+     "lngLat": [
+      4.9007909,
+      52.3513215
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100845",
+   "addresses": [
+    "Lutmastraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730648"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405533,
+     "lngLat": [
+      4.9007909,
+      52.3513215
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1157405533,
+     "lngLat": [
+      4.9007909,
+      52.3513215
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012108500",
+   "addresses": [
+    "Lutmastraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730643"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130861",
+   "addresses": [
+    "Lutmastraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141563",
+   "addresses": [
+    "Lutmastraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730630"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099342",
+   "addresses": [
+    "Lutmastraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000730622"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127116",
+   "addresses": [
+    "Lutmastraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000730614"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068071",
+   "addresses": [
+    "Lutmastraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 140-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000730606"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405530,
+     "lngLat": [
+      4.9000094,
+      52.3512118
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "way",
+     "id": 1157405530,
+     "lngLat": [
+      4.9000094,
+      52.3512118
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090542",
+   "addresses": [
+    "Lutmastraat 136",
+    "Lutmastraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 136",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000730602"
+    },
+    {
+     "address": "Lutmastraat 138",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000730604"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 228",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000600152"
+    },
+    {
+     "address": "Burgemeester Tellegenstraat 230",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000600153"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

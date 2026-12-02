@@ -1,0 +1,243 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167249",
+   "addresses": [
+    "Tolstraat 128A",
+    "Tolstraat 130",
+    "Tolstraat 132",
+    "Tolstraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 130-H",
+     "use": "industriefunctie",
+     "areaM2": 89,
+     "bagId": "0363010003684334"
+    },
+    {
+     "address": "Tolstraat 134-H",
+     "use": "kantoorfunctie",
+     "areaM2": 150,
+     "bagId": "0363010011211426"
+    },
+    {
+     "address": "Tolstraat 128A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000829304"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817852793,
+     "lngLat": [
+      4.9043136,
+      52.352296
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "130-1",
+      "addr:postcode": "1074VL",
+      "addr:street": "Tolstraat",
+      "amenity": "fast_food",
+      "cuisine": "pizza",
+      "delivery": "yes",
+      "drive_through": "no",
+      "name": "Pizza Donna",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.pizzadonna.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163105",
+   "addresses": [
+    "Tolstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000829300"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160181",
+   "addresses": [
+    "Tolstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000829295"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156767",
+   "addresses": [
+    "Tolstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000829287"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157922",
+   "addresses": [
+    "Tolstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000829279"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136481",
+   "addresses": [
+    "Tolstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001173836"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132171",
+   "addresses": [
+    "Tolstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000829263"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089838",
+   "addresses": [
+    "Tolstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 116-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000829255"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125337",
+   "addresses": [
+    "Tolstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 114-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000829247"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063114",
+   "addresses": [
+    "Tolstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 112-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000829239"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130215",
+   "addresses": [
+    "Tolstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 110-H",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000829231"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236304",
+   "addresses": [
+    "Tolstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 167",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000849174"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

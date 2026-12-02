@@ -1,0 +1,703 @@
+{
+ "street": "Coöperatiehof",
+ "seed": "0363100012084184",
+ "members": [
+  "0363100012084184",
+  "0363100012109662",
+  "0363100012144332",
+  "0363100012084295",
+  "0363100012100564",
+  "0363100012098279"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012075010 13.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012150156 13.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061585",
+   "reason": "sightline to Coöperatiehof crosses 0363100012093810"
+  },
+  {
+   "pandId": "0363100012065496",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012067087",
+   "reason": "sightline to Coöperatiehof crosses 0363100012080019"
+  },
+  {
+   "pandId": "0363100012067432",
+   "reason": "sightline to Coöperatiehof crosses 0363100012098746"
+  },
+  {
+   "pandId": "0363100012067830",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012071313",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012072859",
+   "reason": "sightline to Coöperatiehof crosses 0363100012119571"
+  },
+  {
+   "pandId": "0363100012075029",
+   "reason": "sightline to Coöperatiehof crosses 0363100012067432"
+  },
+  {
+   "pandId": "0363100012075169",
+   "reason": "frontage 55.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012075611",
+   "reason": "frontage 38.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012076951",
+   "reason": "frontage 57.6 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012082713",
+   "reason": "frontage 35.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012083047",
+   "reason": "frontage 49.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012083116",
+   "reason": "sightline to Coöperatiehof crosses 0363100012102466"
+  },
+  {
+   "pandId": "0363100012085323",
+   "reason": "frontage 33.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012086900",
+   "reason": "frontage 55.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012089906",
+   "reason": "frontage 50.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012095943",
+   "reason": "frontage 46.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012095993",
+   "reason": "frontage 51.9 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012098746",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012062120",
+   "reason": "frontage 33.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012063086",
+   "reason": "frontage 123.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012064850",
+   "reason": "frontage 75.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012067926",
+   "reason": "frontage 80.9 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012068071",
+   "reason": "frontage 51.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012068612",
+   "reason": "frontage 72.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012069405",
+   "reason": "frontage 41.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012083231",
+   "reason": "frontage 81.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012085547",
+   "reason": "frontage 33.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012086614",
+   "reason": "frontage 101.9 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012090542",
+   "reason": "frontage 47.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012090832",
+   "reason": "frontage 116.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012095139",
+   "reason": "frontage 74.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012102429",
+   "reason": "frontage 34.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012102466",
+   "reason": "sightline to Coöperatiehof crosses 0363100012126562"
+  },
+  {
+   "pandId": "0363100012103304",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012107140",
+   "reason": "frontage 40.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012107664",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089753"
+  },
+  {
+   "pandId": "0363100012110143",
+   "reason": "sightline to Coöperatiehof crosses 0363100012084096"
+  },
+  {
+   "pandId": "0363100012113883",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012114046",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012115826",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012117924",
+   "reason": "frontage 68.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012119870",
+   "reason": "frontage 40.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012120054",
+   "reason": "frontage 37.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012122233",
+   "reason": "sightline to Coöperatiehof crosses 0363100012115475"
+  },
+  {
+   "pandId": "0363100012123546",
+   "reason": "frontage 53.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012126516",
+   "reason": "frontage 52.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012126562",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012126661",
+   "reason": "sightline to Coöperatiehof crosses 0363100012072869"
+  },
+  {
+   "pandId": "0363100012126935",
+   "reason": "frontage 42.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012127281",
+   "reason": "sightline to Coöperatiehof crosses 0363100012067432"
+  },
+  {
+   "pandId": "0363100012127647",
+   "reason": "frontage 44.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012128110",
+   "reason": "sightline to Coöperatiehof crosses 0363100012115475"
+  },
+  {
+   "pandId": "0363100012130799",
+   "reason": "frontage 50.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012131125",
+   "reason": "sightline to Coöperatiehof crosses 0363100012115475"
+  },
+  {
+   "pandId": "0363100012132188",
+   "reason": "frontage 57.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012133212",
+   "reason": "frontage 55.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012133789",
+   "reason": "sightline to Coöperatiehof crosses 0363100012135547"
+  },
+  {
+   "pandId": "0363100012137541",
+   "reason": "sightline to Coöperatiehof crosses 0363100012119571"
+  },
+  {
+   "pandId": "0363100012139985",
+   "reason": "sightline to Coöperatiehof crosses 0363100012089473"
+  },
+  {
+   "pandId": "0363100012140896",
+   "reason": "frontage 37.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012141945",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012145939",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012146889",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012103542",
+   "reason": "frontage 79.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012111393",
+   "reason": "frontage 40.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012121867",
+   "reason": "sightline to Coöperatiehof crosses 0363100012096072"
+  },
+  {
+   "pandId": "0363100012136508",
+   "reason": "frontage 46.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012138025",
+   "reason": "frontage 88.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012139245",
+   "reason": "frontage 93.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012140042",
+   "reason": "frontage 72.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012140669",
+   "reason": "frontage 108.9 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012144940",
+   "reason": "frontage 77.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012145637",
+   "reason": "frontage 88.3 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012149741",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012151609",
+   "reason": "sightline to Coöperatiehof crosses 0363100012072869"
+  },
+  {
+   "pandId": "0363100012151758",
+   "reason": "frontage 44.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012151911",
+   "reason": "sightline to Coöperatiehof crosses 0363100012091184"
+  },
+  {
+   "pandId": "0363100012154433",
+   "reason": "frontage 40.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012194653",
+   "reason": "frontage 63.5 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012194654",
+   "reason": "frontage 62.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012194659",
+   "reason": "frontage 69.6 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012194660",
+   "reason": "frontage 69.1 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012200491",
+   "reason": "sightline to Coöperatiehof crosses 0363100012133185"
+  },
+  {
+   "pandId": "0363100012200492",
+   "reason": "sightline to Coöperatiehof crosses 0363100012100564"
+  },
+  {
+   "pandId": "0363100012200493",
+   "reason": "sightline to Coöperatiehof crosses 0363100012084295"
+  },
+  {
+   "pandId": "0363100012200494",
+   "reason": "sightline to Coöperatiehof crosses 0363100012100564"
+  },
+  {
+   "pandId": "0363100012200495",
+   "reason": "sightline to Coöperatiehof crosses 0363100012144332"
+  },
+  {
+   "pandId": "0363100012200496",
+   "reason": "sightline to Coöperatiehof crosses 0363100012144332"
+  },
+  {
+   "pandId": "0363100012200498",
+   "reason": "sightline to Coöperatiehof crosses 0363100012109662"
+  },
+  {
+   "pandId": "0363100012200499",
+   "reason": "sightline to Coöperatiehof crosses 0363100012109662"
+  },
+  {
+   "pandId": "0363100012200500",
+   "reason": "sightline to Coöperatiehof crosses 0363100012075010"
+  },
+  {
+   "pandId": "0363100012200501",
+   "reason": "sightline to Coöperatiehof crosses 0363100012093989"
+  },
+  {
+   "pandId": "0363100012200503",
+   "reason": "sightline to Coöperatiehof crosses 0363100012075010"
+  },
+  {
+   "pandId": "0363100012200504",
+   "reason": "sightline to Coöperatiehof crosses 0363100012200502"
+  },
+  {
+   "pandId": "0363100012200505",
+   "reason": "sightline to Coöperatiehof crosses 0363100012075010"
+  },
+  {
+   "pandId": "0363100012200507",
+   "reason": "sightline to Coöperatiehof crosses 0363100012200506"
+  },
+  {
+   "pandId": "0363100012200508",
+   "reason": "sightline to Coöperatiehof crosses 0363100012084184"
+  },
+  {
+   "pandId": "0363100012200509",
+   "reason": "sightline to Coöperatiehof crosses 0363100012084184"
+  },
+  {
+   "pandId": "0363100012200511",
+   "reason": "sightline to Coöperatiehof crosses 0363100012150156"
+  },
+  {
+   "pandId": "0363100012200512",
+   "reason": "sightline to Coöperatiehof crosses 0363100012200600"
+  },
+  {
+   "pandId": "0363100012200513",
+   "reason": "sightline to Coöperatiehof crosses 0363100012200510"
+  },
+  {
+   "pandId": "0363100012200514",
+   "reason": "frontage 30.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012200515",
+   "reason": "frontage 32.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012200598",
+   "reason": "frontage 32.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012200599",
+   "reason": "sightline to Coöperatiehof crosses 0363100012150156"
+  },
+  {
+   "pandId": "0363100012200601",
+   "reason": "sightline to Coöperatiehof crosses 0363100012078929"
+  },
+  {
+   "pandId": "0363100012200602",
+   "reason": "sightline to Coöperatiehof crosses 0363100012065125"
+  },
+  {
+   "pandId": "0363100012216105",
+   "reason": "frontage 46.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216106",
+   "reason": "frontage 45.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216108",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216109",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216110",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216111",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216112",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216113",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012167309",
+   "reason": "frontage 112.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012191820",
+   "reason": "frontage 104.9 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012209275",
+   "reason": "frontage 115.6 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216114",
+   "reason": "frontage 43.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216115",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216116",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012216117",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221252",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221253",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221256",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221257",
+   "reason": "frontage 62.6 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221263",
+   "reason": "frontage 56.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221264",
+   "reason": "frontage 50.7 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221265",
+   "reason": "frontage 50.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221276",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221277",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012221278",
+   "reason": "no frontage on Coöperatiehof: No footprint edge faces Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012232826",
+   "reason": "frontage 117.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012233473",
+   "reason": "frontage 75.4 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012233494",
+   "reason": "frontage 65.2 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012233535",
+   "reason": "frontage 94.8 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012233616",
+   "reason": "frontage 72.6 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012236817",
+   "reason": "frontage 99.0 m from Coöperatiehof"
+  },
+  {
+   "pandId": "0363100012065125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072869",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080019",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093810",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097150",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135547",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012084184",
+   "alongM": 0,
+   "widthM": 6.36,
+   "eavesM": 7.04,
+   "roofMaxM": 11.17,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109662",
+   "alongM": 6.36,
+   "widthM": 6.36,
+   "eavesM": 7,
+   "roofMaxM": 11.09,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144332",
+   "alongM": 12.72,
+   "widthM": 6.36,
+   "eavesM": 7.09,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012084295",
+   "alongM": 19.08,
+   "widthM": 6.36,
+   "eavesM": 7.17,
+   "roofMaxM": 11.15,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100564",
+   "alongM": 25.44,
+   "widthM": 6.36,
+   "eavesM": 7.1,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012098279",
+   "alongM": 31.8,
+   "widthM": 6.36,
+   "eavesM": 7.11,
+   "roofMaxM": 11.11,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}
