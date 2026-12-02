@@ -882,14 +882,42 @@ function bar(c: V3, len: number, thick: number, depth: number, deg: number): {ma
 }
 
 test('within-walls: a pane standing wholly beside a wall is not judged against it (heije-40-56 dormers, obrecht-75-81 bay sides)', () => {
-  // A 6 m front (x 0..6) and a pane 20 cm clear of its end in the same plane: inside the old 0.3 m lateral reach it was judged
-  // against this wall and failed whole; it belongs to another wall or none.
+  // A 6 m front (x 0..6) and a pane 20 cm clear of its end in the same plane, over a 3 m front of its own (x 6..10): inside the
+  // old 0.3 m lateral reach it was judged against the tall wall and failed whole; it is a dormer over its own low front.
   const small = {min: [0, 0, 0] as V3, max: [6, 9, 8] as V3, mat: 'brick'};
-  const r = openingsWithinWalls(boxes(small, glassBox(6.2, 7, 4, 5.5)));
+  const low = {min: [6, 0, 0] as V3, max: [10, 3, 8] as V3, mat: 'brick'};
+  const r = openingsWithinWalls(boxes(small, low, glassBox(6.2, 7, 4, 5.5)));
   assert.equal(r.judged, 0);
+  // Not dropped: counted hostless (its foot clears the low front, it stands beside the tall one).
+  assert.equal(r.parts, 1);
+  assert.equal(r.hostless, 1);
+  // Round 18: with nothing behind or under it (beside every wall, or in a gap between two fronts) the skip does not apply:
+  // it is judged against the wall beside it and fails, as on main (wou-12-22's windows past their wall would pass hostless).
+  const alone = openingsWithinWalls(boxes(small, glassBox(6.2, 7, 4, 5.5)));
+  assert.equal(alone.judged, 1);
+  assert.equal(alone.failing.length, 1);
+  const right = {min: [7.2, 0, 0] as V3, max: [13, 9, 8] as V3, mat: 'brick'};
+  const between = openingsWithinWalls(boxes(small, right, glassBox(6.2, 7, 4, 5.5)));
+  assert.equal(between.hostless, 0);
+  assert.equal(between.failing.length, 1);
   assert.deepEqual(r.failing, []);
   // Overlapping the end it is still judged and fails (a window past the wall end, above).
   assert.equal(openingsWithinWalls(boxes(small, glassBox(5.6, 6.8, 4, 5.5))).failing.length, 1);
+});
+
+test('within-walls: a light turned 18 degrees off the wall it stands beside is not judged against it (obrecht-75-81 canted bay side)', () => {
+  // A 6 m front (x 0..6, face z = 8) and a 0.3 m glass pane 20 cm clear of its end, turned 18 degrees about y, nothing behind it.
+  const small = {min: [0, 0, 0] as V3, max: [6, 9, 8] as V3, mat: 'brick'};
+  const a = 18 * Math.PI / 180, u: V3 = [Math.cos(a), 0, -Math.sin(a)], n: V3 = [Math.sin(a), 0, Math.cos(a)], c: V3 = [6.4, 0, 8.2];
+  const p = (su: number, y: number, sn: number): V3 => [c[0] + su * u[0] + sn * n[0], y, c[2] + su * u[2] + sn * n[2]];
+  const q = (...k: V3[]) => ({mat: 'glass', pts: k});
+  const [w, t, y0, y1] = [0.15, 0.02, 4, 5.5];
+  const pane = [q(p(-w, y0, t), p(w, y0, t), p(w, y1, t), p(-w, y1, t)), q(p(w, y0, -t), p(-w, y0, -t), p(-w, y1, -t), p(w, y1, -t)),
+    q(p(w, y0, t), p(w, y0, -t), p(w, y1, -t), p(w, y1, t)), q(p(-w, y0, -t), p(-w, y0, t), p(-w, y1, t), p(-w, y1, -t)),
+    q(p(-w, y1, t), p(w, y1, t), p(w, y1, -t), p(-w, y1, -t)), q(p(-w, y0, -t), p(w, y0, -t), p(w, y0, t), p(-w, y0, t))];
+  const r = openingsWithinWalls(withFaces(boxes(small), ...pane));
+  assert.equal(r.judged, 0);
+  assert.equal(r.hostless, 1);
 });
 
 test('within-walls: a raking trim bar on a gable edge is a board, not an opening (maes-113-121 crown edge)', () => {

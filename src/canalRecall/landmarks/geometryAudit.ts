@@ -964,6 +964,20 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     const corners = [[bb.min[0], bb.min[2]], [bb.max[0], bb.min[2]], [bb.min[0], bb.max[2]], [bb.max[0], bb.max[2]]];
     const partFace = Math.max(skin / 2, (bb.max[1] - bb.min[1]) * Math.max(bb.max[0] - bb.min[0], bb.max[2] - bb.min[2]) * 0.5);
     const cands: {w: WallSegment; sd: number}[] = [], pieces: WallSegment[] = [];
+    // Backed: a plane in reach facing as the wall beside it stands under the part's span with its top below the part's foot (a front under a dormer or a
+    // roof light). Only such a part, or one turned off the wall (below), may skip a wall it stands wholly beside; any other
+    // part is judged against the wall beside it and fails as outside, as before round 17 (a window past a wall's end, wou-12-22; a ground-floor glass box beside its
+    // front, apollolaan-4; round 18 audit of the round 17 rule over every landmark and kit GLB).
+    const backed = (beside: WallSegment) => [...walls, ...slivers].some(w => {
+      if (w === beside || w.n[0] * beside.n[0] + w.n[1] * beside.n[1] < 0.94) return false;
+      const sds = corners.map(([x, z]) => w.n[0] * x + w.n[1] * z - w.d);
+      if (Math.max(...sds) < -0.8 || Math.min(...sds) > 0.8) return false;
+      const us = corners.map(([x, z]) => x * w.t[0] + z * w.t[1]);
+      return Math.max(...us) >= w.uMin - opt.tol && Math.min(...us) <= w.uMax + opt.tol && w.vMin <= bb.max[1] + 0.3 && footClearsWall(raster(w), Math.min(...us), Math.max(...us), bb.min[1]);
+    });
+    // Turned: a part facing more than ~10 degrees off the wall beside it stands on another face (a canted bay's side light
+    // beside a corner chamfer, obrecht-75-81: 18 degrees off); a pane parallel to the wall beside it is that wall's.
+    const turned = (w: WallSegment) => axisStrength > 0.3 && Math.abs(w.n[0] * axis[0] + w.n[1] * axis[1]) < 0.985;
     for (const w of [...walls, ...slivers]) {
       if (axisStrength > 0.3 && Math.abs(w.n[0] * axis[0] + w.n[1] * axis[1]) < 0.94) continue;
       const sds = corners.map(([x, z]) => w.n[0] * x + w.n[1] * z - w.d), lo = Math.min(...sds), hi = Math.max(...sds);
@@ -973,8 +987,8 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       // Wholly beside the wall (no wall column within the silhouette tolerance of the part's span): not its host. A window
       // poking past a wall's end still overlaps it and stays judged; a pane standing clear beside it belongs to another wall
       // (a dormer next to a gable on part of the front, heije-40-56; a canted bay's side light next to a corner chamfer,
-      // obrecht-75-81) and is judged there or counted hostless. Lean faces round 17.
-      if (Math.max(...us) < w.uMin - opt.tol || Math.min(...us) > w.uMax + opt.tol) continue;
+      // obrecht-75-81) and is judged there or counted hostless. Lean faces round 17; only when backed (round 18).
+      if ((turned(w) || backed(w)) && (Math.max(...us) < w.uMin - opt.tol || Math.min(...us) > w.uMax + opt.tol)) continue;
       // Wholly above the wall where the part stands: a dormer pane behind the cornice of a low house whose row cluster also
       // holds taller fronts (the cluster's vMax is the tallest member's; Eerste Helmersstraat 217-229 beside 213-215, #81).
       // A window rising past the wall top has its foot inside the wall; a part whose foot clears the wall's local top is a
