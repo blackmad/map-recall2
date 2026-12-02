@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Faces E-1: judge in the photo's projection (2026-12-02)
+
+- Fable's third consult: the sheets compared a strip shot from about 10 m with an ortho elevation, so set-back roofs read compressed. Measured: a point d m behind the facade reads at c + (h − c)·D/(D + d), with camera c ≈ 2.44 m and D ≈ 10–11 m. A 2.4 m mansard reads 0.7–1.3 m. Round D's plumb `ridgeCap` was lowering real roofs (mieris-24-30 2.51 → 1.01 m).
+- Code (717819f68d): `stripProjection.ts`; `ridgeCap` compares in projected space; `pano-view.ts` renders the model from the panorama poses into the strip frame, with an overlay. Moves 4 of 46 faces toward taller roofs; fit golden identical.
+- mieris-14-22 took the approved stepped-crest vocabulary with 5 hand edits and an automatic tower line: better plot by plot. mieris-24-30's taller mansard is proposed, not applied.
+
 ## Van Mierisstraat 24–30 roofline: one parapet line, stepped claw gables (2026-12-02)
 
 - David rejected the Round D sheet: a tower beside a lower block where the photo shows one parapet line, plain pentagon gables, and a slate band where the roof is a mansard with brick gables rising through it.
