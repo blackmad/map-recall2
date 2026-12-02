@@ -1,0 +1,201 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159143",
+   "addresses": [
+    "Ruysdaelkade 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 141-O",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001173918"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611112,
+     "lngLat": [
+      4.8872207,
+      52.3537831
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141-O",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164692",
+   "addresses": [
+    "Ruysdaelkade 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 143-H",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001173941"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611142,
+     "lngLat": [
+      4.8872195,
+      52.3537454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143-H",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167234",
+   "addresses": [
+    "Ruysdaelkade 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 145-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000801273"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506629001,
+     "lngLat": [
+      4.8872168,
+      52.3537044
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145-H",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "check_date": "2026-01-31",
+      "internet_access": "wlan",
+      "name": "Stone’s Coffeeshop",
+      "opening_hours": "PH,Mo-Su 08:00-01:00",
+      "phone": "+31 20 671 5370",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://coffeeshopstones.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163502",
+   "addresses": [
+    "Ruysdaelkade 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 147-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000801277"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152862",
+   "addresses": [
+    "Ruysdaelkade 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 149-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000801281"
+    },
+    {
+     "address": "Ruysdaelkade 149-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 212,
+     "bagId": "0363010012101668"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611219,
+     "lngLat": [
+      4.8872133,
+      52.3536186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "149-H",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Ruysdaelkade",
+      "check_date": "2026-01-31",
+      "cuisine": "steak_house",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "email": "bookingCRd@CannibaleRoyale.nl",
+      "name": "Cannibale Royale",
+      "opening_hours": "Mo-Th 17:00-01:00; Fr 17:00-02:00; Sa 12:00-02:00; Su 12:00-01:00",
+      "payment:cash": "no",
+      "phone": "+31 20 233 5860",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://cannibaleroyale.nl/nl/locaties/ruysdaelkade/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

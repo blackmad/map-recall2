@@ -1,0 +1,418 @@
+{
+ "street": "Eerste Jan van der Heijdenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161930",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000546517"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157106",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000546505"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161138",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000546493"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165234",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546487"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165415",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 36A",
+    "Eerste Jan van der Heijdenstraat 36B",
+    "Eerste Jan van der Heijdenstraat 36C",
+    "Eerste Jan van der Heijdenstraat 36",
+    "Eerste Jan van der Heijdenstraat 36E",
+    "Eerste Jan van der Heijdenstraat 36D",
+    "Eerste Jan van der Heijdenstraat 36F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000546480"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546481"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000546482"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000546485"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012071276"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 36F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012071277"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156789",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 34A",
+    "Eerste Jan van der Heijdenstraat 34B",
+    "Eerste Jan van der Heijdenstraat 34C",
+    "Eerste Jan van der Heijdenstraat 34D",
+    "Eerste Jan van der Heijdenstraat 34E",
+    "Eerste Jan van der Heijdenstraat 34F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001975918"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001975919"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001975920"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001975921"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001975922"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 34F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001975923"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165672",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000546451"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158626",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000546439"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152700",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000546425"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165250",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000546415"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159688",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000546408"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161032",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000546401"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160408",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001009437"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159731",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000639161"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233499",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 2",
+    "Eerste Jan van der Heijdenstraat 2A",
+    "Eerste Jan van der Heijdenstraat 4A",
+    "Eerste Jan van der Heijdenstraat 4B",
+    "Eerste Jan van der Heijdenstraat 4C",
+    "Eerste Jan van der Heijdenstraat 6A",
+    "Eerste Jan van der Heijdenstraat 6C",
+    "Eerste Jan van der Heijdenstraat 6B",
+    "Eerste Jan van der Heijdenstraat 8B",
+    "Eerste Jan van der Heijdenstraat 8C",
+    "Eerste Jan van der Heijdenstraat 8A",
+    "Eerste Jan van der Heijdenstraat 10A",
+    "Eerste Jan van der Heijdenstraat 10C",
+    "Eerste Jan van der Heijdenstraat 10B",
+    "Eerste Jan van der Heijdenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546375"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000546376"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546378"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546380"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546384"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546387"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000546388"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546385"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546382"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000546383"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000546377"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546379"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000546374"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001166013"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000546381"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  }
+ ]
+}

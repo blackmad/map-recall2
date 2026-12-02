@@ -1,0 +1,160 @@
+{
+ "street": "Waterpoortweg",
+ "seed": "0363100012061340",
+ "members": [
+  "0363100012061340",
+  "0363100012071774",
+  "0363100012155220"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012155220 (face continues: 101096 107783 114427)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071279",
+   "reason": "no frontage on Waterpoortweg: No footprint edge faces Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012078958",
+   "reason": "no frontage on Waterpoortweg: No footprint edge faces Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012094683",
+   "reason": "frontage 37.6 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012101069",
+   "reason": "frontage 100.3 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012103666",
+   "reason": "frontage 76.0 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012136981",
+   "reason": "frontage 81.4 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012150650",
+   "reason": "frontage 38.6 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012155319",
+   "reason": "frontage 71.7 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012160146",
+   "reason": "frontage 53.2 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012184175",
+   "reason": "frontage 45.9 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012193820",
+   "reason": "frontage 54.7 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012214935",
+   "reason": "frontage 55.3 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012214936",
+   "reason": "frontage 40.8 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012214937",
+   "reason": "frontage 62.5 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012214938",
+   "reason": "frontage 48.0 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012218549",
+   "reason": "no frontage on Waterpoortweg: No footprint edge faces Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012236358",
+   "reason": "frontage 93.5 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012102753",
+   "reason": "frontage 50.3 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012104281",
+   "reason": "frontage 69.2 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012201621",
+   "reason": "frontage 72.8 m from Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012071467",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091077",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131539",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012061340",
+   "alongM": 0,
+   "widthM": 21.97,
+   "eavesM": 17.15,
+   "roofMaxM": 22.15,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012071774",
+   "alongM": 21.63,
+   "widthM": 32.05,
+   "eavesM": 17.33,
+   "roofMaxM": 20.1,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012155220",
+   "alongM": 45.96,
+   "widthM": 16.6,
+   "eavesM": 17.31,
+   "roofMaxM": 20.03,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": []
+  }
+ ]
+}

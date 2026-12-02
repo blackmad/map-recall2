@@ -1,0 +1,697 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155660",
+   "addresses": [
+    "Ceintuurbaan 1",
+    "Ceintuurbaan 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 1",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001030069"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817605059,
+     "lngLat": [
+      4.8869363,
+      52.3523967
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Amsterdam-Ceintuurbaan",
+      "brand": "Goudwisselkantoor",
+      "brand:website": "https://www.goudwisselkantoor.nl/",
+      "brand:wikidata": "Q123943113",
+      "check_date": "2026-01-24",
+      "email": "amsterdam@goudwisselkantoor.nl",
+      "name": "Goudwisselkantoor",
+      "opening_hours": "Mo-Fr 09:30-17:30; Sa 09:30-17:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 475 07 37",
+      "shop": "gold_buyer",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.goudwisselkantoor.nl/kantoor/amsterdam-ceintuurbaan/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166782",
+   "addresses": [
+    "Ceintuurbaan 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 5-H",
+     "use": "sportfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000602265"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162519",
+   "addresses": [
+    "Ceintuurbaan 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000602268"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613309,
+     "lngLat": [
+      4.8872298,
+      52.3524353
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "note": "Formerly Hecke Electronics",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156807",
+   "addresses": [
+    "Ceintuurbaan 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000602271"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817614291,
+     "lngLat": [
+      4.8873168,
+      52.3524472
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9-H",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "check_date": "2026-01-24",
+      "cuisine": "mediterranean",
+      "diet:vegetarian": "yes",
+      "email": "info@maydanoz-amsterdam.nl",
+      "name": "Maydanoz",
+      "opening_hours": "Tu-Su 13:30-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 6761195",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://maydanoz-amsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162954",
+   "addresses": [
+    "Ceintuurbaan 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000602274"
+    },
+    {
+     "address": "Ceintuurbaan 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 179,
+     "bagId": "0363010012153643"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610192,
+     "lngLat": [
+      4.8874367,
+      52.3524644
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "bicycle_rental",
+      "branch": "Amsterdam Ceintuurbaan",
+      "brand": "Swapfiets",
+      "brand:wikidata": "Q62104374",
+      "email": "support.nl@swapfiets.com",
+      "name": "Swapfiets",
+      "network": "Swapfiets",
+      "network:wikidata": "Q62104374",
+      "opening_hours": "Mo-Fr 12:00-20:00; Sa-Su 12:00-17:00; PH off",
+      "operator": "Swapfiets",
+      "operator:type": "private",
+      "operator:wikidata": "Q62104374",
+      "phone": "+31 88 9911600",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158013",
+   "addresses": [
+    "Ceintuurbaan 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000602279"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152510",
+   "addresses": [
+    "Ceintuurbaan 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001026034"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332692577,
+     "lngLat": [
+      4.8875547,
+      52.3524806
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15-H",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "email": "info@pcrider.nl",
+      "name": "PC Rider",
+      "opening_hours": "Mo,Sa 10:00-17:00; Tu-Fr 09:00-17:00",
+      "phone": "+31 20 6264032",
+      "shop": "computer",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.pcrider.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13481823884,
+     "lngLat": [
+      4.8875989,
+      52.3524304
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161397",
+   "addresses": [
+    "Ceintuurbaan 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000602286"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332692578,
+     "lngLat": [
+      4.887634,
+      52.3524905
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1072ER",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "fixme": "Unclear if this store is closed. Front sign is painted over, but the store is not vacant",
+      "name": "Apples Fix",
+      "shop": "electronics",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159761",
+   "addresses": [
+    "Ceintuurbaan 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000602291"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611754,
+     "lngLat": [
+      4.8877129,
+      52.3525024
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "beauty": "nails",
+      "branch": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "email": "crystalnails.nl@gmail.com",
+      "name": "Crystal Nails",
+      "opening_hours": "Mo-Sa 10:00-18:00",
+      "phone": "+31 20 6752588",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163699",
+   "addresses": [
+    "Ceintuurbaan 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 21-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000602295"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154287",
+   "addresses": [
+    "Ceintuurbaan 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000602299"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611822,
+     "lngLat": [
+      4.8878645,
+      52.3525237
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "name": "Nena & Co",
+      "opening_hours": "Tu-We 10:00-18:00; Th-Fr 10:00-20:00; Sa 09:00-17:00",
+      "phone": "+31 20 2219129",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.nenaco.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163142",
+   "addresses": [
+    "Ceintuurbaan 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 25-H",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000602303"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611850,
+     "lngLat": [
+      4.8879452,
+      52.3525357
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "email": "info@r2property.nl",
+      "name": "R2 Property",
+      "office": "estate_agent",
+      "phone": "+31 20 2400877",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.r2property.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166574",
+   "addresses": [
+    "Ceintuurbaan 27",
+    "Ceintuurbaan 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 27-H",
+     "use": "kantoorfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000602307"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332692575,
+     "lngLat": [
+      4.8880561,
+      52.3525473
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "email": "info@fysiotherapieoudzuid.nl",
+      "healthcare": "physiotherapist",
+      "name": "Fysiotherapie Oud Zuid",
+      "phone": "+31 20 6763528",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.fysiotherapieoudzuid.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160089",
+   "addresses": [
+    "Ceintuurbaan 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 31-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000602314"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083637",
+   "addresses": [
+    "Ceintuurbaan 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 33-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000602319"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611978,
+     "lngLat": [
+      4.8882312,
+      52.3525708
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "name": "Goud Verkopen",
+      "opening_hours": "Tu-Fr 11:00-16:00",
+      "phone": "+31 20 6738200",
+      "shop": "gold_buyer",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://goudverkopenamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105649010,
+     "lngLat": [
+      4.888296,
+      52.3524833
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162247",
+   "addresses": [
+    "Ceintuurbaan 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 35-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000602323"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332692571,
+     "lngLat": [
+      4.8882938,
+      52.3525782
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35-H",
+      "addr:postcode": "1072ES",
+      "addr:street": "Ceintuurbaan",
+      "beauty": "nails;waxing;massage",
+      "check_date": "2026-01-24",
+      "email": "info@asepsis.nl",
+      "name": "Asepsis",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://asepsis.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105649010,
+     "lngLat": [
+      4.888296,
+      52.3524833
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158226",
+   "addresses": [
+    "Ceintuurbaan 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 37-H",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000602328"
+    },
+    {
+     "address": "Ceintuurbaan 37-H",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012597984"
+    },
+    {
+     "address": "Ceintuurbaan 37-1",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012597985"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332692569,
+     "lngLat": [
+      4.8883527,
+      52.3525868
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1072ET",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-24",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

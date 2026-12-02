@@ -1,0 +1,193 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012092769",
+   "addresses": [
+    "Dusartstraat 1",
+    "Dusartstraat 3A",
+    "Dusartstraat 3B",
+    "Dusartstraat 3C",
+    "Dusartstraat 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937361"
+    },
+    {
+     "address": "Dusartstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937362"
+    },
+    {
+     "address": "Dusartstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937363"
+    },
+    {
+     "address": "Dusartstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000937364"
+    },
+    {
+     "address": "Dusartstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000937360"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099321",
+   "addresses": [
+    "Dusartstraat 5A",
+    "Dusartstraat 5B",
+    "Dusartstraat 5C",
+    "Dusartstraat 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937365"
+    },
+    {
+     "address": "Dusartstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937366"
+    },
+    {
+     "address": "Dusartstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000937367"
+    },
+    {
+     "address": "Dusartstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000937368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155381",
+   "addresses": [
+    "Dusartstraat 7A",
+    "Dusartstraat 7B",
+    "Dusartstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000627824"
+    },
+    {
+     "address": "Dusartstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000627825"
+    },
+    {
+     "address": "Dusartstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000980367"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156281",
+   "addresses": [
+    "Dusartstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000627833"
+    },
+    {
+     "address": "Dusartstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012121968"
+    },
+    {
+     "address": "Dusartstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012171347"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159627",
+   "addresses": [
+    "Dusartstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 55-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000602368"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 257458848,
+     "lngLat": [
+      4.8892553,
+      52.3527042
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "pub",
+      "check_date": "2026-01-26",
+      "email": "cafehermes55@hotmail.com",
+      "internet_access": "wlan",
+      "name": "Café Hermes",
+      "opening_hours": "Mo 14:00-22:30; Tu-We 14:00-00:00; Th 14:00-01:00; Fr 14:00-03:00; Sa 12:00-03:00; Su 12:00-22:00",
+      "phone": "+31 20 6627303",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.cafehermes.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

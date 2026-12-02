@@ -1,0 +1,216 @@
+{
+ "street": "Waterpoortweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076564",
+   "addresses": [
+    "Waterpoortweg 237",
+    "Waterpoortweg 239",
+    "Waterpoortweg 241",
+    "Waterpoortweg 243",
+    "Waterpoortweg 245",
+    "Waterpoortweg 247",
+    "Waterpoortweg 249",
+    "Waterpoortweg 251",
+    "Waterpoortweg 253",
+    "Waterpoortweg 255",
+    "Waterpoortweg 257",
+    "Waterpoortweg 259",
+    "Waterpoortweg 261",
+    "Waterpoortweg 263",
+    "Waterpoortweg 265",
+    "Waterpoortweg 267",
+    "Waterpoortweg 269",
+    "Waterpoortweg 271",
+    "Waterpoortweg 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waterpoortweg 237",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956795"
+    },
+    {
+     "address": "Waterpoortweg 239",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956796"
+    },
+    {
+     "address": "Waterpoortweg 241",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956797"
+    },
+    {
+     "address": "Waterpoortweg 243",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956800"
+    },
+    {
+     "address": "Waterpoortweg 245",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956801"
+    },
+    {
+     "address": "Waterpoortweg 247",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956802"
+    },
+    {
+     "address": "Waterpoortweg 249",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956803"
+    },
+    {
+     "address": "Waterpoortweg 251",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956804"
+    },
+    {
+     "address": "Waterpoortweg 253",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956805"
+    },
+    {
+     "address": "Waterpoortweg 255",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956806"
+    },
+    {
+     "address": "Waterpoortweg 257",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000956807"
+    },
+    {
+     "address": "Waterpoortweg 259",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956808"
+    },
+    {
+     "address": "Waterpoortweg 261",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956809"
+    },
+    {
+     "address": "Waterpoortweg 263",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956810"
+    },
+    {
+     "address": "Waterpoortweg 265",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956811"
+    },
+    {
+     "address": "Waterpoortweg 267",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956814"
+    },
+    {
+     "address": "Waterpoortweg 269",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000956815"
+    },
+    {
+     "address": "Waterpoortweg 271",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000956816"
+    },
+    {
+     "address": "Waterpoortweg 273",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000956817"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091077",
+   "addresses": [
+    "Waterpoortweg 275",
+    "Waterpoortweg 277",
+    "Waterpoortweg 279",
+    "Waterpoortweg 281",
+    "Waterpoortweg 283",
+    "Waterpoortweg 285",
+    "Waterpoortweg 287",
+    "Waterpoortweg 289"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waterpoortweg 275",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956818"
+    },
+    {
+     "address": "Waterpoortweg 277",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956819"
+    },
+    {
+     "address": "Waterpoortweg 279",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956820"
+    },
+    {
+     "address": "Waterpoortweg 281",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956829"
+    },
+    {
+     "address": "Waterpoortweg 283",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956838"
+    },
+    {
+     "address": "Waterpoortweg 285",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956839"
+    },
+    {
+     "address": "Waterpoortweg 287",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956840"
+    },
+    {
+     "address": "Waterpoortweg 289",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000956841"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,680 @@
+{
+ "street": "Albert Cuypstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236905",
+   "addresses": [
+    "Albert Cuypstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010001983804"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454144,
+     "lngLat": [
+      4.8885889,
+      52.3547392
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41-H",
+      "addr:postcode": "1072CL",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "branch": "De Pijp",
+      "check_date": "2026-01-08",
+      "cuisine": "pizza",
+      "delivery": "yes",
+      "email": "andrea@pazziamsterdam.nl",
+      "name": "Pazzi",
+      "opening_hours": "Mo-Fr 17:00-22:00; Sa-Su 12:00-22:00",
+      "phone": "+31 20 846 3729",
+      "reservation": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.pazziamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160840",
+   "addresses": [
+    "Albert Cuypstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 43-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000563194"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454195,
+     "lngLat": [
+      4.8886829,
+      52.3547753
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43-H",
+      "addr:postcode": "1072CL",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "name": "Capricho Tours",
+      "opening_hours": "Mo-Fr 10:00-17:00; PH off",
+      "phone": "+31 20 6737342",
+      "shop": "travel_agency",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://caprichotours.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166373",
+   "addresses": [
+    "Albert Cuypstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 45-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000563202"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454343,
+     "lngLat": [
+      4.8887562,
+      52.3547936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45-H",
+      "addr:postcode": "1072CL",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "email": "yizhenmassage@gmail.com",
+      "name": "Yi Zhen Massagesalon",
+      "opening_hours": "Mo-Su 11:00-21:00",
+      "phone": "+31 20 7890018",
+      "shop": "massage",
+      "short_name": "Yi Zhen",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "http://www.yizhenmassagesalon.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160043",
+   "addresses": [
+    "Albert Cuypstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 47-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000563211"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454502,
+     "lngLat": [
+      4.8888293,
+      52.3548118
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47-H",
+      "addr:postcode": "1072CL",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-08",
+      "cuisine": "surinamese",
+      "name": "New Fusion",
+      "opening_hours": "We-Mo 12:00-22:00",
+      "phone": "+31 20 3790223",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155836",
+   "addresses": [
+    "Albert Cuypstraat 49"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236640",
+   "addresses": [
+    "Albert Cuypstraat 51",
+    "Albert Cuypstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 51-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000563225"
+    },
+    {
+     "address": "Albert Cuypstraat 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 308,
+     "bagId": "0363010012090202"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506086263,
+     "lngLat": [
+      4.8890361,
+      52.3548445
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-H",
+      "addr:postcode": "1072CM",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "email": "info@bakkenmetpassie.nl",
+      "name": "Bakken met Passie",
+      "opening_hours": "Tu-Sa 07:30-17:00",
+      "operator": "Simon Meijssen",
+      "phone": "+31 20 6701376",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2017-09-24",
+      "website": "https://bakkenmetpassie.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157792",
+   "addresses": [
+    "Albert Cuypstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000984141"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152725",
+   "addresses": [
+    "Albert Cuypstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 57-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000563245"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455209,
+     "lngLat": [
+      4.8891807,
+      52.3548762
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1072CM",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236506",
+   "addresses": [
+    "Albert Cuypstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 59-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000563252"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455250,
+     "lngLat": [
+      4.8892527,
+      52.3548846
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-H",
+      "addr:postcode": "1072CM",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "fast_food",
+      "branch": "Amsterdam Smashed Burger",
+      "check_date": "2026-01-08",
+      "cuisine": "burger",
+      "delivery": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "name": "The Butcher Smashed Burger",
+      "opening_hours": "Su-Th 12:00-23:00; Fr-Sa 12:00-01:00",
+      "operator": "The Butcher",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://the-butcher.com/smashedburger/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161971",
+   "addresses": [
+    "Albert Cuypstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012063888"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455440,
+     "lngLat": [
+      4.8893273,
+      52.3549005
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61-H",
+      "addr:postcode": "1072CM",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "cafe",
+      "check_date": "2026-01-08",
+      "cuisine": "bubble_tea",
+      "delivery": "yes",
+      "name": "Tea Guys",
+      "opening_hours": "Mo-Su 12:00-18:50",
+      "phone": "+31 20 2332622",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.teaguys.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159136",
+   "addresses": [
+    "Albert Cuypstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 63-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000563266"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455484,
+     "lngLat": [
+      4.8894006,
+      52.354922
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63-H",
+      "addr:postcode": "1072CM",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "email": "info@scentofbali.nl",
+      "name": "Scent Of Bali",
+      "opening_hours": "Mo-Su 11:00-21:00",
+      "phone": "+31 20 7558371",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://scentofbali.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012096104",
+   "addresses": [
+    "Albert Cuypstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000998565"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455617,
+     "lngLat": [
+      4.8894738,
+      52.3549403
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65-H",
+      "addr:postcode": "1072CN",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "branch": "Amsterdam",
+      "check_date": "2026-01-08",
+      "cuisine": "chinese",
+      "name": "Noord-Oost Chinees Eethuis",
+      "opening_hours": "We-Mo 12:00-22:00",
+      "phone": "+31 20 6623688",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://noordoosteethuis.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153608",
+   "addresses": [
+    "Albert Cuypstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 67-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000563282"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455672,
+     "lngLat": [
+      4.8895474,
+      52.3549408
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67-H",
+      "addr:postcode": "1072CN",
+      "addr:street": "Albert Cuypstraat",
+      "alt_name": "Maoz Vegan",
+      "amenity": "fast_food",
+      "branch": "Albert Cuypstraat",
+      "check_date": "2026-01-08",
+      "cuisine": "falafel",
+      "delivery": "yes",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "MaozFalafel",
+      "opening_hours": "Mo-Sa 11:00-21:00; Su 13:00-21:00",
+      "operator": "Maoz",
+      "outdoor_seating": "no",
+      "panoramax": "a8a1c95a-6394-4fea-8087-eec1034042b2",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 3701635",
+      "short_name": "Maoz",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://maozfalafel.eu/maozfalafel-falafel-restaurant-albert-cuypstraat-market-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110961",
+   "addresses": [
+    "Albert Cuypstraat 69",
+    "Albert Cuypstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 69-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 171,
+     "bagId": "0363010001173925"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506116240,
+     "lngLat": [
+      4.8896461,
+      52.3549601
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69-H",
+      "addr:postcode": "1072CN",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-08",
+      "cuisine": "surinamese;chinese",
+      "name": "Albina",
+      "opening_hours": "Tu-Sa 11:30-21:20; Su 12:15-21:20",
+      "phone": "+31 20 6755135",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.albina-amsterdam.nl",
+      "wheelchair": "yes",
+      "wikimedia_commons": "Category:Albina, Albert Cuypstraat, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13440562806,
+     "lngLat": [
+      4.8897013,
+      52.3549071
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154405",
+   "addresses": [
+    "Albert Cuypstraat 71A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 71A-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000563309"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156467",
+   "addresses": [
+    "Albert Cuypstraat 73",
+    "Albert Cuypstraat 73A",
+    "Albert Cuypstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 75",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000563333"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817456029,
+     "lngLat": [
+      4.8899892,
+      52.3550338
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "75",
+      "addr:postcode": "1072CN",
+      "addr:street": "Albert Cuypstraat",
+      "air_conditioning": "yes",
+      "amenity": "fast_food",
+      "branch": "Amsterdam Albert Cuyp",
+      "brand": "McDonald's",
+      "brand:wikidata": "Q38076",
+      "brand:wikipedia": "en:McDonald's",
+      "contact:phone": "+31 20 672 0500",
+      "contact:website": "https://mcdonaldsrestaurant.nl/amsterdam-albert-cuyp/restaurants/mcdonalds-amsterdam-albert-cuyp",
+      "cuisine": "burger",
+      "delivery": "yes",
+      "diet:gluten_free": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "McDonald's",
+      "opening_hours": "Mo-Th 09:00-01:00; Fr 09:00-03:00; Sa 08:00-03:00; Su 08:00-01:00",
+      "operator": "McDonald's",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

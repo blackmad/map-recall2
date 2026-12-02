@@ -1,0 +1,115 @@
+{
+ "face": "waterpoortweg-237-289",
+ "image": "staging/block-face/waterpoortweg-237-289/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1272,
+ "height": 1033,
+ "groundNAP": 0.645,
+ "heightM": 25.82,
+ "frame": {
+  "midRD": [
+   119625.39831250001,
+   488531.30175
+  ],
+  "uRD": [
+   -0.043839117199081026,
+   -0.9990386037602377
+  ],
+  "nRD": [
+   -0.9990386037602377,
+   0.043839117199081026
+  ]
+ },
+ "x0M": -16.25,
+ "x1M": 15.55,
+ "date": "2020-08-18",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012076564",
+   "x0M": -16.25,
+   "x1M": 0.35,
+   "px": [
+    0,
+    664
+   ],
+   "date": "2020-08-18",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001879_pano_0003_000123",
+     "timestamp": "2020-08-18T10:23:03.577010Z",
+     "distanceM": 7.6,
+     "obliquityDeg": 0.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001879_pano_0003_000122",
+     "timestamp": "2020-08-18T10:23:00.987020Z",
+     "distanceM": 9.9,
+     "obliquityDeg": 26.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001879_pano_0003_000124",
+     "timestamp": "2020-08-18T10:23:05.546990Z",
+     "distanceM": 8.1,
+     "obliquityDeg": 35.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012091077",
+   "x0M": 0.35,
+   "x1M": 15.55,
+   "px": [
+    664,
+    1272
+   ],
+   "date": "2020-08-18",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001879_pano_0003_000126",
+     "timestamp": "2020-08-18T10:23:09.141930Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 17.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-001879_pano_0003_000127",
+     "timestamp": "2020-08-18T10:23:11.197010Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 36.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2018-06-20": 0,
+  "2019-11-08": 1,
+  "2024-09-11": 1,
+  "2020-08-18": 2,
+  "2016-08-03": 1,
+  "2019-04-17": 1,
+  "2017-04-26": 0,
+  "2022-05-02": 0,
+  "2021-03-22": 0,
+  "2025-10-02": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

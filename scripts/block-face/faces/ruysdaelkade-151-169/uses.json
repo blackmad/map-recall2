@@ -1,0 +1,198 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157599",
+   "addresses": [
+    "Ruysdaelkade 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 151-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000801285"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157263",
+   "addresses": [
+    "Ruysdaelkade 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 153",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000996031"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164003",
+   "addresses": [
+    "Ruysdaelkade 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 155-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000801292"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167330",
+   "addresses": [
+    "Ruysdaelkade 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 157-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801295"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160955",
+   "addresses": [
+    "Ruysdaelkade 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 159-H",
+     "use": "kantoorfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000801299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157350",
+   "addresses": [
+    "Ruysdaelkade 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 161-H",
+     "use": "kantoorfunctie,sportfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000801303"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164729",
+   "addresses": [
+    "Ruysdaelkade 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 163-H",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000801307"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157569",
+   "addresses": [
+    "Ruysdaelkade 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 165-H",
+     "use": "kantoorfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000801311"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235993",
+   "addresses": [
+    "Ruysdaelkade 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 167-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001009422"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152978",
+   "addresses": [
+    "Ruysdaelkade 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 169-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000801319"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 847674568,
+     "lngLat": [
+      4.8871831,
+      52.3530243
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "169-H",
+      "addr:postcode": "1072AS",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "restaurant",
+      "check_date": "2026-01-31",
+      "email": "info@dameaandekade.nl",
+      "mobile": "+31630115120",
+      "name": "Dame Aan De Kade",
+      "opening_hours": "We-Th 17:00-00:00; Fr-Sa 15:00-02:00; Su 15:00-24:00",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.dameaandekade.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

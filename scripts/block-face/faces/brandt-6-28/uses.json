@@ -1,0 +1,314 @@
+{
+ "street": "Gerard Brandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082170",
+   "addresses": [
+    "Gerard Brandtstraat 26",
+    "Gerard Brandtstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000643249"
+    },
+    {
+     "address": "Gerard Brandtstraat 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2112,
+     "bagId": "0363010000643250"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1461617773,
+     "lngLat": [
+      4.8682736,
+      52.3599121
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1054JK",
+      "addr:street": "Gerard Brandtstraat",
+      "amenity": "theatre",
+      "check_date": "2026-07-15",
+      "name": "Orgelpark",
+      "website": "https://www.orgelpark.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q13963476",
+      "wikimedia_commons": "Category:Orgelpark",
+      "wikipedia": "nl:Orgelpark"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163958",
+   "addresses": [
+    "Gerard Brandtstraat 24",
+    "Gerard Brandtstraat 24A",
+    "Gerard Brandtstraat 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010000643248"
+    },
+    {
+     "address": "Gerard Brandtstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012083843"
+    },
+    {
+     "address": "Gerard Brandtstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012083844"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159499",
+   "addresses": [
+    "Gerard Brandtstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000643245"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158935",
+   "addresses": [
+    "Gerard Brandtstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000643243"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162093",
+   "addresses": [
+    "Gerard Brandtstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000643241"
+    },
+    {
+     "address": "Gerard Brandtstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012157279"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166480",
+   "addresses": [
+    "Gerard Brandtstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000643239"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160090",
+   "addresses": [
+    "Gerard Brandtstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000643237"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166022",
+   "addresses": [
+    "Gerard Brandtstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000643236"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161083",
+   "addresses": [
+    "Gerard Brandtstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000643234"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160370",
+   "addresses": [
+    "Gerard Brandtstraat 8",
+    "Gerard Brandtstraat 8A",
+    "Gerard Brandtstraat 8B",
+    "Gerard Brandtstraat 8C",
+    "Gerard Brandtstraat 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Brandtstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000643230"
+    },
+    {
+     "address": "Gerard Brandtstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012105979"
+    },
+    {
+     "address": "Gerard Brandtstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012105980"
+    },
+    {
+     "address": "Gerard Brandtstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012105981"
+    },
+    {
+     "address": "Gerard Brandtstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012109521"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237209",
+   "addresses": [
+    "Gerard Brandtstraat 6D",
+    "Gerard Brandtstraat 6F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 255-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000768931"
+    },
+    {
+     "address": "Overtoom 255-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012158522"
+    },
+    {
+     "address": "Gerard Brandtstraat 6F",
+     "use": "kantoorfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012565007"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810119911,
+     "lngLat": [
+      4.8678882,
+      52.360671
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "255-H",
+      "addr:postcode": "1054HW",
+      "addr:street": "Overtoom",
+      "amenity": "cafe",
+      "contact:instagram": "and_japonism",
+      "cuisine": "japanese",
+      "description": "rice donut shop, coffee and tea.",
+      "diet:gluten_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "&Japonism",
+      "old_name": "Tamariya",
+      "opening_hours": "We-Fr 08:30-16:00; Sa-Su 09:30-17:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "street": "Frans Halsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236375",
+   "addresses": [
+    "Frans Halsstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 108-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000638652"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817450799,
+     "lngLat": [
+      4.8882847,
+      52.3547367
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108-H",
+      "addr:postcode": "1072BZ",
+      "addr:street": "Frans Halsstraat",
+      "check_date": "2026-01-09",
+      "email": "info@hofmankappers.nl",
+      "female": "yes",
+      "male": "yes",
+      "name": "Hofman Kappers",
+      "opening_hours": "Tu-We,Fr 09:30-17:30; Th 09:30-20:30; Sa 10:00-17:00",
+      "phone": "+31 20 6700181",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.hofmankappers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236155",
+   "addresses": [
+    "Frans Halsstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001007954"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159548",
+   "addresses": [
+    "Frans Halsstraat 104"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110857",
+   "addresses": [
+    "Frans Halsstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000638640"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13069475125,
+     "lngLat": [
+      4.8882839,
+      52.3548814
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "102",
+      "addr:postcode": "1072LZ",
+      "addr:street": "Frans Halsstraat",
+      "check_date": "2026-01-09",
+      "name": "LIEV Amsterdam",
+      "note": "No contact details, only a few booking sites. Not clear what floor this is.",
+      "tourism": "apartment"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163338",
+   "addresses": [
+    "Frans Halsstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000638636"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156396",
+   "addresses": [
+    "Frans Halsstraat 98A",
+    "Frans Halsstraat 98B",
+    "Frans Halsstraat 98C",
+    "Frans Halsstraat 98D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001955845"
+    },
+    {
+     "address": "Frans Halsstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001955846"
+    },
+    {
+     "address": "Frans Halsstraat 98C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001955847"
+    },
+    {
+     "address": "Frans Halsstraat 98D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001955848"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166212",
+   "addresses": [
+    "Frans Halsstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000638627"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165675",
+   "addresses": [
+    "Frans Halsstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000638623"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156479",
+   "addresses": [
+    "Frans Halsstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010003758050"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2513015446,
+     "lngLat": [
+      4.8883273,
+      52.355106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "92-H",
+      "addr:postcode": "1072BX",
+      "addr:street": "Frans Halsstraat",
+      "craft": "tailor",
+      "name": "De Zilveren Schaar",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-17:00",
+      "phone": "+31 20 4706045",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

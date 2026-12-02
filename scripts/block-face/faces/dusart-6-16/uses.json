@@ -1,0 +1,226 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162211",
+   "addresses": [
+    "Dusartstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000602366"
+    },
+    {
+     "address": "Ceintuurbaan 53",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012173100"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 257441614,
+     "lngLat": [
+      4.8889526,
+      52.3526632
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53;53-H",
+      "addr:postcode": "1072ET",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "delivery": "yes",
+      "name": "Sarinah Java Kitchen",
+      "opening_hours": "Mo-Su 17:00-21:00",
+      "source": "BAG",
+      "source:date": "2023-12-22;2014-03-24",
+      "takeaway": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13481823895,
+     "lngLat": [
+      4.8889932,
+      52.352618
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167325",
+   "addresses": [
+    "Dusartstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000627865"
+    },
+    {
+     "address": "Dusartstraat 14-O",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000627866"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610986,
+     "lngLat": [
+      4.8889376,
+      52.3527084
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14-H",
+      "addr:postcode": "1072HR",
+      "addr:street": "Dusartstraat",
+      "check_date": "2026-01-31",
+      "fixme": "Onduidelijk of dit een tijdelijke of nieuwe locatie is. Verschillende bronnen geven verschillende adressen.",
+      "hairdresser": "barber",
+      "name": "Robbedoes Hairdesign",
+      "shop": "hairdresser",
+      "source": "BAG;https://www.coffeeshop.tours/",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162713",
+   "addresses": [
+    "Dusartstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000627857"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163942",
+   "addresses": [
+    "Dusartstraat 10",
+    "Dusartstraat 10A",
+    "Dusartstraat 10B",
+    "Dusartstraat 10C",
+    "Dusartstraat 10D",
+    "Dusartstraat 10E",
+    "Dusartstraat 10F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010001009821"
+    },
+    {
+     "address": "Dusartstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012118459"
+    },
+    {
+     "address": "Dusartstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118460"
+    },
+    {
+     "address": "Dusartstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012118461"
+    },
+    {
+     "address": "Dusartstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012118462"
+    },
+    {
+     "address": "Dusartstraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012118463"
+    },
+    {
+     "address": "Dusartstraat 10F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012118464"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153742",
+   "addresses": [
+    "Dusartstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000627828"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128371",
+   "addresses": [
+    "Dusartstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000627819"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

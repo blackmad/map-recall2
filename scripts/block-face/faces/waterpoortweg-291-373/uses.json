@@ -1,0 +1,330 @@
+{
+ "street": "Waterpoortweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061340",
+   "addresses": [
+    "Waterpoortweg 291",
+    "Waterpoortweg 293",
+    "Waterpoortweg 295",
+    "Waterpoortweg 297",
+    "Waterpoortweg 299",
+    "Waterpoortweg 301",
+    "Waterpoortweg 303",
+    "Waterpoortweg 305",
+    "Waterpoortweg 307",
+    "Waterpoortweg 309",
+    "Waterpoortweg 311",
+    "Waterpoortweg 313",
+    "Waterpoortweg 315",
+    "Waterpoortweg 317",
+    "Waterpoortweg 319"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waterpoortweg 299",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000957210"
+    },
+    {
+     "address": "Waterpoortweg 301",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957211"
+    },
+    {
+     "address": "Waterpoortweg 303",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957212"
+    },
+    {
+     "address": "Waterpoortweg 305",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957213"
+    },
+    {
+     "address": "Waterpoortweg 311",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000957214"
+    },
+    {
+     "address": "Waterpoortweg 319",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000957215"
+    },
+    {
+     "address": "Waterpoortweg 291",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956842"
+    },
+    {
+     "address": "Waterpoortweg 293",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956843"
+    },
+    {
+     "address": "Waterpoortweg 295",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956844"
+    },
+    {
+     "address": "Waterpoortweg 297",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000956846"
+    },
+    {
+     "address": "Waterpoortweg 307",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000956848"
+    },
+    {
+     "address": "Waterpoortweg 313",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000956849"
+    },
+    {
+     "address": "Waterpoortweg 315",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956850"
+    },
+    {
+     "address": "Waterpoortweg 309",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956855"
+    },
+    {
+     "address": "Waterpoortweg 317",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000956857"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071774",
+   "addresses": [
+    "Waterpoortweg 321",
+    "Waterpoortweg 323",
+    "Waterpoortweg 325",
+    "Waterpoortweg 327",
+    "Waterpoortweg 329",
+    "Waterpoortweg 331",
+    "Waterpoortweg 333",
+    "Waterpoortweg 335",
+    "Waterpoortweg 337",
+    "Waterpoortweg 339",
+    "Waterpoortweg 341",
+    "Waterpoortweg 343",
+    "Waterpoortweg 345",
+    "Waterpoortweg 347",
+    "Waterpoortweg 349",
+    "Waterpoortweg 351",
+    "Waterpoortweg 353",
+    "Waterpoortweg 355",
+    "Waterpoortweg 357"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waterpoortweg 321",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000957216"
+    },
+    {
+     "address": "Waterpoortweg 323",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000957217"
+    },
+    {
+     "address": "Waterpoortweg 325",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000957218"
+    },
+    {
+     "address": "Waterpoortweg 327",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000957219"
+    },
+    {
+     "address": "Waterpoortweg 329",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000957220"
+    },
+    {
+     "address": "Waterpoortweg 331",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000957221"
+    },
+    {
+     "address": "Waterpoortweg 333",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000957222"
+    },
+    {
+     "address": "Waterpoortweg 335",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000957223"
+    },
+    {
+     "address": "Waterpoortweg 337",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000957224"
+    },
+    {
+     "address": "Waterpoortweg 339",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000957225"
+    },
+    {
+     "address": "Waterpoortweg 341",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000957226"
+    },
+    {
+     "address": "Waterpoortweg 343",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957227"
+    },
+    {
+     "address": "Waterpoortweg 345",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957228"
+    },
+    {
+     "address": "Waterpoortweg 347",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957229"
+    },
+    {
+     "address": "Waterpoortweg 349",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957230"
+    },
+    {
+     "address": "Waterpoortweg 351",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957231"
+    },
+    {
+     "address": "Waterpoortweg 353",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957232"
+    },
+    {
+     "address": "Waterpoortweg 355",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957233"
+    },
+    {
+     "address": "Waterpoortweg 357",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957234"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155220",
+   "addresses": [
+    "Waterpoortweg 359",
+    "Waterpoortweg 361",
+    "Waterpoortweg 363",
+    "Waterpoortweg 365",
+    "Waterpoortweg 367",
+    "Waterpoortweg 369",
+    "Waterpoortweg 371",
+    "Waterpoortweg 373"
+   ],
+   "groundUnits": [
+    {
+     "address": "Waterpoortweg 359",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000957235"
+    },
+    {
+     "address": "Waterpoortweg 361",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957236"
+    },
+    {
+     "address": "Waterpoortweg 363",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957237"
+    },
+    {
+     "address": "Waterpoortweg 365",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000957238"
+    },
+    {
+     "address": "Waterpoortweg 367",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957239"
+    },
+    {
+     "address": "Waterpoortweg 369",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957240"
+    },
+    {
+     "address": "Waterpoortweg 371",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957241"
+    },
+    {
+     "address": "Waterpoortweg 373",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000957242"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

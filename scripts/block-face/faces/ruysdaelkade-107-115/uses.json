@@ -1,0 +1,197 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156265",
+   "addresses": [
+    "Ruysdaelkade 107A",
+    "Ruysdaelkade 107C",
+    "Ruysdaelkade 107B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 107C",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000980364"
+    },
+    {
+     "address": "Ruysdaelkade 107B",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012611427"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158923",
+   "addresses": [
+    "Ruysdaelkade 109",
+    "Ruysdaelkade 109E",
+    "Ruysdaelkade 109D",
+    "Ruysdaelkade 109C",
+    "Ruysdaelkade 109B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 109-H",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000801216"
+    },
+    {
+     "address": "Ruysdaelkade 109E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012611425"
+    },
+    {
+     "address": "Ruysdaelkade 109D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012611424"
+    },
+    {
+     "address": "Ruysdaelkade 109C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012611423"
+    },
+    {
+     "address": "Ruysdaelkade 109B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012611422"
+    },
+    {
+     "address": "Ruysdaelkade 109-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012611421"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160709",
+   "addresses": [
+    "Ruysdaelkade 111"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164896",
+   "addresses": [
+    "Ruysdaelkade 113",
+    "Ruysdaelkade 113A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 113-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000801224"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162914",
+   "addresses": [
+    "Ruysdaelkade 113A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 113A-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000955589"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159442",
+   "addresses": [
+    "Ruysdaelkade 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 115-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000548586"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2505936660,
+     "lngLat": [
+      4.8871814,
+      52.3547883
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1072AN",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "pub",
+      "check_date": "2026-01-09",
+      "email": "info@cafebinnenbuiten.nl",
+      "name": "Café Binnen Buiten",
+      "opening_hours": "Mo-Th,Su 12:00-01:00; Fr-Sa 11:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 6701640",
+      "short_name": "Binnen Buiten",
+      "source": "BAG",
+      "website": "https://cafebinnenbuiten.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2506116244,
+     "lngLat": [
+      4.8872638,
+      52.3547383
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15-H;17-H",
+      "addr:postcode": "1072CK",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-09",
+      "cuisine": "italian;pizza",
+      "email": "info@restaurantmonteverde.nl",
+      "name": "Ristorante & Pizzeria Monte Verde",
+      "opening_hours": "Mo-Su 12:30-23:00",
+      "phone": "+31 20 675 1165",
+      "short_name": "Monte Verde",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.restaurantmonteverde.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  }
+ ]
+}

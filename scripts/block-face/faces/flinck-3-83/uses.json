@@ -1,0 +1,435 @@
+{
+ "street": "Govert Flinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083278",
+   "addresses": [
+    "Govert Flinckstraat 3",
+    "Govert Flinckstraat 5",
+    "Govert Flinckstraat 7",
+    "Govert Flinckstraat 9",
+    "Govert Flinckstraat 11",
+    "Govert Flinckstraat 13",
+    "Govert Flinckstraat 15",
+    "Govert Flinckstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000937310"
+    },
+    {
+     "address": "Govert Flinckstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000937311"
+    },
+    {
+     "address": "Govert Flinckstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000937313"
+    },
+    {
+     "address": "Govert Flinckstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000937316"
+    },
+    {
+     "address": "Govert Flinckstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000937319"
+    },
+    {
+     "address": "Govert Flinckstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937322"
+    },
+    {
+     "address": "Govert Flinckstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937325"
+    },
+    {
+     "address": "Govert Flinckstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000937328"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100835",
+   "addresses": [
+    "Govert Flinckstraat 19",
+    "Govert Flinckstraat 21",
+    "Govert Flinckstraat 23",
+    "Govert Flinckstraat 25",
+    "Govert Flinckstraat 27",
+    "Govert Flinckstraat 29",
+    "Govert Flinckstraat 31",
+    "Govert Flinckstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000937320"
+    },
+    {
+     "address": "Govert Flinckstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937321"
+    },
+    {
+     "address": "Govert Flinckstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937323"
+    },
+    {
+     "address": "Govert Flinckstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937324"
+    },
+    {
+     "address": "Govert Flinckstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937326"
+    },
+    {
+     "address": "Govert Flinckstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000937327"
+    },
+    {
+     "address": "Govert Flinckstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000937329"
+    },
+    {
+     "address": "Govert Flinckstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000937330"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121342",
+   "addresses": [
+    "Govert Flinckstraat 35C",
+    "Govert Flinckstraat 35B",
+    "Govert Flinckstraat 35A",
+    "Govert Flinckstraat 35D",
+    "Govert Flinckstraat 35E",
+    "Govert Flinckstraat 37D",
+    "Govert Flinckstraat 37E",
+    "Govert Flinckstraat 37B",
+    "Govert Flinckstraat 37C",
+    "Govert Flinckstraat 37A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000648335"
+    },
+    {
+     "address": "Govert Flinckstraat 37E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000960383"
+    },
+    {
+     "address": "Govert Flinckstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648317"
+    },
+    {
+     "address": "Govert Flinckstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648316"
+    },
+    {
+     "address": "Govert Flinckstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648321"
+    },
+    {
+     "address": "Govert Flinckstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000648315"
+    },
+    {
+     "address": "Govert Flinckstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648318"
+    },
+    {
+     "address": "Govert Flinckstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648322"
+    },
+    {
+     "address": "Govert Flinckstraat 35E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000648319"
+    },
+    {
+     "address": "Govert Flinckstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648320"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11235723153,
+     "lngLat": [
+      4.8880198,
+      52.3541753
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2026-01-31",
+      "public_bookcase:type": "wooden_cabinet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100762",
+   "addresses": [
+    "Govert Flinckstraat 39D",
+    "Govert Flinckstraat 39B",
+    "Govert Flinckstraat 39C",
+    "Govert Flinckstraat 39A",
+    "Govert Flinckstraat 41E",
+    "Govert Flinckstraat 41A",
+    "Govert Flinckstraat 41D",
+    "Govert Flinckstraat 41C",
+    "Govert Flinckstraat 41B",
+    "Govert Flinckstraat 43A",
+    "Govert Flinckstraat 43C",
+    "Govert Flinckstraat 43B",
+    "Govert Flinckstraat 43D",
+    "Govert Flinckstraat 45D",
+    "Govert Flinckstraat 45B",
+    "Govert Flinckstraat 45C",
+    "Govert Flinckstraat 45A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000648339"
+    },
+    {
+     "address": "Govert Flinckstraat 41E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000648344"
+    },
+    {
+     "address": "Govert Flinckstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000648352"
+    },
+    {
+     "address": "Govert Flinckstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000648340"
+    },
+    {
+     "address": "Govert Flinckstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648350"
+    },
+    {
+     "address": "Govert Flinckstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648337"
+    },
+    {
+     "address": "Govert Flinckstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000648345"
+    },
+    {
+     "address": "Govert Flinckstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648343"
+    },
+    {
+     "address": "Govert Flinckstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648338"
+    },
+    {
+     "address": "Govert Flinckstraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000648347"
+    },
+    {
+     "address": "Govert Flinckstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648351"
+    },
+    {
+     "address": "Govert Flinckstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000648346"
+    },
+    {
+     "address": "Govert Flinckstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648336"
+    },
+    {
+     "address": "Govert Flinckstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648342"
+    },
+    {
+     "address": "Govert Flinckstraat 43D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000648348"
+    },
+    {
+     "address": "Govert Flinckstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648349"
+    },
+    {
+     "address": "Govert Flinckstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648341"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098763",
+   "addresses": [
+    "Govert Flinckstraat 47E",
+    "Govert Flinckstraat 47C",
+    "Govert Flinckstraat 47D",
+    "Govert Flinckstraat 47A",
+    "Govert Flinckstraat 47B",
+    "Govert Flinckstraat 49A",
+    "Govert Flinckstraat 49D",
+    "Govert Flinckstraat 49B",
+    "Govert Flinckstraat 49C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 47E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000648357"
+    },
+    {
+     "address": "Govert Flinckstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000648366"
+    },
+    {
+     "address": "Govert Flinckstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000648369"
+    },
+    {
+     "address": "Govert Flinckstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648367"
+    },
+    {
+     "address": "Govert Flinckstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648355"
+    },
+    {
+     "address": "Govert Flinckstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648356"
+    },
+    {
+     "address": "Govert Flinckstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648368"
+    },
+    {
+     "address": "Govert Flinckstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000648353"
+    },
+    {
+     "address": "Govert Flinckstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648354"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

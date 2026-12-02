@@ -1,0 +1,186 @@
+{
+ "street": "Hercules Seghersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061406",
+   "addresses": [
+    "Hercules Seghersstraat 9",
+    "Hercules Seghersstraat 11",
+    "Hercules Seghersstraat 13",
+    "Hercules Seghersstraat 15",
+    "Hercules Seghersstraat 17",
+    "Hercules Seghersstraat 19",
+    "Hercules Seghersstraat 21",
+    "Hercules Seghersstraat 23",
+    "Hercules Seghersstraat 25",
+    "Hercules Seghersstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hercules Seghersstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000903633"
+    },
+    {
+     "address": "Hercules Seghersstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903635"
+    },
+    {
+     "address": "Hercules Seghersstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903637"
+    },
+    {
+     "address": "Hercules Seghersstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903639"
+    },
+    {
+     "address": "Hercules Seghersstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903664"
+    },
+    {
+     "address": "Hercules Seghersstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903665"
+    },
+    {
+     "address": "Hercules Seghersstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903667"
+    },
+    {
+     "address": "Hercules Seghersstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903669"
+    },
+    {
+     "address": "Hercules Seghersstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000903671"
+    },
+    {
+     "address": "Hercules Seghersstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000903641"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142959",
+   "addresses": [
+    "Hercules Seghersstraat 29",
+    "Hercules Seghersstraat 31",
+    "Hercules Seghersstraat 33",
+    "Hercules Seghersstraat 35",
+    "Hercules Seghersstraat 37",
+    "Hercules Seghersstraat 39",
+    "Hercules Seghersstraat 41",
+    "Hercules Seghersstraat 43",
+    "Hercules Seghersstraat 45",
+    "Hercules Seghersstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hercules Seghersstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903673"
+    },
+    {
+     "address": "Hercules Seghersstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903675"
+    },
+    {
+     "address": "Hercules Seghersstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903677"
+    },
+    {
+     "address": "Hercules Seghersstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000903679"
+    },
+    {
+     "address": "Hercules Seghersstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000903683"
+    },
+    {
+     "address": "Hercules Seghersstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903685"
+    },
+    {
+     "address": "Hercules Seghersstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903686"
+    },
+    {
+     "address": "Hercules Seghersstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000903687"
+    },
+    {
+     "address": "Hercules Seghersstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000903688"
+    },
+    {
+     "address": "Hercules Seghersstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001009419"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925491681,
+     "lngLat": [
+      4.8887493,
+      52.353801
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "ref": "REK00427",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

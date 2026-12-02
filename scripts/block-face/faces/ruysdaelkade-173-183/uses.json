@@ -1,0 +1,157 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159355",
+   "addresses": [
+    "Ruysdaelkade 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 173-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000801323"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091346",
+   "addresses": [
+    "Ruysdaelkade 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 175-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000801327"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236120",
+   "addresses": [
+    "Ruysdaelkade 177",
+    "Ruysdaelkade 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 177-H",
+     "use": "industriefunctie",
+     "areaM2": 229,
+     "bagId": "0363010000801331"
+    },
+    {
+     "address": "Ruysdaelkade 177-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012129850"
+    },
+    {
+     "address": "Ruysdaelkade 179-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012129851"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161001",
+   "addresses": [
+    "Ruysdaelkade 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 181-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000801338"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611738,
+     "lngLat": [
+      4.8869326,
+      52.3525082
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "181-H;181",
+      "addr:postcode": "1072AT",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "restaurant",
+      "check_date": "2026-01-24",
+      "cuisine": "ramen",
+      "diet:vegetarian": "yes",
+      "name": "Smaak Ramen",
+      "opening_hours": "Th-Mo 17:00-21:30",
+      "reservation": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160618",
+   "addresses": [
+    "Ruysdaelkade 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 183-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000801342"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611742,
+     "lngLat": [
+      4.8869325,
+      52.3524567
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "183-H",
+      "addr:postcode": "1072AT",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "fast_food",
+      "check_date": "2026-01-24",
+      "cuisine": "mexican",
+      "delivery": "yes",
+      "drive_through": "no",
+      "name": "Señor Mostachio",
+      "opening_hours": "Mo-We 14:00-22:00; Th 16:00-22:00; Fr-Su 14:00-23:30",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

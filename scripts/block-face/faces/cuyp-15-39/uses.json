@@ -1,0 +1,524 @@
+{
+ "street": "Albert Cuypstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165953",
+   "addresses": [
+    "Albert Cuypstraat 15",
+    "Albert Cuypstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 198,
+     "bagId": "0363010001988505"
+    },
+    {
+     "address": "Albert Cuypstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 211,
+     "bagId": "0363010012139550"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506116244,
+     "lngLat": [
+      4.8872638,
+      52.3547383
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15-H;17-H",
+      "addr:postcode": "1072CK",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-09",
+      "cuisine": "italian;pizza",
+      "email": "info@restaurantmonteverde.nl",
+      "name": "Ristorante & Pizzeria Monte Verde",
+      "opening_hours": "Mo-Su 12:30-23:00",
+      "phone": "+31 20 675 1165",
+      "short_name": "Monte Verde",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.restaurantmonteverde.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156146",
+   "addresses": [
+    "Albert Cuypstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 19-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000563116"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157211",
+   "addresses": [
+    "Albert Cuypstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000563124"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166440",
+   "addresses": [
+    "Albert Cuypstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000563132"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163637",
+   "addresses": [
+    "Albert Cuypstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 25-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000937464"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817452776,
+     "lngLat": [
+      4.8876411,
+      52.3547348
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25-H",
+      "addr:postcode": "1072CK",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-09",
+      "delivery": "yes",
+      "name": "Healthcafé de Graal",
+      "name:en": "De Graal Health Cafe",
+      "opening_hours": "Mo 15:00-22:00; Tu-Th 14:00-22:00; Fr 10:00-01:00; Sa 12:00-01:00; Su 12:00-24:00",
+      "short_name": "De Graal",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.healthcafedegraal-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159896",
+   "addresses": [
+    "Albert Cuypstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012078454"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817453039,
+     "lngLat": [
+      4.8876836,
+      52.3547267
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1072CK",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-09",
+      "email": "tbike020@gmail.com",
+      "name": "T-bike",
+      "opening_hours": "Tu-Fr 10:00-19:00; Sa 10:00-18:00; Su 12:00-17:00",
+      "service:bicycle:rental": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164068",
+   "addresses": [
+    "Albert Cuypstraat 29"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152622",
+   "addresses": [
+    "Albert Cuypstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 179,
+     "bagId": "0363010001002673"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2505936657,
+     "lngLat": [
+      4.8878177,
+      52.3547197
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31-H",
+      "addr:postcode": "1072CL",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-09",
+      "cuisine": "french",
+      "email": "Info@bisous-official.com",
+      "name": "Bisous",
+      "old_name": "Floreyn",
+      "opening_hours": "Mo-We 17:30-01:00, Th 14:00-01:00, Fr-Sa 14:00-02:00",
+      "phone": "+31 20 227 9898",
+      "reservation": "yes",
+      "reservation:email": "reservations@bisous-official.com",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bisous-official.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236433",
+   "addresses": [
+    "Albert Cuypstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 33-H",
+     "use": "winkelfunctie",
+     "areaM2": 287,
+     "bagId": "0363010000563159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236434",
+   "addresses": [
+    "Albert Cuypstraat 35",
+    "Albert Cuypstraat 35E",
+    "Albert Cuypstraat 35F",
+    "Albert Cuypstraat 35G",
+    "Albert Cuypstraat 35H",
+    "Albert Cuypstraat 35K",
+    "Albert Cuypstraat 35L",
+    "Albert Cuypstraat 35C",
+    "Albert Cuypstraat 35D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 35E",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012149391"
+    },
+    {
+     "address": "Albert Cuypstraat 35F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012149392"
+    },
+    {
+     "address": "Albert Cuypstraat 35G",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012149393"
+    },
+    {
+     "address": "Albert Cuypstraat 35H",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012149394"
+    },
+    {
+     "address": "Albert Cuypstraat 35K",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012149395"
+    },
+    {
+     "address": "Albert Cuypstraat 35L",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012149396"
+    },
+    {
+     "address": "Albert Cuypstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012158770"
+    },
+    {
+     "address": "Albert Cuypstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012158771"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236331",
+   "addresses": [
+    "Albert Cuypstraat 37",
+    "Albert Cuypstraat 37A",
+    "Albert Cuypstraat 37B",
+    "Albert Cuypstraat 39",
+    "Albert Cuypstraat 39G",
+    "Albert Cuypstraat 39H",
+    "Albert Cuypstraat 39L",
+    "Albert Cuypstraat 39E",
+    "Albert Cuypstraat 39B",
+    "Albert Cuypstraat 39A",
+    "Albert Cuypstraat 39D",
+    "Albert Cuypstraat 39F",
+    "Albert Cuypstraat 39K",
+    "Albert Cuypstraat 39M",
+    "Albert Cuypstraat 39N",
+    "Albert Cuypstraat 39C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000563170"
+    },
+    {
+     "address": "Albert Cuypstraat 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000563179"
+    },
+    {
+     "address": "Frans Halsstraat 110-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000638656"
+    },
+    {
+     "address": "Frans Halsstraat 110",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001964627"
+    },
+    {
+     "address": "Albert Cuypstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001964628"
+    },
+    {
+     "address": "Albert Cuypstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001964629"
+    },
+    {
+     "address": "Albert Cuypstraat 39G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001964630"
+    },
+    {
+     "address": "Albert Cuypstraat 39H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001964631"
+    },
+    {
+     "address": "Albert Cuypstraat 39L",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001964632"
+    },
+    {
+     "address": "Albert Cuypstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001964633"
+    },
+    {
+     "address": "Albert Cuypstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001964634"
+    },
+    {
+     "address": "Albert Cuypstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001964636"
+    },
+    {
+     "address": "Albert Cuypstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001964637"
+    },
+    {
+     "address": "Albert Cuypstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001964638"
+    },
+    {
+     "address": "Albert Cuypstraat 39K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001964639"
+    },
+    {
+     "address": "Albert Cuypstraat 39M",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001964640"
+    },
+    {
+     "address": "Albert Cuypstraat 39N",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001964641"
+    },
+    {
+     "address": "Albert Cuypstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001964635"
+    }
+   ],
+   "units": 27,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817450799,
+     "lngLat": [
+      4.8882847,
+      52.3547367
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108-H",
+      "addr:postcode": "1072BZ",
+      "addr:street": "Frans Halsstraat",
+      "check_date": "2026-01-09",
+      "email": "info@hofmankappers.nl",
+      "female": "yes",
+      "male": "yes",
+      "name": "Hofman Kappers",
+      "opening_hours": "Tu-We,Fr 09:30-17:30; Th 09:30-20:30; Sa 10:00-17:00",
+      "phone": "+31 20 6700181",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.hofmankappers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 2817451425,
+     "lngLat": [
+      4.8882584,
+      52.3546921
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1072BZ",
+      "addr:street": "Frans Halsstraat",
+      "check_date": "2026-01-09",
+      "email": "info@doeksenklein.nl",
+      "name": "Doeksen Klein",
+      "office": "estate_agent",
+      "opening_hours": "Mo-Fr 09:00-17:00",
+      "phone": "+31 20 7235300",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.doeksenklein.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

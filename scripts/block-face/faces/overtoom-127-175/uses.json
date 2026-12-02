@@ -1,0 +1,570 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157081",
+   "addresses": [
+    "Overtoom 127",
+    "Overtoom 127A",
+    "Overtoom 127B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 127",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000768554"
+    },
+    {
+     "address": "Overtoom 127A",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012171453"
+    },
+    {
+     "address": "Overtoom 127B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012171454"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160716",
+   "addresses": [
+    "Overtoom 129",
+    "Overtoom 129A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 129",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010001036914"
+    },
+    {
+     "address": "Overtoom 129A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001036915"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159749",
+   "addresses": [
+    "Overtoom 131A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 131A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001036913"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233602",
+   "addresses": [
+    "Overtoom 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 133",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000768568"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810111147,
+     "lngLat": [
+      4.8732162,
+      52.3620157
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1054HE",
+      "addr:street": "Overtoom",
+      "name": "Lilian optiek",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012107058",
+   "addresses": [
+    "Overtoom 135",
+    "Overtoom 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 135-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 384,
+     "bagId": "0363010000768573"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2411531964,
+     "lngLat": [
+      4.8731271,
+      52.3619887
+     ],
+     "tags": {
+      "name": "Contempera",
+      "note": "closed here; the bookshop \"Pied à Terre\" (\"JvW\") is now part of Scheltema, Rokin 8, Amsterdam.",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155567",
+   "addresses": [
+    "Overtoom 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 139-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000768580"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2429947212,
+     "lngLat": [
+      4.872998,
+      52.3619536
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139",
+      "addr:postcode": "1054HG",
+      "addr:street": "Overtoom",
+      "alt_name": "Trommton",
+      "brand": "Brompton Bicycle",
+      "brand:wikidata": "Q926943",
+      "name": "Trompton",
+      "old_name": "Brompton Junction",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "shop": "bicycle",
+      "website": "http://trompton.nl/winkel_amsterdam",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012101780",
+   "addresses": [
+    "Overtoom 141",
+    "Overtoom 141A",
+    "Overtoom 143",
+    "Overtoom 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 141",
+     "use": "kantoorfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000768586"
+    },
+    {
+     "address": "Overtoom 141A",
+     "use": "kantoorfunctie",
+     "areaM2": 1194,
+     "bagId": "0363010000768587"
+    },
+    {
+     "address": "Overtoom 141",
+     "use": "kantoorfunctie,sportfunctie",
+     "areaM2": 1305,
+     "bagId": "0363010012087434"
+    },
+    {
+     "address": "Overtoom 141",
+     "use": "kantoorfunctie",
+     "areaM2": 1522,
+     "bagId": "0363010012156838"
+    },
+    {
+     "address": "Overtoom 143",
+     "use": "sportfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012156839"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810111163,
+     "lngLat": [
+      4.8729233,
+      52.3619605
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141",
+      "addr:postcode": "1054HG",
+      "addr:street": "Overtoom",
+      "name": "BounceSpace",
+      "office": "coworking",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bouncespace.co/locations/overtoom-amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161117",
+   "addresses": [
+    "Overtoom 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 147-H",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000768596"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810111172,
+     "lngLat": [
+      4.8727478,
+      52.3619143
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147-H",
+      "addr:postcode": "1054HG",
+      "addr:street": "Overtoom",
+      "name": "Cijfers en Letters",
+      "office": "advertising_agency",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://cijfersenletters.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237106",
+   "addresses": [
+    "Overtoom 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 149-H",
+     "use": "winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000768602"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123146",
+   "addresses": [
+    "Overtoom 157D",
+    "Overtoom 157A",
+    "Overtoom 157C",
+    "Overtoom 157B",
+    "Overtoom 159E",
+    "Overtoom 159D",
+    "Overtoom 159A",
+    "Overtoom 159C",
+    "Overtoom 159B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 157D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000768628"
+    },
+    {
+     "address": "Overtoom 159E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000768633"
+    },
+    {
+     "address": "Overtoom 159D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768632"
+    },
+    {
+     "address": "Overtoom 159A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768629"
+    },
+    {
+     "address": "Overtoom 157A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000768625"
+    },
+    {
+     "address": "Overtoom 157C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000768627"
+    },
+    {
+     "address": "Overtoom 159C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768631"
+    },
+    {
+     "address": "Overtoom 157B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000768626"
+    },
+    {
+     "address": "Overtoom 159B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768630"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9206293062,
+     "lngLat": [
+      4.8726182,
+      52.3618998
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2025-04-17",
+      "lit": "no",
+      "public_bookcase:type": "wooden_cabinet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118761",
+   "addresses": [
+    "Overtoom 161E",
+    "Overtoom 161D",
+    "Overtoom 161A",
+    "Overtoom 161C",
+    "Overtoom 161B",
+    "Overtoom 163D",
+    "Overtoom 163E",
+    "Overtoom 163B",
+    "Overtoom 163A",
+    "Overtoom 163C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 161E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000768641"
+    },
+    {
+     "address": "Overtoom 163D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000768647"
+    },
+    {
+     "address": "Overtoom 163E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000768648"
+    },
+    {
+     "address": "Overtoom 161D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000768640"
+    },
+    {
+     "address": "Overtoom 161A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768637"
+    },
+    {
+     "address": "Overtoom 163B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768645"
+    },
+    {
+     "address": "Overtoom 161C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000768639"
+    },
+    {
+     "address": "Overtoom 163A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768644"
+    },
+    {
+     "address": "Overtoom 163C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768646"
+    },
+    {
+     "address": "Overtoom 161B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000768638"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061351",
+   "addresses": [
+    "Overtoom 165A",
+    "Overtoom 165C",
+    "Overtoom 165D",
+    "Overtoom 165B",
+    "Overtoom 165E",
+    "Overtoom 167A",
+    "Overtoom 167C",
+    "Overtoom 167E",
+    "Overtoom 167F",
+    "Overtoom 167B",
+    "Overtoom 167D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 165A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000768653"
+    },
+    {
+     "address": "Overtoom 167A",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000768662"
+    },
+    {
+     "address": "Overtoom 167C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000768664"
+    },
+    {
+     "address": "Overtoom 167E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000768666"
+    },
+    {
+     "address": "Overtoom 165C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768655"
+    },
+    {
+     "address": "Overtoom 167F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000768667"
+    },
+    {
+     "address": "Overtoom 165D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768656"
+    },
+    {
+     "address": "Overtoom 167B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000768663"
+    },
+    {
+     "address": "Overtoom 167D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000768665"
+    },
+    {
+     "address": "Overtoom 165B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768654"
+    },
+    {
+     "address": "Overtoom 165E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000768657"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

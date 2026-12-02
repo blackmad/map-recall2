@@ -1,0 +1,888 @@
+{
+ "street": "Haarlemmerweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012101656",
+   "addresses": [
+    "Haarlemmerweg 217B",
+    "Haarlemmerweg 217A",
+    "Haarlemmerweg 219B",
+    "Haarlemmerweg 219A",
+    "Haarlemmerweg 221B",
+    "Haarlemmerweg 221A",
+    "Haarlemmerweg 223A",
+    "Haarlemmerweg 223B",
+    "Haarlemmerweg 225B",
+    "Haarlemmerweg 225A",
+    "Haarlemmerweg 227B",
+    "Haarlemmerweg 227D",
+    "Haarlemmerweg 227A",
+    "Haarlemmerweg 227C",
+    "Haarlemmerweg 229C",
+    "Haarlemmerweg 229A",
+    "Haarlemmerweg 229D",
+    "Haarlemmerweg 229B",
+    "Haarlemmerweg 231B",
+    "Haarlemmerweg 231A",
+    "Haarlemmerweg 233",
+    "Haarlemmerweg 235",
+    "Haarlemmerweg 237B",
+    "Haarlemmerweg 237D",
+    "Haarlemmerweg 237A",
+    "Haarlemmerweg 237C",
+    "Haarlemmerweg 237E",
+    "Haarlemmerweg 239A",
+    "Haarlemmerweg 239C",
+    "Haarlemmerweg 239E",
+    "Haarlemmerweg 239B",
+    "Haarlemmerweg 239D",
+    "Haarlemmerweg 241",
+    "Haarlemmerweg 243A",
+    "Haarlemmerweg 243B",
+    "Haarlemmerweg 245A",
+    "Haarlemmerweg 245C",
+    "Haarlemmerweg 245B",
+    "Haarlemmerweg 245D",
+    "Haarlemmerweg 247A",
+    "Haarlemmerweg 247C",
+    "Haarlemmerweg 247B",
+    "Haarlemmerweg 247D",
+    "Haarlemmerweg 249A",
+    "Haarlemmerweg 249C",
+    "Haarlemmerweg 249B",
+    "Haarlemmerweg 249D",
+    "Haarlemmerweg 251D",
+    "Haarlemmerweg 251A",
+    "Haarlemmerweg 251C",
+    "Haarlemmerweg 251B",
+    "Haarlemmerweg 253B",
+    "Haarlemmerweg 253D",
+    "Haarlemmerweg 253A",
+    "Haarlemmerweg 253C",
+    "Haarlemmerweg 255B",
+    "Haarlemmerweg 255D",
+    "Haarlemmerweg 255A",
+    "Haarlemmerweg 255C",
+    "Haarlemmerweg 257B",
+    "Haarlemmerweg 257D",
+    "Haarlemmerweg 257A",
+    "Haarlemmerweg 257C",
+    "Haarlemmerweg 259D",
+    "Haarlemmerweg 259A",
+    "Haarlemmerweg 259B",
+    "Haarlemmerweg 259C",
+    "Haarlemmerweg 261",
+    "Haarlemmerweg 263B",
+    "Haarlemmerweg 263A",
+    "Haarlemmerweg 265A",
+    "Haarlemmerweg 265B",
+    "Haarlemmerweg 267B",
+    "Haarlemmerweg 267A",
+    "Haarlemmerweg 269B",
+    "Haarlemmerweg 269D",
+    "Haarlemmerweg 269A",
+    "Haarlemmerweg 269C",
+    "Haarlemmerweg 271A",
+    "Haarlemmerweg 271D",
+    "Haarlemmerweg 271B",
+    "Haarlemmerweg 271C",
+    "Haarlemmerweg 273B",
+    "Haarlemmerweg 273A",
+    "Haarlemmerweg 275B",
+    "Haarlemmerweg 275A",
+    "Haarlemmerweg 277",
+    "Haarlemmerweg 279D",
+    "Haarlemmerweg 279A",
+    "Haarlemmerweg 279C",
+    "Haarlemmerweg 279B",
+    "Haarlemmerweg 279E",
+    "Haarlemmerweg 281E",
+    "Haarlemmerweg 281B",
+    "Haarlemmerweg 281C",
+    "Haarlemmerweg 281A",
+    "Haarlemmerweg 281D",
+    "Haarlemmerweg 283A",
+    "Haarlemmerweg 283B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 251D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964658"
+    },
+    {
+     "address": "Haarlemmerweg 253B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964659"
+    },
+    {
+     "address": "Haarlemmerweg 253D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964660"
+    },
+    {
+     "address": "Haarlemmerweg 255B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964661"
+    },
+    {
+     "address": "Haarlemmerweg 255D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964662"
+    },
+    {
+     "address": "Haarlemmerweg 257B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964663"
+    },
+    {
+     "address": "Haarlemmerweg 257D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964664"
+    },
+    {
+     "address": "Haarlemmerweg 259D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964665"
+    },
+    {
+     "address": "Haarlemmerweg 267B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000964666"
+    },
+    {
+     "address": "Haarlemmerweg 271A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964667"
+    },
+    {
+     "address": "Haarlemmerweg 275B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000964668"
+    },
+    {
+     "address": "Haarlemmerweg 279D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000964669"
+    },
+    {
+     "address": "Haarlemmerweg 281E",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000964670"
+    },
+    {
+     "address": "Haarlemmerweg 217B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000979175"
+    },
+    {
+     "address": "Haarlemmerweg 219B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979176"
+    },
+    {
+     "address": "Haarlemmerweg 221B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979177"
+    },
+    {
+     "address": "Haarlemmerweg 223A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000979178"
+    },
+    {
+     "address": "Haarlemmerweg 225B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979179"
+    },
+    {
+     "address": "Haarlemmerweg 227B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979180"
+    },
+    {
+     "address": "Haarlemmerweg 227D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979181"
+    },
+    {
+     "address": "Haarlemmerweg 229C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000979182"
+    },
+    {
+     "address": "Haarlemmerweg 229A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979183"
+    },
+    {
+     "address": "Haarlemmerweg 231B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979184"
+    },
+    {
+     "address": "Haarlemmerweg 235",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000979185"
+    },
+    {
+     "address": "Haarlemmerweg 237B",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000979186"
+    },
+    {
+     "address": "Haarlemmerweg 237D",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000979187"
+    },
+    {
+     "address": "Haarlemmerweg 239A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000979188"
+    },
+    {
+     "address": "Haarlemmerweg 239C",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000979189"
+    },
+    {
+     "address": "Haarlemmerweg 239E",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000979190"
+    },
+    {
+     "address": "Haarlemmerweg 243A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000979191"
+    },
+    {
+     "address": "Haarlemmerweg 245A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979192"
+    },
+    {
+     "address": "Haarlemmerweg 245C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979193"
+    },
+    {
+     "address": "Haarlemmerweg 247A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979194"
+    },
+    {
+     "address": "Haarlemmerweg 247C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979195"
+    },
+    {
+     "address": "Haarlemmerweg 249A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979196"
+    },
+    {
+     "address": "Haarlemmerweg 249C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979197"
+    },
+    {
+     "address": "Haarlemmerweg 251A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979198"
+    },
+    {
+     "address": "Haarlemmerweg 251C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979199"
+    },
+    {
+     "address": "Haarlemmerweg 253A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979200"
+    },
+    {
+     "address": "Haarlemmerweg 253C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979201"
+    },
+    {
+     "address": "Haarlemmerweg 255A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979202"
+    },
+    {
+     "address": "Haarlemmerweg 255C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979203"
+    },
+    {
+     "address": "Haarlemmerweg 257A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979204"
+    },
+    {
+     "address": "Haarlemmerweg 257C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979205"
+    },
+    {
+     "address": "Haarlemmerweg 259A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979206"
+    },
+    {
+     "address": "Haarlemmerweg 261",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979207"
+    },
+    {
+     "address": "Haarlemmerweg 263B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979208"
+    },
+    {
+     "address": "Haarlemmerweg 267A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000979209"
+    },
+    {
+     "address": "Haarlemmerweg 269B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000979210"
+    },
+    {
+     "address": "Haarlemmerweg 269D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979211"
+    },
+    {
+     "address": "Haarlemmerweg 271D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000979212"
+    },
+    {
+     "address": "Haarlemmerweg 273B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000979213"
+    },
+    {
+     "address": "Haarlemmerweg 279A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000979214"
+    },
+    {
+     "address": "Haarlemmerweg 279C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000979215"
+    },
+    {
+     "address": "Haarlemmerweg 281B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000979216"
+    },
+    {
+     "address": "Haarlemmerweg 281C",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000979217"
+    },
+    {
+     "address": "Haarlemmerweg 259B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000970772"
+    },
+    {
+     "address": "Haarlemmerweg 259C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000970773"
+    },
+    {
+     "address": "Haarlemmerweg 263A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000970774"
+    },
+    {
+     "address": "Haarlemmerweg 265A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000970775"
+    },
+    {
+     "address": "Haarlemmerweg 265B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000970776"
+    },
+    {
+     "address": "Haarlemmerweg 269A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000970777"
+    },
+    {
+     "address": "Haarlemmerweg 269C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000970778"
+    },
+    {
+     "address": "Haarlemmerweg 271B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000970779"
+    },
+    {
+     "address": "Haarlemmerweg 271C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000970780"
+    },
+    {
+     "address": "Haarlemmerweg 273A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000970781"
+    },
+    {
+     "address": "Haarlemmerweg 275A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000970782"
+    },
+    {
+     "address": "Haarlemmerweg 277",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000970783"
+    },
+    {
+     "address": "Haarlemmerweg 279B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000970784"
+    },
+    {
+     "address": "Haarlemmerweg 279E",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000970785"
+    },
+    {
+     "address": "Haarlemmerweg 281A",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000970786"
+    },
+    {
+     "address": "Haarlemmerweg 281D",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000970787"
+    },
+    {
+     "address": "Haarlemmerweg 283A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000970788"
+    },
+    {
+     "address": "Haarlemmerweg 283B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000970789"
+    },
+    {
+     "address": "Haarlemmerweg 217A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000964633"
+    },
+    {
+     "address": "Haarlemmerweg 219A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000964634"
+    },
+    {
+     "address": "Haarlemmerweg 221A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000964635"
+    },
+    {
+     "address": "Haarlemmerweg 223B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000964636"
+    },
+    {
+     "address": "Haarlemmerweg 225A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000964637"
+    },
+    {
+     "address": "Haarlemmerweg 227A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964638"
+    },
+    {
+     "address": "Haarlemmerweg 227C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000964639"
+    },
+    {
+     "address": "Haarlemmerweg 229D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000964640"
+    },
+    {
+     "address": "Haarlemmerweg 229B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000964641"
+    },
+    {
+     "address": "Haarlemmerweg 231A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000964642"
+    },
+    {
+     "address": "Haarlemmerweg 233",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000964643"
+    },
+    {
+     "address": "Haarlemmerweg 237A",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000964644"
+    },
+    {
+     "address": "Haarlemmerweg 237C",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000964645"
+    },
+    {
+     "address": "Haarlemmerweg 237E",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000964646"
+    },
+    {
+     "address": "Haarlemmerweg 239B",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000964647"
+    },
+    {
+     "address": "Haarlemmerweg 239D",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000964648"
+    },
+    {
+     "address": "Haarlemmerweg 241",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000964649"
+    },
+    {
+     "address": "Haarlemmerweg 243B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000964650"
+    },
+    {
+     "address": "Haarlemmerweg 245B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964651"
+    },
+    {
+     "address": "Haarlemmerweg 245D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964652"
+    },
+    {
+     "address": "Haarlemmerweg 247B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964653"
+    },
+    {
+     "address": "Haarlemmerweg 247D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964654"
+    },
+    {
+     "address": "Haarlemmerweg 249B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964655"
+    },
+    {
+     "address": "Haarlemmerweg 249D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000964656"
+    },
+    {
+     "address": "Haarlemmerweg 251B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000964657"
+    }
+   ],
+   "units": 99,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097137",
+   "addresses": [
+    "Haarlemmerweg 285B",
+    "Haarlemmerweg 285A",
+    "Haarlemmerweg 287A",
+    "Haarlemmerweg 287B",
+    "Haarlemmerweg 289B",
+    "Haarlemmerweg 289A",
+    "Haarlemmerweg 291A",
+    "Haarlemmerweg 291B",
+    "Haarlemmerweg 293A",
+    "Haarlemmerweg 293B",
+    "Haarlemmerweg 295B",
+    "Haarlemmerweg 295A",
+    "Haarlemmerweg 297A",
+    "Haarlemmerweg 297B",
+    "Haarlemmerweg 299B",
+    "Haarlemmerweg 299D",
+    "Haarlemmerweg 299E",
+    "Haarlemmerweg 299A",
+    "Haarlemmerweg 299C",
+    "Haarlemmerweg 301",
+    "Haarlemmerweg 303C",
+    "Haarlemmerweg 303A",
+    "Haarlemmerweg 303B",
+    "Haarlemmerweg 303D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 293A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000964672"
+    },
+    {
+     "address": "Haarlemmerweg 299B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000964673"
+    },
+    {
+     "address": "Haarlemmerweg 303C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000964674"
+    },
+    {
+     "address": "Haarlemmerweg 285B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979218"
+    },
+    {
+     "address": "Haarlemmerweg 285A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979219"
+    },
+    {
+     "address": "Haarlemmerweg 291A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000979220"
+    },
+    {
+     "address": "Haarlemmerweg 291B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000979221"
+    },
+    {
+     "address": "Haarlemmerweg 295B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000979222"
+    },
+    {
+     "address": "Haarlemmerweg 297A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000979223"
+    },
+    {
+     "address": "Haarlemmerweg 299D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000979224"
+    },
+    {
+     "address": "Haarlemmerweg 299E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979225"
+    },
+    {
+     "address": "Haarlemmerweg 287A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970790"
+    },
+    {
+     "address": "Haarlemmerweg 289B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970791"
+    },
+    {
+     "address": "Haarlemmerweg 289A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970792"
+    },
+    {
+     "address": "Haarlemmerweg 293B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970793"
+    },
+    {
+     "address": "Haarlemmerweg 295A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970794"
+    },
+    {
+     "address": "Haarlemmerweg 297B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000970795"
+    },
+    {
+     "address": "Haarlemmerweg 299A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000970796"
+    },
+    {
+     "address": "Haarlemmerweg 299C",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000970797"
+    },
+    {
+     "address": "Haarlemmerweg 303A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000970798"
+    },
+    {
+     "address": "Haarlemmerweg 303B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000970799"
+    },
+    {
+     "address": "Haarlemmerweg 303D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000970800"
+    },
+    {
+     "address": "Haarlemmerweg 301",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000981971"
+    },
+    {
+     "address": "Haarlemmerweg 287B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000964671"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  }
+ ]
+}

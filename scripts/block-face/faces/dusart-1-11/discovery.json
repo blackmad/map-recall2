@@ -1,0 +1,606 @@
+{
+ "street": "Dusartstraat",
+ "seed": "0363100012092769",
+ "members": [
+  "0363100012092769",
+  "0363100012099321",
+  "0363100012155381",
+  "0363100012156281",
+  "0363100012159627"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012092769 (face continues: 104845)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012096256 48.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012072320",
+   "reason": "frontage 76.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012087190",
+   "reason": "frontage 61.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012097977",
+   "reason": "frontage 94.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012102639",
+   "reason": "frontage 70.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012124310",
+   "reason": "frontage 65.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012138144",
+   "reason": "frontage 81.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012142566",
+   "reason": "frontage 53.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152556",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152650",
+   "reason": "frontage 100.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152812",
+   "reason": "frontage 105.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152852",
+   "reason": "frontage 75.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012153320",
+   "reason": "frontage 118.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012154260",
+   "reason": "frontage 83.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155331",
+   "reason": "frontage 37.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155555",
+   "reason": "frontage 116.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155857",
+   "reason": "frontage 59.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155915",
+   "reason": "frontage 57.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012156205",
+   "reason": "frontage 31.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012157258",
+   "reason": "frontage 68.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012066364",
+   "reason": "frontage 86.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012083637",
+   "reason": "frontage 58.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012084221",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012091135",
+   "reason": "frontage 33.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012130515",
+   "reason": "frontage 30.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012130973",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152908",
+   "reason": "frontage 31.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012152952",
+   "reason": "frontage 65.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012154287",
+   "reason": "frontage 83.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155318",
+   "reason": "frontage 83.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155326",
+   "reason": "frontage 52.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012155580",
+   "reason": "frontage 46.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012156305",
+   "reason": "sightline to Dusartstraat crosses 0363100012167325"
+  },
+  {
+   "pandId": "0363100012156625",
+   "reason": "frontage 61.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012156789",
+   "reason": "frontage 68.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012156891",
+   "reason": "frontage 56.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012156956",
+   "reason": "frontage 32.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012157106",
+   "reason": "frontage 43.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012157170",
+   "reason": "sightline to Dusartstraat crosses 0363100012071837"
+  },
+  {
+   "pandId": "0363100012158264",
+   "reason": "frontage 106.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012158607",
+   "reason": "frontage 114.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012158722",
+   "reason": "frontage 87.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012158866",
+   "reason": "frontage 64.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159177",
+   "reason": "frontage 110.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159208",
+   "reason": "frontage 79.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159252",
+   "reason": "frontage 31.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159259",
+   "reason": "frontage 51.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159762",
+   "reason": "frontage 106.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159871",
+   "reason": "frontage 96.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012160364",
+   "reason": "frontage 75.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012160585",
+   "reason": "frontage 56.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161025",
+   "reason": "frontage 70.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161534",
+   "reason": "frontage 65.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161536",
+   "reason": "sightline to Dusartstraat crosses 0363100012096256"
+  },
+  {
+   "pandId": "0363100012161612",
+   "reason": "frontage 47.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161715",
+   "reason": "frontage 42.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162911",
+   "reason": "frontage 100.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162967",
+   "reason": "frontage 38.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012163136",
+   "reason": "frontage 102.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012164162",
+   "reason": "frontage 111.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012164506",
+   "reason": "frontage 82.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012157856",
+   "reason": "sightline to Dusartstraat crosses 0363100012104845"
+  },
+  {
+   "pandId": "0363100012158226",
+   "reason": "frontage 50.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012158354",
+   "reason": "frontage 55.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012158800",
+   "reason": "sightline to Dusartstraat crosses 0363100012076258"
+  },
+  {
+   "pandId": "0363100012158981",
+   "reason": "frontage 44.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159081",
+   "reason": "frontage 43.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159221",
+   "reason": "frontage 77.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012159992",
+   "reason": "frontage 89.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012160089",
+   "reason": "frontage 63.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012160233",
+   "reason": "frontage 37.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012160938",
+   "reason": "frontage 49.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161138",
+   "reason": "frontage 50.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012161930",
+   "reason": "frontage 37.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162247",
+   "reason": "frontage 54.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162266",
+   "reason": "frontage 48.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162556",
+   "reason": "sightline to Dusartstraat crosses 0363100012076258"
+  },
+  {
+   "pandId": "0363100012162591",
+   "reason": "frontage 37.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162783",
+   "reason": "frontage 42.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012162989",
+   "reason": "sightline to Dusartstraat crosses 0363100012076258"
+  },
+  {
+   "pandId": "0363100012163142",
+   "reason": "frontage 78.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012163152",
+   "reason": "frontage 69.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012163320",
+   "reason": "frontage 60.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012163784",
+   "reason": "sightline to Dusartstraat crosses 0363100012159627"
+  },
+  {
+   "pandId": "0363100012164303",
+   "reason": "frontage 72.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012164693",
+   "reason": "frontage 87.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165387",
+   "reason": "frontage 90.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165568",
+   "reason": "frontage 45.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165853",
+   "reason": "frontage 104.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012166107",
+   "reason": "frontage 50.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012166753",
+   "reason": "frontage 36.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012166964",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012167096",
+   "reason": "frontage 113.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012185020",
+   "reason": "frontage 95.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012185033",
+   "reason": "frontage 53.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012197189",
+   "reason": "frontage 59.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012209358",
+   "reason": "frontage 95.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012229980",
+   "reason": "frontage 96.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012233056",
+   "reason": "sightline to Dusartstraat crosses 0363100012140787"
+  },
+  {
+   "pandId": "0363100012235909",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012236508",
+   "reason": "frontage 53.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012236575",
+   "reason": "frontage 72.1 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012236609",
+   "reason": "frontage 89.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012236630",
+   "reason": "frontage 108.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012236909",
+   "reason": "frontage 94.9 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012237174",
+   "reason": "frontage 31.2 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012164826",
+   "reason": "frontage 31.0 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165234",
+   "reason": "frontage 56.3 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165415",
+   "reason": "frontage 62.7 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165424",
+   "reason": "frontage 33.5 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012165672",
+   "reason": "frontage 75.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012166574",
+   "reason": "frontage 67.6 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012186579",
+   "reason": "frontage 37.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012199774",
+   "reason": "sightline to Dusartstraat crosses 0363100012099321"
+  },
+  {
+   "pandId": "0363100012207270",
+   "reason": "no frontage on Dusartstraat: No footprint edge faces Dusartstraat"
+  },
+  {
+   "pandId": "0363100012213620",
+   "reason": "sightline to Dusartstraat crosses 0363100012236411"
+  },
+  {
+   "pandId": "0363100012228618",
+   "reason": "sightline to Dusartstraat crosses 0363100012159627"
+  },
+  {
+   "pandId": "0363100012235936",
+   "reason": "sightline to Dusartstraat crosses 0363100012156305"
+  },
+  {
+   "pandId": "0363100012236065",
+   "reason": "sightline to Dusartstraat crosses 0363100012159627"
+  },
+  {
+   "pandId": "0363100012237214",
+   "reason": "sightline to Dusartstraat crosses 0363100012156305"
+  },
+  {
+   "pandId": "0363100012252226",
+   "reason": "frontage 62.8 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100100091385",
+   "reason": "sightline to Dusartstraat crosses 0363100012159627"
+  },
+  {
+   "pandId": "0363100100092244",
+   "reason": "frontage 31.4 m from Dusartstraat"
+  },
+  {
+   "pandId": "0363100012071837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076258",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128371",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153742",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162713",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163942",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236411",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012092769",
+   "alongM": 0,
+   "widthM": 6.35,
+   "eavesM": 11.24,
+   "roofMaxM": 14.56,
+   "storeys3dbag": 5,
+   "builtYear": 1991,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012099321",
+   "alongM": 6.38,
+   "widthM": 6.4,
+   "eavesM": 13.98,
+   "roofMaxM": 13.99,
+   "storeys3dbag": 4,
+   "builtYear": 1991,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155381",
+   "alongM": 12.45,
+   "widthM": 5.75,
+   "eavesM": 16.48,
+   "roofMaxM": 17.16,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156281",
+   "alongM": 18.02,
+   "widthM": 5.39,
+   "eavesM": 16.67,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159627",
+   "alongM": 27.73,
+   "widthM": 14.01,
+   "eavesM": 16.51,
+   "roofMaxM": 16.63,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "street": "Albert Cuypstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158581",
+   "addresses": [
+    "Albert Cuypstraat 20",
+    "Albert Cuypstraat 22",
+    "Albert Cuypstraat 24",
+    "Albert Cuypstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000563120"
+    },
+    {
+     "address": "Albert Cuypstraat 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000563128"
+    },
+    {
+     "address": "Albert Cuypstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086429"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611778,
+     "lngLat": [
+      4.8883061,
+      52.3544649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "branch": "Amsterdam De Pijp",
+      "check_date": "2026-01-23",
+      "contact:facebook": "sababanl",
+      "contact:instagram": "sababa.food",
+      "cuisine": "arab",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "email": "info@sababa.nu",
+      "name": "Sababa",
+      "opening_hours": "Mo-Su 12:00-21:30",
+      "panoramax": "7ff017aa-10bb-4652-a37a-5f4422245350",
+      "phone": "+31 20 2156009",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://sababa.nu/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817611808,
+     "lngLat": [
+      4.8882322,
+      52.3544689
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-23",
+      "email": "info@hairworkxamsterdam.nl",
+      "female": "yes",
+      "male": "yes",
+      "name": "Hairworkx Amsterdam",
+      "opening_hours": "Mo,We,Sa 10:00-17:00; Th-Fr 10:00-18:00",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://hairworkxamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9039886981,
+     "lngLat": [
+      4.8884408,
+      52.3544848
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-23",
+      "name": "Bell O Bell",
+      "shop": "tobacco",
+      "source": "BAG",
+      "source:date": "2021-08-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161625",
+   "addresses": [
+    "Albert Cuypstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000563107"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611732,
+     "lngLat": [
+      4.888149,
+      52.3544743
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "bar",
+      "check_date": "2026-01-23",
+      "contact:instagram": "hachi_ams",
+      "email": "info@barhachi.nl",
+      "level": "0",
+      "name": "Hachi",
+      "opening_hours": "Su-Th 19:00-03:00; Fr-Sa 19:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://barhachi.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105637209,
+     "lngLat": [
+      4.8881356,
+      52.3545622
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153511",
+   "addresses": [
+    "Albert Cuypstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000563099"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817611537,
+     "lngLat": [
+      4.8880795,
+      52.354479
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "alt_name": "Saithong",
+      "branch": "Amsterdam",
+      "check_date": "2026-01-23",
+      "name": "Sai Thong",
+      "opening_hours": "Mo-Su 11:00-21:00",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.saithong.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163572",
+   "addresses": [
+    "Albert Cuypstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000563091"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156644",
+   "addresses": [
+    "Albert Cuypstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000563084"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610500,
+     "lngLat": [
+      4.8879798,
+      52.354486
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-31",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012106008",
+   "addresses": [
+    "Albert Cuypstraat 8",
+    "Albert Cuypstraat 10A",
+    "Albert Cuypstraat 10B",
+    "Albert Cuypstraat 10D",
+    "Albert Cuypstraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000937369"
+    },
+    {
+     "address": "Albert Cuypstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000937370"
+    },
+    {
+     "address": "Albert Cuypstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000937371"
+    },
+    {
+     "address": "Albert Cuypstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000937372"
+    },
+    {
+     "address": "Albert Cuypstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000937373"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236176",
+   "addresses": [
+    "Albert Cuypstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 2",
+     "use": "logiesfunctie",
+     "areaM2": 3530,
+     "bagId": "0363010000548542"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506655306,
+     "lngLat": [
+      4.8873975,
+      52.3544815
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "air_conditioning": "yes",
+      "branch": "Amsterdam Downtown",
+      "email": "hello@siralberthotel.com",
+      "internet_access": "wlan",
+      "name": "Sir Albert",
+      "operator": "Sir Hotels",
+      "phone": "+31 20 710 7258",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.sirhotels.com/en/albert/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4454988793,
+     "lngLat": [
+      4.8872467,
+      52.3544903
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1072CT",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "email": "info@izakaya-amsterdam.com",
+      "name": "Izakaya",
+      "name:en": "Izakaya",
+      "phone": "+31 20 3053090",
+      "reservation": "yes",
+      "website": "https://www.izakaya-restaurant.com/amsterdam/about",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105619099,
+     "lngLat": [
+      4.8871717,
+      52.3545821
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  }
+ ]
+}

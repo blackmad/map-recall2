@@ -1,0 +1,540 @@
+{
+ "street": "Eerste Jan Steenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091135",
+   "addresses": [
+    "Eerste Jan Steenstraat 14A",
+    "Eerste Jan Steenstraat 14B",
+    "Eerste Jan Steenstraat 14C",
+    "Eerste Jan Steenstraat 14D",
+    "Eerste Jan Steenstraat 14E",
+    "Eerste Jan Steenstraat 16A",
+    "Eerste Jan Steenstraat 16B",
+    "Eerste Jan Steenstraat 16C",
+    "Eerste Jan Steenstraat 16E",
+    "Eerste Jan Steenstraat 16D",
+    "Eerste Jan Steenstraat 18A",
+    "Eerste Jan Steenstraat 18B",
+    "Eerste Jan Steenstraat 18C",
+    "Eerste Jan Steenstraat 20C",
+    "Eerste Jan Steenstraat 20B",
+    "Eerste Jan Steenstraat 20F",
+    "Eerste Jan Steenstraat 20A",
+    "Eerste Jan Steenstraat 20D",
+    "Eerste Jan Steenstraat 20E",
+    "Eerste Jan Steenstraat 22A",
+    "Eerste Jan Steenstraat 22C",
+    "Eerste Jan Steenstraat 22F",
+    "Eerste Jan Steenstraat 22E",
+    "Eerste Jan Steenstraat 22D",
+    "Eerste Jan Steenstraat 22B",
+    "Eerste Jan Steenstraat 24A",
+    "Eerste Jan Steenstraat 24C",
+    "Eerste Jan Steenstraat 24D",
+    "Eerste Jan Steenstraat 24F",
+    "Eerste Jan Steenstraat 24B",
+    "Eerste Jan Steenstraat 24E",
+    "Eerste Jan Steenstraat 26C",
+    "Eerste Jan Steenstraat 26B",
+    "Eerste Jan Steenstraat 26F",
+    "Eerste Jan Steenstraat 26E",
+    "Eerste Jan Steenstraat 26D",
+    "Eerste Jan Steenstraat 26A",
+    "Eerste Jan Steenstraat 28",
+    "Eerste Jan Steenstraat 30B",
+    "Eerste Jan Steenstraat 30C",
+    "Eerste Jan Steenstraat 30A",
+    "Eerste Jan Steenstraat 32A",
+    "Eerste Jan Steenstraat 32C",
+    "Eerste Jan Steenstraat 32B",
+    "Eerste Jan Steenstraat 34B",
+    "Eerste Jan Steenstraat 34A",
+    "Eerste Jan Steenstraat 34C",
+    "Eerste Jan Steenstraat 36E",
+    "Eerste Jan Steenstraat 36C",
+    "Eerste Jan Steenstraat 36D",
+    "Eerste Jan Steenstraat 36A",
+    "Eerste Jan Steenstraat 36B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545907"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545908"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545909"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545910"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545916"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545917"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545918"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545920"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545921"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545922"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000545926"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000545930"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000545932"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000545935"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000545936"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000545938"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000545944"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 28",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000545948"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000545950"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000545951"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000545952"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000545954"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000545956"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000545963"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000545943"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000545955"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000545961"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000545947"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545934"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000545925"
+    },
+    {
+     "address": "Hercules Seghersstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903666"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000545962"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000545959"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000545929"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000545946"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000545924"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000545933"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000545927"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000545931"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000545960"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000545945"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000545911"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000545923"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000545928"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000545953"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000545939"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000545949"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000545942"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24F",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000545941"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000545957"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000545919"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000545937"
+    },
+    {
+     "address": "Hercules Seghersstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000903668"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000545940"
+    }
+   ],
+   "units": 54,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239645",
+   "addresses": [
+    "Eerste Jan Steenstraat 4",
+    "Eerste Jan Steenstraat 6",
+    "Eerste Jan Steenstraat 8C",
+    "Eerste Jan Steenstraat 8D",
+    "Eerste Jan Steenstraat 8E",
+    "Eerste Jan Steenstraat 8B",
+    "Eerste Jan Steenstraat 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010011211444"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010011211446"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010011211449"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011211450"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010011211452"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010011211448"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010011211447"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075418",
+   "addresses": [
+    "Eerste Jan Steenstraat 2B",
+    "Eerste Jan Steenstraat 2C",
+    "Eerste Jan Steenstraat 2D",
+    "Eerste Jan Steenstraat 2G",
+    "Eerste Jan Steenstraat 2H",
+    "Eerste Jan Steenstraat 2K",
+    "Eerste Jan Steenstraat 2A",
+    "Eerste Jan Steenstraat 2L",
+    "Eerste Jan Steenstraat 2M",
+    "Eerste Jan Steenstraat 2E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000545858"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000545860"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000545861"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000545862"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000545863"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2K",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000545864"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000545857"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2L",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000770605"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2M",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989716"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001012218"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167121",
+   "addresses": [
+    "Eerste Jan Steenstraat 2"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

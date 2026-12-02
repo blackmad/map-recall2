@@ -1,0 +1,342 @@
+{
+ "street": "Gerard Doustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156147",
+   "addresses": [
+    "Gerard Doustraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 30-H",
+     "use": "industriefunctie",
+     "areaM2": 28,
+     "bagId": "0363010003761365"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097213",
+   "addresses": [
+    "Gerard Doustraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 28",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000656157"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158134",
+   "addresses": [
+    "Gerard Doustraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010000643627"
+    },
+    {
+     "address": "Gerard Doustraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012068129"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151175",
+   "addresses": [
+    "Gerard Doustraat 24C",
+    "Gerard Doustraat 24D",
+    "Gerard Doustraat 24E",
+    "Gerard Doustraat 24A",
+    "Gerard Doustraat 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001035413"
+    },
+    {
+     "address": "Gerard Doustraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001035414"
+    },
+    {
+     "address": "Gerard Doustraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001035415"
+    },
+    {
+     "address": "Gerard Doustraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001035366"
+    },
+    {
+     "address": "Gerard Doustraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001035367"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153039",
+   "addresses": [
+    "Gerard Doustraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000991483"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157924",
+   "addresses": [
+    "Gerard Doustraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000643589"
+    },
+    {
+     "address": "Gerard Doustraat 20-O",
+     "use": "industriefunctie",
+     "areaM2": 87,
+     "bagId": "0363010000643590"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166162",
+   "addresses": [
+    "Gerard Doustraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 18-H",
+     "use": "industriefunctie",
+     "areaM2": 150,
+     "bagId": "0363010012072087"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153771",
+   "addresses": [
+    "Gerard Doustraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 16-H",
+     "use": "industriefunctie",
+     "areaM2": 191,
+     "bagId": "0363010000643575"
+    },
+    {
+     "address": "Gerard Doustraat 16-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010012072086"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162584",
+   "addresses": [
+    "Gerard Doustraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000817914"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164419",
+   "addresses": [
+    "Gerard Doustraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000643559"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154286",
+   "addresses": [
+    "Gerard Doustraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000643551"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159123",
+   "addresses": [
+    "Gerard Doustraat 8A",
+    "Gerard Doustraat 8B",
+    "Gerard Doustraat 8C",
+    "Gerard Doustraat 8E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012156071"
+    },
+    {
+     "address": "Gerard Doustraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012156072"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157541",
+   "addresses": [
+    "Gerard Doustraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000643533"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455279,
+     "lngLat": [
+      4.8872845,
+      52.3551639
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-3",
+      "addr:postcode": "1072VP",
+      "addr:street": "Gerard Doustraat",
+      "air_conditioning": "yes",
+      "alt_name": "Rembrandt & Vermeer",
+      "check_date": "2026-01-10",
+      "email": "info@rembrandtvermeer.com",
+      "guest_house": "bed_and_breakfast",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "mobile": "+31648893247",
+      "name": "Rembrand & Vermeer",
+      "rooms": "1",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "guest_house",
+      "website": "https://rembrandtvermeer.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162525",
+   "addresses": [
+    "Gerard Doustraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001006579"
+    },
+    {
+     "address": "Gerard Doustraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010012095412"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571965",
+   "addresses": [
+    "Gerard Doustraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000957078"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

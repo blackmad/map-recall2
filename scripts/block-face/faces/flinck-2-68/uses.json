@@ -1,0 +1,458 @@
+{
+ "street": "Govert Flinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074800",
+   "addresses": [
+    "Govert Flinckstraat 60",
+    "Govert Flinckstraat 62A",
+    "Govert Flinckstraat 62B",
+    "Govert Flinckstraat 62C",
+    "Govert Flinckstraat 64A",
+    "Govert Flinckstraat 64B",
+    "Govert Flinckstraat 64C",
+    "Govert Flinckstraat 66A",
+    "Govert Flinckstraat 66B",
+    "Govert Flinckstraat 66C",
+    "Govert Flinckstraat 66D",
+    "Govert Flinckstraat 66E",
+    "Govert Flinckstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000648401"
+    },
+    {
+     "address": "Govert Flinckstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000648406"
+    },
+    {
+     "address": "Govert Flinckstraat 62B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000648407"
+    },
+    {
+     "address": "Govert Flinckstraat 62C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000648408"
+    },
+    {
+     "address": "Govert Flinckstraat 64A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000648413"
+    },
+    {
+     "address": "Govert Flinckstraat 64B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000648414"
+    },
+    {
+     "address": "Govert Flinckstraat 64C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000648415"
+    },
+    {
+     "address": "Govert Flinckstraat 66A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000648420"
+    },
+    {
+     "address": "Govert Flinckstraat 66B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000648421"
+    },
+    {
+     "address": "Govert Flinckstraat 66C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000648422"
+    },
+    {
+     "address": "Govert Flinckstraat 66D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000648423"
+    },
+    {
+     "address": "Govert Flinckstraat 66E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000648424"
+    },
+    {
+     "address": "Govert Flinckstraat 68",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000648429"
+    },
+    {
+     "address": "Hercules Seghersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000903634"
+    },
+    {
+     "address": "Hercules Seghersstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000903636"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166620",
+   "addresses": [
+    "Govert Flinckstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000648397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163287",
+   "addresses": [
+    "Govert Flinckstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000648389"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160163",
+   "addresses": [
+    "Govert Flinckstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000648385"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081566",
+   "addresses": [
+    "Govert Flinckstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648826"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157504",
+   "addresses": [
+    "Govert Flinckstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000648370"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154363",
+   "addresses": [
+    "Govert Flinckstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001020511"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125391",
+   "addresses": [
+    "Govert Flinckstraat 2",
+    "Govert Flinckstraat 4",
+    "Govert Flinckstraat 6",
+    "Govert Flinckstraat 8",
+    "Govert Flinckstraat 10",
+    "Govert Flinckstraat 12",
+    "Govert Flinckstraat 14",
+    "Govert Flinckstraat 16",
+    "Govert Flinckstraat 18",
+    "Govert Flinckstraat 20",
+    "Govert Flinckstraat 22",
+    "Govert Flinckstraat 24",
+    "Govert Flinckstraat 26",
+    "Govert Flinckstraat 28",
+    "Govert Flinckstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Govert Flinckstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648282"
+    },
+    {
+     "address": "Govert Flinckstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648283"
+    },
+    {
+     "address": "Govert Flinckstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000648284"
+    },
+    {
+     "address": "Govert Flinckstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000648285"
+    },
+    {
+     "address": "Govert Flinckstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000648304"
+    },
+    {
+     "address": "Govert Flinckstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648305"
+    },
+    {
+     "address": "Govert Flinckstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648306"
+    },
+    {
+     "address": "Govert Flinckstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000648307"
+    },
+    {
+     "address": "Govert Flinckstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000648308"
+    },
+    {
+     "address": "Govert Flinckstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000648309"
+    },
+    {
+     "address": "Govert Flinckstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000648310"
+    },
+    {
+     "address": "Govert Flinckstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000648311"
+    },
+    {
+     "address": "Govert Flinckstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000648312"
+    },
+    {
+     "address": "Govert Flinckstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000648313"
+    },
+    {
+     "address": "Govert Flinckstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000648314"
+    },
+    {
+     "address": "Ruysdaelkade 131",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000801259"
+    },
+    {
+     "address": "Ruysdaelkade 133",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000801260"
+    },
+    {
+     "address": "Ruysdaelkade 135",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000801261"
+    },
+    {
+     "address": "Ruysdaelkade 137",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000801262"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610841,
+     "lngLat": [
+      4.8872236,
+      52.3539495
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817610877,
+     "lngLat": [
+      4.8872223,
+      52.3539098
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817610902,
+     "lngLat": [
+      4.8872214,
+      52.3538676
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "135",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817610931,
+     "lngLat": [
+      4.8872197,
+      52.3538263
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1072AR",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13514424254,
+     "lngLat": [
+      4.8872417,
+      52.354043
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "ref": "REK01811",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  }
+ ]
+}

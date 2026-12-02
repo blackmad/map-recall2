@@ -1,0 +1,662 @@
+{
+ "street": "Albert Cuypstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236454",
+   "addresses": [
+    "Albert Cuypstraat 72",
+    "Albert Cuypstraat 74",
+    "Albert Cuypstraat 74A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 241,
+     "bagId": "0363010000563313"
+    },
+    {
+     "address": "Ferdinand Bolstraat 84-H",
+     "use": "winkelfunctie",
+     "areaM2": 360,
+     "bagId": "0363010012086767"
+    },
+    {
+     "address": "Ferdinand Bolstraat 82",
+     "use": "winkelfunctie",
+     "areaM2": 263,
+     "bagId": "0363010012159325"
+    },
+    {
+     "address": "Ferdinand Bolstraat 86-H",
+     "use": "winkelfunctie",
+     "areaM2": 366,
+     "bagId": "0363010012159326"
+    }
+   ],
+   "units": 25,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9394019701,
+     "lngLat": [
+      4.8901617,
+      52.3547168
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86-H",
+      "addr:postcode": "1072LN",
+      "addr:street": "Ferdinand Bolstraat",
+      "branch": "Amsterdam Ferdinand Bolstraat",
+      "brand": "Douglas",
+      "brand:website": "https://www.douglas.nl",
+      "brand:wikidata": "Q2052213",
+      "check_date": "2026-01-22",
+      "name": "Douglas",
+      "opening_hours": "Mo 11:00-18:00; Tu-We,Fr-Sa 09:30-18:00; Th 09:30-20:00; Su 12:00-17:00",
+      "phone": "+31 20 3444168",
+      "shop": "perfumery",
+      "source": "BAG",
+      "source:date": "2022-01-05",
+      "website": "https://www.douglas.nl/nl/l/amsterdam/ferdinand-bolstraat/00230123"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9394019714,
+     "lngLat": [
+      4.8901315,
+      52.3548017
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "82",
+      "addr:postcode": "1072LN",
+      "addr:street": "Ferdinand Bolstraat",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl",
+      "brand:wikidata": "Q2609459",
+      "check_date": "2026-01-22",
+      "name": "Etos",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 10:00-18:00; Su 12:00-17:00",
+      "phone": "+31 20 4710320",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2022-01-05",
+      "website": "https://www.etos.nl/winkels/amsterdam/ferdinand-bolstraat-82-7247/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13479699830,
+     "lngLat": [
+      4.8900061,
+      52.3548428
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    },
+    {
+     "type": "node",
+     "id": 13479699831,
+     "lngLat": [
+      4.8898062,
+      52.3548051
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165846",
+   "addresses": [
+    "Albert Cuypstraat 70A",
+    "Albert Cuypstraat 70B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 70A-H",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000563297"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613333,
+     "lngLat": [
+      4.8897416,
+      52.3547366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "70A-H",
+      "addr:postcode": "1072CW",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-23",
+      "name": "Gotu Lobi",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236386",
+   "addresses": [
+    "Albert Cuypstraat 66",
+    "Albert Cuypstraat 68",
+    "Albert Cuypstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 70-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000950106"
+    },
+    {
+     "address": "Albert Cuypstraat 68-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 185,
+     "bagId": "0363010001003567"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5012899187,
+     "lngLat": [
+      4.8896492,
+      52.3547199
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "70-H",
+      "addr:postcode": "1072CW",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-23",
+      "cuisine": "korean",
+      "email": "info@misskorea.nl",
+      "fixme": "Website states \"closed from the 1st of January 2026 due to big renovations.\" Please update if there are any developments",
+      "name": "Miss Korea BBQ",
+      "opening_hours": "closed",
+      "phone": "+31 20 6790606",
+      "website": "https://misskorea.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105633563,
+     "lngLat": [
+      4.8895629,
+      52.3547581
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160891",
+   "addresses": [
+    "Albert Cuypstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 64-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000563271"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613105,
+     "lngLat": [
+      4.8894468,
+      52.3546808
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64-H",
+      "addr:postcode": "1072CW",
+      "addr:street": "Albert Cuypstraat",
+      "alt_name": "K Hair Studio",
+      "check_date": "2026-01-23",
+      "email": "info@hairstudiokarim.nl",
+      "female": "yes",
+      "male": "yes",
+      "name": "Hairstudio Karim",
+      "opening_hours": "Tu-We,Fr-Sa 09:00-18:00; Th 09:00-20:00",
+      "phone": "+31 20 3377561",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.hairstudiokarim.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236577",
+   "addresses": [
+    "Albert Cuypstraat 54",
+    "Albert Cuypstraat 56",
+    "Albert Cuypstraat 58",
+    "Albert Cuypstraat 60",
+    "Albert Cuypstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 56-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001000554"
+    },
+    {
+     "address": "Albert Cuypstraat 58-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 260,
+     "bagId": "0363010001000555"
+    },
+    {
+     "address": "Albert Cuypstraat 62-O",
+     "use": "industriefunctie",
+     "areaM2": 89,
+     "bagId": "0363010001000556"
+    },
+    {
+     "address": "Albert Cuypstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001169650"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506092429,
+     "lngLat": [
+      4.8892642,
+      52.3546441
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-23",
+      "contact:instagram": "auberge_amsterdam",
+      "cuisine": "french",
+      "email": "info@aubergeamsterdam.nl",
+      "name": "Auberge",
+      "old_name": "Auberge Jean & Marie",
+      "opening_hours": "Mo-Su 12:00-14:00, 17:30+",
+      "operator": "212",
+      "operator:website": "https://www.212.amsterdam",
+      "phone": "+31 20 845 20 05",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.aubergeamsterdam.nl/auberge",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817612880,
+     "lngLat": [
+      4.8891554,
+      52.3546227
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-23",
+      "cuisine": "nepalese;tibetan",
+      "delivery": "yes",
+      "email": "info@lakhay.nl",
+      "name": "Lakhay",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "phone": "+31 20 8451807",
+      "reservation": "yes",
+      "reservation:email": "orders@lakhay.nl",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.lakhay.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817613067,
+     "lngLat": [
+      4.8893691,
+      52.3546654
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62-O",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-23",
+      "cuisine": "sushi",
+      "delivery": "yes",
+      "email": "info@sushi-ikigai.nl",
+      "name": "Sushi Ikigai",
+      "opening_hours": "Mo-Su 12:30-15:00",
+      "phone": "+31 20 370 3561",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.sushi-ikigai.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13479699834,
+     "lngLat": [
+      4.8891359,
+      52.3546799
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157455",
+   "addresses": [
+    "Albert Cuypstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 52-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001000553"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817612825,
+     "lngLat": [
+      4.8890282,
+      52.3545975
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-23",
+      "email": "info@hwcc.nl",
+      "name": "Hair- Wigs & Cosmetics Centre",
+      "opening_hours": "Tu-Fr 10:00-16:00; PH off || \"By appointment\"",
+      "phone": "+31 20 6756868",
+      "shop": "wigs",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.hwcc.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13543495019,
+     "lngLat": [
+      4.8889829,
+      52.3546551
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166944",
+   "addresses": [
+    "Albert Cuypstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 50-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000563221"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817612802,
+     "lngLat": [
+      4.888947,
+      52.354582
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "amenity": "fast_food",
+      "check_date": "2026-01-23",
+      "cuisine": "kebab",
+      "drive_through": "no",
+      "name": "Kebab King",
+      "opening_hours": "Su-Th 12:00-01:00; Fr-Sa 12:00-03:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.kebabkingamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237062",
+   "addresses": [
+    "Albert Cuypstraat 46",
+    "Albert Cuypstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000563206"
+    },
+    {
+     "address": "Albert Cuypstraat 48-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000996803"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817612413,
+     "lngLat": [
+      4.8888179,
+      52.3545592
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "beauty": "nails;waxing;eyelash;eyebrow",
+      "check_date": "2026-01-23",
+      "name": "TM Nails",
+      "opening_hours": "Mo-Sa 10:00-19:00; Su 11:00-19:00",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.tmnailsamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817612457,
+     "lngLat": [
+      4.8888822,
+      52.3545702
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48-H",
+      "addr:postcode": "1072CV",
+      "addr:street": "Albert Cuypstraat",
+      "check_date": "2026-01-23",
+      "name": "Little Saigon",
+      "note": "Closed since Dec 2025",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159716",
+   "addresses": [
+    "Albert Cuypstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000563198"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155791",
+   "addresses": [
+    "Albert Cuypstraat 42",
+    "Albert Cuypstraat 42A",
+    "Albert Cuypstraat 42B",
+    "Albert Cuypstraat 42C",
+    "Albert Cuypstraat 42D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Albert Cuypstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012061134"
+    },
+    {
+     "address": "Albert Cuypstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012061135"
+    },
+    {
+     "address": "Albert Cuypstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012061136"
+    },
+    {
+     "address": "Albert Cuypstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012061137"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

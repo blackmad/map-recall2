@@ -1,0 +1,275 @@
+{
+ "street": "Eerste Jan van der Heijdenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142566",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000992261"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087190",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000992258"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124310",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000992256"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102639",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 103A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 103A-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000962799"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152852",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 103B",
+    "Eerste Jan van der Heijdenstraat 105",
+    "Eerste Jan van der Heijdenstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 105-H",
+     "use": "industriefunctie",
+     "areaM2": 450,
+     "bagId": "0363010000546798"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 103B-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010012120376"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 107-H",
+     "use": "industriefunctie",
+     "areaM2": 182,
+     "bagId": "0363010012120377"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8375745440,
+     "lngLat": [
+      4.8900579,
+      52.3534334
+     ],
+     "tags": {
+      "access": "yes",
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107-H",
+      "addr:postcode": "1072TN",
+      "addr:street": "Eerste Jan van der Heijdenstraat",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "bike_ride": "yes",
+      "charge": "1.25 EUR/24 hours",
+      "check_date": "2026-01-31",
+      "covered": "yes",
+      "fee": "yes",
+      "indoor": "yes",
+      "name": "Gemeentelijke Fietsenstalling Ferdinand Bolstraat",
+      "name:en": "Municipal Bicycle Parking Ferdinand Bolstraat",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "operator": "Gemeente Amsterdam",
+      "operator:type": "government",
+      "payment:ov-chipkaart": "yes",
+      "short_name": "Fietsenstalling Ferdinand Bolstraat",
+      "short_name:en": "Bicycle Parking Ferdinand Bolstraat",
+      "source": "BAG",
+      "source:date": "2021-01-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8375745441,
+     "lngLat": [
+      4.8899574,
+      52.3534204
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103B-H",
+      "addr:postcode": "1072TN",
+      "addr:street": "Eerste Jan van der Heijdenstraat",
+      "check_date": "2026-01-31",
+      "email": "info@jukiamsterdam.com",
+      "name": "Juki",
+      "shop": "interior_decoration",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://jukiamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165387",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 109"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159871",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000546836"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163136",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 113A",
+    "Eerste Jan van der Heijdenstraat 113B",
+    "Eerste Jan van der Heijdenstraat 113C",
+    "Eerste Jan van der Heijdenstraat 113D",
+    "Eerste Jan van der Heijdenstraat 113E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 113B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001015618"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001015620"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 113D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001015622"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 113E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001015623"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236630",
+   "addresses": [
+    "Eerste Jan van der Heijdenstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan van der Heijdenstraat 115-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000546858"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 115-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012147877"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9418966965,
+     "lngLat": [
+      4.8904455,
+      52.3534882
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115-H",
+      "addr:postcode": "1072TN",
+      "addr:street": "Eerste Jan van der Heijdenstraat",
+      "beauty": "nails;waxing;eyebrow;eyelash;hair",
+      "check_date": "2026-01-31",
+      "name": "Dualista",
+      "opening_hours": "Tu-Sa 10:00-20:00",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2022-01-13",
+      "website": "https://dualista.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

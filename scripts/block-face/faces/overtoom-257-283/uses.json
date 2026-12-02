@@ -1,0 +1,121 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164122",
+   "addresses": [
+    "Overtoom 257"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 257",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001008990"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157064",
+   "addresses": [
+    "Overtoom 259"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 259-H",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000980940"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810119915,
+     "lngLat": [
+      4.8677859,
+      52.3606344
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "259-H",
+      "addr:postcode": "1054HW",
+      "addr:street": "Overtoom",
+      "amenity": "bicycle_rental",
+      "name": "Vondel Bicycle Parlor",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://facebook.com/Vondel-Bicycle-Parlour-823917400971279"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012094855",
+   "addresses": [
+    "Overtoom 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 261-H",
+     "use": "industriefunctie",
+     "areaM2": 86,
+     "bagId": "0363010000768944"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810119919,
+     "lngLat": [
+      4.8677128,
+      52.3606159
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "261-H",
+      "addr:postcode": "1054HW",
+      "addr:street": "Overtoom",
+      "amenity": "fast_food",
+      "cuisine": "tex-mex",
+      "name": "Tomatillo",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.tomatillo.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084999",
+   "addresses": [
+    "Overtoom 283"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 283",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 15752,
+     "bagId": "0363010001005499"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

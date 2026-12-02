@@ -1,0 +1,218 @@
+{
+ "street": "Vondelstraat",
+ "seed": "0363100012237306",
+ "members": [
+  "0363100012237306",
+  "0363100012236431",
+  "0363100012155907"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012237216",
+   "reason": "frontage 41.7 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012069972",
+   "reason": "frontage 41.7 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012071184",
+   "reason": "no frontage on Vondelstraat: No footprint edge faces Vondelstraat"
+  },
+  {
+   "pandId": "0363100012101780",
+   "reason": "frontage 48.4 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012125190",
+   "reason": "no frontage on Vondelstraat: No footprint edge faces Vondelstraat"
+  },
+  {
+   "pandId": "0363100012128828",
+   "reason": "frontage 57.0 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012155077",
+   "reason": "frontage 40.8 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012157144",
+   "reason": "no frontage on Vondelstraat: No footprint edge faces Vondelstraat"
+  },
+  {
+   "pandId": "0363100012160135",
+   "reason": "no frontage on Vondelstraat: No footprint edge faces Vondelstraat"
+  },
+  {
+   "pandId": "0363100012161468",
+   "reason": "frontage 35.0 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012165920",
+   "reason": "no frontage on Vondelstraat: No footprint edge faces Vondelstraat"
+  },
+  {
+   "pandId": "0363100012166411",
+   "reason": "frontage 42.4 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012119940",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153448",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070928",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135726",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152298",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153195",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157528",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159885",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159924",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160366",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161848",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012208481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236321",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236837",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012237306",
+   "alongM": 0,
+   "widthM": 8.39,
+   "eavesM": 11.17,
+   "roofMaxM": 17.31,
+   "storeys3dbag": 0,
+   "builtYear": 1877,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236431",
+   "alongM": 7.16,
+   "widthM": 5.93,
+   "eavesM": 15.33,
+   "roofMaxM": 20.04,
+   "storeys3dbag": 5,
+   "builtYear": 1877,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155907",
+   "alongM": 12.78,
+   "widthM": 5.3,
+   "eavesM": 13.33,
+   "roofMaxM": 19.59,
+   "storeys3dbag": 4,
+   "builtYear": 1877,
+   "uncertainty": []
+  }
+ ]
+}

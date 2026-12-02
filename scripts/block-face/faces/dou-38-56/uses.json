@@ -1,0 +1,304 @@
+{
+ "street": "Gerard Doustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152658",
+   "addresses": [
+    "Gerard Doustraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 56-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000643722"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455090,
+     "lngLat": [
+      4.8897503,
+      52.3552103
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56-H",
+      "addr:postcode": "1072VT",
+      "addr:street": "Gerard Doustraat",
+      "amenity": "fast_food",
+      "branch": "Gerard Doustraat",
+      "check_date": "2026-01-08",
+      "cuisine": "sandwich",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "email": "info@zero-zero.store",
+      "name": "Zero Zero",
+      "opening_hours": "Mo-Fr 08:00-16:00; Sa-Su 09:00-17:00",
+      "phone": "+31 20 2279802",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.zero-zero.store"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152721",
+   "addresses": [
+    "Gerard Doustraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 54-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000643714"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817455041,
+     "lngLat": [
+      4.889677,
+      52.3552009
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54-H",
+      "addr:postcode": "1072VT",
+      "addr:street": "Gerard Doustraat",
+      "branch": "Kookboeken & Porselein",
+      "check_date": "2026-01-08",
+      "email": "kookboek.porselein@duikelman.nl",
+      "name": "Duikelman",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-17:00",
+      "operator": "Duikelman",
+      "phone": "+31 20 4715472",
+      "shop": "houseware",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.duikelman.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237219",
+   "addresses": [
+    "Gerard Doustraat 50",
+    "Gerard Doustraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 50-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001022126"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13071364012,
+     "lngLat": [
+      4.8895927,
+      52.3551966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52-H",
+      "addr:postcode": "1072VT",
+      "addr:street": "Gerard Doustraat",
+      "branch": "Espressomachines & koffie",
+      "check_date": "2026-01-10",
+      "email": "espresso@duikelman.nl",
+      "name": "Duikelman",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-17:00",
+      "operator": "Duikelman",
+      "phone": "+31 20 6712230",
+      "shop": "kitchen",
+      "website": "https://www.duikelman.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164873",
+   "addresses": [
+    "Gerard Doustraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 48-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000643700"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454546,
+     "lngLat": [
+      4.8894571,
+      52.3551549
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48-H",
+      "addr:postcode": "1072VT",
+      "addr:street": "Gerard Doustraat",
+      "branch": "Fornuizen & Viking Studio",
+      "check_date": "2026-01-08",
+      "email": "fornuizen@duikelman.nl",
+      "name": "Duikelman",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-17:00",
+      "operator": "Duikelman",
+      "phone": "+31 20 6712230",
+      "shop": "kitchen",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.duikelman.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159533",
+   "addresses": [
+    "Gerard Doustraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 46-H",
+     "use": "industriefunctie",
+     "areaM2": 102,
+     "bagId": "0363010000996323"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817454379,
+     "lngLat": [
+      4.8893839,
+      52.3551366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46-H",
+      "addr:postcode": "1072VT",
+      "addr:street": "Gerard Doustraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-08",
+      "email": "esther@estherscookery.nl",
+      "fixme": "This place will close by March 2026. Please mark as vacant or update after closure",
+      "name": "Esther's Cookery",
+      "opening_hours": "Mo-We 13:00-17:00; Th-Sa 11:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://estherscookery.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153530",
+   "addresses": [
+    "Gerard Doustraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 44-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000643692"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165765",
+   "addresses": [
+    "Gerard Doustraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000643688"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158274",
+   "addresses": [
+    "Gerard Doustraat 40",
+    "Gerard Doustraat 40A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000643684"
+    },
+    {
+     "address": "Gerard Doustraat 40A",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010012158632"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161655",
+   "addresses": [
+    "Gerard Doustraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 38-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000643676"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

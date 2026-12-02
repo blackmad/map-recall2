@@ -1,0 +1,514 @@
+{
+ "street": "Hercules Seghersstraat",
+ "seed": "0363100012061406",
+ "members": [
+  "0363100012061406",
+  "0363100012142959"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012098763 24.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012130973 30.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012087190",
+   "reason": "frontage 58.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012092305",
+   "reason": "frontage 51.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012102639",
+   "reason": "frontage 67.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012118394",
+   "reason": "frontage 69.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012124310",
+   "reason": "frontage 62.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012142566",
+   "reason": "frontage 42.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012152556",
+   "reason": "frontage 73.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012152852",
+   "reason": "frontage 72.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012154370",
+   "reason": "frontage 93.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012063353",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012061406"
+  },
+  {
+   "pandId": "0363100012075418",
+   "reason": "frontage 77.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012081566",
+   "reason": "frontage 61.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012083278",
+   "reason": "frontage 54.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012099206",
+   "reason": "frontage 68.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012100762",
+   "reason": "no frontage on Hercules Seghersstraat: No footprint edge faces Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012100835",
+   "reason": "frontage 41.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012105599",
+   "reason": "frontage 51.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012106008",
+   "reason": "frontage 32.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012110857",
+   "reason": "frontage 30.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012125391",
+   "reason": "frontage 75.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012128651",
+   "reason": "frontage 35.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012130515",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012084221"
+  },
+  {
+   "pandId": "0363100012134984",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012142959"
+  },
+  {
+   "pandId": "0363100012148158",
+   "reason": "frontage 30.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012152622",
+   "reason": "frontage 41.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012152725",
+   "reason": "frontage 58.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012152862",
+   "reason": "frontage 83.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012153511",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012158581"
+  },
+  {
+   "pandId": "0363100012153638",
+   "reason": "frontage 69.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012153775",
+   "reason": "frontage 78.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012154363",
+   "reason": "frontage 69.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012155326",
+   "reason": "frontage 50.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012155791",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012157878"
+  },
+  {
+   "pandId": "0363100012155836",
+   "reason": "frontage 38.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012155909",
+   "reason": "frontage 65.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012156026",
+   "reason": "frontage 56.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012156146",
+   "reason": "frontage 68.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012156498",
+   "reason": "frontage 69.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012156644",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012153511"
+  },
+  {
+   "pandId": "0363100012157211",
+   "reason": "frontage 63.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157263",
+   "reason": "frontage 97.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012161082",
+   "reason": "frontage 97.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012165846",
+   "reason": "frontage 89.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012166964",
+   "reason": "frontage 79.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157350",
+   "reason": "frontage 77.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157455",
+   "reason": "frontage 39.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157504",
+   "reason": "frontage 65.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157599",
+   "reason": "frontage 96.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157792",
+   "reason": "frontage 53.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012157878",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012158581"
+  },
+  {
+   "pandId": "0363100012158581",
+   "reason": "no frontage on Hercules Seghersstraat: No footprint edge faces Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012158981",
+   "reason": "frontage 42.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012159143",
+   "reason": "frontage 77.8 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012159548",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012236155"
+  },
+  {
+   "pandId": "0363100012159716",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012155791"
+  },
+  {
+   "pandId": "0363100012159896",
+   "reason": "frontage 50.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012160043",
+   "reason": "frontage 34.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012160163",
+   "reason": "frontage 57.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012160236",
+   "reason": "frontage 68.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012160840",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012236905"
+  },
+  {
+   "pandId": "0363100012160891",
+   "reason": "frontage 68.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012160955",
+   "reason": "frontage 100.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012161177",
+   "reason": "frontage 68.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012161971",
+   "reason": "frontage 68.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012162266",
+   "reason": "frontage 46.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012163287",
+   "reason": "frontage 53.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012163478",
+   "reason": "frontage 69.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012163502",
+   "reason": "frontage 83.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012163572",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012153511"
+  },
+  {
+   "pandId": "0363100012163637",
+   "reason": "frontage 53.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012164003",
+   "reason": "frontage 98.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012164068",
+   "reason": "frontage 45.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012164208",
+   "reason": "frontage 60.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012164637",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012157878"
+  },
+  {
+   "pandId": "0363100012164692",
+   "reason": "frontage 78.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012164861",
+   "reason": "frontage 74.0 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012165740",
+   "reason": "frontage 51.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012165953",
+   "reason": "frontage 73.6 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012166079",
+   "reason": "frontage 70.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012166373",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012160840"
+  },
+  {
+   "pandId": "0363100012166440",
+   "reason": "frontage 58.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012166620",
+   "reason": "frontage 49.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012166944",
+   "reason": "frontage 36.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012167121",
+   "reason": "frontage 92.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012167234",
+   "reason": "frontage 83.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012167330",
+   "reason": "frontage 98.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012185742",
+   "reason": "frontage 81.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012186579",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012091135"
+  },
+  {
+   "pandId": "0363100012193867",
+   "reason": "frontage 34.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012235909",
+   "reason": "frontage 53.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236046",
+   "reason": "frontage 93.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236386",
+   "reason": "frontage 74.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236454",
+   "reason": "frontage 97.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236730",
+   "reason": "frontage 84.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012237843",
+   "reason": "frontage 53.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012207270",
+   "reason": "frontage 41.9 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012209577",
+   "reason": "frontage 76.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012235011",
+   "reason": "frontage 85.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012235941",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012236905"
+  },
+  {
+   "pandId": "0363100012236155",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012236331"
+  },
+  {
+   "pandId": "0363100012236176",
+   "reason": "frontage 41.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236375",
+   "reason": "no frontage on Hercules Seghersstraat: No footprint edge faces Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236433",
+   "reason": "frontage 40.1 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236434",
+   "reason": "frontage 35.2 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236506",
+   "reason": "frontage 63.4 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236577",
+   "reason": "frontage 43.5 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012236640",
+   "reason": "frontage 44.7 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012237062",
+   "reason": "sightline to Hercules Seghersstraat crosses 0363100012155791"
+  },
+  {
+   "pandId": "0363100012239645",
+   "reason": "frontage 63.3 m from Hercules Seghersstraat"
+  },
+  {
+   "pandId": "0363100012066364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091135",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236905",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012061406",
+   "alongM": 0,
+   "widthM": 14.56,
+   "eavesM": 12.87,
+   "roofMaxM": 16.24,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142959",
+   "alongM": 18.42,
+   "widthM": 17.35,
+   "eavesM": 12.79,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1984,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

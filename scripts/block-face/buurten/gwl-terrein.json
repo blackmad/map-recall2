@@ -1,0 +1,1399 @@
+{
+ "buurt": "GWL-terrein",
+ "code": "EG02",
+ "identificatie": "03630980000130",
+ "slug": "gwl-terrein",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   119831.724,
+   488422.053
+  ],
+  [
+   119651.747,
+   488372.817
+  ],
+  [
+   119620.286,
+   488514.661
+  ],
+  [
+   119600.603,
+   488613.686
+  ],
+  [
+   119600.367,
+   488629.284
+  ],
+  [
+   119575.199,
+   488753.663
+  ],
+  [
+   119748.264,
+   488757.55
+  ],
+  [
+   119831.724,
+   488422.053
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "haarlemmerweg-217-303",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012101656",
+   "members": [
+    "0363100012101656",
+    "0363100012097137"
+   ],
+   "numbers": [
+    217,
+    303
+   ],
+   "lengthM": 110.2
+  },
+  {
+   "id": "haarlemmerweg-313-313",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012245912",
+   "members": [
+    "0363100012245912"
+   ],
+   "numbers": [
+    313,
+    313
+   ],
+   "lengthM": 5
+  },
+  {
+   "id": "waterkeringweg-1-179",
+   "street": "Waterkeringweg",
+   "side": "odd",
+   "seed": "0363100012136141",
+   "members": [
+    "0363100012136141"
+   ],
+   "numbers": [
+    1,
+    179
+   ],
+   "lengthM": 6.5
+  },
+  {
+   "id": "waterpoortweg-237-289",
+   "street": "Waterpoortweg",
+   "side": "odd",
+   "seed": "0363100012076564",
+   "members": [
+    "0363100012076564",
+    "0363100012091077"
+   ],
+   "numbers": [
+    237,
+    289
+   ],
+   "lengthM": 31.8
+  },
+  {
+   "id": "waterpoortweg-291-373",
+   "street": "Waterpoortweg",
+   "side": "odd",
+   "seed": "0363100012061340",
+   "members": [
+    "0363100012061340",
+    "0363100012071774",
+    "0363100012155220"
+   ],
+   "numbers": [
+    291,
+    373
+   ],
+   "lengthM": 70.7
+  },
+  {
+   "id": "waterpoortweg-375-447",
+   "street": "Waterpoortweg",
+   "side": "odd",
+   "seed": "0363100012101096",
+   "members": [
+    "0363100012101096",
+    "0363100012107783",
+    "0363100012114427",
+    "0363100012142130"
+   ],
+   "numbers": [
+    375,
+    447
+   ],
+   "lengthM": 66.1
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012101656",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    217,
+    219,
+    221,
+    223,
+    225,
+    227,
+    229,
+    231,
+    233,
+    235,
+    237,
+    239,
+    241,
+    243,
+    245,
+    247,
+    249,
+    251,
+    253,
+    255,
+    257,
+    259,
+    261,
+    263,
+    265,
+    267,
+    269,
+    271,
+    273,
+    275,
+    277,
+    279,
+    281,
+    283
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 99,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 81,
+   "eavesM": 25.8,
+   "ridgeM": 28.6,
+   "roofMaxM": 29.6,
+   "normal": [
+    0.001,
+    1
+   ],
+   "frontMidRD": [
+    119692.09,
+    488714.13
+   ]
+  },
+  {
+   "pandId": "0363100012097137",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    285,
+    287,
+    289,
+    291,
+    293,
+    295,
+    297,
+    299,
+    301,
+    303
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 24,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 29.2,
+   "eavesM": 22.9,
+   "ridgeM": 26.8,
+   "roofMaxM": 26.9,
+   "normal": [
+    0.002,
+    1
+   ],
+   "frontMidRD": [
+    119636.99,
+    488713.48
+   ]
+  },
+  {
+   "pandId": "0363100012245912",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    313
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2016,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 3.2,
+   "ridgeM": 3.2,
+   "roofMaxM": 3.2,
+   "normal": [
+    0.001,
+    1
+   ],
+   "frontMidRD": [
+    119599.4,
+    488708.33
+   ]
+  },
+  {
+   "pandId": "0363100012150650",
+   "street": "Waterbaan",
+   "numbers": [
+    320,
+    322,
+    324,
+    326,
+    328,
+    330,
+    332,
+    334,
+    336,
+    338,
+    340,
+    342,
+    344,
+    346,
+    348,
+    350
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterbaan\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012136141",
+   "street": "Waterkeringweg",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    151,
+    153,
+    155,
+    157,
+    159,
+    161,
+    163,
+    165,
+    167,
+    169,
+    171,
+    173,
+    175,
+    177,
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 90,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 1.4,
+   "ridgeM": 24.1,
+   "roofMaxM": 24.2,
+   "normal": [
+    -0.939,
+    -0.343
+   ],
+   "frontMidRD": [
+    119610.01,
+    488655.9
+   ]
+  },
+  {
+   "pandId": "0363100012104236",
+   "street": "Waterkersweg",
+   "numbers": [
+    180,
+    182,
+    184,
+    186,
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202,
+    204,
+    206,
+    208,
+    210,
+    212
+   ],
+   "otherStreets": {
+    "Van Hallstraat": [
+     6
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012104288",
+   "street": "Waterkersweg",
+   "numbers": [
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    232,
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    246,
+    248,
+    250,
+    252,
+    254,
+    256,
+    258
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012128127",
+   "street": "Waterkersweg",
+   "numbers": [
+    260,
+    262,
+    264,
+    266,
+    268,
+    270,
+    272,
+    274,
+    276,
+    278
+   ],
+   "otherStreets": {
+    "Watervalplein": [
+     440,
+     442,
+     444,
+     446,
+     448,
+     450
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012101069",
+   "street": "Waterkersweg",
+   "numbers": [
+    280,
+    282,
+    284,
+    286,
+    288,
+    290,
+    292,
+    294,
+    296,
+    298,
+    300,
+    302,
+    304,
+    306,
+    308,
+    310,
+    312,
+    314
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012193820",
+   "street": "Waterkersweg",
+   "numbers": [
+    316
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012184175",
+   "street": "Waterkersweg",
+   "numbers": [
+    318
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "Street \"Waterkersweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012220647",
+   "street": "Waterleliegracht",
+   "numbers": [
+    108
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "Street \"Waterleliegracht\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012108216",
+   "street": "Waterleliegracht",
+   "numbers": [
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "Street \"Waterleliegracht\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012103666",
+   "street": "Waterleliegracht",
+   "numbers": [
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterleliegracht\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012096427",
+   "street": "Waterloop",
+   "numbers": [
+    490,
+    492,
+    494,
+    496,
+    498,
+    500,
+    502,
+    504,
+    506,
+    508,
+    510,
+    512,
+    514,
+    516,
+    518,
+    520,
+    522,
+    524,
+    526,
+    528
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterloop\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012094683",
+   "street": "Waterloop",
+   "numbers": [
+    530,
+    532,
+    534,
+    536,
+    538,
+    540,
+    542,
+    544,
+    546,
+    548,
+    550,
+    552,
+    554,
+    556,
+    558,
+    560
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterloop\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012078958",
+   "street": "Waterpoortweg",
+   "numbers": [
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221,
+    223,
+    225,
+    227,
+    229,
+    231,
+    233,
+    235
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "No footprint edge faces Waterpoortweg"
+  },
+  {
+   "pandId": "0363100012076564",
+   "street": "Waterpoortweg",
+   "numbers": [
+    237,
+    239,
+    241,
+    243,
+    245,
+    247,
+    249,
+    251,
+    253,
+    255,
+    257,
+    259,
+    261,
+    263,
+    265,
+    267,
+    269,
+    271,
+    273
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 19,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 20.1,
+   "ridgeM": 23,
+   "roofMaxM": 22.8,
+   "normal": [
+    -0.999,
+    0.044
+   ],
+   "frontMidRD": [
+    119625.75,
+    488539.24
+   ]
+  },
+  {
+   "pandId": "0363100012091077",
+   "street": "Waterpoortweg",
+   "numbers": [
+    275,
+    277,
+    279,
+    281,
+    283,
+    285,
+    287,
+    289
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 20.1,
+   "ridgeM": 22.6,
+   "roofMaxM": 23.8,
+   "normal": [
+    -0.999,
+    0.044
+   ],
+   "frontMidRD": [
+    119625.05,
+    488523.36
+   ]
+  },
+  {
+   "pandId": "0363100012061340",
+   "street": "Waterpoortweg",
+   "numbers": [
+    291,
+    293,
+    295,
+    297,
+    299,
+    301,
+    303,
+    305,
+    307,
+    309,
+    311,
+    313,
+    315,
+    317,
+    319
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 22,
+   "eavesM": 17.1,
+   "ridgeM": 21.7,
+   "roofMaxM": 22.1,
+   "normal": [
+    -0.909,
+    -0.416
+   ],
+   "frontMidRD": [
+    119631.03,
+    488502.82
+   ]
+  },
+  {
+   "pandId": "0363100012071774",
+   "street": "Waterpoortweg",
+   "numbers": [
+    321,
+    323,
+    325,
+    327,
+    329,
+    331,
+    333,
+    335,
+    337,
+    339,
+    341,
+    343,
+    345,
+    347,
+    349,
+    351,
+    353,
+    355,
+    357
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 19,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 32.1,
+   "eavesM": 17.3,
+   "ridgeM": 19.5,
+   "roofMaxM": 20.1,
+   "normal": [
+    -0.909,
+    -0.418
+   ],
+   "frontMidRD": [
+    119639.73,
+    488483.01
+   ]
+  },
+  {
+   "pandId": "0363100012155220",
+   "street": "Waterpoortweg",
+   "numbers": [
+    359,
+    361,
+    363,
+    365,
+    367,
+    369,
+    371,
+    373
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 17.3,
+   "ridgeM": 19.5,
+   "roofMaxM": 20,
+   "normal": [
+    -0.908,
+    -0.418
+   ],
+   "frontMidRD": [
+    119649.89,
+    488460.91
+   ]
+  },
+  {
+   "pandId": "0363100012101096",
+   "street": "Waterpoortweg",
+   "numbers": [
+    375,
+    377,
+    379,
+    381,
+    383,
+    385,
+    387,
+    389,
+    391,
+    393
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.7,
+   "eavesM": 14.6,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    -1,
+    -0.012
+   ],
+   "frontMidRD": [
+    119654.16,
+    488447.06
+   ]
+  },
+  {
+   "pandId": "0363100012107783",
+   "street": "Waterpoortweg",
+   "numbers": [
+    395,
+    397,
+    399,
+    401,
+    403,
+    405,
+    407,
+    409
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 13,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 14.6,
+   "ridgeM": 16.3,
+   "roofMaxM": 14.6,
+   "normal": [
+    -1,
+    -0.012
+   ],
+   "frontMidRD": [
+    119655.06,
+    488432.37
+   ]
+  },
+  {
+   "pandId": "0363100012114427",
+   "street": "Waterpoortweg",
+   "numbers": [
+    411,
+    413,
+    415,
+    417,
+    419,
+    421,
+    423,
+    425
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 12,
+   "ridgeM": 15,
+   "roofMaxM": 15.3,
+   "normal": [
+    -1,
+    -0.012
+   ],
+   "frontMidRD": [
+    119655.26,
+    488415.58
+   ]
+  },
+  {
+   "pandId": "0363100012142130",
+   "street": "Waterpoortweg",
+   "numbers": [
+    427,
+    429,
+    431,
+    433,
+    435,
+    437,
+    439,
+    441,
+    443,
+    445,
+    447
+   ],
+   "otherStreets": {
+    "Van Hogendorpstraat": [
+     180
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.8,
+   "eavesM": 12.2,
+   "ridgeM": 13.8,
+   "roofMaxM": 12.2,
+   "normal": [
+    -1,
+    -0.012
+   ],
+   "frontMidRD": [
+    119655.47,
+    488397.27
+   ]
+  },
+  {
+   "pandId": "0363100012136981",
+   "street": "Waterrijkweg",
+   "numbers": [
+    360,
+    362,
+    364,
+    366,
+    368,
+    370,
+    372,
+    374,
+    376,
+    378,
+    380,
+    382,
+    384,
+    386,
+    388,
+    390,
+    392,
+    394,
+    396
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 19,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterrijkweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012078379",
+   "street": "Waterrijkweg",
+   "numbers": [
+    400,
+    402,
+    404,
+    406,
+    408,
+    410,
+    412,
+    414,
+    416,
+    418,
+    420,
+    422,
+    424,
+    426,
+    428,
+    430
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterrijkweg\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012087152",
+   "street": "Waterspiegelplein",
+   "numbers": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 30,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "kantoorfunctie"
+   ],
+   "factsError": "Street \"Waterspiegelplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012114741",
+   "street": "Waterspiegelplein",
+   "numbers": [
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 26,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Waterspiegelplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012111110",
+   "street": "Watertorenplein",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012236358",
+   "street": "Watertorenplein",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 2,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012155319",
+   "street": "Watertorenplein",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012071279",
+   "street": "Watertorenplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012111986",
+   "street": "Watertorenplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012114695",
+   "street": "Watertorenplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012160146",
+   "street": "Watertorenplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "factsError": "Street \"Watertorenplein\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012082890",
+   "street": "Watervalplein",
+   "numbers": [
+    460,
+    462,
+    464,
+    466,
+    468,
+    470,
+    472,
+    474,
+    476,
+    478,
+    480,
+    482,
+    484,
+    486
+   ],
+   "otherStreets": {
+    "Van Hallstraat": [
+     10
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 15,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "factsError": "Street \"Watervalplein\" not found in the routing extract"
+  }
+ ]
+}

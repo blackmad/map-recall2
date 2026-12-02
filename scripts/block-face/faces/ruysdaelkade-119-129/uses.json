@@ -1,0 +1,275 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161177",
+   "addresses": [
+    "Ruysdaelkade 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 119-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000996134"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610478,
+     "lngLat": [
+      4.8872187,
+      52.3543482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "119-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160236",
+   "addresses": [
+    "Ruysdaelkade 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 121-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001988524"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610629,
+     "lngLat": [
+      4.8872195,
+      52.3543123
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13514424249,
+     "lngLat": [
+      4.8871283,
+      52.3543196
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010281"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156498",
+   "addresses": [
+    "Ruysdaelkade 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 123-1",
+     "use": "winkelfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000996136"
+    },
+    {
+     "address": "Ruysdaelkade 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000996137"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610684,
+     "lngLat": [
+      4.8872204,
+      52.3542725
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "123-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153638",
+   "addresses": [
+    "Ruysdaelkade 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 125-1",
+     "use": "winkelfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000996125"
+    },
+    {
+     "address": "Ruysdaelkade 125-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000996124"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610732,
+     "lngLat": [
+      4.8872222,
+      52.3542313
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166079",
+   "addresses": [
+    "Ruysdaelkade 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 127-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000996135"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610770,
+     "lngLat": [
+      4.8872227,
+      52.3541934
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "127-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012099206",
+   "addresses": [
+    "Ruysdaelkade 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 129-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000801255"
+    },
+    {
+     "address": "Ruysdaelkade 129-1",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000992252"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817610803,
+     "lngLat": [
+      4.8872222,
+      52.3541481
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129-H",
+      "addr:postcode": "1072AP",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "check_date": "2026-01-31",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

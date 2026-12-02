@@ -1,0 +1,397 @@
+{
+ "street": "Vondelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164690",
+   "addresses": [
+    "Vondelstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000857325"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156191",
+   "addresses": [
+    "Vondelstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 340,
+     "bagId": "0363010001017178"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161700",
+   "addresses": [
+    "Vondelstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000857323"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165253",
+   "addresses": [
+    "Vondelstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 273,
+     "bagId": "0363010000857322"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152475",
+   "addresses": [
+    "Vondelstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010000857321"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163517",
+   "addresses": [
+    "Vondelstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 370,
+     "bagId": "0363010000857319"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074454",
+   "addresses": [
+    "Vondelstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 177",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000768699"
+    },
+    {
+     "address": "Vondelstraat 140-H",
+     "use": "industriefunctie,kantoorfunctie,woonfunctie",
+     "areaM2": 2743,
+     "bagId": "0363010001005892"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4362812617,
+     "lngLat": [
+      4.8721123,
+      52.361191
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "140",
+      "addr:postcode": "1054GT",
+      "addr:street": "Vondelstraat",
+      "email": "contact@levendpaardenmuseum.nl",
+      "fee": "yes",
+      "name": "Levend Paardenmuseum",
+      "opening_hours": "Tu-Fr 13:00-19:00; Sa,Su 11:00-17:00; Apr 27,easter +49 days,Jan 1 off",
+      "opening_hours:url": "https://levendpaardenmuseum.nl/openingstijden/",
+      "tourism": "museum",
+      "website": "https://levendpaardenmuseum.nl/",
+      "wikidata": "Q110995934"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 23108728,
+     "lngLat": [
+      4.8718724,
+      52.3612839
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "140",
+      "addr:postcode": "1054GT",
+      "addr:street": "Vondelstraat",
+      "alt_name": "Levend Paardenmuseum",
+      "building": "yes",
+      "height": "17",
+      "leisure": "sports_centre",
+      "name": "Hollandsche Manege",
+      "name:en": "Dutch Equestrian School Museum Hollandsche Manege",
+      "name:nl": "Hollandsche Manege",
+      "ref:bag": "0363100012074454",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "sport": "equestrian",
+      "start_date": "1882",
+      "tourism": "attraction",
+      "website": "https://dehollandschemanege.nl/",
+      "wheelchair": "limited",
+      "wikidata": "Q2191087",
+      "wikimedia_commons": "Category:Hollandsche Manege",
+      "wikipedia": "nl:Hollandsche Manege"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 23108728,
+     "lngLat": [
+      4.8718724,
+      52.3612839
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "140",
+      "addr:postcode": "1054GT",
+      "addr:street": "Vondelstraat",
+      "alt_name": "Levend Paardenmuseum",
+      "building": "yes",
+      "height": "17",
+      "leisure": "sports_centre",
+      "name": "Hollandsche Manege",
+      "name:en": "Dutch Equestrian School Museum Hollandsche Manege",
+      "name:nl": "Hollandsche Manege",
+      "ref:bag": "0363100012074454",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "sport": "equestrian",
+      "start_date": "1882",
+      "tourism": "attraction",
+      "website": "https://dehollandschemanege.nl/",
+      "wheelchair": "limited",
+      "wikidata": "Q2191087",
+      "wikimedia_commons": "Category:Hollandsche Manege",
+      "wikipedia": "nl:Hollandsche Manege"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153709",
+   "addresses": [
+    "Vondelstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 138-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000857316"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157687",
+   "addresses": [
+    "Vondelstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000857314"
+    },
+    {
+     "address": "Vondelstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012085749"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157208",
+   "addresses": [
+    "Vondelstraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000857312"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165184",
+   "addresses": [
+    "Vondelstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000960144"
+    },
+    {
+     "address": "Vondelstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012080384"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160365",
+   "addresses": [
+    "Vondelstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 513,
+     "bagId": "0363010000857310"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159885",
+   "addresses": [
+    "Vondelstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001014936"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157528",
+   "addresses": [
+    "Vondelstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000857307"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159924",
+   "addresses": [
+    "Vondelstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 405,
+     "bagId": "0363010000857306"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153195",
+   "addresses": [
+    "Vondelstraat 122A",
+    "Vondelstraat 122B",
+    "Vondelstraat 122C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 122A",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000857304"
+    },
+    {
+     "address": "Vondelstraat 122B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001994081"
+    },
+    {
+     "address": "Vondelstraat 122C",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001994082"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

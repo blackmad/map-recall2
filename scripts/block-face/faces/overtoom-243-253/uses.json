@@ -1,0 +1,154 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012235956",
+   "addresses": [
+    "Overtoom 243",
+    "Overtoom 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 243",
+     "use": "woonfunctie",
+     "areaM2": 373,
+     "bagId": "0363010000768898"
+    },
+    {
+     "address": "Overtoom 245-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000991387"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8988112034,
+     "lngLat": [
+      4.8685124,
+      52.3608035
+     ],
+     "tags": {
+      "brand": "Kinki Kappers",
+      "brand:wikidata": "Q124152910",
+      "female": "yes",
+      "male": "yes",
+      "name": "Kinki Kappers",
+      "phone": "+31 20 689 4553",
+      "shop": "hairdresser",
+      "website": "https://www.kinki.nl/amsterdam-overtoom",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236493",
+   "addresses": [
+    "Overtoom 247A",
+    "Overtoom 247B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 247A",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000768909"
+    },
+    {
+     "address": "Overtoom 247B",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001019552"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161908",
+   "addresses": [
+    "Overtoom 249",
+    "Overtoom 249B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 249",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000768916"
+    },
+    {
+     "address": "Overtoom 249B",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000768917"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164698",
+   "addresses": [
+    "Overtoom 251",
+    "Overtoom 251A",
+    "Overtoom 251B",
+    "Overtoom 251C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 251",
+     "use": "woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000768922"
+    },
+    {
+     "address": "Overtoom 251A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012167184"
+    },
+    {
+     "address": "Overtoom 251B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012167185"
+    },
+    {
+     "address": "Overtoom 251C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012167186"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156912",
+   "addresses": [
+    "Overtoom 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 253-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000961696"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

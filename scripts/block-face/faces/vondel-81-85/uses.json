@@ -1,0 +1,65 @@
+{
+ "street": "Vondelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135726",
+   "addresses": [
+    "Vondelstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 249,
+     "bagId": "0363010001000041"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237350",
+   "addresses": [
+    "Vondelstraat 83",
+    "Vondelstraat 83B",
+    "Vondelstraat 83A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 213,
+     "bagId": "0363010012068267"
+    },
+    {
+     "address": "Vondelstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 366,
+     "bagId": "0363010012068268"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156243",
+   "addresses": [
+    "Vondelstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 530,
+     "bagId": "0363010000857255"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

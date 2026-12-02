@@ -1,0 +1,419 @@
+{
+ "street": "Overtoom",
+ "seed": "0363100012235956",
+ "members": [
+  "0363100012235956",
+  "0363100012236493",
+  "0363100012161908",
+  "0363100012164698",
+  "0363100012156912"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012153209 18.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012237209 15.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012082170",
+   "reason": "frontage 81.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012088084",
+   "reason": "frontage 68.5 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012103620",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012153519",
+   "reason": "frontage 66.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012153803",
+   "reason": "frontage 30.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012154404",
+   "reason": "frontage 38.7 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012155308",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012155425",
+   "reason": "frontage 51.9 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012155670",
+   "reason": "frontage 42.8 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012155773",
+   "reason": "sightline to Overtoom crosses 0363100012159893"
+  },
+  {
+   "pandId": "0363100012156392",
+   "reason": "frontage 60.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012157441",
+   "reason": "frontage 48.1 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012157518",
+   "reason": "frontage 80.7 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012157571",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012157691",
+   "reason": "sightline to Overtoom crosses 0363100012155512"
+  },
+  {
+   "pandId": "0363100012157930",
+   "reason": "frontage 50.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012157970",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012158837",
+   "reason": "frontage 36.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012158934",
+   "reason": "frontage 49.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012158935",
+   "reason": "frontage 63.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012159499",
+   "reason": "frontage 69.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012160090",
+   "reason": "frontage 45.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012154337",
+   "reason": "frontage 80.3 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012159059",
+   "reason": "frontage 80.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012159535",
+   "reason": "frontage 42.5 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012160147",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012160370",
+   "reason": "sightline to Overtoom crosses 0363100012164122"
+  },
+  {
+   "pandId": "0363100012161083",
+   "reason": "frontage 33.0 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012161312",
+   "reason": "frontage 55.4 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012161367",
+   "reason": "frontage 32.3 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012162093",
+   "reason": "frontage 57.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012162641",
+   "reason": "frontage 44.9 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012163447",
+   "reason": "sightline to Overtoom crosses 0363100012156912"
+  },
+  {
+   "pandId": "0363100012163711",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012163855",
+   "reason": "frontage 50.1 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012163958",
+   "reason": "frontage 75.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012164165",
+   "reason": "frontage 53.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012166022",
+   "reason": "frontage 39.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012166480",
+   "reason": "frontage 51.2 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012167162",
+   "reason": "frontage 53.8 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012189326",
+   "reason": "frontage 38.3 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012191760",
+   "reason": "sightline to Overtoom crosses 0363100012155872"
+  },
+  {
+   "pandId": "0363100012195192",
+   "reason": "sightline to Overtoom crosses 0363100012161431"
+  },
+  {
+   "pandId": "0363100012196818",
+   "reason": "sightline to Overtoom crosses 0363100012162539"
+  },
+  {
+   "pandId": "0363100012201919",
+   "reason": "sightline to Overtoom crosses 0363100012237128"
+  },
+  {
+   "pandId": "0363100012203531",
+   "reason": "frontage 42.6 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012230397",
+   "reason": "frontage 31.0 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012236012",
+   "reason": "frontage 52.8 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012236109",
+   "reason": "frontage 79.9 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012236653",
+   "reason": "sightline to Overtoom crosses 0363100012155773"
+  },
+  {
+   "pandId": "0363100012164727",
+   "reason": "frontage 80.5 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012236001",
+   "reason": "frontage 59.3 m from Overtoom"
+  },
+  {
+   "pandId": "0363100012236927",
+   "reason": "sightline to Overtoom crosses 0363100012086618"
+  },
+  {
+   "pandId": "0363100012244723",
+   "reason": "sightline to Overtoom crosses 0363100012155512"
+  },
+  {
+   "pandId": "0363100012086618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121894",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155872",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156642",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153306",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161431",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163426",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163462",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166546",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012235956",
+   "alongM": 0,
+   "widthM": 12.97,
+   "eavesM": 6.89,
+   "roofMaxM": 15.21,
+   "storeys3dbag": 3,
+   "builtYear": 1901,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236493",
+   "alongM": 9.81,
+   "widthM": 6.67,
+   "eavesM": 8.16,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161908",
+   "alongM": 16.55,
+   "widthM": 6.8,
+   "eavesM": 13.25,
+   "roofMaxM": 17.61,
+   "storeys3dbag": 4,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012164698",
+   "alongM": 22.64,
+   "widthM": 5.39,
+   "eavesM": 12.81,
+   "roofMaxM": 17.04,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156912",
+   "alongM": 28.34,
+   "widthM": 6.02,
+   "eavesM": 13.09,
+   "roofMaxM": 17.07,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

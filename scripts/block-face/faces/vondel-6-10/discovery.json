@@ -1,0 +1,375 @@
+{
+ "street": "Anna van den Vondelstraat",
+ "seed": "0363100012236653",
+ "members": [
+  "0363100012236012",
+  "0363100012236653"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012088084 27.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236653 (face continues: 155773 236910 159893)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012076142",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012082170",
+   "reason": "frontage 116.1 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012103620",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012104298",
+   "reason": "frontage 90.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012111958",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012244723"
+  },
+  {
+   "pandId": "0363100012121894",
+   "reason": "frontage 68.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012139124",
+   "reason": "frontage 90.1 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012152330",
+   "reason": "frontage 47.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012152397",
+   "reason": "frontage 45.6 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012153146",
+   "reason": "frontage 32.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012153209",
+   "reason": "frontage 51.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012154297",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012155872",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012156108",
+   "reason": "frontage 39.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012156128",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012159893"
+  },
+  {
+   "pandId": "0363100012156155",
+   "reason": "frontage 79.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012156642",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012157266",
+   "reason": "frontage 60.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012157554",
+   "reason": "frontage 68.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012157571",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012157800",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012158031",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012115455"
+  },
+  {
+   "pandId": "0363100012158630",
+   "reason": "frontage 55.2 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012158935",
+   "reason": "frontage 114.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012159155",
+   "reason": "frontage 65.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012159317",
+   "reason": "frontage 61.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012159328",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012159499",
+   "reason": "frontage 114.6 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012159887",
+   "reason": "frontage 72.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012160147",
+   "reason": "frontage 80.3 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012160390",
+   "reason": "frontage 72.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012161010",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012115455"
+  },
+  {
+   "pandId": "0363100012161348",
+   "reason": "frontage 32.3 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012161908",
+   "reason": "frontage 84.8 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163426",
+   "reason": "frontage 46.3 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163447",
+   "reason": "frontage 93.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163573",
+   "reason": "frontage 51.3 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163585",
+   "reason": "frontage 45.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163711",
+   "reason": "frontage 77.1 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163958",
+   "reason": "frontage 114.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012164259",
+   "reason": "frontage 49.9 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012164395",
+   "reason": "frontage 61.8 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012164698",
+   "reason": "frontage 91.8 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012164880",
+   "reason": "frontage 33.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012165348",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012165588",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012115455"
+  },
+  {
+   "pandId": "0363100012165851",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012166522",
+   "reason": "frontage 56.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012167379",
+   "reason": "frontage 53.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012189326",
+   "reason": "no frontage on Anna van den Vondelstraat: No footprint edge faces Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012192422",
+   "reason": "frontage 34.2 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012201919",
+   "reason": "frontage 39.1 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012222248",
+   "reason": "frontage 41.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012226723",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012161312"
+  },
+  {
+   "pandId": "0363100012230397",
+   "reason": "frontage 43.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012235956",
+   "reason": "frontage 65.5 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012236109",
+   "reason": "frontage 44.1 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012236139",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012155773"
+  },
+  {
+   "pandId": "0363100012236423",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012159893"
+  },
+  {
+   "pandId": "0363100012236493",
+   "reason": "frontage 78.0 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012236683",
+   "reason": "frontage 46.6 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012236728",
+   "reason": "frontage 49.4 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012237128",
+   "reason": "frontage 30.2 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012237246",
+   "reason": "sightline to Anna van den Vondelstraat crosses 0363100012155512"
+  },
+  {
+   "pandId": "0363100012237372",
+   "reason": "frontage 33.7 m from Anna van den Vondelstraat"
+  },
+  {
+   "pandId": "0363100012094328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154404",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157691",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161367",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236648",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012244723",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236012",
+   "alongM": -16.29,
+   "widthM": 7.19,
+   "eavesM": 14.67,
+   "roofMaxM": 17.5,
+   "storeys3dbag": 4,
+   "builtYear": 1884,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236653",
+   "alongM": 0,
+   "widthM": 25.4,
+   "eavesM": 14.77,
+   "roofMaxM": 19.99,
+   "storeys3dbag": 4,
+   "builtYear": 1884,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

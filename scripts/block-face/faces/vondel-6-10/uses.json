@@ -1,0 +1,82 @@
+{
+ "street": "Anna van den Vondelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236012",
+   "addresses": [
+    "Anna van den Vondelstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 321,
+     "bagId": "0363010000928778"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236653",
+   "addresses": [
+    "Anna van den Vondelstraat 4",
+    "Anna van den Vondelstraat 6",
+    "Anna van den Vondelstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 4",
+     "use": "logiesfunctie",
+     "areaM2": 957,
+     "bagId": "0363010000928772"
+    },
+    {
+     "address": "Anna van den Vondelstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000928776"
+    },
+    {
+     "address": "Anna van den Vondelstraat 6",
+     "use": "logiesfunctie",
+     "areaM2": 1036,
+     "bagId": "0363010012117403"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 469318264,
+     "lngLat": [
+      4.8695022,
+      52.3607582
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "6",
+      "addr:postcode": "1054GZ",
+      "addr:street": "Anna van den Vondelstraat",
+      "branch": "Amsterdam",
+      "brand": "Maison Elle",
+      "brand:website": "https://maisonelle.fr",
+      "name": "Maison Elle",
+      "phone": "+31 20 722 0646",
+      "tourism": "hotel",
+      "website": "https://maisonelle.fr/nl/etablissement/hotel-amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

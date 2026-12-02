@@ -1,0 +1,108 @@
+{
+ "street": "Vondelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237306",
+   "addresses": [
+    "Vondelstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 73",
+     "use": "kantoorfunctie",
+     "areaM2": 592,
+     "bagId": "0363010000857234"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2331275353,
+     "lngLat": [
+      4.8736691,
+      52.3609391
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1054GK",
+      "addr:street": "Vondelstraat",
+      "amenity": "auction_house",
+      "branch": "Amsterdam",
+      "fixme": "are there more apropiate definition solutions out there ?",
+      "image": "https://www.christies.com/-/media/project/christies-discovery/discovery-website/locations/amsterdam/amsterdam-saleroom-christies-sale-id-880.jpg",
+      "name": "Christie's",
+      "note": "reviewed wiki page: https://wiki.openstreetmap.org/wiki/Proposal:Auctioneer before editing on the map. Added fixme key if there are better definition solutions out there.",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11380255884,
+     "lngLat": [
+      4.8737527,
+      52.3609855
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:postcode": "1071AA",
+      "addr:street": "Vondelpark",
+      "amenity": "cafe",
+      "check_date": "2026-03-03",
+      "check_date:currency:XBT": "2026-03-03",
+      "contact:facebook": "firstcoffeenl",
+      "contact:instagram": "firstcoffee.nl",
+      "cuisine": "coffee_shop",
+      "currency:XBT": "yes",
+      "email": "info@firstcoffee.nl",
+      "name": "First Coffee",
+      "opening_hours": "We-Su 10:30-17:00",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "yes",
+      "phone": "+31 6 16023220",
+      "survey:date": "2025-02-01",
+      "website": "https://firstcoffee.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236431",
+   "addresses": [
+    "Vondelstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000857239"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155907",
+   "addresses": [
+    "Vondelstraat 75A"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

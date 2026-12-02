@@ -1,0 +1,176 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156266",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000550286"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154366",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000550281"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167257",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000550277"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153251",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000550274"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167063",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 66",
+    "Tweede Constantijn Huygensstraat 66A",
+    "Tweede Constantijn Huygensstraat 66B",
+    "Tweede Constantijn Huygensstraat 66C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000550269"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 66A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012063029"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 66B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012063030"
+    },
+    {
+     "address": "Tweede Constantijn Huygensstraat 66C",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012063031"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2411522329,
+     "lngLat": [
+      4.8736896,
+      52.3619696
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Khorat",
+      "website": "https://www.khorattopthai.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236538",
+   "addresses": [
+    "Tweede Constantijn Huygensstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Constantijn Huygensstraat 64-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000550264"
+    },
+    {
+     "address": "Overtoom 125-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000768548"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810111133,
+     "lngLat": [
+      4.8734945,
+      52.3620887
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125-H",
+      "addr:postcode": "1054HE",
+      "addr:street": "Overtoom",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Testamatta",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

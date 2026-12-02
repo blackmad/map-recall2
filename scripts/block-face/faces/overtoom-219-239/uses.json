@@ -1,0 +1,243 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159893",
+   "addresses": [
+    "Overtoom 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 219-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000768832"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 27562535,
+     "lngLat": [
+      4.8693928,
+      52.361065
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Tu 17:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598",
+      "operator:wikipedia": "nl:PostNL"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236910",
+   "addresses": [
+    "Overtoom 221"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 221-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000768838"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236139",
+   "addresses": [
+    "Overtoom 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 223-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000768844"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236423",
+   "addresses": [
+    "Overtoom 225",
+    "Overtoom 225A",
+    "Overtoom 225B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 225",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000768863"
+    },
+    {
+     "address": "Overtoom 225A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012603396"
+    },
+    {
+     "address": "Overtoom 225B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012603397"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156128",
+   "addresses": [
+    "Overtoom 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 227",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000768868"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237128",
+   "addresses": [
+    "Overtoom 229A",
+    "Overtoom 229B",
+    "Overtoom 229C",
+    "Overtoom 229D",
+    "Overtoom 231A",
+    "Overtoom 231B",
+    "Overtoom 231C",
+    "Overtoom 231D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 229A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000768872"
+    },
+    {
+     "address": "Overtoom 229B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000768873"
+    },
+    {
+     "address": "Overtoom 229C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000768874"
+    },
+    {
+     "address": "Overtoom 229D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000768875"
+    },
+    {
+     "address": "Overtoom 231A",
+     "use": "kantoorfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000768879"
+    },
+    {
+     "address": "Overtoom 231B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000768880"
+    },
+    {
+     "address": "Overtoom 231C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000768881"
+    },
+    {
+     "address": "Overtoom 231D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000768882"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163585",
+   "addresses": [
+    "Overtoom 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 237",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000980092"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153209",
+   "addresses": [
+    "Overtoom 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 239-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001009634"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2810111395,
+     "lngLat": [
+      4.8687372,
+      52.3608814
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "239-H",
+      "addr:postcode": "1054HV",
+      "addr:street": "Overtoom",
+      "amenity": "restaurant",
+      "cuisine": "greek",
+      "name": "Olivity",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.olivity.net"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

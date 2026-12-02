@@ -1,0 +1,104 @@
+{
+ "street": "Gerard Doustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155858",
+   "addresses": [
+    "Gerard Doustraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000643668"
+    },
+    {
+     "address": "Gerard Doustraat 36-O",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000643669"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161037",
+   "addresses": [
+    "Gerard Doustraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000643660"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162991",
+   "addresses": [
+    "Gerard Doustraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gerard Doustraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000643648"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157530",
+   "addresses": [
+    "Gerard Doustraat 32A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 83-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000638584"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506067248,
+     "lngLat": [
+      4.8886504,
+      52.3550802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83-H",
+      "addr:postcode": "1072BP",
+      "addr:street": "Frans Halsstraat",
+      "name": "Wassalon Regenboog",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa 09:00-17:00",
+      "phone": "+31 20 6713306",
+      "shop": "laundry",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

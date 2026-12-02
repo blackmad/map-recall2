@@ -1,0 +1,259 @@
+{
+ "street": "Anna van den Vondelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157691",
+   "addresses": [
+    "Anna van den Vondelstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000928764"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012244723",
+   "addresses": [
+    "Anna van den Vondelstraat 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 1A-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000960049"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161367",
+   "addresses": [
+    "Anna van den Vondelstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000928770"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154404",
+   "addresses": [
+    "Anna van den Vondelstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000928773"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162641",
+   "addresses": [
+    "Anna van den Vondelstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 276,
+     "bagId": "0363010000928775"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163855",
+   "addresses": [
+    "Anna van den Vondelstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000928777"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161312",
+   "addresses": [
+    "Anna van den Vondelstraat 11"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156392",
+   "addresses": [
+    "Anna van den Vondelstraat 13",
+    "Anna van den Vondelstraat 13A",
+    "Anna van den Vondelstraat 13B",
+    "Anna van den Vondelstraat 13C",
+    "Anna van den Vondelstraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000984711"
+    },
+    {
+     "address": "Anna van den Vondelstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012111934"
+    },
+    {
+     "address": "Anna van den Vondelstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012111935"
+    },
+    {
+     "address": "Anna van den Vondelstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012111936"
+    },
+    {
+     "address": "Anna van den Vondelstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010012111937"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153519",
+   "addresses": [
+    "Anna van den Vondelstraat 15",
+    "Anna van den Vondelstraat 15B",
+    "Anna van den Vondelstraat 15A",
+    "Anna van den Vondelstraat 15C",
+    "Anna van den Vondelstraat 15D",
+    "Anna van den Vondelstraat 15E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anna van den Vondelstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000928783"
+    },
+    {
+     "address": "Anna van den Vondelstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001994379"
+    },
+    {
+     "address": "Anna van den Vondelstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010001994380"
+    },
+    {
+     "address": "Anna van den Vondelstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001994381"
+    },
+    {
+     "address": "Anna van den Vondelstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001994382"
+    },
+    {
+     "address": "Anna van den Vondelstraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001994383"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115455",
+   "addresses": [
+    "Anna van den Vondelstraat 17",
+    "Anna van den Vondelstraat 19",
+    "Anna van den Vondelstraat 21",
+    "Anna van den Vondelstraat 23",
+    "Anna van den Vondelstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vondelstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000857359"
+    },
+    {
+     "address": "Anna van den Vondelstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000928786"
+    },
+    {
+     "address": "Anna van den Vondelstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000928787"
+    },
+    {
+     "address": "Anna van den Vondelstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000928788"
+    },
+    {
+     "address": "Anna van den Vondelstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000928789"
+    },
+    {
+     "address": "Anna van den Vondelstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000928790"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

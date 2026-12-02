@@ -1,0 +1,1020 @@
+{
+ "street": "Eerste Jan Steenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155555",
+   "addresses": [
+    "Eerste Jan Steenstraat 76",
+    "Eerste Jan Steenstraat 78",
+    "Eerste Jan Steenstraat 80D",
+    "Eerste Jan Steenstraat 80E",
+    "Eerste Jan Steenstraat 80F",
+    "Eerste Jan Steenstraat 80A",
+    "Eerste Jan Steenstraat 80B",
+    "Eerste Jan Steenstraat 80C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 76-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000546097"
+    },
+    {
+     "address": "Ferdinand Bolstraat 104A",
+     "use": "winkelfunctie",
+     "areaM2": 1058,
+     "bagId": "0363010001025758"
+    },
+    {
+     "address": "Ferdinand Bolstraat 104B",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012066938"
+    },
+    {
+     "address": "Ferdinand Bolstraat 104A",
+     "use": "winkelfunctie",
+     "areaM2": 543,
+     "bagId": "0363010012066939"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012075775"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012075776"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012075777"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012075778"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012075779"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012075780"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2508022489,
+     "lngLat": [
+      4.8905189,
+      52.3539241
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104A",
+      "addr:postcode": "1072LN",
+      "addr:street": "Ferdinand Bolstraat",
+      "brand": "America Today",
+      "brand:website": "https://www.america-today.com",
+      "brand:wikidata": "Q97011125",
+      "check_date": "2026-01-22",
+      "clothes": "women;men;children",
+      "name": "America Today",
+      "phone": "+31 88 0226151",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817609966,
+     "lngLat": [
+      4.8905424,
+      52.3538578
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104B",
+      "addr:postcode": "1072LN",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2026-01-22",
+      "email": "info@marcelvanlent.com",
+      "name": "Marcel Van Lent",
+      "opening_hours": "Tu-We,Fr-Sa 10:00-17:00",
+      "phone": "+31 20 6790078",
+      "shop": "shoe_repair",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.marcelvanlent.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105647213,
+     "lngLat": [
+      4.8905086,
+      52.3539971
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "node",
+     "id": 13543418611,
+     "lngLat": [
+      4.8903606,
+      52.3539786
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "node",
+     "id": 13543472544,
+     "lngLat": [
+      4.890234,
+      52.3539597
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "node",
+     "id": 13543481458,
+     "lngLat": [
+      4.8904139,
+      52.3539889
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152812",
+   "addresses": [
+    "Eerste Jan Steenstraat 72",
+    "Eerste Jan Steenstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000546085"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613364,
+     "lngLat": [
+      4.8901403,
+      52.353874
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "72-H",
+      "addr:postcode": "1072NN",
+      "addr:street": "Eerste Jan Steenstraat",
+      "check_date": "2026-01-31",
+      "email": "info@burodepijp.nl",
+      "name": "Buro De Pijp",
+      "office": "coworking",
+      "phone": "+31 85 1305667",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://burodepijp.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165853",
+   "addresses": [
+    "Eerste Jan Steenstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000546079"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152650",
+   "addresses": [
+    "Eerste Jan Steenstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000997936"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012122920"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13543488622,
+     "lngLat": [
+      4.8899246,
+      52.3539148
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166964",
+   "addresses": [
+    "Eerste Jan Steenstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 66-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000546066"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152556",
+   "addresses": [
+    "Eerste Jan Steenstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001026560"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235909",
+   "addresses": [
+    "Eerste Jan Steenstraat 50",
+    "Eerste Jan Steenstraat 52",
+    "Eerste Jan Steenstraat 54A",
+    "Eerste Jan Steenstraat 54D",
+    "Eerste Jan Steenstraat 54B",
+    "Eerste Jan Steenstraat 54C",
+    "Eerste Jan Steenstraat 56",
+    "Eerste Jan Steenstraat 58",
+    "Eerste Jan Steenstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010010953200"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010010953201"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010010953202"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010010953203"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010010953204"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010010953205"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010010953208"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010010953207"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010010953206"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130973",
+   "addresses": [
+    "Eerste Jan Steenstraat 38A",
+    "Eerste Jan Steenstraat 38B",
+    "Eerste Jan Steenstraat 38C",
+    "Eerste Jan Steenstraat 38D",
+    "Eerste Jan Steenstraat 38E",
+    "Eerste Jan Steenstraat 40A",
+    "Eerste Jan Steenstraat 40E",
+    "Eerste Jan Steenstraat 40F",
+    "Eerste Jan Steenstraat 40C",
+    "Eerste Jan Steenstraat 40D",
+    "Eerste Jan Steenstraat 40B",
+    "Eerste Jan Steenstraat 42B",
+    "Eerste Jan Steenstraat 42A",
+    "Eerste Jan Steenstraat 42E",
+    "Eerste Jan Steenstraat 42D",
+    "Eerste Jan Steenstraat 42C",
+    "Eerste Jan Steenstraat 44A",
+    "Eerste Jan Steenstraat 44E",
+    "Eerste Jan Steenstraat 44F",
+    "Eerste Jan Steenstraat 44D",
+    "Eerste Jan Steenstraat 44B",
+    "Eerste Jan Steenstraat 44C",
+    "Eerste Jan Steenstraat 46E",
+    "Eerste Jan Steenstraat 46F",
+    "Eerste Jan Steenstraat 46A",
+    "Eerste Jan Steenstraat 46C",
+    "Eerste Jan Steenstraat 46B",
+    "Eerste Jan Steenstraat 46D",
+    "Eerste Jan Steenstraat 48E",
+    "Eerste Jan Steenstraat 48B",
+    "Eerste Jan Steenstraat 48A",
+    "Eerste Jan Steenstraat 48C",
+    "Eerste Jan Steenstraat 48D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000545965"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545966"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000545967"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000545968"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000545973"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000545977"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000545993"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000545997"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000546007"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 48E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000546019"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000546708"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000546709"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000546710"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000546711"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000546747"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000546760"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000546766"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000682005"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000682006"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000682007"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000682010"
+    },
+    {
+     "address": "Hercules Seghersstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000903690"
+    },
+    {
+     "address": "Hercules Seghersstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000903695"
+    },
+    {
+     "address": "Hercules Seghersstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000903706"
+    },
+    {
+     "address": "Hercules Seghersstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000903707"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000919161"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 38E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000994519"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 93E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001020768"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 89",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011872330"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000545996"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 97D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546769"
+    },
+    {
+     "address": "Hercules Seghersstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000903701"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000545994"
+    },
+    {
+     "address": "Hercules Seghersstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000903697"
+    },
+    {
+     "address": "Hercules Seghersstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903703"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 91C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546737"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000545984"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546745"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000545981"
+    },
+    {
+     "address": "Hercules Seghersstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000903696"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546016"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000546015"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000546003"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000545987"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000545986"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546005"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000545975"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546746"
+    },
+    {
+     "address": "Hercules Seghersstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903698"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546017"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000545985"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000546719"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000545995"
+    },
+    {
+     "address": "Hercules Seghersstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000903705"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546018"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000545976"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000546707"
+    },
+    {
+     "address": "Hercules Seghersstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000903704"
+    },
+    {
+     "address": "Hercules Seghersstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000903700"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000546721"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546004"
+    },
+    {
+     "address": "Hercules Seghersstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903702"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000546754"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000546720"
+    },
+    {
+     "address": "Hercules Seghersstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903689"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546736"
+    },
+    {
+     "address": "Hercules Seghersstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000903708"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546768"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546759"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 97E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000546770"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000546722"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000546744"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000545974"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 46D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546006"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000546735"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 91D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546738"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546756"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 91E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000546739"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000546755"
+    },
+    {
+     "address": "Hercules Seghersstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903699"
+    },
+    {
+     "address": "Eerste Jan van der Heijdenstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000546767"
+    }
+   ],
+   "units": 81,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2505907140,
+     "lngLat": [
+      4.8899042,
+      52.3540448
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1072NB",
+      "addr:street": "Eerste Jan Steenstraat",
+      "air_conditioning": "yes",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "check_date": "2026-01-31",
+      "diet:gluten_free": "yes",
+      "diet:halal": "yes",
+      "diet:lactose_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "operator": "Ahold Delhaize",
+      "phone": "+31 20 723 9606",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ah.nl/winkel/2314"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 40.4
+    },
+    {
+     "type": "node",
+     "id": 13543473557,
+     "lngLat": [
+      4.888808,
+      52.3537337
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 13543473715,
+     "lngLat": [
+      4.8892161,
+      52.3538045
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "node",
+     "id": 13543493701,
+     "lngLat": [
+      4.8893352,
+      52.3538258
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    },
+    {
+     "type": "node",
+     "id": 13543493707,
+     "lngLat": [
+      4.8890536,
+      52.353784
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

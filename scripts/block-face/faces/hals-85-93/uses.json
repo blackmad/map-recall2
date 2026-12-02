@@ -1,0 +1,170 @@
+{
+ "street": "Frans Halsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152693",
+   "addresses": [
+    "Frans Halsstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000638592"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154217",
+   "addresses": [
+    "Frans Halsstraat 87",
+    "Frans Halsstraat 87D",
+    "Frans Halsstraat 87E",
+    "Frans Halsstraat 87F",
+    "Frans Halsstraat 87A",
+    "Frans Halsstraat 87B",
+    "Frans Halsstraat 87C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans Halsstraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000638600"
+    },
+    {
+     "address": "Frans Halsstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012073016"
+    },
+    {
+     "address": "Frans Halsstraat 87E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012073017"
+    },
+    {
+     "address": "Frans Halsstraat 87F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012073018"
+    },
+    {
+     "address": "Frans Halsstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012073019"
+    },
+    {
+     "address": "Frans Halsstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012073020"
+    },
+    {
+     "address": "Frans Halsstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012073021"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163659",
+   "addresses": [
+    "Frans Halsstraat 89"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4971373567,
+     "lngLat": [
+      4.8885998,
+      52.3549047
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "89-H",
+      "addr:postcode": "1072BP",
+      "addr:street": "Frans Halsstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-09",
+      "cuisine": "brunch;coffee_shop",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Harmani",
+      "opening_hours": "Mo-Fr 08:30-16:30; Sa-Su 09:00-17:00",
+      "reservation": "no",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://harmani.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012235941",
+   "addresses": [
+    "Frans Halsstraat 93"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13442713551,
+     "lngLat": [
+      4.8885019,
+      52.3548217
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "operator:wikidata": "Q9899",
+      "recycling:cardboard": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container",
+      "ref": "PAK02682"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "node",
+     "id": 13442713552,
+     "lngLat": [
+      4.8885044,
+      52.3548394
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam",
+      "ref": "REK02890",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  }
+ ]
+}

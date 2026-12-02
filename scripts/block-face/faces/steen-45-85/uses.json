@@ -1,0 +1,551 @@
+{
+ "street": "Eerste Jan Steenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134984",
+   "addresses": [
+    "Eerste Jan Steenstraat 45A",
+    "Eerste Jan Steenstraat 45B",
+    "Eerste Jan Steenstraat 45C",
+    "Eerste Jan Steenstraat 45D",
+    "Eerste Jan Steenstraat 45E",
+    "Eerste Jan Steenstraat 47A",
+    "Eerste Jan Steenstraat 47B",
+    "Eerste Jan Steenstraat 47C",
+    "Eerste Jan Steenstraat 47D",
+    "Eerste Jan Steenstraat 47E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000545998"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000545999"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546000"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546001"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 45E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000546002"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546008"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000546009"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000546010"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000546011"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 47E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000546012"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925489715,
+     "lngLat": [
+      4.8889446,
+      52.3538176
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0842",
+      "socket:type2": "2",
+      "socket:type2:output": "11 kW"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148158",
+   "addresses": [
+    "Eerste Jan Steenstraat 49A",
+    "Eerste Jan Steenstraat 49B",
+    "Eerste Jan Steenstraat 49C",
+    "Eerste Jan Steenstraat 49D",
+    "Eerste Jan Steenstraat 49E",
+    "Eerste Jan Steenstraat 51A",
+    "Eerste Jan Steenstraat 51B",
+    "Eerste Jan Steenstraat 51C",
+    "Eerste Jan Steenstraat 51D",
+    "Eerste Jan Steenstraat 51E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546020"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546021"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546022"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546023"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 49E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000546024"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546025"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546026"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546027"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000546028"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 51E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000546029"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13543447493,
+     "lngLat": [
+      4.8893161,
+      52.3538769
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092305",
+   "addresses": [
+    "Eerste Jan Steenstraat 53",
+    "Eerste Jan Steenstraat 55",
+    "Eerste Jan Steenstraat 55A",
+    "Eerste Jan Steenstraat 57",
+    "Eerste Jan Steenstraat 57A",
+    "Eerste Jan Steenstraat 57B",
+    "Eerste Jan Steenstraat 59",
+    "Eerste Jan Steenstraat 59A",
+    "Eerste Jan Steenstraat 61",
+    "Eerste Jan Steenstraat 61A",
+    "Eerste Jan Steenstraat 63",
+    "Eerste Jan Steenstraat 63A",
+    "Eerste Jan Steenstraat 63B",
+    "Eerste Jan Steenstraat 65",
+    "Eerste Jan Steenstraat 65A",
+    "Eerste Jan Steenstraat 67",
+    "Eerste Jan Steenstraat 67A",
+    "Eerste Jan Steenstraat 69",
+    "Eerste Jan Steenstraat 69A",
+    "Eerste Jan Steenstraat 69B",
+    "Eerste Jan Steenstraat 71",
+    "Eerste Jan Steenstraat 71A",
+    "Eerste Jan Steenstraat 73",
+    "Eerste Jan Steenstraat 73A",
+    "Eerste Jan Steenstraat 75",
+    "Eerste Jan Steenstraat 75A",
+    "Eerste Jan Steenstraat 75B",
+    "Eerste Jan Steenstraat 77",
+    "Eerste Jan Steenstraat 77A",
+    "Eerste Jan Steenstraat 79",
+    "Eerste Jan Steenstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 53",
+     "use": "winkelfunctie",
+     "areaM2": 871,
+     "bagId": "0363010000546030"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546031"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546037"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000546038"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546039"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546046"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546047"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546052"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000546053"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546057"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546058"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546059"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546064"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546065"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546070"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546071"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546076"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546077"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546078"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546083"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546084"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546089"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546090"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546094"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546095"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546096"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000546101"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000546102"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 79-H",
+     "use": "industriefunctie",
+     "areaM2": 101,
+     "bagId": "0363010000546103"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000546116"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 83-O",
+     "use": "industriefunctie",
+     "areaM2": 138,
+     "bagId": "0363010001006562"
+    },
+    {
+     "address": "Eerste Jan Steenstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000546032"
+    }
+   ],
+   "units": 42,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2505907140,
+     "lngLat": [
+      4.8899042,
+      52.3540448
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1072NB",
+      "addr:street": "Eerste Jan Steenstraat",
+      "air_conditioning": "yes",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "check_date": "2026-01-31",
+      "diet:gluten_free": "yes",
+      "diet:halal": "yes",
+      "diet:lactose_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "operator": "Ahold Delhaize",
+      "phone": "+31 20 723 9606",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ah.nl/winkel/2314"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6178176000,
+     "lngLat": [
+      4.889805,
+      52.3539542
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Mo-Fr 17:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598",
+      "post_box:type": "pillar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 13543447493,
+     "lngLat": [
+      4.8893161,
+      52.3538769
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155443",
+   "addresses": [
+    "Eerste Jan Steenstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Jan Steenstraat 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000546109"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817614029,
+     "lngLat": [
+      4.890125,
+      52.3540771
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "81-H",
+      "addr:postcode": "1072NE",
+      "addr:street": "Eerste Jan Steenstraat",
+      "branch": "De Pijp",
+      "check_date": "2026-01-31",
+      "clothes": "men;women",
+      "name": "Helly",
+      "opening_hours": "We-Sa 12:00-17:00",
+      "phone": "+31 20 3311700",
+      "second_hand": "only",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.hellysecondhand.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

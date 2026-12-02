@@ -1,0 +1,251 @@
+{
+ "street": "Vondelstraat",
+ "seed": "0363100012161020",
+ "members": [
+  "0363100012161020",
+  "0363100012165824"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012203623 16.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012236728 22.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012087667",
+   "reason": "frontage 61.9 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012101956",
+   "reason": "frontage 62.1 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012103651",
+   "reason": "frontage 61.6 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012104298",
+   "reason": "frontage 62.4 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012111951",
+   "reason": "frontage 62.3 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012111958",
+   "reason": "frontage 67.7 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012131094",
+   "reason": "frontage 61.5 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012139124",
+   "reason": "frontage 74.8 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012149052",
+   "reason": "frontage 61.8 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012153519",
+   "reason": "sightline to Vondelstraat crosses 0363100012115455"
+  },
+  {
+   "pandId": "0363100012156392",
+   "reason": "frontage 33.8 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012161312",
+   "reason": "frontage 39.7 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012161367",
+   "reason": "frontage 61.5 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012162641",
+   "reason": "frontage 50.2 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012163855",
+   "reason": "frontage 45.0 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012164880",
+   "reason": "frontage 40.5 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012184441",
+   "reason": "frontage 33.5 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012192422",
+   "reason": "frontage 70.1 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012222248",
+   "reason": "frontage 70.1 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012226723",
+   "reason": "frontage 38.1 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012234386",
+   "reason": "frontage 35.7 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012236683",
+   "reason": "frontage 33.9 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012237372",
+   "reason": "frontage 81.8 m from Vondelstraat"
+  },
+  {
+   "pandId": "0363100012074454",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152397",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153709",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156191",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157554",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161700",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163020",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163458",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165138",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165184",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167379",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236244",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236559",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161020",
+   "alongM": 0,
+   "widthM": 7.42,
+   "eavesM": 13.87,
+   "roofMaxM": 19.17,
+   "storeys3dbag": 4,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165824",
+   "alongM": 7.61,
+   "widthM": 7.81,
+   "eavesM": 13.63,
+   "roofMaxM": 18.48,
+   "storeys3dbag": 3,
+   "builtYear": 1886,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,525 @@
+{
+ "street": "Tweede Constantijn Huygensstraat",
+ "seed": "0363100012236538",
+ "members": [
+  "0363100012156266",
+  "0363100012154366",
+  "0363100012167257",
+  "0363100012153251",
+  "0363100012167063",
+  "0363100012236538"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012070928 16.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236538 (face continues: 160306)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012119940",
+   "reason": "frontage 52.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012122790",
+   "reason": "frontage 86.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153050",
+   "reason": "frontage 50.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153448",
+   "reason": "frontage 62.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155990",
+   "reason": "frontage 74.5 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012063118",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012156981"
+  },
+  {
+   "pandId": "0363100012069972",
+   "reason": "frontage 107.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012070386",
+   "reason": "frontage 110.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012071184",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012070928"
+  },
+  {
+   "pandId": "0363100012073850",
+   "reason": "frontage 77.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012077967",
+   "reason": "frontage 40.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012089314",
+   "reason": "frontage 54.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012101780",
+   "reason": "frontage 56.3 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012104400",
+   "reason": "frontage 58.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012104766",
+   "reason": "frontage 52.3 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012107058",
+   "reason": "frontage 36.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012116218",
+   "reason": "frontage 71.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012118761",
+   "reason": "frontage 100.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012123146",
+   "reason": "frontage 80.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012125190",
+   "reason": "frontage 30.5 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012128828",
+   "reason": "frontage 84.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012129283",
+   "reason": "frontage 35.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012136240",
+   "reason": "frontage 82.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012141222",
+   "reason": "frontage 35.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012142082",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012167081"
+  },
+  {
+   "pandId": "0363100012152489",
+   "reason": "frontage 42.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012152643",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012063118"
+  },
+  {
+   "pandId": "0363100012153090",
+   "reason": "frontage 65.3 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153150",
+   "reason": "frontage 77.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153195",
+   "reason": "frontage 70.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153279",
+   "reason": "frontage 37.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012153351",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012063118"
+  },
+  {
+   "pandId": "0363100012154057",
+   "reason": "frontage 64.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012154392",
+   "reason": "frontage 53.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155077",
+   "reason": "frontage 81.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155567",
+   "reason": "frontage 52.5 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012155951",
+   "reason": "frontage 30.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156135",
+   "reason": "frontage 59.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012156227",
+   "reason": "frontage 30.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012157081",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012160306"
+  },
+  {
+   "pandId": "0363100012157144",
+   "reason": "frontage 37.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161146",
+   "reason": "frontage 56.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012164234",
+   "reason": "frontage 90.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166213",
+   "reason": "frontage 45.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166362",
+   "reason": "frontage 95.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012157528",
+   "reason": "frontage 84.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012157628",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012165322"
+  },
+  {
+   "pandId": "0363100012157771",
+   "reason": "frontage 60.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159506",
+   "reason": "frontage 40.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159534",
+   "reason": "frontage 48.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159749",
+   "reason": "frontage 31.3 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159885",
+   "reason": "frontage 91.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012159924",
+   "reason": "frontage 77.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160072",
+   "reason": "frontage 30.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160135",
+   "reason": "frontage 65.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160269",
+   "reason": "frontage 44.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160366",
+   "reason": "frontage 36.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012160716",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012157081"
+  },
+  {
+   "pandId": "0363100012160751",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012157628"
+  },
+  {
+   "pandId": "0363100012161117",
+   "reason": "frontage 69.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161468",
+   "reason": "frontage 43.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012161848",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012163482"
+  },
+  {
+   "pandId": "0363100012161915",
+   "reason": "frontage 47.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012162391",
+   "reason": "frontage 49.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012163482",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012166618"
+  },
+  {
+   "pandId": "0363100012164091",
+   "reason": "frontage 71.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012164178",
+   "reason": "frontage 88.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012164589",
+   "reason": "frontage 54.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165570",
+   "reason": "frontage 43.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012165920",
+   "reason": "frontage 48.9 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012166411",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012070928"
+  },
+  {
+   "pandId": "0363100012167081",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012236368"
+  },
+  {
+   "pandId": "0363100012167421",
+   "reason": "frontage 66.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012183267",
+   "reason": "frontage 31.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012188038",
+   "reason": "frontage 37.3 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012203564",
+   "reason": "frontage 34.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012203799",
+   "reason": "frontage 83.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012213991",
+   "reason": "frontage 30.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012220348",
+   "reason": "frontage 44.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012221236",
+   "reason": "frontage 31.1 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012233602",
+   "reason": "frontage 36.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236002",
+   "reason": "frontage 37.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236468",
+   "reason": "frontage 32.4 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236697",
+   "reason": "frontage 41.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012236976",
+   "reason": "frontage 50.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237097",
+   "reason": "frontage 34.7 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237106",
+   "reason": "frontage 77.0 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237187",
+   "reason": "frontage 62.6 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012237217",
+   "reason": "sightline to Tweede Constantijn Huygensstraat crosses 0363100012236368"
+  },
+  {
+   "pandId": "0363100012237254",
+   "reason": "frontage 92.8 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100100092382",
+   "reason": "frontage 47.2 m from Tweede Constantijn Huygensstraat"
+  },
+  {
+   "pandId": "0363100012130683",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136248",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152854",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163208",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163623",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165322",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165865",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166465",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012192567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236399",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236837",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237207",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012156266",
+   "alongM": -30.86,
+   "widthM": 6.23,
+   "eavesM": 15.25,
+   "roofMaxM": 15.27,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154366",
+   "alongM": -24.83,
+   "widthM": 6.16,
+   "eavesM": 15.33,
+   "roofMaxM": 18.83,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167257",
+   "alongM": -19.03,
+   "widthM": 5.79,
+   "eavesM": 15.73,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153251",
+   "alongM": -13.27,
+   "widthM": 5.98,
+   "eavesM": 15.66,
+   "roofMaxM": 18.58,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167063",
+   "alongM": -7.37,
+   "widthM": 5.92,
+   "eavesM": 15.8,
+   "roofMaxM": 18.14,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236538",
+   "alongM": 0,
+   "widthM": 8.83,
+   "eavesM": 15.23,
+   "roofMaxM": 16.54,
+   "storeys3dbag": 4,
+   "builtYear": 1898,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

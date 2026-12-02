@@ -1,0 +1,659 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100100091385",
+   "addresses": [
+    "Ceintuurbaan 57"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13495937602,
+     "lngLat": [
+      4.8893627,
+      52.3527207
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-26",
+      "email": "info@sportenspel.nl",
+      "name": "Sport en Spel",
+      "opening_hours": "Mo-Fr 11:00-19:00; Sa 11:00-19:00",
+      "phone": "+31 20 6622822",
+      "shop": "games",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "sport": "skateboard;ice_skating;ice_hockey;roller_skating",
+      "website": "https://sportenspel.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236065",
+   "addresses": [
+    "Ceintuurbaan 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 59-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001002097"
+    },
+    {
+     "address": "Ceintuurbaan 59-H",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001040420"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332689459,
+     "lngLat": [
+      4.8894261,
+      52.3527305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-26",
+      "email": "info@skatezone.nl",
+      "name": "Skatezone",
+      "opening_hours": "Mo-Fr 11:00-19:00; Sa 11:00-19:00",
+      "phone": "+31 20 6622822",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "sport": "skateboard;ice_skating;ice_hockey;roller_skating",
+      "website": "https://skatezone.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163784",
+   "addresses": [
+    "Ceintuurbaan 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 61-H",
+     "use": "winkelfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000602376"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613052,
+     "lngLat": [
+      4.8895106,
+      52.3527415
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "beauty": "nails",
+      "branch": "Amsterdam",
+      "check_date": "2026-01-26",
+      "name": "Endorphine Amsterdam",
+      "opening_hours": "Mo-Sa 10:00-20:00; Su 10:00-19:00",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://endorphinenailbar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159252",
+   "addresses": [
+    "Ceintuurbaan 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 63-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000602380"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332689457,
+     "lngLat": [
+      4.8895895,
+      52.3527522
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "check_date": "2026-01-26",
+      "cuisine": "brazilian;barbecue",
+      "email": "hello@samba-kitchen.nl",
+      "name": "Samba Kitchen",
+      "opening_hours": "Mo-Sa 18:00-23:00; Su 13:00-23:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.samba-kitchen.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166753",
+   "addresses": [
+    "Ceintuurbaan 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 65-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000602384"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613120,
+     "lngLat": [
+      4.8896684,
+      52.3527626
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-26",
+      "email": "contact@cocqmakelaars.amsterdam",
+      "name": "Cocq Makelaars",
+      "office": "estate_agent",
+      "phone": "+31 20 7077978",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.cocqmakelaars.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161715",
+   "addresses": [
+    "Ceintuurbaan 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000602388"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613158,
+     "lngLat": [
+      4.8897478,
+      52.3527722
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-01-26",
+      "email": "info@roethof-advocaten.com",
+      "name": "Roethof Advocaten",
+      "office": "lawyer",
+      "phone": "+31 20 3681265",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.roethofadvocaten.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161612",
+   "addresses": [
+    "Ceintuurbaan 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 69-H",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000602392"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613194,
+     "lngLat": [
+      4.8898246,
+      52.352783
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69-H",
+      "addr:postcode": "1072EV",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Amsterdam Ceintuurbaan",
+      "check_date": "2026-01-26",
+      "clothes": "women",
+      "email": "online@thingsilikethingsilove.com",
+      "name": "Things I Like Things I Love",
+      "opening_hours": "Mo-We,Fr,Su 11:00-18:00; Th 11:00-20:00; Sa 10:00-19:00",
+      "phone": "+31 20 8464142",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thingsilikethingsilove.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236508",
+   "addresses": [
+    "Ceintuurbaan 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 71-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000602396"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613344,
+     "lngLat": [
+      4.8899113,
+      52.3527943
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71-H",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "check_date": "2026-01-26",
+      "cuisine": "scandinavian;indonesian",
+      "email": "hello@kafekontrast.com",
+      "name": "Kafé Kontrast",
+      "opening_hours": "We-Fr 18:00-22:00; Sa 11:00-16:00,18:00-22:00; Su 11:00-16:00",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.kafekontrast.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155857",
+   "addresses": [
+    "Ceintuurbaan 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 73-H",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000602400"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613380,
+     "lngLat": [
+      4.8900015,
+      52.3528075
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73-H",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "clothes": "underwear",
+      "email": "info@bettysboops.nl",
+      "name": "Betty's Boops",
+      "opening_hours": "We-Fr 11:00-18:00; Sa 11:00-17:00",
+      "phone": "+31 20 2351420",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.bettysboops.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161534",
+   "addresses": [
+    "Ceintuurbaan 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 75-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000602406"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817613815,
+     "lngLat": [
+      4.8900889,
+      52.3528205
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75-H",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "beauty": "tanning",
+      "branch": "Amsterdam",
+      "name": "CLUBTAN",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 8088761",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.clubtan.net/nl/bedrijf/amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236575",
+   "addresses": [
+    "Ceintuurbaan 77",
+    "Ceintuurbaan 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 77-H",
+     "use": "winkelfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000602410"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154260",
+   "addresses": [
+    "Ceintuurbaan 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000943163"
+    },
+    {
+     "address": "Ceintuurbaan 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 283,
+     "bagId": "0363010012149432"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817614028,
+     "lngLat": [
+      4.8903707,
+      52.3528578
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "81-H",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "brand": "Dille & Kamille",
+      "brand:website": "https://www.dille-kamille.nl/",
+      "brand:wikidata": "Q65154379",
+      "brand:wikipedia": "nl:Dille & Kamille",
+      "check_date": "2026-01-26",
+      "name": "Dille & Kamille",
+      "opening_hours": "Mo-Sa 10:00-19:00; Su 11:00-18:00",
+      "phone": "+31 20 303 39 32",
+      "shop": "houseware",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.dille-kamille.nl/winkels/amsterdam-de-pijp/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236609",
+   "addresses": [
+    "Ceintuurbaan 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 83-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000602417"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236909",
+   "addresses": [
+    "Ceintuurbaan 85",
+    "Ceintuurbaan 85A",
+    "Ceintuurbaan 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 270,
+     "bagId": "0363010001036970"
+    },
+    {
+     "address": "Ceintuurbaan 85-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 340,
+     "bagId": "0363010012119496"
+    },
+    {
+     "address": "Ceintuurbaan 85A",
+     "use": "winkelfunctie",
+     "areaM2": 10,
+     "bagId": "0363010012119497"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249406831,
+     "lngLat": [
+      4.8906143,
+      52.3528586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "85-87",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "cash_in": "yes",
+      "check_date": "2025-11-08",
+      "covered": "no",
+      "drive_through": "no",
+      "indoor": "no",
+      "name": "Geldmaat",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817614202,
+     "lngLat": [
+      4.8905003,
+      52.3528761
+     ],
+     "tags": {
+      "access": "yes",
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85-H",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "building",
+      "bike_ride": "yes",
+      "charge": "1.35 EUR/24 hours",
+      "check_date": "2026-01-26",
+      "covered": "yes",
+      "fee": "yes",
+      "fee:conditional": "no @ stay < 24 hours",
+      "indoor": "yes",
+      "name": "Gemeentelijke Fietsenstalling Ceintuurbaan",
+      "name:en": "Municipal Bicycle Parking Ceintuurbaan",
+      "opening_hours": "Mo-Fr 05:15-01:30; Sa 06:15-01:30; Su 07:15-01:30",
+      "operator": "Gemeente Amsterdam",
+      "operator:type": "government",
+      "payment:debit_cards": "yes",
+      "payment:ov-chipkaart": "yes",
+      "short_name": "Fietsenstalling Ceintuurbaan",
+      "short_name:en": "Bicycle Parking Ceintuurbaan",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11293282413,
+     "lngLat": [
+      4.8905766,
+      52.3528547
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "85-87",
+      "addr:postcode": "1072EW",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "cash_in": "no",
+      "check_date": "2025-11-08",
+      "indoor": "no",
+      "name": "Geldmaat",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

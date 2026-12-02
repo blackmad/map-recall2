@@ -1,0 +1,2151 @@
+{
+ "street": "Eerste Jan van der Heijdenstraat",
+ "seed": "0363100012104845",
+ "members": [
+  "0363100012162911",
+  "0363100012097977",
+  "0363100012164693",
+  "0363100012164506",
+  "0363100012072320",
+  "0363100012161025",
+  "0363100012158866",
+  "0363100012155915",
+  "0363100012159259",
+  "0363100012165568",
+  "0363100012162967",
+  "0363100012156956",
+  "0363100012157856",
+  "0363100012104845"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012162911 (face continues: 159762)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012071837 32.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012082408",
+   "reason": "frontage 89.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012083942",
+   "reason": "frontage 138.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012086323",
+   "reason": "frontage 108.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012092305",
+   "reason": "frontage 75.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012096256",
+   "reason": "frontage 89.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012101987",
+   "reason": "frontage 160.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012109025",
+   "reason": "frontage 128.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012110869",
+   "reason": "frontage 79.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012115181",
+   "reason": "frontage 129.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012117458",
+   "reason": "frontage 78.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012118394",
+   "reason": "frontage 100.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012061406",
+   "reason": "frontage 91.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012063353",
+   "reason": "frontage 97.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012066364",
+   "reason": "frontage 72.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012070477",
+   "reason": "frontage 133.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012072820",
+   "reason": "frontage 122.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012074800",
+   "reason": "frontage 92.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012075418",
+   "reason": "frontage 43.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012076258",
+   "reason": "frontage 88.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012081566",
+   "reason": "frontage 100.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012083278",
+   "reason": "frontage 127.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012083637",
+   "reason": "frontage 43.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012091135",
+   "reason": "frontage 31.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012091346",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012159355"
+  },
+  {
+   "pandId": "0363100012092769",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012104845"
+  },
+  {
+   "pandId": "0363100012096331",
+   "reason": "frontage 133.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012097582",
+   "reason": "frontage 102.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012098763",
+   "reason": "frontage 121.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012099113",
+   "reason": "frontage 156.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012099206",
+   "reason": "frontage 128.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012099321",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012092769"
+  },
+  {
+   "pandId": "0363100012100762",
+   "reason": "frontage 120.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012100835",
+   "reason": "frontage 125.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012105599",
+   "reason": "frontage 102.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012106008",
+   "reason": "frontage 149.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012110128",
+   "reason": "frontage 128.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012121342",
+   "reason": "frontage 123.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012125391",
+   "reason": "frontage 94.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012128371",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012071837"
+  },
+  {
+   "pandId": "0363100012128651",
+   "reason": "frontage 123.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012130876",
+   "reason": "frontage 112.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012133038",
+   "reason": "frontage 131.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012134118",
+   "reason": "frontage 89.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012136696",
+   "reason": "frontage 134.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012138144",
+   "reason": "frontage 90.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012140787",
+   "reason": "frontage 109.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152407",
+   "reason": "frontage 201.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152556",
+   "reason": "frontage 48.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152639",
+   "reason": "frontage 113.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152650",
+   "reason": "frontage 48.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152667",
+   "reason": "frontage 113.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152812",
+   "reason": "frontage 33.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153210",
+   "reason": "frontage 89.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153320",
+   "reason": "frontage 33.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153323",
+   "reason": "frontage 90.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153336",
+   "reason": "frontage 50.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153648",
+   "reason": "frontage 49.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153714",
+   "reason": "frontage 111.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153728",
+   "reason": "frontage 201.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153745",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012157388"
+  },
+  {
+   "pandId": "0363100012134984",
+   "reason": "frontage 73.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012142959",
+   "reason": "frontage 73.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012148158",
+   "reason": "frontage 74.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152288",
+   "reason": "frontage 156.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152409",
+   "reason": "frontage 119.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152510",
+   "reason": "frontage 37.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152622",
+   "reason": "frontage 182.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152666",
+   "reason": "frontage 156.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152708",
+   "reason": "frontage 169.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152768",
+   "reason": "frontage 156.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152862",
+   "reason": "frontage 71.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152908",
+   "reason": "frontage 88.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012152940",
+   "reason": "frontage 179.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153103",
+   "reason": "frontage 130.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153176",
+   "reason": "frontage 127.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153242",
+   "reason": "frontage 87.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153511",
+   "reason": "frontage 140.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153534",
+   "reason": "frontage 127.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153581",
+   "reason": "frontage 87.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153638",
+   "reason": "frontage 138.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153643",
+   "reason": "frontage 183.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153707",
+   "reason": "frontage 157.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153742",
+   "reason": "frontage 33.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153797",
+   "reason": "frontage 90.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153833",
+   "reason": "frontage 205.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154213",
+   "reason": "frontage 187.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154260",
+   "reason": "frontage 33.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154298",
+   "reason": "frontage 76.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154370",
+   "reason": "frontage 100.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155322",
+   "reason": "frontage 210.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155331",
+   "reason": "frontage 89.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155384",
+   "reason": "frontage 38.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155410",
+   "reason": "frontage 184.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155443",
+   "reason": "frontage 75.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155508",
+   "reason": "frontage 204.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155544",
+   "reason": "frontage 52.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155555",
+   "reason": "frontage 33.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155713",
+   "reason": "frontage 159.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155857",
+   "reason": "frontage 40.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155862",
+   "reason": "frontage 160.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155954",
+   "reason": "frontage 30.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156133",
+   "reason": "frontage 160.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156205",
+   "reason": "frontage 89.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156245",
+   "reason": "frontage 160.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156313",
+   "reason": "frontage 46.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156490",
+   "reason": "frontage 36.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156719",
+   "reason": "frontage 33.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156786",
+   "reason": "frontage 109.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012153775",
+   "reason": "frontage 72.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154287",
+   "reason": "frontage 43.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012154363",
+   "reason": "frontage 104.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155318",
+   "reason": "frontage 87.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155381",
+   "reason": "frontage 33.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155580",
+   "reason": "frontage 43.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155660",
+   "reason": "frontage 51.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155791",
+   "reason": "frontage 142.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155832",
+   "reason": "frontage 188.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155909",
+   "reason": "frontage 72.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012155929",
+   "reason": "frontage 128.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156026",
+   "reason": "frontage 72.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156052",
+   "reason": "frontage 114.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156281",
+   "reason": "frontage 38.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156305",
+   "reason": "frontage 45.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156477",
+   "reason": "frontage 87.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156498",
+   "reason": "frontage 142.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156644",
+   "reason": "frontage 146.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156658",
+   "reason": "frontage 130.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156712",
+   "reason": "frontage 89.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156774",
+   "reason": "frontage 127.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156780",
+   "reason": "frontage 127.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156828",
+   "reason": "frontage 112.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157009",
+   "reason": "frontage 160.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157073",
+   "reason": "frontage 138.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157232",
+   "reason": "frontage 101.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157258",
+   "reason": "frontage 89.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157352",
+   "reason": "frontage 159.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157388",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012159468"
+  },
+  {
+   "pandId": "0363100012157534",
+   "reason": "frontage 202.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157585",
+   "reason": "frontage 38.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157837",
+   "reason": "frontage 99.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157941",
+   "reason": "frontage 196.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158037",
+   "reason": "frontage 201.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158040",
+   "reason": "frontage 203.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158168",
+   "reason": "frontage 100.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158264",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012159762"
+  },
+  {
+   "pandId": "0363100012158333",
+   "reason": "frontage 49.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158334",
+   "reason": "frontage 133.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158356",
+   "reason": "frontage 159.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158607",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012167096"
+  },
+  {
+   "pandId": "0363100012158669",
+   "reason": "frontage 97.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158722",
+   "reason": "frontage 90.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158767",
+   "reason": "frontage 159.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156807",
+   "reason": "frontage 39.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156832",
+   "reason": "frontage 159.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156915",
+   "reason": "frontage 109.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012156972",
+   "reason": "frontage 157.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157263",
+   "reason": "frontage 46.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157350",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012165780"
+  },
+  {
+   "pandId": "0363100012157455",
+   "reason": "frontage 144.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157504",
+   "reason": "frontage 102.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157569",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012152978"
+  },
+  {
+   "pandId": "0363100012157599",
+   "reason": "frontage 51.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157850",
+   "reason": "frontage 156.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157878",
+   "reason": "frontage 142.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012157920",
+   "reason": "frontage 160.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158013",
+   "reason": "frontage 39.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158060",
+   "reason": "frontage 157.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158226",
+   "reason": "frontage 43.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158354",
+   "reason": "frontage 87.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158581",
+   "reason": "frontage 140.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158800",
+   "reason": "frontage 88.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158809",
+   "reason": "frontage 156.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159177",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012158607"
+  },
+  {
+   "pandId": "0363100012159208",
+   "reason": "frontage 129.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159252",
+   "reason": "frontage 42.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159298",
+   "reason": "frontage 207.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159424",
+   "reason": "frontage 207.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159498",
+   "reason": "frontage 134.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159526",
+   "reason": "frontage 89.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159588",
+   "reason": "frontage 163.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159674",
+   "reason": "frontage 54.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159715",
+   "reason": "frontage 78.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159755",
+   "reason": "frontage 133.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159786",
+   "reason": "frontage 159.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159935",
+   "reason": "frontage 129.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159980",
+   "reason": "frontage 78.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160279",
+   "reason": "frontage 160.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160364",
+   "reason": "frontage 90.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160380",
+   "reason": "frontage 111.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160536",
+   "reason": "frontage 110.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160585",
+   "reason": "frontage 89.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012158962",
+   "reason": "frontage 125.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159011",
+   "reason": "frontage 157.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159081",
+   "reason": "frontage 87.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159143",
+   "reason": "frontage 90.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159221",
+   "reason": "frontage 87.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159296",
+   "reason": "frontage 156.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159355",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012233499"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "frontage 131.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159528",
+   "reason": "frontage 172.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159627",
+   "reason": "frontage 44.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159716",
+   "reason": "frontage 143.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159761",
+   "reason": "frontage 43.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012159992",
+   "reason": "frontage 87.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160089",
+   "reason": "frontage 43.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160163",
+   "reason": "frontage 100.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160233",
+   "reason": "frontage 42.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160236",
+   "reason": "frontage 147.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160395",
+   "reason": "frontage 157.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160618",
+   "reason": "frontage 46.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "frontage 131.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160824",
+   "reason": "frontage 191.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160949",
+   "reason": "frontage 160.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161021",
+   "reason": "frontage 203.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161082",
+   "reason": "frontage 100.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161086",
+   "reason": "frontage 101.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161124",
+   "reason": "frontage 79.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161137",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012153745"
+  },
+  {
+   "pandId": "0363100012161178",
+   "reason": "frontage 203.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161185",
+   "reason": "frontage 75.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161387",
+   "reason": "frontage 160.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161389",
+   "reason": "frontage 159.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161534",
+   "reason": "frontage 45.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161536",
+   "reason": "frontage 89.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161612",
+   "reason": "frontage 45.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161644",
+   "reason": "frontage 159.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161715",
+   "reason": "frontage 45.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161767",
+   "reason": "frontage 159.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161883",
+   "reason": "frontage 212.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161992",
+   "reason": "frontage 79.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162087",
+   "reason": "frontage 43.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162350",
+   "reason": "frontage 34.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162455",
+   "reason": "frontage 131.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162469",
+   "reason": "frontage 114.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162515",
+   "reason": "frontage 131.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160666",
+   "reason": "frontage 177.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160667",
+   "reason": "frontage 130.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160872",
+   "reason": "frontage 158.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160891",
+   "reason": "frontage 147.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160938",
+   "reason": "frontage 87.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160955",
+   "reason": "frontage 32.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012160972",
+   "reason": "frontage 157.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161001",
+   "reason": "frontage 40.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161177",
+   "reason": "frontage 150.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "frontage 134.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161397",
+   "reason": "frontage 42.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161625",
+   "reason": "frontage 139.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161758",
+   "reason": "frontage 133.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012161869",
+   "reason": "frontage 124.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162007",
+   "reason": "frontage 157.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162131",
+   "reason": "frontage 158.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162166",
+   "reason": "frontage 137.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162211",
+   "reason": "frontage 53.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162247",
+   "reason": "frontage 43.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162354",
+   "reason": "frontage 156.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162669",
+   "reason": "frontage 79.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162846",
+   "reason": "frontage 201.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162913",
+   "reason": "frontage 190.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162964",
+   "reason": "frontage 167.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162998",
+   "reason": "frontage 205.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163014",
+   "reason": "frontage 160.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163026",
+   "reason": "frontage 50.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163133",
+   "reason": "frontage 205.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163530",
+   "reason": "frontage 111.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163597",
+   "reason": "frontage 108.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163604",
+   "reason": "frontage 78.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163640",
+   "reason": "frontage 47.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163643",
+   "reason": "frontage 90.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163682",
+   "reason": "frontage 202.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164152",
+   "reason": "frontage 182.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164162",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012158607"
+  },
+  {
+   "pandId": "0363100012162519",
+   "reason": "frontage 45.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162556",
+   "reason": "frontage 88.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162591",
+   "reason": "frontage 88.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162626",
+   "reason": "frontage 159.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162713",
+   "reason": "frontage 43.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162783",
+   "reason": "frontage 43.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162915",
+   "reason": "frontage 87.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162954",
+   "reason": "frontage 39.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012162989",
+   "reason": "frontage 88.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163003",
+   "reason": "frontage 157.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163030",
+   "reason": "frontage 127.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163142",
+   "reason": "frontage 40.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163287",
+   "reason": "frontage 100.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163320",
+   "reason": "frontage 87.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163478",
+   "reason": "frontage 72.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163502",
+   "reason": "frontage 77.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163508",
+   "reason": "frontage 164.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163572",
+   "reason": "frontage 141.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163699",
+   "reason": "frontage 43.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163784",
+   "reason": "frontage 33.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163864",
+   "reason": "frontage 88.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163942",
+   "reason": "frontage 38.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "frontage 123.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164003",
+   "reason": "frontage 42.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164068",
+   "reason": "frontage 183.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164208",
+   "reason": "frontage 72.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164238",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012158264"
+  },
+  {
+   "pandId": "0363100012164297",
+   "reason": "frontage 129.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164664",
+   "reason": "frontage 212.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164816",
+   "reason": "frontage 160.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165185",
+   "reason": "frontage 39.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165196",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012158264"
+  },
+  {
+   "pandId": "0363100012165543",
+   "reason": "frontage 112.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165567",
+   "reason": "frontage 181.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165846",
+   "reason": "frontage 143.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165853",
+   "reason": "frontage 48.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165866",
+   "reason": "frontage 191.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166042",
+   "reason": "frontage 94.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166085",
+   "reason": "frontage 90.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166107",
+   "reason": "frontage 89.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166198",
+   "reason": "frontage 159.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166394",
+   "reason": "frontage 35.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166457",
+   "reason": "frontage 90.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166484",
+   "reason": "frontage 90.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164303",
+   "reason": "frontage 87.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164584",
+   "reason": "frontage 156.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164637",
+   "reason": "frontage 142.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164692",
+   "reason": "frontage 86.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164729",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012152978"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "frontage 117.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164821",
+   "reason": "frontage 90.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012164861",
+   "reason": "frontage 72.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165391",
+   "reason": "frontage 156.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165424",
+   "reason": "frontage 43.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165538",
+   "reason": "frontage 156.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165720",
+   "reason": "frontage 156.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165740",
+   "reason": "frontage 72.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165976",
+   "reason": "frontage 174.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "frontage 128.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "frontage 139.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166079",
+   "reason": "frontage 134.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166092",
+   "reason": "frontage 156.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166222",
+   "reason": "frontage 87.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166392",
+   "reason": "frontage 156.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166487",
+   "reason": "frontage 87.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166653",
+   "reason": "frontage 208.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166706",
+   "reason": "frontage 129.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166713",
+   "reason": "frontage 159.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166753",
+   "reason": "frontage 45.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166891",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012153745"
+  },
+  {
+   "pandId": "0363100012166964",
+   "reason": "frontage 48.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167034",
+   "reason": "frontage 133.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167054",
+   "reason": "frontage 78.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012184210",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012157422"
+  },
+  {
+   "pandId": "0363100012185020",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012165387"
+  },
+  {
+   "pandId": "0363100012185033",
+   "reason": "no frontage on Eerste Jan van der Heijdenstraat: No footprint edge faces Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012187010",
+   "reason": "frontage 181.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012190577",
+   "reason": "frontage 181.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012192791",
+   "reason": "frontage 190.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012193988",
+   "reason": "frontage 180.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012197189",
+   "reason": "frontage 33.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012201571",
+   "reason": "frontage 185.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012202511",
+   "reason": "frontage 100.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012203290",
+   "reason": "frontage 186.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012209358",
+   "reason": "frontage 31.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166508",
+   "reason": "frontage 157.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166574",
+   "reason": "frontage 41.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166620",
+   "reason": "frontage 99.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "frontage 107.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166674",
+   "reason": "frontage 156.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166719",
+   "reason": "frontage 156.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166782",
+   "reason": "frontage 44.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166924",
+   "reason": "frontage 141.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012166944",
+   "reason": "frontage 139.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167121",
+   "reason": "frontage 44.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167234",
+   "reason": "frontage 82.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167303",
+   "reason": "frontage 87.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167325",
+   "reason": "frontage 48.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012167330",
+   "reason": "frontage 37.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012183705",
+   "reason": "frontage 106.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012185742",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012162875"
+  },
+  {
+   "pandId": "0363100012185930",
+   "reason": "frontage 110.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012185969",
+   "reason": "frontage 113.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012186579",
+   "reason": "frontage 31.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012187789",
+   "reason": "frontage 110.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012193664",
+   "reason": "frontage 172.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012193867",
+   "reason": "frontage 139.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012195283",
+   "reason": "frontage 114.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012199774",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012157856"
+  },
+  {
+   "pandId": "0363100012203371",
+   "reason": "frontage 113.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012206963",
+   "reason": "frontage 114.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012207270",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012156891"
+  },
+  {
+   "pandId": "0363100012213054",
+   "reason": "frontage 181.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012216126",
+   "reason": "frontage 99.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012217224",
+   "reason": "frontage 116.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012219241",
+   "reason": "frontage 187.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012225587",
+   "reason": "frontage 181.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012225755",
+   "reason": "frontage 40.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012229980",
+   "reason": "frontage 38.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012233056",
+   "reason": "frontage 107.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235888",
+   "reason": "frontage 50.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235909",
+   "reason": "frontage 45.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235914",
+   "reason": "frontage 120.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235939",
+   "reason": "frontage 132.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235962",
+   "reason": "frontage 124.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236007",
+   "reason": "frontage 35.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236010",
+   "reason": "frontage 50.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236043",
+   "reason": "frontage 201.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236046",
+   "reason": "frontage 127.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236067",
+   "reason": "frontage 129.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236073",
+   "reason": "frontage 54.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236087",
+   "reason": "frontage 172.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236208",
+   "reason": "frontage 124.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236327",
+   "reason": "frontage 82.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236333",
+   "reason": "frontage 128.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236386",
+   "reason": "frontage 142.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012209577",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012159843"
+  },
+  {
+   "pandId": "0363100012213620",
+   "reason": "frontage 103.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012214626",
+   "reason": "frontage 133.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012220164",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012167090"
+  },
+  {
+   "pandId": "0363100012222982",
+   "reason": "frontage 32.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012225044",
+   "reason": "frontage 113.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012225244",
+   "reason": "frontage 114.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012227407",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012165780"
+  },
+  {
+   "pandId": "0363100012228618",
+   "reason": "frontage 43.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012231206",
+   "reason": "frontage 32.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012233270",
+   "reason": "frontage 108.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012234597",
+   "reason": "frontage 118.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235011",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012162875"
+  },
+  {
+   "pandId": "0363100012235936",
+   "reason": "frontage 33.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012235993",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012152978"
+  },
+  {
+   "pandId": "0363100012236040",
+   "reason": "frontage 158.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236065",
+   "reason": "frontage 44.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236120",
+   "reason": "frontage 30.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236176",
+   "reason": "frontage 148.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236241",
+   "reason": "frontage 156.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236331",
+   "reason": "frontage 174.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236411",
+   "reason": "frontage 104.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236433",
+   "reason": "frontage 180.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236434",
+   "reason": "frontage 179.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236447",
+   "reason": "frontage 160.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236454",
+   "reason": "frontage 127.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236455",
+   "reason": "frontage 135.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236487",
+   "reason": "frontage 105.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236508",
+   "reason": "frontage 45.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236575",
+   "reason": "frontage 34.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236593",
+   "reason": "frontage 89.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236609",
+   "reason": "frontage 34.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236691",
+   "reason": "frontage 159.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236695",
+   "reason": "frontage 84.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236698",
+   "reason": "frontage 77.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236730",
+   "reason": "frontage 100.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236769",
+   "reason": "frontage 196.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236909",
+   "reason": "frontage 34.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237174",
+   "reason": "frontage 121.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237280",
+   "reason": "frontage 102.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237342",
+   "reason": "frontage 132.5 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237843",
+   "reason": "frontage 126.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012240435",
+   "reason": "frontage 45.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012244385",
+   "reason": "frontage 100.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012246036",
+   "reason": "frontage 44.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012249730",
+   "reason": "frontage 97.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236488",
+   "reason": "frontage 158.0 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236577",
+   "reason": "frontage 141.2 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236784",
+   "reason": "frontage 129.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012236938",
+   "reason": "frontage 129.4 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237062",
+   "reason": "frontage 143.8 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237120",
+   "reason": "frontage 129.1 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237188",
+   "reason": "frontage 87.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012237214",
+   "reason": "frontage 43.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012239645",
+   "reason": "frontage 42.6 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012252226",
+   "reason": "sightline to Eerste Jan van der Heijdenstraat crosses 0363100012165415"
+  },
+  {
+   "pandId": "0363100012570814",
+   "reason": "frontage 116.3 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100100091385",
+   "reason": "frontage 46.9 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100100092244",
+   "reason": "frontage 33.7 m from Eerste Jan van der Heijdenstraat"
+  },
+  {
+   "pandId": "0363100012087190",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124310",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142566",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152852",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130973",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152952",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162875",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163028",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165780",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167090",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233666",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236630",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239832",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012162911",
+   "alongM": -86.06,
+   "widthM": 6.01,
+   "eavesM": 15.72,
+   "roofMaxM": 18.27,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012097977",
+   "alongM": -80.12,
+   "widthM": 5.86,
+   "eavesM": 15.83,
+   "roofMaxM": 15.84,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164693",
+   "alongM": -73.94,
+   "widthM": 6.51,
+   "eavesM": 16.81,
+   "roofMaxM": 16.83,
+   "storeys3dbag": 0,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164506",
+   "alongM": -67.96,
+   "widthM": 5.46,
+   "eavesM": 16.8,
+   "roofMaxM": 16.82,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012072320",
+   "alongM": -62.13,
+   "widthM": 6.19,
+   "eavesM": 16.85,
+   "roofMaxM": 16.87,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161025",
+   "alongM": -55.96,
+   "widthM": 6.16,
+   "eavesM": 16.75,
+   "roofMaxM": 16.76,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158866",
+   "alongM": -49.86,
+   "widthM": 6.02,
+   "eavesM": 16.71,
+   "roofMaxM": 16.77,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155915",
+   "alongM": -43.78,
+   "widthM": 6.14,
+   "eavesM": 16.7,
+   "roofMaxM": 16.74,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159259",
+   "alongM": -37.65,
+   "widthM": 6.12,
+   "eavesM": 14.55,
+   "roofMaxM": 17.17,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165568",
+   "alongM": -31.4,
+   "widthM": 6.38,
+   "eavesM": 17.19,
+   "roofMaxM": 17.24,
+   "storeys3dbag": 0,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162967",
+   "alongM": -24.77,
+   "widthM": 6.87,
+   "eavesM": 17.08,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156956",
+   "alongM": -18.31,
+   "widthM": 6.05,
+   "eavesM": 17.09,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157856",
+   "alongM": -12.09,
+   "widthM": 6.39,
+   "eavesM": 14.53,
+   "roofMaxM": 17.14,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104845",
+   "alongM": 0,
+   "widthM": 17.8,
+   "eavesM": 12.24,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1991,
+   "uncertainty": []
+  }
+ ]
+}
