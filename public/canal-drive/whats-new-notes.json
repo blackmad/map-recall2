@@ -3,6 +3,77 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Rode Hoed, Kattenkabinet, Willet-Holthuysen and the Rembrandt House lose the default orange",
+      "text": "Four more Amsterdam landmarks now show their real brick, measured from dated street photos, instead of the game’s default orange-red. De Rode Hoed on the Keizersgracht and the Kattenkabinet on the Herengracht are now dark brown. Museum Willet-Holthuysen is a muted brown-grey. The Rembrandt House is weathered grey-brown brick, with near-white sandstone bands and window dressings that stand out against it as they do in the street.",
+      "where": [
+        4.8903,
+        52.3666
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-kattenkabinet.jpg",
+          "alt": "The Kattenkabinet across the Herengracht, before and after",
+          "caption": "The Kattenkabinet, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.35,
+              0.52,
+              0.28,
+              0.06
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-rode-hoed.jpg",
+          "alt": "De Rode Hoed across the Keizersgracht, before and after",
+          "caption": "De Rode Hoed (the three fronts under the name board), before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.25,
+              0.18,
+              0.1,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-rembrandt-house.jpg",
+          "alt": "The Rembrandt House on Jodenbreestraat, before and after",
+          "caption": "The Rembrandt House, before | after. The grey bars across the frame are overhead tram wires seen edge-on.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.33,
+              0,
+              0.33,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-willet-holthuysen.jpg",
+          "alt": "Museum Willet-Holthuysen across the Herengracht, before and after",
+          "caption": "Museum Willet-Holthuysen, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.36,
+              0.02,
+              0.1,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Huis Bartolotti, the Canals Museum and the Anne Frank House lose the default orange",
       "text": "Five more landmarks take colours measured on dated street photos. Huis Bartolotti is now a deeper red-brown with near-white stone bands, instead of flat orange. The Canals Museum (Grachtenhuis) is a muted brown-grey, and the Anne Frank House is its real dark brown. The Munttoren's window surrounds and cornice bands are grey sandstone rather than cream, and the Nieuwe Kerk's stone transept front on the Dam now reads lighter than its brick chapels.",
       "where": [

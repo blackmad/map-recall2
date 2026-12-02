@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Four more landmarks off the default orange (2026-12-02)
+
+Each was measured on two dated panorama frames, as brick lightness relative to an in-frame white:
+- **De Rode Hoed:** brick `#8a7975` (measured `#7a6b67`). High trust; the white reference is the name board.
+- **Rembrandt House:** brick `#8d867a`. The stone was split as on Bartolotti: bands, arches, cornice and dressings are `#f6f2e5` instead of the cream default, and the drawn brick:band ratio is now 0.55. The red slot (shutters) is untouched. Medium trust, because the July frame's white is near clipping.
+- **Kattenkabinet:** brick `#967964`. Medium-high trust.
+- **Museum Willet-Holthuysen:** brick `#8e7a67`. High trust. Its centre-bay stone was not split, because the measured boxes read at brick level.
+
+Not tagged, with the reason:
+- **Pulitzer:** twelve BAG panden, so there is no single front.
+- **Felix Meritis:** the brick slot is the flanks and rear, which no panorama shows.
+- **Huis Marseille and De Papegaai:** stone fronts that are drawn as brick, so each needs a builder split first.
+- **Schreierstoren and Frascati:** only one clean date each.
+- **Begijnhofkapel:** faces the courtyard, where there are no street panoramas.
+
+audit:glb reports "detached" FAILs on Rode Hoed, Kattenkabinet and Willet-Holthuysen; main's GLBs give the identical FAILs.
+
 ## Five more landmarks off the default orange (2026-12-02)
 
 Each was measured on at least two dated panorama frames against a white reference:
