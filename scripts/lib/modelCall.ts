@@ -213,11 +213,13 @@ async function callOllama(req: ModelCallRequest) {
 /**
  * A claude -p call's tokens before it is made (cacheCreation + cacheRead + output, as the ledger counts them). Fitted on
  * the round-6 ring face ledger (40 calls, within -12 % / +8 % per stage): a call without images costs about 1.5k plus
- * 0.46 a character of system + prompt + schema (JSON-heavy text, written to the cache once); a call with images reads
- * them through the Read tool in a second turn, so the prompt is counted twice: about 4k + 0.9 a character + 2.5k an
- * image. Plus `outputGuess` for the answer. Pure.
+ * 0.46 a character of system + prompt + schema (JSON-heavy text, written to the cache once). A call with images sends
+ * them inline (stream-json, round 9) in one turn: refitted on the round-9 ledger (27 image calls, least squares on input:
+ * 2.47k + 0.466 a character + 1.1k an image), with the image term raised to 1.5k to cover the author's long answers
+ * (output up to 11k). Before round 9 the Read tool's second turn counted the prompt twice (4k + 0.9 a char + 2.5k an
+ * image). Plus `outputGuess` for the answer. Pure.
  */
-export const CALL_ESTIMATE = {text: {base: 1500, perChar: 0.46}, images: {base: 4000, perChar: 0.9, perImage: 2500}, outputGuess: 3000} as const;
+export const CALL_ESTIMATE = {text: {base: 1500, perChar: 0.46}, images: {base: 2500, perChar: 0.47, perImage: 1500}, outputGuess: 3000} as const;
 export function estimateCallTokens(req: Pick<ModelCallRequest, 'system' | 'prompt' | 'schema' | 'images'>, e = CALL_ESTIMATE): number {
   const chars = req.system.length + req.prompt.length + (req.schema ? JSON.stringify(req.schema).length : 0), n = req.images?.length ?? 0;
   const input = n ? e.images.base + chars * e.images.perChar + n * e.images.perImage : e.text.base + chars * e.text.perChar;
