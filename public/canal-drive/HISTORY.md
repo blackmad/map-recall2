@@ -3,7 +3,7 @@
 ## Faces Round D: settle the Round A intents, no re-author (2026-12-02)
 
 - Code (a8d289295f): `ridgeCap.ts` lowers a roof that stands >0.5 m over the strip beside a measured gable; `gableCount.ts` splits merged twin gables from skyline peaks; a tower must stand 0.8 m over the plot's median top, and a raised run wider than half the plot is a canopy; `bandFill` reads pale dormers against a blown sky (5/5 on hooch vs 1/5); `guardShopfronts` stops a settle turning a house ground into a pui; the apex settle stands down when one crown type's apexes disagree by >0.4 m (bellamy's identical necks). Fit golden identical, kit-digest unchanged.
-- Pilot: mieris-24-30 better (twin neck gables now stand clear, as in the photo); 7 equal, none worse. Only mieris is recorded.
+- Pilot: 7 equal, none better. Mieris was first judged better on the ridge cap alone; David rejected it (left plots drawn as tower plus lower block where the photo shows one parapet line; neck gables without their scrolled shoulders and crest). Its record was reverted. Lesson: judge the roofline plot by plot, not on the one thing the round changed.
 - Why: Rounds B and C showed re-authoring under the token cap loses settled properties. Settling a known-good intent can only add what the photo measures, and costs no model tokens.
 
 ## Faces Round C: storeys, gables, crown and dormers settle from the strip (2026-12-02)

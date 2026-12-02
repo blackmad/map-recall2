@@ -68,8 +68,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - David's call on the Ruysch cornice reversal;
     - a guard against glassTone equal to the wall (miereveld);
     - lennepkade-19-43 segmental heads have no ring.
-  - **Round D merged 2026-12-02 (HISTORY): settle-only on the Round A intents, no re-author.** Of 8 pilots, mieris-24-30 is better (ridge cap frees the twin neck gables); the other 7 are equal (5 byte-identical) and none is worse. Mieris is the only run recorded; it supersedes the earlier staged Round C mieris, which was worse on gables. Next:
-    - run the anchored settle over the remaining faces with Round A intents and keep only those judged better;
+  - **Round D merged 2026-12-02 (HISTORY): settle-only on the Round A intents, no re-author.** Of 8 pilots none came out better: 7 equal (5 byte-identical). I first called mieris-24-30 better; David rejected it (the two left plots share one parapet line in the photo but draw as a tower beside a lower block; the twin neck gables lose their scrolled shoulders and ornamented crest), and its record was reverted. A mieris lane is fixing both with the existing gable-ornament vocabulary. The earlier staged Round C mieris stays held. Next:
+    - run the anchored settle over the remaining faces with Round A intents and keep only those judged better, roofline plot by plot (relative heights, gable count, gable character);
+    - lean authors leave gable ornament (wings/scrolls, crest, finial) unstated even though the kit draws it: check how many faces lose gable character this way;
     - per-plot roof rise (`placement.roof` has no `rise`, so the cap applies to the whole type);
     - rooftop terraces/pergolas (mieris 109538, ruysdael): read, not drawn;
     - twin peaks off the axis grid stay read, not drawn (crownGroups needs an even grid);
