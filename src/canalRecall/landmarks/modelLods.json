@@ -837,14 +837,14 @@
   }
  },
  "rembrandt-house": {
-  "sourceHash": "9d89f4040576047a",
+  "sourceHash": "078293ec037206ad",
   "buildVersion": 2,
-  "bytes": 22392,
+  "bytes": 22496,
   "triangles": 742,
   "lod2": {
-   "sourceHash": "9d89f4040576047a",
+   "sourceHash": "078293ec037206ad",
    "buildVersion": 6,
-   "bytes": 4992,
+   "bytes": 5096,
    "triangles": 66
   }
  },
@@ -1453,14 +1453,14 @@
   }
  },
  "willet-holthuysen": {
-  "sourceHash": "54cc9ca43ef6acef",
+  "sourceHash": "9bbb734dbb542df9",
   "buildVersion": 2,
-  "bytes": 22776,
+  "bytes": 22828,
   "triangles": 955,
   "lod2": {
-   "sourceHash": "54cc9ca43ef6acef",
+   "sourceHash": "9bbb734dbb542df9",
    "buildVersion": 6,
-   "bytes": 7092,
+   "bytes": 7144,
    "triangles": 211
   }
  },
@@ -1625,14 +1625,14 @@
   }
  },
  "rode-hoed": {
-  "sourceHash": "22db86629558b27c",
+  "sourceHash": "af667c23a4434dc4",
   "buildVersion": 2,
-  "bytes": 32248,
+  "bytes": 32300,
   "triangles": 1485,
   "lod2": {
-   "sourceHash": "22db86629558b27c",
+   "sourceHash": "af667c23a4434dc4",
    "buildVersion": 6,
-   "bytes": 8576,
+   "bytes": 8628,
    "triangles": 375
   }
  },
@@ -1865,14 +1865,14 @@
   }
  },
  "kattenkabinet": {
-  "sourceHash": "869e1a54afec4ce1",
+  "sourceHash": "b7bbf9910863e3d7",
   "buildVersion": 2,
-  "bytes": 24872,
+  "bytes": 24924,
   "triangles": 949,
   "lod2": {
-   "sourceHash": "869e1a54afec4ce1",
+   "sourceHash": "b7bbf9910863e3d7",
    "buildVersion": 6,
-   "bytes": 5452,
+   "bytes": 5504,
    "triangles": 146
   }
  },
