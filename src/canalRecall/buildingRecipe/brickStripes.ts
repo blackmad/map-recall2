@@ -85,7 +85,12 @@ export function crownSpansAt(profile: readonly (readonly [number, number])[], wi
   return spans;
 }
 
-export function brickStripeBlocks(zones: readonly BrickStripeZone[], width: number, flipX: (x: number, w: number) => number, gable?: {eavesM: number; profile: readonly (readonly [number, number])[]}): CanalhouseFacadeBlock[] {
+/**
+ * Round A 8 (reij-8-24, 1.2 m2 coplanar overlap): a stripe whose foot lies under the stone plinth's top (`plinthTopM`) was
+ * laid over the plinth's face, 1.5 cm apart. It starts at the plinth top instead; one left under 4 cm is dropped.
+ */
+export const STRIPE_OVER_PLINTH = {minM: 0.04} as const;
+export function brickStripeBlocks(zones: readonly BrickStripeZone[], width: number, flipX: (x: number, w: number) => number, gable?: {eavesM: number; profile: readonly (readonly [number, number])[]}, plinthTopM = 0): CanalhouseFacadeBlock[] {
   const round = (v: number) => Math.round(v * 1000) / 1000, full = Math.floor(width * 1000) / 1000, out: CanalhouseFacadeBlock[] = [];
   zones.forEach((z, i) => {
     const l = Math.max(0, (z.span?.[0] ?? 0) * width), r = Math.min(full, (z.span?.[1] ?? 1) * width), w = Math.floor((r - l) * 1000) / 1000;
@@ -94,6 +99,11 @@ export function brickStripeBlocks(zones: readonly BrickStripeZone[], width: numb
         // In the crown: the profile is in facade x; the zone's viewer-left span mapped onto it.
         const fl = flipX(l, w), spans = crownSpansAt(gable.profile, width, y + z.stripe, fl, fl + w);
         spans.forEach(([a, b], j) => out.push({id: `stripe-z${i}-${k}${spans.length > 1 ? `-${j}` : ''}`, leftM: round(a), bottomM: round(y), widthM: Math.floor((b - a) * 1000) / 1000, heightM: round(z.stripe), depthM: BRICK_STRIPE_DEPTH_M, surface: 'accent'}));
+        continue;
+      }
+      if (y < plinthTopM - 1e-9) {
+        const h = y + z.stripe - plinthTopM;
+        if (h >= STRIPE_OVER_PLINTH.minM) out.push({id: `stripe-z${i}-${k}`, leftM: round(flipX(l, w)), bottomM: round(plinthTopM), widthM: w, heightM: round(h), depthM: BRICK_STRIPE_DEPTH_M, surface: 'accent'});
         continue;
       }
       out.push({id: `stripe-z${i}-${k}`, leftM: round(flipX(l, w)), bottomM: round(y), widthM: w, heightM: round(z.stripe), depthM: BRICK_STRIPE_DEPTH_M, surface: 'accent'});

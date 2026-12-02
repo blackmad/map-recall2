@@ -545,16 +545,22 @@ export async function runFace(face: string, o: RunOptions = {}) {
   }
   // Round A 8 (round 20b leftover): a revise patch can draw two gables on a party wall again (a crown variant, crownAt);
   // the crown halves settle again on the revised designs, with one recompile.
+  // The ground run too: a revise patch that rewrites a plot's ground front or storey heights (the author's own ground)
+  // broke the run settled at r0; it settles again on the last round's drawn storeys.
   if (revise.length) {
-    const unhalved = JSON.stringify(fd.designs), unplaced = JSON.stringify(fd.plots);
-    const again = settleCrownHalves(fd, crownTopReader(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre}));
+    const unhalved = JSON.stringify(fd.designs), unplaced = JSON.stringify(fd.plots), stripRaw = await readRaw(ff.strip.image);
+    const lastDir = rounds.at(-1)!.dir;
+    const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(lastDir, 'review', 'facade-compare.json'), 'utf8'))});
+    const runsAgain = settleGroundRuns(fd, gr.plots, gr.reads);
+    if (runsAgain.length) state.stages.groundRun = [...(state.stages.groundRun ?? []), ...runsAgain.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
+    const again = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
     if (again.length) state.stages.crownHalves = [...(state.stages.crownHalves ?? []), ...again.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
     for (const x of again.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
-    if (again.some(x => x.drawn)) {
+    if (again.some(x => x.drawn) || runsAgain.some(g => g.moved.length || g.colour)) {
       intent = expandToIntent(fd);
-      console.log(`${face}: crown halves settled after the revise (${again.filter(x => x.drawn).map(x => x.pands.map(p => p.slice(-6)).join('|')).join(', ')}); recompiling`);
+      console.log(`${face}: ground run / crown halves settled after the revise; recompiling`);
       try { rounds.push(await selfCheck(ff, intent, designOf, 'ph', rowEaves, splits)); }
-      catch (e) { revise.push({pass: 'ph', compileError: `after the crown halves: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unhalved); fd.plots = JSON.parse(unplaced); intent = expandToIntent(fd); }
+      catch (e) { revise.push({pass: 'ph', compileError: `after the ground run / crown halves: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unhalved); fd.plots = JSON.parse(unplaced); intent = expandToIntent(fd); }
     }
   }
   if (revise.length) state.stages.revise = revise;

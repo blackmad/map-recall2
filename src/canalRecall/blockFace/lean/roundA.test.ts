@@ -97,3 +97,15 @@ test('8 crown halves read the strip: a notch over the party wall is two gables (
   const un = mk();
   assert.equal(settleCrownHalves(un, () => null)[0].drawn, true, 'no strip read: as round 20b');
 });
+
+test('8 coplanar (reij-8-24): a brick stripe whose foot lies under the plinth top starts at the plinth top; none is laid over the stone', async () => {
+  const {brickStripeBlocks} = await import('../../buildingRecipe/brickStripes.ts');
+  const z = [{rise: [0.25, 2.95] as [number, number], pitch: 0.3, stripe: 0.1}];
+  const id = (x: number) => x;
+  const before = brickStripeBlocks(z, 6, id), after = brickStripeBlocks(z, 6, id, undefined, 0.3);
+  assert.equal(before[0].bottomM, 0.25);
+  assert.equal(after[0].bottomM, 0.3);
+  assert.equal(after[0].heightM, 0.05);
+  assert.deepEqual(after.slice(1), before.slice(1), 'the stripes over the plinth are unchanged');
+  assert.equal(brickStripeBlocks([{rise: [0.27, 2.95], pitch: 0.3, stripe: 0.06}], 6, id, undefined, 0.3)[0].bottomM, 0.57, 'a sliver under 4 cm is dropped');
+});

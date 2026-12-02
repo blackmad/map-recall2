@@ -1326,7 +1326,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (front.paintedStoreys?.panels) elevation.bands.value.push(...paintedPanelBlocks(front, layout, width, eaves, flipX));
     // Horizontal brick stripes (`brickStripes`, brickStripes.ts): band-brick facings the library cuts around the openings.
     // A zone reaching into a gabled crown is clipped to the crown outline (brickStripes.ts, lennepkade-1-17).
-    if (front.brickStripes) elevation.bands.value.push(...brickStripeBlocks(front.brickStripes, width, flipX, elevation.crown && front.brickStripes.some(z => z.rise[1] > eaves) ? {eavesM: eaves, profile: elevation.crown.value.profile} : undefined));
+    if (front.brickStripes) elevation.bands.value.push(...brickStripeBlocks(front.brickStripes, width, flipX, elevation.crown && front.brickStripes.some(z => z.rise[1] > eaves) ? {eavesM: eaves, profile: elevation.crown.value.profile} : undefined, elevation.bands.value.find(b => b.id === 'plinth')?.heightM ?? 0));
     // A dark band of the parapet's top courses (`parapet.band`, parapetBand.ts), stopped at a tower and laid under its top.
     if (parapetM !== null && front.parapet!.band) elevation.bands.value.push(...parapetBandBlocks(front.parapet!.band, {count, mw, eaves, copingM: front.parapet!.coping ? DE_BAARSJES.copingM : 0, tower: towerSpan ? {span: towerSpan, top: towerTop} : null, place, flipX}));
     // The brick corbel table on the cornice foot (`corbelTable`, corbelTable.ts): under an entablature, on its cap's foot.
