@@ -18,6 +18,7 @@ import {GROUND_USES, validateBlockFace} from '../intent.ts';
 import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resizePerStorey, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from './designs.ts';
 import {guardRailFronts} from './guardRails.ts';
+import {PLATFORM_BALCONY_STYLES} from '../../buildingRecipe/intent.ts';
 
 export type PatchScope = 'front' | 'roof' | 'palette';
 export interface FieldPatch {
@@ -259,8 +260,8 @@ function applyToFront(front: Record<string, unknown>, field: string, value: unkn
   }
   setPath(front, field, value);
   const bal = front.balconies as Record<string, unknown> | undefined;
-  if (bal && (top === 'balconies') && (bal.style === 'stone-console' || bal.style === 'timber-bracketed')) delete bal.projecting;
-  if (bal && (top === 'balconies') && bal.rail !== undefined && bal.style !== 'timber-bracketed' && bal.style !== 'stone-console') delete bal.rail;
+  if (bal && (top === 'balconies') && PLATFORM_BALCONY_STYLES.includes(bal.style as string)) delete bal.projecting;
+  if (bal && (top === 'balconies') && bal.rail !== undefined && !PLATFORM_BALCONY_STYLES.includes(bal.style as string)) delete bal.rail;
 }
 
 /** A model leaves optional keys out where the schema says null: plot/design/front absent means null. */

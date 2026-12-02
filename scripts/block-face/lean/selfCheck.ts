@@ -19,8 +19,9 @@ import {LEAN_OUT} from './facts.ts';
 import {frontReadings} from './windowSize.ts';
 import {windowSizeCheck, type FrontWindowReading} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {drawnSouterrains, faceRows, souterrainCheck, type FaceRows} from './openingRows.ts';
+import {isLeaf} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
-import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 /**
  * Recalibration (2026-11-30, faceDefects.ts): the named visible defects (strip gaps, undrawn stretches on the render,
@@ -41,9 +42,11 @@ export async function defectChecks(a: {plots: {pandId: string; px: [number, numb
     checks.push(renderGapCheck(runs, ppm * sx, x => 1 + a.plots.findIndex(p => x / sx >= p.px[0] && x / sx < p.px[1])));
   }
   const houses = houseIntents(a.intent);
+  // Round 14 (faceDefects.ts roofSeen): the strip between the drawn eaves and the drawn roof top shows roof, not sky.
+  const shownRoof = (px: [number, number], pp?: {eavesM: number; roofMaxM: number}) => !!pp && roofSeen({rgb, width: info.width, height: H}, px, ppm, pp.eavesM, pp.roofMaxM, isLeaf);
   checks.push(parapetRoofCheck(a.plots.map((p, i) => {
     const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
-    return {n: i + 1, pand: p.pandId, parapet: isParapetFront(f), eavesM: pp?.eavesM ?? 0, roofMaxM: pp?.roofMaxM ?? 0};
+    return {n: i + 1, pand: p.pandId, parapet: isParapetFront(f) && !shownRoof(p.px, pp), eavesM: pp?.eavesM ?? 0, roofMaxM: pp?.roofMaxM ?? 0};
   })));
   return {checks, exposure};
 }
