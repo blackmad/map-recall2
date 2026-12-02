@@ -31,6 +31,20 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Maagdenhuis, Noorderkerk and Oude Lutherse Kerk off the default orange (2026-12-02)
+
+Brick slots, measured against the window frames and drawn about 1.12× the measured value:
+- **Maagdenhuis:** `#88705f` measured, was `#975c49`. Three dates.
+- **Noorderkerk:** `#827263` measured, was `#976d57`. Two dates.
+- **Oude Lutherse Kerk:** `#6b5c5a` measured, was `#b5614d`. Two June dates, using the 70th percentile of the frames, because the 95th clips. Low-sun January frames read 15–20 % darker and were not used.
+
+Not tagged:
+- **No white reference:** Huis met de Hoofden (the ornament reads mid-grey), Beurs van Berlage, Rijksmuseum, Amstelhof (greige frames) and Dominicuskerk.
+- **One clean date:** Coymanshuis and West-Indisch Pakhuis.
+- **Panorama tool picked the wrong wall:** Zuiderkerk, Oude Kerk, Walloon Church, Amsterdam Museum, Ronde Lutherse Kerk, De Hallen, Jewish Museum and Nassaukerk.
+
+The well-known fronts near the top of the sweep list are now mostly done or blocked by the panorama tool, so the next gain is fixing the tool's wall pick.
+
 ## Six more landmarks off the default orange (2026-12-02)
 
 Each was measured against an in-frame white and drawn about 1.12× the measured value:
