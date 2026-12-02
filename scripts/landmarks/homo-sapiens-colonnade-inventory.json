@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "homo-sapiens-colonnade",
+ "signature": [
+  "frieze-inscription",
+  "seven-columns",
+  "entablature"
+ ],
+ "walls": [
+  {
+   "tag": "front-66",
+   "bearing": 66,
+   "lengthM": 19.7,
+   "centre": [
+    4.883325,
+    52.362882
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002985_pano_0003_000430",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "note": "Free-standing screen between BAG 0363100012174384 (SE) and De Balie 0363100012168684 (NW); rectified also from 2024-12-11 b_20241211_0954_Track09_Sphere_00068, 2022-04-22 TMX7316010203-002537_pano_0001_002634 and 2025-07-14 recording_2025-07-14_05-25-22_02014.",
+   "items": [
+    {
+     "id": "frieze-inscription",
+     "kind": "lettering",
+     "where": "frieze across the full width, one word per bay: HOMO SAPIENS NON URINAT IN VENTUM",
+     "approxSizeM": [
+      17,
+      0.44
+     ],
+     "plan": "modelled",
+     "how": "buildHomoSapiensColonnade: tier-kit blockLetters, dark channel letters 1.5 cm proud, 0.44 m tall, narrowed to the photo's proportion, centred in each bay at 10.9 m",
+     "seenIn": "TMX7316010203-002985_pano_0003_000430"
+    },
+    {
+     "id": "seven-columns",
+     "kind": "colonnade",
+     "where": "seven plain round columns on tall square pedestals, axes 2.68 m apart",
+     "approxSizeM": [
+      16.1,
+      9.6
+     ],
+     "plan": "modelled",
+     "how": "buildHomoSapiensColonnade: plinth, pedestal die and cap to 2.9 m, base, tapered shaft, necking, echinus and abacus to 9.6 m",
+     "seenIn": "TMX7316010203-002985_pano_0003_000430"
+    },
+    {
+     "id": "entablature",
+     "kind": "other",
+     "where": "architrave, frieze with blocks over each column, and cornice, 18.6 m long, 9.6-11.9 m",
+     "approxSizeM": [
+      18.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "buildHomoSapiensColonnade: architrave, fillet, frieze, column blocks proud of the frieze, bed moulding and projecting cornice",
+     "seenIn": "TMX7316010203-002985_pano_0003_000430"
+    },
+    {
+     "id": "soffit-downlights",
+     "kind": "lamp",
+     "where": "small round downlights in the soffit between the column blocks",
+     "approxSizeM": [
+      0.15,
+      0.05
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "15 cm lamps in the soffit, seen only from below"
+     },
+     "seenIn": "TMX7316010203-002985_pano_0003_000430"
+    },
+    {
+     "id": "seasonal-garland",
+     "kind": "other",
+     "where": "Christmas garland and Max Euweplein script sign between the columns",
+     "approxSizeM": [
+      15,
+      1.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "December 2024 seasonal decoration only"
+     },
+     "seenIn": "b_20241211_0954_Track09_Sphere_00068"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Wikimedia Commons: Category:Homo sapiens non urinat in ventum",
+   "url": "https://commons.wikimedia.org/wiki/Category:Homo_sapiens_non_urinat_in_ventum",
+   "licence": "CC BY 2.0 / CC BY 3.0 / CC BY-SA 4.0"
+  }
+ ]
+}

@@ -7661,5 +7661,17 @@
    "bytes": 4552,
    "triangles": 51
   }
+ },
+ "homo-sapiens-colonnade": {
+  "sourceHash": "d29b25d32835037b",
+  "buildVersion": 2,
+  "bytes": 14640,
+  "triangles": 664,
+  "lod2": {
+   "sourceHash": "d29b25d32835037b",
+   "buildVersion": 6,
+   "bytes": 4568,
+   "triangles": 122
+  }
  }
 }
