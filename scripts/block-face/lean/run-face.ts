@@ -26,6 +26,7 @@ import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/b
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {designRatios, keepHueInFamily} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
 import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
@@ -36,7 +37,7 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, flaggedPlots, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
-import {exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
@@ -174,12 +175,15 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // The wall family a palette keeps (front read): a plot's own, a design's most common among its plots.
   const familyOfPlot = (pandId: string) => ff.plots.find(p => p.pandId === pandId)?.family as WallFamily | undefined;
   const familyOfDesign = (id: string) => { const c = new Map<string, number>(); for (const p of fd.plots.filter(x => x.design === id)) { const f = familyOfPlot(p.pandId); if (f) c.set(f, (c.get(f) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] as WallFamily | undefined; };
+  // After a measured colour patch the family keeps hue and chroma only; the lightness is the strip's (colourPatch.ts).
+  let colourPatched = false;
+  const keep = (hex: string, fam: WallFamily | undefined) => colourPatched ? keepHueInFamily(hex, fam) : keepInFamily(hex, fam);
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
-      if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keepInFamily(pal.brick, fam);
+      if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam);
     }
-    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keepInFamily(po.brick, familyOfPlot(p.pandId)); }
+    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId)); }
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
@@ -322,16 +326,20 @@ export async function runFace(face: string, o: RunOptions = {}) {
       console.log(`${face}: wall patch toward the photo on plots ${off.map(x => number(x.p.pandId)).join(', ')}`);
       continue;
     }
-    // Colour patch: scale every measured wall by the face's strip-over-drawn ratio (clamped into the bar's middle).
-    const ratio = Math.max(0.5, Math.min(2, col.median));
+    // Colour patch (round 9, colourPatch.ts): each design scaled by its own plots' strip-over-drawn ratio (a strip that
+    // joins a sunlit and a shaded panorama no longer darkens the sunlit plots), then kept in family by hue only.
+    const expOf = (pand: string) => run.exposure[ff.plots.findIndex(p => p.pandId === pand)];
+    const ratios = designRatios(col.ratios, fd.plots.map(p => ({pandId: p.pandId, design: p.design})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, STAGE_RULES.colourReadShare);
+    if ([...ratios.values()].every(v => v === 1)) { console.log(`${face}: colour patch skipped: no design reads on a well-exposed strip`); break; }
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette;
-      if (pal?.brick) pal.brick = scaleWall(pal.brick, ratio);
+      if (pal?.brick) pal.brick = scaleWall(pal.brick, ratios.get(d.id)!);
     }
-    for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleWall(p.placement.paletteOverrides.brick, ratio);
+    for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleWall(p.placement.paletteOverrides.brick, ratios.get(p.design)!);
+    colourPatched = true;
     keepFamilies();
     intent = expandToIntent(fd);
-    console.log(`${face}: colour patch x${ratio.toFixed(3)} (bar ${lo}-${hi})`);
+    console.log(`${face}: colour patch ${[...ratios].map(([d, r]) => `${d} x${r.toFixed(3)}`).join(', ')} (bar ${lo}-${hi})`);
   }
   // 5a. The author's revision passes (comparePatch.ts REVISE, face-kit lane 2026-12-01): the render beside the photo, one
   // call returns patches for structure and feel, the accepted ones are applied and the face recompiled; up to

@@ -120,10 +120,18 @@ test('revise focus: the failing checks name their plots, at most four', () => {
 test('compact digest keeps the used fields and the prose; the pre-call estimate is near the ledger', () => {
   const digest = 'header\nfronts[].balconies.style: guard|stone-console\nfronts[].shutters: none|green\nroof.material: slate\n\nprose rules';
   assert.equal(compactDigest(digest, keysOf({balconies: {style: 'guard'}})), 'header\nfronts[].balconies.style: guard|stone-console\n\nprose rules');
-  // round 6 ledger: baerle-136-146 author (36,411 chars, 4 images) 53,710; author-repair (36,671 chars) 21,329; partition 12,255.
+  // text call, round 6 ledger: baerle-136-146 author-repair (36,671 chars) 21,329. Image calls (inline since round 9), the
+  // round 9 ledger: the big calls a cap decides on (author, revise) within -15 % / +15 %; small calls (front read,
+  // partition) may run over by a few thousand, never under.
   const est = (chars: number, images: number) => estimateCallTokens({system: '', prompt: 'x'.repeat(chars), images: Array(images).fill('i')});
-  for (const [chars, images, total] of [[36411, 4, 53710], [36671, 0, 21329], [1172, 1, 12255], [5902, 3, 20784]]) {
+  // [chars, images, ledger total]: text author-repair; bree author; ruysdaelkade author; maes-113 author; bree revise; maes-106 revise
+  for (const [chars, images, total] of [[36671, 0, 21329], [43701, 8, 40667], [41828, 8, 42789], [37031, 2, 25121], [41656, 3, 27954], [34874, 3, 28196]]) {
     const e = est(chars, images);
-    assert.ok(e > total * 0.8 && e < total * 1.15, `${chars}/${images}: ${e} vs ${total}`);
+    assert.ok(e > total * 0.85 && e < total * 1.15, `${chars}/${images}: ${e} vs ${total}`);
+  }
+  // bree front read 13,829; honthorst partition 3,613
+  for (const [chars, images, total] of [[4600, 7, 13829], [1123, 1, 3613]]) {
+    const e = est(chars, images);
+    assert.ok(e >= total && e - total < 4500, `${chars}/${images}: ${e} vs ${total}`);
   }
 });

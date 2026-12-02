@@ -569,7 +569,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
       if(o.paneTint){const pane=facade.children.find(child=>child.name===`${name}/pane`) as T.Mesh;const material=(pane.material as T.MeshStandardMaterial).clone();material.color.set(o.paneTint);material.userData={...material.userData,tintSource:'measured'};pane.material=material;}
       const paneWidth=o.widthM-2*t,paneHeight=o.heightM-2*t;
       const barWidth=o.mullionWidthM??t;
-      if(o.mullionWidthM!==undefined&&(!Number.isFinite(barWidth)||barWidth<.008||barWidth>Math.min(t,.08)))throw new Error('Unsupported opening mullion width');
+      // A mullion up to the frame width, at most 0.18 m (the belt's widest frame; 0.08 before face round 9's light piers).
+      if(o.mullionWidthM!==undefined&&(!Number.isFinite(barWidth)||barWidth<.008||barWidth>Math.min(t,.18)))throw new Error('Unsupported opening mullion width');
       const paneRise=o.head==='segmental'?Math.min(o.headRiseM!,paneWidth/2):0;
       const paneRadius=paneRise?paneWidth*paneWidth/(8*paneRise)+paneRise/2:0;
       const ovalHalfHeight=(x:number)=>paneHeight/2*Math.sqrt(Math.max(0,1-((x-paneWidth/2)/(paneWidth/2))**2));
