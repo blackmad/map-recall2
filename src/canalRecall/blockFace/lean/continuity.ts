@@ -35,8 +35,11 @@ export function leanContinuity(ff: FaceFacts, partition: Partition, rowEaves: Se
   const measuredEaves: NonNullable<BlockFaceIntent['continuity']['measuredEaves']> = [];
   const corniceGroups: BlockFaceIntent['continuity']['corniceGroups'] = [];
   for (const run of runs) {
-    // Plots whose eaves were read off the strip: the round-3 front read (the cornice by eye), else the skyline.
-    const ps = run.map(id => ff.plots.find(p => p.pandId === id)!), sky = ps.filter(p => p.eaves.readM !== undefined ? p.eaves.useM === p.eaves.readM : p.eaves.skylineM !== null && p.eaves.useM === p.eaves.skylineM);
+    // Plots whose eaves were read off the strip: the round-3 front read (the cornice by eye), else the skyline. A refused
+    // front read leaves the skyline in use, still a strip read (round 15, hofmeyr-2-14 077463: the read took the tower's
+    // 15 m top, refused against the 13 m skyline; the plot then measured nothing and the whole block stood at 3DBAG's
+    // 14.5 m tower top, its tower one more storey over that).
+    const ps = run.map(id => ff.plots.find(p => p.pandId === id)!), sky = ps.filter(p => (p.eaves.readM !== undefined && p.eaves.useM === p.eaves.readM) || (p.eaves.skylineM !== null && p.eaves.useM === p.eaves.skylineM));
     // Plots of the run whose 3DBAG eaves sit more than 0.3 m off the run's skyline cornice line are measured at that
     // line; the rest of the run is one cornice group. Never both: the validator refuses a pand in both lists.
     const line = sky.length >= Math.ceil(run.length / 2) ? lineOf(sky.map(p => p.eaves.useM)) : null;

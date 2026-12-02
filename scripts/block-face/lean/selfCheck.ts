@@ -83,9 +83,11 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     for (let tries = 0; ; tries++) {
       try { ({report} = await compileFace(ff.face, {intent, outDir: dir})); break; }
       catch (e) {
-        const dm = /^(\d{16}): Dormer escapes surveyed footprint/.exec((e as Error).message);
+        // Round 15 (cronj-1-17 141046): a dormer too small for its own front wall's frame is refused by the kit like one
+        // escaping the footprint; the pand is drawn without dormers (said on the log) rather than the face failing.
+        const dm = /^(\d{16}): Dormer (escapes surveyed footprint|front wall leaves no window)/.exec((e as Error).message);
         if (dm && tries <= 8 && dropDormers(intent, dm[1])) {
-          console.log(`  ${dm[1].slice(-6)}: dormer escapes the surveyed footprint; drawn without dormers`);
+          console.log(`  ${dm[1].slice(-6)}: ${dm[2] === 'escapes surveyed footprint' ? 'dormer escapes the surveyed footprint' : 'dormer too small for a window in its front wall'}; drawn without dormers`);
           fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
           continue;
         }

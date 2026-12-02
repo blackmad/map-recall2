@@ -69,3 +69,35 @@ test('stageVerdict: roof-over-sky holds on an exposed plot, a repair on a clippe
   assert.ok(!v2.holds.some((x: any) => x.id.startsWith('roof-over-sky')));
   assert.ok(v2.repairs.some((x: any) => x.id === 'roof-over-sky-near'));
 });
+
+test('leanContinuity: a refused front read leaves the skyline in use, still measured (hofmeyr-2-14 077463, tower top read 15 m)', async () => {
+  const {leanContinuity} = await import('./continuity.ts');
+  const plot = (id: string, eaves: object) => ({pandId: id, eaves}) as any;
+  const ff = {strip: {height: 330}, pixelsPerMetre: 20, stripDate: '2020-04-29', plots: [
+    plot('0363100012105783', {bagM: 11.78, skylineM: 14.72, useM: 13.1, why: 'front read', readM: 13.1}),
+    plot('0363100012077463', {bagM: 14.52, skylineM: 13, useM: 13, why: 'strip skyline 13 m (3DBAG 14.52); front read 15 m refused (13 m reference)', readM: 15}),
+  ]} as any;
+  const c = leanContinuity(ff, {designs: [{id: 'd2', plots: ['0363100012105783'], crowns: []}, {id: 'd3', plots: ['0363100012077463'], crowns: []}]} as any);
+  const m = c.measuredEaves!.find(x => x.pand === '0363100012077463');
+  assert.ok(m, 'the block is measured at its skyline, not left to 3DBAG\'s tower top');
+  assert.equal(m!.stripRow, 330 - 13 * 20);
+});
+
+test('settleTowerRise: hofmeyr-2-14 077463, a 13 m body whose tower bays 3-5 reach 15 m in the photo', async () => {
+  const {settleTowerRise, towerSpanPx} = await import('./towerRise.ts');
+  // 120 px plot at 20 px/m: bays 0-2 (left half) top at 13 m, bays 3-5 (right half) at 15 m.
+  const w = 120, h = 360, rgb = new Uint8Array(w * h * 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 3, m = (h - y) / 20, top = x >= 60 ? 15 : 13, c = m > top ? [235, 240, 248] : [105, 78, 70]; rgb[i] = c[0]; rgb[i + 1] = c[1]; rgb[i + 2] = c[2]; }
+  const f = {bays: 6, storeyHeights: [4, 3, 3, 3], tower: {bays: {from: 3, to: 5}, rise: 1} as any};
+  assert.deepEqual(towerSpanPx(f, [0, 120]), [60, 120]);
+  const r = settleTowerRise(f, {img: {rgb, width: w, height: h}, px: [0, 120], ppm: 20, eavesM: 13})!;
+  assert.match(r, /rise 1 -> 0\.6\d storeys/);
+  assert.ok(Math.abs(f.tower.rise * 3 - 2) <= 0.15, `rise ${f.tower.rise}`);
+  assert.equal(f.tower.lights, 'per-axis');
+  assert.ok(f.tower.lightRise >= 0.2 && f.tower.lightRise <= 0.5);
+  // Sill and light fit under the top as fit.ts requires (sill + height <= top - 0.2).
+  assert.ok(f.tower.lightSill * 3 + f.tower.lightRise * 3 <= f.tower.rise * 3 - 0.2);
+  // A stated rise the photo agrees with, and stated lights, are left alone.
+  const g = {bays: 6, storeyHeights: [4, 3, 3, 3], tower: {bays: {from: 3, to: 5}, rise: 0.67, lights: 'per-axis'} as any};
+  assert.equal(settleTowerRise(g, {img: {rgb, width: w, height: h}, px: [0, 120], ppm: 20, eavesM: 13}), null);
+});

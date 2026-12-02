@@ -42,6 +42,7 @@ import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
+import {settleTowerRises} from '../../../src/canalRecall/blockFace/lean/towerRise.ts';
 import {compareRoundFits, flaggedPlots, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
@@ -278,6 +279,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const eavesUse = (p: typeof ff.plots[number]) => rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM;
       const skyRoofs = skyRoofFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesUse(p)})), ppm: ff.pixelsPerMetre, fd, notes: 'sky'});
       if (skyRoofs.length) state.stages.skyRoof = skyRoofs;
+      // Round 15 (towerRise.ts): a tower over bays rises to the photo's roof top over its bays (hofmeyr-2-14 077463).
+      const towers = settleTowerRises(fd.designs, fd.plots, {img: await readRaw(ff.strip.image), ppm: ff.pixelsPerMetre, plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesUse(p)}))});
+      if (towers.length) state.stages.towerRise = towers;
       // A white cornice the front read names (cornice.ts) and, on a face with a souterrain, each plot's entrance and base
       // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
       const cornices = whiteCornices(fd, frNotes);
@@ -291,10 +295,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
-        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
+        console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
         k--; continue;
       }
     }
