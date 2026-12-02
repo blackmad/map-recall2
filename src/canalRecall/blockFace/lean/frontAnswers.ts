@@ -31,14 +31,16 @@ export interface AnswerPlot { pandId: string; n: number; read?: FrontReadFields 
 export interface AnswerSettled { design: string; field: 'roof' | 'frame'; receipt: string; drawn: boolean }
 
 type Obj = Record<string, unknown>;
-const DORMER = ['dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'roofFront', 'hoist'];
+const DORMER = ['dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'roofFront'];
 const hidden = (r?: FrontReadFields) => !!r && (r.roof === 'tree' || r.roof === 'not-in-frame') && (r.gable === 'none' || r.gable === 'unsure');
 const why = (r: FrontReadFields) => r.roof === 'tree' ? 'a tree hides the roof' : 'the photo cuts the roof off';
 const gabled = (c: Obj) => !!c.gable && c.gable !== 'cornice' && c.gable !== 'flat' && c.gable !== 'none';
 
 /** The cornice only: the crown regabled to none, its dormers and roof front dropped. */
 export function corniceOnly(c: Obj): Obj {
-  const o = regable(c, {gable: 'none'} as FrontReadFields, undefined);
+  // A plain cornice or flat front stays as drawn (regable would turn a parapet's 'flat' into 'cornice'); the hoist beam
+  // is a required boolean of the front and stands under the cornice, so it stays (maes-106-114 r1 compile).
+  const o = c.gable === 'cornice' || c.gable === 'flat' ? {...c} : regable(c, {gable: 'none'} as FrontReadFields, undefined);
   for (const k of DORMER) delete o[k];
   return o;
 }

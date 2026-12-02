@@ -44,7 +44,7 @@ test('2 hidden roof: a roof a tree hides gets the cornice only (maes-106-114 plo
   const {settleFrontAnswers} = await import('./frontAnswers.ts');
   const read = (o: Record<string, unknown>) => ({gable: 'unsure', stepCap: 'none', windowHead: 'flat', ground: 'house', erker: 'none', cols: 4, wideCols: 0, colsSure: true, ...o}) as any;
   const fd = {designs: [
-    {id: 'own', design: {fronts: [{gable: 'point', crownRise: 0.6, crownAt: {from: 0.3, to: 0.7}, cornice: 'simple', dormers: 1, storeys: 4}], roof: {material: 'slate', form: 'saddle', source: 'front', evidence: 'roof hidden behind the tree; slate saddle roof'}, palette: {frame: '#2b2b2b'}, notes: []}},
+    {id: 'own', design: {fronts: [{gable: 'point', crownRise: 0.6, crownAt: {from: 0.3, to: 0.7}, cornice: 'simple', dormers: 1, storeys: 4, hoist: false}], roof: {material: 'slate', form: 'saddle', source: 'front', evidence: 'roof hidden behind the tree; slate saddle roof'}, palette: {frame: '#2b2b2b'}, notes: []}},
     {id: 't', type: {body: {gable: 'cornice'}, crowns: {right: {gable: 'point'}}, palettes: {m: {frame: '#f0f0f0'}}, roof: {material: 'slate'}, notes: []}},
   ], plots: [{pandId: '1', design: 'own'}, {pandId: '2', design: 't', placement: {crown: 'right'}}, {pandId: '3', design: 't', placement: {crown: 'right'}}]} as any;
   const out = settleFrontAnswers(fd, [
@@ -53,7 +53,7 @@ test('2 hidden roof: a roof a tree hides gets the cornice only (maes-106-114 plo
     {pandId: '3', n: 3, read: read({roof: 'visible', gable: 'point', frame: 'white'})},
   ], {frameMeasured: new Set(['t'])});
   const f = fd.designs[0].design.fronts[0];
-  assert.equal(f.gable, 'cornice'); assert.equal(f.crownRise, undefined); assert.equal(f.crownAt, undefined); assert.equal(f.dormers, undefined);
+  assert.equal(f.gable, 'cornice'); assert.equal(f.crownRise, undefined); assert.equal(f.hoist, false, 'the hoist beam is a required front boolean (maes-106-114 compile)'); assert.equal(f.crownAt, undefined); assert.equal(f.dormers, undefined);
   assert.deepEqual({form: fd.designs[0].design.roof.form, material: fd.designs[0].design.roof.material}, {form: 'flat', material: 'slate'});
   assert.match(fd.designs[0].design.roof.evidence, /a tree hides the roof \(a lime crown/);
   assert.equal(fd.designs[0].design.palette.frame, '#f2f0ea', 'the eye read white frames where the strip measured none');
@@ -61,6 +61,8 @@ test('2 hidden roof: a roof a tree hides gets the cornice only (maes-106-114 plo
   assert.equal(fd.plots[2].placement.roof, undefined, 'a plot whose roof is seen keeps the type roof');
   assert.equal(fd.designs[1].type.palettes.m.frame, '#f0f0f0', 'the strip measured this design: the eye does not overrule it');
   assert.ok(out.limits.some(l => /^roof: plot 2: the photo cuts the roof off; read, not drawn: no roof over the cornice, the shared crown kept/.test(l)));
+  const {corniceOnly} = await import('./frontAnswers.ts');
+  assert.deepEqual(corniceOnly({gable: 'flat', cornice: 'simple', hoist: false, dormers: 2}), {gable: 'flat', cornice: 'simple', hoist: false}, 'a flat front stays flat');
   // A cached answer (no roof, no frame) changes nothing.
   const fc = JSON.parse(JSON.stringify(fd)), before = JSON.stringify(fc);
   settleFrontAnswers(fc, [{pandId: '1', n: 1, read: read({gable: 'point'})}]);
