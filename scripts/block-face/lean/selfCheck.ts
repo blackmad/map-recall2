@@ -21,6 +21,7 @@ import {windowSizeCheck, type FrontWindowReading} from '../../../src/canalRecall
 import {drawnSouterrains, faceRows, souterrainCheck, type FaceRows} from './openingRows.ts';
 import {isLeaf} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
+import {DORMER_TOP} from '../../../src/canalRecall/blockFace/lean/dormerTop.ts';
 import {FACE_DEFECTS, installAuditCheck, isParapetFront, parapetRoofCheck, photoTopM, roofOverSkyChecks, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 /**
@@ -28,7 +29,7 @@ import {FACE_DEFECTS, installAuditCheck, isParapetFront, parapetRoofCheck, photo
  * roof mass over a parapet front) and each plot's strip wall exposure, from the strip, the render and the compile report.
  */
 export async function defectChecks(a: {plots: {pandId: string; px: [number, number]; eavesM: number}[]; pixelsPerMetre: number; stripImage: string; stripWidth: number; stripHeight: number;
-  modelOrtho: string; perPand: {pand: string; eavesM: number; roofMaxM: number}[]; intent: BlockFaceIntent}): Promise<{checks: CheckResult[]; exposure: (Exposure | null)[]}> {
+  modelOrtho: string; perPand: {pand: string; eavesM: number; roofMaxM: number; dormers?: {topM: number; roofTopM: number}}[]; intent: BlockFaceIntent}): Promise<{checks: CheckResult[]; exposure: (Exposure | null)[]; dormersSeen: Set<string>}> {
   const {data, info} = await sharp(a.stripImage).removeAlpha().raw().toBuffer({resolveWithObject: true});
   const rgb = new Uint8Array(data.buffer, data.byteOffset, data.length), H = info.height, ppm = a.pixelsPerMetre;
   // The wall: from 1 m over the ground to 0.5 m under the eaves (the cornice and the sky left out).
@@ -48,12 +49,16 @@ export async function defectChecks(a: {plots: {pandId: string; px: [number, numb
     const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
     return {n: i + 1, pand: p.pandId, parapet: isParapetFront(f) && !shownRoof(p.px, pp), eavesM: pp?.eavesM ?? 0, roofMaxM: pp?.roofMaxM ?? 0};
   })));
+  // Round 18 (dormerTop.ts): dormers the strip shows standing as high as drawn (the photo's top at the dormer share
+  // reaches the drawn dormer top): beets-42-48's pediment dormers rise 0.4 m over the drawn ones, over a mansard top at
+  // 14.45 m. Their roof is judged without them below, and dormers-on-roof passes them.
+  const dormersSeen = new Set(a.plots.filter(p => { const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)); if (!pp?.dormers) return false; const t = photoTopM({rgb, width: info.width, height: H}, p.px, ppm, DORMER_TOP.solid); return t !== null && t >= pp.dormers.topM - DORMER_TOP.overM; }).map(p => p.pandId));
   // Round 15 (faceDefects.ts roofOverSkyChecks): a roof the strip shows, drawn taller than the photo's roof top.
   checks.push(...roofOverSkyChecks(a.plots.map((p, i) => {
     const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
-    return {n: i + 1, pand: p.pandId, gable: f.gable, seen: shownRoof(p.px, pp), roofMaxM: pp?.roofMaxM ?? 0, photoTopM: pp ? photoTopM({rgb, width: info.width, height: H}, p.px, ppm) : null};
+    return {n: i + 1, pand: p.pandId, gable: f.gable, seen: shownRoof(p.px, pp), roofMaxM: pp?.dormers && dormersSeen.has(p.pandId) ? pp.dormers.roofTopM : pp?.roofMaxM ?? 0, photoTopM: pp ? photoTopM({rgb, width: info.width, height: H}, p.px, ppm) : null};
   })));
-  return {checks, exposure};
+  return {checks, exposure, dormersSeen};
 }
 
 const lumaRgb = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -166,7 +171,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
     installAuditCheck(report.audit),
-    ...openingChecks(readings), ...souterrainCheck(rows.designs, drawnSouterrains(intent, report, rows.plots)), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? []),
+    ...openingChecks(readings), ...souterrainCheck(rows.designs, drawnSouterrains(intent, report, rows.plots)), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? [], defects.dormersSeen),
     plotsDrawnCheck(ff.plots.map((p, i) => ({n: i + 1, pand: p.pandId, triangles: report.perPand.find((x: any) => x.pand === p.pandId)?.triangles ?? null, cover: covers[i]}))),
     ...defects.checks,
     ...windowSizeCheck(windows),

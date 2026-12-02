@@ -132,6 +132,17 @@ export interface BlockFaceIntent {
      */
     measuredEaves?: {pand: string; front?: string; stripRow: number; frontRoof?: {topRow?: number; pitchDeg?: number}; evidence: string}[];
     /**
+     * The photo's roof top per pand (round 18): `row` is the strip row of the highest roof the rectified strip shows over
+     * the pand (sky above it; lean faceDefects photoTopM over the dormer columns); `front` names one front of a multi-front
+     * pand (default every front). The kit draws no dormer taller than it (buildingRecipe/fit.ts, facts.photoTopM), the body
+     * kept at 0.6 m or more. A list of its own, not a `measuredEaves` field: most dormered plots sit in a cornice group and
+     * carry no measured eaves. Dormers drawn 0.5-1.2 m over the dormers the strip shows: hooch-30-48 plots 1-8, maes-113-121
+     * plots 1-3, hondecoeter-18-30 plots 4-6 (maes-32-42, miereveld-1-13 too; beets-42-48 is not one: its dormers rise
+     * 0.4 m over the drawn ones).
+     * Absent = byte-identical.
+     */
+    photoTops?: {pand: string; front?: string; row: number; evidence: string}[];
+    /**
      * Crowns read off the strip instead of authored (blockFace/gableFromStrip.ts): the photo's gable type, step count,
      * rise and (when it differs from the authored placement) span replace the front's crown fields at compile time.
      * `front` names one front of a multi-front pand (default: every front). A front whose photo reading abstains keeps
@@ -302,6 +313,17 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
   }
   const seen = new Set<string>();
   for (const g of face?.continuity?.corniceGroups ?? []) for (const p of g.pands) { if (seen.has(p)) problems.push(`${p} in two cornice groups`); seen.add(p); }
+  const topSeen = new Set<string>();
+  for (const [k, t] of (face?.continuity?.photoTops ?? []).entries()) {
+    const at = `continuity.photoTops[${k}]`, i = face.houses.findIndex(h => h.pandId === t?.pand);
+    if (i < 0) { problems.push(`${at}: pand ${t?.pand} is not on this face`); continue; }
+    if (!(Number.isInteger(t.row) && t.row >= 0)) problems.push(`${at}.row: a pixel row on strip.jpg`);
+    if (!t.evidence) problems.push(`${at}: needs evidence (what on the strip marks the roof top)`);
+    if (t.front !== undefined && intents[i] && !intents[i].fronts.some(f => f.id === t.front)) problems.push(`${at}.front: ${t.front} is not a front of ${t.pand.slice(-6)}`);
+    const key = `${t.pand}/${t.front ?? '*'}`;
+    if (topSeen.has(key)) problems.push(`${at}: ${key} read twice`);
+    topSeen.add(key);
+  }
   const measuredSeen = new Set<string>();
   for (const [k, m] of (face?.continuity?.measuredEaves ?? []).entries()) {
     const at = `continuity.measuredEaves[${k}]`, i = face.houses.findIndex(h => h.pandId === m?.pand);

@@ -77,7 +77,7 @@ export interface BlockFaceResult {
   photoCrowns?: {patches: PhotoCrownPatch[]; kept: {pand: string; front: string; why: string}[]};
   instancing: InstancingPlan; slitsClosed: {left: string; right: string; gapM: number}[]; frontSnaps: FrontSnap[]; rears: RearReport[]; chunk: ChunkResult; ground: FaceGroundPlan; gates: FaceGate[]; interference: Interference[]; perPand: {pand: string; slug: string; triangles: number; eavesM: number; roofMaxM: number; roofMaxFactsM: number; storeyHeightsM: number[]; fronts: {id: string; widthM: number; eavesM: number; storeyHeightsM: number[]}[];
     /** The highest drawn dormer top on the street fronts and the roof top under it (m above the pand ground); absent without dormers. */
-    dormers?: {topM: number; roofTopM: number}}[]; passed: boolean }
+    dormers?: {topM: number; riseM?: number; roofTopM: number}}[]; passed: boolean }
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 const cm = (v: number) => Math.round(v * 100) / 100;
@@ -147,7 +147,19 @@ export function planFaceGround(face: BlockFaceIntent, facts: BuildingFacts[], ma
       }
     }
   }
-  if (!measuredList.length && !rowClamps.length) return {sharedNapM, shiftsM, eavesBefore, eavesAfter, groups, facts: out};
+  // The photo's roof top per pand (continuity.photoTops, round 18): strip row -> metres in the same datum as the measured
+  // eaves above; the fit draws no dormer taller than it (facts.photoTopM). Absent = the facts unchanged.
+  const tops = face.continuity.photoTops ?? [];
+  if (tops.length && !strip) throw Error('continuity.photoTops needs the strip scale (strip.json)');
+  const withTops = (fs: BuildingFacts[]) => !tops.length ? fs : fs.map((f, i) => {
+    const mine = tops.filter(t => t.pand === face.houses[i].pandId);
+    if (!mine.length) return f;
+    const offShared = face.continuity.streetLevel === 'shared' && !shiftsM[i] && Math.abs(facts[i].heights.groundNAP - sharedNapM) > 0.01;
+    const top: Record<string, number> = {};
+    for (const t of mine) for (const fr of intents[i].fronts) if (t.front === undefined || t.front === fr.id) top[fr.id] = cm((strip!.heightPx - t.row) / strip!.pixelsPerMetre + strip!.groundNAP - (offShared ? sharedNapM : facts[i].heights.groundNAP - shiftsM[i]));
+    return {...f, photoTopM: top};
+  });
+  if (!measuredList.length && !rowClamps.length) return {sharedNapM, shiftsM, eavesBefore, eavesAfter, groups, facts: withTops(out)};
   const withMeasured = rowed.map((f, i) => {
     const mine = measured[face.houses[i].pandId];
     if (!mine) return f;
@@ -173,7 +185,7 @@ export function planFaceGround(face: BlockFaceIntent, facts: BuildingFacts[], ma
     eavesAfter[i] = mine[intents[i].fronts[0].id] ?? eavesAfter[i];
     return {...f, measuredEavesM: {...(f.measuredEavesM ?? {}), ...mine}};
   });
-  return {sharedNapM, shiftsM, eavesBefore, eavesAfter, groups, facts: withMeasured, measured, ...(rowClamps.length ? {rowClamps} : {})};
+  return {sharedNapM, shiftsM, eavesBefore, eavesAfter, groups, facts: withTops(withMeasured), measured, ...(rowClamps.length ? {rowClamps} : {})};
 }
 
 export type RoofSourceKind = 'survey' | 'recipe' | 'front';
@@ -776,11 +788,14 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     sizes.push(fit.report.fronts.map(f => ({widthM: f.widthM, eavesM: f.eavesM, crownTopM: f.crownTopM})));
     // The highest drawn dormer top on the street fronts beside the roof top it stands on (a front roof's crown line, else
     // the 3DBAG max): reported only, for the lean self-check `dormers-on-roof` (hals-69-79's dormers stood in the sky).
-    const dormerTops = fit.recipe.elevations.filter(el => intent.fronts.some(fr => fr.id === el.id && fr.street === intent.fronts[0].street)).flatMap(el => (el.dormers?.value ?? []).map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0)));
+    const streetDormers = fit.recipe.elevations.filter(el => intent.fronts.some(fr => fr.id === el.id && fr.street === intent.fronts[0].street)).flatMap(el => el.dormers?.value ?? []);
+    const dormerTops = streetDormers.map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0));
+    // The highest dormer's body height (round 18, lean dormerTop.ts: the settle shortens it to the photo's roof top).
+    const highest = streetDormers[dormerTops.indexOf(Math.max(...dormerTops))];
     // A stated roof (pitch, rise, dormerFloor) rides along so the self-check can tell an author's low roof under proud
     // dormers (lennepkade-1-17) from a roof drawn too low; absent fields are left out, so other reports are unchanged.
     const said = intent.roof && (intent.roof.pitchDeg !== undefined || intent.roof.rise !== undefined) ? {statedRoof: {...(intent.roof.pitchDeg !== undefined ? {pitchDeg: intent.roof.pitchDeg} : {}), ...(intent.roof.rise !== undefined ? {rise: intent.roof.rise} : {}), ...(intent.roof.dormerFloor ? {dormerFloor: true} : {})}, factsMaxM: cm(factsMax)} : {};
-    const dormers = dormerTops.length ? {topM: cm(Math.max(...dormerTops)), roofTopM: cm(recipe?.kind === 'front' ? recipe.crownTopM ?? factsMax : factsMax), ...said} : undefined;
+    const dormers = dormerTops.length ? {topM: cm(Math.max(...dormerTops)), riseM: cm(highest.heightM), roofTopM: cm(recipe?.kind === 'front' ? recipe.crownTopM ?? factsMax : factsMax), ...said} : undefined;
     perPand.push({pand: intent.pandId, slug: intent.id, triangles: t.length, eavesM: f0.eavesM, roofMaxM: cm(roofMax), roofMaxFactsM: cm(factsMax), storeyHeightsM: f0.storeyHeightsM, fronts: fit.report.fronts.map(f => ({id: f.id, widthM: f.widthM, eavesM: f.eavesM, storeyHeightsM: f.storeyHeightsM})), ...(dormers ? {dormers} : {})});
   }
   // Interference along each party line.

@@ -135,3 +135,31 @@ test('doorReveal.edge hugs the party wall and takes a half-width span; without e
   const noEdge = {...base, fronts: base.fronts.map(f => ({...f, doorReveal: {...f.doorReveal!, edge: undefined, span: 0.55}}))};
   assert.throws(() => validateIntent(noEdge as CanalHouseIntent), /doorReveal.span: 0.9/);
 });
+
+test('facts.photoTopM (block-face continuity.photoTops, round 18): a dormer drawn over the photo roof top is cut down to it; absent or under it = byte-identical', () => {
+  const facts = factsOf('gorontalo-25-47', GOR), id = house('indisch-1926-white-attic', GOR, 'Gorontalostraat', f => { delete f.dormerSize; });
+  const fit = (fx: BuildingFacts) => fitIntent(id, fx).recipe;
+  const plain = fit(facts), d = plain.elevations[0].dormers!.value[0], top = d.bottomM + d.heightM + (d.roofRiseM ?? 0), front = id.fronts[0].id;
+  // Over the drawn top: nothing moves.
+  assert.deepEqual(fit({...facts, photoTopM: {[front]: top + 0.3}}), plain);
+  // 0.5 m under it: the body loses 0.5 m, its foot and roof stay.
+  const cut = fit({...facts, photoTopM: {[front]: top - 0.5}}).elevations[0].dormers!.value[0];
+  assert.ok(Math.abs(cut.heightM - (d.heightM - 0.5)) < 0.002, `cut ${cut.heightM} vs ${d.heightM}`);
+  assert.equal(cut.bottomM, d.bottomM);
+  assert.equal(cut.roofRiseM, d.roofRiseM);
+  // Far under it: no lower than 0.6 m.
+  assert.equal(fit({...facts, photoTopM: {[front]: d.bottomM}}).elevations[0].dormers!.value[0].heightM, 0.6);
+});
+
+test('a dormer front behind the mansard face at its foot: the glass starts over the crossing (brouwers-6-18 166436 stone pediment, round 18)', () => {
+  const facts = factsOf('gorontalo-25-47', GOR);
+  const fitOf = (patch: (f: Record<string, unknown>) => void) => fitIntent(house('indisch-1926-white-attic', GOR, 'Gorontalostraat', f => { delete f.dormerSize; delete f.dormerWindow; patch(f); }), facts);
+  const r = fitOf(f => { f.roofFront = 'mansard'; f.dormerBody = 'stone'; f.dormerStyle = 'pediment'; });
+  const d = r.recipe.elevations[0].dormers!.value[0], m = r.report.fronts[0].mansard!;
+  const cross = (d.setbackM! - 0.02) / m.setbackM * m.heightM - (d.bottomM - m.bottomM);
+  assert.ok(cross > 0.2, `crossing ${cross}`);
+  assert.ok(d.frontWall && d.frontWall.apronM >= cross, `apron ${d.frontWall?.apronM} over the crossing ${cross}`);
+  // A plain (trim) dormer 5 cm back is crossed under the 5 cm clearance: no front wall, as before.
+  const plain = fitOf(f => { f.roofFront = 'mansard'; f.dormerStyle = 'pediment'; delete f.dormerBody; }).recipe.elevations[0].dormers!.value[0];
+  assert.equal(plain.frontWall, undefined);
+});

@@ -115,3 +115,19 @@ test('Bilderdijkstraat 158-162 (one pand, four fronts): frontRoof re-pitches onl
   const towers = f.roofsRD.filter(r => !/:f\d+$/.test(r.surfaceId)).flatMap(r => r.vertices).filter(v => depth(v) < 0.02 && along(v) > 6.2);
   assert.ok(towers.length >= 2 && towers.every(v => v[2] - g > 15.5), 'tower bays keep the survey roof');
 });
+
+test('continuity.photoTops (round 18): strip row -> facts.photoTopM per front in the pand datum; validation; absent = facts unchanged', () => {
+  const {raw, face, facts, strip} = load('bilder-236022-167243');
+  const base = planFaceGround(face, face.houses.map(h => facts.get(h.pandId)!), undefined, strip);
+  assert.ok(base.facts.every(f => f.photoTopM === undefined));
+  const pand = face.houses[1].pandId, i = 1, row = 300, withTop = structuredClone(raw);
+  withTop.continuity.photoTops = [{pand, row, evidence: 'test'}];
+  const topped = validateBlockFace(withTop, JSON.parse(fs.readFileSync('scripts/block-face/faces/bilder-236022-167243/discovery.json', 'utf8')).members);
+  const plan = planFaceGround(topped, topped.houses.map(h => facts.get(h.pandId)!), undefined, strip);
+  // Only that pand gains the key; every other fact is as without it.
+  plan.facts.forEach((f, k) => { const {photoTopM, ...rest} = f; assert.deepEqual(rest, base.facts[k]); if (k !== i) assert.equal(photoTopM, undefined); });
+  const m = plan.facts[i].photoTopM!, expect = (strip.heightPx - row) / strip.pixelsPerMetre + strip.groundNAP - plan.facts[i].heights.groundNAP;
+  for (const fr of Object.values(m)) assert.ok(Math.abs(fr - expect) < 0.011, `${fr} vs ${expect}`);
+  const bad = structuredClone(withTop); bad.continuity.photoTops = [{pand, row: 1.5, evidence: ''}];
+  assert.throws(() => validateBlockFace(bad), /photoTops\[0\]\.row[\s\S]*needs evidence/);
+});

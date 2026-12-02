@@ -55,6 +55,11 @@ export interface BuildingFacts {
    */
   measuredEavesM?: Record<string, number>;
   /**
+   * The photo's roof top per intent front id, metres above this pand's ground, read on the rectified strip (block-face
+   * `continuity.measuredEaves[].photoTopRow`): dormers stand no taller than it (fit.ts). Absent = byte-identical.
+   */
+  photoTopM?: Record<string, number>;
+  /**
    * Rigid shop canopy of a block-face `continuity.canopy` group, per intent front id: the group's one slab underside
    * (metres above this pand's ground) and which ends (viewer's left/right) run onto a party wall shared with a group
    * neighbour. Set by blockFace/compile.ts; absent = the front's own canopy height and free ends.
@@ -304,6 +309,7 @@ export function regroundFacts(facts: BuildingFacts, groundNAP: number, groundSou
     fronts: facts.fronts.map(f => ({...f, eavesM: f.eavesM + d, topM: f.topM + d, topProfile: f.topProfile.map(p => ({...p, heightM: p.heightM + d}))})),
     ...(facts.wallsRD ? {wallsRD: facts.wallsRD.map(w => ({...w, bottomM: w.bottomM + d, topM: w.topM + d}))} : {}),
     ...(facts.measuredEavesM ? {measuredEavesM: shiftMap(facts.measuredEavesM)} : {}),
+    ...(facts.photoTopM ? {photoTopM: shiftMap(facts.photoTopM)} : {}),
     ...(facts.canopyM ? {canopyM: Object.fromEntries(Object.entries(facts.canopyM).map(([k, v]) => [k, {...v, bottomM: v.bottomM + d}]))} : {}),
     ...(facts.roofSource ? {roofSource: {...facts.roofSource, surveyRoofMaxM: facts.roofSource.surveyRoofMaxM + d, capM: facts.roofSource.capM + d, ...(facts.roofSource.crownTopM !== undefined ? {crownTopM: facts.roofSource.crownTopM + d} : {})}} : {}),
     ...(facts.rowClamp ? {rowClamp: {...facts.rowClamp, ...(facts.rowClamp.eavesM ? {eavesM: {from: facts.rowClamp.eavesM.from + d, to: facts.rowClamp.eavesM.to + d}} : {}), ...(facts.rowClamp.ridgeM ? {ridgeM: {from: facts.rowClamp.ridgeM.from + d, to: facts.rowClamp.ridgeM.to + d}} : {})}} : {}),

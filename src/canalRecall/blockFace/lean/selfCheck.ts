@@ -132,8 +132,9 @@ const proudOnLowRoof = (d: DormerRecord) => {
   return !!r && r.pitchDeg !== undefined && r.pitchDeg <= STATED_LOW_ROOF.maxPitchDeg && (r.rise ?? 0) <= STATED_LOW_ROOF.maxRise && !r.dormerFloor
     && d.factsMaxM !== undefined && d.topM <= d.factsMaxM + STATED_LOW_ROOF.toFactsM;
 };
-export function dormersOnRoofCheck(perPand: {pand: string; dormers?: DormerRecord}[]): CheckResult {
-  const withD = perPand.filter(p => p.dormers), over = withD.filter(p => p.dormers!.topM > p.dormers!.roofTopM + SELF_CHECK_DORMER_M);
+/** `seen` (round 18): pands whose dormers the strip shows standing as high as drawn; they stand over their roof in the photo too. */
+export function dormersOnRoofCheck(perPand: {pand: string; dormers?: DormerRecord}[], seen: ReadonlySet<string> = new Set()): CheckResult {
+  const withD = perPand.filter(p => p.dormers), over = withD.filter(p => p.dormers!.topM > p.dormers!.roofTopM + SELF_CHECK_DORMER_M && ![...seen].some(s => s === p.pand || s.endsWith(p.pand)));
   const bad = over.filter(p => !proudOnLowRoof(p.dormers!)), proud = over.filter(p => proudOnLowRoof(p.dormers!));
   const note = proud.length ? `; ${proud.length} proud over a stated low roof, within the 3DBAG max (${proud.map(p => p.pand.slice(-6)).join(', ')})` : '';
   return {id: 'dormers-on-roof', pass: !bad.length, pands: bad.map(p => p.pand),

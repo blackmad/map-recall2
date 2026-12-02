@@ -134,7 +134,7 @@ export function skyShare(img: {rgb: ArrayLike<number>; width: number; height: nu
  * plot's middle 80 %, the first row whose non-sky share (skyShare's pixel rule) reaches `solid`. Null when the strip's
  * own top rows are not sky (a clipped or tree-topped strip: nothing to measure against) or nothing solid is found.
  */
-export function photoTopM(img: {rgb: ArrayLike<number>; width: number; height: number}, px: [number, number], ppm: number, solid = ROOF_TOP.solid): number | null {
+export function photoTopM(img: {rgb: ArrayLike<number>; width: number; height: number}, px: [number, number], ppm: number, solid: number = ROOF_TOP.solid): number | null {
   const w = px[1] - px[0], x0 = px[0] + 0.1 * w, x1 = px[1] - 0.1 * w, step = 0.1 * ppm;
   const top = skyShare(img, x0, x1, 0, ROOF_TOP.clearM * ppm);
   if (top === null || top < ROOF_TOP.clearSky) return null;
