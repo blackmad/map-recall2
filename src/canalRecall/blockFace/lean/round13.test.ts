@@ -143,3 +143,21 @@ test('foldThinTopStoreys: a 1 m top storey is no storey (reij-8-24 r13 plot 2)',
   assert.equal(notes.length, 1);
   assert.deepEqual(foldThinTopStoreys([own, ok]), [], 'idempotent');
 });
+
+test('round 14: the lightness rule reads only an unclipped wall (hondecoeter-18-30 plots 1-3, sunlit salmon brick)', async () => {
+  const {balancedFamily, labOfHex} = await import('./frontRead.ts');
+  assert.equal(balancedFamily(labOfHex('#f5e1ca'), 'red-brown', undefined, {clippedShare: 0.09}).changed, false);
+  assert.equal(balancedFamily(labOfHex('#f5e1ca'), 'red-brown', undefined, {clippedShare: 0.01}).rule, 'light');
+});
+
+test('round 14: roofSeen, the strip shows roof between the drawn eaves and roof top (reij-28-42 tile; parapets show sky)', async () => {
+  const {roofSeen, roofPixel} = await import('./faceDefects.ts');
+  const ppm = 20, width = 100, height = 300, noLeaf = (r: number, g: number) => g > r + 20;
+  const paint = (rgbTop: [number, number, number]) => { const rgb = new Uint8Array(width * height * 3); for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) { const i = (y * width + x) * 3, m = (height - y) / ppm, c: [number, number, number] = m > 7 ? rgbTop : [120, 70, 55]; rgb[i] = c[0]; rgb[i + 1] = c[1]; rgb[i + 2] = c[2]; } return {rgb, width, height}; };
+  assert.ok(roofSeen(paint([168, 82, 58]), [0, 100], ppm, 7, 9, noLeaf), 'red pantiles');
+  assert.ok(roofSeen(paint([70, 72, 78]), [0, 100], ppm, 7, 9, noLeaf), 'slate');
+  assert.ok(!roofSeen(paint([170, 200, 235]), [0, 100], ppm, 7, 9, noLeaf), 'sky');
+  assert.ok(!roofSeen(paint([60, 110, 50]), [0, 100], ppm, 7, 9, noLeaf), 'leaves');
+  assert.ok(!roofSeen(paint([168, 82, 58]), [0, 100], ppm, 7, 7.6, noLeaf), 'a band too thin to read');
+  assert.ok(!roofPixel(250, 250, 250, noLeaf), 'white sky');
+});

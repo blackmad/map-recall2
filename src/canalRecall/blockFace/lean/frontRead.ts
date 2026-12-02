@@ -66,11 +66,16 @@ export function familyDistance(lab: readonly number[], family: Exclude<WallFamil
  *      so the wall is drawn as the photo shows it.
  * Crushed walls (L* under `minL`) and `painted` reads keep the eye's family.
  */
-export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2, darkBrickC: 8} as const;
-export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAMILY_CHECK): {family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast' | 'dark-brick'} {
+/**
+ * `lightClipMax` (round 14): the lightness rule reads only a wall that is not clipped. hondecoeter-18-30 plots 1-3 (walls
+ * 4-14 % clipped, mean luma 161-187, low sun) balanced to L* 86-91 and flipped to yellow; the brick is salmon-red washed
+ * out by the sun, as the judge and a crop say. A clipped wall's lightness is the exposure's, not the brick's.
+ */
+export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2, darkBrickC: 8, lightClipMax: 0.03} as const;
+export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAMILY_CHECK, exposure?: {clippedShare: number} | null): {family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast' | 'dark-brick'} {
   if (read === 'painted' || lab[0] < c.minL) return {family: read, changed: false, why: read === 'painted' ? 'painted' : 'crushed'};
   const L = lab[0], box = FAMILY_BOX[read], why = `balanced L*${L.toFixed(0)} C*${Math.hypot(lab[1], lab[2]).toFixed(0)} hue ${((Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360).toFixed(0)}`;
-  if (L - box.L[1] >= c.lightOver || box.L[0] - L >= c.lightOver) {
+  if ((L - box.L[1] >= c.lightOver || box.L[0] - L >= c.lightOver) && !(exposure && exposure.clippedShare > c.lightClipMax)) {
     const best = (Object.keys(FAMILY_BOX) as Exclude<WallFamily, 'painted'>[]).map(f => [f, familyDistance(lab, f)] as const).sort((a, b) => a[1] - b[1])[0][0];
     if (best !== read) return {family: best, changed: true, rule: 'light', why: `${why}: outside ${read}'s L* ${box.L.join('-')} by ${Math.max(L - box.L[1], box.L[0] - L).toFixed(0)}`};
   }

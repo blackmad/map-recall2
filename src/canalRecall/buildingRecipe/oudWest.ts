@@ -43,6 +43,8 @@ export const BRACKET_PROFILE: [number, number][] = [[0, 0], [0.6, 0], [0.5, -0.1
 /** Wrought iron of a stone-console balcony: dark, not the door colour (ruysch-307-393's red doors drew red rails). */
 export const STONE_CONSOLE_IRON = '#26282a';
 export const CONSOLE_PROFILE: [number, number][] = [[0, 0], [0.5, 0], [0.48, -0.14], [0.3, -0.28], [0.1, -0.38], [0, -0.4]];
+/** Iron bracket profile (`iron-bracketed`), the same frame: a triangle from the plate's front edge down to the wall, 4 cm thick. */
+export const IRON_BRACKET_PROFILE: [number, number][] = [[0, 0], [0.62, 0], [0.56, -0.06], [0, -0.5]];
 
 /** Box from (x0, y0, z0) to (x1, y1, z1); `skip` leaves out hidden faces ('top', 'bottom', 'back'). */
 function box(values: number[], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, skip: string[] = []) {
@@ -64,9 +66,10 @@ export function timberBalconyGeometry(b: Balcony): {platform: number[]; guard: n
   box(platform, x0, x1, y - b.slabM, y, -0.005, z1);
   // Carved brackets: one per ~1.1 m (at least two), inset from the ends, 8 cm thick. Stone consoles: two, 14 cm thick,
   // 0.2 m in from the slab ends.
-  const stone = b.kind === 'stone-console', n = stone ? 2 : Math.max(2, Math.round(b.widthM / 1.1) + 1), under = y - b.slabM, inset = stone ? 0.2 : 0.12, half = stone ? 0.07 : 0.04;
+  const stone = b.kind === 'stone-console', ironB = b.kind === 'iron-bracketed', n = stone ? 2 : Math.max(2, Math.round(b.widthM / 1.1) + 1), under = y - b.slabM, inset = stone ? 0.2 : 0.12, half = stone ? 0.07 : ironB ? 0.02 : 0.04;
+  const profile = stone ? CONSOLE_PROFILE : ironB ? IRON_BRACKET_PROFILE : BRACKET_PROFILE, scale = stone ? 0.6 : ironB ? 0.7 : 0.75;
   for (let k = 0; k < n; k++) {
-    const cx = x0 + inset + (b.widthM - 2 * inset) * k / (n - 1), plan = (stone ? CONSOLE_PROFILE : BRACKET_PROFILE).map(([z, dy]) => [z * z1 / (stone ? 0.6 : 0.75), under + dy] as [number, number]);
+    const cx = x0 + inset + (b.widthM - 2 * inset) * k / (n - 1), plan = profile.map(([z, dy]) => [z * z1 / scale, under + dy] as [number, number]);
     // A bracket is a prism across x of its (z, y) profile.
     const pts = plan, xa = cx - half, xb = cx + half;
     const cz = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
@@ -105,12 +108,12 @@ export function addTimberBalconies(group: T.Group, intent: CanalHouseIntent, rec
     const palette = recipe.elevations.find(e => e.id === f.id)?.palette?.value ?? recipe.palette.value;
     const trim = material(palette.trim), iron = material(palette.door), stone = material(palette.stone ?? palette.trim), ironDark = material(STONE_CONSOLE_IRON);
     for (const b of f.timberBalconies) {
-      const g = timberBalconyGeometry(b), slab = b.kind === 'stone-console' ? stone : trim;
+      const g = timberBalconyGeometry(b), slab = b.kind === 'stone-console' ? stone : b.kind === 'iron-bracketed' ? ironDark : trim;
       // Surface `paint` (slot paint: painted timber and iron, the frame texture cell, its own colour), not trim/door: those
       // export as opening slots, and the glb audit judged the brackets and the 0.6 m guard returns as windows outside their
       // wall (nassau-145-152, 18 parts; lane H7 r3, #354), as it did timber dormers (#81, dormerBody).
       facade.add(meshOf(g.platform, slab, `timber-balcony/${b.id}/platform`, 'balcony', 'paint', intent.pandId));
-      facade.add(meshOf(g.guard, b.rail === 'iron' ? (b.kind === 'stone-console' ? ironDark : iron) : slab, `timber-balcony/${b.id}/guard`, 'balcony', 'paint', intent.pandId));
+      facade.add(meshOf(g.guard, b.rail === 'iron' ? (b.kind === 'stone-console' || b.kind === 'iron-bracketed' ? ironDark : iron) : slab, `timber-balcony/${b.id}/guard`, 'balcony', 'paint', intent.pandId));
       added++;
     }
   }

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import {stripExposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {balancedFamilies, balancedFamily, eavesWithRead, readFields, FRONT_READ_SCHEMA, FRONT_READ_SYSTEM, frontReadPrompt, type FrontReadAnswer, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {measureStripWallFit} from '../../../src/canalRecall/blockFace/stripPalette.ts';
@@ -80,7 +81,9 @@ export async function applyFrontRead(ff: FaceFacts, answer: FrontReadAnswer): Pr
   const reads = ff.plots.map((_, i) => answer.plots.find(x => x.n === i + 1)?.family ?? 'painted');
   const families = balancedFamilies(ff.plots.map((p, i) => {
     const raw = measureStripWallFit({rgb, width: W, height: H, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM}, {});
-    return raw ? balancedFamily(rgbToLab(balance([1, 3, 5].map(k => parseInt(raw.hex.slice(k, k + 2), 16)), paintGains)), reads[i]) : null;
+    // Round 14: the wall region of the defect checks (1 m over the ground to 0.5 m under the eaves), for its clipping.
+    const exposure = stripExposure({rgb, width: W, height: H, x0: p.px[0], x1: p.px[1], y0: H - (p.eaves.useM - 0.5) * ff.pixelsPerMetre, y1: H - ff.pixelsPerMetre});
+    return raw ? balancedFamily(rgbToLab(balance([1, 3, 5].map(k => parseInt(raw.hex.slice(k, k + 2), 16)), paintGains)), reads[i], undefined, exposure) : null;
   }), reads);
   const changes = [];
   for (const [i, p] of ff.plots.entries()) {
