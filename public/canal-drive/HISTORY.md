@@ -11,7 +11,7 @@
 - Draws differ from the judged ones only by the Round A frames and heads (2.8–6.1 % of pixels).
 - David said "then you can install". All five passed gates and the GLB audit without force.
 - The first gate failed in `test:look` because the install's wall-exposure build found no strips; the lane strips were copied into staging.
-- schuyt-18-34's retail variant dropped with its old chunk (TODO).
+- schuyt-18-34's retail variant dropped with its old chunk. It was restaged on the new chunk and reinstalled the same day (924ecab6b2): ORGANIC on 26, 10 DAYS on 18, and GALL & GALL on 20, whose nameless chain-template row now takes its pand's OSM name (`nameChainFromOsm`, same chain only), plus the corner shop on 18's side street.
 
 ## Faces E-2: a roofline read, a roofline claim, one window cell per row (2026-12-02)
 

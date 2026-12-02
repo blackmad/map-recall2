@@ -84,7 +84,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - pale-stone crest tips (`crestFill: stone`);
       - cut the read to one call.
     - **Five approved faces installed 2026-12-02** (ca6199d130): hals-69-79, ruysch-307-393, schuyt-18-34, helmers-2-10, lennepkade-1-17, after the unblock lane fixed their install audits. Nine faces are now installed. Follow-ups:
-      - **schuyt-18-34 lost its shops.** The install replaced the chunk its `kitRetail` variant drew on. Restage kit-retail on the new chunk and reinstall (visible regression, P1).
+      - schuyt-18-34's shops were restored the same day (kit-retail restaged on the new chunk; HISTORY).
       - Archive the five strips: ruysch-307-393 has none in `source-archive/block-face-strips`, and hals/schuyt lane strips differ from the archive.
       - 15 older faces have no lod2 rows (hooft ×8, baerle-14-18/32-50/56-88, schuyt-7-15/8-16/17-33, bilder-233580-162444); `build:landmark-lods -- --chunks` would add them.
       - Unreferenced files: `chunk-face-schuyt-18-34.kr.glb` and `chunk-face-ruysch-307-393-r1{,.lod2}.glb`.

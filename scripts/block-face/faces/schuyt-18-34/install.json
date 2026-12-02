@@ -871,6 +871,13 @@
      "buildVersion": 4,
      "bytes": 44028,
      "triangles": 1500
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=8e941d44adc5d6d3",
+     "sha256": "8e941d44adc5d6d35b353fd8f83fcd753ff55a0f2fcbaec5c3a743fe5474fdf8",
+     "bytes": 401260,
+     "triangles": 16551,
+     "asOf": "2026-11-14"
     }
    }
   }
