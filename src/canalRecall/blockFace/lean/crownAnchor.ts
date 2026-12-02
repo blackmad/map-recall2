@@ -30,6 +30,16 @@ export const CROWN_ANCHOR = {
   apexInset: 0.3, apexQ: 0.9,
   /** The strip shows a gable when its apex stands this far over the drawn eaves; a drawn apex this far off is settled. */
   minApexM: 0.8, apexTolM: 0.4,
+  /** Round D sweep (vermeer-35-53): a white gable against a blown sky reads as sky, so the strip's "apex" is the roof or
+   *  the neighbour behind it. It is no apex where the strip at the crown's feet (the outer `footShare` of its span each
+   *  side; a half crown's outer foot only) stands as high, nor, over a point gable (whose feet are its eaves), where it
+   *  stands under `pointFootShare` of its rise over the feet (vermeer 121461: 0.30 m of 4.36 m, 0.07; the lowest kept,
+   *  bellamy-127-141 099202, 0.27). */
+  footShare: 0.15, pointFootShare: 0.2,
+  /** Round D sweep (honthorst-30-40, miereveld-1-13): a gable whose strip feet stand this far (m) under the drawn eaves
+   *  starts below the cornice the kit stands it on; its apex is lower than drawn but the gable is not, and lowering the
+   *  apex to the strip only flattens it. No lowering then. */
+  footBelowM: 0.5,
   /** The strip apex agrees with 3DBAG's roof max within this (m); a read within `clipM` of the strip's top is clipped. */
   roofMaxTolM: 1.0, clipM: 0.3,
   /** crownRise bounds (top-storey heights, fit.ts). */
@@ -116,7 +126,7 @@ const keyOf = (fd: FaceDesigns, i: number) => { const pc = plotCrown(fd, i), p =
 
 /** 1. The drawn gable apex to the strip's. */
 export function settleGableApex(fd: FaceDesigns, sky: readonly PlotSkylines[], r = CROWN_ANCHOR): CrownSettled[] {
-  const by = new Map<string, {i: number; ratio: number; strip: number; drawn: number}[]>();
+  const by = new Map<string, {i: number; ratio: number; strip: number; drawn: number}[]>(), out: CrownSettled[] = [];
   fd.plots.forEach((p, i) => {
     const s = sky.find(x => x.pandId === p.pandId), pc = plotCrown(fd, i);
     if (!s || !pc || !r.gables.includes(pc.c.gable) || typeof pc.c.crownRise !== 'number' || pc.c.crownGroups) return;
@@ -131,10 +141,20 @@ export function settleGableApex(fd: FaceDesigns, sky: readonly PlotSkylines[], r
     if (s.stripTopM !== undefined && strip >= s.stripTopM - r.clipM) return;
     if (typeof s.roofMaxM !== 'number' || Math.abs(strip - s.roofMaxM) > r.roofMaxTolM) return;
     if (strip - s.eavesM < r.minApexM || drawn - s.eavesM < 0.3 || Math.abs(strip - drawn) <= r.apexTolM) return;
+    // Round D sweep (vermeer-35-53): an apex stands over its feet, and a point gable peaks over its middle.
+    const feet = [pc.c.crownHalf === 'left' ? null : within(s.strip, at.from, at.from + r.footShare * w), pc.c.crownHalf === 'right' ? null : within(s.strip, at.to - r.footShare * w, at.to)]
+      .filter((v): v is number[] => !!v && v.length > 0).map(median);
+    const why = feet.length && strip <= Math.max(...feet) ? `the strip at the crown's feet stands ${Math.max(...feet).toFixed(2)} m, as high as the apex (a pale gable read as sky)`
+      : feet.length && strip < drawn && Math.max(...feet) < s.eavesM - r.footBelowM ? `the gable's feet stand ${(s.eavesM - Math.max(...feet)).toFixed(2)} m under the drawn eaves: it starts below the cornice the kit stands it on, so a lower apex would only flatten it`
+      : pc.c.gable === 'point' && feet.length && strip - Math.max(...feet) < r.pointFootShare * (strip - s.eavesM) ? `the point stands ${(strip - Math.max(...feet)).toFixed(2)} m over its feet, under ${r.pointFootShare} of its ${(strip - s.eavesM).toFixed(2)} m rise: no point peaks there (a pale gable read as sky)` : null;
+    if (why) {
+      out.push({pands: [p.pandId], settle: 'apex', drawn: false, receipt: `lean gable apex (crownAnchor.ts): ${p.pandId.slice(-6)} strip apex ${strip.toFixed(2)} m (drawn ${drawn.toFixed(2)}); read, not drawn: ${why}`});
+      return;
+    }
     const key = keyOf(fd, i);
     by.set(key, [...(by.get(key) ?? []), {i, ratio: (strip - s.eavesM) / (drawn - s.eavesM), strip, drawn}]);
   });
-  const out: CrownSettled[] = [];
+  const props: {key: string; xs: {i: number; ratio: number; strip: number; drawn: number}[]; had: number; rise: number; up: boolean; head: string}[] = [];
   for (const [key, xs] of by) {
     // Every plot of the variant that reads must be off the same way, and at least half of them read (a branch over one
     // apex is no reading).
@@ -144,11 +164,23 @@ export function settleGableApex(fd: FaceDesigns, sky: readonly PlotSkylines[], r
     const rise = +Math.max(r.rise[0], Math.min(r.rise[1], had * ratio)).toFixed(2);
     const head = `lean gable apex (crownAnchor.ts): ${key.split('|')[1]} ${pc.c.gable} crownRise ${had} -> ${rise}: the strip's apex over the crown's middle stands ${xs.map(x => `${fd.plots[x.i].pandId.slice(-6)} ${x.strip.toFixed(2)} m`).join(', ')}, drawn ${xs.map(x => x.drawn.toFixed(2)).join(', ')} m`;
     if (rise === had) continue;
+    props.push({key, xs, had, rise, up: ratio > 1, head});
+  }
+  for (const {key, xs, had, rise, up, head} of props) {
+    const pc = plotCrown(fd, xs[0].i)!;
     // Round D (bellamy-113-121): one crown variant's apexes read more than `apexTolM` apart (17.07 and 16.55 m over two
     // identical step necks, the pale neck window reading as sky on one) are no reading of the variant's apex.
     const spread = Math.max(...xs.map(x => x.strip)) - Math.min(...xs.map(x => x.strip));
     if (spread > r.apexTolM) { out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: false, receipt: `${head}; read, not drawn: the plots' apexes read ${spread.toFixed(2)} m apart`}); continue; }
     if (pc.own && pc.shared) { out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: false, receipt: `${head}; read, not drawn: its own design is drawn on other plots or several fronts`}); continue; }
+    // Round D sweep (honthorst-30-40, heije-41-53): a neighbour drawing the same gable at the same rise is the same
+    // series; unless it settles the same way, settling this one alone breaks the row's apex line (row coherence).
+    const twin = xs.flatMap(x => [x.i - 1, x.i + 1]).find(j => {
+      const nc = j >= 0 && j < fd.plots.length ? plotCrown(fd, j) : null;
+      if (!nc || keyOf(fd, j) === key || nc.c.gable !== pc.c.gable || nc.c.crownRise !== had) return false;
+      return !props.some(o => o.key === keyOf(fd, j) && o.up === up && o.had === had);
+    });
+    if (twin !== undefined) { out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: false, receipt: `${head}; read, not drawn: its neighbour ${fd.plots[twin].pandId.slice(-6)} draws the same ${pc.c.gable} gable at crownRise ${had} and does not settle with it (one series, one apex line)`}); continue; }
     pc.c.crownRise = rise; // a type's variant itself: every plot of it reads the same way
     for (const x of xs) note(fd, x.i, head, 'lean gable apex');
     out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: true, receipt: head});
