@@ -21,7 +21,8 @@
 import type {FaceDesigns} from './designs.ts';
 
 export interface Skyline { /** Top of the solid front (m over the strip foot) per column, null where unread. */ tops: (number | null)[]; stepM: number;
-  /** Strip only: per column, the share of edge pixels in the band over the cornice (skyline.ts bandEdges). */ edges?: number[] }
+  /** Strip only: per column, the share of edge pixels in the band over the cornice (skyline.ts bandEdges). */ edges?: number[];
+  /** Strip only: per column, the share of pixels in that band that are not blown white sky (skyline.ts bandFill). */ fill?: number[] }
 
 export const CROWN_ANCHOR = {
   gables: ['point', 'step', 'neck', 'raised-neck', 'bell'] as readonly string[],
@@ -38,7 +39,7 @@ export const CROWN_ANCHOR = {
   /** Columns compared lie within this band over the drawn eaves (the crown zone; the body below is the storeys'). */
   zone: [-0.5, 6] as const,
   /** Tower restore (towerShown). */
-  towerM: 1.0, towerWidthM: 1.5, towerStepM: 0.8,
+  towerM: 1.0, towerWidthM: 1.5, towerStepM: 0.8, towerMaxShare: 0.5,
   /** Dormers: flat bumps standing `dormerM` over the eaves, `widthM` wide, their tops within `flatM`, clear of the
    *  plot's edges by `edgeM` and of a gable's span. */
   dormerM: [0.8, 3.2] as const, widthM: [0.9, 3.5] as const, flatM: 0.5, edgeM: 0.3,
@@ -46,6 +47,10 @@ export const CROWN_ANCHOR = {
   solidShare: 0.6,
   /** ... or the span's median band-edge share is at least `edgeMin` and `edgeOverQuiet` x the plot's quiet columns'. */
   edgeMin: 0.04, edgeOverQuiet: 3,
+  /** ... or (Round D, hooch-8-22: a white dormer against a blown sky reads as sky on the skyline and has too few hard edges)
+   *  the span's median band fill (off-white body, frame, panes, its shadow) is at least `fillMin` and `fillOverQuiet` x
+   *  the plot's quiet columns' (the open sky over the cornice beside the dormers and gables). */
+  fillMin: 0.12, fillOverQuiet: 2,
 } as const;
 
 /** Fields that are a crown's structure (its kind and apex); everything else is ornament the author may change. */
@@ -104,7 +109,7 @@ const note = (fd: FaceDesigns, i: number, receipt: string, prefix: string) => {
 
 export interface PlotSkylines { pandId: string; /** Drawn eaves of the current render (m). */ eavesM: number; strip: Skyline; drawn: Skyline; anchor?: Skyline;
   /** 3DBAG's roof max over the plot (m), the corroboration a strip apex needs. */ roofMaxM?: number | null; /** The strip's top (m): a read there is clipped. */ stripTopM?: number }
-export interface CrownSettled { pands: string[]; settle: 'apex' | 'anchor' | 'dormers'; receipt: string; drawn: boolean }
+export interface CrownSettled { pands: string[]; settle: 'apex' | 'anchor' | 'dormers' | 'count' | 'ridge'; receipt: string; drawn: boolean }
 
 const within = (s: Skyline, from: number, to: number) => { const n = s.tops.length; return s.tops.slice(Math.floor(from * n), Math.ceil(to * n)).filter((v): v is number => v !== null); };
 const keyOf = (fd: FaceDesigns, i: number) => { const pc = plotCrown(fd, i), p = fd.plots[i]; return `${p.design}|${pc?.own ? p.pandId : pc?.variant}`; };
@@ -139,6 +144,10 @@ export function settleGableApex(fd: FaceDesigns, sky: readonly PlotSkylines[], r
     const rise = +Math.max(r.rise[0], Math.min(r.rise[1], had * ratio)).toFixed(2);
     const head = `lean gable apex (crownAnchor.ts): ${key.split('|')[1]} ${pc.c.gable} crownRise ${had} -> ${rise}: the strip's apex over the crown's middle stands ${xs.map(x => `${fd.plots[x.i].pandId.slice(-6)} ${x.strip.toFixed(2)} m`).join(', ')}, drawn ${xs.map(x => x.drawn.toFixed(2)).join(', ')} m`;
     if (rise === had) continue;
+    // Round D (bellamy-113-121): one crown variant's apexes read more than `apexTolM` apart (17.07 and 16.55 m over two
+    // identical step necks, the pale neck window reading as sky on one) are no reading of the variant's apex.
+    const spread = Math.max(...xs.map(x => x.strip)) - Math.min(...xs.map(x => x.strip));
+    if (spread > r.apexTolM) { out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: false, receipt: `${head}; read, not drawn: the plots' apexes read ${spread.toFixed(2)} m apart`}); continue; }
     if (pc.own && pc.shared) { out.push({pands: xs.map(x => fd.plots[x.i].pandId), settle: 'apex', drawn: false, receipt: `${head}; read, not drawn: its own design is drawn on other plots or several fronts`}); continue; }
     pc.c.crownRise = rise; // a type's variant itself: every plot of it reads the same way
     for (const x of xs) note(fd, x.i, head, 'lean gable apex');
@@ -164,12 +173,19 @@ export function skylineMiss(s: PlotSkylines, other: Skyline, r = CROWN_ANCHOR): 
  * over the eaves, the rest of the plot's median top `towerStepM` lower. The anchor's render cannot place it (Round A's
  * mieris-24-30 109538 tower stands 0.3 m over its own roof mass), nor can the current one: a roof slope drawn over the
  * whole plot is no block (Round B's slate 2.5 m over the cornice there).
+ *
+ * Round D (ruysdael-59-99): a rooftop canopy or awning is no tower and no floor to measure one from. The columns that
+ * may be a tower stand `towerStepM` over the plot's median top (not only over the eaves: a canopy 2.8 m over the eaves
+ * along the whole plot made every column "up", so the 6.3 m stair tower in it was one run with nothing beside it), and a
+ * run wider than `towerMaxShare` of the plot is a canopy, a raised roof or a storey, never a tower.
  */
 export function towerShown(s: PlotSkylines, r = CROWN_ANCHOR): boolean {
-  const t = s.strip.tops, up = t.map(v => v !== null && v - s.eavesM >= r.towerM);
+  const t = s.strip.tops, read = t.filter((v): v is number => v !== null);
+  if (!read.length) return false;
+  const floor = median(read), up = t.map(v => v !== null && v - s.eavesM >= r.towerM && v - floor >= r.towerStepM);
   let best: [number, number] | null = null;
   for (let k = 0; k < t.length;) { if (!up[k]) { k++; continue; } let e = k; while (e < t.length && up[e]) e++; if (!best || e - k > best[1] - best[0]) best = [k, e]; k = e; }
-  if (!best || (best[1] - best[0]) * s.strip.stepM < r.towerWidthM) return false;
+  if (!best || (best[1] - best[0]) * s.strip.stepM < r.towerWidthM || best[1] - best[0] > r.towerMaxShare * t.length) return false;
   const over = t.slice(best[0], best[1]) as number[], beside = t.filter((v, k) => v !== null && (k < best![0] || k >= best![1])) as number[];
   return beside.length >= 5 && median(over) - median(beside) >= r.towerStepM;
 }
@@ -222,6 +238,33 @@ export function dormerRuns(s: Skyline, eavesM: number, skip: {from: number; to: 
   return out.filter(x => x.to - x.from >= 0.1);
 }
 
+/** The band fill of a plot's open-sky columns: the lower quartile outside its gable and dormer spans (NaN under 5). */
+function paleQuiet(s: PlotSkylines, skip: {from: number; to: number}[], spans: {from: number; to: number}[] = []): number {
+  const f = s.strip.fill;
+  if (!f?.length) return NaN;
+  const n = f.length, v = f.filter((_, k) => { const u = (k + 0.5) / n; return ![...skip, ...spans].some(x => u >= x.from - 0.03 && u <= x.to + 0.03); });
+  return v.length >= 5 ? q(v, 0.25) : NaN;
+}
+
+/** Dormer runs read on the band fill alone (pale dormers against a blown sky), clear of `skip` spans and the plot edges. */
+export function paleDormerRuns(s: PlotSkylines, skip: {from: number; to: number}[] = [], r = CROWN_ANCHOR): {from: number; to: number; topM: number}[] {
+  const f = s.strip.fill;
+  if (!f?.length) return [];
+  const quiet = paleQuiet(s, skip);
+  if (!Number.isFinite(quiet)) return [];
+  const n = f.length, step = s.strip.stepM, on = f.map((v, k) => { const u = (k + 0.5) / n; return v >= Math.max(r.fillMin, r.fillOverQuiet * quiet) && !skip.some(x => u >= x.from - 0.05 && u <= x.to + 0.05); });
+  const out: {from: number; to: number; topM: number}[] = [];
+  for (let k = 0; k < n;) {
+    if (!on[k]) { k++; continue; }
+    let e = k;
+    while (e < n && on[e]) e++;
+    const w = (e - k) * step;
+    if (w >= r.widthM[0] && w <= r.widthM[1] && k * step >= r.edgeM && (n - e) * step >= r.edgeM) out.push({from: +(k / n).toFixed(2), to: +(e / n).toFixed(2), topM: NaN});
+    k = e;
+  }
+  return out;
+}
+
 /** 3. Dormers where the strip shows them over a roof the front read sees. */
 export function settleStripDormers(fd: FaceDesigns, sky: readonly PlotSkylines[], a: {roofSeen: (pandId: string) => boolean | undefined; anchor?: FaceDesigns}, r = CROWN_ANCHOR): CrownSettled[] {
   const out: CrownSettled[] = [];
@@ -234,21 +277,29 @@ export function settleStripDormers(fd: FaceDesigns, sky: readonly PlotSkylines[]
     const gabled = r.gables.includes(cur.c.gable) || cur.c.tower ? [(cur.c.crownAt ?? {from: 0, to: 1}) as {from: number; to: number}] : [];
     let runs = dormerRuns(s.strip, s.eavesM, gabled, r).filter(x => (s.stripTopM === undefined || x.topM < s.stripTopM - r.clipM) && (typeof s.roofMaxM !== 'number' || x.topM <= s.roofMaxM + 0.3));
     let from = 'the strip\'s skyline (bumps over the cornice)';
+    // Round D (hooch-8-22): where the front read sees the roof and the skyline shows no bump, pale dormers against a blown
+    // sky still fill the band over the cornice (their off-white body, frame and panes): runs of filled columns.
+    if (!runs.length && seen === true && !anc?.c.dormers) {
+      const pale = paleDormerRuns(s, gabled, r);
+      if (pale.length) { runs = pale; from = 'the band over the cornice (pale dormers against a blown sky: body, frame and panes)'; }
+    }
     // Dormers in front of a roof the strip shows are no bumps on its skyline (honthorst-42-50: a red tile roof 2.3 m over
     // the cornice behind them): the anchor's dormers stand where the strip is solid over the cornice over each span.
     const ad = (anc?.c.dormerAt ?? []) as {from: number; to: number}[];
     if (runs.length < ad.length && ad.length === anc?.c.dormers) {
       const n = s.strip.tops.length;
-      // Solid on the skyline, or (a pale dormer against a blown sky) edges in the band over the cornice well over the
-      // plot's quietest columns.
-      const ed = s.strip.edges, quiet = ed?.length ? q(ed, 0.25) : NaN;
+      // Solid on the skyline, or (a pale dormer against a blown sky) edges or fill in the band over the cornice well over
+      // the plot's quietest columns.
+      const ed = s.strip.edges, quiet = ed?.length ? q(ed, 0.25) : NaN, quietFill = paleQuiet(s, gabled, ad);
       const solid = ad.every(x => {
         const a0 = Math.floor(x.from * n), a1 = Math.ceil(x.to * n), t = s.strip.tops.slice(a0, a1);
         if (t.length > 0 && t.filter(v => v !== null && v - s.eavesM >= r.dormerM[0]).length >= r.solidShare * t.length) return true;
         const e = ed?.slice(a0, a1) ?? [];
-        return e.length > 0 && median(e) >= Math.max(r.edgeMin, r.edgeOverQuiet * quiet);
+        if (e.length > 0 && median(e) >= Math.max(r.edgeMin, r.edgeOverQuiet * quiet)) return true;
+        const f = s.strip.fill?.slice(a0, a1) ?? [];
+        return f.length > 0 && Number.isFinite(quietFill) && median(f) >= Math.max(r.fillMin, r.fillOverQuiet * quietFill);
       });
-      if (solid) { runs = ad.map(x => ({from: x.from, to: x.to, topM: NaN})); from = 'the anchor\'s spans, where the strip stands solid over the cornice'; }
+      if (solid) { runs = ad.map(x => ({from: x.from, to: x.to, topM: NaN})); from = 'the anchor\'s spans, where the strip stands solid or filled over the cornice'; }
     }
     // Only dormers the draw lost: a strip run can join two dormers close together, so a drawn count is never lowered.
     if (!runs.length || (cur.c.dormers ?? 0) >= runs.length) return;

@@ -44,7 +44,7 @@ const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 /** The ground front a plot draws, and where it is written (own design front 0, the plot's placement, or a type's ground variant). */
-function groundOf(fd: FaceDesigns, i: number): {g: Record<string, any>; where: 'design' | 'placement' | 'variant'; variant?: string} | null {
+export function groundOf(fd: FaceDesigns, i: number): {g: Record<string, any>; where: 'design' | 'placement' | 'variant'; variant?: string} | null {
   const p = fd.plots[i], d = fd.designs.find(x => x.id === p.design);
   if (!d) return null;
   if (d.design) { const g = (d.design.fronts[0] as Record<string, any>)?.groundFront; return g ? {g, where: 'design'} : null; }
@@ -109,12 +109,15 @@ export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (G
     }
     // One finish: the run's majority ground colour.
     const gs = run.map(i => ({i, ...groundOf(fd, i)!}));
-    const count = new Map<string, number>();
-    for (const x of gs) if (typeof x.g.colour === 'string') count.set(x.g.colour, (count.get(x.g.colour) ?? 0) + 1);
+    const count = new Map<string, number>(), kindOf = new Map<string, Set<string>>();
+    for (const x of gs) if (typeof x.g.colour === 'string') { count.set(x.g.colour, (count.get(x.g.colour) ?? 0) + 1); kindOf.set(x.g.colour, (kindOf.get(x.g.colour) ?? new Set()).add(x.g.kind)); }
     const colour = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
     const recoloured: string[] = [];
     if (colour && count.get(colour)! * 2 > gs.length) for (const x of gs) {
       if (x.g.colour === colour) continue;
+      // Round D 5 (honthorst-42-50): a shopfront's finish is no house ground's: a plain or walled ground never takes the
+      // colour of a pui or arcade it shares a run with (a white plinth the photo lacks).
+      if ([...kindOf.get(colour)!].every(k => SHOPFRONT_KINDS.has(k)) && !SHOPFRONT_KINDS.has(x.g.kind)) { notes.push(`${short(x.i)} keeps its ground colour (a ${x.g.kind ?? 'house'} ground does not take a shopfront's finish)`); continue; }
       if (x.where === 'variant' && fd.plots.some((q, j) => !run.includes(j) && q.design === fd.plots[x.i].design && groundOf(fd, j)?.g === x.g)) { notes.push(`${short(x.i)} keeps its ground colour (its type's ground variant is drawn outside the run)`); continue; }
       x.g.colour = colour; recoloured.push(short(x.i));
     }
@@ -126,5 +129,43 @@ export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (G
     }
     out.push({pands, topM: top, source: measured ? 'strip' : 'drawn', moved, ...(recoloured.length ? {colour} : {}), receipt});
   }
+  return out;
+}
+
+/** Ground front kinds that draw a shopfront (a glazed pui or an arcade), against a house ground (`wall`). */
+export const SHOPFRONT_KINDS: ReadonlySet<string> = new Set(['pui', 'arcade']);
+
+/** Whether plot `i` draws a shopfront ground. */
+export function drawsShopfront(fd: FaceDesigns, i: number): boolean {
+  const g = groundOf(fd, i);
+  return !!g && SHOPFRONT_KINDS.has(g.g.kind);
+}
+
+/**
+ * Round D 5 (honthorst-42-50: Round C drew a white shopfront plinth under three plots whose photo shows house doors and
+ * brick ground windows): no settle introduces a shopfront ground. After the settles, a plot that draws a shopfront it did
+ * not draw before (`before`, a copy taken first) takes its ground back, unless the front read says shop (`saysShop`:
+ * ground `shop-window` or groundRun `shop-run`; undefined, no read, is no). The ground goes back where it was written: an
+ * own design's front 0, the plot's placement ground, or the type (whose ground variants are restored whole). Pure:
+ * mutates `fd`, returns receipts; byte-identical where no settle made a shopfront.
+ */
+export function guardShopfronts(before: FaceDesigns, fd: FaceDesigns, saysShop: (pandId: string) => boolean | undefined = () => undefined): string[] {
+  const out: string[] = [];
+  fd.plots.forEach((p, i) => {
+    const j = before.plots.findIndex(x => x.pandId === p.pandId);
+    if (j < 0 || !drawsShopfront(fd, i) || drawsShopfront(before, j) || saysShop(p.pandId) === true) return;
+    const d = fd.designs.find(x => x.id === p.design), b = before.designs.find(x => x.id === before.plots[j].design);
+    if (!d || !b || d.id !== b.id) return;
+    const was = groundOf(before, j)?.g;
+    if (d.design && b.design) {
+      const f = d.design.fronts[0] as Record<string, any>, bf = b.design.fronts[0] as Record<string, any>;
+      if (bf.groundFront === undefined) delete f.groundFront; else f.groundFront = JSON.parse(JSON.stringify(bf.groundFront));
+    } else if (d.type && b.type) {
+      p.placement = before.plots[j].placement === undefined ? undefined : JSON.parse(JSON.stringify(before.plots[j].placement));
+      if (p.placement === undefined) delete p.placement;
+      if (drawsShopfront(fd, i)) d.type.grounds = JSON.parse(JSON.stringify(b.type.grounds ?? {}));
+    } else return;
+    out.push(`lean shopfront guard (groundRun.ts): plot ${p.pandId.slice(-6)} came out of the settles with a shopfront ground the front read does not show; its ground is back to ${was ? `a ${was.kind} ground` : 'the plain house ground'}`);
+  });
   return out;
 }

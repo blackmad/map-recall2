@@ -1,7 +1,8 @@
 /**
  * Round A: settle and render only (no author, no model calls). Loads a face's staged intent and the facade-compare of
  * its render, runs the code settles that read the strip (glass, frame colour, arch ring tone, ground run, crown halves), writes the
- * settled intent to <out>/intent.json; render it with preview-intent.ts.
+ * settled intent to <out>/intent.json; render it with preview-intent.ts. Round D: with `--anchor` the strip settles go onto an
+ * accepted round's intent with no re-author (`--from` and `--anchor` both that round's dir).
  *
  *   node --import tsx scripts/block-face/lean/resettle.ts --face=<id> --from=<dir with intent.json + report.json + review/> --out=<dir> [--anchor=<dir>]
  */
@@ -11,7 +12,7 @@ import {designsFromIntent, expandToIntent} from '../../../src/canalRecall/blockF
 import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
 import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
-import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {guardShopfronts, settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
 import {crownTopReader} from './crownTops.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {settleCorniceShadows} from '../../../src/canalRecall/blockFace/lean/white.ts';
@@ -59,8 +60,10 @@ export async function resettle(face: string, from: string, anchor?: string): Pro
   const fc = JSON.parse(fs.readFileSync(path.join(from, 'review', 'facade-compare.json'), 'utf8'));
   const intent = JSON.parse(fs.readFileSync(path.join(from, 'intent.json'), 'utf8')) as BlockFaceIntent;
   const windows = frontReadings(raw, {spans: strip.spans, ppm: strip.pixelsPerMetre, heightM: raw.height / strip.pixelsPerMetre, fc, intent, designOf: designOfIntent(intent)});
-  const fd = designsFromIntent(intent), receipts: string[] = [];
+  const fd = designsFromIntent(intent), receipts: string[] = [], before = designsFromIntent(JSON.parse(JSON.stringify(intent)));
   for (const h of RESETTLE_HOOKS) { try { receipts.push(...await h({face, from, anchor, raw, strip, fc, intent, fd, windows})); } catch (e) { receipts.push(`hook failed: ${(e as Error).message.slice(0, 160)}`); } }
+  // Round D 5: no settle introduces a shopfront ground (no front read here: never).
+  receipts.push(...guardShopfronts(before, fd));
   return {intent: expandToIntent(fd), receipts};
 }
 

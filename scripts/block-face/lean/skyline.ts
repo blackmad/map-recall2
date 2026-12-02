@@ -11,6 +11,8 @@ import path from 'node:path';
 import {readRaw, type Raw} from './windowSize.ts';
 import {restoreAnchorCrowns, settleGableApex, settleStripDormers, type CrownSettled, type PlotSkylines, type Skyline} from '../../../src/canalRecall/blockFace/lean/crownAnchor.ts';
 import {designsFromIntent, type FaceDesigns} from '../../../src/canalRecall/blockFace/lean/designs.ts';
+import {settleRidgeCap, type RidgeSkylines} from '../../../src/canalRecall/blockFace/lean/ridgeCap.ts';
+import {settleGableCount} from '../../../src/canalRecall/blockFace/lean/gableCount.ts';
 
 export const SKYLINE = {skyLuma: 212, skySpread: 40, renderSky: [159, 184, 207] as const, renderTol: 8, runM: 0.3, solid: 0.8, bandM: 0.06, stepM: 0.1} as const;
 
@@ -58,6 +60,27 @@ export function bandEdges(raw: Raw, px: [number, number], ppm: number, eavesM: n
   return out;
 }
 
+/**
+ * Round D (hooch-8-22): per skyline column, the share of pixels over the same cornice band that are not blown white sky
+ * (luma under `blownLuma` or saturated). A white dormer against a blown sky is no bump on the skyline and has few hard
+ * edges, but its off-white body, frame, panes and shadow fill the band (0.15-0.35 on hooch's dormer spans against
+ * 0.0-0.1 of open sky beside them).
+ */
+export function bandFill(raw: Raw, px: [number, number], ppm: number, eavesM: number, blownLuma = 235, c = SKYLINE): number[] {
+  const H = raw.height / ppm, y0 = Math.max(0, Math.round((H - eavesM - 2.2) * ppm)), y1 = Math.min(raw.height - 1, Math.round((H - eavesM - 0.4) * ppm));
+  const out: number[] = [], step = c.stepM * ppm;
+  for (let x = px[0] + step / 2; x < px[1]; x += step) {
+    let n = 0, f = 0;
+    for (let xx = Math.round(x - step / 2); xx < Math.round(x + step / 2) && xx < raw.width; xx++) for (let y = y0; y < y1; y++) {
+      const o = (y * raw.width + xx) * 3, r = raw.rgb[o], g = raw.rgb[o + 1], b = raw.rgb[o + 2];
+      n++;
+      if (0.2126 * r + 0.7152 * g + 0.0722 * b < blownLuma || Math.max(r, g, b) - Math.min(r, g, b) >= c.skySpread) f++;
+    }
+    out.push(n ? +(f / n).toFixed(3) : 0);
+  }
+  return out;
+}
+
 /** Every plot's skyline on one image. */
 export function skylines(raw: Raw, plots: {pandId: string; px: [number, number]}[], ppm: number, kind: 'strip' | 'render'): Map<string, Skyline> {
   return new Map(plots.map(p => [p.pandId, skyline(raw, p.px, ppm, kind)]));
@@ -70,23 +93,27 @@ export interface CrownAnchorDir { dir: string }
  * The three roofline settles (crownAnchor.ts) on a compiled round: skylines of the strip, the round's render and the
  * anchor's render; anchor restore first, then the apex, then dormers. `roofSeen` from the front read (undefined: no read).
  */
-export async function crownSettlesFromRound(strip: Raw, a: {plots: {pandId: string; px: [number, number]; roofMaxM?: number | null}[]; ppm: number; fd: FaceDesigns; runDir: string; anchor?: string; roofSeen: (pandId: string) => boolean | undefined; only?: ('anchor' | 'apex' | 'dormers')[]}): Promise<CrownSettled[]> {
+export async function crownSettlesFromRound(strip: Raw, a: {plots: {pandId: string; px: [number, number]; roofMaxM?: number | null}[]; ppm: number; fd: FaceDesigns; runDir: string; anchor?: string; roofSeen: (pandId: string) => boolean | undefined; only?: ('anchor' | 'count' | 'apex' | 'ridge' | 'dormers')[]}): Promise<CrownSettled[]> {
   const report = JSON.parse(fs.readFileSync(path.join(a.runDir, 'report.json'), 'utf8'));
   const model = await readRaw(path.join(a.runDir, 'review', 'model-ortho.png'));
   const anchorPng = a.anchor ? path.join(a.anchor, 'review', 'model-ortho.png') : undefined;
   const anchorRaw = anchorPng && fs.existsSync(anchorPng) && fs.existsSync(path.join(a.anchor!, 'intent.json')) ? await readRaw(anchorPng) : undefined;
   const anchorFd = anchorRaw ? designsFromIntent(JSON.parse(fs.readFileSync(path.join(a.anchor!, 'intent.json'), 'utf8'))) : undefined;
-  const sky: PlotSkylines[] = a.plots.flatMap(p => {
-    const e = (report.perPand ?? []).find((x: any) => x.pand === p.pandId)?.eavesM;
+  const sky: RidgeSkylines[] = a.plots.flatMap(p => {
+    const pp = (report.perPand ?? []).find((x: any) => x.pand === p.pandId), e = pp?.eavesM, top = (pp?.storeyHeightsM as number[] | undefined)?.at(-1);
     if (typeof e !== 'number' || anchorRaw && anchorRaw.width !== strip.width) return [];
-    return [{pandId: p.pandId, eavesM: e, roofMaxM: p.roofMaxM ?? null, stripTopM: strip.height / a.ppm, strip: {...skyline(strip, p.px, a.ppm, 'strip'), edges: bandEdges(strip, p.px, a.ppm, e)}, drawn: skyline(model, p.px, a.ppm, 'render'), ...(anchorRaw ? {anchor: skyline(anchorRaw, p.px, a.ppm, 'render')} : {})}];
+    return [{pandId: p.pandId, eavesM: e, roofMaxM: p.roofMaxM ?? null, stripTopM: strip.height / a.ppm, strip: {...skyline(strip, p.px, a.ppm, 'strip'), edges: bandEdges(strip, p.px, a.ppm, e), fill: bandFill(strip, p.px, a.ppm, e)}, drawn: skyline(model, p.px, a.ppm, 'render'), ...(anchorRaw ? {anchor: skyline(anchorRaw, p.px, a.ppm, 'render')} : {}), ...(typeof top === 'number' ? {topStoreyM: top} : {})}];
   });
-  const on = (k: 'anchor' | 'apex' | 'dormers') => !a.only || a.only.includes(k);
+  const on = (k: 'anchor' | 'count' | 'apex' | 'ridge' | 'dormers') => !a.only || a.only.includes(k);
   const out: CrownSettled[] = [];
   if (anchorFd && on('anchor')) out.push(...restoreAnchorCrowns(a.fd, anchorFd, sky));
-  // A restored crown's skyline is the anchor's, not the round's: its apex is not read again on this render.
+  // Round D 2 (gableCount.ts): twin gables the draw made one, split back from the strip's peaks.
+  if (on('count')) out.push(...settleGableCount(a.fd, sky).map(x => ({...x, settle: 'count' as const})));
+  // A restored or re-counted crown's skyline is not this render's: its apex is not read again on it.
   const restored = new Set(out.filter(x => x.drawn).flatMap(x => x.pands));
   if (on('apex')) out.push(...settleGableApex(a.fd, sky.filter(s => !restored.has(s.pandId))));
+  // Round D 1 (ridgeCap.ts): the roof under a measured gable stays under the strip's shoulders.
+  if (on('ridge')) out.push(...settleRidgeCap(a.fd, sky).map(x => ({pands: x.pands, receipt: x.receipt, drawn: x.drawn, settle: 'ridge' as const})));
   if (on('dormers')) out.push(...settleStripDormers(a.fd, sky.filter(s => !restored.has(s.pandId)), {roofSeen: a.roofSeen, anchor: anchorFd}));
   return out;
 }
