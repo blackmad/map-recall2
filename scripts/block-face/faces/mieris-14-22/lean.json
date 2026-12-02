@@ -958,6 +958,553 @@
     "dormers read about 0.3 m taller than the strip's white dormers",
     "no. 22 and no. 14 left axes: a pale glazed roof structure to about +1.0 m"
    ]
+  },
+  "rooflineE2": {
+   "when": "2026-12-02",
+   "code": "798791c49e",
+   "status": "lane result, not staged",
+   "mode": "Round A intent, roofline read (claude -p sonnet: inventory + crest close-ups) mapped by rooflineRead.ts, roofline claim, compiled, then anchored settle (resettle.ts --from=--anchor=: tower line, series window cell, strip settles); no author, no hand edits",
+   "from": "artifacts/face-r4/roundA/mieris-14-22 (face-r4-20261202 worktree)",
+   "read": {
+    "elements": [
+     {
+      "kind": "dormer",
+      "x0M": 1,
+      "x1M": 2.2,
+      "topM": 15.5,
+      "shoulderM": 15.5,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 0,
+      "windowWM": 0,
+      "windowHM": 0,
+      "windowSillM": 0,
+      "evidence": "small pale box on roof behind cornice"
+     },
+     {
+      "kind": "raised-block",
+      "x0M": 3.3,
+      "x1M": 8.5,
+      "topM": 16.7,
+      "shoulderM": 16.7,
+      "body": "brick",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 2,
+      "windowWM": 1.1,
+      "windowHM": 1.8,
+      "windowSillM": 14,
+      "evidence": "plumb brick block, flat top, two windows"
+     },
+     {
+      "kind": "mansard",
+      "x0M": 8.5,
+      "x1M": 15.6,
+      "topM": 15.3,
+      "shoulderM": 15.3,
+      "body": "slate",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 0,
+      "windowWM": 0,
+      "windowHM": 0,
+      "windowSillM": 0,
+      "evidence": "dark roof face behind cornice, plots 2-3"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 9.7,
+      "x1M": 10.8,
+      "topM": 15.6,
+      "shoulderM": 15.6,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 1,
+      "windowSillM": 14.5,
+      "evidence": "white dormer in dark roof face"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 13.4,
+      "x1M": 14.6,
+      "topM": 15.5,
+      "shoulderM": 15.5,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 0.9,
+      "windowSillM": 14.5,
+      "evidence": "white dormer on roof"
+     },
+     {
+      "kind": "gable",
+      "x0M": 15.8,
+      "x1M": 18.2,
+      "topM": 17.7,
+      "shoulderM": 16.6,
+      "body": "brick",
+      "outline": "plumb",
+      "shoulders": "plain",
+      "steps": 4,
+      "crest": "point",
+      "pinnacles": true,
+      "crestColour": "dark-brick",
+      "finial": true,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.1,
+      "windowHM": 1.9,
+      "windowSillM": 14,
+      "evidence": "brick block with stepped sloping crest",
+      "spike": false
+     },
+     {
+      "kind": "gable",
+      "x0M": 18.2,
+      "x1M": 20.9,
+      "topM": 17.7,
+      "shoulderM": 16.7,
+      "body": "brick",
+      "outline": "plumb",
+      "shoulders": "plain",
+      "steps": 4,
+      "crest": "point",
+      "pinnacles": true,
+      "crestColour": "dark-brick",
+      "finial": true,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.1,
+      "windowHM": 1.9,
+      "windowSillM": 14,
+      "evidence": "brick block with stepped sloping crest",
+      "spike": false
+     },
+     {
+      "kind": "mansard",
+      "x0M": 20.9,
+      "x1M": 28,
+      "topM": 15.3,
+      "shoulderM": 15.3,
+      "body": "slate",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 0,
+      "windowWM": 0,
+      "windowHM": 0,
+      "windowSillM": 0,
+      "evidence": "dark roof face behind cornice, plots 4-5"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 22.2,
+      "x1M": 23.3,
+      "topM": 15.5,
+      "shoulderM": 15.5,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 1,
+      "windowSillM": 14.5,
+      "evidence": "white dormer in dark roof face"
+     },
+     {
+      "kind": "dormer",
+      "x0M": 26,
+      "x1M": 27.1,
+      "topM": 15.5,
+      "shoulderM": 15.5,
+      "body": "timber",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 0.9,
+      "windowHM": 1,
+      "windowSillM": 14.5,
+      "evidence": "white dormer, partly behind branches"
+     },
+     {
+      "kind": "raised-block",
+      "x0M": 28,
+      "x1M": 31,
+      "topM": 16.9,
+      "shoulderM": 16.9,
+      "body": "brick",
+      "outline": "box",
+      "shoulders": "none",
+      "steps": 0,
+      "crest": "flat",
+      "pinnacles": false,
+      "crestColour": "none",
+      "finial": false,
+      "belowCornice": false,
+      "windows": 1,
+      "windowWM": 1.1,
+      "windowHM": 1.8,
+      "windowSillM": 14,
+      "evidence": "plumb brick block, flat top, window"
+     }
+    ],
+    "note": "Estimated positions. Tree branches cover plot 5 and the right edge, so edges there are uncertain. The left of plot 1 (x 0–3.3) is a pale, nearly blown-out roof area, so only the small dormer is listed there. The block on plots 1–2 is cut by the party wall at x 6.0 and is listed as one element.",
+    "roof": {
+     "kind": "mansard",
+     "cover": "slate"
+    }
+   },
+   "crest": [
+    {
+     "image": 1,
+     "x0M": 15.75,
+     "x1M": 18.2,
+     "steps": 4,
+     "shoulderPiece": "plain",
+     "apexPiece": "finial",
+     "tipsOnTreads": true,
+     "pieceColour": "dark-brick",
+     "evidence": "stepped rakes, pale tips, dark top ornament"
+    },
+    {
+     "image": 1,
+     "x0M": 18.2,
+     "x1M": 20.95,
+     "steps": 4,
+     "shoulderPiece": "plain",
+     "apexPiece": "finial",
+     "tipsOnTreads": true,
+     "pieceColour": "dark-brick",
+     "evidence": "stepped rakes, pale tips, dark crest top"
+    }
+   ],
+   "crestMerged": [
+    "gable x 15.8-18.2: steps 2 -> 4, shoulders plain -> plain, finial false -> true, tips false -> true, colour brick -> dark-brick (stepped rakes, pale tips, dark top ornament)",
+    "gable x 18.2-20.9: steps 2 -> 4, shoulders plain -> plain, finial false -> true, tips false -> true, colour brick -> dark-brick (stepped rakes, pale tips, dark crest top)"
+   ],
+   "outlines": [],
+   "edits": [
+    {
+     "pand": "0363100012109324",
+     "at": "houses[109324].design",
+     "value": "own design from type mieris-14-22-d1",
+     "why": "a raised-block at raised-block x 3.3-8.5 m, top 16.7 m"
+    },
+    {
+     "pand": "0363100012109324",
+     "at": "houses[109324].design.fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 2,
+       "to": 2
+      },
+      "cap": "flat",
+      "rise": 0.74,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.55
+     },
+     "why": "raised-block x 3.3-8.5 m, top 16.7 m: axes 2-2 (plumb brick block, flat top, two windows)"
+    },
+    {
+     "pand": "0363100012142608",
+     "at": "houses[142608].design",
+     "value": "own design from type mieris-14-22-d1",
+     "why": "a raised-block at raised-block x 3.3-8.5 m, top 16.7 m"
+    },
+    {
+     "pand": "0363100012142608",
+     "at": "houses[142608].design.fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 0,
+       "to": 0
+      },
+      "cap": "flat",
+      "rise": 0.74,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.55
+     },
+     "why": "raised-block x 3.3-8.5 m, top 16.7 m: axes 0-0 (plumb brick block, flat top, two windows)"
+    },
+    {
+     "pand": "0363100012092773",
+     "at": "houses[092773].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.3,
+       "rise": 1.1,
+       "steps": 4
+      },
+      "crownEdge": "none",
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0.59,
+       "to": 1
+      },
+      "gableOrnament": {
+       "stepPinnacles": true,
+       "finial": "crab",
+       "crestFill": "shade"
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.9,
+       "sill": 0
+      }
+     },
+     "why": "gable x 15.8-18.2 m, top 17.7 m: shouldered: plumb 2.3 m, crest 1.1 m, 4 treads a side, a plain brick block (no coping edge, simple cornice), a tip on every tread, a finial, crest pieces in the darker brick, 1 window(s) 1.1 x 1.9 m (brick block with stepped sloping crest)"
+    },
+    {
+     "pand": "0363100012132153",
+     "at": "houses[132153].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.4,
+       "rise": 1,
+       "steps": 4
+      },
+      "crownEdge": "none",
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0,
+       "to": 0.42
+      },
+      "gableOrnament": {
+       "stepPinnacles": true,
+       "finial": "crab",
+       "crestFill": "shade"
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.9,
+       "sill": 0
+      }
+     },
+     "why": "gable x 18.2-20.9 m, top 17.7 m: shouldered: plumb 2.4 m, crest 1 m, 4 treads a side, a plain brick block (no coping edge, simple cornice), a tip on every tread, a finial, crest pieces in the darker brick, 1 window(s) 1.1 x 1.9 m (brick block with stepped sloping crest)"
+    },
+    {
+     "pand": "0363100012136626",
+     "at": "houses[136626].design",
+     "value": "own design from type mieris-14-22-d1",
+     "why": "a raised-block at raised-block x 28.1-31.0 m, top 16.9 m"
+    },
+    {
+     "pand": "0363100012136626",
+     "at": "houses[136626].design.fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 2,
+       "to": 2
+      },
+      "cap": "flat",
+      "rise": 0.8,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.55
+     },
+     "why": "raised-block x 28.1-31.0 m, top 16.9 m: axes 2-2 (plumb brick block, flat top, window)"
+    }
+   ],
+   "claims": [
+    {
+     "element": 0,
+     "plots": [
+      "0363100012109324"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 109324"
+    },
+    {
+     "element": 1,
+     "plots": [
+      "0363100012109324",
+      "0363100012142608"
+     ],
+     "how": "written",
+     "receipt": "raised-block: 109324 tower 2-2; 142608 tower 0-0"
+    },
+    {
+     "element": 2,
+     "plots": [
+      "0363100012142608",
+      "0363100012092773"
+     ],
+     "how": "stated",
+     "receipt": "mansard: 142608 stated (roof rise 0.82); 092773 stated (roof rise 0.82)"
+    },
+    {
+     "element": 3,
+     "plots": [
+      "0363100012142608"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 142608"
+    },
+    {
+     "element": 4,
+     "plots": [
+      "0363100012092773"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 092773"
+    },
+    {
+     "element": 5,
+     "plots": [
+      "0363100012092773"
+     ],
+     "how": "written",
+     "receipt": "gable: 092773 shouldered"
+    },
+    {
+     "element": 6,
+     "plots": [
+      "0363100012132153"
+     ],
+     "how": "written",
+     "receipt": "gable: 132153 shouldered"
+    },
+    {
+     "element": 7,
+     "plots": [
+      "0363100012132153",
+      "0363100012136626"
+     ],
+     "how": "stated",
+     "receipt": "mansard: 132153 stated (roof rise 0.82); 136626 stated (roof rise 0.82)"
+    },
+    {
+     "element": 8,
+     "plots": [
+      "0363100012132153"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 132153"
+    },
+    {
+     "element": 9,
+     "plots": [
+      "0363100012136626"
+     ],
+     "how": "stated",
+     "receipt": "dormer: stated on 136626"
+    },
+    {
+     "element": 10,
+     "plots": [
+      "0363100012136626"
+     ],
+     "how": "written",
+     "receipt": "raised-block: 136626 tower 2-2"
+    }
+   ],
+   "schemaLimits": [
+    {
+     "component": "tower edge off the axis grid",
+     "what": "raised-block x 3.3-8.5 m, top 16.7 m on 109324: its edge stands 0.7 m inside an axis; the tower covers axes 2-2 (bayWidths would move the windows)"
+    },
+    {
+     "component": "tower edge off the axis grid",
+     "what": "raised-block x 3.3-8.5 m, top 16.7 m on 142608: its edge stands 0.37 m inside an axis; the tower covers axes 0-0 (bayWidths would move the windows)"
+    },
+    {
+     "component": "tower edge off the axis grid",
+     "what": "raised-block x 28.1-31.0 m, top 16.9 m on 136626: its edge stands 0.82 m inside an axis; the tower covers axes 2-2 (bayWidths would move the windows)"
+    }
+   ],
+   "unclaimedBumps": [],
+   "held": [],
+   "settles": [
+    "lean tower line (towerLine.ts): towers 109324 | 142608 meet on their party wall, strip tops 16.7 | 16.7 m: one raised block at the wall's 16.7 m",
+    "lean tower line (towerLine.ts): 136626 tower rise 0.8 -> 0.86 storeys (top 17.1 m over the 14.3 m eaves, upper storey 3.26 m)",
+    "lean series window cell (seriesWindow.ts): 5 plots of one series (109324, 142608, 092773, 132153, 136626), 4 read; the strip's upper windows 0.69 of the storey, head 0.74 (series median of the plot medians; left out 142608 0.57) against 0.57 drawn"
+   ],
+   "calls": [
+    {
+     "stage": "roofline-read",
+     "usage": {
+      "input": 2,
+      "cacheCreation": 2628,
+      "cacheRead": 2638,
+      "output": 3462,
+      "total": 8730
+     },
+     "cached": true
+    },
+    {
+     "stage": "roofline-crest",
+     "usage": {
+      "input": 2,
+      "cacheCreation": 2950,
+      "cacheRead": 0,
+      "output": 586,
+      "total": 3538
+     },
+     "cached": true
+    }
+   ],
+   "tokens": 12268,
+   "sheet": "artifacts/face-e2/mieris-14-22/mieris-14-22-e2.png (face-e2-20261202 worktree; pano-view.ts --sheet, before = Round A)",
+   "verdict": "better on every plot against the photo: the raised brick blocks over nos. 20/22 and the right plot (Round A had none), the twin stepped gables over nos. 18-16 with tip pieces and a crab (Round A: two plain neck dormers), taller upper windows (series cell 0.57 -> 0.69 of the storey, head 0.74, as the strip reads). Not drawn: tip colour (photo pale stone, kit draws them in brick), tower edges off the axis grid (3 limits)."
   }
  },
  "designs": [
@@ -1020,7 +1567,8 @@
   "author": 27772,
   "author-repair": 21971,
   "author-reconcile": 21868,
-  "revise-p2": 23714
+  "revise-p2": 23714,
+  "roofline-read": 12268
  },
  "status": "staged",
  "why": "self-check and judge pass (unread on exposure: opening-rows/d1, colour); manifest entry staged, not installed",
