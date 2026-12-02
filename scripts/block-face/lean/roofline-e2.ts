@@ -21,6 +21,7 @@ import {rooflineClaim, rooflineRead, rooflineRead1, stripSkylines, type Roofline
 import {ROOFLINE_CLAIM, skylineBumps} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
 import {SKYLINE, stripCameras} from './skyline.ts';
 import {resettle} from './resettle.ts';
+import {settleCrownOutlines} from '../../../src/canalRecall/blockFace/lean/crownTrace.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const face = arg('face')!, from = arg('from')!, out = path.resolve(arg('out') ?? path.join('artifacts/face-e2', face));
@@ -39,8 +40,11 @@ const report = JSON.parse(fs.readFileSync(path.join(base, 'report.json'), 'utf8'
 const eaves = new Map<string, number>((report.perPand as {pand: string; eavesM: number}[]).map(p => [p.pand, p.eavesM]));
 // 2. The read.
 const reuse = arg('read');
+// `--trace-only`: no read and no map (an approved intent as it stands), the crown trace and the settles only.
+const traceOnly = process.argv.includes('--trace-only');
 let r: RooflineReadResult;
-if (reuse) {
+if (traceOnly) r = {read: {elements: [], roof: {cover: 'none'}} as any, usage: {input: 0, cacheCreation: 0, cacheRead: 0, output: 0, total: 0}, cached: true, images: [], calls: [], crest: [], merged: []} as any;
+else if (reuse) {
   // An earlier run's read (its crest merged as that run merged it): the map and the measures only, no model call.
   const old = JSON.parse(fs.readFileSync(reuse, 'utf8'));
   const read = old.crest?.length ? mergeCrests(old.read, old.crest).read : old.read;
@@ -68,13 +72,18 @@ for (const o of outlines) console.log(`  outline ${o}`);
 const intent = JSON.parse(fs.readFileSync(path.join(from, 'intent.json'), 'utf8')) as BlockFaceIntent;
 const cams = stripCameras(strip);
 const plots: RooflinePlot[] = strip.spans.map((sp: {pandId: string; px: [number, number]}) => ({pandId: sp.pandId, px: sp.px, eavesM: eaves.get(sp.pandId) ?? 0, ...(cams.get(sp.pandId) ? {camera: cams.get(sp.pandId)} : {})}));
-const mapped = mapRoofline(intent, houseIntents(intent) as any[], plots, ppm, read);
+const mapped = traceOnly ? {edits: [], claims: [], limits: []} : mapRoofline(intent, houseIntents(intent) as any[], plots, ppm, read);
+// Round E 3 (crownTrace.ts, Fable's gable consult): each single-span gable drawn as the strip's own outline, with a
+// coping; the cornice stops at it where the strip is brick under the eaves line. `--no-trace` keeps the enums.
+const lum = (xM: number, yM: number) => { const x = Math.round(xM * ppm), y = Math.round(raw.height - yM * ppm); if (x < 0 || y < 0 || x >= raw.width || y >= raw.height) return null; const o = (y * raw.width + x) * 3; return 0.299 * raw.rgb[o] + 0.587 * raw.rgb[o + 1] + 0.114 * raw.rgb[o + 2]; };
+const traced = process.argv.includes('--no-trace') ? [] : settleCrownOutlines(intent, houseIntents(intent) as any[], plots, ppm, cols, lum);
+for (const t of traced) console.log(`  ${t}`);
 const claim = rooflineClaim(raw, strip, eaves, read);
 const held = claim.unclaimed.map(b => `roofline claim: plot ${b.pandId.slice(-6)} bump x ${b.x0M}-${b.x1M} m, ${b.riseM} m over the eaves, claimed by no element`);
 const mdir = path.join(out, 'mapped');
 fs.mkdirSync(mdir, {recursive: true});
 fs.writeFileSync(path.join(out, 'mapped-intent.json'), JSON.stringify(intent, null, 1) + '\n');
-fs.writeFileSync(path.join(out, 'roofline.json'), JSON.stringify({face, round: reuse ? (JSON.parse(fs.readFileSync(reuse, 'utf8')).round ?? 'E 2 two calls') : process.argv.includes('--two-call') ? 'E 2 two calls' : 'E 3 one call', read: r.read, measured: read.elements, crest: r.crest, crestMerged: r.merged, snapped: snap.moved, outlines, mapped, bumps: claim.bumps, unclaimed: claim.unclaimed, abstainShare: claim.abstainShare, held, calls: r.calls, tokens: r.usage.total}, null, 1) + '\n');
+fs.writeFileSync(path.join(out, 'roofline.json'), JSON.stringify({face, round: traceOnly ? 'E 3 trace only' : reuse ? (JSON.parse(fs.readFileSync(reuse, 'utf8')).round ?? 'E 2 two calls') : process.argv.includes('--two-call') ? 'E 2 two calls' : 'E 3 one call', read: r.read, measured: read.elements, crest: r.crest, crestMerged: r.merged, snapped: snap.moved, outlines, mapped, traced, bumps: claim.bumps, unclaimed: claim.unclaimed, abstainShare: claim.abstainShare, held, calls: r.calls, tokens: r.usage.total}, null, 1) + '\n');
 console.log(`${face}: ${read.elements.length} elements, ${mapped.edits.length} edits, ${mapped.limits.length} limits, ${claim.bumps.length} bumps (${claim.unclaimed.length} unclaimed), tokens ${r.usage.total}`);
 for (const e of mapped.edits) console.log(`  edit ${e.at}: ${JSON.stringify(e.value).slice(0, 200)}`);
 for (const l of mapped.limits) console.log(`  limit ${l.component}: ${l.what.slice(0, 200)}`);

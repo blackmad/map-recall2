@@ -177,7 +177,8 @@ export function shoulderedProfile(width: number, eaves: number, s: NonNullable<F
  * wide: the eaves corners, then the points; repeated points dropped.
  */
 export function tracedProfile(points: readonly (readonly [number, number])[], width: number, eaves: number): CanalhousePoint[] {
-  const all: CanalhousePoint[] = [[0, eaves], ...points.map(([u, r]) => [round(u * width, 4), round(eaves + r, 4)] as CanalhousePoint), [round(width, 4), eaves]];
+  // The ends stand exactly on the span's edges (a partial crown is shifted onto the front: no rounding gap at its end).
+  const all: CanalhousePoint[] = [[0, eaves], ...points.map(([u, r]) => [u === 0 ? 0 : u === 1 ? width : round(u * width, 4), round(eaves + r, 4)] as CanalhousePoint), [width, eaves]];
   return all.filter((p, i) => i === 0 || Math.abs(p[0] - all[i - 1][0]) > 1e-9 || Math.abs(p[1] - all[i - 1][1]) > 1e-9);
 }
 

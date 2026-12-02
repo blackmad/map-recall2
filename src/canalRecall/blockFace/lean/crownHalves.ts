@@ -33,7 +33,8 @@ function crownOf(fd: FaceDesigns, i: number, side: 'left' | 'right'): {c: Crown;
   if (!d) return null;
   if (d.design) {
     const fronts = d.design.fronts as Crown[], f = side === 'left' ? fronts[0] : fronts[fronts.length - 1];
-    if (!f) return null;
+    // A traced outline (crownOutline, Round E 3) is the strip's own shape: no half crown over it.
+    if (!f || f.crownOutline) return null;
     return {c: f, set: (half, rise) => {
       if (fd.plots.filter(q => q.design === d.id).length > 1) return `${p.pandId.slice(-6)}: its design is drawn on other plots`;
       f.crownHalf = half; f.crownRise = rise; f.crownAt = half === 'left' ? {...f.crownAt, to: 1} : {...f.crownAt, from: 0};
@@ -42,7 +43,7 @@ function crownOf(fd: FaceDesigns, i: number, side: 'left' | 'right'): {c: Crown;
   }
   const t = d.type, pl = (p.placement ?? {}) as Crown, name = pl.crown ?? Object.keys(t?.crowns ?? {})[0];
   const c = name ? (t?.crowns as Record<string, Crown> | undefined)?.[name] : undefined;
-  if (!t || !c) return null;
+  if (!t || !c || c.crownOutline) return null;
   return {c, set: (half, rise) => {
     if (pl.mirror) return `${p.pandId.slice(-6)}: a mirrored type plot`;
     const crowns = t.crowns as Record<string, Crown>, nm = `${name}-half-${half}`;

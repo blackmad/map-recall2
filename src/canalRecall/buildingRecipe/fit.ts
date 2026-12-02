@@ -858,8 +858,10 @@ export function corniceRunsBeside(crowns: [number, number][], width: number): {l
   const cut = crowns.map(([a, b]) => [Math.max(0, Math.min(a, b)), Math.min(width, Math.max(a, b))] as [number, number]).sort((p, q) => p[0] - q[0]);
   const runs: {leftM: number; widthM: number}[] = [];
   let x = 0;
-  for (const [a, b] of cut) { if (a - x >= 0.05) runs.push({leftM: round(x, 4), widthM: round(a - x, 4)}); x = Math.max(x, b); }
-  if (width - x >= 0.05) runs.push({leftM: round(x, 4), widthM: Math.floor((width - x) * 1e4) / 1e4});
+  // Widths floored from the rounded left edge: a run never reaches past the next crown or the facade end.
+  const run = (l: number, r: number) => { const leftM = round(l, 4); runs.push({leftM, widthM: Math.floor((r - leftM) * 1e4) / 1e4}); };
+  for (const [a, b] of cut) { if (a - x >= 0.05) run(x, a); x = Math.max(x, b); }
+  if (width - x >= 0.05) run(x, width);
   return runs;
 }
 

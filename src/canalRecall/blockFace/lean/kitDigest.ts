@@ -144,7 +144,7 @@ export const SURFACED_FIELDS: readonly {path: string; type: string}[] = [
  * do not have; surface them when a face needs one.
  */
 export const NOT_FOR_AUTHORS: Readonly<Record<string, string>> = {
-  crownHalf: 'code-set (crownHalves.ts settles a gable over a party wall)', eavesHeight: 'code-set (the measured eaves, continuity)', leanDegrees: 'canal-belt fronts built op vlucht; no ring face leans',
+  crownHalf: 'code-set (crownHalves.ts settles a gable over a party wall)', crownOutline: 'code-set (crownTrace.ts traces the gable from the strip)', corniceStop: 'code-set (crownTrace.ts: brick under the eaves line at the crown)', eavesHeight: 'code-set (the measured eaves, continuity)', leanDegrees: 'canal-belt fronts built op vlucht; no ring face leans',
   repeat: 'whole-building modules, not a face plot', piers: 'margin piers; the settle cannot size them (windowSize.ts)', crownStepPointRise: 'glossary (STEPPED POINTED GABLE)', crownStepNeck: 'glossary (STEPPED POINTED GABLE)',
   storeyRibbons: '1930s ribbon windows (Rivierenbuurt); no ring face', extraDoorBays: 'Landlust slot blocks', doorRow: 'Landlust slot blocks', stoop: 'code-set (foot read, entrance.ts)',
   basementDoor: 'canal-belt souterrain door (entrance.ts sets it)', stoopRails: 'canal-belt stoops (entrance.ts)', atticWindowWidth: 'canal-belt neck window; atticLight says it on faces',
