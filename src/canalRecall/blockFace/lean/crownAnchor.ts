@@ -66,7 +66,7 @@ export const CROWN_ANCHOR = {
 /** Fields that are a crown's structure (its kind and apex); everything else is ornament the author may change. */
 export const CROWN_STRUCTURE = ['gable', 'crownAt', 'crownRise', 'crownHalf', 'crownGroups', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck',
   'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownCapRatio', 'crownCapWidth', 'crownCapCornice', 'crownBays',
-  'crownEdge', 'shouldered', 'tower', 'towers'] as const;
+  'crownEdge', 'shouldered', 'tower', 'towers', 'crownOutline'] as const;
 const DORMER_KIND = ['dormerStyle', 'dormerBody', 'dormerSize', 'dormerCap', 'dormerWindow', 'dormerLights', 'dormerHoist'] as const;
 
 type Obj = Record<string, any>;

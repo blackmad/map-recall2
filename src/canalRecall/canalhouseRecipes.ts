@@ -722,7 +722,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
           box(accent.leftM,accent.bottomM,accent.widthM,h*.12,d*.6,d*.35+.025,'trim',`cornice/console-foot-${accent.id}`);
         }else box(accent.leftM,accent.bottomM,accent.widthM,accent.heightM,accent.depthM,accent.depthM/2+.02,'trim',`cornice/accent-${accent.id}`);
       }
-      for(let i=0;i<c.brackets;i++)box(length*(i+.5)/c.brackets-c.heightM/4,c.bottomM-c.heightM,c.heightM/2,c.heightM,c.depthM*.8,c.depthM*.4,'trim','cornice/bracket');
+      // With explicit spans (a cornice that stops at a crown, `corniceStop`) a bracket stands only under a run of it.
+      for(let i=0;i<c.brackets;i++){const x=length*(i+.5)/c.brackets;if(c.spans&&!c.spans.some(s=>x-c.heightM/4>=s.leftM-EPS&&x+c.heightM/4<=s.leftM+s.widthM+EPS))continue;box(x-c.heightM/4,c.bottomM-c.heightM,c.heightM/2,c.heightM,c.depthM*.8,c.depthM*.4,'trim','cornice/bracket');}
     }
     if(crown){
       const c=crown,p=c.profile;

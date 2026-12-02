@@ -17,7 +17,7 @@ import {stairLightOpenings} from './stairLight.ts';
 import {frontLoggiaOpening, isLoggia} from './frontLoggia.ts';
 import {doorRevealOpenings} from './doorReveal.ts';
 import {bargeboardOrnaments} from './bargeboards.ts';
-import {neckShare, capRiseOf, crownProfile} from '../crownOutline.ts';
+import {neckShare, capRiseOf, crownProfile, copingBand, tracedTop} from '../crownOutline.ts';
 import {surveyRecipe} from '../../../scripts/canalhouse-recipes/survey-recipe.ts';
 import {unobservedHouse, type GableType} from '../facade/houseRecord.ts';
 import {measured, type Observation} from '../facade/evidence.ts';
@@ -853,6 +853,16 @@ export function fitGableLights(profile: CanalhousePoint[], lights: GableLight[],
 
 export {shoulderedProfile, halfCrown} from '../crownOutline.ts';
 
+/** `corniceStop`: the cornice's runs over a facade `width` m wide beside the crown spans (merged, runs under 5 cm dropped). */
+export function corniceRunsBeside(crowns: [number, number][], width: number): {leftM: number; widthM: number}[] {
+  const cut = crowns.map(([a, b]) => [Math.max(0, Math.min(a, b)), Math.min(width, Math.max(a, b))] as [number, number]).sort((p, q) => p[0] - q[0]);
+  const runs: {leftM: number; widthM: number}[] = [];
+  let x = 0;
+  for (const [a, b] of cut) { if (a - x >= 0.05) runs.push({leftM: round(x, 4), widthM: round(a - x, 4)}); x = Math.max(x, b); }
+  if (width - x >= 0.05) runs.push({leftM: round(x, 4), widthM: Math.floor((width - x) * 1e4) / 1e4});
+  return runs;
+}
+
 export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts): {recipe: CanalHouseRecipe; anchorRD: [number, number]; report: FitReport; facts: BuildingFacts} {
   if (intent.pandId !== surveyFacts.pandId) throw Error('Intent and facts describe different Pand');
   // A generated (recipe) roof has no LoD2.2 artefacts to clean.
@@ -977,8 +987,12 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const crownSpan: [number, number] | null = front.crownAt ? [front.crownAt.from * mw, front.crownAt.to * mw]
       : front.crownBays ? [layout.bayEdges[front.crownBays.from], layout.bayEdges[front.crownBays.to + 1]] : null;
     const crownW = crownSpan ? crownSpan[1] - crownSpan[0] : mw;
+    // `corniceStop` (Round E 3): the cornice runs only beside the crown spans, in facade metres over every module.
+    const corniceRuns = front.corniceStop ? corniceRunsBeside(
+      (front.crownGroups ? front.crownGroups.map(c => [layout.bayEdges[c.from], layout.bayEdges[c.to + 1]] as [number, number]) : crownSpan ? [crownSpan] : [])
+        .flatMap(([a, b]) => Array.from({length: count}, (_, k) => { const x = place(k, a, b - a); return [mirrored ? width - x - (b - a) : x, (mirrored ? width - x - (b - a) : x) + b - a] as [number, number]; })), width) : null;
     const upperStoreyM = layout.storeyHeights.at(-1)!;
-    const crownTop = front.gable === 'shouldered' && front.shouldered ? eaves + front.shouldered.shoulder + front.shouldered.rise
+    const crownTop = front.crownOutline ? tracedTop(front.crownOutline.points, eaves) : front.gable === 'shouldered' && front.shouldered ? eaves + front.shouldered.shoulder + front.shouldered.rise
       : front.crownRise !== undefined ? eaves + front.crownRise * upperStoreyM
       : gabled ? Math.max(profileTop + 0.3, Math.min(facts.heights.ridgeM + 0.3, eaves + (front.crownHalf ? 2 : 1) * crownW * (front.gable === 'step' ? 1 : 0.9))) : eaves + (front.crownCap && front.crownCap !== 'flat' ? (front.crownCapRise === 'low' ? 0.55 : 1.1) : 0);
     const moduleOpenings = Array.from({length: count}, (_, k) => layout.openings.map(o => ({...o, id: count > 1 ? `${o.id}-m${k}` : o.id, leftM: place(k, o.leftM, o.widthM)}))).flat();
@@ -1106,7 +1120,8 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       lintelBands = courses;
     }
     if (corniceH > 0 && front.entablature) elevation.cornice = seen(entablatureCornice(front.entablature, eaves, width, front.cornice === 'heavy'));
-    else if (corniceH > 0) elevation.cornice = seen({bottomM: round(eaves - corniceH), heightM: corniceH, depthM: front.cornice === 'frieze' ? 0.25 : round(corniceH * 0.5), brackets: front.cornice === 'bracketed' ? Math.max(2, Math.round(width / 1.6)) : 0});
+    else if (corniceH > 0 && corniceRuns?.length === 0) warnings.push(`${front.id}: corniceStop: the crown covers the whole front; no cornice`);
+    else if (corniceH > 0) elevation.cornice = seen({bottomM: round(eaves - corniceH), heightM: corniceH, depthM: front.cornice === 'frieze' ? 0.25 : round(corniceH * 0.5), brackets: front.cornice === 'bracketed' ? Math.max(2, Math.round(width / 1.6)) : 0, ...(corniceRuns ? {spans: corniceRuns} : {})});
     // The parapet's thin coping, drawn as a shallow cornice slab on the wall top (cornice colour).
     else if (parapetM !== null && front.parapet!.coping) elevation.cornice = seen({bottomM: round(eaves - DE_BAARSJES.copingM), heightM: DE_BAARSJES.copingM, depthM: DE_BAARSJES.copingDepthM, brackets: 0});
     // Non-straight frontages need an explicit wall top (the library only reads
@@ -1126,7 +1141,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     // Several gables on one front (`crownGroups`): one crown per bay group, eaves line between them.
     const groupCrowns = front.crownGroups ? front.crownGroups.map(c => {
       const span: [number, number] = [layout.bayEdges[c.from], layout.bayEdges[c.to + 1]], w = span[1] - span[0];
-      const top = front.gable === 'shouldered' && front.shouldered ? eaves + front.shouldered.shoulder + front.shouldered.rise : front.crownRise !== undefined ? eaves + front.crownRise * upperStoreyM : gabled ? Math.max(profileTop + 0.3, Math.min(facts.heights.ridgeM + 0.3, eaves + w * (front.gable === 'step' ? 1 : 0.9))) : crownTop;
+      const top = front.crownOutline ? tracedTop(front.crownOutline.points, eaves) : front.gable === 'shouldered' && front.shouldered ? eaves + front.shouldered.shoulder + front.shouldered.rise : front.crownRise !== undefined ? eaves + front.crownRise * upperStoreyM : gabled ? Math.max(profileTop + 0.3, Math.min(facts.heights.ridgeM + 0.3, eaves + w * (front.gable === 'step' ? 1 : 0.9))) : crownTop;
       return {span, top, profile: crownProfile(front, w, eaves, top, true)?.map(([x, y]) => [x + span[0], y] as CanalhousePoint) ?? null};
     }) : null;
     if (groupCrowns) {
@@ -1177,6 +1192,15 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         for (const o of made.ornaments) pieces2.push({...o, profile: o.profile.map(([x, y]) => [clamp(round(mirrored ? width - place(m, x) : place(m, x), 4), 0, Math.floor(width * 1e4) / 1e4), y] as CanalhousePoint)});
       }
       if (pieces2.length) elevation.ornaments = seen([...(elevation.ornaments?.value ?? []), ...pieces2]);
+    }
+    // `crownOutline.coping` (Round E 3): a thin dark coping along the traced crown's raking edges.
+    if (front.crownOutline?.coping) {
+      const crowns = groupCrowns ? groupCrowns.filter(g => g.profile).map((g, i) => ({profile: g.profile!, tag: `c${i}-`}))
+        : rawProfile ? [{profile: crownSpan ? rawProfile.map(([x, y]) => [x + crownSpan[0], y] as CanalhousePoint) : rawProfile, tag: ''}] : [];
+      const made: CanalhouseOrnament[] = [];
+      for (let m = 0; m < count; m++) for (const c of crowns) copingBand(c.profile, front.crownOutline.coping, eaves).forEach((q, i) => made.push({id: `${pieces.length > 1 ? front.id + '-' : ''}${c.tag}${count > 1 ? `m${m}-` : ''}coping-${i}`, depthM: 0.04, fill: 'shade',
+        profile: q.map(([x, y]) => [clamp(round(mirrored ? width - place(m, x) : place(m, x), 4), 0, Math.floor(width * 1e4) / 1e4), y] as CanalhousePoint)}));
+      if (made.length) elevation.ornaments = seen([...(elevation.ornaments?.value ?? []), ...made]);
     }
     if (rosetteCut?.discs.length) {
       const made: CanalhouseOrnament[] = [];
@@ -1236,8 +1260,8 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       // A riser's two vertices can differ by an ulp once a crown on part of the front is offset (Van Breestraat 129,
       // Museumkwartier #159: 3.5980496799642876 vs 3.598049679964287 put the head before the foot and cut a V into a
       // step gable's top), so x within 1e-9 counts as equal, the stable sort keeps the outline's own order and the riser takes one x.
-      const plumb = front.gable === 'shouldered' || !!front.crownHalf;
-      elevation.crown = seen({profile: (plumb && mirrored ? [...profile].reverse() : profile).map(([x, y]) => [Math.min(width, Math.max(0, mirrored ? width - x : x)), Math.max(eaves, y)] as CanalhousePoint).sort((p, q) => Math.abs(p[0] - q[0]) < 1e-9 ? 0 : p[0] - q[0]).map((p, i, a) => i > 0 && p[0] < a[i - 1][0] ? [a[i - 1][0], p[1]] as CanalhousePoint : p), depthM: 0.18, trimWidthM: front.renderedGable || front.crownEdge === 'none' ? 0 : 0.08, surface: 'wall'});
+      const plumb = front.gable === 'shouldered' || !!front.crownHalf || !!front.crownOutline;
+      elevation.crown = seen({profile: (plumb && mirrored ? [...profile].reverse() : profile).map(([x, y]) => [Math.min(width, Math.max(0, mirrored ? width - x : x)), Math.max(eaves, y)] as CanalhousePoint).sort((p, q) => Math.abs(p[0] - q[0]) < 1e-9 ? 0 : p[0] - q[0]).map((p, i, a) => i > 0 && p[0] < a[i - 1][0] ? [a[i - 1][0], p[1]] as CanalhousePoint : p), depthM: 0.18, trimWidthM: front.renderedGable || front.crownEdge === 'none' || front.crownOutline ? 0 : 0.08, surface: 'wall'});
       // `renderedGable.bargeboard`: painted boards inside each raking edge of the crown, in the trim colour (bargeboards.ts);
       // they replace the crown's trim edge boxes (a frame-class box past the gable end is judged an opening outside its wall).
       if (front.renderedGable) { const boards = bargeboardOrnaments(elevation.crown.value.profile, eaves, front.renderedGable.bargeboard, width); if (boards.length) elevation.ornaments = elevation.ornaments ? {...elevation.ornaments, value: [...elevation.ornaments.value, ...boards]} : seen(boards); }
@@ -1555,7 +1579,10 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const c = elevation.cornice.value, want = round(clamp(c.depthM * CORNICE_SHADOW_BAND.share, CORNICE_SHADOW_BAND.minM, CORNICE_SHADOW_BAND.maxM));
       const tops = [...elevation.openings.value.map(o => o.bottomM + o.heightM), ...(elevation.dressings?.value ?? []).map(d => 'heightM' in d && 'bottomM' in d ? d.bottomM + d.heightM : -Infinity), ...(elevation.ornaments?.value ?? []).map(o => Math.max(...o.profile.map(p => p[1]))), ...elevation.bands.value.filter(b => b.heightM < 1.5).map(b => b.bottomM + b.heightM)];
       const bottom = Math.max(c.bottomM - want, ...tops.filter(t => t > c.bottomM - want - 1e-9 && t < c.bottomM + 1e-9).map(t => t + 0.01)), h = round(c.bottomM - bottom);
-      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) {
+        if (!c.spans) elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+        else c.spans.forEach((sp, i) => elevation.bands!.value.push({id: `cornice-shadow${i ? `-${i}` : ''}`, leftM: sp.leftM, bottomM: round(bottom), widthM: sp.widthM, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow}));
+      }
     }
     reports.push({id: front.id, widthM: round(width), eavesM: round(eaves), crownTopM: round(groupCrowns ? Math.max(...groupCrowns.map(g => g.top)) : crownTop), storeyHeightsM: layout.storeyHeights, mirrored, edge: [edgeIndex, endIndex], frontageDeviationM: round(deviation), frontageOutsetM: round(maxOut, 4), polygonIndex, ...(fasciaRect ? {fascia: fasciaRect} : {}), ...(signBand ? {signBand} : {}),
       ...(mansard ? {mansard} : {}), ...(towerSpan ? {towers: Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap,

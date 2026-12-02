@@ -371,6 +371,24 @@ export interface FrontIntent {
    */
   crownEdge?: 'none';
   /**
+   * Round E 3 (Fable's gable consult, 2026-12-02): the crown's outline traced from the strip's skyline instead of a kind
+   * and its default ornaments. `points`: [share of the crown span from the viewer's left, rise in metres over the eaves],
+   * left to right, the first at share 0 and the last at 1 (plumb sides are two points at one share); the strip's columns,
+   * mirrored about the apex where the gable is symmetric (a side behind a tree copies its twin), simplified at 0.1 m.
+   * `coping`: a thin dark coping (0.03..0.15 m, the palette's shade) laid along the raking edges. Only with `gable:
+   * "point"` and without `crownRise` (the top is the highest point). Evidence: heije-40-56, hasebroek-105-115,
+   * bellamy-127-141, heije-41-53, hasebroek-90-98, mieris-24-30. Absent = byte-identical.
+   */
+  crownOutline?: {points: [number, number][]; coping?: number};
+  /**
+   * Round E 3: the cornice stops at the crown's sides. The cornice, its brackets and the shadow band under it run only
+   * beside the crown span (`crownAt`, `crownBays`, `crownGroups`), so the gable's brick runs unbroken from the wall below
+   * to its peak, and `atticSize.sill` may go below the eaves (to -2 m). Evidence: heije-40-56, hasebroek-105-115,
+   * bellamy-127-141, heije-41-53 (wall gables carried down through the eaves line, their attic light straddling it).
+   * Absent = byte-identical.
+   */
+  corniceStop?: true;
+  /**
    * Window axes. The front has `axisGrid` vertical axes (default: the largest per-storey bay count above the
    * ground storey). Every storey's windows sit on those axes, so they line up between storeys and the piers
    * between them are equal. A storey with fewer windows names the axes it uses (`storeyAxes: {"4": [0,1,3]}`,
@@ -2285,7 +2303,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (!f.atticWindows) problems.push(`${at}.atticSize: needs atticWindows >= 1`);
       if (f.atticWindowWidth !== undefined) problems.push(`${at}.atticSize: not with atticWindowWidth (atticSize gives the span)`);
       if (f.atticShape === 'round') problems.push(`${at}.atticSize: rectangular lights only (atticShape round sizes itself)`);
-      if (!z || typeof z !== 'object' || Object.keys(z).some(k => !['span', 'rise', 'sill'].includes(k)) || !(z.span >= 0.3 && z.span <= 3) || !(z.rise >= 0.3 && z.rise <= 3) || (z.sill !== undefined && !(z.sill >= 0 && z.sill <= 4))) problems.push(`${at}.atticSize: {span 0.3..3, rise 0.3..3, sill? 0..4} m`);
+      if (!z || typeof z !== 'object' || Object.keys(z).some(k => !['span', 'rise', 'sill'].includes(k)) || !(z.span >= 0.3 && z.span <= 3) || !(z.rise >= 0.3 && z.rise <= 3) || (z.sill !== undefined && !(z.sill >= (f.corniceStop ? -2 : 0) && z.sill <= 4))) problems.push(`${at}.atticSize: {span 0.3..3, rise 0.3..3, sill? ${f.corniceStop ? '-2' : '0'}..4} m`);
     }
     if (f.windowProportion !== undefined) oneOf(f.windowProportion, WINDOW_PROPORTIONS, `${at}.windowProportion`);
     if (f.crownAt !== undefined && f.crownBays !== undefined) problems.push(`${at}: crownAt and crownBays are alternatives`);
@@ -2310,6 +2328,21 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop', 'curve', 'steps', 'kneeler'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop, curve, steps, kneeler)`);
       }
       if (f.crownRise !== undefined) problems.push(`${at}.crownRise: a shouldered gable's top is shoulder + rise`);
+    }
+    if (f.crownOutline !== undefined) {
+      const o = f.crownOutline as any, pts = o?.points;
+      if (f.gable !== 'point') problems.push(`${at}.crownOutline: only with gable "point" (gable ${f.gable})`);
+      if (f.crownRise !== undefined) problems.push(`${at}.crownOutline: not with crownRise (the outline's highest point is the top)`);
+      if (!o || typeof o !== 'object' || Object.keys(o).some(k => !['points', 'coping'].includes(k))) problems.push(`${at}.crownOutline: {points, coping?}`);
+      else if (!Array.isArray(pts) || pts.length < 3 || pts.length > 80 || pts.some((p: unknown) => !Array.isArray(p) || p.length !== 2 || !(p[0] >= 0 && p[0] <= 1) || !(p[1] >= 0 && p[1] <= 8))
+        || pts[0][0] !== 0 || pts.at(-1)[0] !== 1 || pts.some((p: number[], i: number) => i > 0 && p[0] < pts[i - 1][0]) || !pts.some((p: number[]) => p[1] >= 0.3))
+        problems.push(`${at}.crownOutline.points: 3..80 [share 0..1 non-decreasing from 0 to 1, rise 0..8 m] points reaching 0.3 m`);
+      if (o?.coping !== undefined && !(o.coping >= 0.03 && o.coping <= 0.15)) problems.push(`${at}.crownOutline.coping: 0.03..0.15 m`);
+    }
+    if (f.corniceStop !== undefined) {
+      if (f.corniceStop !== true) problems.push(`${at}.corniceStop: true`);
+      if (!f.crownAt && !f.crownBays && !f.crownGroups) problems.push(`${at}.corniceStop: needs a crown on part of the front (crownAt, crownBays or crownGroups)`);
+      if (['cornice', 'flat'].includes(f.gable)) problems.push(`${at}.corniceStop: only on a gabled crown (gable ${f.gable})`);
     }
     if (f.crownHalf !== undefined) {
       if (f.crownHalf !== 'left' && f.crownHalf !== 'right') problems.push(`${at}.crownHalf: left or right`);

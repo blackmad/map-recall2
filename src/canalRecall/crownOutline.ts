@@ -173,6 +173,33 @@ export function shoulderedProfile(width: number, eaves: number, s: NonNullable<F
 }
 
 /**
+ * A crown outline traced from the strip (`crownOutline.points`: [share of the span, rise over the eaves]) on a span `width`
+ * wide: the eaves corners, then the points; repeated points dropped.
+ */
+export function tracedProfile(points: readonly (readonly [number, number])[], width: number, eaves: number): CanalhousePoint[] {
+  const all: CanalhousePoint[] = [[0, eaves], ...points.map(([u, r]) => [round(u * width, 4), round(eaves + r, 4)] as CanalhousePoint), [round(width, 4), eaves]];
+  return all.filter((p, i) => i === 0 || Math.abs(p[0] - all[i - 1][0]) > 1e-9 || Math.abs(p[1] - all[i - 1][1]) > 1e-9);
+}
+
+/** The top of a traced outline (m): the eaves plus its highest rise. */
+export const tracedTop = (points: readonly (readonly [number, number])[], eaves: number) => eaves + Math.max(...points.map(p => p[1]));
+
+/**
+ * The coping along a traced crown's raking edges (Fable, 2026-12-02: "a thin dark coping, about 6 cm, along the rake"): the
+ * outline's sloping and level segments over the eaves, each a quad `coping` m tall lying on it.
+ */
+export function copingBand(profile: readonly CanalhousePoint[], coping: number, eaves: number): CanalhousePoint[][] {
+  const out: CanalhousePoint[][] = [];
+  for (let i = 1; i < profile.length; i++) {
+    const [p, q] = [profile[i - 1], profile[i]];
+    // One quad per sloping or level segment over the eaves (plumb sides and risers carry none; the eaves line neither).
+    if (q[0] - p[0] < 0.02 || Math.max(p[1], q[1]) <= eaves + 0.05) continue;
+    out.push([[p[0], round(p[1] - coping, 4)], [q[0], round(q[1] - coping, 4)], [q[0], round(q[1] + 0.005, 4)], [p[0], round(p[1] + 0.005, 4)]]);
+  }
+  return out;
+}
+
+/**
  * One half of a symmetric crown outline (`FrontIntent.crownHalf`): `full` is the crown drawn over twice the half's span;
  * the left half keeps x <= centre, the right half x >= centre shifted to start at 0. The cut is interpolated on the
  * segment that crosses the centre (the apex itself on a pointed crown).
@@ -194,6 +221,8 @@ export function halfCrown(full: CanalhousePoint[], half: 'left' | 'right'): Cana
 
 /** `fill`: the crown stands on a part of the front (`crownAt`/`crownBays`) and fills that part; wide cornice caps by default. */
 export function crownProfile(f: FrontIntent, width: number, eaves: number, top: number, fill = false): CanalhousePoint[] | null {
+  // A traced outline (`crownOutline`, Round E 3): the strip's own skyline over the crown span, drawn as it stands.
+  if (f.crownOutline) return tracedProfile(f.crownOutline.points, width, eaves);
   // A half crown (`crownHalf`): the crown drawn twice as wide, cut on its centre line (the party wall).
   if (f.crownHalf) { const full = crownProfile({...f, crownHalf: undefined}, width * 2, eaves, top, fill); return full && halfCrown(full, f.crownHalf); }
   const rise = top - eaves;

@@ -112,9 +112,9 @@ export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[
 
 const STEP_ONLY = ['crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck'];
 const CURVE_ONLY = ['crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth'];
-const GABLE_ONLY = ['crownAt', 'crownRise', 'crownFinial', 'gableOrnament', 'crownBays', 'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'atticWindowWidth', 'shouldered', 'crownEdge', 'crownHalf', ...STEP_ONLY, ...CURVE_ONLY];
+const GABLE_ONLY = ['crownAt', 'crownRise', 'crownFinial', 'gableOrnament', 'crownBays', 'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'atticWindowWidth', 'shouldered', 'crownEdge', 'crownHalf', 'crownOutline', 'corniceStop', ...STEP_ONLY, ...CURVE_ONLY];
 const CROWN_COPY = ['gable', 'cornice', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'crownFinial',
-  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'hoist', 'parapet', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'shouldered', 'atticWindowWidth', 'windowHead', 'windowSurround'];
+  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'hoist', 'parapet', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'shouldered', 'atticWindowWidth', 'windowHead', 'windowSurround', 'crownOutline', 'corniceStop'];
 
 /** The gable fields of a crown moved to another kind: fields of the old kind dropped, the new kind's defaults where needed. */
 export function regable(c: Obj, read: FrontReadFields, fullWidth: boolean | undefined): Obj {

@@ -66,6 +66,30 @@ export function apexPiece(kind: NonNullable<GableOrnamentIntent['apexPiece']>, c
   return [pt(cx - s, baseY), pt(cx + s, baseY), ...arc];
 }
 
+/**
+ * The rise of a stepped crest's treads (m): the shortest riser of the outline, its two plumb sides (the tallest risers at
+ * each end) left out; null when the outline has no treads. A tread is a riser followed by a level run inward.
+ */
+export function stepRise(profile: CanalhousePoint[]): number | null {
+  const risers: number[] = [];
+  for (let i = 1; i < profile.length; i++) { const [a, b] = [profile[i - 1], profile[i]]; if (Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(b[1] - a[1]) > 0.05) risers.push(Math.abs(b[1] - a[1])); }
+  if (risers.length < 4) return null;
+  const inner = risers.slice(1, -1);
+  return Math.min(...inner);
+}
+
+/**
+ * How far a piece `width` wide sinks into a pointed apex so its foot meets both rakes (mieris-24-30: a crab finial on a
+ * point stood on the tip alone and read as floating over the gable); 0 on a flat or capped top.
+ */
+export function apexSeat(profile: CanalhousePoint[], width: number): number {
+  const topY = Math.max(...profile.map(p => p[1])), i = profile.findIndex(p => p[1] >= topY - 1e-6);
+  if (i <= 0 || i + 1 >= profile.length || profile[i + 1][1] >= topY - 1e-6) return 0;
+  const [l, t, r] = [profile[i - 1], profile[i], profile[i + 1]];
+  const sl = (t[1] - l[1]) / Math.max(1e-6, t[0] - l[0]), sr = (t[1] - r[1]) / Math.max(1e-6, r[0] - t[0]);
+  return Math.min(width / 2 * Math.max(sl, sr), width);
+}
+
 export interface GableOrnamentInput { ornament: GableOrnamentIntent; profile: CanalhousePoint[]; eavesM: number; widthM: number; idPrefix: string; corniceDepthM?: number }
 
 /**
@@ -115,11 +139,14 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
       add('cartouche', oval(lm.mid, cy, w, h), 0.07);
     }
   }
+  // Round E 3 (Fable, mieris-24-30: claws 0.5 m tall where the photo shows teeth under 0.2 m): on a stepped crest no
+  // piece stands taller than a tread's rise. Null on a crest without treads (sizes unchanged).
+  const treadRise = stepRise(profile);
   if (o.finial) {
     // Stands on the crown's highest point (the cap of a neck/bell, the apex of a point or step gable).
     const topY = Math.max(...profile.map(p => p[1])), tops = profile.filter(p => p[1] >= topY - 1e-6), cx = (tops[0][0] + tops.at(-1)![0]) / 2;
-    const size = Math.min(0.75, Math.max(0.4, (lm ? lm.neckRight - lm.neckLeft : widthM) * 0.22));
-    add('finial', finial(o.finial, cx, topY - 0.03, size), 0.12, o.crestFill);
+    const size = Math.min(treadRise ?? Infinity, Math.min(0.75, Math.max(0.4, (lm ? lm.neckRight - lm.neckLeft : widthM) * 0.22)));
+    add('finial', finial(o.finial, cx, topY - apexSeat(profile, size * 0.7) - 0.03, size), 0.12, o.crestFill);
   }
   if (o.apexPiece) {
     // A small plain piece on the apex (Van der Heijdenstraat 40-56): sized to the crown, about 6 % of its width.
@@ -141,12 +168,12 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
     if (o.stepPinnacles === 'shoulders') {
       // A curled claw on each shoulder (the outermost corner of each side), curling outward over the party edge side.
       const ends = corners.length ? [corners.reduce((a, c) => c.x < a.x ? c : a), corners.reduce((a, c) => c.x > a.x ? c : a)].filter((c, i, all) => i === 0 || c !== all[0]) : [];
-      const w = Math.min(0.32, Math.max(0.16, tread * 0.8)), h = w * 1.6;
+      const w0 = Math.min(0.32, Math.max(0.16, tread * 0.8)), h = Math.min(w0 * 1.6, treadRise ?? Infinity), w = h / 1.6;
       // Left claw, x outward = 0 at the shoulder's outer edge: a broad foot, a leaf rising inward and curling back out.
       const claw: [number, number][] = [[0, 0], [1, 0], [0.92, 0.35], [0.7, 0.7], [0.42, 1], [0.18, 0.92], [0.34, 0.74], [0.46, 0.5], [0.3, 0.36], [0, 0.42]];
       ends.forEach((c, i) => { const poly = claw.map(([u, v]) => pt(c.side === 1 ? c.x + u * w : c.x - u * w, c.y + v * h)); add(`claw-${i}`, c.side === 1 ? poly : poly.reverse(), 0.1, o.crestFill); });
     } else {
-      const w = Math.min(0.22, Math.max(0.1, tread * 0.6)), h = Math.min(0.42, w * 2);
+      const w = Math.min(0.22, Math.max(0.1, tread * 0.6)), h = Math.min(0.42, w * 2, treadRise ?? Infinity);
       corners.forEach((c, i) => {
         const a = c.side === 1 ? c.x : c.x - w, b = a + w;
         add(`pinnacle-${i}`, [pt(a, c.y), pt(b, c.y), pt(b, c.y + h * 0.4), pt((a + b) / 2, c.y + h), pt(a, c.y + h * 0.4)], 0.1, o.crestFill);
