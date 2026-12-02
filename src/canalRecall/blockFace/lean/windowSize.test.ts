@@ -162,6 +162,15 @@ test('settle: one plot with unequal windows takes bayWidths + bayFill (schuyt 23
   assert.equal(s.changes.windowShare, undefined);
 });
 
+test('settle: merged or fragment runs are no per-cell windows (hofmeyr-2-14 077463: a tree merged runs of 3.5 and 5.8 m)', () => {
+  const r: FrontWindowReading = {pandId: '0363100012077463', design: 'd3', front: 0, widthM: 23.7,
+    strip: {windowM: 1.85, count: 6, runsM: [[0.2, 3.7], [4.1, 9.9], [10.6, 12.5], [13.3, 15.1], [16.4, 18.2], [20.6, 21]], storeys: []}, drawn: {windowM: 1.42, count: 6, runsM: [], storeys: []}};
+  const s = settleWindows([r], {storeys: 5, bays: 6});
+  assert.equal(s.changes.bayWidths, undefined);
+  assert.equal(s.changes.bayFill, undefined);
+  assert.match(s.receipt, /merge or fragment/);
+});
+
 test('bays from the front read: blasius-74-110 163439 draws 2 bays where the photo shows 2 columns, not the author\'s 3', () => {
   const front: Record<string, unknown> = {storeys: 4, bays: 3, doorBay: 2};
   const fd = faceOf([{id: 'own-163439', design: {fronts: [front]} as never}, {id: 'own-9', design: {fronts: [{storeys: 3, bays: 3}]} as never}],
