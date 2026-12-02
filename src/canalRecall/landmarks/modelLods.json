@@ -805,14 +805,14 @@
   }
  },
  "kleine-komedie": {
-  "sourceHash": "d525f9e9ea4b80ec",
+  "sourceHash": "557428fd16229a05",
   "buildVersion": 2,
-  "bytes": 19744,
+  "bytes": 19796,
   "triangles": 542,
   "lod2": {
-   "sourceHash": "d525f9e9ea4b80ec",
+   "sourceHash": "557428fd16229a05",
    "buildVersion": 6,
-   "bytes": 4312,
+   "bytes": 4364,
    "triangles": 66
   }
  },
@@ -1877,14 +1877,14 @@
   }
  },
  "pianola-museum": {
-  "sourceHash": "f8e211dedb552b92",
+  "sourceHash": "056ceb2d625350f5",
   "buildVersion": 2,
-  "bytes": 32460,
+  "bytes": 32512,
   "triangles": 1302,
   "lod2": {
-   "sourceHash": "f8e211dedb552b92",
+   "sourceHash": "056ceb2d625350f5",
    "buildVersion": 6,
-   "bytes": 6124,
+   "bytes": 6176,
    "triangles": 136
   }
  },
@@ -3427,14 +3427,14 @@
   }
  },
  "christ-church-groenburgwal": {
-  "sourceHash": "0b73cbdf7d3e629f",
+  "sourceHash": "b23a87412132e681",
   "buildVersion": 2,
-  "bytes": 31928,
+  "bytes": 31980,
   "triangles": 1045,
   "lod2": {
-   "sourceHash": "0b73cbdf7d3e629f",
+   "sourceHash": "b23a87412132e681",
    "buildVersion": 6,
-   "bytes": 4372,
+   "bytes": 4424,
    "triangles": 71
   }
  },
@@ -6787,14 +6787,14 @@
   }
  },
  "condomerie": {
-  "sourceHash": "cffc8c1356cf9c17",
+  "sourceHash": "c82617f1be24eaed",
   "buildVersion": 2,
-  "bytes": 40492,
+  "bytes": 40544,
   "triangles": 1328,
   "lod2": {
-   "sourceHash": "cffc8c1356cf9c17",
+   "sourceHash": "c82617f1be24eaed",
    "buildVersion": 6,
-   "bytes": 6260,
+   "bytes": 6312,
    "triangles": 98
   }
  },
