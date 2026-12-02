@@ -7,7 +7,7 @@
  * width and the 3DBAG front eaves/top profile with fixed proportion rules,
  * so the same intent always fits the same geometry.
  */
-import type {CanalHouseRecipe, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
+import type {CanalHouseRecipe, CanalhouseDoorPanel, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
 import type {CanalhouseGlazedBay} from '../canalhouseGlazedBay.ts';
 import {brickStripeBlocks} from './brickStripes.ts';
 import {curvedErkerDepth, curvedErkerPlan} from './erkerPlan.ts';
@@ -325,7 +325,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
   const gx0 = f.gridAt ? width * f.gridAt.from : 0, gw = f.gridAt ? width * (f.gridAt.to - f.gridAt.from) : width;
   // `doorArch`: the measured round-arched portiek opening sets the door's width.
   // `doorReveal.span`: a portiek cavity wider than the kit's door.
-  const doorWidth = f.doorReveal?.span ?? (f.doorArch && !f.shopfront?.residentialDoor ? f.doorArch.span : f.shopfront?.residentialDoor ? clamp(gw * 0.17, 0.95, 1.3) : clamp(gw * 0.2, 0.95, 1.4));
+  const doorWidth = f.doorReveal?.span ?? f.doorLeaf?.span ?? (f.doorArch && !f.shopfront?.residentialDoor ? f.doorArch.span : f.shopfront?.residentialDoor ? clamp(gw * 0.17, 0.95, 1.3) : clamp(gw * 0.2, 0.95, 1.4));
   let doorLeft: number | null = null;
   const warnings: string[] = [];
   const sf = f.shopfront, rd = sf?.residentialDoor;
@@ -460,9 +460,16 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
         const doorH = Math.min(h * 0.78, 2.7);
         const transomH = Math.min(0.6, h - doorH - 0.25);
         // `doorReveal` (doorReveal.ts): the door and fanlight stand at the back of a cavity cut into the wall.
-        if (f.doorReveal) { openings.push(...doorRevealOpenings(f.doorReveal, doorLeft, y, doorWidth, doorH, transomH)); continue; }
-        openings.push({id: 'door', kind: 'door', leftM: doorLeft, bottomM: y, widthM: doorWidth, heightM: doorH, trimWidthM: 0.08, verticalBars: [.5], paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim'});
-        if (transomH > 0.2) openings.push({id: 'door-transom', kind: 'window', leftM: doorLeft, bottomM: y + doorH + 0.06, widthM: doorWidth, heightM: transomH, trimWidthM: 0.06, frameSurface: 'trim', barSurface: 'trim'});
+        // `doorLeaf.fanlightPanes`: the fanlight's panes (equal lights).
+        const fanBars = f.doorLeaf?.fanlightPanes && f.doorLeaf.fanlightPanes > 1 ? {verticalBars: Array.from({length: f.doorLeaf.fanlightPanes - 1}, (_, k) => round((k + 1) / f.doorLeaf!.fanlightPanes!, 3))} : {};
+        if (f.doorReveal) {
+          const made = doorRevealOpenings(f.doorReveal, doorLeft, y, doorWidth, doorH, transomH);
+          openings.push(...(fanBars.verticalBars ? made.map(o => o.id === 'door-transom' ? {...o, ...fanBars} : o) : made));
+          continue;
+        }
+        if (f.doorLeaf) { openings.push(...doorLeafOpenings(f.doorLeaf, doorLeft, y, doorWidth, doorH)); }
+        else openings.push({id: 'door', kind: 'door', leftM: doorLeft, bottomM: y, widthM: doorWidth, heightM: doorH, trimWidthM: 0.08, verticalBars: [.5], paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim'});
+        if (transomH > 0.2) openings.push({id: 'door-transom', kind: 'window', leftM: doorLeft, bottomM: y + doorH + 0.06, widthM: doorWidth, heightM: transomH, trimWidthM: 0.06, frameSurface: 'trim', barSurface: 'trim', ...fanBars});
         continue;
       }
       if (s === 0 && f.shopfront && (!shopEdge || (centre > shopEdge[0] && centre < shopEdge[1]))) continue;
@@ -944,6 +951,14 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         return [{id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM), depthM: 0.03, fill: ringSurface}];
       });
       if (rings.length) elevation.ornaments = seen(rings);
+    }
+    // `doorLeaf.arch`: a segmental ring over the door's fanlight (or the door), in the window heads' ring, else band or stone.
+    if (front.doorLeaf?.arch) {
+      const surf = ringSurface ?? ((front.palette?.band ?? intent.palette.band) ? 'accent' as const : 'stone' as const);
+      const ops = elevation.openings.value, fan = ops.filter(o => /(?:^|-)door-transom(?:-m\d+)?$/.test(o.id));
+      const over = fan.length ? fan : ops.filter(o => /(?:^|-)door(?:-m\d+)?$/.test(o.id) || /(?:^|-)door-glass(?:-m\d+)?$/.test(o.id)).filter((o, _, a) => !a.some(b => b !== o && Math.abs(b.leftM - o.leftM) < 0.01 && b.bottomM > o.bottomM));
+      const doorRings = over.map(o => { const span = o.widthM + 0.12, a = {left: o.leftM - 0.06, top: o.bottomM + o.heightM + 0.04 + round(span * DOOR_LEAF.archRise), w: span, rise: round(span * DOOR_LEAF.archRise)}; return {id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM), depthM: 0.03, fill: surf}; });
+      if (doorRings.length) elevation.ornaments = seen([...(elevation.ornaments?.value ?? []), ...doorRings]);
     }
     // Tympanum (`windowHead.tympanum`): the glass stops square at the springing line and the arch segment over it is a fill.
     const headTop = new Map<string, number>();
@@ -1727,6 +1742,21 @@ export function paletteFor(intent: CanalHouseIntent, front?: FrontIntent) {
   const darkTymp = (front ? [front] : intent.fronts).some(f => f.windowHead?.tympanum === 'dark'), dark = !p.band && darkTymp;
   return {wall: swatch(p.brick), roof: roof.steep, trim: swatch(p.frame), glass: GLASS, door: swatch(p.door), stone: swatch(p.stone ?? 'sandstone'), joinery: swatch(p.sash ?? p.frame),
     ...(p.band ? {accent: swatch(p.band)} : {}), ...(dark ? {accent: shadeHex(swatch(p.brick), DARK_TYMPANUM_K)} : {}), ...(!p.band || !darkTymp ? {} : {shade: shadeHex(swatch(p.brick), DARK_TYMPANUM_K)}), ...(shop ? {shop: swatch(shop)} : {}), ...(awning ? {awning: swatch(awning)} : {})};
+}
+
+/** `doorLeaf` (mieris-14-22): the door's leaves, raised panels and glazed upper part. */
+export const DOOR_LEAF = {archRise: 0.15, panelFrameM: 0.035, panelReliefM: 0.02, panelFieldM: 0.008, glassGapM: 0.02} as const;
+export function doorLeafOpenings(d: NonNullable<FrontIntent['doorLeaf']>, left: number, y: number, w: number, doorH: number): CanalhouseOpening[] {
+  const two = d.leaves !== 1, bars = two ? [.5] : [];
+  const lowH = d.glazedUpper ? round(doorH * (1 - d.glazedUpper)) : doorH;
+  // Panels on each leaf (normalised to the opening inside its trim): one tall field under a glazed upper, else two stacked.
+  const xs: [number, number][] = two ? [[0.07, 0.36], [0.57, 0.36]] : [[0.14, 0.72]];
+  const ys: [number, number][] = d.glazedUpper ? [[0.1, 0.78]] : [[0.07, 0.4], [0.53, 0.4]];
+  const panels: CanalhouseDoorPanel[] = d.panels ? xs.flatMap(([px, pw]) => ys.map(([py, ph]) => ({rect: [px, py, pw, ph] as [number, number, number, number], frameWidthM: DOOR_LEAF.panelFrameM, reliefM: DOOR_LEAF.panelReliefM, fieldReliefM: DOOR_LEAF.panelFieldM, frameSurface: 'door' as const}))) : [];
+  const out: CanalhouseOpening[] = [{id: 'door', kind: 'door', leftM: left, bottomM: y, widthM: w, heightM: lowH, trimWidthM: 0.08, verticalBars: bars, paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim', ...(panels.length ? {panels} : {})}];
+  if (d.glazedUpper) out.push({id: 'door-glass', kind: 'window', leftM: left, bottomM: round(y + lowH + DOOR_LEAF.glassGapM), widthM: w, heightM: round(doorH - lowH - DOOR_LEAF.glassGapM), trimWidthM: 0.06,
+    verticalBars: two ? [.25, .5, .75] : [.5], horizontalBars: [.5], frameSurface: 'door', barSurface: 'door'});
+  return out;
 }
 
 /** `kind: large` fit (3DBAG walls → facade systems per wall group); lives in fitLarge.ts. */

@@ -55,6 +55,8 @@ import {poolPlotStoreys, settleFaceWindows} from '../../../src/canalRecall/block
 import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRails.ts';
 import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
 import {archToneReads} from './archTone.ts';
+import {doorRead} from './door-read.ts';
+import {settleDoorLeaves} from '../../../src/canalRecall/blockFace/lean/doorRead.ts';
 import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
 import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
 import {frontageRefusal, probeIntent} from '../../../src/canalRecall/blockFace/lean/frontageProbe.ts';
@@ -69,7 +71,7 @@ export {leanContinuity};
 
 export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
 
-export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
+export interface RunOptions { /** Round 20: the door read (doorRead.ts); false skips it. */ doorRead?: boolean; authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
   /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
   frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string;
   /** Recalibration (2026-11-30): `recal` (default) stages by stageVerdict.ts (named defects hold, the rest a repair list,
@@ -313,6 +315,15 @@ export async function runFace(face: string, o: RunOptions = {}) {
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd, resolved: houseIntents(intent)}));
       if (archTones.length) state.stages.archTone = archTones;
       for (const x of archTones.filter(y => y.mode === 'read-not-drawn')) schemaLimits.push({component: 'windowHead', what: `${x.design}: ${x.receipt}`});
+      // Round 20 (doorRead.ts, David on mieris-14-22): the house door read off the strip (span, leaves, panels, glazing,
+      // fanlight, arch) and settled per design as `doorLeaf`.
+      let doors: ReturnType<typeof settleDoorLeaves> = [];
+      if (o.doorRead !== false) {
+        const dr = await doorRead(ff, {ledgerFace});
+        const kitSpanOf = (design: string) => { const i = fd.plots.findIndex(p => p.design === design); const w = ff.plots[i]?.widthM ?? 6; return Math.min(1.4, Math.max(0.95, 0.2 * w)); };
+        doors = dr.error ? [] : settleDoorLeaves(fd, dr.plots, kitSpanOf);
+        state.stages.doorRead = {error: dr.error, tokens: dr.usage.total, settled: doors};
+      }
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -322,7 +333,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);

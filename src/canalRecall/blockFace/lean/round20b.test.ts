@@ -89,3 +89,23 @@ test('glassTone (David "sure"): validated with evidence, glossary line, windows 
   assert.match(probs({colour: '#c8d2d8'}), /glassTone/, 'needs evidence');
   assert.doesNotMatch(probs({colour: '#c8d2d8', evidence: 'net curtains'}), /glassTone/);
 });
+
+test('doorLeaf (mieris-14-22): the read settles span, panels, glazing, fanlight and arch by majority; the kit draws them', async () => {
+  const {settleDoor, settleDoorLeaves} = await import('./doorRead.ts');
+  const {doorLeafOpenings} = await import('../../buildingRecipe/fit.ts');
+  const p = (n: number, o: Partial<import('./doorRead.ts').DoorReadPlot> = {}) => ({n, door: 'house-door' as const, spanM: 1.8, leaves: 2, panels: true, glazedUpper: 0.35, fanlightPanes: 2, arch: true, note: '', ...o});
+  const s = settleDoor([p(1, {glazedUpper: 0}), p(2), p(3), p(4, {glazedUpper: 0}), p(5, {glazedUpper: 0.3})], 1.2)!;
+  assert.deepEqual(s.fields, {span: 1.8, panels: true, glazedUpper: 0.35, fanlightPanes: 2, arch: true});
+  // Near the kit's door and no agreement: nothing.
+  assert.deepEqual(settleDoor([p(1, {spanM: 1.1, panels: false, glazedUpper: 0, fanlightPanes: 0, arch: false})], 1.2)!.fields, {});
+  const fd = {designs: [{id: 'a', design: {fronts: [{doorBay: 1, doorReveal: {form: 'reveal', deep: 0.3}}]}}, {id: 'b', design: {fronts: [{doorBay: 0, doorArch: {span: 1.2, apex: 3}}]}}], plots: [{pandId: 'x', design: 'a'}, {pandId: 'y', design: 'b'}]} as any;
+  const out = settleDoorLeaves(fd, new Map([['x', p(1)], ['y', p(2)]]), () => 1.2);
+  assert.equal(out.length, 1);
+  assert.deepEqual(fd.designs[0].design.fronts[0].doorLeaf, {span: 1.8, fanlightPanes: 2}, 'a reveal takes span and fanlight only');
+  assert.equal(fd.designs[1].design.fronts[0].doorLeaf, undefined, 'an arched portiek keeps its own door');
+  const ops = doorLeafOpenings({leaves: 2, panels: true, glazedUpper: 0.4}, 1, 0, 1.8, 2.5);
+  assert.deepEqual(ops.map(o => o.id), ['door', 'door-glass']);
+  assert.equal(ops[0].heightM, 1.5);
+  assert.equal(ops[0].panels!.length, 2);
+  assert.equal(ops[1].kind, 'window');
+});

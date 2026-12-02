@@ -505,6 +505,15 @@ export interface FrontIntent {
    * span / 2 + 1.2), a dark leaf with no transom. Absent = the square door with its transom, byte-identical.
    */
   doorArch?: {span: number; apex: number};
+  /**
+   * The house door as the photo shows it (David 2026-12-02 on mieris-14-22: wide double-leaf wooden doors, panelled below and
+   * glazed above, under multi-pane fanlights in segmental brick arches). `span` m wide (0.8..2.6), `leaves` 1 or 2 (the kit's
+   * door is drawn as two leaves by default), `panels` raised panels on the leaves, `glazedUpper` the glazed share of the
+   * leaf height (0.2..0.6), `fanlightPanes` the fanlight's panes (1..8), `arch` a segmental brick arch over the door and
+   * fanlight in the window heads' ring (band brick or stone when the heads have none). With a `doorReveal` only `span` and
+   * `fanlightPanes`; not with doorArch, doorRow or doorPairs. Absent = byte-identical.
+   */
+  doorLeaf?: {span?: number; leaves?: 1 | 2; panels?: boolean; glazedUpper?: number; fanlightPanes?: number; arch?: boolean};
   /** The door stands back in the wall: a shallow reveal or a deep portiek (doorReveal.ts, #181). Absent = byte-identical. */
   doorReveal?: DoorRevealIntent;
   /** Ground storey noticeably taller than upper storeys (bel-etage / shop level). */
@@ -2042,6 +2051,15 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (f.doorBay === null) problems.push(`${at}.extraDoorBays: needs a doorBay`);
       else if (!Array.isArray(f.extraDoorBays) || !f.extraDoorBays.length || f.extraDoorBays.some((b, i) => !Number.isInteger(b) || b < 0 || b > bays[0] - 1 || b === f.doorBay || f.extraDoorBays!.indexOf(b) !== i)) problems.push(`${at}.extraDoorBays: distinct ground bays 0..${bays[0] - 1}, not the doorBay`);
       if (f.shopfront || f.groundFront || f.doorArch) problems.push(`${at}.extraDoorBays: not with a shopfront, ground front or doorArch`);
+    }
+    if (f.doorLeaf !== undefined) {
+      const d = f.doorLeaf as unknown as Record<string, unknown>, n = (v: unknown, a: number, b: number) => typeof v === 'number' && v >= a && v <= b;
+      if (!d || typeof d !== 'object' || !Object.keys(d).length || Object.keys(d).some(k => !['span', 'leaves', 'panels', 'glazedUpper', 'fanlightPanes', 'arch'].includes(k))
+        || (d.span !== undefined && !n(d.span, 0.8, 2.6)) || (d.leaves !== undefined && d.leaves !== 1 && d.leaves !== 2) || (d.panels !== undefined && typeof d.panels !== 'boolean')
+        || (d.glazedUpper !== undefined && !n(d.glazedUpper, 0.2, 0.6)) || (d.fanlightPanes !== undefined && !(Number.isInteger(d.fanlightPanes) && n(d.fanlightPanes, 1, 8))) || (d.arch !== undefined && typeof d.arch !== 'boolean'))
+        problems.push(`${at}.doorLeaf: {span 0.8..2.6 m, leaves 1|2, panels bool, glazedUpper 0.2..0.6, fanlightPanes 1..8, arch bool}`);
+      if (f.doorBay === null || f.doorArch || f.doorRow || f.doorPairs) problems.push(`${at}.doorLeaf: needs a doorBay and no doorArch, doorRow or doorPairs`);
+      if (f.doorReveal && Object.keys(d ?? {}).some(k => k !== 'span' && k !== 'fanlightPanes')) problems.push(`${at}.doorLeaf: with a doorReveal only span and fanlightPanes`);
     }
     if (f.doorRow !== undefined) {
       const r = f.doorRow as unknown as Record<string, unknown>, n = (v: unknown, a: number, b: number) => typeof v === 'number' && v >= a && v <= b;
