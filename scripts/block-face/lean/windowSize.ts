@@ -10,9 +10,10 @@ import path from 'node:path';
 import sharp from 'sharp';
 import {measureFacade, type FacadeImage} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {classifyPixel} from '../../../src/canalRecall/blockFace/stripPalette.ts';
-import {clusterOpen, drawnWindows, FRONT_SPLIT, fitFrontSplit, splitCandidates, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {clusterOpen, drawnWindows, frameInclusive, FRONT_SPLIT, fitFrontSplit, splitCandidates, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import type {FaceDesigns} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
+import {PREWAR_JOINERY} from '../../../src/canalRecall/buildingRecipe/fit.ts';
 
 export type Raw = {rgb: Uint8Array; width: number; height: number};
 export async function readRaw(file: string): Promise<Raw> {
@@ -96,7 +97,9 @@ function brightCells(img: FacadeImage, cols: number, rows: number, cell: number,
  */
 export function frontReadings(raw: Raw, a: {spans: {pandId: string; px: [number, number]}[]; ppm: number; heightM: number; fc: any[]; intent: BlockFaceIntent; designOf: (pandId: string) => string;
   /** Multi-front plots whose front split was measured (measureSplits): their fronts are read, window groups joined. */
-  measured?: Map<string, number>}): FrontWindowReading[] {
+  measured?: Map<string, number>;
+  /** Round B: plots built before 1940 (the kit draws their windows in a 0.115 m frame, PREWAR_JOINERY). */
+  preWar?: (pandId: string) => boolean}): FrontWindowReading[] {
   const houses = houseIntents(a.intent), out: FrontWindowReading[] = [];
   a.spans.forEach((s, i) => {
     const f = a.fc[i], fronts: any[] = f?.fronts ?? [], hf = houses[i]?.fronts ?? [];
@@ -113,12 +116,15 @@ export function frontReadings(raw: Raw, a: {spans: {pandId: string; px: [number,
       const bands = storeyBands(fr.storeyHeightsM, fr.groundStoreys, (hf[k] as any)?.storeys);
       const sub: [number, number] = [px[0] + Math.round(t0 * a.ppm), px[0] + Math.round(t1 * a.ppm)];
       // Drawn openings in span metres; the strip reading in the front's own metres from t0: shift the drawn ones.
-      const drawn = drawnWindows(glazed.map((o: any) => ({...o, t0: o.t0 - t0, t1: o.t1 - t0})), bands, [0, t1 - t0]);
+      // Round B: frame-inclusive on both sides: the front's own frame (windowFrames.frame, else the kit's pre-1940 frame).
+      const frameM = (hf[k] as any)?.windowFrames?.frame ?? (a.preWar?.(s.pandId) ? PREWAR_JOINERY.frameM : undefined);
+      const drawn = drawnWindows(glazed.map((o: any) => ({...o, t0: o.t0 - t0, t1: o.t1 - t0})), bands, [0, t1 - t0], frameM);
       // A multi-front design (schuyt-18-34 237370: four fronts at equal shares of a 16.8 m block) is cut into fronts by
       // the design's shares, not by the photo's: the strip's windows of a share need not be that front's, so it is not read.
       const multi = fronts.length > 1 && !split;
       const strip = multi ? null : split ? (grid ? stripWindows({...sliceGrid(grid, Math.round(t0 / grid.cell), Math.round(t1 / grid.cell)), bands, groupM: a.measured!.get(s.pandId)!, minColumnShare: WINDOW_FRAMES.columnShare}) : null)
-        : stripSpan(raw, sub, a.ppm, a.heightM, bands);
+        // Round B (frame-inclusive openings): the plain cluster read and the read with white frames counted, combined.
+        : frameInclusive(stripSpan(raw, sub, a.ppm, a.heightM, bands), stripSpan(raw, sub, a.ppm, a.heightM, bands, undefined, true));
       out.push({pandId: s.pandId, design: a.designOf(s.pandId), front: k, widthM: +(t1 - t0).toFixed(2), strip, drawn,
         ...(multi ? {unread: `one of ${fronts.length} fronts cut by the design's shares, not the photo's`} : {})});
     });

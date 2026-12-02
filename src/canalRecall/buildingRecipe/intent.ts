@@ -394,6 +394,22 @@ export interface FrontIntent {
    */
   axisHeads?: Record<string, {kind: 'round' | 'segmental' | 'flat'; storeys: number[]}>;
   /**
+   * Window size per axis where it differs from the storey's (round B, 2026-12-02; key = axis index on the shared grid, left
+   * to right as seen): the stair window of a row house, one small window over the door axis beside two tall ones on every
+   * upper storey (heije-40-56, bellamy-127-141, hasebroek-105-115, 1910s Bellamybuurt and De Baarsjes rows). `height` the
+   * window height as a share of the storey (0.15..0.9), `width` metres (0.3..2.5), `head` the head line as a share of the
+   * storey (0.4..0.98; default the storey's own line, so a small window hangs from its neighbours' head), `storeys` the
+   * storeys (1..storeys-1; default every storey above the ground). At least one of height and width. Absent = byte-identical.
+   */
+  axisSizes?: Record<string, {height?: number; width?: number; head?: number; storeys?: number[]}>;
+  /**
+   * Mullion width (m, 0.02..0.3; round B, 2026-12-02: hooch-8-22, bellamy-113-121, obrecht-75-81): the mullions between the
+   * lights of every storey window of a multi-light kind (casement kinds, two-light, cross, cross-transom, t-window; never
+   * a sash's glazing bars) as the photo shows them: broad white timber posts at 0.1-0.15, slim metal ones at 0.03. Erker
+   * and oriel lights are not covered. Absent = each kind's own mullion, byte-identical.
+   */
+  mullionWidth?: number;
+  /**
    * One front of a pand with several fronts on the street, raised over its lower neighbour with a full-depth body behind
    * it: its flat roof band keeps its own eaves (a stepped flat roof) instead of being read as a tower bay that takes the
    * neighbour's roof (a front-plane wall with nothing behind it). Jan Evertsenstraat 52-56 (the row house beside the low
@@ -2132,6 +2148,18 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         if (!/^\d+$/.test(k) || Number(k) >= frontGrid(f)) problems.push(`${at}.axisHeads.${k}: an axis index within 0..${frontGrid(f) - 1}`);
         if (!v || !['round', 'segmental', 'flat'].includes(v.kind as string)) problems.push(`${at}.axisHeads.${k}.kind: round, segmental or flat`);
         if (!Array.isArray(v?.storeys) || !v.storeys.length || v.storeys.some(x => !Number.isInteger(x) || x < 1 || x >= f.storeys)) problems.push(`${at}.axisHeads.${k}.storeys: storey indices within 1..${f.storeys - 1}`);
+      }
+    }
+    if (f.mullionWidth !== undefined && !(typeof f.mullionWidth === 'number' && f.mullionWidth >= 0.02 && f.mullionWidth <= 0.3)) problems.push(`${at}.mullionWidth: 0.02..0.3 m`);
+    if (f.axisSizes !== undefined) {
+      const az = f.axisSizes as Record<string, Record<string, unknown>>;
+      const n = (v: unknown, lo: number, hi: number) => v === undefined || (typeof v === 'number' && v >= lo && v <= hi);
+      if (!az || typeof az !== 'object' || Array.isArray(az) || !Object.keys(az).length) problems.push(`${at}.axisSizes: {"<axis>": {height?, width?, head?, storeys?}}`);
+      else for (const [k, v] of Object.entries(az)) {
+        if (!/^\d+$/.test(k) || Number(k) >= frontGrid(f)) problems.push(`${at}.axisSizes.${k}: an axis index within 0..${frontGrid(f) - 1}`);
+        if (!v || typeof v !== 'object' || Object.keys(v).some(x => !['height', 'width', 'head', 'storeys'].includes(x)) || (v.height === undefined && v.width === undefined)
+          || !n(v.height, 0.15, 0.9) || !n(v.width, 0.3, 2.5) || !n(v.head, 0.4, 0.98)) problems.push(`${at}.axisSizes.${k}: {height 0.15..0.9, width 0.3..2.5 m, head 0.4..0.98, storeys}, height or width`);
+        if (v?.storeys !== undefined && (!Array.isArray(v.storeys) || !v.storeys.length || v.storeys.some(x => !Number.isInteger(x) || x < 1 || x >= f.storeys))) problems.push(`${at}.axisSizes.${k}.storeys: storey indices within 1..${f.storeys - 1}`);
       }
     }
     problems.push(...eavesOverhangProblems(f, at));

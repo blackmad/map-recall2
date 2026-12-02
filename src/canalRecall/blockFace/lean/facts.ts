@@ -120,5 +120,10 @@ export function readForDraft(r: import('./frontRead.ts').FrontReadFields): Recor
   if (r.ground !== 'unsure') o.ground = r.ground;
   if (r.erker !== 'unsure' && r.erker !== 'none') o.erker = r.erker;
   if (r.colsSure) o.windowOpenings = r.wideCols ? `${r.cols} (${r.wideCols} wide)` : r.cols;
+  // Round B item 2: only what changes the description; the code settles the rest (frontAnswers.ts).
+  if (r.frame && r.frame !== 'unsure') o.frames = r.frame;
+  if (r.roof === 'tree' || r.roof === 'not-in-frame') o.roof = `not seen (${r.roof === 'tree' ? 'a tree hides it' : 'cut off by the photo'}): draw the cornice only, no gable, dormers or roof form you cannot see`;
+  if (r.groundRun && r.groundRun !== 'own') o.groundRun = r.groundRun === 'shop-run' ? 'one shopfront runs across this plot and its neighbour' : 'one stucco ground band runs across this plot and its neighbour';
+  if (r.transient && r.transient !== 'none') o.inFrontNow = `${r.transient}: not the building; draw what stands behind it in the plain period default of its series, never the ${r.transient}`;
   return o;
 }

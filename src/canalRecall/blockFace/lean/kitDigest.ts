@@ -20,6 +20,8 @@ export interface DigestField {
   min?: number;
   max?: number;
   enumSource?: string;
+  /** Round B: a schema field no lane design uses, shown with its schema type (SURFACED_FIELDS). */
+  surfaced?: string;
 }
 
 export interface KitDigest { designs: number; fields: DigestField[]; enums: EnumSpec[] }
@@ -76,6 +78,94 @@ function enumFor(path: string, enums: EnumSpec[]): EnumSpec | undefined {
     .sort((a, b) => b.suffix.length - a.suffix.length)[0];
 }
 
+/**
+ * Round B (Fable critique 2026-12-02 item 2: `doorPairs`/`doorSurround`/`plinth` exist in the schema but are missing from
+ * the digest, so no author ever used them): schema fields the kit draws that no lane-authored design has used yet. The
+ * table lists only fields some design uses, so these were invisible; they are shown with their schema type and marked
+ * unused. `kitDigest.test.ts` checks each path is a member of the recipe intent and that every other FrontIntent member
+ * is either in the table, surfaced here, or named in NOT_FOR_AUTHORS with the reason.
+ */
+export const SURFACED_FIELDS: readonly {path: string; type: string}[] = [
+  // The ground storey (David on mieris-14-22 and the Frederik Hendrikbuurt rows).
+  {path: 'fronts[].doorLeaf.span', type: 'number 0.8..2.6 (m, the door opening)'},
+  {path: 'fronts[].doorLeaf.leaves', type: 'integer 1..2'},
+  {path: 'fronts[].doorLeaf.panels', type: 'boolean'},
+  {path: 'fronts[].doorLeaf.glazedUpper', type: 'number 0.2..0.6 (glazed share of the leaf)'},
+  {path: 'fronts[].doorLeaf.fanlightPanes', type: 'integer 1..8'},
+  {path: 'fronts[].doorLeaf.arch', type: 'boolean (a segmental brick arch over door and fanlight)'},
+  {path: 'fronts[].doorPairs', type: 'boolean (two house doors side by side in every door bay; not with doorArch or doorLeaf)'},
+  {path: 'fronts[].pairTransom', type: 'boolean (with doorPairs: one transom light over both doors)'},
+  {path: 'fronts[].doorSurround.pilaster', type: 'number 0.08..0.5 (m)'},
+  {path: 'fronts[].doorSurround.cap', type: 'number 0.1..0.8 (m)'},
+  {path: 'fronts[].wideGround.from', type: 'integer (axis)'},
+  {path: 'fronts[].wideGround.to', type: 'integer (axis, > from)'},
+  {path: 'fronts[].plinth', type: 'one of full|low (with a basement)'},
+  {path: 'fronts[].shutters', type: 'one of none|ground|all'},
+  {path: 'fronts[].basementBars', type: 'boolean'},
+  // Windows.
+  {path: 'fronts[].windowFrames.frame', type: 'number 0.04..0.18 (m)'},
+  {path: 'fronts[].glassTone.colour', type: 'hex colour (the panes as the photo shows them; never the wall colour)'},
+  {path: 'fronts[].glassTone.evidence', type: 'free text: what in the photo shows it'},
+  {path: 'fronts[].axisHeads.<n>.kind', type: 'one of round|segmental|flat'},
+  {path: 'fronts[].axisHeads.<n>.storeys', type: 'list'},
+  {path: 'fronts[].storeyWindowWidths.<n>', type: 'number (m)'},
+  {path: 'fronts[].axisSizes.<n>.height', type: 'number 0.15..0.9 (share of the storey)'},
+  {path: 'fronts[].axisSizes.<n>.width', type: 'number 0.3..2.5 (m)'},
+  {path: 'fronts[].axisSizes.<n>.head', type: 'number 0.4..0.98 (head line, share of the storey)'},
+  {path: 'fronts[].axisSizes.<n>.storeys', type: 'list'},
+  {path: 'fronts[].mullionWidth', type: 'number 0.02..0.3 (m)'},
+  {path: 'fronts[].windowSills', type: 'one of consoles'},
+  {path: 'fronts[].stairLight.axis', type: 'integer'},
+  {path: 'fronts[].stairLight.breadth', type: 'number 0.12..1.2 (m)'},
+  {path: 'fronts[].stairLight.from', type: 'list [storey, share]'},
+  {path: 'fronts[].stairLight.to', type: 'list [storey, share]'},
+  // Walls and crowns.
+  {path: 'fronts[].quoins', type: 'one of none|stone'},
+  {path: 'fronts[].jambBlocks.count', type: 'integer'},
+  {path: 'fronts[].jambBlocks.rise', type: 'number (m)'},
+  {path: 'fronts[].jambBlocks.reach', type: 'number (m)'},
+  {path: 'fronts[].pierBlocks.long', type: 'number (m)'},
+  {path: 'fronts[].pierBlocks.short', type: 'number (m)'},
+  {path: 'fronts[].pierBlocks.rise', type: 'number (m)'},
+  {path: 'fronts[].tilePanels.storeys', type: 'list'},
+  {path: 'fronts[].tilePanels.colour', type: 'hex colour (measured)'},
+  {path: 'fronts[].crownGroups[].from', type: 'integer (axis)'},
+  {path: 'fronts[].crownGroups[].to', type: 'integer (axis)'},
+  {path: 'fronts[].crownStepCap', type: 'one of point|flat'},
+  {path: 'fronts[].atticLight.light', type: 'number 0.4..1.6 (m)'},
+  {path: 'fronts[].atticLight.sill', type: 'number -0.5..2 (m)'},
+  {path: 'fronts[].dormerLights', type: 'integer 1..8'},
+  {path: 'palette.sash', type: 'hex colour (glazing bars, when they differ from the frame)'},
+];
+
+/**
+ * FrontIntent members authors are not shown, each with the reason (kitDigest.test.ts fails on any other hidden member).
+ * Code-set: a settle or the compiler writes them. Other districts: the kit draws them for building types the ring faces
+ * do not have; surface them when a face needs one.
+ */
+export const NOT_FOR_AUTHORS: Readonly<Record<string, string>> = {
+  crownHalf: 'code-set (crownHalves.ts settles a gable over a party wall)', eavesHeight: 'code-set (the measured eaves, continuity)', leanDegrees: 'canal-belt fronts built op vlucht; no ring face leans',
+  repeat: 'whole-building modules, not a face plot', piers: 'margin piers; the settle cannot size them (windowSize.ts)', crownStepPointRise: 'glossary (STEPPED POINTED GABLE)', crownStepNeck: 'glossary (STEPPED POINTED GABLE)',
+  storeyRibbons: '1930s ribbon windows (Rivierenbuurt); no ring face', extraDoorBays: 'Landlust slot blocks', doorRow: 'Landlust slot blocks', stoop: 'code-set (foot read, entrance.ts)',
+  basementDoor: 'canal-belt souterrain door (entrance.ts sets it)', stoopRails: 'canal-belt stoops (entrance.ts)', atticWindowWidth: 'canal-belt neck window; atticLight says it on faces',
+  loggia: 'Transvaalbuurt 1922 loggias; no ring face', friezeVents: 'canal-belt attic lights', corbelTable: 'Duivelseiland corbel tables; no ring face', eavesOverhang: 'Plan Zuid flat-roof overhangs; no ring face',
+  dormerParty: 'Treslong half dormers', dormerHoist: 'De Pijp shop rows', dormerCap: 'hoist caps (canal belt)',
+};
+
+/** The member names of an exported interface in the validator source (one level). */
+export function interfaceMembers(src: string, name: string): string[] {
+  const lines = src.split('\n'), start = lines.findIndex(l => l.startsWith(`export interface ${name} `)), out: string[] = [];
+  if (start < 0) return out;
+  let depth = 0;
+  for (let i = start; i < lines.length; i++) {
+    const l = lines[i];
+    if (depth === 1) { const m = /^ {2}([a-zA-Z]+)\??:/.exec(l); if (m) out.push(m[1]); }
+    for (const c of l.replace(/\/\*.*?\*\//g, '').replace(/'[^']*'/g, '').replace(/`[^`]*`/g, '')) { if (c === '{') depth++; if (c === '}') depth--; }
+    if (i > start && depth === 0) break;
+  }
+  return out;
+}
+
 export function buildKitDigest(designs: object[], validatorSrc: string): KitDigest {
   const enums = validatorEnums(validatorSrc);
   const acc = new Map<string, {used: Set<number>; vals: unknown[]}>();
@@ -106,6 +196,9 @@ export function buildKitDigest(designs: object[], validatorSrc: string): KitDige
     }
     fields.push(f);
   }
+  // Round B: the schema fields no lane design uses yet, with their schema type (SURFACED_FIELDS).
+  for (const x of SURFACED_FIELDS) if (!fields.some(f => f.path === x.path)) fields.push({path: x.path, used: 0, kind: 'string', surfaced: x.type});
+  fields.sort((a, b) => a.path.localeCompare(b.path));
   return {designs: designs.length, fields, enums};
 }
 
@@ -113,6 +206,7 @@ export function buildKitDigest(designs: object[], validatorSrc: string): KitDige
 export function kitDigestText(d: KitDigest, minUsed = 1): string {
   const lines = [`Kit vocabulary: the fields lane-authored designs use (${d.designs} houses). path: type [allowed values] (houses using it)`];
   for (const f of d.fields) {
+    if (f.surfaced) { lines.push(`${f.path}: ${f.surfaced} (unused so far; the kit draws it)`); continue; }
     if (f.used < minUsed || f.kind === 'object') continue;
     let t: string = f.kind;
     if (f.kind === 'enum') t = `one of ${f.values!.join('|')}`;
@@ -172,6 +266,12 @@ export const KIT_GLOSSARY = [
   'GABLE FINISH: a plastered gable is renderedGable {"bargeboard": 0.15 (m, 0.08-0.4), "colour": "#e8dfc4"} (a crown field: on a crown variant). Stone stripes across a brick gable are brickStripes (a front/body field, not a crown field: patch the plot) [{"rise": [14.2, 19.5], "pitch": 0.9, "stripe": 0.3}], rise in METRES over the street from about the eaves to the gable top, with palette.band the stripe colour; stripes over the eaves are clipped to the gable outline.',
   'STONE DORMER (a cream aedicule round a small window, pilasters and a pediment): dormerStyle pediment, dormerBody stone, dormerWindow {"light": 0.8, "apron": 0.35, "tall": 1.1} (window width, apron under it, window height, m), dormerSize.rise the body height (about 2 m).',
   'ROOF OVER DORMERS: when the photo shows sky beside the dormers just over the cornice (no slate face), the roof is low and out of sight: roof.pitchDeg 25-35 with roof.rise 0.3 and no dormerFloor; the dormers then stand proud against the sky as in the photo.',
+  // Round B (Fable critique 2026-12-02): fields the kit draws that no author had used, because the table never showed them.
+  'GROUND STOREY (round B): say the doors and the base as the photo shows them. One house door: doorLeaf {span, leaves 1|2, panels, glazedUpper, fanlightPanes, arch: true when a brick or stone arch spans door and fanlight}. Two house doors side by side in one door bay (each its own frame, a pier or post between): doorPairs true (not with doorLeaf or doorArch), pairTransom true when one fanlight spans both. The ground windows of two or more axes as one wide casement beside the door: wideGround {from, to} (axes, the door outside them). Painted pilasters and a cap round the door: doorSurround {pilaster, cap} (m). A stone base under a basement: plinth full (stone over the whole basement) | low (0.45 m stone, brick above).',
+  'STAIR WINDOW (round B: heije-40-56, bellamy-127-141, hasebroek-105-115): a row house whose door axis carries one small window on every upper storey beside tall ones is axisSizes {"<axis>": {height: share of the storey, width: m, storeys}}: the small window hangs from the storey head line (head to move it); the other axes keep the front\'s size. Never draw it as a third tall window.',
+  'MULLIONS (round B): mullionWidth = the posts between the lights of a multi-light window (casement kinds, two-light, cross) in metres as the photo shows them: broad white timber posts 0.1-0.15, slim metal 0.03. Never on sashes. With windowFrames on the light-pier kinds the mullions already take the frame width; mullionWidth wins.',
+  'WHAT IS NOT THE BUILDING (round B): scaffold, sheeting, hoardings, boarded or blinded windows, lit shop interiors at night and graffitied roller shutters are transient. Draw the building behind them in its plain period default (the series value, else a cornice at the row line, the row\'s wall family, plain tall windows), say the state in schemaLimits as "read, not drawn", and never draw the wrap, the boards or the shutter as architecture.',
+  'HIDDEN ROOF (round B): only a plot whose frontRead says roof "not seen" (a tree crown or the photo\'s top hides everything over the cornice) draws the cornice only (no gable, no dormers, no roof rise), said in schemaLimits; never copy a neighbour\'s roof, never invent one. A roof face you cannot see is no hidden roof: dormers, dormer boxes, gables and roof edges seen over the cornice are drawn as seen, whatever hides the slope.',
 ];
 
 /**

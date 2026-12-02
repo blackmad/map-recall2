@@ -141,3 +141,33 @@ test('dormer body: white timber dormers in the stone slot (not frame-class); val
   assert.throws(bad(h, {dormers: 0}), /dormerBody: needs dormers/);
   assert.throws(bad(h, {dormerStyle: 'box', dormerBody: 'timber'}), /dormerBody: a box dormer/);
 });
+
+test('axis sizes (round B, the stair window per house: heije-40-56, bellamy-127-141, hasebroek-105-115): validation; one axis small under the storey head; absent unchanged; mirrored keys', () => {
+  const h = house('helmers-1899-wall-dormer', '0363100012161336');
+  assert.throws(bad(h, {axisSizes: {'7': {height: 0.4}}}), /axisSizes.7/);
+  assert.throws(bad(h, {axisSizes: {'0': {}}}), /axisSizes.0/);
+  assert.throws(bad(h, {axisSizes: {'0': {height: 0.95}}}), /axisSizes.0/);
+  assert.throws(bad(h, {axisSizes: {'0': {height: 0.4, storeys: [0]}}}), /axisSizes.0.storeys/);
+  const f = facts('helmers-209-253', '0363100012161336');
+  const plain = fitIntent(h, f).recipe.elevations[0].openings.value;
+  const small = fitIntent({...h, fronts: h.fronts.map(x => ({...x, axisSizes: {'0': {height: 0.4, width: 0.7, storeys: [1, 2]}}}))} as CanalHouseIntent, f).recipe.elevations[0].openings.value;
+  const at = (os: typeof plain, id: string) => os.find(o => o.id === id)!;
+  const p = at(plain, 's1-b0'), q = at(small, 's1-b0');
+  assert.equal(q.widthM, 0.7);
+  assert.ok(q.heightM < p.heightM * 0.8, `${q.heightM} vs ${p.heightM}`);
+  assert.ok(Math.abs((q.bottomM + q.heightM) - (p.bottomM + p.heightM)) < 0.02, 'hangs from the storey head line');
+  assert.ok(Math.abs((q.leftM + q.widthM / 2) - (p.leftM + p.widthM / 2)) < 0.01, 'on its axis');
+  assert.deepEqual(at(small, 's1-b1'), at(plain, 's1-b1'), 'the other axes unchanged');
+  assert.deepEqual(at(small, 's3-b0'), at(plain, 's3-b0'), 'only the listed storeys');
+  assert.deepEqual(mirrorFront({...h.fronts[0], bays: 4, axisSizes: {'0': {height: 0.4}}} as FrontIntent).axisSizes, {'3': {height: 0.4}});
+});
+
+test('mullion width (round B: hooch-8-22, bellamy-113-121, obrecht-75-81): casement mullions as measured, sash bars untouched, validation', () => {
+  const h = house('helmers-1899-wall-dormer', '0363100012161336');
+  assert.throws(bad(h, {mullionWidth: 0.5}), /mullionWidth/);
+  const f = facts('helmers-209-253', '0363100012161336');
+  const ops = (patch: Partial<FrontIntent>) => fitIntent({...h, fronts: h.fronts.map(x => ({...x, ...patch}))} as CanalHouseIntent, f).recipe.elevations[0].openings.value.find(o => o.id === 's1-b0')!;
+  assert.equal(ops({windows: 'casement-toplight', mullionWidth: 0.14}).mullionWidthM, 0.14);
+  assert.notEqual(ops({windows: 'casement-toplight'}).mullionWidthM, 0.14);
+  assert.deepEqual(ops({windows: 'sash-6-over-6', mullionWidth: 0.14}), ops({windows: 'sash-6-over-6'}), 'a sash keeps its glazing bars');
+});

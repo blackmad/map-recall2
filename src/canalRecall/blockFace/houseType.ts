@@ -201,6 +201,7 @@ export function mirrorFront(f: FrontIntent): FrontIntent {
   if (f.bayWidths) out.bayWidths = [...f.bayWidths].reverse();
   if (f.bayFill) out.bayFill = [...f.bayFill].reverse();
   if (f.axisHeads) out.axisHeads = Object.fromEntries(Object.entries(f.axisHeads).map(([k, v]) => [String(flipAxis(Number(k))), v]));
+  if (f.axisSizes) out.axisSizes = Object.fromEntries(Object.entries(f.axisSizes).map(([k, v]) => [String(flipAxis(Number(k))), v]));
   if (f.axisWindows) out.axisWindows = Object.fromEntries(Object.entries(f.axisWindows).map(([k, v]) => [String(flipAxis(Number(k))), v]));
   if (f.storeyBayWidths) out.storeyBayWidths = Object.fromEntries(Object.entries(f.storeyBayWidths).map(([k, v]) => [k, [...v].reverse()]));
   if (f.storeyAxes) out.storeyAxes = Object.fromEntries(Object.entries(f.storeyAxes).map(([k, v]) => [k, v.map(flipAxis).sort((p, q) => p - q)]));

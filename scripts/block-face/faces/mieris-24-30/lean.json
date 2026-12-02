@@ -1,9 +1,9 @@
 {
  "face": "mieris-24-30",
- "startedAt": "2026-12-02T02:40:43.441Z",
+ "startedAt": "2026-12-02T10:47:34.391Z",
  "models": {
-  "author": "claude-opus-5-5",
-  "judge": "claude-sonnet-5-5",
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5",
   "partition": "claude-haiku-5-5"
  },
  "stages": {
@@ -104,7 +104,7 @@
      "n": 1,
      "eaves": [
       16.4,
-      16.8
+      16.9
      ],
      "wall": [
       "#ac9474",
@@ -117,7 +117,7 @@
      "n": 2,
      "eaves": [
       14.97,
-      14.2
+      14
      ],
      "wall": [
       "#72664c",
@@ -130,11 +130,11 @@
      "n": 3,
      "eaves": [
       16.77,
-      14.2
+      14
      ],
      "wall": [
       "#9f8d6f",
-      "#795747"
+      "#785748"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -143,7 +143,7 @@
      "n": 4,
      "eaves": [
       15.07,
-      14.2
+      14
      ],
      "wall": [
       "#8b775a",
@@ -154,17 +154,17 @@
     }
    ],
    "notes": [
-    "1: brick parapet over the right part, lower on left; trees partly hide it",
-    "2: stucco cornice at about 14.2; raised plain parapet block on left part not counted",
-    "3: cornice at about 14.2; small gable block with plumb sides over right part",
-    "4: cornice about 14.2; gable block over left part hidden by tree"
+    "1: Brick wall top/parapet; partly hidden by branches, read at top of the raised wall right part",
+    "2: Stucco cornice at 14.0 with a raised side block to 16.6 over part of the front",
+    "3: Stucco cornice at 14.0 with a small gable block over the right part",
+    "4: Cornice at about 14.0, partly hidden by branches; small gable block over left part"
    ]
   },
   "corniceBands": [
-   "#a99982",
-   "#837a60",
-   "#8a896b",
-   "#857b5d"
+   "#a5967e",
+   "#8f8169",
+   "#9f927a",
+   "#8d7d61"
   ],
   "partition": {
    "method": "code",
@@ -206,12 +206,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 19308,
+     "cacheCreation": 23267,
      "cacheRead": 2028,
-     "output": 4832,
-     "total": 26170
+     "output": 3520,
+     "total": 28817
     },
-    "ms": 47228,
+    "ms": 25764,
     "repair": false
    },
    {
@@ -219,33 +219,126 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 14807,
+     "cacheCreation": 18799,
      "cacheRead": 2028,
-     "output": 1185,
-     "total": 18022
+     "output": 1576,
+     "total": 22405
     },
-    "ms": 12364,
+    "ms": 9775,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 19887,
+     "cacheRead": 2028,
+     "output": 2273,
+     "total": 24190
+    },
+    "ms": 12274,
     "repair": true
    }
   ],
   "reconcile": {
    "mismatches": [
     {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 1's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
      "design": "d2",
      "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 3,
      "field": "windowHead",
-     "read": "round",
-     "drawn": "segmental",
-     "fix": "plot 2's upper windows read round heads: windowHead.kind round (a crown variant's own windowHead when its neighbours differ)"
+     "read": "flat",
+     "drawn": "relieving",
+     "fix": "plot 3's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "relieving",
+     "fix": "plot 4's upper windows read flat heads: windowHead.kind flat (a crown variant's own windowHead when its neighbours differ)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
     }
    ],
    "receipts": [
     {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
      "design": "d2",
      "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 3,
      "field": "windowHead",
-     "read": "round",
-     "drawn": "segmental",
+     "read": "flat",
+     "drawn": "relieving",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "windowHead",
+     "read": "flat",
+     "drawn": "relieving",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
      "how": "repair"
     },
     {
@@ -253,7 +346,7 @@
      "n": 1,
      "field": "roof",
      "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
-     "drawn": "the 3DBAG-bounded attic (3DBAG max over the eaves on plots 1 (2.37 m))",
+     "drawn": "the 3DBAG-bounded attic (3DBAG max over the eaves on plots 1 (2.27 m))",
      "how": "code"
     }
    ]
@@ -275,364 +368,101 @@
      3,
      4
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face mieris-24-30-d2:",
+     "Invalid intent mieris-109538:",
+     "front front0.crownAt/crownBays: the front has no crown to place (gable flat)"
+    ],
     "errors": [],
     "settled": []
    }
   ],
-  "windows": [],
-  "skyOverCornice": [
-   1,
-   2,
-   3,
-   4
-  ],
-  "revise": [
+  "windows": [
    {
-    "pass": 2,
-    "tokens": 25421,
-    "note": "These six fixes are: plot 1's storeys lowered to line up with plot 2, plot 2 given brick relieving arches, one balcony instead of two and a raised block a full storey high, and a low, out-of-sight roof on plots 2–4.",
-    "applied": [
-     {
-      "op": "set",
-      "plot": 1,
-      "design": "d1",
-      "front": 0,
-      "scope": "front",
-      "field": "storeyHeights",
-      "valueJson": "[3.4,3.0,3.0,2.9]",
-      "why": "In the photo, plot 1's window rows and cornice line up with plot 2's (cornice band at the same height). The render puts plot 1's cornice about 2.5 m higher, so its storeys are too tall."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d2",
-      "scope": "front",
-      "field": "crowns.block.windowHead",
-      "valueJson": "{\"kind\":\"relieving\",\"tympanum\":\"dark\",\"archRing\":{\"colour\":\"band\",\"style\":\"solid\"}}",
-      "why": "Plot 2's photo shows rectangular windows under orange relieving arches like its neighbours. The render draws round-headed windows."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "design": "d2",
-      "scope": "front",
-      "field": "balconies.storeys",
-      "valueJson": "[2]",
-      "why": "Plot 2's photo shows only one iron balcony on the middle axis, under the second-storey window. There is no balcony on the first storey, which has only a dark recessed frame."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d2",
-      "scope": "front",
-      "field": "crowns.block.tower.rise",
-      "valueJson": "1.0",
-      "why": "On plot 2, the photo shows the flat-topped raised block over bay 0 standing about a full storey above the cornice, with a window in it, level with plot 1's block."
-     }
-    ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d2",
-       "scope": "roof",
-       "field": "roof.pitchDeg",
-       "valueJson": "30",
-       "why": "On plots 2–4, the photo shows sky and a roof-terrace rail straight above the cornice, not a grey slate face. Only the neck gables stand up against the sky."
-      },
-      "why": "Invalid block face mieris-24-30: |  - Invalid intent mieris-105580: |  - roof: unknown field roof"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d2",
-       "scope": "roof",
-       "field": "roof.rise",
-       "valueJson": "0.3",
-       "why": "The photo shows no visible slate roof face above the cornice on plots 2–4, so the roof should be low and out of sight."
-      },
-      "why": "Invalid block face mieris-24-30: |  - Invalid intent mieris-105580: |  - roof: unknown field roof"
-     }
-    ],
-    "guard": {
-     "kept": [
-      "d1",
-      "d2"
+    "design": "d1",
+    "front": 0,
+    "where": "design front 0",
+    "changes": {
+     "windowShare": 0.65,
+     "windowHeights": [
+      0.62,
+      0.78,
+      0.78,
+      0.72,
+      0.52
      ],
-     "worse": []
-    }
-   }
-  ],
-  "selfCheck": [
-   {
-    "dir": "artifacts/lean-faces/mieris-24-30/r0",
-    "checks": [
-     {
-      "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
-     },
-     {
-      "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 1 (100 % of 1 plots) vs model 3",
-      "design": "d1"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
-      "design": "d1"
-     },
-     {
-      "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 3 plots) vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 109538 read 3 vs model 3; 105580 read 3 vs model 3; 075211 strip 2 vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
-      "design": "d2"
-     },
-     {
-      "id": "colour",
-      "pass": false,
-      "detail": "strip over drawn (linear) median 2.218 (4 plots), bar 0.8-1.25"
-     },
-     {
-      "id": "eaves",
-      "pass": true,
-      "detail": "every plot within 0.6 m of the strip eaves"
-     },
-     {
-      "id": "dormers-on-roof",
-      "pass": true,
-      "detail": "no dormers drawn"
-     },
-     {
-      "id": "plots-drawn",
-      "pass": true,
-      "detail": "every plot drawn (cover >= 60 %)"
-     },
-     {
-      "id": "strip-gaps",
-      "pass": true,
-      "detail": "spans contiguous"
-     },
-     {
-      "id": "render-gaps",
-      "pass": true,
-      "detail": "no undrawn stretch inside the face"
-     },
-     {
-      "id": "parapet-roof",
-      "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (121101) roof 3.94 m over its eaves; plot 2 (109538) roof 2.75 m over its eaves"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d1: windows not read on the strip; not gated",
-      "design": "d1"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d2: width strip/drawn 0.69 (1 plot(s)), height share strip-drawn -0.13 (1 storey reading(s))",
-      "design": "d2"
-     },
-     {
-      "id": "wall-colour-photo",
-      "pass": true,
-      "detail": "121101 hue -21 deg; 109538 hue -17 deg; 105580 hue -16 deg, too dark (-0.16); 075211 hue -14 deg, too dark (-0.16)"
-     }
-    ],
-    "triangles": 8219,
-    "instancing": {
-     "groups": [],
-     "savedPercent": 0
-    }
+     "headLines": [
+      0.82,
+      0.9,
+      0.9,
+      0.9,
+      0.74
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; the pre-1940 default cell 0.65 of the bay; storey 2: strip window 0.78 of the storey (head 0.94) vs drawn 0.57 (1 plot(s): 121101); storey 3: strip window 0.72 of the storey (head 1.05) vs drawn 0.53 (1 plot(s): 121101); storey 4: strip window 0.44 of the storey (head 0.97) vs drawn 0.52 (1 plot(s): 121101); kept; storeys 1 unread: the settled storeys' median 0.78 (head 0.9)",
+    "unsettled": []
    },
    {
-    "dir": "artifacts/lean-faces/mieris-24-30/p2",
-    "checks": [
-     {
-      "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
-     },
-     {
-      "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 1 (100 % of 1 plots) vs model 3",
-      "design": "d1"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
-      "design": "d1"
-     },
-     {
-      "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 3 plots) vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 109538 read 3 vs model 3; 105580 read 3 vs model 3; 075211 strip 2 vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
-      "design": "d2"
-     },
-     {
-      "id": "colour",
-      "pass": false,
-      "detail": "strip over drawn (linear) median 2.218 (4 plots), bar 0.8-1.25"
-     },
-     {
-      "id": "eaves",
-      "pass": true,
-      "detail": "every plot within 0.6 m of the strip eaves"
-     },
-     {
-      "id": "dormers-on-roof",
-      "pass": true,
-      "detail": "no dormers drawn"
-     },
-     {
-      "id": "plots-drawn",
-      "pass": true,
-      "detail": "every plot drawn (cover >= 60 %)"
-     },
-     {
-      "id": "strip-gaps",
-      "pass": true,
-      "detail": "spans contiguous"
-     },
-     {
-      "id": "render-gaps",
-      "pass": true,
-      "detail": "no undrawn stretch inside the face"
-     },
-     {
-      "id": "parapet-roof",
-      "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (121101) roof 3.94 m over its eaves; plot 2 (109538) roof 2.75 m over its eaves"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d1: windows not read on the strip; not gated",
-      "design": "d1"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d2: width strip/drawn 0.69 (1 plot(s)), height share strip-drawn -0.13 (1 storey reading(s))",
-      "design": "d2"
-     },
-     {
-      "id": "wall-colour-photo",
-      "pass": true,
-      "detail": "121101 hue -21 deg; 109538 hue -16 deg; 105580 hue -16 deg, too dark (-0.16); 075211 hue -14 deg, too dark (-0.16)"
-     }
-    ],
-    "triangles": 7761,
-    "instancing": {
-     "groups": [],
-     "savedPercent": 0
-    }
-   }
-  ],
-  "unread": [
-   {
-    "id": "opening-rows",
     "design": "d2",
-    "detail": "unread (3/3 plots flagged by exposure: 109538 luma 143 clip 14 %, 105580 luma 161 clip 20 %, 075211 luma 158 clip 12 %): upper window storeys: strip 2 (100 % of 3 plots) vs model 3"
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.58,
+      0.85,
+      0.84,
+      0.85
+     ],
+     "headLines": [
+      0.82,
+      0.8,
+      0.9,
+      0.9,
+      0.9
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 0.7 m vs drawn 1.13 m (median over 1 plot(s): 105580), within 6 % or no consensus; kept; storey 1: strip window 0.49 of the storey (head 0.95) vs drawn 0.57 (1 plot(s): 105580); kept; storey 2: strip window 0.92 of the storey (head 1.45) vs drawn 0.56 (1 plot(s): 075211); storey 3: strip window 0.84 of the storey (head 0.76, the drawn head: the strip heads sit off the drawn storey lines) vs drawn 0.55 (1 plot(s): 105580); storey 4: strip window 0.92 of the storey (head 0.72) vs drawn 0.53 (1 plot(s): 075211)",
+    "unsettled": []
+   }
+  ],
+  "glassRead": [
+   {
+    "design": "d1",
+    "front": 0,
+    "colour": "#fcfdf9",
+    "receipt": "lean glass read (glassRead.ts): d1 glassTone #fcfdf9 (strip: median of 1122 samples in 3 window cells, luminance 252 against the wall's 148)"
    },
    {
-    "id": "colour",
-    "detail": "unread (3 of 4 plots flagged by exposure: 109538 luma 143 clip 14 %, 105580 luma 161 clip 20 %, 075211 luma 158 clip 12 %): strip over drawn (linear) median 2.218 (4 plots), bar 0.8-1.25"
+    "design": "d2",
+    "front": 0,
+    "colour": "#a29073",
+    "receipt": "lean glass read (glassRead.ts): d2 glassTone #a29073 (strip: median of 1689 samples in 7 window cells, luminance 146 against the wall's 178)"
    }
-  ]
- },
- "designs": [
-  {
-   "id": "d1",
-   "kind": "own",
-   "plots": [
-    1
-   ]
-  },
-  {
-   "id": "d2",
-   "kind": "shared",
-   "plots": [
-    3,
-    4
-   ]
-  },
-  {
-   "id": "own-109538",
-   "kind": "own",
-   "plots": [
-    2
+  ],
+  "frontAnswers": [
+   {
+    "design": "d1",
+    "field": "roof",
+    "receipt": "lean hidden roof (frontAnswers.ts): plot 1: a tree hides the roof (Frames white; bare branches hide what is over the top; ivy and door at ground, no shop or scaffold; own door storey.); the cornice only, no gable, dormers or roof form drawn (was gable flat, roof flat)",
+    "drawn": true
+   }
+  ],
+  "doorRead": {
+   "tokens": 5454,
+   "settled": [
+    {
+     "design": "d1",
+     "fields": {
+      "arch": true
+     },
+     "receipt": "lean door read (doorRead.ts): the author's doorLeaf kept; unstated arch from the read (1 door(s) read; span 1.85 m (kit 0.95), two leaves (the kit default), panelled, glazed above (0.25), fanlight of 2 panes, arch over the door)"
+    }
    ]
   }
- ],
- "schemaLimits": [
-  {
-   "component": "balconies per plot",
-   "what": "plot 2 has a single iron balcony on the 2nd floor centre over a recessed panel with a wide flat-headed window on the 1st floor, not the two-storey console stack of plots 3 and 4 (plots 2, 3, 4)"
-  },
-  {
-   "component": "windowHead per storey per plot",
-   "what": "plot 2 centre axis on the 1st floor has a wide square-headed window without arch while its other windows are round-arched (plots 2, 3, 4)"
-  }
- ],
- "staged": {
-  "intent": "artifacts/lean-faces/mieris-24-30/intent.json",
-  "manifestEntry": "artifacts/lean-faces/mieris-24-30/manifest-entry.json",
-  "sheet": "artifacts/lean-faces/mieris-24-30/review/strip-sheet.png"
  },
- "tokensByStage": {
-  "front-read": 7723,
-  "author": 26170,
-  "author-reconcile": 18022,
-  "revise-p2": 25421
- },
- "status": "held:self-check",
- "why": "opening-rows/d1: upper window storeys: strip 1 (100 % of 1 plots) vs model 3; parapet-roof: roof mass over a parapet front: plot 1 (121101) roof 3.94 m over its eaves; plot 2 (109538) roof 2.75 m over its eaves",
- "tokens": 77336,
- "seconds": 125
+ "status": "failed",
+ "why": "compile: Invalid block face mieris-24-30:",
+ "tokens": 88619,
+ "seconds": 73
 }

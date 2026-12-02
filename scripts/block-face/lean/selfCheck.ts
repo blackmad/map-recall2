@@ -3,6 +3,7 @@
  * --install) into artifacts/lean-faces/<face>/<round>/, draw the strip sheet (review.ts) there, and run the numeric gates
  * (src/canalRecall/blockFace/lean/selfCheck.ts).
  */
+import {isPreWar} from '../../../src/canalRecall/buildingRecipe/fit.ts';
 import {rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -167,7 +168,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     modelOrtho: path.join(dir, 'review', 'model-ortho.png'), perPand: report.perPand ?? [], intent});
   // Window size (David 2026-12-01): per plot front the strip's windows against the drawn ones, per design.
   const windows = frontReadings({rgb, width: info.width, height: info.height}, {spans: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
-    heightM: info.height / ff.pixelsPerMetre, fc, intent, designOf: p => designOf.get(p) ?? '?', measured: measuredSplits});
+    heightM: info.height / ff.pixelsPerMetre, fc, intent, designOf: p => designOf.get(p) ?? '?', measured: measuredSplits, preWar: p => isPreWar(ff.plots.find(x => x.pandId === p)?.builtYear)});
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
     installAuditCheck(report.audit),

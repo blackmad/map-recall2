@@ -97,6 +97,8 @@ export function fitOpeningBars<O extends WindowBars & {widthM: number; heightM: 
  * set, the mullions of these kinds are as wide as the frame (at least their own width). No installed front combines
  * `windowFrames` with a casement kind (70 intents checked, all sashes), so every installed front draws as before.
  */
+/** Round B (`mullionWidth`): the window kinds whose vertical bars are mullions between lights, not sash glazing bars. */
+export const MULLION_KINDS = /^(casement-|two-light$|cross$|cross-transom$|t-window$)/;
 export const LIGHT_PIER_KINDS: ReadonlySet<string> = new Set(['casement-triple', 'casement-sidelights-toplight', 'casement-toplight-double', 'casement-pair', 'casement-gridded-toplight-double']);
 export function lightPiers(kind: string, bars: WindowBars, frame: number | undefined): WindowBars {
   if (frame === undefined || !LIGHT_PIER_KINDS.has(kind) || !bars.verticalBars?.length) return bars;
@@ -333,7 +335,13 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
   const bays = Array.isArray(f.bays) ? f.bays : Array(n).fill(f.bays);
   const bars = WINDOW_BARS[f.windows], segmental = f.windows === 'arched' ? {head: 'segmental' as const, headRiseM: 0.18, headSegments: 4} : {};
   // Per-storey pane layout (`storeyWindows`), else the front's.
-  const barsFor = (s: number, axis?: number | null) => { const b = barsOf(s, axis); return kitFrame && (b.verticalBars?.length || b.horizontalBars?.length) && b.mullionWidthM === undefined ? {...b, mullionWidthM: PREWAR_JOINERY.barM} : b; };
+  const barsFor = (s: number, axis?: number | null) => {
+    const b0 = barsOf(s, axis), b = kitFrame && (b0.verticalBars?.length || b0.horizontalBars?.length) && b0.mullionWidthM === undefined ? {...b0, mullionWidthM: PREWAR_JOINERY.barM} : b0;
+    // `mullionWidth` (round B): the mullions of a multi-light window kind as measured (absent = the kind's own).
+    if (f.mullionWidth === undefined || !b.verticalBars?.length) return b;
+    const kind = (s > 0 && axis !== undefined && axis !== null ? f.axisWindows?.[String(axis)] : undefined) ?? f.storeyWindows?.[String(s)] ?? (s === n - 1 ? f.storeyWindows?.last : undefined) ?? f.windows;
+    return MULLION_KINDS.test(kind) ? {...b, mullionWidthM: f.mullionWidth} : b;
+  };
   const barsOf = (s: number, axis?: number | null) => {
     // `axisWindows`: a per-axis kind on the window storeys wins over the storey's and the front's.
     const ak = s > 0 && axis !== undefined && axis !== null ? f.axisWindows?.[String(axis)] : undefined;
@@ -547,6 +555,17 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
         continue;
       }
       const axisHead = axisHeadFor(f, s, plan.axis(b));
+      // `axisSizes` (round B): one axis's windows in their own size on the listed storeys (the stair window per house).
+      const az = axisSizeFor(f, s, plan.axis(b));
+      if (az) {
+        const aw = round(Math.min(az.width ?? winW, pitch * 0.92)), ah = az.height !== undefined ? h * az.height : winH;
+        const ahead = axisHead ? axisHead(aw) : s > 0 || f.archedStoreys?.includes(s) || headStorey(s) ? headFor(s, aw) : {};
+        const ah2 = 'headRiseM' in ahead && ahead.headRiseM! > 0.3 ? Math.min(h - 0.25, Math.max(ah, ahead.headRiseM! / 0.42)) : ah;
+        // The head stays on the storey's line (the neighbours' window head) unless the axis states its own.
+        const top = az.head !== undefined ? h * az.head : Math.min(sill, h - 0.12 - winH) + winH;
+        openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: round(centre - aw / 2), bottomM: round(y + Math.max(h * 0.06, Math.min(top, h - 0.12) - ah2)), widthM: aw, heightM: round(ah2), trimWidthM: frameM, ...barsFor(s, plan.axis(b)), ...ahead, frameSurface: 'trim', barSurface: 'trim'});
+        continue;
+      }
       const head = axisHead ? axisHead(winW) : s > 0 || f.archedStoreys?.includes(s) || headStorey(s) ? headFor(s, winW) : {};
       // A round head needs height for its arch above the sash rail.
       const h2 = 'headRiseM' in head && head.headRiseM! > 0.3 ? Math.min(h - 0.25, Math.max(winH, head.headRiseM! / 0.42)) : winH;
@@ -700,6 +719,17 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
  * `axisHeads`: the head of the windows of one axis on the listed storeys where it differs from the front's (Eerste
  * Helmersstraat 233-239: the round-arched centre window of the top storey over segmental ones). Null = the front's head.
  */
+/**
+ * `axisSizes` (round B, the stair window per house: heije-40-56, bellamy-127-141, hasebroek-105-115): the window size of
+ * one axis on its storeys (`storeys`, default every storey above the ground): `height` a share of the storey, `width`
+ * metres, `head` the head line as a share of the storey (default the storey's own line). Null when absent (byte-identical).
+ */
+export function axisSizeFor(f: FrontIntent, s: number, axis: number | null): {height?: number; width?: number; head?: number} | null {
+  const a = axis === null || axis === undefined || s < 1 ? undefined : f.axisSizes?.[String(axis)];
+  if (!a || (a.storeys ? !a.storeys.includes(s) : false)) return null;
+  return a;
+}
+
 export function axisHeadFor(f: FrontIntent, s: number, axis: number | null): ((w: number) => {head?: 'segmental'; headRiseM?: number; headSegments?: number}) | null {
   const a = axis === null || axis === undefined ? undefined : f.axisHeads?.[String(axis)];
   if (!a || !a.storeys.includes(s)) return null;
