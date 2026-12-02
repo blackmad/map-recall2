@@ -1,0 +1,159 @@
+{
+ "street": "Hugo de Grootkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152373",
+   "addresses": [
+    "Hugo de Grootkade 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000674783"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152728",
+   "addresses": [
+    "Hugo de Grootkade 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 8A-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000674773"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157021",
+   "addresses": [
+    "Hugo de Grootkade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000674768"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166649",
+   "addresses": [
+    "Hugo de Grootkade 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000674760"
+    },
+    {
+     "address": "Hugo de Grootkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012578285"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158643",
+   "addresses": [
+    "Hugo de Grootkade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000674751"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157839",
+   "addresses": [
+    "Hugo de Grootkade 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 2A-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000674742"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160087",
+   "addresses": [
+    "Hugo de Grootkade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hugo de Grootkade 2-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000674738"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236088",
+   "addresses": [],
+   "groundUnits": [
+    {
+     "address": "Nassaukade 129-H",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010001005566"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12923838391,
+     "lngLat": [
+      4.8748256,
+      52.3734986
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  }
+ ]
+}
