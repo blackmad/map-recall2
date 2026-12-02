@@ -29,7 +29,7 @@ import {LAST_STAGED_DIR} from '../../../src/canalRecall/blockFace/lean/neverWors
 import {snapshotJudged} from './never-worse.ts';
 import {foldThinTopStoreys, settleCrownSeries} from '../../../src/canalRecall/blockFace/lean/crownSeries.ts';
 import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
-import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {keepInFamily, screenedHold, seriesFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
@@ -200,7 +200,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
       if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam, d.id);
     }
-    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId), p.design); }
+    // Round 17 (frontRead.ts seriesFamily): a plot of a several-plot design keeps the design's brick family.
+    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, seriesFamily(familyOfPlot(p.pandId), familyOfDesign(p.design), fd.plots.filter(x => x.design === p.design).length), p.design); }
     // Round 12: no crown taller than its span or 3DBAG allows, after any patch (author.ts crownShapeCap).
     for (const n of capDesignCrowns(fd.designs, fd.plots as any, ff.plots)) console.log(`${face}: crown cap ${n}`);
     // Round 13: twin crowns share one rise, gables and raised blocks carry their lights (crownSeries.ts).

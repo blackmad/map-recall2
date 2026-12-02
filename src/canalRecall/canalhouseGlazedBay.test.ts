@@ -38,3 +38,9 @@ test('rejects impossible dimensions and aperture/frame bounds',()=>{
   assert.throws(()=>canalhouseGlazedBay({...sample(),...patch} as CanalhouseGlazedBay,materials),/Glazed bay|glazed bay/);
  }
 });
+test('the pane stands clear of the 3 cm tight band under its bars (obrecht-75-81, lean faces round 17)',()=>{
+ const group=canalhouseGlazedBay({...sample(),capM:0},materials);group.updateMatrixWorld(true);
+ const front=(role:string)=>{let z=-Infinity;group.traverse(o=>{if((o as T.Mesh).isMesh&&o.userData.role===role&&o.parent?.name==='synthetic-bay/front'){const b=new T.Box3().setFromObject(o);z=Math.max(z,b.max.z);}});return z;};
+ const gap=front('frame')-front('glass');
+ assert.ok(gap>=.035-1e-9,`frame face ${gap} m over the glass`);
+});

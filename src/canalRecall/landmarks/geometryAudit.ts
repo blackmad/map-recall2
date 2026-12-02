@@ -397,6 +397,25 @@ function solidAt(w: WallRaster, u: number, v: number): boolean {
  * Plan dimensions are measured along the assembly's facing axis and across it, so a window on a 45-degree wall is not
  * mistaken for a square column.
  */
+/**
+ * A raking board: a slim straight bar on a slant in the wall plane (a gable's edge trim, a stair stringer), at most 20 cm
+ * across its own length, at least 2 m long and tilted 15-75 degrees. Measured by the principal axis of its vertices in the
+ * plane across the facing axis; no window is that shape (maes-113-121's crown-edge trim, lean faces round 17).
+ */
+function raking(s: MaterialSoup, tris: number[], axis: [number, number]): boolean {
+  const pts: [number, number][] = [];
+  for (const t of tris) for (const v of triVerts(s, t)) pts.push([-v[0] * axis[1] + v[2] * axis[0], v[1]]);
+  if (pts.length < 3) return false;
+  const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (const [x, y] of pts) { sxx += (x - cx) ** 2; sxy += (x - cx) * (y - cy); syy += (y - cy) ** 2; }
+  const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy), d: [number, number] = [Math.cos(ang), Math.sin(ang)];
+  let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+  for (const [x, y] of pts) { const a = x * d[0] + y * d[1], b = -x * d[1] + y * d[0]; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+  const tilt = Math.abs(Math.atan2(d[1], d[0]) * 180 / Math.PI) % 180, slant = Math.min(tilt, 180 - tilt);
+  return a1 - a0 >= 2 && b1 - b0 <= 0.2 && slant >= 15 && slant <= 75;
+}
+
 export function nonOpeningShape(s: MaterialSoup, tris: number[], axis: [number, number]): 'not-vertical' | 'post' | undefined {
   let vert = 0, total = 0;
   let a0 = Infinity, a1 = -Infinity, t0 = Infinity, t1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -414,6 +433,7 @@ export function nonOpeningShape(s: MaterialSoup, tris: number[], axis: [number, 
   if (hi <= 0.8 && lo >= 0.6 * hi && dy >= 2 * hi) return 'post';
   // A handrail or beam: at most 20 cm in section and at least 2 m long (a loose sill is shorter and stays judged).
   if (dy <= 0.2 && lo <= 0.2 && hi >= 2) return 'post';
+  if (lo <= 0.2 && raking(s, tris, axis)) return 'post';
   if (total > 0 && vert < 0.4 * total) return 'not-vertical';
   // A thin plate at least 0.5 m deep both ways (a roof-edge fascia plate, a canopy): a sill is shallower.
   if (dy <= 0.2 && lo >= 0.5) return 'not-vertical';
@@ -950,6 +970,11 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       if (hi < -0.8 || lo > 0.8) continue;
       const us = corners.map(([x, z]) => x * w.t[0] + z * w.t[1]);
       if (Math.max(...us) < w.uMin - 0.3 || Math.min(...us) > w.uMax + 0.3 || bb.max[1] < w.vMin - 0.3 || bb.min[1] > w.vMax + 0.3) continue;
+      // Wholly beside the wall (no wall column within the silhouette tolerance of the part's span): not its host. A window
+      // poking past a wall's end still overlaps it and stays judged; a pane standing clear beside it belongs to another wall
+      // (a dormer next to a gable on part of the front, heije-40-56; a canted bay's side light next to a corner chamfer,
+      // obrecht-75-81) and is judged there or counted hostless. Lean faces round 17.
+      if (Math.max(...us) < w.uMin - opt.tol || Math.min(...us) > w.uMax + opt.tol) continue;
       // Wholly above the wall where the part stands: a dormer pane behind the cornice of a low house whose row cluster also
       // holds taller fronts (the cluster's vMax is the tallest member's; Eerste Helmersstraat 217-229 beside 213-215, #81).
       // A window rising past the wall top has its foot inside the wall; a part whose foot clears the wall's local top is a

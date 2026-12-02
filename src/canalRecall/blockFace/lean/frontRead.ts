@@ -12,7 +12,14 @@
 import {labToRgb, rgbToLab, type Rgb} from '../../look/brickTone.ts';
 import {toHex} from '../wallColour.ts';
 
-export const WALL_FAMILIES = ['red-orange', 'red-brown', 'brown', 'yellow', 'dark', 'painted'] as const;
+/** The families the front read's model chooses from (its schema enum; unchanged so cached reads stay valid). */
+export const READ_FAMILIES = ['red-orange', 'red-brown', 'brown', 'yellow', 'dark', 'painted'] as const;
+/**
+ * Every wall family: the read's, plus `grey-buff` (round 17), which only the balanced check assigns (the grey-buff rule,
+ * cronj-1-17 plots 1-4): a grey, faintly warm brick around L* 60, C* 5 that neither brown (C* from 8) nor yellow (C* from
+ * 18) holds; drawn into brown or yellow it came out brown or yellow, two plots of one design in two tints.
+ */
+export const WALL_FAMILIES = [...READ_FAMILIES, 'grey-buff'] as const;
 export type WallFamily = typeof WALL_FAMILIES[number];
 
 /**
@@ -28,7 +35,10 @@ export const FAMILY_BOX: Record<Exclude<WallFamily, 'painted'>, {L: [number, num
   brown: {L: [24, 52], C: [8, 24], hue: [50, 80]},
   yellow: {L: [55, 82], C: [18, 48], hue: [68, 98]},
   dark: {L: [8, 30], C: [0, 12], hue: [0, 360]},
+  'grey-buff': {L: [52, 72], C: [2, 12], hue: [60, 105]},
 };
+/** Families the lightness rule may move a read into: not `grey-buff`, which only the grey-buff rule assigns. */
+const LIGHT_TARGETS = (Object.keys(FAMILY_BOX) as Exclude<WallFamily, 'painted'>[]).filter(f => f !== 'grey-buff');
 
 const lch = (lab: readonly number[]) => ({L: lab[0], C: Math.hypot(lab[1], lab[2]), hue: (Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360});
 const clampN = (v: number, [a, b]: readonly [number, number]) => Math.max(a, Math.min(b, v));
@@ -76,8 +86,8 @@ export function familyDistance(lab: readonly number[], family: Exclude<WallFamil
  * L* 56-63 at C* 4-10: greyer than any red-brown brick (C* from 12) and lighter than its box (L* to 46), 19-26 off it
  * by familyDistance, yet the light rule reads L* alone (10-17 over the box, under its 20) and flipped none. Over the 171
  * front-read plots of 98 faces no other red-brown read is under C* 10.5 and over L* 51 (the nearest: mieris-14-22 plot 5
- * and mieris-24-30 plot 3 at C* 11, maes-113-121 plot 4 at L* 51). Per plot, like the overcast rule, to the nearest of
- * brown and yellow. No clip guard: washed-out red brick keeps its chroma (hondecoeter-18-30 plots 1-3, 4-14 % clipped,
+ * and mieris-24-30 plot 3 at C* 11, maes-113-121 plot 4 at L* 51). Per plot, like the overcast rule; since round 17 to
+ * the `grey-buff` family (round 16 took the nearest of brown and yellow). No clip guard: washed-out red brick keeps its chroma (hondecoeter-18-30 plots 1-3, 4-14 % clipped,
  * C* 14-19), and cronj's plots 2-3 are 6-12 % clipped by their white frames.
  */
 export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2, darkBrickC: 8, lightClipMax: 0.03, greyC: 1.5, greyOver: 5} as const;
@@ -85,13 +95,12 @@ export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAM
   if (read === 'painted' || lab[0] < c.minL) return {family: read, changed: false, why: read === 'painted' ? 'painted' : 'crushed'};
   const L = lab[0], box = FAMILY_BOX[read], why = `balanced L*${L.toFixed(0)} C*${Math.hypot(lab[1], lab[2]).toFixed(0)} hue ${((Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360).toFixed(0)}`;
   if ((L - box.L[1] >= c.lightOver || box.L[0] - L >= c.lightOver) && !(exposure && exposure.clippedShare > c.lightClipMax)) {
-    const best = (Object.keys(FAMILY_BOX) as Exclude<WallFamily, 'painted'>[]).map(f => [f, familyDistance(lab, f)] as const).sort((a, b) => a[1] - b[1])[0][0];
+    const best = LIGHT_TARGETS.map(f => [f, familyDistance(lab, f)] as const).sort((a, b) => a[1] - b[1])[0][0];
     if (best !== read) return {family: best, changed: true, rule: 'light', why: `${why}: outside ${read}'s L* ${box.L.join('-')} by ${Math.max(L - box.L[1], box.L[0] - L).toFixed(0)}`};
   }
   const C = Math.hypot(lab[1], lab[2]);
   if (read === 'red-brown' && C <= box.C[0] - c.greyC && L > box.L[1] + c.greyOver) {
-    const best = (['brown', 'yellow'] as const).map(f => [f, familyDistance(lab, f)] as const).sort((a, b) => a[1] - b[1])[0][0];
-    return {family: best, changed: true, rule: 'grey-buff', why: `${why}: greyer and lighter than red-brown brick (C* under ${box.C[0]}, L* over ${box.L[1]}), grey-buff`};
+    return {family: 'grey-buff', changed: true, rule: 'grey-buff', why: `${why}: greyer and lighter than red-brown brick (C* under ${box.C[0]}, L* over ${box.L[1]}), grey-buff`};
   }
   if (read === 'yellow' && box.L[0] - L >= c.yellowUnder && familyDistance(lab, 'brown') === 0) return {family: 'brown', changed: true, rule: 'overcast', why: `${why}: buff under an overcast sky, ${(box.L[0] - L).toFixed(0)} under yellow's L* and inside brown`};
   // wenslauer-1-35 plots 5-8 (round 13): dark brown brick read `dark` (the vocabulary's black or anthracite paint) drew
@@ -183,7 +192,7 @@ export interface FrontReadAnswer { plots: FrontReadPlot[] }
 export const FRONT_READ_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['plots'],
   properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure', 'screen'],
-    properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...WALL_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'},
+    properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...READ_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'},
       gable: {type: 'string', enum: [...READ_GABLES]}, stepCap: {type: 'string', enum: [...READ_STEP_CAPS]}, windowHead: {type: 'string', enum: [...READ_HEADS]},
       ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}, screen: {type: 'string', enum: [...READ_SCREENS]}}}}},
 } as const;
@@ -223,4 +232,15 @@ export function eavesWithRead(e: {bagM: number; skylineM: number | null; useM: n
   const ok = sky !== null ? readM <= sky + CORNICE_READ.overSkyM && readM >= sky - CORNICE_READ.belowSkyM : Math.abs(readM - e.bagM) <= CORNICE_READ.offBagM;
   if (!ok) return {useM: e.useM, why: `${e.why}; front read ${readM} m refused (${+ref.toFixed(2)} m reference)`, readM};
   return {useM: +readM.toFixed(2), why: `front read cornice ${readM} m (skyline ${e.skylineM ?? 'unread'}, 3DBAG ${+e.bagM.toFixed(2)})`, readM};
+}
+
+/**
+ * Series consensus (round 17): the family a plot's own palette override keeps. A plot in a design of several plots takes
+ * the design's family (its plots' most common) when both are brick families: one design is one series, so its plots
+ * differ in tint within one family, never across two (cronj-1-17 plots 3 and 4, design d2, drew brown and yellow).
+ * Painted plots and a design of one keep the plot's own reading.
+ */
+export function seriesFamily(plot: WallFamily | undefined, design: WallFamily | undefined, designPlots: number): WallFamily | undefined {
+  if (designPlots < 2 || !plot || !design || plot === 'painted' || design === 'painted') return plot;
+  return design;
 }

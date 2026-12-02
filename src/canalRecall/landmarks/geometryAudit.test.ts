@@ -868,3 +868,40 @@ test('within-walls: a window head 2 cm under the eaves is inside (a strip thinne
   assert.equal(r.judged, 1);
   assert.equal(r.failing.length, 0, JSON.stringify(r.failing.map(f => f.outsideM2)));
 });
+
+// Lean faces round 17: the install audit refused four faces for parts that were never this wall's openings.
+
+/** An oriented box (frame-class 'white') of length `len`, `thick` across, `depth` deep, centred at `c` and turned `deg` in the x-y plane. */
+function bar(c: V3, len: number, thick: number, depth: number, deg: number): {mat: string; pts: V3[]}[] {
+  const a = deg * Math.PI / 180, u: V3 = [Math.cos(a) * len / 2, Math.sin(a) * len / 2, 0], v: V3 = [-Math.sin(a) * thick / 2, Math.cos(a) * thick / 2, 0];
+  const p = (su: number, sv: number, sz: number): V3 => [c[0] + su * u[0] + sv * v[0], c[1] + su * u[1] + sv * v[1], c[2] + sz * depth / 2];
+  const q = (...k: [number, number, number][]) => ({mat: 'white', pts: k.map(([a1, b1, z]) => p(a1, b1, z))});
+  return [q([-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]), q([-1, 1, -1], [1, 1, -1], [1, -1, -1], [-1, -1, -1]),
+    q([-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]), q([-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]),
+    q([1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]), q([-1, -1, 1], [-1, 1, 1], [-1, 1, -1], [-1, -1, -1])];
+}
+
+test('within-walls: a pane standing wholly beside a wall is not judged against it (heije-40-56 dormers, obrecht-75-81 bay sides)', () => {
+  // A 6 m front (x 0..6) and a pane 20 cm clear of its end in the same plane: inside the old 0.3 m lateral reach it was judged
+  // against this wall and failed whole; it belongs to another wall or none.
+  const small = {min: [0, 0, 0] as V3, max: [6, 9, 8] as V3, mat: 'brick'};
+  const r = openingsWithinWalls(boxes(small, glassBox(6.2, 7, 4, 5.5)));
+  assert.equal(r.judged, 0);
+  assert.deepEqual(r.failing, []);
+  // Overlapping the end it is still judged and fails (a window past the wall end, above).
+  assert.equal(openingsWithinWalls(boxes(small, glassBox(5.6, 6.8, 4, 5.5))).failing.length, 1);
+});
+
+test('within-walls: a raking trim bar on a gable edge is a board, not an opening (maes-113-121 crown edge)', () => {
+  // The east rake of gabledBlock runs (6, 13) to (12, 9): a 6 cm trim centred on it, 4 cm deep, standing on the wall plane.
+  const deg = Math.atan2(-4, 6) * 180 / Math.PI, len = Math.hypot(6, 4);
+  const trim = bar([9, 11, 8.065], len, 0.06, 0.04, deg);
+  const s = withFaces(gabledBlock(glassBox(5.4, 6.6, 9.5, 11.5)), ...trim);
+  const r = openingsWithinWalls(s);
+  assert.deepEqual(r.failing, [], JSON.stringify(r.failing.map(f => f.materials)));
+  // The shape rule: slim, long and slanted is a board; the same bar upright and short, or a window, is not.
+  const only = withFaces(boxes(), ...trim), tris = Array.from({length: only.indices.length / 3}, (_, i) => i);
+  assert.equal(nonOpeningShape(only, tris, [0, 1]), 'post');
+  const square = withFaces(boxes(), ...bar([3, 3, 8.05], 1.2, 1.2, 0.04, 30)), sq = Array.from({length: square.indices.length / 3}, (_, i) => i);
+  assert.equal(nonOpeningShape(square, sq, [0, 1]), undefined);
+});

@@ -62,8 +62,9 @@ export function frontRoofSpecs(intent: CanalHouseIntent, fit: {recipe: {elevatio
     const capM = Math.min(hint?.topM ?? Infinity, opts.rowRidgeM !== undefined ? opts.rowRidgeM + ROW_COHERENCE.ridgeCapAboveM : Infinity);
     const cross = opts.crossGables?.[fr.id];
     // RoofIntent.dormerFloor: the band's top carries its highest drawn dormer (recipeRoof.ts `floorM`).
-    const dormerTop = intent.roof.dormerFloor ? Math.max(-Infinity, ...(el?.dormers?.value ?? []).map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0))) : -Infinity;
-    out[fr.id] = {form: 'attic', ...(Number.isFinite(dormerTop) ? {floorM: cm(dormerTop + DORMER_FLOOR_MARGIN_M)} : {}), ...(hint?.pitchDeg !== undefined ? {pitchDeg: hint.pitchDeg} : pitchOpt !== undefined ? {pitchDeg: pitchOpt} : {}), ...(Number.isFinite(capM) ? {capM: cm(capM)} : {}), surveyCap: !hint, ...(note ? {note} : {}),
+    const drawnTop = Math.max(-Infinity, ...(el?.dormers?.value ?? []).map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0)));
+    const dormerTop = intent.roof.dormerFloor ? drawnTop : -Infinity;
+    out[fr.id] = {form: 'attic', ...(Number.isFinite(dormerTop) ? {floorM: cm(dormerTop + DORMER_FLOOR_MARGIN_M)} : Number.isFinite(drawnTop) ? {dormerTopM: cm(drawnTop)} : {}), ...(hint?.pitchDeg !== undefined ? {pitchDeg: hint.pitchDeg} : pitchOpt !== undefined ? {pitchDeg: pitchOpt} : {}), ...(Number.isFinite(capM) ? {capM: cm(capM)} : {}), surveyCap: !hint, ...(note ? {note} : {}),
       ...(intent.roof.rise !== undefined ? {riseM: cm(intent.roof.rise * (rf.storeyHeightsM?.at(-1) ?? 3))} : {}), ...(intent.roof.rearPitchDeg !== undefined ? {rearPitchDeg: intent.roof.rearPitchDeg} : {}), ...(cross?.length ? {crossGables: cross} : {})};
   }
   return out;

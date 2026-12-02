@@ -21,7 +21,7 @@ import {windowSizeCheck, type FrontWindowReading} from '../../../src/canalRecall
 import {drawnSouterrains, faceRows, souterrainCheck, type FaceRows} from './openingRows.ts';
 import {isLeaf} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
-import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, photoTopM, roofOverSkyChecks, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {FACE_DEFECTS, installAuditCheck, isParapetFront, parapetRoofCheck, photoTopM, roofOverSkyChecks, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 /**
  * Recalibration (2026-11-30, faceDefects.ts): the named visible defects (strip gaps, undrawn stretches on the render,
@@ -165,6 +165,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     heightM: info.height / ff.pixelsPerMetre, fc, intent, designOf: p => designOf.get(p) ?? '?', measured: measuredSplits});
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
+    installAuditCheck(report.audit),
     ...openingChecks(readings), ...souterrainCheck(rows.designs, drawnSouterrains(intent, report, rows.plots)), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? []),
     plotsDrawnCheck(ff.plots.map((p, i) => ({n: i + 1, pand: p.pandId, triangles: report.perPand.find((x: any) => x.pand === p.pandId)?.triangles ?? null, cover: covers[i]}))),
     ...defects.checks,
