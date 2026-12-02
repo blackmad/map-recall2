@@ -3,6 +3,62 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Huis Bartolotti, the Canals Museum and the Anne Frank House lose the default orange",
+      "text": "Five more landmarks take colours measured on dated street photos. Huis Bartolotti is now a deeper red-brown with near-white stone bands, instead of flat orange. The Canals Museum (Grachtenhuis) is a muted brown-grey, and the Anne Frank House is its real dark brown. The Munttoren's window surrounds and cornice bands are grey sandstone rather than cream, and the Nieuwe Kerk's stone transept front on the Dam now reads lighter than its brick chapels.",
+      "where": [
+        4.8875,
+        52.374
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-bartolotti.jpg",
+          "alt": "Huis Bartolotti in the game, before and after",
+          "caption": "Huis Bartolotti, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.44,
+              0,
+              0.27,
+              0.72
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-anne-frank-house.jpg",
+          "alt": "The Anne Frank House across the Prinsengracht, before and after",
+          "caption": "The Anne Frank House (the narrow brick house in the middle), before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.315,
+              0.21,
+              0.05,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-canals-museum.jpg",
+          "alt": "The Canals Museum in the game, before and after",
+          "caption": "The Canals Museum, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.47,
+              0.15,
+              0.12,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "The Munttoren, the Nieuwe Kerk and the Westerkerk nave lose their orange cast",
       "text": "Three old landmarks now take colours measured on street panoramas from at least two dates. The Munttoren's stone stage under the clock is weathered grey instead of pale cream, and its round tower is a muted grey-brown, set apart from the red Mint building around it. The Nieuwe Kerk's south chapels read grey-brown instead of bright orange. The Westerkerk nave is a dark, uncleaned brown beside its restored tower.",
       "where": [

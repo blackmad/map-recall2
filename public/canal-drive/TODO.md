@@ -56,7 +56,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - Installing any of them is David's call. The proposed first batch is the good four plus honthorst and hasebroek.
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
-  - **Landmark tone picks left:** Krasnapolsky (165293) has trusted colours, brick `#8e7368` and stone `#c8c0b0`, but the model is held, and the brick bays between its stone piers need modelling before they can be tagged. The Nieuwe Kerk chapels are one averaged tone because the kit can't draw banded brick and stone, and its stone transept front needs its own palette name (it reads about 1.2× lighter). The Muntgebouw's cream dressings (still drawn `#cfc5ae`) read 0.50–0.63 of white and could be tagged next. The Westerkerk nave tag is chained to the tower's; a close, white-referenced crop from the Westermarkt would confirm it.
+  - **Landmark tone picks left:**
+    - **Orange sweep:** 208 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane, ranked by distance from the Dam). Likely clean fronts next: pulitzer, rode-hoed (rh-120), huis-marseille, kattenkabinet, felix-meritis, willet-holthuysen, rembrandt-house, schreierstoren, frascati, de-papegaai, begijnhofkapel.
+    - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
+    - **Krasnapolsky:** held; model its brick bays, then tag.
+    - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.
+    - **audit:glb FAILs predating this work:** Munttoren (see-through, detached), Canals Museum (detached, opening-floating) and Anne Frank House (far-outside).
   - **Souterrains and stoops** (lane merged, see HISTORY): Koninginneweg 5–13 now draws its souterrains, stoop, street doors, white base and cornices, and flat roof. The judge passes every plot. It is held only on two kit gates: roof-under-crown 0.05 m on 162397, where the attic is squared to the chord; and a 0.04 m overhang at the 3.21 m eaves step between 159961 and 163144. A kit lane should loosen or fix those two gates.
     - **Schema gaps for David** (each needs approval):
       - souterrain light sill and height (fixed at 0.3/0.58);

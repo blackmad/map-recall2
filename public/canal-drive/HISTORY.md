@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Five more landmarks off the default orange (2026-12-02)
+
+Each was measured on at least two dated panorama frames against a white reference:
+- **Munttoren dressings:** a new `sandstone` name for the window surrounds and the cornice and eaves bands, tagged `#99938b`. The lantern keeps `stone`.
+- **Nieuwe Kerk transept front** (w747911439, 7.6 % of the model): its own `sandstone`, tagged `#978974`. It now draws about 1.2× lighter than the chapels.
+- **Huis Bartolotti:**
+  - The first tag (`#a67a6f`) washed the brick pink and lost the white bands, because it referenced the brick against the cream bands channel by channel.
+  - The retag takes the brick's hue from the piers and the band lightness from the bands: brick `#906759`, stone `#cdc9bd`.
+  - The drawn brick:band ratio is now 0.55, against 0.53 in the photo; it was 0.75 before.
+- **Canals Museum:** brick `#887870`. Medium trust, because the white reference is the painted surround.
+- **Anne Frank House:** brick `#7d6c62`.
+
+The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
+
 ## Faces round 10: a revise that can't make things worse (2026-12-02)
 
 **Revise guard.** `reviseGuard.ts` is pure code with no model call. For each plot it compares the pre- and post-revise designs on three measures:
