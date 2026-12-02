@@ -70,6 +70,13 @@ export const WINDOW_RULES = {
   plausibleHead: 0.62,
   /** A single plot's windows this unequal (widest over narrowest) are settled per cell (`bayWidths` + `bayFill`). */
   unequalRatio: 1.6,
+  /**
+   * The window runs a per-cell settlement accepts (m). hofmeyr-2-14 077463 (round 14): a tree in front of the right block
+   * merged its windows into runs of 3.5 m and 5.8 m beside a 0.4 m fragment, and the cells drew wide horizontal windows
+   * the photo does not have. A run outside this range is a merge or a fragment, not a window; the plot then settles by
+   * the median share like any other. schuyt 237370's 2.5 m French window and 0.8 m sash stay inside it.
+   */
+  unequalRunM: [0.5, 3.2] as const,
   /** The kit's limits: `windowShare` 0.3..0.8 of the front; `bayFill` 0.3..1; heights 0.15..0.9; heads 0.4..0.98 (0.9 here). */
   share: [0.3, 0.8] as const,
   fill: [0.3, 0.92] as const,
@@ -288,7 +295,9 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
   const uneq = rs.length === 1 && !f.bayWidths && f.piers !== 'margin' && rs[0].strip && rs[0].drawn && rs[0].strip.count === rs[0].drawn.count && rs[0].strip.count >= 2 ? rs[0] : null;
   const uw = uneq ? uneq.strip!.runsM.map(r => r[1] - r[0]) : [];
   const wr = deltas.filter(d => d.width !== null);
-  if (uneq && Math.max(...uw) / Math.min(...uw) >= rules.unequalRatio && Math.max(...uw) > (1 + rules.widthTol) * uneq.drawn!.windowM!) {
+  const runsPlausible = uw.every(w => w >= rules.unequalRunM[0] && w <= rules.unequalRunM[1]);
+  if (uneq && !runsPlausible && Math.max(...uw) / Math.min(...uw) >= rules.unequalRatio) notes.push(`unequal windows not settled per cell: the strip's runs ${uw.map(r2).join(' m, ')} m on ${uneq.pandId.slice(-6)} include a merge or fragment outside ${rules.unequalRunM.join('-')} m`);
+  if (uneq && runsPlausible && Math.max(...uw) / Math.min(...uw) >= rules.unequalRatio && Math.max(...uw) > (1 + rules.widthTol) * uneq.drawn!.windowM!) {
     const runs = uneq.strip!.runsM, edges = [0, ...runs.slice(1).map((r, k) => (runs[k][1] + r[0]) / 2), uneq.widthM];
     const cells = edges.slice(1).map((e, k) => e - edges[k]);
     changes.bayWidths = cells.map(r2);

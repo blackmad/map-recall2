@@ -50,7 +50,7 @@ for (const face of FACE_IDS) {
   const strip0 = path.join('staging/block-face', face, 'strip.jpg');
   const d = await defectChecks({plots, pixelsPerMetre: strip.pixelsPerMetre, stripImage: strip0, stripWidth: strip.width, stripHeight: strip.height, modelOrtho: path.join(dir, 'review', 'model-ortho.png'), perPand: report.perPand, intent});
   const stored: CheckResult[] = sc.checks;
-  const checks: CheckResult[] = [...stored.filter(c => !['strip-gaps', 'render-gaps', 'parapet-roof'].includes(c.id)), ...d.checks];
+  const checks: CheckResult[] = [...stored.filter(c => !['strip-gaps', 'render-gaps', 'parapet-roof', 'roof-over-sky', 'roof-over-sky-near'].includes(c.id)), ...d.checks];
   if (!checks.some(c => c.id === 'dormers-on-roof')) checks.push(dormersOnRoofCheck(report.perPand ?? []));
   // Sample 1: the run's final judge answer; samples 2..SAMPLES drawn on the same images.
   const samples: JudgeAnswer[] = [];
