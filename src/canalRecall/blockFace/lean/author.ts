@@ -319,12 +319,60 @@ export const CROWN_RISE_TOL = 0.3;
  * the sky stretch the reading (schuyt-18-34 plots 2 and 5: step gables read 6.8 m tall over 2-2.6 m, drawn as spires).
  */
 export const plausibleCrown = (c: {widthM: number; riseM: number}) => c.riseM <= Math.min(4.5, 1.25 * c.widthM + 0.6);
+/**
+ * Crown proportions the photo can show (face round 12). Necks were drawn as chimneys a storey too tall: on
+ * obrecht-19-27 the author's crownRise 1.1 was "measured" up to 1.93 (a skyline eaves 2 m over 3DBAG's plus the crown
+ * reading: the top 6.57 m over the cornice where 3DBAG's roof max stands 4.5 m over it), and vermeer-16-28 plot 2's author
+ * wrote a stepped point 1.4 storeys (5.7 m) tall over a 2.5 m span. A measured top never stands more than `overMaxM` over
+ * the plot's 3DBAG roof max, and no gabled crown rises more than `aspect` x its span + `baseM` (the plausibility rule the
+ * skyline reading already obeys) nor more than 3DBAG's roof max over the cornice line allows.
+ */
+export const CROWN_SHAPE = {aspect: 1.25, baseM: 0.6, overMaxM: 0.3} as const;
+export function crownShapeCap(crown: Record<string, unknown>, plots: PlotFacts[], lineM: number, topStoreyM: number, c = CROWN_SHAPE): {crown: Record<string, unknown>; note?: string} {
+  const gable = crown.gable as string | undefined, rise = crown.crownRise as number | undefined;
+  if (!gable || gable === 'cornice' || gable === 'flat' || gable === 'shouldered' || rise === undefined || !(topStoreyM > 0) || !plots.length || crown.crownGroups || crown.crownHalf) return {crown};
+  const at = crown.crownAt as {from: number; to: number} | undefined, widths = plots.map(p => p.widthM).sort((a, b) => a - b), w = widths[widths.length >> 1];
+  const span = (at ? at.to - at.from : 1) * w;
+  const maxes = plots.map(p => p.roofMaxM).filter((v): v is number => typeof v === 'number' && v > lineM).sort((a, b) => a - b);
+  const bag = maxes.length ? maxes[maxes.length >> 1] - lineM + c.overMaxM : Infinity;
+  const capM = Math.min(c.aspect * span + c.baseM, bag), riseM = rise * topStoreyM;
+  if (!(riseM > capM + 0.05) || !(capM > 0.3 * topStoreyM)) return {crown};
+  const capped = +(capM / topStoreyM).toFixed(2);
+  return {crown: {...crown, crownRise: capped}, note: `crownRise ${rise} -> ${capped} (${riseM.toFixed(2)} m over a ${span.toFixed(2)} m span; cap ${capM.toFixed(2)} m)`};
+}
+/**
+ * `crownShapeCap` over a face's designs after any patch (the revise rewrites crowns after assembly: vermeer-16-28 plot 2's
+ * stepped point came from the revise). Shared designs per crown variant over the plots that take it; own designs on
+ * their front. Returns the notes; changes the designs in place.
+ */
+export function capDesignCrowns(designs: {id: string; type?: any; design?: any}[], plots: {pandId: string; design: string; placement?: {crown?: string}}[], facts: PlotFacts[]): string[] {
+  const notes: string[] = [], factOf = new Map(facts.map(f => [f.pandId, f]));
+  const lineOf = (ps: PlotFacts[]) => { const v = ps.map(p => p.eaves.useM).sort((a, b) => a - b); return v[v.length >> 1]; };
+  for (const d of designs) {
+    const own = plots.filter(p => p.design === d.id).map(p => ({p, f: factOf.get(p.pandId)})).filter((x): x is {p: typeof x.p; f: PlotFacts} => !!x.f);
+    if (!own.length) continue;
+    if (d.type?.crowns) {
+      const top = (d.type.body?.storeyHeights as number[] | undefined)?.at(-1) ?? 3.2, mainGable = d.type.crowns.main?.gable;
+      for (const [k, c] of Object.entries(d.type.crowns as Record<string, Record<string, unknown>>)) {
+        const ps = own.filter(x => (x.p.placement?.crown ?? 'main') === k).map(x => x.f);
+        if (!ps.length) continue;
+        const r = crownShapeCap({gable: mainGable, ...c}, ps, lineOf(ps), top);
+        if (r.note) { c.crownRise = r.crown.crownRise; notes.push(`${d.id}.${k}: ${r.note}`); }
+      }
+    } else if (d.design?.fronts?.[0]) {
+      const f = d.design.fronts[0], top = (f.storeyHeights as number[] | undefined)?.at(-1) ?? 3.2, ps = own.map(x => x.f);
+      const r = crownShapeCap(f, ps, lineOf(ps), top);
+      if (r.note) { f.crownRise = r.crown.crownRise; notes.push(`${d.id}: ${r.note}`); }
+    }
+  }
+  return notes;
+}
 export function measuredCrown(crown: Record<string, unknown>, plots: PlotFacts[], lineM: number, topStoreyM: number): {crown: Record<string, unknown>; note?: string} {
   const gable = crown.gable as string | undefined;
   if (!gable || gable === 'cornice' || gable === 'flat' || !(topStoreyM > 0)) return {crown};
   // A skyline the eaves choice refused (facts.ts chooseEaves: more than 2.5 m off 3DBAG) reads no crown either
   // (toussaint-53-71 164812, 2026-12-02: skyline 17.95 m over 3DBAG 13.89 m scaled a shouldered gable past the kit).
-  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && !(Math.abs(p.eaves.skylineM - p.eaves.bagM) > 2.5) && plausibleCrown(p.crown)).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
+  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && !(Math.abs(p.eaves.skylineM - p.eaves.bagM) > 2.5) && plausibleCrown(p.crown)).map(p => Math.min(p.eaves.skylineM! + p.crown!.riseM, p.roofMaxM ? p.roofMaxM + CROWN_SHAPE.overMaxM : Infinity) - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
   if (!over.length) return {crown};
   const m = over[over.length >> 1];
   if (gable === 'shouldered' && crown.shouldered) {
@@ -368,6 +416,9 @@ export function assembleDesign(a: {face: string; street: string; stripDate: stri
   const mainFix = measuredCrown(front, variantPlots('main'), line, topStorey);
   if (mainFix.note) { Object.assign(front, mainFix.crown); crownNotes.push(`main: ${mainFix.note}`); }
   if (answer.crowns) for (const [k, c] of Object.entries(answer.crowns)) { const r = measuredCrown(c, variantPlots(k), line, topStorey); if (r.note) { answer.crowns[k] = r.crown; crownNotes.push(`${k}: ${r.note}`); } }
+  const mainCap = crownShapeCap(front, variantPlots('main'), line, topStorey);
+  if (mainCap.note) { Object.assign(front, mainCap.crown); crownNotes.push(`main: ${mainCap.note}`); }
+  if (answer.crowns) for (const [k, c] of Object.entries(answer.crowns)) { const r = crownShapeCap({gable: front.gable, ...c}, variantPlots(k), line, topStorey); if (r.note) { answer.crowns[k] = {...c, crownRise: r.crown.crownRise}; crownNotes.push(`${k}: ${r.note}`); } }
   if (crownNotes.length) (roof as Record<string, unknown>).evidence = `${roof.evidence ?? ''}${roof.evidence ? '; ' : ''}crowns from the strip: ${crownNotes.join('; ')}`;
   const design: HouseDesign = {...answer.design, roof: roof as unknown as HouseDesign['roof'], fronts: [front as unknown as HouseDesign['fronts'][number]], palette: measuredPalette(answer.design, plots)};
   const cite = (p: PlotFacts) => `strip.jpg ${a.stripDate} plot ${a.number(p.pandId)} (lean pipeline)`;

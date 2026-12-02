@@ -1,0 +1,112 @@
+{
+ "face": "helst-56-62",
+ "startedAt": "2026-12-02T02:00:21.588Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012165647",
+     "address": "Eerste Van der Helststraat 62A",
+     "year": 1883,
+     "widthM": 5.89,
+     "eaves": {
+      "bagM": 13.62,
+      "skylineM": 14.1,
+      "useM": 14.1,
+      "why": "strip skyline 14.1 m (3DBAG 13.62)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#403531",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012164105",
+     "address": "Eerste Van der Helststraat 62",
+     "year": 1883,
+     "widthM": 5.36,
+     "eaves": {
+      "bagM": 13.93,
+      "skylineM": 13.97,
+      "useM": 13.97,
+      "why": "strip skyline 13.97 m (3DBAG 13.93)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#3b312f",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012163996",
+     "address": "Eerste Van der Helststraat 60",
+     "year": 1883,
+     "widthM": 5.32,
+     "eaves": {
+      "bagM": 14.61,
+      "skylineM": 14.18,
+      "useM": 14.18,
+      "why": "strip skyline 14.18 m (3DBAG 14.61)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#3b312f",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012237218",
+     "address": "Eerste Van der Helststraat 56A",
+     "year": 1883,
+     "widthM": 12.44,
+     "eaves": {
+      "bagM": 14.16,
+      "skylineM": 14.38,
+      "useM": 14.38,
+      "why": "strip skyline 14.38 m (3DBAG 14.16)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 6,
+     "rows": 2,
+     "wall": "#423836",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#4f4a45",
+   "#4f4946",
+   "#5e5b58",
+   "#5b5652"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "4 plot(s) carry a retail-template shopfront the chunk would replace: 165647, 164105, 163996, 237218",
+ "tokens": 0,
+ "seconds": 3
+}

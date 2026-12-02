@@ -106,17 +106,42 @@ export function designChroma(walls: readonly ({photo: number[]} | null)[], plots
 }
 
 /**
+ * Per design, the hue (degrees) of its well-exposed plots' balanced photo walls: the direction of their mean a*, b*. Round
+ * 12: a design drawn near-neutral has no hue of its own, and raising its chroma to the photo's along its noise hue drew
+ * wenslauer-1-35's dark brown brick teal (#505151, hue ~195, C 0.5, raised to C 9: #334c48). Absent where none read or the
+ * photo walls are themselves near-neutral.
+ */
+export function designHue(walls: readonly ({photo: number[]} | null)[], plots: readonly {pandId: string; design: string}[], wellExposed: (pandId: string) => boolean, gains: readonly number[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const d of new Set(plots.map(p => p.design))) {
+    const labs = plots.flatMap((p, i) => p.design === d && walls[i] && wellExposed(p.pandId) ? [rgbToLab(balance(walls[i]!.photo, gains))] : []);
+    if (!labs.length) continue;
+    const a = labs.reduce((s, l) => s + l[1], 0) / labs.length, b = labs.reduce((s, l) => s + l[2], 0) / labs.length;
+    if (Math.hypot(a, b) >= NEUTRAL_C) out.set(d, +(((Math.atan2(b, a) * 180 / Math.PI) + 360) % 360).toFixed(1));
+  }
+  return out;
+}
+/** Below this Lab chroma a colour's hue angle is noise. */
+export const NEUTRAL_C = 2;
+
+/**
  * A patched brick kept in its family: hue in the family's inner box, lightness its own (lighter: up to the box plus
  * `lightSlackL`; darker: no lower than the inner box), chroma the design's measured balanced chroma when given (inside
- * the family's full box), else the inner box's.
+ * the family's full box), else the inner box's. A near-neutral drawn colour (chroma under `NEUTRAL_C`) has no hue to keep:
+ * it takes the photo's `hue` (designHue) when given, else its chroma is not raised (round 12, wenslauer-1-35 drew teal).
  */
-export function keepHueInFamily(hex: string, family: WallFamily | undefined, chroma?: number, r = COLOUR_PATCH): string {
+export function keepHueInFamily(hex: string, family: WallFamily | undefined, chroma?: number, r = COLOUR_PATCH, hue?: number): string {
   if (!family || family === 'painted') return hex;
   const lab = labOfHex(hex), clamped = clampToFamily(lab, family), box = FAMILY_BOX[family];
   // Asymmetric: a lighter reading is the strip's (pale and sunlit brick, honthorst), a darker one is usually shade or a dull
   // panorama (bellamy-127-141 plots 3-9 at luma 35-44 drew #33190c, L* 12), so darkening stops at the inner box.
   const L = lab[0] < clamped[0] ? clamped[0] : Math.min(box.L[1] + r.lightSlackL, lab[0]);
   const C0 = Math.hypot(clamped[1], clamped[2]), C = chroma === undefined ? C0 : Math.max(box.C[0], Math.min(box.C[1], chroma));
+  if (Math.hypot(lab[1], lab[2]) < NEUTRAL_C && C > C0) {
+    if (hue === undefined) return toHex(labToRgb([L, lab[1], lab[2]]));
+    const at = clampToFamily([50, Math.cos(hue * Math.PI / 180) * 10, Math.sin(hue * Math.PI / 180) * 10], family), h = Math.atan2(at[2], at[1]);
+    return toHex(labToRgb([L, C * Math.cos(h), C * Math.sin(h)]));
+  }
   const k = C0 > 1e-6 ? C / C0 : 0;
   return toHex(labToRgb([L, clamped[1] * k, clamped[2] * k]));
 }

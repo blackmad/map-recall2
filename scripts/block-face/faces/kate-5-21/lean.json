@@ -1,0 +1,178 @@
+{
+ "face": "kate-5-21",
+ "startedAt": "2026-12-02T01:56:17.923Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012067143",
+     "address": "Ten Katestraat 5",
+     "year": 1937,
+     "widthM": 6.12,
+     "eaves": {
+      "bagM": 15.06,
+      "skylineM": null,
+      "useM": 15.06,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#6c544c",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012236297",
+     "address": "Ten Katestraat 7",
+     "year": 1937,
+     "widthM": 12.22,
+     "eaves": {
+      "bagM": 15.11,
+      "skylineM": 15.05,
+      "useM": 15.05,
+      "why": "strip skyline 15.05 m (3DBAG 15.11)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#694f43",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012144382",
+     "address": "Ten Katestraat 13",
+     "year": 1937,
+     "widthM": 6.12,
+     "eaves": {
+      "bagM": 15.13,
+      "skylineM": null,
+      "useM": 15.13,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#5c4537",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012083242",
+     "address": "Ten Katestraat 15",
+     "year": 1937,
+     "widthM": 6.12,
+     "eaves": {
+      "bagM": 15.08,
+      "skylineM": 15.25,
+      "useM": 15.25,
+      "why": "strip skyline 15.25 m (3DBAG 15.08)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5e4639",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012146613",
+     "address": "Ten Katestraat 17",
+     "year": 1937,
+     "widthM": 6.12,
+     "eaves": {
+      "bagM": 15.19,
+      "skylineM": 15.15,
+      "useM": 15.15,
+      "why": "strip skyline 15.15 m (3DBAG 15.19)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#6b5047",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012129411",
+     "address": "Ten Katestraat 19",
+     "year": 1937,
+     "widthM": 6.13,
+     "eaves": {
+      "bagM": 15.26,
+      "skylineM": 15.13,
+      "useM": 15.13,
+      "why": "strip skyline 15.13 m (3DBAG 15.26)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#674c44",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012101150",
+     "address": "Ten Katestraat 21",
+     "year": 1937,
+     "widthM": 6.21,
+     "eaves": {
+      "bagM": 15.2,
+      "skylineM": 15.18,
+      "useM": 15.18,
+      "why": "strip skyline 15.18 m (3DBAG 15.20)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": 4,
+     "wall": "#634942",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#837d71",
+   "#827c6f",
+   "#797265",
+   "#7b7063",
+   "#7e7467",
+   "#7b7167",
+   "#71695f"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "3 plot(s) carry a retail-template shopfront the chunk would replace: 067143, 236297, 101150",
+ "tokens": 0,
+ "seconds": 4
+}

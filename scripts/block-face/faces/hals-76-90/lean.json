@@ -1,0 +1,200 @@
+{
+ "face": "hals-76-90",
+ "startedAt": "2026-12-02T02:00:17.083Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012165970",
+     "address": "Frans Halsstraat 90",
+     "year": 1878,
+     "widthM": 6.32,
+     "eaves": {
+      "bagM": 13.77,
+      "skylineM": 16.52,
+      "useM": 13.77,
+      "why": "3DBAG (skyline 16.52 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#ad8d70",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162752",
+     "address": "Frans Halsstraat 88",
+     "year": 1878,
+     "widthM": 5.02,
+     "eaves": {
+      "bagM": 13.46,
+      "skylineM": 13.57,
+      "useM": 13.57,
+      "why": "strip skyline 13.57 m (3DBAG 13.46)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#f3c594",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157485",
+     "address": "Frans Halsstraat 86",
+     "year": 1878,
+     "widthM": 5.4,
+     "eaves": {
+      "bagM": 13.3,
+      "skylineM": 13.93,
+      "useM": 13.93,
+      "why": "strip skyline 13.93 m (3DBAG 13.30)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#dfc0a2",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160791",
+     "address": "Frans Halsstraat 84",
+     "year": 1878,
+     "widthM": 5.41,
+     "eaves": {
+      "bagM": 13.36,
+      "skylineM": 13.85,
+      "useM": 13.85,
+      "why": "strip skyline 13.85 m (3DBAG 13.36)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#fad9a5",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166097",
+     "address": "Frans Halsstraat 82",
+     "year": 1878,
+     "widthM": 5.95,
+     "eaves": {
+      "bagM": 13.79,
+      "skylineM": 14.05,
+      "useM": 14.05,
+      "why": "strip skyline 14.05 m (3DBAG 13.79)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#70685f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156971",
+     "address": "Frans Halsstraat 80A",
+     "year": 1878,
+     "widthM": 5.86,
+     "eaves": {
+      "bagM": 14.05,
+      "skylineM": 13.75,
+      "useM": 13.75,
+      "why": "strip skyline 13.75 m (3DBAG 14.05)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#535550",
+     "ground": "residential",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012164596",
+     "address": "Frans Halsstraat 78A",
+     "year": 1877,
+     "widthM": 5.98,
+     "eaves": {
+      "bagM": 13.55,
+      "skylineM": 13.9,
+      "useM": 13.9,
+      "why": "strip skyline 13.9 m (3DBAG 13.55)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#f3c78d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012236608",
+     "address": "Frans Halsstraat 76",
+     "year": 1877,
+     "widthM": 5.61,
+     "eaves": {
+      "bagM": 13.65,
+      "skylineM": null,
+      "useM": 13.65,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#706252",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#ccb98d",
+   "#d3bc8f",
+   "#ecd7ac",
+   "#ecdeac",
+   "#efe0a8",
+   "#f0e8af",
+   "#ecd7a5",
+   "#d3c391"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "2 plot(s) carry a retail-template shopfront the chunk would replace: 156971, 236608",
+ "tokens": 0,
+ "seconds": 4
+}

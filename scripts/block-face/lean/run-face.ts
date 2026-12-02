@@ -25,10 +25,11 @@ import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.
 import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
-import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
-import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
+import {capDesignCrowns} from '../../../src/canalRecall/blockFace/lean/author.ts';
 import {compareRound} from './compare.ts';
 import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
@@ -124,6 +125,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const changes = await applyFrontRead(ff, fr.answer);
       state.stages.frontRead = {plots: changes, notes: fr.answer.plots.map(p => `${p.n}: ${p.note}`)};
       console.log(`${face}: front read ${changes.map(c => `${c.n} ${c.family} eaves ${c.eaves[0]}->${c.eaves[1]} wall ${c.wall[0]}->${c.wall[1]}`).join('; ')}`);
+      // Round 12: a plot under scaffold or a construction screen holds the face before the author (frontRead.ts screenedHold).
+      const screened = screenedHold(fr.answer.plots, ff.plots.map(p => p.pandId));
+      if (screened) return stop('held:strip', screened);
     } else state.stages.frontRead = {error: fr.error};
   }
   // 1c. Round 4 (white.ts): the cornice band on each plot under the cornice line now in use (after the front read).
@@ -179,14 +183,16 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // After a measured colour patch the family keeps hue and chroma only; the lightness is the strip's (colourPatch.ts).
   // Only the designs a patch moved (round 11: a design whose ratio was beyond the clamp stays as authored).
   const patchedDesigns = new Set<string>();
-  let patchChroma = new Map<string, number>();
-  const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design)) : keepInFamily(hex, fam);
+  let patchChroma = new Map<string, number>(), patchHue = new Map<string, number>();
+  const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design), undefined, patchHue.get(design)) : keepInFamily(hex, fam);
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
       if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam, d.id);
     }
     for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId), p.design); }
+    // Round 12: no crown taller than its span or 3DBAG allows, after any patch (author.ts crownShapeCap).
+    for (const n of capDesignCrowns(fd.designs, fd.plots as any, ff.plots)) console.log(`${face}: crown cap ${n}`);
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
@@ -347,6 +353,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     for (const [d, v] of ratios) if (v !== 1) patchedDesigns.add(d);
     gains ??= whiteGains(await readRaw(ff.strip.image), ff.pixelsPerMetre);
     patchChroma = designChroma(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
+    patchHue = designHue(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
     keepFamilies();
     intent = expandToIntent(fd);
     console.log(`${face}: colour patch ${[...ratios].map(([d, r]) => `${d} x${r.toFixed(3)}`).join(', ')} (bar ${lo}-${hi})`);
