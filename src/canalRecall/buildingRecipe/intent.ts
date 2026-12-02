@@ -1059,9 +1059,16 @@ export interface GableOrnamentIntent {
   /**
    * A small pointed stone pinnacle (a crocket) standing on the outer corner of every tread of a stepped crown (a `step`
    * gable, `shouldered.steps` rakes) and on its shoulders: Frans van Mierisstraat 24-26 (1911), whose stepped crests carry
-   * a pale tip at each step. Absent = byte-identical.
+   * a pale tip at each step. `shoulders`: a curled claw piece on each shoulder only, the crest left to the finial
+   * (the same gables as the photo shows them: one claw at each shoulder and a taller central crest). Absent = byte-identical.
    */
-  stepPinnacles?: boolean;
+  stepPinnacles?: true | 'shoulders';
+  /**
+   * The crest pieces' colour (step pinnacles, shoulder claws and the finial): `wall` the wall brick, `shade` the darker
+   * brick of the palette's shade slot (wall brick when unset), instead of the pale stone. Frans van Mierisstraat 24-26:
+   * dark brick-toned crest pieces. Absent = stone, byte-identical.
+   */
+  crestFill?: 'wall' | 'shade';
 }
 export interface GroundFrontIntent {
   kind: typeof GROUND_FRONT_KINDS[number];
@@ -2654,7 +2661,7 @@ function windowProblems(f: FrontIntent, at: string, oneOf: (v: unknown, allowed:
   return p;
 }
 
-const GABLE_ORNAMENT_KEYS = ['wings', 'finial', 'cartouche', 'ears', 'gablet', 'wingDepth', 'gabletSize', 'gabletLight', 'stepPinnacles'];
+const GABLE_ORNAMENT_KEYS = ['wings', 'finial', 'cartouche', 'ears', 'gablet', 'wingDepth', 'gabletSize', 'gabletLight', 'stepPinnacles', 'crestFill'];
 const GROUND_FRONT_KEYS = ['kind', 'bays', 'bayWeights', 'transom', 'lights', 'colour', 'shutterColour', 'evidence'];
 /** Problems with the historic-front fields of one front (all optional; absent fields are never checked). */
 function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where: string) => void, oneOf: (v: unknown, allowed: readonly string[], where: string) => void): string[] {
@@ -2672,7 +2679,8 @@ function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where
       if (o.cartouche !== undefined && typeof o.cartouche !== 'boolean') problems.push(`${at}.gableOrnament.cartouche must be boolean`);
       if (o.cartouche && !shoulders) problems.push(`${at}.gableOrnament.cartouche: a cartouche sits on the cap of a neck or bell gable (gable ${f.gable})`);
       if (o.finial !== undefined) { oneOf(o.finial, GABLE_FINIALS, `${at}.gableOrnament.finial`); if (!shoulders && f.gable !== 'step' && f.gable !== 'point' && f.gable !== 'spout' && f.gable !== 'shouldered') problems.push(`${at}.gableOrnament.finial: needs a gable top to stand on (gable ${f.gable})`); }
-      if (o.stepPinnacles !== undefined && (o.stepPinnacles !== true || !(f.gable === 'step' || (f.gable === 'shouldered' && f.shouldered?.steps !== undefined)))) problems.push(`${at}.gableOrnament.stepPinnacles: true, on a stepped crown (gable step, or shouldered with steps)`);
+      if (o.stepPinnacles !== undefined && !(o.stepPinnacles === true ? f.gable === 'step' || (f.gable === 'shouldered' && f.shouldered?.steps !== undefined) : o.stepPinnacles === 'shoulders' && (f.gable === 'step' || f.gable === 'shouldered'))) problems.push(`${at}.gableOrnament.stepPinnacles: true on a stepped crown (gable step, or shouldered with steps), or "shoulders" on a step or shouldered gable`);
+      if (o.crestFill !== undefined && (!['wall', 'shade'].includes(o.crestFill) || (!o.stepPinnacles && !o.finial))) problems.push(`${at}.gableOrnament.crestFill: wall | shade, with stepPinnacles or a finial`);
       if (o.gablet !== undefined) { oneOf(o.gablet, ROOF_GABLETS, `${at}.gableOrnament.gablet`); if (f.gable !== 'cornice' && f.gable !== 'flat') problems.push(`${at}.gableOrnament.gablet: a rooftop gablet stands on a cornice/flat front (gable ${f.gable})`); }
       if (o.gabletSize !== undefined) {
         const z = o.gabletSize as any;

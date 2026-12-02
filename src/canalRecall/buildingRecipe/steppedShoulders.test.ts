@@ -52,6 +52,19 @@ test('step pinnacles: one pale tip on the shoulder and each tread a side, standi
   assert.equal(gableOrnaments({ornament: {finial: 'crab'}, profile: p, eavesM: EAVES, widthM: W, idPrefix: ''}).ornaments.filter(x => x.id.startsWith('pinnacle')).length, 0);
 });
 
+test('shoulder claws in the brick: one curled claw per shoulder, the finial in the crest colour; stone when unstated', () => {
+  const p = shoulderedProfile(W, EAVES, {...S, steps: 3});
+  const o = gableOrnaments({ornament: {stepPinnacles: 'shoulders', crestFill: 'shade', finial: 'crab'}, profile: p, eavesM: EAVES, widthM: W, idPrefix: ''}).ornaments;
+  assert.deepEqual(o.map(x => x.id).sort(), ['claw-0', 'claw-1', 'finial']);
+  assert.ok(o.every(x => x.fill === 'shade'));
+  // Each claw stands on its shoulder corner, inside the gable, curling up to at most 1.6 times its width.
+  const [l, r] = ['claw-0', 'claw-1'].map(id => o.find(x => x.id === id)!.profile);
+  assert.equal(Math.min(...l.map(q => q[0])), 0);
+  assert.equal(Math.max(...r.map(q => q[0])), W);
+  for (const c of [l, r]) assert.equal(Math.min(...c.map(q => q[1])), +(EAVES + 2.3).toFixed(4));
+  assert.equal(gableOrnaments({ornament: {finial: 'crab'}, profile: p, eavesM: EAVES, widthM: W, idPrefix: ''}).ornaments[0].fill, 'stone');
+});
+
 test('validator: steps 1..6 on a shouldered gable without curve; pinnacles only on a stepped crown; a finial on a shouldered top', () => {
   const face = JSON.parse(fs.readFileSync('scripts/block-face/faces/nassau-145-152/intent.json', 'utf8'));
   const base = houseIntents(face).find(i => i.fronts[0].gable === 'shouldered')!;
@@ -60,5 +73,8 @@ test('validator: steps 1..6 on a shouldered gable without curve; pinnacles only 
   assert.equal(v({shouldered: {...sh, steps: 3}, gableOrnament: {stepPinnacles: true, finial: 'crab'}}), '');
   assert.match(v({shouldered: {...sh, steps: 7}}), /shouldered\.steps: 1\.\.6/);
   assert.match(v({shouldered: {...sh, steps: 2, curve: 'convex'}}), /not with curve/);
-  assert.match(v({shouldered: sh, gableOrnament: {stepPinnacles: true}}), /stepPinnacles: true, on a stepped crown/);
+  assert.match(v({shouldered: sh, gableOrnament: {stepPinnacles: true}}), /stepPinnacles: true on a stepped crown/);
+  assert.equal(v({shouldered: sh, gableOrnament: {stepPinnacles: 'shoulders', crestFill: 'wall'}}), '');
+  assert.match(v({shouldered: sh, gableOrnament: {crestFill: 'shade'}}), /crestFill: wall \| shade, with stepPinnacles or a finial/);
+  assert.match(v({shouldered: sh, gableOrnament: {finial: 'crab', crestFill: 'stone' as never}}), /crestFill/);
 });

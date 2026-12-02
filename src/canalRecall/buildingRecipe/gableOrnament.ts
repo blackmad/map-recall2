@@ -106,7 +106,7 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
     // Stands on the crown's highest point (the cap of a neck/bell, the apex of a point or step gable).
     const topY = Math.max(...profile.map(p => p[1])), tops = profile.filter(p => p[1] >= topY - 1e-6), cx = (tops[0][0] + tops.at(-1)![0]) / 2;
     const size = Math.min(0.75, Math.max(0.4, (lm ? lm.neckRight - lm.neckLeft : widthM) * 0.22));
-    add('finial', finial(o.finial, cx, topY - 0.03, size), 0.12);
+    add('finial', finial(o.finial, cx, topY - 0.03, size), 0.12, o.crestFill);
   }
   if (o.stepPinnacles) {
     // A pointed pinnacle on the outer corner of each tread and shoulder: on the left rake a corner is a rise followed by a
@@ -120,11 +120,20 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
       else if (a[0] < v[0] - 0.05 && a[1] >= v[1] - 1e-6 && plumb(v, b) && b[1] < v[1]) corners.push({x: v[0], y: v[1], side: -1, tread: v[0] - a[0]});
     }
     const tread = Math.min(1, ...corners.map(c => c.tread));
-    const w = Math.min(0.22, Math.max(0.1, tread * 0.6)), h = Math.min(0.42, w * 2);
-    corners.forEach((c, i) => {
-      const a = c.side === 1 ? c.x : c.x - w, b = a + w;
-      add(`pinnacle-${i}`, [pt(a, c.y), pt(b, c.y), pt(b, c.y + h * 0.4), pt((a + b) / 2, c.y + h), pt(a, c.y + h * 0.4)], 0.1);
-    });
+    if (o.stepPinnacles === 'shoulders') {
+      // A curled claw on each shoulder (the outermost corner of each side), curling outward over the party edge side.
+      const ends = corners.length ? [corners.reduce((a, c) => c.x < a.x ? c : a), corners.reduce((a, c) => c.x > a.x ? c : a)].filter((c, i, all) => i === 0 || c !== all[0]) : [];
+      const w = Math.min(0.32, Math.max(0.16, tread * 0.8)), h = w * 1.6;
+      // Left claw, x outward = 0 at the shoulder's outer edge: a broad foot, a leaf rising inward and curling back out.
+      const claw: [number, number][] = [[0, 0], [1, 0], [0.92, 0.35], [0.7, 0.7], [0.42, 1], [0.18, 0.92], [0.34, 0.74], [0.46, 0.5], [0.3, 0.36], [0, 0.42]];
+      ends.forEach((c, i) => { const poly = claw.map(([u, v]) => pt(c.side === 1 ? c.x + u * w : c.x - u * w, c.y + v * h)); add(`claw-${i}`, c.side === 1 ? poly : poly.reverse(), 0.1, o.crestFill); });
+    } else {
+      const w = Math.min(0.22, Math.max(0.1, tread * 0.6)), h = Math.min(0.42, w * 2);
+      corners.forEach((c, i) => {
+        const a = c.side === 1 ? c.x : c.x - w, b = a + w;
+        add(`pinnacle-${i}`, [pt(a, c.y), pt(b, c.y), pt(b, c.y + h * 0.4), pt((a + b) / 2, c.y + h), pt(a, c.y + h * 0.4)], 0.1, o.crestFill);
+      });
+    }
   }
   if (o.gablet) {
     // A crowning piece on the cornice line, centred: a carved crest (cartouche on a plinth), a small pointed gablet, or a
