@@ -23,9 +23,9 @@ let r: any;
 for (let tries = 0; ; tries++) {
   try { r = await compileFace(face, {intent, outDir: path.resolve(out)}); break; }
   catch (e) {
-    const dm = /^(\d{16}): Dormer escapes surveyed footprint/.exec((e as Error).message);
+    const dm = /^(\d{16}): Dormer (escapes surveyed footprint|front wall leaves no window)/.exec((e as Error).message);
     if (!dm || tries > 8 || !dropDormers(intent, dm[1])) throw e;
-    console.log(`  ${dm[1].slice(-6)}: dormer escapes the surveyed footprint; drawn without dormers`);
+    console.log(`  ${dm[1].slice(-6)}: dormer refused by the kit (${dm[2]}); drawn without dormers`);
   }
 }
 fs.writeFileSync(path.join(out, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');

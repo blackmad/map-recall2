@@ -48,7 +48,9 @@ export function addGroundCanopies(group: T.Group, intent: CanalHouseIntent, reci
     const frontL = Math.min(A.x, B.x) + 0.05, frontR = Math.max(A.x, B.x) - 0.05, over = c.over ?? ['door', 'windows'];
     const firstStorey = (f.storeyHeightsM?.[0] ?? 3) - 0.05;
     const spans: CanopySpan[] = [], openings = elevation.openings.value;
-    const head = (o: typeof openings[number]) => o.bottomM + o.heightM + (o.trimWidthM ?? 0);
+    // A window keeps the 0.07 m frame the canopies were measured with (Round A's 0.115 m pre-war frames would lift and join the slabs).
+    const trimOf = (o: typeof openings[number]) => o.kind === 'door' ? o.trimWidthM ?? 0 : Math.min(o.trimWidthM ?? 0, 0.07);
+    const head = (o: typeof openings[number]) => o.bottomM + o.heightM + trimOf(o);
     // The slab stays under the first-storey sills (5 cm clear).
     const ceiling = Math.min(firstStorey + 1.2, ...openings.filter(o => o.bottomM >= firstStorey).map(o => o.bottomM - 0.05));
     const doors = openings.filter(o => o.kind === 'door' && o.bottomM < 0.5);
@@ -58,7 +60,7 @@ export function addGroundCanopies(group: T.Group, intent: CanalHouseIntent, reci
     for (const o of openings) {
       const isDoor = doors.includes(o), isWindow = o.kind === 'window' && head(o) < firstStorey && !overDoor(o);
       if (!(isDoor && over.includes('door')) && !(isWindow && over.includes('windows'))) continue;
-      const trim = o.trimWidthM ?? 0, ov = isDoor ? c.doorOverhang ?? c.overhang : c.overhang;
+      const trim = trimOf(o), ov = isDoor ? c.doorOverhang ?? c.overhang : c.overhang;
       const top = Math.max(head(o), ...openings.filter(x => overDoor(x) === o).map(head));
       const l = Math.max(frontL, o.leftM - trim - ov), r = Math.min(frontR, o.leftM + o.widthM + trim + ov);
       if (r - l > 0.2 && top + c.gap + c.thickness < ceiling) spans.push({l, r, y: top + c.gap});

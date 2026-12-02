@@ -69,10 +69,11 @@ test('doorRevealOpenings: the fanlight sits on the door head (top unchanged) and
   assert.ok(sides.every(r => r.y === 0.17 && r.d === 0.9 && Math.abs(r.z! + 0.6) < 1e-9 && r.surface === 'door'));
 });
 
-test('Eerste Helmersstraat 213: the reveal cuts the wall, lines it and sets the leaf back; absent = the flush door', async () => {
+test('Eerste Helmersstraat 213: the reveal cuts the wall, lines it and sets the leaf back; absent = the pre-1940 default reveal', async () => {
   const pand = '0363100012159748', f = facts('helmers-209-253', pand);
+  // Round A 6: an 1897 front with no stated reveal stands its door in the PREWAR_DOOR 0.25 m reveal (was flush).
   const flush = await compileBuilding(house('helmers-1897-banded', pand, 'Eerste Helmersstraat', fr => { delete fr.doorReveal; }), f);
-  assert.equal(meshes(flush.group, /recess/).length, 0);
+  assert.ok(meshes(flush.group, /recess/).length > 0);
   const again = await compileBuilding(house('helmers-1897-banded', pand, 'Eerste Helmersstraat', fr => { delete fr.doorReveal; }), f);
   assert.equal(hashOf(again.group), hashOf(flush.group));
   // The type's own reveal (measured on the 2024-11-29 panoramas): 0.25 m, brick, no step.
@@ -84,7 +85,8 @@ test('Eerste Helmersstraat 213: the reveal cuts the wall, lines it and sets the 
   for (const n of ['door/recess/left-jamb', 'door/recess/step-0', 'door-transom/recess/soffit']) assert.ok(names.some(x => x.endsWith(n)), `${n} in ${names.join(', ')}`);
   assert.ok(!names.some(x => x.endsWith('door/recess/soffit')) && !names.some(x => x.endsWith('door-transom/recess/sill')), 'one cavity: no lining between door and fanlight');
   const tris = trisOf(inset.group) - trisOf(flush.group);
-  assert.ok(tris > 0 && tris < 200, `reveal adds ${tris} triangles`);
+  // Against the default pre-1940 reveal (Round A 6), not a flush door: a step and the fanlight cavity, a few triangles either way.
+  assert.ok(Math.abs(tris) < 200, `reveal adds ${tris} triangles`);
 });
 
 test('Albert Luthulistraat portiek: a deep cavity wider than the door, side doors on its walls', async () => {

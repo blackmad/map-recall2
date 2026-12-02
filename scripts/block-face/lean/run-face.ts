@@ -56,7 +56,14 @@ import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRai
 import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
+import {glassReads} from './glassRead.ts';
+import {settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
+import {frameReads} from './frameRead.ts';
+import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
+import {settleSeriesTints} from '../../../src/canalRecall/blockFace/lean/seriesTint.ts';
+import {settleCorniceShadows} from '../../../src/canalRecall/blockFace/lean/white.ts';
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {crownTopReader} from './crownTops.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {doorRead} from './door-read.ts';
 import {settleDoorLeaves} from '../../../src/canalRecall/blockFace/lean/doorRead.ts';
@@ -317,6 +324,18 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const archTones = settleArchTones(fd, archToneReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd, resolved: houseIntents(intent)}));
       if (archTones.length) state.stages.archTone = archTones;
+      // Round A (glassRead.ts): a design front without a glassTone takes the strip's glass (lighter than the wall in 37 of 44).
+      const glasses = settleGlassTones(fd, glassReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd}));
+      if (glasses.length) state.stages.glassRead = glasses;
+      // Round A item 1b (frameRead.ts): a frame class the strip clearly contradicts takes the measured frame colour.
+      const frameCols = settleFrameColours(fd, frameReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd}));
+      if (frameCols.length) state.stages.frameRead = frameCols;
+      // Round A items 4-5: a cornice in its own shadow draws white; one median wall tint per series of one design.
+      const shadowCornices = settleCorniceShadows(fd as any), seriesTints = settleSeriesTints(fd);
+      if (shadowCornices.length) state.stages.corniceShadow = shadowCornices;
+      if (seriesTints.length) state.stages.seriesTint = seriesTints;
       for (const x of archTones.filter(y => y.mode === 'read-not-drawn')) schemaLimits.push({component: 'windowHead', what: `${x.design}: ${x.receipt}`});
       // Round 20 (doorRead.ts, David on mieris-14-22): the house door read off the strip (span, leaves, panels, glazing,
       // fanlight, arch) and settled per design as `doorLeaf`.
@@ -329,13 +348,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // Round 20 (groundRun.ts, David on hals-5-19): neighbouring ground fronts that read one finish on the strip keep one
       // ground storey top (the strip's band line) and one ground colour.
-      const gr = groundReads(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
+      const stripRaw = await readRaw(ff.strip.image);
+      const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
       const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads);
       if (groundRuns.length) state.stages.groundRun = groundRuns;
       // Round 20 (crownHalves.ts, David on mieris-32-50): two gables standing on one party wall are one gable over it.
-      const halves = settleCrownHalves(fd);
+      const halves = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
       if (halves.length) state.stages.crownHalves = halves;
-      for (const x of halves.filter(y => !y.drawn)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
+      for (const x of halves.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -345,7 +365,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.length > 0 || frameCols.length > 0 || shadowCornices.length > 0 || seriesTints.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
@@ -521,6 +541,26 @@ export async function runFace(face: string, o: RunOptions = {}) {
       console.log(`${face}: window size settled on the revised front splits (${moved.map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
       try { rounds.push(await selfCheck(ff, intent, designOf, 'pw', rowEaves, splits)); }
       catch (e) { revise.push({pass: 'pw', compileError: `after the window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); intent = expandToIntent(fd); }
+    }
+  }
+  // Round A 8 (round 20b leftover): a revise patch can draw two gables on a party wall again (a crown variant, crownAt);
+  // the crown halves settle again on the revised designs, with one recompile.
+  // The ground run too: a revise patch that rewrites a plot's ground front or storey heights (the author's own ground)
+  // broke the run settled at r0; it settles again on the last round's drawn storeys.
+  if (revise.length) {
+    const unhalved = JSON.stringify(fd.designs), unplaced = JSON.stringify(fd.plots), stripRaw = await readRaw(ff.strip.image);
+    const lastDir = rounds.at(-1)!.dir;
+    const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(lastDir, 'review', 'facade-compare.json'), 'utf8'))});
+    const runsAgain = settleGroundRuns(fd, gr.plots, gr.reads);
+    if (runsAgain.length) state.stages.groundRun = [...(state.stages.groundRun ?? []), ...runsAgain.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
+    const again = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
+    if (again.length) state.stages.crownHalves = [...(state.stages.crownHalves ?? []), ...again.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
+    for (const x of again.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
+    if (again.some(x => x.drawn) || runsAgain.some(g => g.moved.length || g.colour)) {
+      intent = expandToIntent(fd);
+      console.log(`${face}: ground run / crown halves settled after the revise; recompiling`);
+      try { rounds.push(await selfCheck(ff, intent, designOf, 'ph', rowEaves, splits)); }
+      catch (e) { revise.push({pass: 'ph', compileError: `after the ground run / crown halves: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unhalved); fd.plots = JSON.parse(unplaced); intent = expandToIntent(fd); }
     }
   }
   if (revise.length) state.stages.revise = revise;

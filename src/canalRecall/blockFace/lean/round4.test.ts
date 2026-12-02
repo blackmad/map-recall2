@@ -88,10 +88,14 @@ test('continuity.atticLines: validated like a group; the lean continuity gives o
 
 test('white: a dull cornice band is drawn at its tone carried to the drawn white; a light one takes the frame paint', () => {
   // Ruysch round 3: frames read #9fa1a2 on the strip, the author's frame paint #d8d6cc; the cornice band reads grey-brown.
+  // Round A item 4 (David 2026-12-02): a low-chroma reading in the shadow range is the white in shadow, drawn in the
+  // frame paint; only saturated or near-black paint keeps its measured tone (this grey-brown band now draws white).
   const dull = corniceTone(['#6b605a', '#70645c', '#675c55'], '#9fa1a2', '#d8d6cc')!;
-  assert.equal(dull.white, false);
-  assert.ok(lumaOf(hex(dull.cornice)) < 0.8 * lumaOf(hex('#d8d6cc')), dull.cornice);
-  assert.ok(lumaOf(hex(dull.cornice)) < lumaOf(hex('#cfc8b8')) - 40, 'far darker than the cream the author wrote');
+  assert.equal(dull.white, true);
+  assert.equal(dull.cornice, '#d8d6cc');
+  const paint = corniceTone(['#7a3a20', '#7d3c22'], '#9fa1a2', '#d8d6cc')!;
+  assert.equal(paint.white, false, 'saturated paint keeps its tone');
+  assert.ok(lumaOf(hex(paint.cornice)) < 0.8 * lumaOf(hex('#d8d6cc')), paint.cornice);
   const light = corniceTone(['#9a9b98', '#a0a19e'], '#9fa1a2', '#d8d6cc')!;
   assert.equal(light.white, true);
   assert.equal(light.cornice, '#d8d6cc');

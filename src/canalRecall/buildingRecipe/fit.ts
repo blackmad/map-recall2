@@ -49,8 +49,13 @@ const TOWER_LIGHT_TRIM_M = 0.06;
  *  material about 6 cm proud); the facing's piers start this far in from the tower's edges so they never lie over it. */
 const TOWER_EDGE_TRIM_M = 0.1;
 
-/** `windowSurround: 'jack-blocks'`: Van Houweningenstraat 19 at 40 px/m (2021-02-22): five blocks per head, about 0.17 m wide with as much brick between, 0.5 m and 0.32 m tall, 0.12 m past each jamb (read on the review sheet beside the model). */
-export const JACK_BLOCKS = {count: 5, widthM: 0.17, tallM: 0.5, shortM: 0.32, pastM: 0.12, depthM: 0.045} as const;
+/**
+ * `windowSurround: 'jack-blocks'`: three squat blocks inside the lintel height, two ends past the jambs and a key over the
+ * centre, nothing above the head (Round A, 2026-12-02, the Fable critique on nassau-145-152 and blasius-74-110: the five
+ * 0.5/0.32 m teeth of Van Houweningenstraat 19 read as a comb; on the Nassaukade 145-150 strip at 40 px/m the blocks read as
+ * a dashed line about 0.2 m high on the head). Ends `endW` wide, `pastM` past each jamb, `endH` tall; the key `keyW` x `keyH`.
+ */
+export const JACK_BLOCKS = {endW: 0.24, endH: 0.16, keyW: 0.24, keyH: 0.2, pastM: 0.08, depthM: 0.045} as const;
 export const ROOF_COLOURS: Record<CanalHouseIntent['roof']['material'], {steep: string; low: string; flat: string}> = {
   slate: {steep: '#3b4047', low: '#4b5056', flat: '#6a6c6c'},
   'black-tile': {steep: '#2f2e2f', low: '#3d3b3b', flat: '#666462'},
@@ -291,7 +296,27 @@ interface Layout { openings: CanalhouseOpening[]; glazedBays: CanalhouseGlazedBa
 const SHOP = {pierM: 0.3, glassBottomM: 0.55, fasciaM: 0.62, fasciaGapM: 0.08};
 
 /** Regular bay grid fitted to width/height. `heightTop` is where full storeys end. */
-function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
+/**
+ * Round A (2026-12-02, Fable critique 1, "frame weight"): pre-1940 window frames in the strips read 0.1-0.12 m wide (a
+ * painted kozijn round a sash), against the kit's 0.07 m. A front built before `beforeYear` (3DBAG oorspronkelijkbouwjaar)
+ * that states no `windowFrames.frame` draws its storey windows with `frameM` frames, and their mullions and rails at
+ * `barM` (the sash's own meeting rail and stiles) instead of the frame width; kinds that state their bar widths keep them.
+ * A stated frame, a later or unknown year: unchanged.
+ */
+export const PREWAR_JOINERY = {beforeYear: 1940, frameM: 0.115, barM: 0.06} as const;
+/** Every point `depth` behind the front (sampled every 0.25 m, 0.3 m in from both ends) lies inside the footprint ring. */
+function behindFrontInside(ring: CanalhousePoint[], a: CanalhousePoint, ux: number, uz: number, nx: number, nz: number, width: number, depth: number): boolean {
+  const inside = (x: number, z: number) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+  for (let t = 0.3; t <= width - 0.3; t += 0.25) for (const d of [0.05, depth / 2, depth]) if (!inside(a[0] + ux * t - nx * d, a[1] + uz * t - nz * d)) return false;
+  return true;
+}
+/** Round A item 6: the default house-door reveal of a pre-1940 front (doorReveal.ts, brick jambs, a stone threshold). */
+export const PREWAR_DOOR = {deep: 0.25} as const;
+/** Round A 7: the baked shadow band under a cornice (fit.ts, the bands). */
+export const CORNICE_SHADOW_BAND = {minDepthM: 0.15, share: 1, minM: 0.15, maxM: 0.35, depthM: 0.05, shadow: 0.6} as const;
+export const isPreWar = (builtYear: number | null | undefined) => typeof builtYear === 'number' && builtYear > 0 && builtYear < PREWAR_JOINERY.beforeYear;
+function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean; doorRecess?: boolean} = {preWar: false}): Layout {
+  const kitFrame = era.preWar && f.windowFrames?.frame === undefined, frameM = f.windowFrames?.frame ?? (kitFrame ? PREWAR_JOINERY.frameM : 0.07);
   // A souterrain (half-sunk storey under a bel-etage) is a full storey, not a 0.7-1.2 m plinth: one more storey unit.
   const souterrain = f.souterrain === true && f.basement !== 'none';
   let basement = f.basement !== 'none' && !souterrain ? clamp(heightTop * 0.07, 0.7, 1.2) : 0;
@@ -308,7 +333,8 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
   const bays = Array.isArray(f.bays) ? f.bays : Array(n).fill(f.bays);
   const bars = WINDOW_BARS[f.windows], segmental = f.windows === 'arched' ? {head: 'segmental' as const, headRiseM: 0.18, headSegments: 4} : {};
   // Per-storey pane layout (`storeyWindows`), else the front's.
-  const barsFor = (s: number, axis?: number | null) => {
+  const barsFor = (s: number, axis?: number | null) => { const b = barsOf(s, axis); return kitFrame && (b.verticalBars?.length || b.horizontalBars?.length) && b.mullionWidthM === undefined ? {...b, mullionWidthM: PREWAR_JOINERY.barM} : b; };
+  const barsOf = (s: number, axis?: number | null) => {
     // `axisWindows`: a per-axis kind on the window storeys wins over the storey's and the front's.
     const ak = s > 0 && axis !== undefined && axis !== null ? f.axisWindows?.[String(axis)] : undefined;
     if (ak) return lightPiers(ak, WINDOW_BARS[ak], f.windowFrames?.frame);
@@ -467,6 +493,15 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
           openings.push(...(fanBars.verticalBars ? made.map(o => o.id === 'door-transom' ? {...o, ...fanBars} : o) : made));
           continue;
         }
+        // Round A item 6: a pre-war front's plain house door (no reveal, arch or glazed upper leaf stated) stands at the back
+        // of a PREWAR_DOOR.deep reveal in the wall brick, the leaf's panels and bars kept (the flush slab read as a painted door).
+        // Not on a bent frontage (frontagePlan): its cavity would not reach the wall behind the chord (blasius-74-110).
+        if (era.preWar && era.doorRecess && !sf && (!f.doorLeaf || !f.doorLeaf.glazedUpper)) {
+          const made = doorRevealOpenings({form: 'reveal', deep: PREWAR_DOOR.deep}, doorLeft, y, doorWidth, doorH, transomH);
+          const leaf = f.doorLeaf ? doorLeafOpenings(f.doorLeaf, doorLeft, y, doorWidth, doorH)[0] : undefined;
+          openings.push(...made.map(o => o.id === 'door' && leaf ? {...o, verticalBars: leaf.verticalBars, ...(leaf.panels ? {panels: leaf.panels} : {})} : o.id === 'door-transom' && fanBars.verticalBars ? {...o, ...fanBars} : o));
+          continue;
+        }
         if (f.doorLeaf) { openings.push(...doorLeafOpenings(f.doorLeaf, doorLeft, y, doorWidth, doorH)); }
         else openings.push({id: 'door', kind: 'door', leftM: doorLeft, bottomM: y, widthM: doorWidth, heightM: doorH, trimWidthM: 0.08, verticalBars: [.5], paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim'});
         if (transomH > 0.2) openings.push({id: 'door-transom', kind: 'window', leftM: doorLeft, bottomM: y + doorH + 0.06, widthM: doorWidth, heightM: transomH, trimWidthM: 0.06, frameSurface: 'trim', barSurface: 'trim', ...fanBars});
@@ -491,7 +526,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       if (balcony) {
         balconies.push({storey: s, bay: b});
         const balW = Math.min(winW * 1.15, winW + 0.3 * Math.max(0, pitch - winW));
-        openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - balW / 2, bottomM: y + 0.04, widthM: balW, heightM: Math.min(h - 0.2, winH + sill - 0.04), trimWidthM: f.windowFrames?.frame ?? 0.07, ...barsFor(s, plan.axis(b)), ...segmental, frameSurface: 'trim', barSurface: 'trim'});
+        openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - balW / 2, bottomM: y + 0.04, widthM: balW, heightM: Math.min(h - 0.2, winH + sill - 0.04), trimWidthM: frameM, ...barsFor(s, plan.axis(b)), ...segmental, frameSurface: 'trim', barSurface: 'trim'});
         continue;
       }
       if (ladder) {
@@ -507,7 +542,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       if (s === 0 && f.wideGround && b >= f.wideGround.from && b <= f.wideGround.to) {
         if (b === f.wideGround.from) {
           const lights = f.wideGround.to - f.wideGround.from + 1, left = centre - winW / 2, right = plan.centre(f.wideGround.to) + plan.w(f.wideGround.to) / 2;
-          openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: round(left), bottomM: y + Math.min(sill, h - 0.12 - winH), widthM: round(right - left), heightM: winH, trimWidthM: 0.07, ...barsFor(s, plan.axis(b)), verticalBars: Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), frameSurface: 'trim', barSurface: 'trim'});
+          openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: round(left), bottomM: y + Math.min(sill, h - 0.12 - winH), widthM: round(right - left), heightM: winH, trimWidthM: 0.07, ...barsOf(s, plan.axis(b)), verticalBars: Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), frameSurface: 'trim', barSurface: 'trim'});
         }
         continue;
       }
@@ -515,7 +550,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       const head = axisHead ? axisHead(winW) : s > 0 || f.archedStoreys?.includes(s) || headStorey(s) ? headFor(s, winW) : {};
       // A round head needs height for its arch above the sash rail.
       const h2 = 'headRiseM' in head && head.headRiseM! > 0.3 ? Math.min(h - 0.25, Math.max(winH, head.headRiseM! / 0.42)) : winH;
-      openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - winW / 2, bottomM: y + Math.min(sill, h - 0.12 - h2), widthM: winW, heightM: h2, trimWidthM: f.windowFrames?.frame ?? 0.07, ...barsFor(s, plan.axis(b)), ...head, frameSurface: 'trim', barSurface: 'trim'});
+      openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - winW / 2, bottomM: y + Math.min(sill, h - 0.12 - h2), widthM: winW, heightM: h2, trimWidthM: frameM, ...barsFor(s, plan.axis(b)), ...head, frameSurface: 'trim', barSurface: 'trim'});
     }
     if (school) {
       const mine = openings.filter(o => new RegExp(`^s${s}-b\\d+[ab]?$`).test(o.id));
@@ -733,10 +768,12 @@ export function groundFrontLayout(g: NonNullable<FrontIntent['groundFront']>, wi
   return blocks;
 }
 
+/** The relieving arch over a square head (Round A): 3 cm past each jamb, rise 0.12 x span, six chords. */
+export const RELIEVING_ARCH = {outM: 0.03, rise: 0.12, segments: 6} as const;
 /** A voussoir ring over a segmental/round head: outer arc left to right, inner arc back. `from`/`to` (0..1, left to right) cut one span of it (a block). */
-function archRing(left: number, top: number, w: number, rise: number, ringM: number, from = 0, to = 1): CanalhousePoint[] {
+function archRing(left: number, top: number, w: number, rise: number, ringM: number, from = 0, to = 1, segments?: number): CanalhousePoint[] {
   const radius = w * w / (8 * rise) + rise / 2, cx = left + w / 2, cy = top - radius;
-  const start = Math.asin(clamp((top - rise - cy) / radius, -1, 1)), n = from > 0 || to < 1 ? 1 : rise < w * 0.3 ? 3 : 4;
+  const start = Math.asin(clamp((top - rise - cy) / radius, -1, 1)), n = from > 0 || to < 1 ? 1 : segments ?? (rise < w * 0.3 ? 3 : 4);
   const arc = (r: number) => Array.from({length: n + 1}, (_, i) => { const a = Math.PI - start - (Math.PI - 2 * start) * (from + (to - from) * i / n); return [round(cx + r * Math.cos(a), 4), round(cy + r * Math.sin(a), 4)] as CanalhousePoint; });
   return [...arc(radius + ringM), ...arc(radius + 0.005).reverse()];
 }
@@ -902,7 +939,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const corniceH = front.entablature && front.cornice !== 'none' ? front.entablature.rise : {none: 0, simple: 0.35, bracketed: 0.55, heavy: 0.8, frieze: 1.6}[front.cornice];
     // A tall plain parapet (`parapet`, De Baarsjes): the full storeys end `courses` brick courses under the eaves.
     const parapetM = front.parapet && !gabled ? round(front.parapet.courses * COURSE_M) : null;
-    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15));
+    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear), doorRecess: deviation <= .3 && maxOut + 0.1 <= PREWAR_DOOR.deep && isPreWar(facts.heights.builtYear) && behindFrontInside(polygons[polygonIndex].outer, a, ux, uz, nx, nz, width, PREWAR_DOOR.deep + 0.3)});
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;
     if (rosetteCut) { layout.openings = rosetteCut.openings; warnings.push(...rosetteCut.missing.map(m => `${front.id}: rosette ${m}`)); }
@@ -935,10 +972,18 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       : front.archRings === 'none' ? null : front.archRings === 'stone' ? 'stone' as const : front.archRings === 'band' || (front.palette?.band ?? intent.palette.band) ? 'accent' as const : 'stone' as const;
     const ringM = front.windowHead ? round((headRing?.widthCourses ?? 3) * COURSE_M + 0.005) : 0.13;
     const onHeadStorey = (id: string) => { const m = /(?:^|-)s(\d+)-b\d+(?:-m\d+)?$/.exec(id), s = m ? Number(m[1]) : -1; return !!m && (front.windowHead?.storeys ? front.windowHead.storeys.includes(s) : s > 0); };
-    // Relieving arch over a square head: springs 4 cm above the frame (`archRing.springGap`), 6 cm out past each jamb, rise
-    // 0.25 x its span (`archRing.shape: round`: a semicircle, rise half the span).
-    const relievingRise = (span: number) => headRing?.shape === 'round' ? Math.floor(span / 2 * 1000) / 1000 : round(span * 0.25);
-    const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 0.12, rise = relievingRise(span); return {left: o.leftM - 0.06, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
+    // Relieving arch over a square head: springs 4 cm above the frame (`archRing.springGap`). Round A (2026-12-02, Fable
+    // critique 5; Van Mierisstraat 24-30, Lennepkade 19-43): a shallow segmental ring as wide as the opening, 3 cm past
+    // each jamb, rise RELIEVING_ARCH.rise x its span, drawn smooth (the 0.25-rise ring 6 cm out read as a stepped hat).
+    // `archRing.shape: round`: a semicircle, rise half the span, 6 cm out as before.
+    // A filled tympanum (dark/band) keeps the old taller ring, 6 cm out, rise 0.25 x span: nassau-145-152 160273's arched
+    // top storey read flat under the shallow ring (Round A blocking check); the archTone settle drops a tympanum that
+    // reads as the wall, so the shallow ring is what a plain relieving arch draws.
+    const roundRing = headRing?.shape === 'round', tallRing = !roundRing && !!front.windowHead?.tympanum;
+    const outM = roundRing || tallRing ? 0.06 : RELIEVING_ARCH.outM;
+    const relievingRise = (span: number) => roundRing ? Math.floor(span / 2 * 1000) / 1000 : round(span * (tallRing ? 0.25 : RELIEVING_ARCH.rise));
+    const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 2 * outM, rise = relievingRise(span); return {left: o.leftM - outM, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
+    const ringSegments = front.windowHead?.kind === 'relieving' && !roundRing && !tallRing ? RELIEVING_ARCH.segments : undefined;
     const archOf = (o: CanalhouseOpening) => front.windowHead?.kind === 'relieving' ? relieving(o) : {left: o.leftM, top: o.bottomM + o.heightM, w: o.widthM, rise: o.headRiseM!};
     const ringedOpenings = () => elevation.openings.value.filter(o => !o.id.includes('shop') && (front.windowHead?.kind === 'relieving' ? o.kind === 'window' && onHeadStorey(o.id) : o.head === 'segmental' && !!o.headRiseM && !(front.doorArch && o.id === 'door')));
     // `style: springers` draws no ring (the springer blocks are dressings, below). A `doorArch` portiek is laid in the wall brick: no ring.
@@ -948,7 +993,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         const a = archOf(o);
         // Blocks: nine equal voussoir spans, the even ones in stone (five blocks, the middle one at the crown).
         if (headRing?.style === 'blocks') return [0, 2, 4, 6, 8].map(k => ({id: `arch-${o.id}-${k}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM, k / 9, (k + 1) / 9), depthM: 0.03, fill: ringSurface}));
-        return [{id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM), depthM: 0.03, fill: ringSurface}];
+        return [{id: `arch-${o.id}`, profile: archRing(a.left, a.top, a.w, a.rise, ringM, 0, 1, ringSegments), depthM: 0.03, fill: ringSurface}];
       });
       if (rings.length) elevation.ornaments = seen(rings);
     }
@@ -1187,16 +1232,18 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         const size = front.atticSize, w = size ? size.span : front.atticLight ? front.atticLight.light : front.atticWindowWidth ?? clamp((crownSpan ? crownW * 0.2 : mw * 0.14), 0.5, 0.9), h = size ? size.rise : clamp(rise * 0.4, 0.6, 1.4), gap = w * 0.5, total = attic * w + (attic - 1) * gap;
         // Gable lights follow a partial crown: on its bay axes when there is one light per bay, else centred on it.
         const onAxes = front.crownBays && front.crownBays.to - front.crownBays.from + 1 === attic ? layout.axisCentres.slice(front.crownBays.from, front.crownBays.to + 1) : null;
-        const crownCentre = crownSpan ? (crownSpan[0] + crownSpan[1]) / 2 : mw / 2;
+        // A half crown (crownHalves.ts, one gable over the party wall) has its apex on the party edge: its lights stand on
+        // that side, under the outline (Round A 8, mieris-14-22: a neck light centred on the half crown's shoulder escaped it).
+        const hs = crownSpan ?? [0, mw], crownCentre = front.crownHalf === 'left' ? hs[1] - w / 2 - 0.15 : front.crownHalf === 'right' ? hs[0] + w / 2 + 0.15 : (hs[0] + hs[1]) / 2;
         const round = front.atticShape === 'round', od = clamp(Math.min(crownW * 0.22, rise * 0.28), 0.5, 0.95);
-        const atticLeft = (k: number) => onAxes ? onAxes[k] - w / 2 : stack ? (crownSpan ? crownCentre - w / 2 : (mw - w) / 2) : crownSpan ? crownCentre - total / 2 + k * (w + gap) : (mw - total) / 2 + k * (w + gap);
+        const atticLeft = (k: number) => onAxes ? onAxes[k] - w / 2 : stack ? (crownSpan || front.crownHalf ? crownCentre - w / 2 : (mw - w) / 2) : crownSpan || front.crownHalf ? crownCentre - total / 2 + k * (w + gap) : (mw - total) / 2 + k * (w + gap);
         // Neck gables stack their attic lights up the neck; other crowns set them side by side.
         const stack = front.gable === 'neck' || front.gable === 'raised-neck', hh = stack && !size ? Math.min(h, (rise - 0.8) / attic - 0.3) : h, sill = size?.sill ?? 0.25;
         if (round) for (let m = 0; m < count; m++) for (let k = 0; k < attic; k++) elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + "-" : ""}attic-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', head: 'oval', leftM: flipX(place(m, (onAxes ? onAxes[k] : crownCentre) - od / 2, od), od), bottomM: eaves + Math.min(rise - od - 0.3, rise * 0.3), widthM: od, heightM: od, trimWidthM: 0.06, frameSurface: 'trim', barSurface: 'trim'});
         else {
           // Side-by-side lights that would escape a narrow crown (three lights in a gable) shrink until they fit under it.
           const planned = Array.from({length: attic}, (_, k) => ({left: atticLeft(k), width: w, bottom: eaves + (size ? sill : front.atticLight && !stack ? front.atticLight.sill : 0.25) + (stack ? k * (hh + 0.3) : 0), height: stack ? hh : h}));
-          const lights = stack || !moduleProfile ? planned : fitGableLights(moduleProfile, planned, warnings, front.id);
+          const lights = (stack && !front.crownHalf) || !moduleProfile ? planned : fitGableLights(moduleProfile, planned, warnings, front.id);
           // `atticShape: arched`: each light ends in a semicircular head (rise half its width), as the round-headed storeys do.
           const arch = (w: number) => front.atticShape === 'arched' ? {head: 'segmental' as const, headRiseM: Math.floor(w / 2 * 1000) / 1000, headSegments: 6} : {};
           for (let m = 0; m < count; m++) lights.forEach((l, k) => elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + "-" : ""}attic-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', leftM: flipX(place(m, l.left, l.width), l.width), bottomM: l.bottom, widthM: l.width, heightM: l.height, trimWidthM: 0.06, ...barsThatFit(WINDOW_BARS[front.windows === 'shop' ? 'sash' : front.windows], l.width, l.height, 0.06), ...arch(l.width), frameSurface: 'trim', barSurface: 'trim'}));
@@ -1285,7 +1332,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (front.paintedStoreys?.panels) elevation.bands.value.push(...paintedPanelBlocks(front, layout, width, eaves, flipX));
     // Horizontal brick stripes (`brickStripes`, brickStripes.ts): band-brick facings the library cuts around the openings.
     // A zone reaching into a gabled crown is clipped to the crown outline (brickStripes.ts, lennepkade-1-17).
-    if (front.brickStripes) elevation.bands.value.push(...brickStripeBlocks(front.brickStripes, width, flipX, elevation.crown && front.brickStripes.some(z => z.rise[1] > eaves) ? {eavesM: eaves, profile: elevation.crown.value.profile} : undefined));
+    if (front.brickStripes) elevation.bands.value.push(...brickStripeBlocks(front.brickStripes, width, flipX, elevation.crown && front.brickStripes.some(z => z.rise[1] > eaves) ? {eavesM: eaves, profile: elevation.crown.value.profile} : undefined, elevation.bands.value.find(b => b.id === 'plinth')?.heightM ?? 0));
     // A dark band of the parapet's top courses (`parapet.band`, parapetBand.ts), stopped at a tower and laid under its top.
     if (parapetM !== null && front.parapet!.band) elevation.bands.value.push(...parapetBandBlocks(front.parapet!.band, {count, mw, eaves, copingM: front.parapet!.coping ? DE_BAARSJES.copingM : 0, tower: towerSpan ? {span: towerSpan, top: towerTop} : null, place, flipX}));
     // The brick corbel table on the cornice foot (`corbelTable`, corbelTable.ts): under an entablature, on its cap's foot.
@@ -1338,9 +1385,10 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         if (front.windowSurround === 'sill') {
           dressings.push({id: `sill-${oy}`, kind: 'slab', leftM: round(o.leftM - ox - 0.05), bottomM: round(o.bottomM - 0.07), widthM: round(o.widthM + 2 * ox + 0.1), heightM: 0.08, depthM: 0.07, surface: 'stone'});
         } else if (front.windowSurround === 'jack-blocks') {
-          // A flat arch of white blocks on the head, tall and short alternating, brick between (Frederik Hendrikbuurt 1885-90).
-          const {count, widthM, tallM, shortM, pastM, depthM} = JACK_BLOCKS, span = o.widthM + 2 * pastM, x0 = o.leftM - pastM, step = (span - widthM) / (count - 1);
-          for (let k = 0; k < count; k++) dressings.push({id: `jack-${k}-${oy}`, kind: 'slab', leftM: round(x0 + step * k), bottomM: round(top + 0.02), widthM, heightM: k % 2 ? shortM : tallM, depthM, surface: 'stone'});
+          // Two end blocks past the jambs and a key over the centre, all inside the lintel height (JACK_BLOCKS, Round A).
+          const {endW, endH, keyW, keyH, pastM, depthM} = JACK_BLOCKS, x0 = o.leftM - pastM, x1 = o.leftM + o.widthM + pastM - endW;
+          ([[0, x0, endW, endH], [1, o.leftM + o.widthM / 2 - keyW / 2, keyW, keyH], [2, x1, endW, endH]] as const)
+            .forEach(([k, x, w, hh]) => dressings.push({id: `jack-${k}-${oy}`, kind: 'slab', leftM: round(x), bottomM: round(top + 0.02), widthM: w, heightM: hh, depthM, surface: 'stone'}));
           dressings.push({id: `sill-${oy}`, kind: 'slab', leftM: round(o.leftM - ox - 0.05), bottomM: round(o.bottomM - 0.07), widthM: round(o.widthM + 2 * ox + 0.1), heightM: 0.08, depthM: 0.07, surface: 'stone'});
         } else if (front.windowSurround === 'keystone') {
           const kw = clamp(o.widthM * 0.2, 0.15, 0.26);
@@ -1461,6 +1509,16 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     }), ...innerLisenes(front, layout, width, bodyEaves, parapetM, canopy, flipX, warnings)] : undefined;
     // Stone facings of `towers` (finish stone), after every other band of the front.
     if (towerFacings.length) elevation.bands = seen([...(elevation.bands?.value ?? []), ...towerFacings]);
+    // Round A 7 (Fable critique: "no shadow under the cornice"): the wall in the cornice's shadow, a band as tall as the
+    // cornice's projection at CORNICE_SHADOW_BAND.shadow of the wall colour, 5 cm proud (any 3-4.5 cm facing or stripe
+    // under it lies inside it), cut around the openings like every band. It stops over any opening, dressing or ornament
+    // or band (a course) that reaches into it (a stone course 1.5 cm behind it was a coplanar overlap, helmers-79-97).
+    if (elevation.cornice && elevation.bands && elevation.cornice.value.depthM >= CORNICE_SHADOW_BAND.minDepthM) {
+      const c = elevation.cornice.value, want = round(clamp(c.depthM * CORNICE_SHADOW_BAND.share, CORNICE_SHADOW_BAND.minM, CORNICE_SHADOW_BAND.maxM));
+      const tops = [...elevation.openings.value.map(o => o.bottomM + o.heightM), ...(elevation.dressings?.value ?? []).map(d => 'heightM' in d && 'bottomM' in d ? d.bottomM + d.heightM : -Infinity), ...(elevation.ornaments?.value ?? []).map(o => Math.max(...o.profile.map(p => p[1]))), ...elevation.bands.value.filter(b => b.heightM < 1.5).map(b => b.bottomM + b.heightM)];
+      const bottom = Math.max(c.bottomM - want, ...tops.filter(t => t > c.bottomM - want - 1e-9 && t < c.bottomM + 1e-9).map(t => t + 0.01)), h = round(c.bottomM - bottom);
+      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+    }
     reports.push({id: front.id, widthM: round(width), eavesM: round(eaves), crownTopM: round(groupCrowns ? Math.max(...groupCrowns.map(g => g.top)) : crownTop), storeyHeightsM: layout.storeyHeights, mirrored, edge: [edgeIndex, endIndex], frontageDeviationM: round(deviation), frontageOutsetM: round(maxOut, 4), polygonIndex, ...(fasciaRect ? {fascia: fasciaRect} : {}), ...(signBand ? {signBand} : {}),
       ...(mansard ? {mansard} : {}), ...(towerSpan ? {towers: Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap,
         ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})}))} : {}),
@@ -1745,14 +1803,15 @@ export function paletteFor(intent: CanalHouseIntent, front?: FrontIntent) {
 }
 
 /** `doorLeaf` (mieris-14-22): the door's leaves, raised panels and glazed upper part. */
-export const DOOR_LEAF = {archRise: 0.15, panelFrameM: 0.035, panelReliefM: 0.02, panelFieldM: 0.008, glassGapM: 0.02} as const;
+/** `panelShadow` (Round A item 6): the panel ring drawn at this share of the door colour, the recessed panel's shadow line. */
+export const DOOR_LEAF = {archRise: 0.15, panelFrameM: 0.035, panelReliefM: 0.02, panelFieldM: 0.008, glassGapM: 0.02, panelShadow: 0.55} as const;
 export function doorLeafOpenings(d: NonNullable<FrontIntent['doorLeaf']>, left: number, y: number, w: number, doorH: number): CanalhouseOpening[] {
   const two = d.leaves !== 1, bars = two ? [.5] : [];
   const lowH = d.glazedUpper ? round(doorH * (1 - d.glazedUpper)) : doorH;
   // Panels on each leaf (normalised to the opening inside its trim): one tall field under a glazed upper, else two stacked.
   const xs: [number, number][] = two ? [[0.07, 0.36], [0.57, 0.36]] : [[0.14, 0.72]];
   const ys: [number, number][] = d.glazedUpper ? [[0.1, 0.78]] : [[0.07, 0.4], [0.53, 0.4]];
-  const panels: CanalhouseDoorPanel[] = d.panels ? xs.flatMap(([px, pw]) => ys.map(([py, ph]) => ({rect: [px, py, pw, ph] as [number, number, number, number], frameWidthM: DOOR_LEAF.panelFrameM, reliefM: DOOR_LEAF.panelReliefM, fieldReliefM: DOOR_LEAF.panelFieldM, frameSurface: 'door' as const}))) : [];
+  const panels: CanalhouseDoorPanel[] = d.panels ? xs.flatMap(([px, pw]) => ys.map(([py, ph]) => ({rect: [px, py, pw, ph] as [number, number, number, number], frameWidthM: DOOR_LEAF.panelFrameM, reliefM: DOOR_LEAF.panelReliefM, fieldReliefM: DOOR_LEAF.panelFieldM, frameSurface: 'door' as const, shadow: DOOR_LEAF.panelShadow}))) : [];
   const out: CanalhouseOpening[] = [{id: 'door', kind: 'door', leftM: left, bottomM: y, widthM: w, heightM: lowH, trimWidthM: 0.08, verticalBars: bars, paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim', ...(panels.length ? {panels} : {})}];
   if (d.glazedUpper) out.push({id: 'door-glass', kind: 'window', leftM: left, bottomM: round(y + lowH + DOOR_LEAF.glassGapM), widthM: w, heightM: round(doorH - lowH - DOOR_LEAF.glassGapM), trimWidthM: 0.06,
     verticalBars: two ? [.25, .5, .75] : [.5], horizontalBars: [.5], frameSurface: 'door', barSurface: 'door'});

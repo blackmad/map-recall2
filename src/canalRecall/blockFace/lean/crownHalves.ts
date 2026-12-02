@@ -13,7 +13,17 @@ export const CROWN_HALVES = {
   /** A crown stands on the party wall when its span ends this close to it (share of the front). */
   edge: 0.03,
   gables: ['point', 'step', 'neck', 'raised-neck', 'bell'] as readonly string[],
+  /**
+   * Round A 8 (hasebroek-90-98, mieris-14-22, mieris-24-30): two whole gables side by side also stand on their party wall.
+   * Where the strip's wall top over the party wall lies this far (m) under both crowns' apex reads, the photo shows a notch
+   * between two gables: read, not drawn.
+   */
+  notchM: 0.5,
 } as const;
+
+/** The strip's wall top (m above the strip foot) over the party wall and over each crown's apex, for plots `i`, `i + 1`. */
+export interface CrownTops { party: number; a: number; b: number }
+export type CrownTopRead = (i: number, a: {from: number; to: number}, b: {from: number; to: number}) => CrownTops | null;
 
 type Crown = Record<string, any>;
 
@@ -42,9 +52,9 @@ function crownOf(fd: FaceDesigns, i: number, side: 'left' | 'right'): {c: Crown;
   }};
 }
 
-export interface CrownHalvesSettled { pands: [string, string]; receipt: string; drawn: boolean }
+export interface CrownHalvesSettled { pands: [string, string]; receipt: string; drawn: boolean; /** The strip shows two gables: nothing to draw, no kit gap. */ two?: true }
 
-export function settleCrownHalves(fd: FaceDesigns, r = CROWN_HALVES): CrownHalvesSettled[] {
+export function settleCrownHalves(fd: FaceDesigns, tops?: CrownTopRead, r = CROWN_HALVES): CrownHalvesSettled[] {
   const out: CrownHalvesSettled[] = [];
   for (let i = 0; i + 1 < fd.plots.length; i++) {
     const a = crownOf(fd, i, 'right'), b = crownOf(fd, i + 1, 'left');
@@ -59,6 +69,11 @@ export function settleCrownHalves(fd: FaceDesigns, r = CROWN_HALVES): CrownHalve
     const why = [a, b].map((x, k) => fd.plots[i + k].placement && (fd.plots[i + k].placement as Crown).mirror && !fd.designs.find(d => d.id === fd.plots[i + k].design)?.design ? `${fd.plots[i + k].pandId.slice(-6)}: a mirrored type plot` : null).find(Boolean)
       ?? [i, i + 1].map(j => { const d = fd.designs.find(x => x.id === fd.plots[j].design); return d?.design && fd.plots.filter(q => q.design === d.id).length > 1 ? `${fd.plots[j].pandId.slice(-6)}: its design is drawn on other plots` : null; }).find(Boolean);
     if (why) { out.push({pands, drawn: false, receipt: `${say}; read, not drawn: ${why}`}); continue; }
+    const t = tops?.(i, ca.crownAt, cb.crownAt);
+    if (t && t.party < Math.min(t.a, t.b) - r.notchM) {
+      out.push({pands, drawn: false, two: true, receipt: `${say}? no: the strip's wall top over the party wall (${t.party.toFixed(2)} m) lies under both apexes (${t.a.toFixed(2)} | ${t.b.toFixed(2)} m), two gables; kept`});
+      i++; continue;
+    }
     a.set('left', rise); b.set('right', rise);
     const receipt = `${say}; crownHalf left | right, rise ${rise}`;
     for (const j of [i, i + 1]) {
