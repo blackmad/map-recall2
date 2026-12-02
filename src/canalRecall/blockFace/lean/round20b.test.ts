@@ -140,3 +140,23 @@ test('ground run (hals-5-19): neighbouring ground fronts reading one finish keep
   assert.equal(otherFinish([157, 145, 116], [118, 102, 83]), false);
   assert.equal(otherFinish([67, 54, 44], [118, 102, 83]), true);
 });
+
+test('crown halves (mieris-32-50 plots 5-6): two gables standing on one party wall become one gable over it', async () => {
+  const {settleCrownHalves} = await import('./crownHalves.ts');
+  const fd = {designs: [
+    {id: 'd2', type: {body: {}, crowns: {gableRight: {gable: 'point', crownAt: {from: 0.62, to: 1}, crownRise: 0.81}}}},
+    {id: 'own', design: {fronts: [{gable: 'point', crownAt: {from: 0, to: 0.38}, crownRise: 0.8}]}},
+    {id: 'd4', type: {body: {}, crowns: {gableLeft: {gable: 'point', crownAt: {from: 0, to: 0.6}, crownRise: 0.55}}}},
+  ], plots: [{pandId: 'p5', design: 'd2', placement: {crown: 'gableRight'}}, {pandId: 'p6', design: 'own'}, {pandId: 'p9', design: 'd4', placement: {crown: 'gableLeft'}}]} as any;
+  const out = settleCrownHalves(fd);
+  assert.equal(out.length, 1);
+  assert.equal(fd.plots[0].placement.crown, 'gableRight-half-left');
+  assert.equal(fd.designs[0].type.crowns['gableRight-half-left'].crownHalf, 'left');
+  assert.equal(fd.designs[0].type.crowns.gableRight.crownHalf, undefined, 'the shared variant stays');
+  assert.equal(fd.designs[1].design.fronts[0].crownHalf, 'right');
+  assert.equal(fd.designs[1].design.fronts[0].crownRise, 0.81);
+  // A gable on the party wall whose neighbour's gable stands away from it is left alone (p6 | p9 above).
+  const m = JSON.parse(JSON.stringify(fd)); m.plots[0].placement.mirror = true; m.plots[0].placement.crown = 'gableRight';
+  m.designs[1].design.fronts[0] = {gable: 'point', crownAt: {from: 0, to: 0.38}, crownRise: 0.8};
+  assert.equal(settleCrownHalves(m)[0].drawn, false, 'a mirrored type plot is read, not drawn');
+});

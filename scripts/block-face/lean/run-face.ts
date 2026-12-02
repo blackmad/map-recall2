@@ -57,6 +57,7 @@ import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {doorRead} from './door-read.ts';
 import {settleDoorLeaves} from '../../../src/canalRecall/blockFace/lean/doorRead.ts';
 import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
@@ -331,6 +332,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const gr = groundReads(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
       const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads);
       if (groundRuns.length) state.stages.groundRun = groundRuns;
+      // Round 20 (crownHalves.ts, David on mieris-32-50): two gables standing on one party wall are one gable over it.
+      const halves = settleCrownHalves(fd);
+      if (halves.length) state.stages.crownHalves = halves;
+      for (const x of halves.filter(y => !y.drawn)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -340,7 +345,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
