@@ -8,15 +8,26 @@
  */
 export const LAST_STAGED_DIR = '_last-judged';
 
-export interface JudgedVerdict { verdict: 'stage' | 'hold' | string; holds?: {id: string; plots?: number[]}[] }
+export interface JudgedVerdict { verdict: 'stage' | 'hold' | string; holds?: {id: string; plots?: number[]}[]; repairs?: {id: string; plots?: number[]}[] }
 
 const holdingPlots = (v: JudgedVerdict) => new Set((v.holds ?? []).flatMap(h => h.plots ?? [])).size;
+/** Plots the judge or a gate named, held or not: a staged verdict carries its judge misses as repairs. */
+const flaggedPlots = (v: JudgedVerdict) => new Set([...(v.holds ?? []), ...(v.repairs ?? []).filter(r => r.id === 'judge')].flatMap(h => h.plots ?? []));
 
-/** Which judged result the face keeps: the previous (`prev`, null when none) or the new one. */
+/**
+ * Which judged result the face keeps: the previous (`prev`, null when none) or the new one.
+ * reij-8-24 r13 (2026-12-02): the new draw (striped ground, corner bays) held on plot 1 white detail, one judge sample;
+ * round 12 staged with the same plot-1 miss as a repair. A held draw flagged only on plots the staged one was flagged on
+ * too is the judge's sampling, not a regression: it keeps the new draw.
+ */
 export function keepJudged(prev: JudgedVerdict | null, next: JudgedVerdict): {keep: 'prev' | 'next'; why: string} {
   if (!prev) return {keep: 'next', why: 'no previous judged result'};
   if (next.verdict === 'stage') return {keep: 'next', why: 'the new draw stages'};
-  if (prev.verdict === 'stage') return {keep: 'prev', why: 'the previous draw staged and the new one holds'};
+  if (prev.verdict === 'stage') {
+    const pf = flaggedPlots(prev), extra = [...flaggedPlots(next)].filter(n => !pf.has(n));
+    return extra.length ? {keep: 'prev', why: `the previous draw staged and the new one holds, flagged on plot(s) ${extra.join(', ')} the previous was not`}
+      : {keep: 'next', why: 'the new draw holds only on plots the staged previous was flagged on too'};
+  }
   const p = holdingPlots(prev), n = holdingPlots(next);
   if (p !== n) return p < n ? {keep: 'prev', why: `both hold; the previous on ${p} plot(s), the new on ${n}`} : {keep: 'next', why: `both hold; the new on ${n} plot(s), the previous on ${p}`};
   const ph = prev.holds?.length ?? 0, nh = next.holds?.length ?? 0;

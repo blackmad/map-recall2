@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {groundStripeZone, measureStripePitch, profilePeriod, saysStripedGround} from './groundStripes.ts';
-import {settleCrownSeries} from './crownSeries.ts';
+import {foldThinTopStoreys, settleCrownSeries} from './crownSeries.ts';
 import {stripedGround} from './reconcile.ts';
 
 test('saysStripedGround: the design\'s own words (reij-8-24 d4: "striped ground storey under a white band")', () => {
@@ -76,6 +76,10 @@ test('keepJudged: never worse than the previous judged draw (obrecht-12-20: roun
   assert.equal(keepJudged(hold([[1, 2]]), hold([[5]])).keep, 'next');
   assert.equal(keepJudged(hold([[5]]), hold([[5], [5]])).keep, 'prev', 'same plots, fewer holds');
   assert.equal(keepJudged(hold([[5]]), hold([[5]])).keep, 'next', 'a tie keeps the new draw');
+  // reij-8-24 r13: round 12 staged with judge misses on plots 1 and 7; the new draw holds on plot 1 alone
+  const stagedWithMisses = {verdict: 'stage', holds: [], repairs: [{id: 'judge', plots: [1]}, {id: 'judge', plots: [7]}, {id: 'opening-rows'}]};
+  assert.equal(keepJudged(stagedWithMisses, hold([[1]])).keep, 'next', 'held only where the staged one was flagged too');
+  assert.equal(keepJudged(stagedWithMisses, hold([[1], [3]])).keep, 'prev', 'a new plot flagged');
 });
 
 test('keepBetterJudged: the previous judged result goes back in place, the new draw aside', async () => {
@@ -105,6 +109,11 @@ test('balancedFamily: the eye\'s family yields to the balanced wall only on impo
   // reads the boxes would call brown but the eye says red-brown stay (maes-113-121, obrecht-12-20, reij-8-24)
   for (const [hex, fam] of [['#834e36', 'red-orange'], ['#6a3d22', 'red-orange'], ['#7c675c', 'red-brown'], ['#5a4438', 'red-brown']] as const) assert.equal(balancedFamily(labOfHex(hex), fam).changed, false, hex);
   assert.equal(balancedFamily(labOfHex('#f5e1ca'), 'painted').family, 'painted');
+  // wenslauer-1-35 plots 5-8: dark brown brick read dark drew neutral grey; true anthracite paint stays dark
+  const db = balancedFamily([29, 3.4, 9.4], 'dark'); // plot 5 balanced: L* 29, C* 10, hue 70
+  assert.equal(db.family, 'brown'); assert.equal(db.rule, 'dark-brick');
+  assert.equal(balancedFamily(labOfHex('#3a3b3d'), 'dark').family, 'dark', 'anthracite');
+  assert.equal(balancedFamilies([db], ['dark'])[0].family, 'brown', 'per plot, no run needed');
   assert.equal(balancedFamily(labOfHex('#151210'), 'red-brown').family, 'red-brown', 'a crushed wall keeps the eye');
   // the light rule needs a run: one washed-out plot between red-brown neighbours keeps its read (mieris-14-22 plot 3)
   const lone = balancedFamily(labOfHex('#d2c4b8'), 'red-brown');
@@ -123,4 +132,14 @@ test('settleRefusals: a door past the front\'s axes goes to the nearest axis (re
   assert.equal(a.design.fronts[0].doorBay, 2); assert.equal((a.grounds as any).g.doorBay, 2);
   assert.deepEqual(a.plots.map(p => p.doorBay), [2, 1]);
   assert.equal(limits.length, 1); assert.match(limits[0].what, /nearest axis \(2\)/);
+});
+
+test('foldThinTopStoreys: a 1 m top storey is no storey (reij-8-24 r13 plot 2)', () => {
+  const own: any = {id: 'own2', design: {fronts: [{id: 'front0', storeys: 2, storeyHeights: [2.9, 1]}]}};
+  const ok: any = {id: 'd1', type: {body: {storeys: 3, storeyHeights: [3.3, 3, 2.9]}}};
+  const notes = foldThinTopStoreys([own, ok]);
+  assert.deepEqual(own.design.fronts[0].storeyHeights, [3.9]); assert.equal(own.design.fronts[0].storeys, 1);
+  assert.deepEqual(ok.type.body.storeyHeights, [3.3, 3, 2.9]);
+  assert.equal(notes.length, 1);
+  assert.deepEqual(foldThinTopStoreys([own, ok]), [], 'idempotent');
 });

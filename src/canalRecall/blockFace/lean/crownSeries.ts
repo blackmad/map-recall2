@@ -74,3 +74,25 @@ export function settleCrownSeries(designs: readonly LeanDesign[], plots: readonl
   }
   return notes;
 }
+
+/**
+ * Round 13 (reij-8-24 r13, plot 2, 154531): a revise patch gave a one-storey link building a second storey 1 m tall
+ * (storeyHeights [2.9, 1]); the kit's storey-height gate (2.3-4.6 m) held the face. A top storey under `minM` over a lower
+ * one is a parapet or a misread, not a storey: it folds into the storey below. Mutates; one note per fold.
+ */
+export function foldThinTopStoreys(designs: readonly LeanDesign[], minM = 1.5): string[] {
+  const notes: string[] = [];
+  const fold = (o: Obj | undefined, key: string) => {
+    const sh = o?.storeyHeights as number[] | undefined;
+    if (!o || !Array.isArray(sh) || sh.length < 2 || !(sh.at(-1)! < minM)) return;
+    const was = [...sh], top = sh.pop()!;
+    sh[sh.length - 1] = +(sh[sh.length - 1] + top).toFixed(2);
+    if (typeof o.storeys === 'number') o.storeys = sh.length;
+    notes.push(`${key}: top storey ${top} m under ${minM} m folded into the one below (${JSON.stringify(was)} -> ${JSON.stringify(sh)})`);
+  };
+  for (const d of designs) {
+    if (d.type) fold((d.type as Obj).body, `${d.id}.body`);
+    else for (const f of ((d.design as Obj | undefined)?.fronts ?? []) as Obj[]) fold(f, `${d.id}.${f.id ?? 'front'}`);
+  }
+  return notes;
+}

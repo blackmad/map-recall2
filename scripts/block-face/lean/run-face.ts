@@ -27,7 +27,7 @@ import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {LAST_STAGED_DIR} from '../../../src/canalRecall/blockFace/lean/neverWorse.ts';
 import {snapshotJudged} from './never-worse.ts';
-import {settleCrownSeries} from '../../../src/canalRecall/blockFace/lean/crownSeries.ts';
+import {foldThinTopStoreys, settleCrownSeries} from '../../../src/canalRecall/blockFace/lean/crownSeries.ts';
 import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
 import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
@@ -204,6 +204,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     for (const n of capDesignCrowns(fd.designs, fd.plots as any, ff.plots)) console.log(`${face}: crown cap ${n}`);
     // Round 13: twin crowns share one rise, gables and raised blocks carry their lights (crownSeries.ts).
     for (const n of settleCrownSeries(fd.designs, fd.plots)) console.log(`${face}: crown series ${n}`);
+    for (const n of foldThinTopStoreys(fd.designs)) console.log(`${face}: storey fold ${n}`);
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).

@@ -66,8 +66,8 @@ export function familyDistance(lab: readonly number[], family: Exclude<WallFamil
  *      so the wall is drawn as the photo shows it.
  * Crushed walls (L* under `minL`) and `painted` reads keep the eye's family.
  */
-export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2} as const;
-export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAMILY_CHECK): {family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast'} {
+export const FAMILY_CHECK = {lightOver: 20, yellowUnder: 5, minL: 15, run: 2, darkBrickC: 8} as const;
+export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAMILY_CHECK): {family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast' | 'dark-brick'} {
   if (read === 'painted' || lab[0] < c.minL) return {family: read, changed: false, why: read === 'painted' ? 'painted' : 'crushed'};
   const L = lab[0], box = FAMILY_BOX[read], why = `balanced L*${L.toFixed(0)} C*${Math.hypot(lab[1], lab[2]).toFixed(0)} hue ${((Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360).toFixed(0)}`;
   if (L - box.L[1] >= c.lightOver || box.L[0] - L >= c.lightOver) {
@@ -75,6 +75,9 @@ export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAM
     if (best !== read) return {family: best, changed: true, rule: 'light', why: `${why}: outside ${read}'s L* ${box.L.join('-')} by ${Math.max(L - box.L[1], box.L[0] - L).toFixed(0)}`};
   }
   if (read === 'yellow' && box.L[0] - L >= c.yellowUnder && familyDistance(lab, 'brown') === 0) return {family: 'brown', changed: true, rule: 'overcast', why: `${why}: buff under an overcast sky, ${(box.L[0] - L).toFixed(0)} under yellow's L* and inside brown`};
+  // wenslauer-1-35 plots 5-8 (round 13): dark brown brick read `dark` (the vocabulary's black or anthracite paint) drew
+  // neutral grey #3c3c3c-#434343; the balanced wall keeps a brown hue (C* 10-11, hue 63-80) inside brown's box.
+  if (read === 'dark' && Math.hypot(lab[1], lab[2]) >= c.darkBrickC && familyDistance(lab, 'brown') === 0) return {family: 'brown', changed: true, rule: 'dark-brick', why: `${why}: a dark wall with brick's hue, inside brown`};
   return {family: read, changed: false, why};
 }
 
@@ -83,12 +86,12 @@ export function balancedFamily(lab: readonly number[], read: WallFamily, c = FAM
  * neighbouring plots that all take it (hondecoeter plots 1-3, one sunlit row); a lone plot that light is one washed-out
  * panorama (mieris-14-22 plot 3 at L* 80 between red-brown neighbours at 50-54). The overcast rule is per plot.
  */
-export function balancedFamilies(checks: readonly ({family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast'} | null)[], reads: readonly WallFamily[], c = FAMILY_CHECK): {family: WallFamily; why?: string}[] {
+export function balancedFamilies(checks: readonly ({family: WallFamily; changed: boolean; why: string; rule?: 'light' | 'overcast' | 'dark-brick'} | null)[], reads: readonly WallFamily[], c = FAMILY_CHECK): {family: WallFamily; why?: string}[] {
   const light = checks.map(x => !!x?.changed && x.rule === 'light');
   const runOk = light.map((v, i) => { if (!v) return false; let a = i, b = i; while (a > 0 && light[a - 1]) a--; while (b + 1 < light.length && light[b + 1]) b++; return b - a + 1 >= c.run; });
   return reads.map((r, i) => {
     const x = checks[i];
-    if (x?.changed && (x.rule === 'overcast' || runOk[i])) return {family: x.family, why: `read ${r}, measured ${x.family} (${x.why})`};
+    if (x?.changed && (x.rule === 'overcast' || x.rule === 'dark-brick' || runOk[i])) return {family: x.family, why: `read ${r}, measured ${x.family} (${x.why})`};
     return {family: r};
   });
 }
