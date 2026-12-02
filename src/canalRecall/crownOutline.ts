@@ -137,8 +137,8 @@ export const capWidthOf = (f: FrontIntent, neck: number) => f.crownCapWidth === 
 
 /**
  * A `shouldered` gable `width` wide (FrontIntent.shouldered): plumb sides `shoulder` over the eaves, then straight rakes
- * to the top (a point, or a flat top `flatTop` wide); `curve: "convex"` bends each rake into a quarter ellipse. Its top is
- * eaves + shoulder + rise.
+ * to the top (a point, or a flat top `flatTop` wide); `curve: "convex"` bends each rake into a quarter ellipse, `steps`
+ * breaks each into that many treads on the rake's line. Its top is eaves + shoulder + rise.
  */
 export function shoulderedProfile(width: number, eaves: number, s: NonNullable<FrontIntent['shouldered']>): CanalhousePoint[] {
   const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
@@ -149,6 +149,15 @@ export function shoulderedProfile(width: number, eaves: number, s: NonNullable<F
     const left: CanalhousePoint[] = Array.from({length: N}, (_, k) => { const t = (k + 1) / N * Math.PI / 2; return [x1 * (1 - Math.cos(t)), sy + s.rise * Math.sin(t)] as CanalhousePoint; });
     const right = left.map(([x, y]) => [width - x, y] as CanalhousePoint).reverse();
     return [[0, eaves], [0, sy], ...left, ...(tw > 0.01 ? right : right.slice(1)), [width, sy], [width, eaves]];
+  }
+  if (s.steps !== undefined) {
+    // Stepped rakes (Frans van Mierisstraat 24-26, 1911: twin brick gables standing plumb 2.4 m over the cornice, their
+    // rakes climbing in small treads to a pointed top): `steps` treads per side on the straight rake's line, each tread
+    // `run` wide and `step` high, then the last rake segment to the point (or the flat top's corner).
+    const x1 = tw > 0.01 ? mid - tw / 2 : mid, run = x1 / (s.steps + 1), step = s.rise / (s.steps + 1), left: CanalhousePoint[] = [];
+    for (let i = 1; i <= s.steps; i++) left.push([round(run * i, 4), round(sy + step * (i - 1), 4)], [round(run * i, 4), round(sy + step * i, 4)]);
+    const right = left.map(([x, y]) => [round(width - x, 4), y] as CanalhousePoint).reverse();
+    return [[0, eaves], [0, sy], ...left, ...(tw > 0.01 ? [[round(x1, 4), top], [round(width - x1, 4), top]] as CanalhousePoint[] : [[mid, top]] as CanalhousePoint[]), ...right, [width, sy], [width, eaves]];
   }
   return [[0, eaves], [0, sy], ...(tw > 0.01 ? [[mid - tw / 2, top], [mid + tw / 2, top]] as CanalhousePoint[] : [[mid, top]] as CanalhousePoint[]), [width, sy], [width, eaves]];
 }

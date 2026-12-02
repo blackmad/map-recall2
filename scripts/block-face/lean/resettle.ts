@@ -25,6 +25,8 @@ import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
 import {storeyRowsFromRound} from './storeyRows.ts';
 import {crownSettlesFromRound} from './skyline.ts';
+import {settleTowerLine} from '../../../src/canalRecall/blockFace/lean/towerLine.ts';
+import {photoTopM} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 /** A face's plot facts for the Round C settles: the run record's storeys and eaves, 3DBAG's roof max per pand. */
 function plotFacts(face: string, strip: any) {
@@ -45,6 +47,11 @@ export const RESETTLE_HOOKS: ((c: HookContext) => string[] | Promise<string[]>)[
   // Round C 2-3 (crownAnchor.ts): the anchor's crowns where the strip shows them, the gable apex and the dormers (no front
   // read here: dormers only from the anchor's).
   async c => (await crownSettlesFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, runDir: c.from, anchor: c.anchor, roofSeen: () => undefined})).map(x => x.receipt),
+  // Tower plots (towerLine.ts, David on mieris-24-30): eaves beside the tower, one line where two towers meet, the rise.
+  c => settleTowerLine(c.fd, plotFacts(c.face, c.strip).map(p => {
+    const m = c.fd.continuity.measuredEaves?.find(x => x.pand === p.pandId);
+    return {pandId: p.pandId, px: p.px, eavesM: m ? (c.raw.height - m.stripRow) / c.strip.pixelsPerMetre : p.eavesM};
+  }), (px, solid) => photoTopM(c.raw, px, c.strip.pixelsPerMetre, solid), {heightPx: c.raw.height, ppm: c.strip.pixelsPerMetre}),
   c => settleGlassTones(c.fd, glassReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
