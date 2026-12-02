@@ -12,9 +12,11 @@
  *    panorama: bellamy plots 3-9 drew near-black on the first try) stops at the inner box as before.
  *  - Exposure. A design is patched only on plots the strip reads well (not clipped, not crushed), as the stage verdict
  *    already reads the colour check.
+ *  - Chroma. The patch moves lightness only (`scaleLightness`); scaling linear RGB raised the chroma with it (salmon).
+ *  - Cast. The per-plot wall patch reads the photo wall white-balanced on the strip's own white paint (`whiteGains`).
  * Pure. A face whose colour check passes before any patch is untouched.
  */
-import {labToRgb} from '../../look/brickTone.ts';
+import {labToRgb, rgbToLab} from '../../look/brickTone.ts';
 import {toHex} from '../wallColour.ts';
 import {clampToFamily, FAMILY_BOX, labOfHex, type WallFamily} from './frontRead.ts';
 
@@ -39,6 +41,45 @@ export function designRatios(ratios: Record<string, number>, plots: readonly {pa
   }
   return out;
 }
+
+/**
+ * The colour patch's scale (round 10): the wall's luminance times the strip-over-drawn ratio, a* and b* kept. Scaling the
+ * linear RGB (`scaleWall`) keeps chromaticity, so Lab chroma rose with the lightness: honthorst-42-50 d3 went #765343
+ * (L* 39, C 19.6) to #a46f57 (L* 52, C 28.4) at x1.77 and read salmon, while its strip wall, cast-corrected on the
+ * strip's white paint, is C ~16 at hue ~50. Lighter brick in the photo is the same brick lit, not a more saturated one.
+ */
+export function scaleLightness(hex: string, ratio: number): string {
+  const [L, a, b] = labOfHex(hex);
+  const fInv = (t: number) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27));
+  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116);
+  const Y = fInv((L + 16) / 116) * ratio, L2 = Math.max(0, Math.min(100, 116 * f(Math.min(1, Y)) - 16));
+  return toHex(labToRgb([L2, a, b]));
+}
+
+export const WHITE_BALANCE = {L: [70, 97] as const, maxC: 22, rowsM: [3, 12] as const, minPixels: 500, gain: [0.7, 1.45] as const};
+const toLin = (v: number) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+const toSrgb = (l: number) => { const v = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055; return Math.max(0, Math.min(255, v * 255)); };
+
+/**
+ * The strip's colour cast, read on its white paint (window frames, cornices, bands: pale, near-neutral pixels on the
+ * facade between `rowsM` above the ground): per-channel linear gains that make that paint neutral at the same luminance.
+ * Round 10: the panoramas are warm (honthorst-42-50 white paint b* +10..+15, maes-113-121 +4..+7), and the per-plot wall
+ * patch carried the cast into the brick. [1, 1, 1] where too few pixels read. Pure.
+ */
+export function whiteGains(raw: {rgb: Uint8Array; width: number; height: number}, ppm: number, c = WHITE_BALANCE): [number, number, number] {
+  const sum = [0, 0, 0]; let n = 0;
+  const y0 = Math.max(0, Math.round(raw.height - c.rowsM[1] * ppm)), y1 = Math.min(raw.height, Math.round(raw.height - c.rowsM[0] * ppm));
+  for (let y = y0; y < y1; y++) for (let x = 0; x < raw.width; x += 2) {
+    const i = (y * raw.width + x) * 3, p = [raw.rgb[i], raw.rgb[i + 1], raw.rgb[i + 2]], lab = rgbToLab(p);
+    if (lab[0] < c.L[0] || lab[0] > c.L[1] || Math.hypot(lab[1], lab[2]) > c.maxC) continue;
+    n++; for (let k = 0; k < 3; k++) sum[k] += toLin(p[k]);
+  }
+  if (n < c.minPixels) return [1, 1, 1];
+  const m = sum.map(v => v / n), Y = 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
+  return m.map(v => Math.max(c.gain[0], Math.min(c.gain[1], Y / v))) as [number, number, number];
+}
+/** An sRGB colour with the gains applied in linear light. */
+export function balance(rgb: readonly number[], g: readonly number[]): number[] { return rgb.map((v, k) => Math.round(toSrgb(toLin(v) * g[k]))); }
 
 /** A patched brick kept in its family: hue and chroma in the family's inner box, lightness its own within the widened box. */
 export function keepHueInFamily(hex: string, family: WallFamily | undefined, r = COLOUR_PATCH): string {
