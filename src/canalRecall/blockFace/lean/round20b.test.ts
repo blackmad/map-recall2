@@ -109,3 +109,29 @@ test('doorLeaf (mieris-14-22): the read settles span, panels, glazing, fanlight 
   assert.equal(ops[0].panels!.length, 2);
   assert.equal(ops[1].kind, 'window');
 });
+
+test('ground run (hals-5-19): neighbouring ground fronts reading one finish keep one ground top and one colour', async () => {
+  const {settleGroundRuns, groundRuns} = await import('./groundRun.ts');
+  const gf = (colour: string) => ({kind: 'pui', colour, bays: ['glazed-door', 'glazed-door']});
+  const fd = {designs: [
+    {id: 'a', design: {fronts: [{storeys: 4, storeyHeights: [3.83, 3.4, 3.1, 3.6], groundFront: gf('cream-painted')}]}},
+    {id: 'b', design: {fronts: [{storeys: 4, storeyHeights: [4.42, 3.6, 3.4, 3.5], groundFront: gf('#d8cfb8')}]}},
+    {id: 't', type: {body: {storeys: 4, storeyHeights: [4.25, 3.72, 3.4, 3.9]}, grounds: {main: {doorBay: 2}, fabriek: {groundFront: gf('cream-painted')}}}},
+  ], plots: [{pandId: 'p1', design: 'a'}, {pandId: 'p2', design: 'b'}, {pandId: 'p3', design: 't', placement: {ground: 'fabriek'}}, {pandId: 'p4', design: 't'}]} as any;
+  const cream: [number, number, number] = [125, 110, 92], brick: [number, number, number] = [55, 52, 41];
+  const reads = [{colour: cream, topM: null}, {colour: cream, topM: 4.55}, {colour: cream, topM: 4.55}, {colour: brick, topM: 4.1}];
+  const plots = [[3.9, 3.46, 3.16, 3.67], [4.29, 3.5, 3.3, 3.4], [4.3, 3.76, 3.44, 3.94], [4.3, 3.76, 3.44, 3.94]].map((h, i) => ({pandId: `p${i + 1}`, design: '', storeyHeightsM: h, groundStoreys: 1}));
+  assert.deepEqual(groundRuns(fd, reads), [[0, 1, 2]], 'the brick ground with no ground front ends the run');
+  const out = settleGroundRuns(fd, plots, reads);
+  assert.equal(out[0].topM, 4.55);
+  const a = fd.designs[0].design.fronts[0];
+  assert.ok(Math.abs(a.storeyHeights[0] / 3.83 * 3.9 - 4.55) < 0.03, JSON.stringify(a.storeyHeights));
+  assert.ok(a.storeyHeights[0] + a.storeyHeights[1] - 7.23 < 0.02, 'the eaves stay');
+  assert.ok(fd.plots[2].placement.overrides.storeyHeights[0] > 4.4, 'a type plot moves by its placement');
+  assert.equal(fd.designs[2].type.body.storeyHeights[0], 4.25, 'the type body (drawn on p4 too) stays');
+  assert.equal(fd.designs[1].design.fronts[0].groundFront.colour, 'cream-painted');
+  assert.match(fd.designs[0].design.notes.at(-1), /lean ground run/);
+  // Measured lines that disagree: the median drawn top.
+  const fd2 = JSON.parse(JSON.stringify({...fd, plots: fd.plots}));
+  assert.equal(settleGroundRuns(fd2, plots, [{colour: cream, topM: 3.2}, {colour: cream, topM: 4.55}, {colour: cream, topM: 4.6}, null])[0].source, 'drawn');
+});

@@ -1,6 +1,6 @@
 {
  "face": "bilderdijkkade-52-58",
- "startedAt": "2026-12-01T21:21:16.672Z",
+ "startedAt": "2026-12-02T06:56:35.865Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -138,14 +138,14 @@
      "n": 2,
      "eaves": [
       10.25,
-      10.1
+      10
      ],
      "wall": [
       "#534731",
-      "#3a3a3a"
+      "#584633"
      ],
-     "family": "dark",
-     "how": "clamped"
+     "family": "brown",
+     "how": "read dark, measured brown (balanced L*31 C*16 hue 77: a dark wall with brick's hue, inside brown)"
     },
     {
      "n": 3,
@@ -164,11 +164,11 @@
      "n": 4,
      "eaves": [
       20.23,
-      19.3
+      19.2
      ],
      "wall": [
       "#543827",
-      "#553426"
+      "#553326"
      ],
      "family": "red-brown",
      "how": "chosen"
@@ -177,30 +177,30 @@
      "n": 5,
      "eaves": [
       17.15,
-      16.6
+      16.4
      ],
      "wall": [
       "#66422e",
-      "#64412d"
+      "#63412d"
      ],
      "family": "red-brown",
      "how": "chosen"
     }
    ],
    "notes": [
-    "1: Two plain triangular gables span the whole front; shoulders at about 23.0 m. Brown brick with grey bands. Shop and parking ground floor.",
-    "2: Low black-clad infill house with a flat roof. The top edge of the front is a plain flat roof edge at about 10.1 m.",
-    "3: Two triangular gables over the full width. Shoulders at about 19.0 m at the left edge. Red brick with balconies.",
-    "4: Two triangular gables over the full width. Shoulders at about 19.3 m. Flat window heads under dark brick bands.",
-    "5: Two triangular gables over the full width. Shoulders at about 16.6 m at the left, valley at about 16.0 m. The neighbour's wall rises behind on the left."
+    "1: Two plain triangular gables across the full width; shoulders read at about 23.0 m.",
+    "2: Low dark-clad front with a flat roof edge at about 10.0 m.",
+    "3: Two triangular gables across the full width; shoulders at about 19.0 m.",
+    "4: Two triangular gables across the full width; shoulders at about 19.2 m.",
+    "5: Two triangular gables across the full width; shoulders at about 16.4 m."
    ]
   },
   "corniceBands": [
    "#7a6a4f",
-   "#161b15",
+   "#151b14",
    "#6b4631",
-   "#5a3b29",
-   "#714732"
+   "#5a3b2a",
+   "#714530"
   ],
   "partition": {
    "method": "code+model",
@@ -233,13 +233,23 @@
      "id": "d3",
      "plots": [
       "0363100012241867",
-      "0363100012241866",
-      "0363100012241865"
+      "0363100012241866"
      ],
      "crowns": [
       [
        "0363100012241867",
-       "0363100012241866",
+       "0363100012241866"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012241865"
+     ],
+     "crowns": [
+      [
        "0363100012241865"
       ]
      ],
@@ -253,13 +263,13 @@
     "ok": true,
     "cached": false,
     "usage": {
-     "input": 4,
-     "cacheCreation": 31113,
-     "cacheRead": 18732,
-     "output": 5800,
-     "total": 55649
+     "input": 2,
+     "cacheCreation": 27762,
+     "cacheRead": 2028,
+     "output": 6850,
+     "total": 36642
     },
-    "ms": 54031,
+    "ms": 64488,
     "repair": false
    },
    {
@@ -267,25 +277,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 15202,
-     "cacheRead": 0,
-     "output": 895,
-     "total": 16099
-    },
-    "ms": 7038,
-    "repair": true
-   },
-   {
-    "ok": true,
-    "cached": false,
-    "usage": {
-     "input": 2,
-     "cacheCreation": 14179,
+     "cacheCreation": 16886,
      "cacheRead": 2028,
-     "output": 1497,
-     "total": 17706
+     "output": 2570,
+     "total": 21486
     },
-    "ms": 13908,
+    "ms": 19970,
     "repair": true
    }
   ],
@@ -316,7 +313,7 @@
      "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
     },
     {
-     "design": "d3",
+     "design": "d4",
      "n": 5,
      "field": "ground",
      "read": "house",
@@ -350,7 +347,7 @@
      "how": "repair"
     },
     {
-     "design": "d3",
+     "design": "d4",
      "n": 5,
      "field": "ground",
      "read": "house",
@@ -365,11 +362,7 @@
     "plots": [
      1
     ],
-    "firstErrors": [
-     "Invalid block face bilderdijkkade-52-58-d1:",
-     "Invalid intent bilderdijkkade-242761:",
-     "front front0.storeyHeights: one relative height per storey (6; with a souterrain optionally one more, the souterrain first), each 0.4..6"
-    ],
+    "firstErrors": [],
     "errors": [],
     "settled": []
    },
@@ -386,7 +379,15 @@
     "design": "d3",
     "plots": [
      3,
-     4,
+     4
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
      5
     ],
     "firstErrors": [],
@@ -396,54 +397,28 @@
   ],
   "windows": [
    {
-    "design": "d1",
-    "front": 0,
-    "where": "design front 0",
-    "changes": {
-     "windowHeights": [
-      0.62,
-      0.68,
-      0.57,
-      0.54,
-      0.52,
-      0.5
-     ],
-     "headLines": [
-      0.82,
-      0.73,
-      0.62,
-      0.76,
-      0.74,
-      0.72
-     ]
-    },
-    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 0.9 m vs drawn 1.42 m (median over 1 plot(s): 242761), within 12 % or no consensus; kept; storey 1: strip window 0.71 of the storey (head 0.73) vs drawn 0.59 (1 plot(s): 242761); storey 2: strip window 0.71 of the storey (head 0.62) vs drawn 0.56 (1 plot(s): 242761)",
-    "unsettled": []
-   },
-   {
     "design": "d3",
     "front": 0,
     "where": "type body",
     "changes": {
-     "windowShare": 0.69,
      "windowHeights": [
       0.62,
       0.58,
-      0.61,
+      0.56,
       0.54,
-      0.52,
+      0.66,
       0.5
      ],
      "headLines": [
       0.82,
       0.8,
-      0.66,
+      0.78,
       0.76,
       0.74,
       0.72
      ]
     },
-    "receipt": "lean window size (strip openings, windowSize.ts): windowShare 0.69 (each plot's windows of 2.7 m over its front): strip window 2.7 m vs drawn 1.52 m (median over 1 plot(s): 241866); storey 1: strip window 0.49 of the storey (head 0.69) vs drawn 0.59 (1 plot(s): 241866); kept; storey 2: strip window 0.65 of the storey (head 0.66) vs drawn 0.56 (1 plot(s): 241866)",
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 3 m vs drawn 2.72 m (median over 2 plot(s): 241867, 241866), within 12 % or no consensus; kept; storey 1: strip window 0.86 of the storey (head 0.86) vs drawn 0.57 (2 plot(s): 241867, 241866); kept; storey 2: strip window 0.65 of the storey (head 0.79) vs drawn 0.56 (2 plot(s): 241867, 241866); kept; storey 3: strip window 0.82 of the storey (head 0.8) vs drawn 0.53 (2 plot(s): 241867, 241866); kept; storey 4: strip window 0.66 of the storey (head 0.68) vs drawn 0.53 (1 plot(s): 241866)",
     "unsettled": []
    }
   ],
@@ -454,256 +429,114 @@
    4,
    5
   ],
-  "frontSplits": [
-   {
-    "design": "own-241867",
-    "pand": "0363100012241867",
-    "receipt": "revise p2: lean front split: kept the author's shares (window groups [1.3-4.8, 5.8-10.1, 11.2-14.5], candidates [4.16, 5.3, 7.5, 10.65, 11.9], no split fits the bays 2/2 better)"
-   },
-   {
-    "design": "own-241866",
-    "pand": "0363100012241866",
-    "receipt": "revise p2: lean front split (windowSize.ts fitFrontSplit): the author's split confirmed by the strip, window groups per front 2/2 = bays 2/2"
-   },
-   {
-    "design": "own-241865",
-    "pand": "0363100012241865",
-    "receipt": "revise p2: lean front split (windowSize.ts fitFrontSplit): the author's split confirmed by the strip, window groups per front 2/2 = bays 2/2"
-   }
-  ],
   "revise": [
    {
     "pass": 2,
-    "tokens": 52255,
-    "note": "I split plots 1, 3, 4 and 5 into two fronts each, because every photo shows two pointed gables where the render draws one. I also made the d3 windows tall and gave plot 2 one wide framed window per storey and its shop; I left out the plot 5 storey count and the dark storey bands because the patch list was full.",
+    "tokens": 27159,
+    "note": "I made eight changes; the gables, storey counts and bay rhythm already matched the photo, so the fixes are all detail. Plot 1 gets taller windows; plot 2 gets white frames round its windows; plot 3 gets iron rails across the windows on two storeys; and plots 3, 4 and 5 get dark tile round the entrance on their two lowest storeys. On plots 1, 3, 4 and 5 the string courses now run only where the photo shows them instead of at every floor. Two things are unchecked guesses: I picked the tile colour (#3b3d40) by eye because no measured value was available, and I'm assuming storeys are counted from the ground floor as 0 when I name which ones get rails, bands and tile. I left a few smaller differences alone: plot 1's ground floor openings, plot 1's darker brick on its lowest storeys and the patterned brick between the middle windows on plots 3 to 5.",
     "applied": [
      {
-      "op": "split",
-      "plot": 3,
-      "houses": 2,
-      "why": "Photo shows two pointed gables over plot 3, each over a wide plus a narrow window; render draws one broad gable."
-     },
-     {
-      "op": "split",
-      "plot": 4,
-      "houses": 2,
-      "why": "Photo shows two pointed gables over plot 4; render draws one."
-     },
-     {
-      "op": "split",
-      "plot": 5,
-      "houses": 2,
-      "why": "Photo shows two pointed gables over plot 5; render draws one."
-     },
-     {
       "op": "set",
-      "plot": 2,
+      "plot": null,
+      "design": "d1",
       "front": 0,
       "scope": "front",
-      "field": "groundUse",
-      "valueJson": "\"shop\"",
-      "why": "The ground floor is a shop ('De Zaier') with a display window."
+      "field": "windowProportion",
+      "valueJson": "\"tall\"",
+      "why": "Plot 1 photo: the upper windows are tall and narrow, nearly the full storey height. The render draws them squat."
      },
      {
       "op": "set",
-      "plot": 2,
-      "front": 0,
-      "scope": "front",
-      "field": "shopfront",
-      "valueJson": "{\"entrance\":\"left\",\"glazing\":\"single\",\"fascia\":false,\"displayWindows\":1,\"stallriser\":\"low\",\"colour\":\"#1c1c1a\",\"name\":\"De Zaier\",\"sign\":{\"text\":\"De Zaier\",\"mount\":\"wall\",\"textColour\":\"#e8e4d8\"},\"evidence\":\"glazed door on the left and display window, sign 'De Zaier' painted on the dark wall above\"}",
-      "why": "Photo shows a shopfront with door left and display window under a 'De Zaier' sign."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "crownRise",
-      "valueJson": "0.9",
-      "why": "Each gable apex stands only about one storey over the eaves in the photo; render's single gable rises far too high."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Left gabled half: one wide window bay and one narrow bay."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "front": 1,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Right gabled half: one narrow bay and one wide window bay."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "front": 1,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "In the right half the wide sidelight window is on the outer (right) bay."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Left gabled half: wide bay plus narrow bay."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "front": 1,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Right gabled half: narrow bay plus wide bay."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "front": 1,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "Wide window is on the right bay of the right half."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Left gabled half: wide bay plus narrow bay."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "front": 1,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Right gabled half: narrow bay plus wide bay."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "front": 1,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "Wide window is on the right bay of the right half."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "1",
-      "why": "Plot 2's upper storeys each have one long horizontal window, not two narrow ones."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "front": 0,
-      "scope": "front",
-      "field": "windows",
-      "valueJson": "\"casement-triple\"",
-      "why": "The wide window is split into several lights by mullions."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "front": 0,
-      "scope": "front",
-      "field": "windowShare",
-      "valueJson": "0.78",
-      "why": "The window runs almost the full width of the dark front."
-     },
-     {
-      "op": "set",
-      "plot": 2,
+      "plot": null,
+      "design": "d2",
       "front": 0,
       "scope": "front",
       "field": "windowSurround",
       "valueJson": "\"full-frame\"",
-      "why": "Each wide window sits in a thick white rectangular frame in the photo."
+      "why": "Plot 2 photo: each upper window band sits in a broad white rectangular frame on the black cladding. The render has no frame."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"style\":\"guard\",\"bays\":[0,1,2,3],\"storeys\":[3,5]}",
+      "why": "Plot 3 photo: dark iron guard rails run across the windows of the third and fifth storeys. They are flush, with no slab."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": null,
+      "scope": "front",
+      "field": "paintedStoreys",
+      "valueJson": "{\"storeys\":[0,1],\"axes\":[1,2],\"colour\":\"#3b3d40\"}",
+      "why": "Plots 3 and 4 photo: dark slate tile clads the piers around the tall timber entrance on the two lowest storeys. The outer bays stay red brick."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "paintedStoreys",
+      "valueJson": "{\"storeys\":[0,1],\"axes\":[1,2],\"colour\":\"#3b3d40\"}",
+      "why": "Plot 5 photo: the same dark slate tile surrounds the timber entrance on the two lowest storeys."
      }
     ],
     "refused": [
      {
       "patch": {
-       "op": "split",
-       "plot": 1,
-       "houses": 2,
-       "why": "Photo shows two pointed gables side by side over plot 1 (valley in the middle); render draws one tall point."
-      },
-      "why": "Invalid block face bilderdijkkade-52-58: |  - Invalid intent bilderdijkkade-242761: |  - front h0.doorBay: expected integer 0..2"
-     },
-     {
-      "patch": {
        "op": "set",
-       "plot": 1,
+       "plot": null,
+       "design": "d1",
        "front": 0,
        "scope": "front",
-       "field": "bays",
-       "valueJson": "3",
-       "why": "Each gabled half of plot 1 has three window axes in the photo."
+       "field": "bandStoreys",
+       "valueJson": "[1,3,6]",
+       "why": "Plot 1 photo: dark string courses appear only under the top window row, under the fourth row from the top and at the grey fascia over the ground storey. They do not run at every floor as in the render."
       },
-      "why": "Invalid block face bilderdijkkade-52-58: |  - Invalid intent bilderdijkkade-242761: |  - front front0.doorBay: expected integer 0..2"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "front": 1,
-       "scope": "front",
-       "field": "bays",
-       "valueJson": "3",
-       "why": "Each gabled half of plot 1 has three window axes in the photo."
-      },
-      "why": "plot 1 has no front 1"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "front": 1,
-       "scope": "front",
-       "field": "crownRise",
-       "valueJson": "0.9",
-       "why": "Each gable apex stands only about one storey over the eaves in the photo."
-      },
-      "why": "plot 1 has no front 1"
+      "why": "Invalid block face bilderdijkkade-52-58: |  - Invalid intent bilderdijkkade-242761: |  - front front0.bandStoreys: only with bands \"painted\""
      },
      {
       "patch": {
        "op": "set",
        "plot": null,
        "design": "d3",
+       "front": null,
        "scope": "front",
-       "field": "windowHeights",
-       "valueJson": "[0.75,0.82,0.82,0.82,0.82,0.82]",
-       "why": "Photo windows on plots 3-5 fill almost the full storey height (tall French-window units); render draws short windows."
+       "field": "bandStoreys",
+       "valueJson": "[2,4]",
+       "why": "Plots 3 and 4 photo: only two dark string courses cross the front, one over the tiled base and one two storeys higher. The render draws light bands at every floor."
       },
-      "why": "no plot of design d3"
+      "why": "Invalid block face bilderdijkkade-52-58: |  - Invalid intent bilderdijkkade-241866: |  - front front0.bandStoreys: only with bands \"painted\""
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d4",
+       "front": 0,
+       "scope": "front",
+       "field": "bandStoreys",
+       "valueJson": "[2,4]",
+       "why": "Plot 5 photo: only two dark string courses, one over the tiled base and one two storeys higher. They do not run at every floor."
+      },
+      "why": "Invalid block face bilderdijkkade-52-58: |  - Invalid intent bilderdijkkade-241865: |  - front front0.bandStoreys: only with bands \"painted\""
      }
-    ]
-   },
-   {
-    "pass": 3,
-    "stopped": "reserve",
-    "why": "stopped to keep the judge reserve: 49458 left of the cap, round expected 52255 + reserve 25000"
+    ],
+    "guard": {
+     "kept": [
+      "d1",
+      "d2",
+      "own-241867",
+      "d3",
+      "d4"
+     ],
+     "worse": []
+    }
    }
   ],
   "selfCheck": [
@@ -716,9 +549,14 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": false,
+      "detail": "the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)"
+     },
+     {
       "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 5",
+      "pass": false,
+      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
       "design": "d1"
      },
      {
@@ -742,14 +580,26 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 5 (67 % of 3 plots) vs model 5",
+      "detail": "upper window storeys: strip unread or no consensus ([5,3]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4; 241865 read 4-6 vs model 4",
+      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4",
       "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 241865 read 4-6 vs model 4",
+      "design": "d4"
      },
      {
       "id": "souterrain",
@@ -766,13 +616,19 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
       "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d4"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.479 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.470 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -805,38 +661,49 @@
       "detail": "1 parapet front(s), no roof mass over them"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 0.63 (1 plot(s)), height share strip-drawn 0.15 (2 storey reading(s))",
+      "detail": "d1: windows not read on the strip; not gated",
       "design": "d1"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: windows not read on the strip; not gated",
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (1 storey reading(s))",
       "design": "d2"
      },
      {
       "id": "window-size",
-      "pass": false,
-      "detail": "d3: width strip/drawn 1.78 (1 plot(s)), height share strip-drawn 0.09 (2 storey reading(s)); drawn windows narrower than the photo's",
+      "pass": true,
+      "detail": "d3: width strip/drawn 1.1 (2 plot(s)), height share strip-drawn 0.09 (7 storey reading(s))",
       "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.07 (1 storey reading(s))",
+      "design": "d4"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "242761 too light (+0.17); 241869 too grey (-0.09), too light (+0.15); 241867 ok; 241866 too light (+0.12); 241865 ok"
+      "detail": "242761 too light (+0.16); 241869 hue -79 deg, too saturated (+0.15), too light (+0.20); 241867 too light (+0.26); 241866 ok; 241865 ok"
      }
     ],
-    "triangles": 11891,
+    "triangles": 11728,
     "instancing": {
-     "groups": [
-      [
-       3,
-       4
-      ]
-     ],
-     "savedPercent": 22.8
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -848,9 +715,14 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": false,
+      "detail": "the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)"
+     },
+     {
       "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 5",
+      "pass": false,
+      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
       "design": "d1"
      },
      {
@@ -874,14 +746,26 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 5 (67 % of 3 plots) vs model 5",
+      "detail": "upper window storeys: strip unread or no consensus ([5,3]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4; 241865 read 4-6 vs model 4",
+      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4",
       "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 241865 read 4-6 vs model 4",
+      "design": "d4"
      },
      {
       "id": "souterrain",
@@ -898,13 +782,19 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
       "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d4"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.463 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.256 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -937,38 +827,49 @@
       "detail": "1 parapet front(s), no roof mass over them"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 0.63 (1 plot(s)), height share strip-drawn 0.15 (2 storey reading(s))",
+      "detail": "d1: windows not read on the strip; not gated",
       "design": "d1"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: windows not read on the strip; not gated",
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (1 storey reading(s))",
       "design": "d2"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d3: width strip/drawn 1.22 (1 plot(s)), height share strip-drawn 0.06 (2 storey reading(s))",
+      "detail": "d3: width strip/drawn 1.1 (2 plot(s)), height share strip-drawn 0.06 (7 storey reading(s))",
       "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.07 (1 storey reading(s))",
+      "design": "d4"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "242761 too light (+0.17); 241869 too grey (-0.09), too light (+0.15); 241867 ok; 241866 too light (+0.12); 241865 ok"
+      "detail": "242761 too light (+0.16); 241869 hue -79 deg, too saturated (+0.15), too light (+0.20); 241867 too light (+0.26); 241866 too light (+0.30); 241865 ok"
      }
     ],
-    "triangles": 11891,
+    "triangles": 11728,
     "instancing": {
-     "groups": [
-      [
-       3,
-       4
-      ]
-     ],
-     "savedPercent": 22.8
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -980,9 +881,14 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": false,
+      "detail": "the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)"
+     },
+     {
       "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 5",
+      "pass": false,
+      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
       "design": "d1"
      },
      {
@@ -1006,14 +912,26 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 5 (67 % of 3 plots) vs model 5",
+      "detail": "upper window storeys: strip unread or no consensus ([5,3]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4; 241865 read 4-6 vs model 4",
+      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4",
       "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 241865 read 4-6 vs model 4",
+      "design": "d4"
      },
      {
       "id": "souterrain",
@@ -1030,13 +948,19 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
       "design": "d3"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d4"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.705 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.256 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1069,38 +993,49 @@
       "detail": "1 parapet front(s), no roof mass over them"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 0.63 (1 plot(s)), height share strip-drawn 0.15 (2 storey reading(s))",
+      "detail": "d1: windows not read on the strip; not gated",
       "design": "d1"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: windows not read on the strip; not gated",
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (1 storey reading(s))",
       "design": "d2"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d3: width strip/drawn 1.22 (1 plot(s)), height share strip-drawn 0.06 (2 storey reading(s))",
+      "detail": "d3: width strip/drawn 1.1 (2 plot(s)), height share strip-drawn 0.06 (7 storey reading(s))",
       "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.07 (1 storey reading(s))",
+      "design": "d4"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "242761 ok; 241869 too grey (-0.09); 241867 ok; 241866 ok; 241865 ok"
+      "detail": "242761 too light (+0.16); 241869 hue -79 deg, too saturated (+0.15), too light (+0.20); 241867 too light (+0.26); 241866 too light (+0.30); 241865 ok"
      }
     ],
-    "triangles": 11891,
+    "triangles": 11728,
     "instancing": {
-     "groups": [
-      [
-       3,
-       4
-      ]
-     ],
-     "savedPercent": 22.8
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -1112,9 +1047,14 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": false,
+      "detail": "the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)"
+     },
+     {
       "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 5",
+      "pass": false,
+      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
       "design": "d1"
      },
      {
@@ -1138,14 +1078,26 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 5 (67 % of 3 plots) vs model 5",
+      "detail": "upper window storeys: strip unread or no consensus ([5,3]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4; 241865 read 4-6 vs model 4",
+      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4",
       "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 241865 read 4-6 vs model 4",
+      "design": "d4"
      },
      {
       "id": "souterrain",
@@ -1162,13 +1114,19 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
       "design": "d3"
      },
      {
-      "id": "colour",
+      "id": "souterrain",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.006 (5 plots), bar 0.8-1.25"
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.256 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1201,38 +1159,49 @@
       "detail": "1 parapet front(s), no roof mass over them"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 0.63 (1 plot(s)), height share strip-drawn 0.15 (2 storey reading(s))",
+      "detail": "d1: windows not read on the strip; not gated",
       "design": "d1"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: windows not read on the strip; not gated",
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (1 storey reading(s))",
       "design": "d2"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d3: width strip/drawn 1.22 (1 plot(s)), height share strip-drawn 0.06 (2 storey reading(s))",
+      "detail": "d3: width strip/drawn 1.1 (2 plot(s)), height share strip-drawn 0.06 (7 storey reading(s))",
       "design": "d3"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d4: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.07 (1 storey reading(s))",
+      "design": "d4"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "242761 ok; 241869 too grey (-0.09); 241867 ok; 241866 ok; 241865 ok"
+      "detail": "242761 too light (+0.16); 241869 hue -79 deg, too saturated (+0.15), too light (+0.20); 241867 too light (+0.26); 241866 too light (+0.30); 241865 ok"
      }
     ],
-    "triangles": 11891,
+    "triangles": 11728,
     "instancing": {
-     "groups": [
-      [
-       3,
-       4
-      ]
-     ],
-     "savedPercent": 22.8
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -1244,9 +1213,14 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": false,
+      "detail": "the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls); FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: coplanar overlap 1.8 m2 (under 2 cm 1.8 + 2-3 cm 0) > 0.5 m2 allowed for a new export"
+     },
+     {
       "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 5",
+      "pass": false,
+      "detail": "upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
       "design": "d1"
      },
      {
@@ -1264,20 +1238,32 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241869 read 1-2 vs model 1",
+      "detail": "window columns: 241869 read 1-2 vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip 5 (67 % of 3 plots) vs model 5",
+      "detail": "upper window storeys: strip unread or no consensus ([5,3]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 241867 read 4-6 vs model 4 (intent 2); 241866 read 4-6 vs model 4 (intent 2); 241865 read 4-6 vs model 4 (intent 2)",
+      "detail": "window columns: 241867 read 4-6 vs model 4; 241866 read 4-6 vs model 4",
       "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 241865 read 4-6 vs model 4",
+      "design": "d4"
      },
      {
       "id": "souterrain",
@@ -1294,13 +1280,19 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 2 read); not gated",
       "design": "d3"
      },
      {
-      "id": "colour",
+      "id": "souterrain",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.816 (5 plots), bar 0.8-1.25"
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.258 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1333,36 +1325,46 @@
       "detail": "1 parapet front(s), no roof mass over them"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 0.63 (1 plot(s)), height share strip-drawn 0.15 (2 storey reading(s))",
+      "detail": "d1: windows not read on the strip; not gated",
       "design": "d1"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: width strip/drawn 0.85 (1 plot(s)), height share strip-drawn 0 (1 storey reading(s))",
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (1 storey reading(s))",
       "design": "d2"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d3: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
+      "detail": "d3: width strip/drawn 1.1 (2 plot(s)), height share strip-drawn 0.06 (7 storey reading(s))",
       "design": "d3"
      },
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d3 front 1: windows not read on the strip (one of 2 fronts cut by the design's shares, not the photo's); not gated",
-      "design": "d3 front 1"
+      "detail": "d4: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.07 (1 storey reading(s))",
+      "design": "d4"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "242761 ok; 241869 too grey (-0.11); 241867 too light (+0.26); 241866 ok; 241865 ok"
+      "detail": "242761 too light (+0.17); 241869 hue -79 deg, too saturated (+0.15), too light (+0.20); 241867 too light (+0.26); 241866 too light (+0.30); 241865 ok"
      }
     ],
-    "triangles": 12367,
+    "triangles": 12976,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1388,7 +1390,16 @@
   {
    "id": "d3",
    "kind": "shared",
-   "plots": []
+   "plots": [
+    4
+   ]
+  },
+  {
+   "id": "d4",
+   "kind": "own",
+   "plots": [
+    5
+   ]
   },
   {
    "id": "own-241867",
@@ -1396,30 +1407,20 @@
    "plots": [
     3
    ]
-  },
-  {
-   "id": "own-241866",
-   "kind": "own",
-   "plots": [
-    4
-   ]
-  },
-  {
-   "id": "own-241865",
-   "kind": "own",
-   "plots": [
-    5
-   ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "gable",
-   "what": "two pointed gables side by side over the full width (a twin saw-tooth roofline) on plot 1; drawn as one point gable (plots 1)"
+   "component": "groundCanopy",
+   "what": "grey concrete canopy slabs over the parking entrance and the glazed entrance between ground and mezzanine, plot 1 (plots 1)"
   },
   {
-   "component": "bands",
-   "what": "dark stone bands only at every second storey line with grey panels between the paired storeys, plot 1 (plots 1)"
+   "component": "signage",
+   "what": "ORANJEHUIS letters on a grey fascia band over the ground floor and an HH emblem, plot 1 (no shop) (plots 1)"
+  },
+  {
+   "component": "groundFront",
+   "what": "double-height ground storey with a mezzanine row of windows inside grey-framed openings, plot 1 (plots 1)"
   },
   {
    "component": "wallMaterial",
@@ -1427,27 +1428,47 @@
   },
   {
    "component": "windowSurround",
-   "what": "a single white box frame round the whole window band on each upper storey, plot 2 (plots 2)"
+   "what": "one broad white frame boxing each upper storey's window band across the front, plot 2 (plots 2)"
   },
   {
-   "component": "gable",
-   "what": "two pointed gables side by side over the full width (twin saw-tooth roofline) on plots 3, 4, 5; drawn as one point gable (plots 3, 4, 5)"
+   "component": "signage",
+   "what": "'De Zaaier' house name painted on the cladding, plot 2 (plots 2)"
   },
   {
    "component": "balconies",
-   "what": "French balconies with iron rails across all four axes on storeys 3 and 5 of plot 3 only (plots 4, 5 have none) (plots 3, 4, 5)"
+   "what": "French iron balconettes across all four axes on storeys 3 and 5 of plot 3 only (plot 4 has none); balconies cannot vary per plot outside the crown (plots 3, 4)"
   },
   {
-   "component": "storeys",
-   "what": "plot 5 has 5 storeys and a lower eaves than plots 3-4 (6 storeys) (plots 3, 4, 5)"
-  },
-  {
-   "component": "brickPattern",
-   "what": "vertical panel of patterned (lattice) brickwork between the two centre axes, plots 3, 4, 5 (plots 3, 4, 5)"
+   "component": "paintedStoreys",
+   "what": "dark grey brick piers flanking the entrance on the two ground levels only, plots 3 and 4 (plots 3, 4)"
   },
   {
    "component": "groundFront",
-   "what": "dark grey glazed-brick piers flanking the centre entrance on the ground and first storeys, plots 3, 4, 5 (plots 3, 4, 5)"
+   "what": "vertical timber cladding round the entrance door, plots 3 and 4 (plots 3, 4)"
+  },
+  {
+   "component": "bands",
+   "what": "patterned (open-bond) brick pier panel between the two central axes, plots 3 and 4 (plots 3, 4)"
+  },
+  {
+   "component": "signage",
+   "what": "dark fascia band with house name 'De Jonge Fredrik' (plot 3) and 'De Liefde' (plot 4) (plots 3, 4)"
+  },
+  {
+   "component": "paintedStoreys",
+   "what": "dark grey brick piers flanking the entrance on the two ground levels only, plot 5 (plots 5)"
+  },
+  {
+   "component": "groundFront",
+   "what": "vertical timber cladding round the entrance door, plot 5 (plots 5)"
+  },
+  {
+   "component": "bands",
+   "what": "patterned brick pier panel between the central axes, plot 5 (plots 5)"
+  },
+  {
+   "component": "signage",
+   "what": "dark fascia band with house name 'De Witte Lelie', plot 5 (plots 5)"
   }
  ],
  "staged": {
@@ -1456,15 +1477,14 @@
   "sheet": "artifacts/lean-faces/bilderdijkkade-52-58/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 20758,
-  "partition": 13075,
-  "author": 55649,
-  "author-repair": 16099,
-  "author-reconcile": 17706,
-  "revise-p2": 52255
+  "front-read": 11875,
+  "partition": 9371,
+  "author": 36642,
+  "author-reconcile": 21486,
+  "revise-p2": 27159
  },
- "status": "staged",
- "why": "self-check and judge pass; manifest entry staged, not installed",
- "tokens": 175542,
+ "status": "held:self-check",
+ "why": "install-audit: the install's GLB audit refuses this compile: FAIL blank-wall: blank wall facing 270 deg (W): 1620 m2 (66.8 x 24.3 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls); FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: coplanar overlap 1.8 m2 (under 2 cm 1.8 + 2-3 cm 0) > 0.5 m2 allowed for a new export; opening-rows/d1: upper window storeys: strip 5 (100 % of 1 plots) vs model 6",
+ "tokens": 106533,
  "seconds": 205
 }

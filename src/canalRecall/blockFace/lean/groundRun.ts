@@ -1,0 +1,115 @@
+/**
+ * Lean faces, the ground run (David 2026-12-02 on hals-5-19: "first floors here are a little weird, missing some
+ * continuity"). The photo's plots 1-4 share one cream ground storey under one fascia line (the old 4711 works); the author
+ * drew each plot's ground on its own, so the ground storey tops stepped 3.90 / 3.90 / 4.29 / 4.30 m along the run.
+ *
+ * As `seriesFamily` keeps one brick and `seriesCell` one window cell, a run keeps one ground: neighbouring plots whose
+ * fronts draw a ground front (`groundFront`) and whose strip ground bands read one finish (RGB distance under
+ * `colourDelta`) form a run, and the run settles
+ *  - one ground storey top: the strip's line where the painted ground band ends (the median over the run's plots, when
+ *    they agree within `spread`), else the median of the drawn tops; a plot more than `tol` off moves its ground storey
+ *    top there and takes the difference from the storey over it, so the eaves stay where they were;
+ *  - one finish: the run's majority `groundFront.colour` on every member.
+ * A design shared with plots outside the run, or a type's ground variant used outside it, is left alone (a receipt).
+ * Pure: mutates `fd`, returns receipts.
+ */
+import type {FaceDesigns} from './designs.ts';
+
+export const GROUND_RUN = {
+  /** RGB distance between two plots' strip ground bands that still reads as one finish. */
+  colourDelta: 40,
+  /** Measured tops of a run that agree within this (m) are the photo's one line. */
+  spread: 0.5,
+  /** A plot's ground storey top this far (m) from the run's line moves. */
+  tol: 0.15,
+  /** The storey over the ground keeps at least this (m). */
+  minUpper: 2.6,
+} as const;
+
+export type Rgb = [number, number, number];
+/** One plot's strip read: its ground band colour and where that band ends (null when the wall over it reads the same). */
+export interface GroundRead { colour: Rgb | null; topM: number | null }
+/** One plot as drawn: its design and its front 0's storey heights in metres (facade-compare `storeyHeightsM`). */
+export interface GroundPlot { pandId: string; design: string; storeyHeightsM: number[]; groundStoreys: number }
+
+const dist = (a: Rgb, b: Rgb) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+/** The ground front a plot draws, and where it is written (own design front 0, the plot's placement, or a type's ground variant). */
+function groundOf(fd: FaceDesigns, i: number): {g: Record<string, any>; where: 'design' | 'placement' | 'variant'; variant?: string} | null {
+  const p = fd.plots[i], d = fd.designs.find(x => x.id === p.design);
+  if (!d) return null;
+  if (d.design) { const g = (d.design.fronts[0] as Record<string, any>)?.groundFront; return g ? {g, where: 'design'} : null; }
+  const ground = (p.placement as {ground?: unknown} | undefined)?.ground;
+  if (ground && typeof ground === 'object' && 'groundFront' in ground) return {g: (ground as {groundFront: Record<string, any>}).groundFront, where: 'placement'};
+  const name = typeof ground === 'string' ? ground : Object.keys(d.type?.grounds ?? {})[0];
+  const g = name ? ((d.type?.grounds ?? {}) as Record<string, Record<string, any>>)[name]?.groundFront : undefined;
+  return g ? {g, where: 'variant', variant: name} : null;
+}
+
+/** Runs of neighbouring plots (indices into `fd.plots`) with a ground front and one read finish. */
+export function groundRuns(fd: FaceDesigns, reads: (GroundRead | null)[], r = GROUND_RUN): number[][] {
+  const runs: number[][] = [];
+  let cur: number[] = [];
+  const close = () => { if (cur.length >= 2) runs.push(cur); cur = []; };
+  fd.plots.forEach((_, i) => {
+    const g = groundOf(fd, i), c = reads[i]?.colour ?? null;
+    if (!g || !c) { close(); return; }
+    const prev = cur.length ? reads[cur.at(-1)!]?.colour : null;
+    if (prev && dist(prev, c) > r.colourDelta) close();
+    cur.push(i);
+  });
+  close();
+  return runs;
+}
+
+export interface GroundRunSettled { pands: string[]; topM: number; source: 'strip' | 'drawn'; moved: string[]; colour?: string; receipt: string }
+
+export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (GroundRead | null)[], r = GROUND_RUN): GroundRunSettled[] {
+  const out: GroundRunSettled[] = [];
+  for (const run of groundRuns(fd, reads, r)) {
+    const usable = run.filter(i => plots[i] && plots[i].groundStoreys === 1 && plots[i].storeyHeightsM.length >= 2);
+    if (usable.length < 2) continue;
+    const pands = run.map(i => fd.plots[i].pandId), short = (i: number) => fd.plots[i].pandId.slice(-6);
+    const tops = usable.map(i => reads[i]?.topM).filter((v): v is number => typeof v === 'number');
+    const drawn = usable.map(i => plots[i].storeyHeightsM[0]);
+    const measured = tops.length * 2 >= usable.length && Math.max(...tops) - Math.min(...tops) <= r.spread;
+    const top = r2(measured ? median(tops) : median(drawn)), notes: string[] = [], moved: string[] = [];
+    for (const i of usable) {
+      const p = fd.plots[i], h = plots[i].storeyHeightsM, delta = top - h[0];
+      if (Math.abs(delta) <= r.tol) continue;
+      if (h[1] - delta < r.minUpper) { notes.push(`${short(i)} keeps ${r2(h[0])} m (the storey over it would fall under ${r.minUpper} m)`); continue; }
+      const d = fd.designs.find(x => x.id === p.design)!;
+      if (d.design) {
+        if (fd.plots.some(q => q.design === d.id && !run.includes(fd.plots.indexOf(q)))) { notes.push(`${short(i)} keeps ${r2(h[0])} m (its design is drawn outside the run)`); continue; }
+        const f = d.design.fronts[0] as Record<string, any>, rel: number[] = f.storeyHeights ?? h, k = rel[0] / h[0];
+        f.storeyHeights = rel.map((v, j) => j === 0 ? r2(top * k) : j === 1 ? r2(v - delta * k) : v);
+      } else if (d.type?.body) {
+        const pl = (p.placement ??= {} as NonNullable<typeof p.placement>), o = (pl.overrides ??= {}) as Record<string, any>;
+        const rel: number[] = o.storeyHeights ?? (d.type.body as Record<string, any>).storeyHeights ?? h, k = rel[0] / h[0];
+        o.storeyHeights = rel.map((v, j) => j === 0 ? r2(top * k) : j === 1 ? r2(v - delta * k) : v);
+      } else continue;
+      moved.push(`${short(i)} ${r2(h[0])} -> ${top} m`);
+    }
+    // One finish: the run's majority ground colour.
+    const gs = run.map(i => ({i, ...groundOf(fd, i)!}));
+    const count = new Map<string, number>();
+    for (const x of gs) if (typeof x.g.colour === 'string') count.set(x.g.colour, (count.get(x.g.colour) ?? 0) + 1);
+    const colour = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+    const recoloured: string[] = [];
+    if (colour && count.get(colour)! * 2 > gs.length) for (const x of gs) {
+      if (x.g.colour === colour) continue;
+      if (x.where === 'variant' && fd.plots.some((q, j) => !run.includes(j) && q.design === fd.plots[x.i].design && groundOf(fd, j)?.g === x.g)) { notes.push(`${short(x.i)} keeps its ground colour (its type's ground variant is drawn outside the run)`); continue; }
+      x.g.colour = colour; recoloured.push(short(x.i));
+    }
+    const receipt = `lean ground run (groundRun.ts): plots ${run.map(short).join(', ')} read one ground finish on the strip; one ground storey top at ${top} m (${measured ? `the strip's band line over ${tops.length} plot(s)` : 'the median drawn top'})${moved.length ? `: ${moved.join(', ')}` : ', all within ' + r.tol + ' m'}${recoloured.length ? `; ground colour ${colour} on ${recoloured.join(', ')}` : ''}${notes.length ? `; ${notes.join('; ')}` : ''}`;
+    for (const i of run) {
+      const d = fd.designs.find(x => x.id === fd.plots[i].design)!;
+      const host = (d.design ?? d.type) as {notes?: string[]} | undefined;
+      if (host) host.notes = [...(host.notes ?? []).filter(n => !n.startsWith('lean ground run')), receipt];
+    }
+    out.push({pands, topM: top, source: measured ? 'strip' : 'drawn', moved, ...(recoloured.length ? {colour} : {}), receipt});
+  }
+  return out;
+}

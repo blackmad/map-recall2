@@ -1,6 +1,6 @@
 {
  "face": "lairesse-7-19",
- "startedAt": "2026-12-02T06:15:42.393Z",
+ "startedAt": "2026-12-02T06:55:53.970Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -312,12 +312,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 29505,
+     "cacheCreation": 29680,
      "cacheRead": 2028,
-     "output": 5826,
-     "total": 37361
+     "output": 5335,
+     "total": 37045
     },
-    "ms": 53946,
+    "ms": 48585,
     "repair": false
    },
    {
@@ -325,12 +325,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 17669,
+     "cacheCreation": 17623,
      "cacheRead": 2028,
-     "output": 4319,
-     "total": 24018
+     "output": 4010,
+     "total": 23663
     },
-    "ms": 32811,
+    "ms": 28923,
     "repair": true
    },
    {
@@ -338,17 +338,25 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 14753,
+     "cacheCreation": 15615,
      "cacheRead": 2028,
-     "output": 2158,
-     "total": 18941
+     "output": 2733,
+     "total": 20378
     },
-    "ms": 19343,
+    "ms": 22954,
     "repair": true
    }
   ],
   "reconcile": {
    "mismatches": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
     {
      "design": "d4",
      "n": 4,
@@ -368,13 +376,12 @@
    ],
    "receipts": [
     {
-     "design": "d4",
-     "n": 4,
-     "field": "erker",
-     "read": "white",
-     "drawn": "none",
-     "how": "not-drawn",
-     "why": "an erker where the design has none: its axes and storeys are not read, the repair must place it"
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
     },
     {
      "design": "d4",
@@ -382,8 +389,16 @@
      "field": "bays",
      "read": "2",
      "drawn": "4",
+     "how": "repair"
+    },
+    {
+     "design": "d4",
+     "n": 4,
+     "field": "erker",
+     "read": "white",
+     "drawn": "none",
      "how": "not-drawn",
-     "why": "kit refused: Invalid block face lairesse-7-19-d4:"
+     "why": "an erker where the design has none: its axes and storeys are not read, the repair must place it"
     }
    ]
   },
@@ -443,10 +458,6 @@
      {
       "component": "frontRead.erker",
       "what": "plot 4: read white, drawn none; not drawn: an erker where the design has none: its axes and storeys are not read, the repair must place it"
-     },
-     {
-      "component": "frontRead.bays",
-      "what": "plot 5: read 2, drawn 4; not drawn: kit refused: Invalid block face lairesse-7-19-d4:"
      }
     ]
    },
@@ -479,18 +490,98 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 27982,
-    "note": "Plots 1–5 and the lower block on plot 6 now get the white string course over the ground floor, plots 1, 4 and 5 get the white set-back rooftop storey, and plot 6 gets solid slab balconies instead of iron rails.",
+    "tokens": 29667,
+    "note": "Patched: plot 3 now has three window columns and plot 4 has four, plot 4 gains its painted erker, plots 4–5 get separate toplight casements, plot 6 gets its projecting balconies, and plots 1–3 and 6 get the white band over the ground floor. Not drawn: the glazed setback top storey over plots 1–4, because nothing in the kit vocabulary draws it. Not changed: plot 1 stays at three window columns although the self-check counted 5–7, because I see two narrow windows plus the erker.",
     "applied": [
      {
       "op": "set",
       "plot": null,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "3",
+      "why": "Plot 3 photo: right of the white erker, every upper storey has two separate windows side by side, so three axes (erker + 2), not two."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[1.6,1,1]",
+      "why": "Plot 3 photo: the erker axis is wider than each of the two plain windows to its right."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "windows",
+      "valueJson": "\"casement-toplight\"",
+      "why": "Plot 3 photo: each plain window is a single white casement with a toplight, not a paired window."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\",\"window\"]}",
+      "why": "With three axes the ground needs one entry per axis; the photo shows a window under the erker and an entrance with a window beside it."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "4",
+      "why": "Plot 4 photo: each upper storey has four separate windows (two pairs), not two wide ones."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "front": null,
+      "scope": "front",
+      "field": "windows",
+      "valueJson": "\"casement-toplight\"",
+      "why": "Plots 4-5 photo: the windows are separate two-light casements with a toplight, each in its own frame, not one wide double window."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\",\"window\",\"window\"]}",
+      "why": "Plot 4 photo: ground shows a window, the lit entrance door, then windows to the right, over four axes."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "{\"bays\":{\"from\":3,\"to\":3},\"storeys\":[1,2],\"cap\":\"flat\",\"finish\":\"painted\",\"plan\":\"segmental\"}",
+      "why": "Plot 4 photo: on the right, behind the tree, the white base of a painted erker over storeys 1-2, like the ones on plots 1-3."
+     },
+     {
+      "op": "set",
+      "plot": null,
       "design": "d1",
       "front": 0,
       "scope": "front",
       "field": "bands",
       "valueJson": "\"storey\"",
-      "why": "Photo shows a white stone string course running across the front at the first-floor line, just above the ground-floor windows."
+      "why": "Photo: a white stone string course runs over the ground storey across the front."
      },
      {
       "op": "set",
@@ -499,8 +590,8 @@
       "front": null,
       "scope": "palette",
       "field": "band",
-      "valueJson": "\"#e6e2d6\"",
-      "why": "The string course reads white/cream in the photo, like the window frames."
+      "valueJson": "\"#d8d6cc\"",
+      "why": "The string course over the ground storey reads white in the photo."
      },
      {
       "op": "set",
@@ -510,7 +601,7 @@
       "scope": "front",
       "field": "bands",
       "valueJson": "\"storey\"",
-      "why": "The same white string course runs over the ground storey of plot 2 in the photo."
+      "why": "Photo: the white string course over the ground storey continues across plot 2."
      },
      {
       "op": "set",
@@ -519,8 +610,8 @@
       "front": null,
       "scope": "palette",
       "field": "band",
-      "valueJson": "\"#e6e2d6\"",
-      "why": "The band reads white in the photo."
+      "valueJson": "\"#d8d6cc\"",
+      "why": "The band reads white."
      },
      {
       "op": "set",
@@ -530,7 +621,7 @@
       "scope": "front",
       "field": "bands",
       "valueJson": "\"storey\"",
-      "why": "The white string course continues across plot 3 above the ground floor."
+      "why": "Photo: the white string course over the ground storey continues across plot 3 under the erker."
      },
      {
       "op": "set",
@@ -539,28 +630,8 @@
       "front": null,
       "scope": "palette",
       "field": "band",
-      "valueJson": "\"#e6e2d6\"",
-      "why": "The band reads white in the photo."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "front": 0,
-      "scope": "front",
-      "field": "bands",
-      "valueJson": "\"storey\"",
-      "why": "Plots 4 and 5 both show the white string course over their ground-floor windows."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "front": null,
-      "scope": "palette",
-      "field": "band",
-      "valueJson": "\"#e6e2d6\"",
-      "why": "The band reads white in the photo."
+      "valueJson": "\"#d8d6cc\"",
+      "why": "The band reads white."
      },
      {
       "op": "set",
@@ -570,7 +641,7 @@
       "scope": "front",
       "field": "bands",
       "valueJson": "\"storey\"",
-      "why": "The lower block of plot 6 shows a light band at the first-floor line, above the ground-floor windows."
+      "why": "Plot 6 photo: a light string course runs over the ground storey."
      },
      {
       "op": "set",
@@ -579,68 +650,8 @@
       "front": null,
       "scope": "palette",
       "field": "band",
-      "valueJson": "\"#e6e2d6\"",
-      "why": "The band reads white in the photo."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "front": 0,
-      "scope": "front",
-      "field": "dormers",
-      "valueJson": "2",
-      "why": "Over plot 1 the photo shows a white, glazed, set-back rooftop storey standing against the sky above the cornice."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "front": 0,
-      "scope": "front",
-      "field": "dormerStyle",
-      "valueJson": "\"flat\"",
-      "why": "The rooftop structure has a flat top with white edges and wide windows."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "front": 0,
-      "scope": "front",
-      "field": "dormerSize",
-      "valueJson": "{\"sill\":0.3,\"rise\":2.0,\"setback\":0.8}",
-      "why": "The rooftop storey is about 2 m high above the cornice and set back from the front."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "front": 0,
-      "scope": "front",
-      "field": "dormers",
-      "valueJson": "2",
-      "why": "Plots 4 and 5 both show the white glazed rooftop storey above the cornice, with sky around it."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "front": 0,
-      "scope": "front",
-      "field": "dormerStyle",
-      "valueJson": "\"flat\"",
-      "why": "The rooftop storey has a flat top with white edges."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "front": 0,
-      "scope": "front",
-      "field": "dormerSize",
-      "valueJson": "{\"sill\":0.3,\"rise\":2.0,\"setback\":0.8}",
-      "why": "It is about 2 m high above the cornice and set back from the front."
+      "valueJson": "\"#d8d6cc\"",
+      "why": "The band reads white."
      }
     ],
     "refused": [
@@ -653,7 +664,7 @@
        "scope": "front",
        "field": "bandStoreys",
        "valueJson": "[1]",
-       "why": "The white band appears only at the ground/first-floor line, not at every floor."
+       "why": "The white band sits only at the first-floor line, over the ground storey."
       },
       "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-091058: |  - front front0.bandStoreys: only with bands \"painted\""
      },
@@ -666,7 +677,7 @@
        "scope": "front",
        "field": "bandStoreys",
        "valueJson": "[1]",
-       "why": "Only at the first-floor line."
+       "why": "The band sits only at the first-floor line."
       },
       "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-164333: |  - front front0.bandStoreys: only with bands \"painted\""
      },
@@ -679,7 +690,7 @@
        "scope": "front",
        "field": "bandStoreys",
        "valueJson": "[1]",
-       "why": "Only at the first-floor line."
+       "why": "The band sits only at the first-floor line."
       },
       "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-105894: |  - front front0.bandStoreys: only with bands \"painted\""
      },
@@ -687,14 +698,14 @@
       "patch": {
        "op": "set",
        "plot": null,
-       "design": "d4",
+       "design": "d5",
        "front": 0,
        "scope": "front",
-       "field": "bandStoreys",
-       "valueJson": "[1]",
-       "why": "Only at the first-floor line."
+       "field": "balconies",
+       "valueJson": "{\"bays\":[7,8],\"storeys\":[1,2],\"style\":\"slab-hood\",\"projecting\":true}",
+       "why": "Plot 6 photo: at the right end, deep projecting balconies with solid fronts stand on storeys 1 and 2 over the last two axes."
       },
-      "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-122929: |  - front front0.bandStoreys: only with bands \"painted\""
+      "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-061581: |  - front front0.balconies: slab-hood already projects; drop projecting"
      },
      {
       "patch": {
@@ -705,176 +716,20 @@
        "scope": "front",
        "field": "bandStoreys",
        "valueJson": "[1]",
-       "why": "Only at the first-floor line."
+       "why": "The band sits only at the first-floor line."
       },
       "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-061581: |  - front front0.bandStoreys: only with bands \"painted\""
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 6,
-       "design": "d5",
-       "front": 0,
-       "scope": "front",
-       "field": "balconies.style",
-       "valueJson": "\"slab-hood\"",
-       "why": "The right end of plot 6 has solid concrete balcony slabs with closed parapets on storeys 1 and 2, not thin iron guard rails."
-      },
-      "why": "Invalid block face lairesse-7-19: |  - Invalid intent lairesse-061581: |  - front front0.balconies: slab-hood already projects; drop projecting"
      }
     ],
     "guard": {
      "kept": [
-      "d2",
       "d3",
+      "d4",
+      "d1",
+      "d2",
       "d5"
      ],
-     "worse": [
-      {
-       "design": "d1",
-       "checks": true,
-       "shape": false,
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "design": "d4",
-       "checks": true,
-       "shape": false,
-       "why": "failing self-checks 2 -> 5"
-      }
-     ],
-     "dropped": [
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d1",
-        "front": 0,
-        "scope": "front",
-        "field": "bands",
-        "valueJson": "\"storey\"",
-        "why": "Photo shows a white stone string course running across the front at the first-floor line, just above the ground-floor windows."
-       },
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d1",
-        "front": null,
-        "scope": "palette",
-        "field": "band",
-        "valueJson": "\"#e6e2d6\"",
-        "why": "The string course reads white/cream in the photo, like the window frames."
-       },
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d4",
-        "front": 0,
-        "scope": "front",
-        "field": "bands",
-        "valueJson": "\"storey\"",
-        "why": "Plots 4 and 5 both show the white string course over their ground-floor windows."
-       },
-       "why": "failing self-checks 2 -> 5"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d4",
-        "front": null,
-        "scope": "palette",
-        "field": "band",
-        "valueJson": "\"#e6e2d6\"",
-        "why": "The band reads white in the photo."
-       },
-       "why": "failing self-checks 2 -> 5"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d1",
-        "front": 0,
-        "scope": "front",
-        "field": "dormers",
-        "valueJson": "2",
-        "why": "Over plot 1 the photo shows a white, glazed, set-back rooftop storey standing against the sky above the cornice."
-       },
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d1",
-        "front": 0,
-        "scope": "front",
-        "field": "dormerStyle",
-        "valueJson": "\"flat\"",
-        "why": "The rooftop structure has a flat top with white edges and wide windows."
-       },
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d1",
-        "front": 0,
-        "scope": "front",
-        "field": "dormerSize",
-        "valueJson": "{\"sill\":0.3,\"rise\":2.0,\"setback\":0.8}",
-        "why": "The rooftop storey is about 2 m high above the cornice and set back from the front."
-       },
-       "why": "failing self-checks 2 -> 4"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d4",
-        "front": 0,
-        "scope": "front",
-        "field": "dormers",
-        "valueJson": "2",
-        "why": "Plots 4 and 5 both show the white glazed rooftop storey above the cornice, with sky around it."
-       },
-       "why": "failing self-checks 2 -> 5"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d4",
-        "front": 0,
-        "scope": "front",
-        "field": "dormerStyle",
-        "valueJson": "\"flat\"",
-        "why": "The rooftop storey has a flat top with white edges."
-       },
-       "why": "failing self-checks 2 -> 5"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": null,
-        "design": "d4",
-        "front": 0,
-        "scope": "front",
-        "field": "dormerSize",
-        "valueJson": "{\"sill\":0.3,\"rise\":2.0,\"setback\":0.8}",
-        "why": "It is about 2 m high above the cornice and set back from the front."
-       },
-       "why": "failing self-checks 2 -> 5"
-      }
-     ]
+     "worse": []
     }
    }
   ],
@@ -884,8 +739,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "164333/storey-height"
      },
      {
       "id": "install-audit",
@@ -924,8 +779,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 105894 strip-wide 3-4 vs model 3 (intent 4)",
+      "pass": false,
+      "detail": "window columns: 105894 strip-wide 3-4 vs model 2",
       "design": "d3"
      },
      {
@@ -937,7 +792,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 4",
+      "detail": "window columns: 122929 strip 4 vs model 2; 105244 read 2 vs model 2",
       "design": "d4"
      },
      {
@@ -949,7 +804,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 061581 strip-wide 9-14 vs model 10",
+      "detail": "window columns: 061581 strip-wide 9-14 vs model 9",
       "design": "d5"
      },
      {
@@ -985,7 +840,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.310 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.321 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1060,10 +915,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "091058 hue -53 deg, too light (+0.17); 164333 hue -57 deg, too saturated (+0.10); 105894 hue -52 deg, too light (+0.19); 122929 hue -77 deg, too light (+0.19); 105244 hue -74 deg, too light (+0.20); 061581 hue -58 deg, too light (+0.21)"
+      "detail": "091058 hue -59 deg, too light (+0.16); 164333 hue -58 deg, too saturated (+0.12); 105894 hue -49 deg, too light (+0.18); 122929 hue -77 deg, too light (+0.18); 105244 hue -74 deg, too light (+0.20); 061581 hue -54 deg, too light (+0.20)"
      }
     ],
-    "triangles": 14014,
+    "triangles": 11942,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1074,8 +929,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "164333/storey-height"
      },
      {
       "id": "install-audit",
@@ -1114,8 +969,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 105894 strip-wide 3-4 vs model 3 (intent 4)",
+      "pass": false,
+      "detail": "window columns: 105894 strip-wide 3-4 vs model 2",
       "design": "d3"
      },
      {
@@ -1127,7 +982,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 4",
+      "detail": "window columns: 122929 strip 4 vs model 2; 105244 read 2 vs model 2",
       "design": "d4"
      },
      {
@@ -1139,7 +994,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 061581 strip-wide 9-14 vs model 10",
+      "detail": "window columns: 061581 strip-wide 9-14 vs model 9",
       "design": "d5"
      },
      {
@@ -1175,7 +1030,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.310 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.321 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1250,10 +1105,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "091058 hue -53 deg, too light (+0.17); 164333 hue -54 deg; 105894 hue -52 deg, too light (+0.19); 122929 hue -77 deg, too light (+0.19); 105244 hue -74 deg, too light (+0.20); 061581 hue -58 deg, too light (+0.21)"
+      "detail": "091058 hue -59 deg, too light (+0.16); 164333 hue -61 deg; 105894 hue -49 deg, too light (+0.18); 122929 hue -77 deg, too light (+0.18); 105244 hue -74 deg, too light (+0.20); 061581 hue -54 deg, too light (+0.20)"
      }
     ],
-    "triangles": 14014,
+    "triangles": 11942,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1264,8 +1119,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "164333/storey-height"
      },
      {
       "id": "install-audit",
@@ -1304,8 +1159,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 105894 strip-wide 3-4 vs model 3 (intent 4)",
+      "pass": false,
+      "detail": "window columns: 105894 strip-wide 3-4 vs model 2",
       "design": "d3"
      },
      {
@@ -1317,7 +1172,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 4",
+      "detail": "window columns: 122929 strip 4 vs model 2; 105244 read 2 vs model 2",
       "design": "d4"
      },
      {
@@ -1329,7 +1184,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 061581 strip-wide 9-14 vs model 10",
+      "detail": "window columns: 061581 strip-wide 9-14 vs model 9",
       "design": "d5"
      },
      {
@@ -1365,7 +1220,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.310 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.321 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1440,22 +1295,22 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "091058 hue -53 deg, too light (+0.17); 164333 hue -54 deg; 105894 hue -52 deg, too light (+0.19); 122929 hue -77 deg, too light (+0.19); 105244 hue -74 deg, too light (+0.20); 061581 hue -58 deg, too light (+0.21)"
+      "detail": "091058 hue -59 deg, too light (+0.16); 164333 hue -60 deg; 105894 hue -49 deg, too light (+0.18); 122929 hue -77 deg, too light (+0.18); 105244 hue -74 deg, too light (+0.20); 061581 hue -54 deg, too light (+0.20)"
      }
     ],
-    "triangles": 14014,
+    "triangles": 11942,
     "instancing": {
      "groups": [],
      "savedPercent": 0
     }
    },
    {
-    "dir": "artifacts/lean-faces/lairesse-7-19/p2g",
+    "dir": "artifacts/lean-faces/lairesse-7-19/p2",
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "164333/storey-height"
      },
      {
       "id": "install-audit",
@@ -1495,7 +1350,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 105894 strip-wide 3-4 vs model 3 (intent 4)",
+      "detail": "window columns: 105894 strip-wide 3-4 vs model 3",
       "design": "d3"
      },
      {
@@ -1506,8 +1361,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 4",
+      "pass": true,
+      "detail": "window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 2",
       "design": "d4"
      },
      {
@@ -1519,7 +1374,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 061581 strip-wide 9-14 vs model 10",
+      "detail": "window columns: 061581 strip-wide 9-14 vs model 9",
       "design": "d5"
      },
      {
@@ -1555,7 +1410,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.304 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.288 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1630,10 +1485,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "091058 hue -53 deg, too light (+0.17); 164333 hue -56 deg; 105894 hue -54 deg, too light (+0.19); 122929 hue -77 deg, too light (+0.19); 105244 hue -74 deg, too light (+0.20); 061581 hue -54 deg, too light (+0.21)"
+      "detail": "091058 hue -58 deg, too light (+0.16); 164333 hue -62 deg; 105894 hue -55 deg, too light (+0.19); 122929 hue -77 deg, too light (+0.19); 105244 hue -74 deg, too light (+0.20); 061581 hue -54 deg, too light (+0.20)"
      }
     ],
-    "triangles": 14254,
+    "triangles": 13578,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1653,7 +1508,7 @@
    },
    {
     "id": "colour",
-    "detail": "unread (5 of 6 plots flagged by exposure: 091058 luma 63 clip 0 %, 105894 luma 53 clip 0 %, 122929 luma 46 clip 0 %, 105244 luma 53 clip 0 %, 061581 luma 53 clip 0 %): strip over drawn (linear) median 0.304 (6 plots), bar 0.8-1.25"
+    "detail": "unread (5 of 6 plots flagged by exposure: 091058 luma 63 clip 0 %, 105894 luma 53 clip 0 %, 122929 luma 46 clip 0 %, 105244 luma 53 clip 0 %, 061581 luma 53 clip 0 %): strip over drawn (linear) median 0.288 (6 plots), bar 0.8-1.25"
    }
   ]
  },
@@ -1683,7 +1538,6 @@
    "id": "d4",
    "kind": "shared",
    "plots": [
-    4,
     5
    ]
   },
@@ -1693,68 +1547,71 @@
    "plots": [
     6
    ]
+  },
+  {
+   "id": "own-122929",
+   "kind": "own",
+   "plots": [
+    4
+   ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "roof storey",
-   "what": "set-back modern white glazed rooftop storey over the cornice on plot 1 (plots 1)"
+   "component": "roof penthouse",
+   "what": "set-back white glazed rooftop storey over the cornice, plot 1 (plots 1)"
   },
   {
    "component": "groundCanopy",
-   "what": "blue fabric canopy over the door on plot 1 (plots 1)"
+   "what": "blue fabric canopy over the entrance, plot 1 (plots 1)"
   },
   {
    "component": "bands",
-   "what": "a single white string course over the ground storey only (under storey 1) on plot 1 (plots 1)"
+   "what": "single white stone string course over the ground storey only (bandStoreys needs bands painted), plot 1 (plots 1)"
   },
   {
-   "component": "roof storey",
-   "what": "set-back modern white glazed rooftop storey on plot 2 (plots 2)"
-  },
-  {
-   "component": "bands",
-   "what": "a single white string course over the ground storey only (under storey 1) on plot 2 (plots 2)"
-  },
-  {
-   "component": "groundCanopy",
-   "what": "dark canopy over the door on plot 3 (plots 3)"
+   "component": "roof penthouse",
+   "what": "set-back white glazed rooftop storey, plot 2 (plots 2)"
   },
   {
    "component": "bands",
-   "what": "a single white string course over the ground storey only (under storey 1) on plot 3 (plots 3)"
+   "what": "single white stone string course over the ground storey only (bandStoreys needs bands painted), plot 2 (plots 2)"
   },
   {
-   "component": "per-plot body variant",
-   "what": "the erker (plot 4) and the two-opening upper storeys (plot 5) differ below the cornice; they are carried on crown variants 'erker' and 'pairs' because a plot cannot patch body fields (plots 4, 5)"
-  },
-  {
-   "component": "door",
-   "what": "plot 5 has two recessed doors side by side with narrow tapering lights above (plots 4, 5)"
-  },
-  {
-   "component": "roof storey",
-   "what": "set-back modern white glazed rooftop storey on plots 4 and 5 (plots 4, 5)"
+   "component": "roof penthouse",
+   "what": "set-back rooftop storey, plot 3 (plots 3)"
   },
   {
    "component": "bands",
-   "what": "a single white string course over the ground storey only (under storey 1) on plots 4 and 5 (plots 4, 5)"
+   "what": "single white stone string course over the ground storey only (bandStoreys needs bands painted), plot 3 (plots 3)"
+  },
+  {
+   "component": "roof penthouse",
+   "what": "set-back white glazed rooftop storey, plots 4 and 5 (plots 4, 5)"
+  },
+  {
+   "component": "bands",
+   "what": "single white stone string course over the ground storey only (bandStoreys needs bands painted), plots 4 and 5 (plots 4, 5)"
+  },
+  {
+   "component": "bayWindows per plot",
+   "what": "white timber erker on the right axis storey 1 of plot 4 only, carried on its crown variant since the kit has no per-plot body variant (plots 4, 5)"
   },
   {
    "component": "balconies",
-   "what": "solid brick-parapet balconies on a white slab on storeys 1 and 2 over the right axes of plot 6 (plots 6)"
+   "what": "projecting balconies with solid brick parapets on storeys 1-2 over the right axes, plot 6 (plots 6)"
   },
   {
-   "component": "bayWindows",
-   "what": "glazed corner erker turning the right corner on storeys 1-2 of plot 6 (plots 6)"
-  },
-  {
-   "component": "bands",
-   "what": "a single white string course over the ground storey only (under storey 1) on plot 6 (plots 6)"
+   "component": "corner glazing",
+   "what": "glazed corner bay on the right end over storeys 1-2, plot 6 (plots 6)"
   },
   {
    "component": "groundFront",
-   "what": "ground of ten axes of separate casement windows and one entrance (bay 2), no display glazing, on plot 6: more than the 8 groundFront bays the kit allows (plots 6)"
+   "what": "office ground of nine openings (8 white-framed windows and a dark door on axis 2); groundFront takes at most 8 bays, plot 6 (plots 6)"
+  },
+  {
+   "component": "bands",
+   "what": "single white stone string course over the ground storey only (bandStoreys needs bands painted), plot 6 (plots 6)"
   },
   {
    "component": "groundFront",
@@ -1767,15 +1624,13 @@
   "sheet": "artifacts/lean-faces/lairesse-7-19/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 10591,
-  "partition": 5785,
-  "author": 37361,
-  "author-repair": 24018,
-  "author-reconcile": 18941,
-  "revise-p2": 27982
+  "author": 37045,
+  "author-repair": 23663,
+  "author-reconcile": 20378,
+  "revise-p2": 29667
  },
  "status": "held:self-check",
- "why": "opening-cols/d1: window columns: 091058 strip-wide 5-7 vs model 3; opening-cols/d4: window columns: 122929 strip 4 vs model 4; 105244 read 2 vs model 4",
- "tokens": 124678,
- "seconds": 192
+ "why": "compile-gates: 164333/storey-height; opening-cols/d1: window columns: 091058 strip-wide 5-7 vs model 3",
+ "tokens": 110753,
+ "seconds": 185
 }
