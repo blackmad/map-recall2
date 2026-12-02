@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Faces Round A: render and settle fixes from the critique (2026-12-02)
+
+David approved Round A after the independent critique. It adds no new description fields and makes no model calls. The kit runs at compile time, so the game changes only when a face is reinstalled.
+- **Glass:** a front with no `glassTone` reads its glass from the strip's window cells (`glassRead.ts`).
+- **Frames:** pre-1940 fronts with no stated frame get 0.115 m frames and 0.06 m bars. Frame colour is read from the strip and wins only against a clear contradiction; it settled nothing on the 46 faces.
+- **Jack blocks** are now three squat blocks inside the lintel, not comb teeth.
+- **Relieving rings** are shallow segmental, with the tone read from the strip. A relieving head over a tympanum keeps the tall ring, because the shallow ring flattened installed Nassaukade 160273.
+- **Cornices:** a dull or greenish tone measured in shadow goes to the frame paint (`white.ts`; 38 faces). This reverses round 4's Ruysch grey-brown cornice, which now draws white.
+- **Series tint:** in a series of 3+ plots, the commonest brick family takes its median.
+- **Doors:** door-leaf panels get a shadow ring. Pre-1940 plain doors stand in a 0.25 m reveal where the footprint allows.
+- **Cornice shadow band:** one per front, 0.15–0.35 m at 0.6 × wall, stopped by anything that reaches into it.
+- **Crown halves:**
+  - the settle now keeps two gables when the strip shows the wall top dipping between them; this fixes hasebroek-90-98, mieris-14-22 and mieris-24-30;
+  - it re-runs after the revise, together with the ground run;
+  - half-crown gable lights moved under the outline.
+- **Coplanar overlap:** reij's 1.15 m² came from brick stripes over the stone plinth; stripes now start at the plinth top.
+- **fit-golden moved, on purpose:** 191 recipes for frames, 10 for rings, 63 for door reveals and 151 for the shadow band.
+- **Blocking check:** crops of the installed faces against their photos (Nassaukade, Blasius, Helmers, Ruysdaelkade) show no visible regression after the tympanum gate.
+- **Results:** all 46 faces were re-rendered under one code version (`artifacts/face-r4/roundA/` in the lane worktree).
+  - On the critique's worst rows the change is small: Bellamyplein's cream small-pane windows, stepped gable blocks and roof terraces need description and kit work (Rounds B and C).
+  - Van Mierisstraat's arches now have the right shape, but the left house's rings draw pale grey, not salmon: the ring needs its own surface.
+
 ## Lighter window glass, city-wide (2026-12-02)
 
 - **David asked for it ("measure then lighten").** The city look drew every unmeasured pane in one navy gradient, darker than the wall.

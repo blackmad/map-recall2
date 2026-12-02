@@ -61,7 +61,14 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     10. balcony span and consoles;
     11. stucco surrounds and pilasters;
     12. transient states.
-    Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. David approved Round A on 2026-12-02; it is running in lane face-r4, with the installed faces' before/after as a blocking check. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
+    Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. Round A merged 2026-12-02 (HISTORY). Its leftovers:
+    - plinth (needs a dark surface);
+    - shadows under balconies and sills;
+    - the arch ring's own surface, so its tone can differ from the band (mieris-24-30 draws pale grey for salmon);
+    - David's call on the Ruysch cornice reversal;
+    - a guard against glassTone equal to the wall (miereveld);
+    - lennepkade-19-43 segmental heads have no ring.
+  - Next is Round B (description): show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first). Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
   - **Round 20b leftovers (lane face-r4):**
     - run `crownHalves` after the revise;
     - find the 1.2 m² coplanar overlap on hals/reij (door-leaf geometry?);
