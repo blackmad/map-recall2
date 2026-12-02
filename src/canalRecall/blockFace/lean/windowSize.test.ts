@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {clusterOpen, defaultWindowLine, drawnWindows, fitFrontSplit, readingDeltas, settleBaysFromRead, settleFaceWindows, settleWindows, splitCandidates, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from './windowSize.ts';
+import {frameInclusive, clusterOpen, defaultWindowLine, drawnWindows, fitFrontSplit, readingDeltas, settleBaysFromRead, settleFaceWindows, settleWindows, splitCandidates, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from './windowSize.ts';
 import {courseStoreysTowardPhoto, nearerWall} from './courseWall.ts';
 import {stageVerdict} from './stageVerdict.ts';
 import type {FaceDesigns} from './designs.ts';
@@ -68,8 +68,36 @@ test('settle: hals-69-79 shape, wider and taller windows on an equal-pier type',
   assert.deepEqual(s.changes.windowHeights, [0.62, 0.72, 0.72, 0.54]);
   assert.deepEqual(s.changes.headLines, [0.82, 0.8, 0.8, 0.76]);
   assert.match(s.receipt, /strip window 1.2 m vs drawn 0.9 m/);
-  // Within tolerance: nothing written.
-  assert.deepEqual(settleWindows(['a', 'b'].map(p => reading(p, win(0.95, 0.53, 0.76), win(0.9, 0.5, 0.75))), {storeys: 4, bays: 2}).changes, {});
+  // Within tolerance (round B: +-6 % width, +-0.04 of the storey): nothing written.
+  assert.deepEqual(settleWindows(['a', 'b'].map(p => reading(p, win(0.93, 0.53, 0.76), win(0.9, 0.5, 0.75))), {storeys: 4, bays: 2}).changes, {});
+  // Round B: 9 % wider and 0.06 taller now settle (round A's 12 % / 0.08 kept bast-18-30 d1's 0.92 m against 1.0 m).
+  const b = settleWindows(['a', 'b'].map(p => reading(p, win(0.98, 0.56, 0.76), win(0.9, 0.5, 0.75))), {storeys: 4, bays: 2});
+  assert.ok(b.changes.windowShare && b.changes.windowHeights);
+});
+
+test('round B: short reads are left out; a head off the drawn storey keeps its height; pre-1940 fallback', () => {
+  // heije-40-56 storey 2: three plots read 0.41-0.44 (a dark lower sash) beside 0.66-0.75.
+  const one = (h: number, head = 0.8): WindowsReading => ({windowM: 1, count: 2, runsM: [], storeys: [{storey: 1, heightM: 3, sillM: 0, headM: 0, heightShare: h, headShare: head}]});
+  const rs = [0.41, 0.75, 0.72, 0.66, 0.44, 0.41].map((h, i) => reading(String(i), one(h), one(0.54, 0.77)));
+  const s = settleWindows(rs, {storeys: 3, bays: 2});
+  assert.equal(s.changes.windowHeights?.[1], 0.72);
+  assert.match(s.receipt, /short reads left out/);
+  // ruysdaelkade-61-71 d3: heads at 0.55 of a storey drawn off the photo's lines: the height still settles, the head is the drawn one.
+  const off = ['a', 'b'].map(p => reading(p, one(0.52, 0.55), one(0.68, 0.85)));
+  const o = settleWindows(off, {storeys: 3, bays: 2});
+  assert.equal(o.changes.windowHeights?.[1], 0.53); // 0.68 - maxShrink 0.15
+  assert.equal(o.changes.headLines?.[1], 0.85);
+  // Nothing read on a pre-1940 front that states no size: the pre-1940 cell, said as a fallback; post-1940 keeps the kit's.
+  const none = [reading('a', null, null)];
+  const p = settleWindows(none, {storeys: 4, bays: 3}, undefined, {preWar: true});
+  assert.equal(p.changes.windowShare, 0.65);
+  assert.deepEqual(p.changes.windowHeights, [0.62, 0.7, 0.7, 0.7]);
+  assert.ok(p.fallback.some(f => /pre-1940/.test(f)));
+  const q = settleWindows(none, {storeys: 4, bays: 3});
+  assert.deepEqual(q.changes, {});
+  assert.ok(q.fallback.some(f => /kit default/.test(f)));
+  // A stated size is never replaced by the default.
+  assert.deepEqual(settleWindows(none, {storeys: 4, bays: 3, windowShare: 0.5, windowHeights: [0.6, 0.6, 0.6, 0.6]}, undefined, {preWar: true}).changes, {});
 });
 
 test('settle: bayWidths scale bayFill; piers margin is unsettled, never forced', () => {
@@ -184,4 +212,17 @@ test('bays from the front read: blasius-74-110 163439 draws 2 bays where the pho
   assert.equal(r.length, 1);
   assert.equal(front.bays, 2);
   assert.equal(front.doorBay, 1);
+});
+
+test('round B: frame-inclusive strip read (bast-18-30 d1, heije-40-56 162489)', () => {
+  const rd = (w: number, n: number, hs: (number | null)[]): WindowsReading => ({windowM: w, count: n, runsM: [], storeys: hs.map((h, i) => h === null ? null : {storey: i + 1, heightM: 3, sillM: 0, headM: 0, heightShare: h, headShare: 0.85})});
+  // The frames read finds the same three windows, wider; the top storey's dark transom no longer splits the window.
+  const c = frameInclusive(rd(1.0, 3, [0.7, 0.67, 0.38]), rd(1.2, 3, [0.7, 0.67, 0.63]))!;
+  assert.equal(c.windowM, 1.2);
+  assert.deepEqual(c.storeys.map(s => s?.heightShare), [0.7, 0.67, 0.63]);
+  // White bands merged the front into one run: the plain width stays; a frames read 1.8x wider is a dressing, not a frame.
+  assert.equal(frameInclusive(rd(1.0, 3, [0.7]), rd(4.1, 1, [0.7]))!.windowM, 1.0);
+  assert.equal(frameInclusive(rd(1.0, 2, [0.5]), rd(1.8, 2, [0.5]))!.windowM, 1.0);
+  // An implausible frames height (a band read as glass) is not taken.
+  assert.equal(frameInclusive(rd(1, 2, [0.6]), rd(1, 2, [0.98]))!.storeys[0]!.heightShare, 0.6);
 });

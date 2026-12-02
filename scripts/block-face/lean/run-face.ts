@@ -51,6 +51,7 @@ import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerd
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
+import {isPreWar} from '../../../src/canalRecall/buildingRecipe/fit.ts';
 import {poolPlotStoreys, settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRails.ts';
 import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
@@ -204,6 +205,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
     continuity: leanContinuity(ff, partition, rowEaves),
     authoring: {author: `lean-faces pipeline (author ${state.models.author})`, passes: 1, startedAt: state.startedAt, note: 'scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge'}};
   const designOf = new Map(partition.designs.flatMap(d => d.plots.map(p => [p, d.id] as const)));
+  // Round B (windowSize.ts preWarCell): a design whose plots were all built before 1940 takes the pre-1940 window cell where the strip reads nothing.
+  const preWarOf = (design: string) => { const ps = fd.plots.filter(p => p.design === design); return ps.length > 0 && ps.every(p => isPreWar(ff.plots.find(x => x.pandId === p.pandId)?.builtYear)); };
+  const printFallbacks = (applied: ReturnType<typeof settleFaceWindows>, when: string) => { for (const a of applied) for (const f of a.fallback ?? []) console.log(`${face}: window size ${when}: ${a.design}${a.front ? '#' + a.front : ''} falls back: ${f}`); };
   // The wall family a palette keeps (front read): a plot's own, a design's most common among its plots.
   const familyOfPlot = (pandId: string) => ff.plots.find(p => p.pandId === pandId)?.family as WallFamily | undefined;
   const familyOfDesign = (id: string) => { const c = new Map<string, number>(); for (const p of fd.plots.filter(x => x.design === id)) { const f = familyOfPlot(p.pandId); if (f) c.set(f, (c.get(f) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] as WallFamily | undefined; };
@@ -282,7 +286,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     if (k === 0 && !windowsSettled) {
       windowsSettled = true;
-      const applied = settleFaceWindows(fd, houseIntents(intent), run.windows);
+      const applied = settleFaceWindows(fd, houseIntents(intent), run.windows, undefined, preWarOf);
+      printFallbacks(applied, 'r0');
       state.stages.windows = applied.map(a => ({design: a.design, front: a.front, where: a.where, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}));
       for (const a of applied) for (const u of a.unsettled) schemaLimits.push({component: 'windowShare', what: `read, not drawn: ${a.design}: ${u}`});
       // Band-brick storeys the photo does not show (courseWall.ts, bilder-236022-167243 plot 1 drawn buff over brown).
@@ -374,7 +379,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     if (k === 0 && windowsSettled && baseChanged && !baseWindowsSettled) {
       baseWindowsSettled = true;
-      const sb = settleFaceWindows(fd, houseIntents(intent), run.windows);
+      const sb = settleFaceWindows(fd, houseIntents(intent), run.windows, undefined, preWarOf);
       state.stages.windows = [...(state.stages.windows ?? []), ...sb.map(a => ({design: a.design, front: a.front, where: `${a.where} (after the souterrain)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
       if (sb.some(a => Object.keys(a.changes).length)) {
         keepFamilies();
@@ -385,7 +390,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     if (k === 0 && windowsSettled && !splitSettled && splits.size) {
       splitSettled = true;
-      const sa = settleFaceWindows(fd, houseIntents(intent), run.windows.filter(r => splits.has(r.pandId)));
+      const sa = settleFaceWindows(fd, houseIntents(intent), run.windows.filter(r => splits.has(r.pandId)), undefined, preWarOf);
       state.stages.windows = [...(state.stages.windows ?? []), ...sa.map(a => ({design: a.design, front: a.front, where: a.where, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
       if (sa.some(a => Object.keys(a.changes).length)) {
         keepFamilies();
@@ -530,8 +535,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     // The last round was read before its split was measured (a confirmed split does not recompile): read it again.
     const lastRun = rounds.at(-1)!, raw = await readRaw(ff.strip.image);
     const reread = frontReadings(raw, {spans: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre, heightM: raw.height / ff.pixelsPerMetre,
-      fc: JSON.parse(fs.readFileSync(path.join(lastRun.dir, 'review', 'facade-compare.json'), 'utf8')), intent, designOf: p => fd.plots[ff.plots.findIndex(x => x.pandId === p)]?.design ?? '?', measured: splits});
-    const sa = settleFaceWindows(fd, houseIntents(intent), poolPlotStoreys(reread.filter(r => splits.has(r.pandId))));
+      fc: JSON.parse(fs.readFileSync(path.join(lastRun.dir, 'review', 'facade-compare.json'), 'utf8')), intent, designOf: p => fd.plots[ff.plots.findIndex(x => x.pandId === p)]?.design ?? '?', measured: splits, preWar: p => isPreWar(ff.plots.find(x => x.pandId === p)?.builtYear)});
+    const sa = settleFaceWindows(fd, houseIntents(intent), poolPlotStoreys(reread.filter(r => splits.has(r.pandId))), undefined, preWarOf);
     const moved = sa.filter(a => Object.keys(a.changes).length);
     if (moved.length) {
       const unsettledDesigns = JSON.stringify(fd.designs);
@@ -541,6 +546,24 @@ export async function runFace(face: string, o: RunOptions = {}) {
       console.log(`${face}: window size settled on the revised front splits (${moved.map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
       try { rounds.push(await selfCheck(ff, intent, designOf, 'pw', rowEaves, splits)); }
       catch (e) { revise.push({pass: 'pw', compileError: `after the window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); intent = expandToIntent(fd); }
+    }
+  }
+  // Round B item 3 (heights not landing on bast-18-30, mieris-24-30, hals-69-79, ruysdaelkade-61-71, heije-40-56): the
+  // window size settled at r0 did not survive the revise passes, which rewrite storey heights and window fields (patches
+  // set storeyHeights on mieris plot 1 and ruysdaelkade d3's windowHeights), so the final draw was never measured against
+  // the strip. Every design front settles once more on the last round, with one recompile (rolled back if it fails).
+  if (revise.length) {
+    const lastRun = rounds.at(-1)!, unsettledDesigns = JSON.stringify(fd.designs), unsettledPlots = JSON.stringify(fd.plots);
+    const sw = settleFaceWindows(fd, houseIntents(intent), poolPlotStoreys(lastRun.windows), undefined, preWarOf);
+    printFallbacks(sw, 'after the revise');
+    const moved = sw.filter(a => Object.keys(a.changes).length);
+    if (moved.length) {
+      state.stages.windows = [...(state.stages.windows ?? []), ...moved.map(a => ({design: a.design, front: a.front, where: `${a.where} (final, after the revise)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled, fallback: a.fallback}))];
+      keepFamilies();
+      intent = expandToIntent(fd);
+      console.log(`${face}: window size settled on the final draw (${moved.map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join(', ')}); recompiling`);
+      try { rounds.push(await selfCheck(ff, intent, designOf, 'pwf', rowEaves, splits)); }
+      catch (e) { revise.push({pass: 'pwf', compileError: `after the final window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); fd.plots = JSON.parse(unsettledPlots); intent = expandToIntent(fd); }
     }
   }
   // Round A 8 (round 20b leftover): a revise patch can draw two gables on a party wall again (a crown variant, crownAt);

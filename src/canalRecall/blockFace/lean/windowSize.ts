@@ -43,16 +43,32 @@ export const WINDOW_SIZE = {
    * drawn openings do not: taken off the strip height before it is compared or written.
    */
   sillLedgeM: 0.1,
-  /** The kit's window frame on each side of the glass facade-compare measures (m). */
+  /** The kit's window frame on each side of the glass facade-compare measures (m), when the caller does not say the
+   *  front's own (`frameOf` in the I/O: `windowFrames.frame`, else the kit's pre-1940 0.115 m, else 0.07). */
   drawnFrameM: 0.06,
 } as const;
 
 /** Settlement and check thresholds (calibrated on the eight faces of David's 2026-12-01 review, see HISTORY). */
 export const WINDOW_RULES = {
-  /** Width: strip window over drawn window; inside 1 +- this the width is left alone. */
-  widthTol: 0.12,
-  /** Height: strip height share minus drawn; inside +- this the storey is left alone. */
-  heightTol: 0.08,
+  /** Width: strip window over drawn window; inside 1 +- this the width is left alone. Round B (2026-12-02, Fable
+   *  critique item 3): 0.12 let bast-18-30 d1 keep 0.92 m windows against the photo's 1.0-1.1 m (ratio 1.09). */
+  widthTol: 0.06,
+  /** Height: strip height share minus drawn; inside +- this the storey is left alone (round B: was 0.08). */
+  heightTol: 0.04,
+  /**
+   * Round B: a storey reading under this share of the storey's upper median (the median of the readings at or over the
+   * median) is a window split by a dark lower sash, a curtain or a reflection read as wall (heije-40-56 storey 2: 0.41,
+   * 0.44, 0.41 beside 0.66-0.75 on plots of one design), not a short window; it is left out of the storey's settle.
+   */
+  shortOutlier: 0.8,
+  /** Round B: one settle makes a storey's windows shorter by at most this share of the storey. */
+  maxShrink: 0.15,
+  /**
+   * Round B: the pre-1940 default cell, written when the strip reads nothing on a front that states no window size
+   * (the receipt says so). Measured on the 46 faces of the 2026-12-02 critique: 0.63-0.68 of the bay, 0.67-0.74 of the
+   * storey; the kit's own default is 0.58 of the bay and 0.6 - 0.02 per storey.
+   */
+  preWarCell: {share: 0.65, height: 0.7, head: 0.86},
   /** A design changes (or fails the check) only when this share of its read plots agree on the direction. */
   consensus: 0.6,
   /**
@@ -207,14 +223,35 @@ export function stripWindows(a: {open: ArrayLike<number>; cols: number; rows: nu
 }
 
 /**
+ * Round B (Fable critique item 3, "compare frame-inclusive openings"): the strip read on measureFacade's clusters alone
+ * leaves white sash frames in the wall's clusters on some fronts (bast-18-30 d1: 1.0 m windows the photo shows 1.2 m
+ * wide; top storey 0.38 of the storey where the frames run 0.63-0.7), so it under-reads width and height. The read with
+ * white frames counted (`frames`) reads the outer frame but merges a front's windows into one run where white bands join
+ * them (bast 163221: one 4.1 m run). Combined: the frames read's width when it finds as many windows as the plain read;
+ * per storey the taller plausible height of the two (a misread shortens a window far more often than it lengthens one).
+ */
+export function frameInclusive(plain: WindowsReading | null, frames: WindowsReading | null, maxShare = 0.95, maxGrow = 1.3): WindowsReading | null {
+  if (!plain || !frames) return plain ?? (frames && frames.count > 1 ? frames : null);
+  // ... and no more than `maxGrow` wider (heije-40-56 162489: white stone bands joined each 1.0 m window to its dressings, 1.8 m).
+  const sameCount = frames.count === plain.count && !!frames.windowM && !!plain.windowM && frames.windowM <= maxGrow * plain.windowM;
+  const storeys = plain.storeys.map((p, i) => {
+    const f = frames.storeys[i];
+    const ok = [p, f].filter((x): x is StoreyReading => !!x && x.heightShare <= maxShare);
+    return ok.length ? ok.reduce((a, b) => b.heightShare > a.heightShare ? b : a) : p;
+  });
+  return {windowM: sameCount ? frames.windowM : plain.windowM, count: plain.count, runsM: sameCount ? frames.runsM : plain.runsM, storeys};
+}
+
+/**
  * The drawn windows of a front from the chunk's glazed openings (facade-compare: t along the span from its start, y over
  * the ground), restricted to [t0, t1): per storey the median sill and head of its windows (a French door to a balcony
  * among sash windows does not move the storey's sill), the median window width over the upper storeys.
  */
-export function drawnWindows(openings: {t0: number; t1: number; y0: number; y1: number}[], bands: StoreyBand[], span: [number, number] = [-Infinity, Infinity]): WindowsReading | null {
+export function drawnWindows(openings: {t0: number; t1: number; y0: number; y1: number}[], bands: StoreyBand[], span: [number, number] = [-Infinity, Infinity], frameM: number = WINDOW_SIZE.drawnFrameM): WindowsReading | null {
   // facade-compare's glazed openings are the glass; the strip reads the window to its outer frame (white or dark, not
   // wall): the kit's frame (blasius-74-110: a 0.73 m window, 0.6 m of glass; hals-69-79 1.0 m, 0.9 m) is added back.
-  const F = WINDOW_SIZE.drawnFrameM;
+  // Round B: the front's own frame (a pre-1940 front draws 0.115 m, not 0.06), so both sides compare frame-inclusive openings.
+  const F = frameM;
   const inSpan = openings.filter(o => (o.t0 + o.t1) / 2 >= span[0] && (o.t0 + o.t1) / 2 < span[1] && o.y1 - o.y0 >= 0.4);
   let widths: number[] = [], runs: [number, number][] = [];
   const storeys = bands.map(({storey, band: [lo, hi]}): StoreyReading | null => {
@@ -235,7 +272,7 @@ export interface FrontWindowReading { pandId: string; design: string; front: num
   unread?: string }
 
 /** Width ratio (strip over drawn) and per storey height difference of one reading; null where either side is unread. */
-export function readingDeltas(r: FrontWindowReading): {width: number | null; heights: Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number}>} {
+export function readingDeltas(r: FrontWindowReading): {width: number | null; heights: Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number; headOk: boolean}>} {
   // A width counts only when the strip finds as many window columns as the model draws: a run of two windows merged
   // (blasius 165397: 2.4x) or a window split by a tree or a balcony rail (nassau 157426: 0.33x) is no window width.
   // The storey heights do not depend on the column count (face round 7, heije-40-56 147904: sash bars and white frames
@@ -249,11 +286,14 @@ export function readingDeltas(r: FrontWindowReading): {width: number | null; hei
   const P = WINDOW_RULES;
   const w0 = r.strip.windowM && r.drawn.windowM ? r2(r.strip.windowM / r.drawn.windowM) : null;
   const width = sameCount && w0 !== null && w0 >= P.plausibleWidth[0] && w0 <= P.plausibleWidth[1] ? w0 : null;
-  const heights = new Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number}>();
+  const heights = new Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number; headOk: boolean}>();
   for (const s of r.strip.storeys) {
     const d = s && r.drawn.storeys.find(x => x?.storey === s.storey);
-    if (s && (s.heightShare < P.plausibleHeight[0] || s.heightShare > P.plausibleHeight[1] || s.headShare < P.plausibleHead)) continue;
-    if (s && d) heights.set(s.storey, {strip: s, drawn: d, d: r2(s.heightShare - d.heightShare)});
+    if (s && (s.heightShare < P.plausibleHeight[0] || s.heightShare > P.plausibleHeight[1])) continue;
+    // Round B (ruysdaelkade-61-71 d3 storeys 2-3: heads at 0.52-0.58 of drawn storeys that sit a third of a storey off the
+    // photo's): a head under `plausibleHead` says the drawn storey line is off, not the window's height; the height is
+    // kept and the head is not read.
+    if (s && d) heights.set(s.storey, {strip: s, drawn: d, d: r2(s.heightShare - d.heightShare), headOk: s.headShare >= P.plausibleHead});
   }
   return {width, heights};
 }
@@ -279,6 +319,8 @@ export interface WindowSettlement {
   receipt: string;
   /** What the vocabulary or the reading could not settle. */
   unsettled: string[];
+  /** Round B: where the settle fell back to a default (the pre-1940 cell or the kit's), said so the run can print it. */
+  fallback: string[];
 }
 
 /**
@@ -289,8 +331,8 @@ export interface WindowSettlement {
  * fronts are left alone (no field). Storeys the strip does not settle keep the kit's current line (`defaultWindowLine`),
  * written out so the list is complete.
  */
-export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules = WINDOW_RULES): WindowSettlement {
-  const changes: WindowSettlement['changes'] = {}, notes: string[] = [], unsettled: string[] = [];
+export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules = WINDOW_RULES, o: {preWar?: boolean} = {}): WindowSettlement {
+  const changes: WindowSettlement['changes'] = {}, notes: string[] = [], unsettled: string[] = [], fallback: string[] = [];
   const deltas = rs.map(r => ({r, ...readingDeltas(r)}));
   const agree = (v: number[], tol: number) => {
     const up = v.filter(x => x > tol).length, down = v.filter(x => x < -tol).length;
@@ -311,7 +353,16 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
     changes.bayWidths = cells.map(r2);
     changes.bayFill = uw.map((w, k) => r2(clamp(w / cells[k], rules.fill)));
     notes.push(`bayWidths ${changes.bayWidths.join('/')} with bayFill ${changes.bayFill.join('/')}: the strip's windows ${uw.map(r2).join(' m, ')} m on one plot (${uneq.pandId.slice(-6)}) vs drawn ${uneq.drawn!.windowM} m each`);
-  } else if (!wr.length) notes.push('width: no plot read');
+  } else if (!wr.length) {
+    // Round B: a pre-1940 front the strip does not read and that states no width takes the measured pre-1940 cell.
+    const stated = f.windowShare !== undefined || f.bayFill !== undefined || f.windowProportion !== undefined || f.piers === 'margin' || !!f.gridAt;
+    if (o.preWar && !stated) {
+      const c = rules.preWarCell.share;
+      if (f.bayWidths) changes.bayFill = f.bayWidths.map(() => c); else changes.windowShare = c;
+      notes.push(`width: no plot read; the pre-1940 default cell ${c} of the bay`);
+      fallback.push(`width unread: pre-1940 default cell ${c}`);
+    } else { notes.push('width: no plot read'); fallback.push(`width unread: ${stated ? 'the stated width' : 'the kit default 0.58 of the bay'} kept`); }
+  }
   else {
     const ratio = median(wr.map(d => d.width!)), dir = agree(wr.map(d => d.width! - 1), rules.widthTol);
     const stripW = median(wr.map(d => d.r.strip!.windowM!)), drawnW = median(wr.map(d => d.r.drawn!.windowM!));
@@ -336,19 +387,28 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
   const set = new Map<number, {height: number; head: number}>();
   for (const s of storeyIds) {
     if (s <= 0 || s >= f.storeys) continue;
-    const hs = deltas.map(d => ({d, h: d.heights.get(s)})).filter((x): x is {d: typeof deltas[number]; h: NonNullable<typeof x.h>} => !!x.h);
+    const all = deltas.map(d => ({d, h: d.heights.get(s)})).filter((x): x is {d: typeof deltas[number]; h: NonNullable<typeof x.h>} => !!x.h);
+    // Round B: short outliers (a window split by a dark sash or a curtain) are left out of the storey.
+    const vals = all.map(x => x.h.strip.heightShare), mid = median(vals), upper = median(vals.filter(v => v >= mid));
+    const hs = all.filter(x => !(x.h.strip.heightShare < rules.shortOutlier * upper));
+    const dropped = all.filter(x => !hs.includes(x));
+    if (!hs.length) continue;
     let dir = agree(hs.map(x => x.h.d), rules.heightTol);
-    const sh = median(hs.map(x => x.h.strip.heightShare)), dh = median(hs.map(x => x.h.drawn.heightShare)), head = median(hs.map(x => x.h.strip.headShare));
+    const heads = hs.filter(x => x.h.headOk);
+    const sh = median(hs.map(x => x.h.strip.heightShare)), dh = median(hs.map(x => x.h.drawn.heightShare)), head = heads.length ? median(heads.map(x => x.h.strip.headShare)) : median(hs.map(x => x.h.drawn.headShare));
     // Round 20 (bilder-52-58 d3: storey 1 read 0.86 vs drawn 0.57 on two plots, one of them under a balcony rail): taller
     // windows settle on half the plots when the median is twice the tolerance off, so one misread plot cannot keep them small.
     if (!dir && hs.length >= 2 && sh - dh > rules.tallMedian && hs.filter(x => x.h.d > rules.heightTol).length * 2 >= hs.length) dir = 1;
-    const say = `storey ${s}: strip window ${sh} of the storey (head ${head}) vs drawn ${dh} (${hs.length} plot(s): ${plots(hs.map(x => x.d))})`;
+    const say = `storey ${s}: strip window ${sh} of the storey (head ${head}${heads.length ? '' : ', the drawn head: the strip heads sit off the drawn storey lines'}) vs drawn ${dh} (${hs.length} plot(s): ${plots(hs.map(x => x.d))})${dropped.length ? `; short reads left out (${dropped.map(x => `${x.d.r.pandId.slice(-6)} ${x.h.strip.heightShare}`).join(', ')}: under ${rules.shortOutlier} x the storey's ${r2(upper)})` : ''}`;
     if (!dir) { notes.push(`${say}; kept`); continue; }
     // Round 20 (bilder-52-58): a window taller than its head share allows (the drawn storey lines sit half a metre off the
     // photo's) keeps its measured height; the head rises to fit it (to the head cap) instead of the window being cut short.
-    const hd = r2(clamp(Math.max(head, clamp(sh, rules.height) + rules.minSill), rules.head)), height = r2(Math.min(clamp(sh, rules.height), hd - 0.05));
+    // Round B: one settle shrinks a storey's windows by at most `maxShrink` of the storey (bast-18-30 d1 storey 3 read 0.38
+    // against 0.7 on both plots: a dark transom band read as wall), said in the receipt.
+    const shShrunk = dir < 0 && dh - sh > rules.maxShrink ? r2(dh - rules.maxShrink) : sh;
+    const hd = r2(clamp(Math.max(head, clamp(shShrunk, rules.height) + rules.minSill), rules.head)), height = r2(Math.min(clamp(shShrunk, rules.height), hd - 0.05));
     set.set(s, {height, head: hd});
-    notes.push(say);
+    notes.push(shShrunk !== sh ? `${say}; shrink capped at ${rules.maxShrink} of the storey (${shShrunk})` : say);
   }
   // Round 20 (bilder-52-58, David "windows are off here"): upper storeys no plot reads (a balcony rail, a tree) keep the
   // kit's default only when the read storeys say nothing; when at least `unreadFollow` storeys settled taller, an unread
@@ -363,12 +423,23 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
     for (const s of unread) set.set(s, {height: mh, head: mhead});
     if (unread.length) notes.push(`storeys ${unread.join(', ')} unread: the settled storeys' median ${mh} (head ${mhead})`);
   }
+  // Round B: upper storeys still unread on a pre-1940 front that states no window heights take the pre-1940 cell;
+  // otherwise they keep the kit's (or the stated) line, said in the receipt.
+  const unreadNow = Array.from({length: Math.max(0, f.storeys - 1)}, (_, k) => k + 1).filter(s => !storeyIds.includes(s) && !set.has(s));
+  if (unreadNow.length) {
+    if (o.preWar && f.windowHeights === undefined) {
+      const c = rules.preWarCell;
+      for (const s of unreadNow) set.set(s, {height: c.height, head: c.head});
+      notes.push(`storeys ${unreadNow.join(', ')} unread: the pre-1940 default cell ${c.height} of the storey (head ${c.head})`);
+      fallback.push(`storeys ${unreadNow.join(', ')} unread: pre-1940 default ${c.height}`);
+    } else fallback.push(`storeys ${unreadNow.join(', ')} unread: ${f.windowHeights === undefined ? 'the kit default' : 'the stated heights'} kept`);
+  }
   if (set.size) {
     const line = (s: number) => set.get(s) ?? defaultWindowLine(f, s);
     changes.windowHeights = Array.from({length: f.storeys}, (_, s) => line(s).height);
     changes.headLines = Array.from({length: f.storeys}, (_, s) => line(s).head);
   }
-  return {changes, receipt: `lean window size (strip openings, windowSize.ts): ${notes.join('; ')}`, unsettled};
+  return {changes, receipt: `lean window size (strip openings, windowSize.ts): ${notes.join('; ')}`, unsettled, fallback};
 }
 
 /**
@@ -394,7 +465,7 @@ export function windowSizeCheck(rs: FrontWindowReading[], rules = WINDOW_RULES):
 }
 
 /** One design front's settlement as applied to the face's designs. */
-export interface AppliedWindows { design: string; front: number; where: string; changes: WindowSettlement['changes']; receipt: string; unsettled: string[] }
+export interface AppliedWindows { design: string; front: number; where: string; changes: WindowSettlement['changes']; receipt: string; unsettled: string[]; fallback?: string[] }
 
 /**
  * Round 20 (bilder-52-58): the fronts of one plot cut from one block (twin gables over one storey grid) share their window
@@ -428,7 +499,7 @@ export function poolPlotStoreys(rs: FrontWindowReading[]): FrontWindowReading[] 
  * receipt goes to the design's `notes`. `resolved` is the compiled intent's houses in plot order (blockFace/intent.ts
  * `houseIntents`), whose fronts give each design's current fields and storeys.
  */
-export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}[], rs: FrontWindowReading[], rules = WINDOW_RULES): AppliedWindows[] {
+export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}[], rs: FrontWindowReading[], rules = WINDOW_RULES, preWarOf: (design: string) => boolean = () => false): AppliedWindows[] {
   const out: AppliedWindows[] = [], cleared = new Set<string>();
   const keys = [...new Set(rs.map(r => `${r.design}#${r.front}`))];
   for (const key of keys) {
@@ -439,16 +510,16 @@ export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}
     const fieldsOf = (i: number) => resolved[i]?.fronts?.[front] as WindowFields | undefined;
     const f = fieldsOf(plots[0].i);
     if (!f) continue;
-    const st = settleWindows(group, f, rules);
+    const st = settleWindows(group, f, rules, {preWar: preWarOf(design)});
     const {windowHeights, headLines, ...width} = st.changes;
-    if (!Object.keys(st.changes).length) { if (st.unsettled.length) out.push({design, front, where: 'none', changes: {}, receipt: st.receipt, unsettled: st.unsettled}); continue; }
+    if (!Object.keys(st.changes).length) { if (st.unsettled.length || st.fallback.length) out.push({design, front, where: 'none', changes: {}, receipt: st.receipt, unsettled: st.unsettled, fallback: st.fallback}); continue; }
     if (d.design) {
       const fr = d.design.fronts[front] as unknown as Record<string, unknown>;
       Object.assign(fr, st.changes);
       // A multi-front design takes one receipt per front: earlier receipts of this call stay.
       d.design.notes = [...(d.design.notes ?? []).filter(n => !n.startsWith('lean window size') || cleared.has(design)), front ? `lean window size, front ${front}${st.receipt.slice('lean window size'.length)}` : st.receipt];
       cleared.add(design);
-      out.push({design, front, where: `design front ${front}`, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled});
+      out.push({design, front, where: `design front ${front}`, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled, fallback: st.fallback});
       continue;
     }
     if (!d.type || front !== 0) continue;
@@ -463,13 +534,13 @@ export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}
       for (const {p, i} of plots) {
         const pf = fieldsOf(i);
         if (!pf) continue;
-        const mine = settleWindows(group, pf, rules).changes;
+        const mine = settleWindows(group, pf, rules, {preWar: preWarOf(design)}).changes;
         if (!mine.windowHeights) continue;
         p.placement = {...(p.placement ?? {}), overrides: {...(p.placement?.overrides ?? {}), windowHeights: mine.windowHeights, headLines: mine.headLines}} as typeof p.placement;
       }
     }
     d.type.notes = [...(d.type.notes ?? []).filter(n => !n.startsWith('lean window size')), st.receipt];
-    out.push({design, front, where, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled});
+    out.push({design, front, where, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled, fallback: st.fallback});
   }
   return out;
 }
