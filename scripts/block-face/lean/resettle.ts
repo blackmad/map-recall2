@@ -14,6 +14,7 @@ import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {settleCorniceShadows} from '../../../src/canalRecall/blockFace/lean/white.ts';
+import {settleSeriesTints} from '../../../src/canalRecall/blockFace/lean/seriesTint.ts';
 import {designOfIntent, frontReadings, readRaw} from './windowSize.ts';
 import {glassReads} from './glassRead.ts';
 import {frameReads} from './frameRead.ts';
@@ -28,6 +29,7 @@ export const RESETTLE_HOOKS: ((c: {face: string; raw: Awaited<ReturnType<typeof 
   c => { const g = groundReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc}); return settleGroundRuns(c.fd, g.plots, g.reads).map(x => x.receipt); },
   c => settleCrownHalves(c.fd).map(x => x.receipt),
   c => settleCorniceShadows(c.fd as any),
+  c => settleSeriesTints(c.fd),
 ];
 
 export async function resettle(face: string, from: string): Promise<{intent: BlockFaceIntent; receipts: string[]}> {

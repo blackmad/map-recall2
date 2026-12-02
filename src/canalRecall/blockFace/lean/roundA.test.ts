@@ -58,3 +58,17 @@ test('4 cornice shadow: dull or greenish shadow tones go to the frame paint; sat
   assert.equal(fd.designs[0].design.palette.cornice, 'white');
   assert.equal(fd.designs[1].design.palette.cornice, '#945f43');
 });
+
+test('5 series tint (hasebroek-90-98): plots of one body take the median brick of their family; another family keeps its own', async () => {
+  const {settleSeriesTints} = await import('./seriesTint.ts');
+  const body = {storeys: 4, bays: 3, windows: 'small-over-one', windowHead: {kind: 'flat'}, windowSurround: 'sill'};
+  const own = (brick: string) => ({design: {fronts: [{...body}], palette: {wallMaterial: 'brick', brick}}});
+  const fd = {designs: [{id: 't', type: {body: {...body}, palettes: {m: {wallMaterial: 'brick', brick: '#6a4b3b'}}}}, {id: 'a', ...own('#533a2d')}, {id: 'b', ...own('#593c2e')}, {id: 'c', ...own('#775749')}, {id: 'y', ...own('#c8a070')}],
+    plots: [{pandId: '1', design: 't', placement: {}}, {pandId: '2', design: 'a'}, {pandId: '3', design: 'b'}, {pandId: '4', design: 'c'}, {pandId: '5', design: 'y'}]} as any;
+  const out = settleSeriesTints(fd);
+  assert.equal(out.length, 1);
+  const med = fd.designs[1].design.palette.brick;
+  assert.equal(fd.designs[3].design.palette.brick, med);
+  assert.equal(fd.plots[0].placement.paletteOverrides.brick, med);
+  assert.equal(fd.designs[4].design.palette.brick, '#c8a070', 'a yellow brick is another family');
+});
