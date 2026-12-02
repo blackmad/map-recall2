@@ -27,7 +27,8 @@ import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/bl
 import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {exposureUnread, stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import {judgeFace} from '../judge.ts';
-import {keepBetterJudged} from '../never-worse.ts';
+import {keepBetterJudged, RESCORE_ROUND} from '../never-worse.ts';
+import {spawnSync} from 'node:child_process';
 import {LAST_STAGED_DIR} from '../../../../src/canalRecall/blockFace/lean/neverWorse.ts';
 import type {JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge.ts';
 
@@ -100,8 +101,20 @@ const numeric = {verdict: exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).e
 fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, judge: samples, numeric}, null, 1) + '\n');
 // Round 13 (never-worse.ts): a final restage that judges worse than the face's previous judged result keeps that one.
 if (/^judged/.test(path.basename(run.dir)) && !process.argv.includes('--no-keep-previous')) {
-  const k = keepBetterJudged(path.dirname(run.dir), run.dir, path.resolve(LEAN_OUT, LAST_STAGED_DIR, face));
-  if (k.keep === 'prev') console.log(`${face}: kept the previous judged draw (${k.why}); the new one is in rejected-draw/`);
+  // Round 16: the previous draw is re-scored under the current code first (its intent and strip readings restaged into
+  // RESCORE_ROUND, the judge on its render: a cache hit when the render did not move), so both verdicts use one set of gates.
+  const snap = path.resolve(LEAN_OUT, LAST_STAGED_DIR, face), outDir = path.dirname(run.dir), rescoreDir = path.join(outDir, RESCORE_ROUND);
+  let rescored: string | null = null;
+  if (fs.existsSync(path.join(snap, 'judged', 'intent.json')) && !process.argv.includes('--no-rescore')) {
+    fs.rmSync(rescoreDir, {recursive: true, force: true});
+    const r = spawnSync(process.execPath, [...process.execArgv, process.argv[1], `--face=${face}`, `--from=${path.join(snap, 'judged')}`, `--round=${RESCORE_ROUND}`, '--no-keep-previous', ...(judgeModel ? [`--judge=${judgeModel}`] : []), ...(process.argv.includes('--no-judge') ? ['--no-judge'] : [])], {encoding: 'utf8', env: process.env});
+    const last = (r.stdout ?? '').trim().split('\n').filter(l => l.startsWith(`${face}: `)).at(-1);
+    if (r.status === 0 && fs.existsSync(path.join(rescoreDir, 'verdict.json'))) { rescored = rescoreDir; console.log(`${face}: previous draw re-scored under the current code: ${last?.slice(face.length + 2) ?? '?'}`); }
+    else console.log(`${face}: previous draw could not be re-scored (exit ${r.status}: ${(r.stderr ?? '').trim().split('\n').at(-1)}); its stored verdict is compared`);
+  }
+  const k = keepBetterJudged(outDir, run.dir, snap, rescored);
+  if (k.keep === 'prev') console.log(`${face}: kept the previous judged draw (${k.why}${k.rescored ? ', re-scored' : ''}); the new one is in rejected-draw/`);
+  else console.log(`${face}: the new draw kept over the previous (${k.why}${k.rescored ? ', previous re-scored' : ''})`);
 }
 if (process.argv.includes('--no-judge')) console.log(`${face} (no judge): ${numeric.verdict}${numeric.holds.length ? `\n  holds: ${numeric.holds.join('; ')}` : ''}${numeric.unread.length ? `\n  unread: ${numeric.unread.join('; ')}` : ''}`);
 console.log(`${face}: ${v.verdict} (${judgeNote})${v.holds.length ? `\n  holds: ${v.holds.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ')}` : ''}\n  repairs: ${v.repairs.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ') || '-'}`);
