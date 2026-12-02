@@ -1,5 +1,5 @@
 {
-  "toolchain": "7d5d8529ed596f881dcf6a1f8fb880b1aab090163460cab844b299510b3d8b70",
+  "toolchain": "ca445bdd80083a1af61f3a7cbf021805f9331ad6f041bbc58a568f06b8109f12",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -137,7 +137,7 @@
     "de-nederlandsche-bank": "25247890075256a3edbd88743cf52c8f5f51ef2b6870211225f012d506cca1ac",
     "de-nieuwe-liefde": "dd9157f6cbdf7a81dd6357aece6a71913c2c73920a1cc891a966ee5baedd9255",
     "de-otter": "6c7d4b112c5ea23e46be57fe81798e56a1eb1ee5ba07b0bf8c2a74bfb05777f8",
-    "de-papegaai": "81153ee0a7295eaadcb8e32681d816ea4dbd725acdcd0affad034a309713347e",
+    "de-papegaai": "52b4fc2a8e3183144d4f9e30aa4a244e5fe5dbb48f09e457aec83ade682439ee",
     "de-piramides": "76fb2bfbb2d6045593da8298bc5257c48bda8ea9e151dafb638381b555c6dcf3",
     "de-rede": "76d4dd6301e59f4f8107769565db02c1142c22d7ade0a1be49e94da45cec2126",
     "de-roos": "cbac57c1222735e0418265668534c2e9609473f16a46200130f376a4c261ee3e",

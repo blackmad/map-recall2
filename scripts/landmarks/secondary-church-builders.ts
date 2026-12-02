@@ -74,13 +74,16 @@ export function buildSecondaryChurchLandmark(id:string,_w:number,_d:number,b:Bui
   const rear=point([4.89132,52.37116]);pitched(rear,18.0,11.4,11.8,4.7,angle,false);
   const mid=point([4.89163,52.371215]);pitched(mid,22,5.0,11.8,3.0,angle,false);
   const a=point([4.8918628,52.3712134]),z=point([4.891874,52.3712504]),q=a.clone().add(z).multiplyScalar(.5),v=z.clone().sub(a),width=v.length(),n=new T.Vector2(-v.y,v.x).normalize(),face=Math.atan2(n.x,n.y);
-  const p=offset(q,face,-.22);box(p.x,0,p.y,width,site.measuredHeight-3.0,.48,'brick',face);
+  // The Kalverstraat front is grey neo-gothic stone, not brick: its own palette name (lane landmark-r6-20261202),
+  // tagged in material-slot-tags.ts; the hidden hall and passage keep 'brick'.
+  const frontStone='sandstone' as Colour;
+  const p=offset(q,face,-.22);box(p.x,0,p.y,width,site.measuredHeight-3.0,.48,frontStone,face);
   for(const side of [-1,1]){const edge=offset(q,face,.17,side*(width/2-.12));box(edge.x,0,edge.y,.26,site.measuredHeight-3,.3,'stone',face);}
   // The entrance gable sits below the upper traceried windows, as photographed.
   panel(q,0,width-.38,4.3,face,'dark',false);const lintel=offset(q,face,.22);box(lintel.x,4.25,lintel.y,width,.32,.55,'stone',face);
   for(let y of [5.0,9.0])for(const side of [-1,0,1])window(offset(q,face,.24,side*width*.24),y,.78,3.45,face,true);
-  const tri=(y:number,h:number,w:number,colour:Colour)=>{const l=offset(q,face,.50,-w/2),r=offset(q,face,.50,w/2);surface([l.x,y,l.y,r.x,y,r.y,q.x+Math.sin(face)*.5,y+h,q.y+Math.cos(face)*.5],colour);};
-  tri(4.6,3.3,width*.84,'stone');tri(4.9,2.55,width*.67,'brick');tri(site.measuredHeight-3,3,width,'stone');tri(site.measuredHeight-2.75,2.6,width-.45,'brick');
+  const tri=(y:number,h:number,w:number,colour:Colour,d=.50)=>{const l=offset(q,face,d,-w/2),r=offset(q,face,d,w/2);surface([l.x,y,l.y,r.x,y,r.y,q.x+Math.sin(face)*d,y+h,q.y+Math.cos(face)*d],colour);};
+  tri(4.6,3.3,width*.84,'stone');tri(4.9,2.55,width*.67,frontStone,.53);tri(site.measuredHeight-3,3,width,'stone');tri(site.measuredHeight-2.75,2.6,width-.45,frontStone,.53);
   circle(offset(q,face,.54),6.25,.35,face);circle(offset(q,face,.24),14.2,.63,face);
   for(const side of [-1,1]){const x=offset(q,face,.48,side*(width/2-.35));box(x.x,4.0,x.y,.55,.22,.65,'stone',face);panel(x,4.22,.48,1.75,face,'dark',true);if(side<0){
    // The carved parrot occupies the left niche; Saint Joseph is on the right.

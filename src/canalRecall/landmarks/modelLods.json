@@ -1046,9 +1046,9 @@
  },
  "de-papegaai": {
   "lod2": {
-   "sourceHash": "819db8b35d2d2ede",
+   "sourceHash": "e8bc3274432beae2",
    "buildVersion": 6,
-   "bytes": 3876,
+   "bytes": 4252,
    "triangles": 76
   }
  },
@@ -1197,14 +1197,14 @@
   }
  },
  "brakke-grond": {
-  "sourceHash": "c19ff3188928724a",
+  "sourceHash": "26b869d033203dff",
   "buildVersion": 2,
-  "bytes": 26060,
+  "bytes": 26112,
   "triangles": 1014,
   "lod2": {
-   "sourceHash": "c19ff3188928724a",
+   "sourceHash": "26b869d033203dff",
    "buildVersion": 6,
-   "bytes": 6248,
+   "bytes": 6300,
    "triangles": 185
   }
  },
@@ -1245,14 +1245,14 @@
   }
  },
  "huis-marseille": {
-  "sourceHash": "597d0a5418466dd6",
+  "sourceHash": "e80eec90708d168d",
   "buildVersion": 2,
-  "bytes": 51748,
+  "bytes": 51800,
   "triangles": 2695,
   "lod2": {
-   "sourceHash": "597d0a5418466dd6",
+   "sourceHash": "e80eec90708d168d",
    "buildVersion": 6,
-   "bytes": 8012,
+   "bytes": 8064,
    "triangles": 287
   }
  },
@@ -1270,9 +1270,9 @@
  },
  "agnietenkapel": {
   "lod2": {
-   "sourceHash": "0105a37aacfc4f0c",
+   "sourceHash": "b91414b0737ad21a",
    "buildVersion": 6,
-   "bytes": 3532,
+   "bytes": 3584,
    "triangles": 64
   }
  },
@@ -1601,14 +1601,14 @@
   }
  },
  "huis-aan-drie-grachten": {
-  "sourceHash": "dc4023c9be22b568",
+  "sourceHash": "1f3684a8b12e200f",
   "buildVersion": 2,
-  "bytes": 22440,
+  "bytes": 22492,
   "triangles": 804,
   "lod2": {
-   "sourceHash": "dc4023c9be22b568",
+   "sourceHash": "1f3684a8b12e200f",
    "buildVersion": 6,
-   "bytes": 4840,
+   "bytes": 4892,
    "triangles": 83
   }
  },
@@ -3915,14 +3915,14 @@
   }
  },
  "waag": {
-  "sourceHash": "f8af0a673b7fee2e",
+  "sourceHash": "e2523bb1bff043e7",
   "buildVersion": 2,
-  "bytes": 46408,
+  "bytes": 46460,
   "triangles": 1762,
   "lod2": {
-   "sourceHash": "f8af0a673b7fee2e",
+   "sourceHash": "e2523bb1bff043e7",
    "buildVersion": 6,
-   "bytes": 8548,
+   "bytes": 8600,
    "triangles": 204
   }
  },
