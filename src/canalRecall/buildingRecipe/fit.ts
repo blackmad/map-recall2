@@ -312,6 +312,8 @@ function behindFrontInside(ring: CanalhousePoint[], a: CanalhousePoint, ux: numb
 }
 /** Round A item 6: the default house-door reveal of a pre-1940 front (doorReveal.ts, brick jambs, a stone threshold). */
 export const PREWAR_DOOR = {deep: 0.25} as const;
+/** Round A 7: the baked shadow band under a cornice (fit.ts, the bands). */
+export const CORNICE_SHADOW_BAND = {minDepthM: 0.15, share: 1, minM: 0.15, maxM: 0.35, depthM: 0.05, shadow: 0.6} as const;
 export const isPreWar = (builtYear: number | null | undefined) => typeof builtYear === 'number' && builtYear > 0 && builtYear < PREWAR_JOINERY.beforeYear;
 function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean; doorRecess?: boolean} = {preWar: false}): Layout {
   const kitFrame = era.preWar && f.windowFrames?.frame === undefined, frameM = f.windowFrames?.frame ?? (kitFrame ? PREWAR_JOINERY.frameM : 0.07);
@@ -974,10 +976,14 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     // critique 5; Van Mierisstraat 24-30, Lennepkade 19-43): a shallow segmental ring as wide as the opening, 3 cm past
     // each jamb, rise RELIEVING_ARCH.rise x its span, drawn smooth (the 0.25-rise ring 6 cm out read as a stepped hat).
     // `archRing.shape: round`: a semicircle, rise half the span, 6 cm out as before.
-    const roundRing = headRing?.shape === 'round', outM = roundRing ? 0.06 : RELIEVING_ARCH.outM;
-    const relievingRise = (span: number) => roundRing ? Math.floor(span / 2 * 1000) / 1000 : round(span * RELIEVING_ARCH.rise);
+    // A filled tympanum (dark/band) keeps the old taller ring, 6 cm out, rise 0.25 x span: nassau-145-152 160273's arched
+    // top storey read flat under the shallow ring (Round A blocking check); the archTone settle drops a tympanum that
+    // reads as the wall, so the shallow ring is what a plain relieving arch draws.
+    const roundRing = headRing?.shape === 'round', tallRing = !roundRing && !!front.windowHead?.tympanum;
+    const outM = roundRing || tallRing ? 0.06 : RELIEVING_ARCH.outM;
+    const relievingRise = (span: number) => roundRing ? Math.floor(span / 2 * 1000) / 1000 : round(span * (tallRing ? 0.25 : RELIEVING_ARCH.rise));
     const relieving = (o: CanalhouseOpening) => { const span = o.widthM + 2 * outM, rise = relievingRise(span); return {left: o.leftM - outM, top: o.bottomM + o.heightM + (headRing?.springGap ?? 0.04) + rise, w: span, rise}; };
-    const ringSegments = front.windowHead?.kind === 'relieving' && !roundRing ? RELIEVING_ARCH.segments : undefined;
+    const ringSegments = front.windowHead?.kind === 'relieving' && !roundRing && !tallRing ? RELIEVING_ARCH.segments : undefined;
     const archOf = (o: CanalhouseOpening) => front.windowHead?.kind === 'relieving' ? relieving(o) : {left: o.leftM, top: o.bottomM + o.heightM, w: o.widthM, rise: o.headRiseM!};
     const ringedOpenings = () => elevation.openings.value.filter(o => !o.id.includes('shop') && (front.windowHead?.kind === 'relieving' ? o.kind === 'window' && onHeadStorey(o.id) : o.head === 'segmental' && !!o.headRiseM && !(front.doorArch && o.id === 'door')));
     // `style: springers` draws no ring (the springer blocks are dressings, below). A `doorArch` portiek is laid in the wall brick: no ring.
@@ -1503,6 +1509,16 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     }), ...innerLisenes(front, layout, width, bodyEaves, parapetM, canopy, flipX, warnings)] : undefined;
     // Stone facings of `towers` (finish stone), after every other band of the front.
     if (towerFacings.length) elevation.bands = seen([...(elevation.bands?.value ?? []), ...towerFacings]);
+    // Round A 7 (Fable critique: "no shadow under the cornice"): the wall in the cornice's shadow, a band as tall as the
+    // cornice's projection at CORNICE_SHADOW_BAND.shadow of the wall colour, 5 cm proud (any 3-4.5 cm facing or stripe
+    // under it lies inside it), cut around the openings like every band. It stops over any opening, dressing or ornament
+    // or band (a course) that reaches into it (a stone course 1.5 cm behind it was a coplanar overlap, helmers-79-97).
+    if (elevation.cornice && elevation.bands && elevation.cornice.value.depthM >= CORNICE_SHADOW_BAND.minDepthM) {
+      const c = elevation.cornice.value, want = round(clamp(c.depthM * CORNICE_SHADOW_BAND.share, CORNICE_SHADOW_BAND.minM, CORNICE_SHADOW_BAND.maxM));
+      const tops = [...elevation.openings.value.map(o => o.bottomM + o.heightM), ...(elevation.dressings?.value ?? []).map(d => 'heightM' in d && 'bottomM' in d ? d.bottomM + d.heightM : -Infinity), ...(elevation.ornaments?.value ?? []).map(o => Math.max(...o.profile.map(p => p[1]))), ...elevation.bands.value.filter(b => b.heightM < 1.5).map(b => b.bottomM + b.heightM)];
+      const bottom = Math.max(c.bottomM - want, ...tops.filter(t => t > c.bottomM - want - 1e-9 && t < c.bottomM + 1e-9).map(t => t + 0.01)), h = round(c.bottomM - bottom);
+      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+    }
     reports.push({id: front.id, widthM: round(width), eavesM: round(eaves), crownTopM: round(groupCrowns ? Math.max(...groupCrowns.map(g => g.top)) : crownTop), storeyHeightsM: layout.storeyHeights, mirrored, edge: [edgeIndex, endIndex], frontageDeviationM: round(deviation), frontageOutsetM: round(maxOut, 4), polygonIndex, ...(fasciaRect ? {fascia: fasciaRect} : {}), ...(signBand ? {signBand} : {}),
       ...(mansard ? {mansard} : {}), ...(towerSpan ? {towers: Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap,
         ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})}))} : {}),

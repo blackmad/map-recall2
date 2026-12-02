@@ -109,3 +109,9 @@ test('8 coplanar (reij-8-24): a brick stripe whose foot lies under the plinth to
   assert.deepEqual(after.slice(1), before.slice(1), 'the stripes over the plinth are unchanged');
   assert.equal(brickStripeBlocks([{rise: [0.27, 2.95], pitch: 0.3, stripe: 0.06}], 6, id, undefined, 0.3)[0].bottomM, 0.57, 'a sliver under 4 cm is dropped');
 });
+
+test('7 cornice shadow band: a shaded wall band under a projecting cornice, stopped over an opening that reaches into it', async () => {
+  const {CORNICE_SHADOW_BAND} = await import('../../buildingRecipe/fit.ts');
+  assert.deepEqual({...CORNICE_SHADOW_BAND}, {minDepthM: 0.15, share: 1, minM: 0.15, maxM: 0.35, depthM: 0.05, shadow: 0.6});
+  assert.ok(CORNICE_SHADOW_BAND.depthM > 0.045, 'proud of a 4.5 cm brick stripe, so the stripe face lies inside it');
+});

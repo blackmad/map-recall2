@@ -106,7 +106,9 @@ export interface CanalhouseDormer {
   fasciaColour?:string;fasciaHeightM?:number;
   id: string; leftM: number; widthM: number; bottomM: number; heightM: number; depthM: number; roofRiseM: number; frontOverhangM?: number; trimWidthM?: number; verticalBars?: number[]; horizontalBars?: number[] }
 /** `accent` is a second masonry colour (banding, relieving arches); `shop` is the shopfront joinery/fascia paint. */
-export interface CanalhouseFacadeBlock { id: string; leftM: number; bottomM: number; widthM: number; heightM: number; depthM: number; surface?: 'wall' | 'trim' | 'stone' | 'accent' | 'shop' }
+export interface CanalhouseFacadeBlock { id: string; leftM: number; bottomM: number; widthM: number; heightM: number; depthM: number; surface?: 'wall' | 'trim' | 'stone' | 'accent' | 'shop';
+  /** Baked shadow (Round A 7): the block drawn at this fraction (0.3..0.95) of its surface colour, e.g. the wall in a cornice's shadow. Absent = byte-identical. */
+  shadow?: number }
 export interface CanalhouseBalcony {
  id:string;openingId:string;heightM:number;depthM:number;barWidthM:number;posts:number;
  /** Explicit source-observed guard in front of this opening; checks still require exposed panes. */
@@ -1015,7 +1017,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
               {x:l,y:p.y,w:r-l,h:bottom-p.y},{x:l,y:top,w:r-l,h:p.y+p.h-top}].filter(v=>v.w>EPS&&v.h>EPS);
           });
         }
-        for(const [i,p]of pieces.entries())box(p.x,p.y,p.w,p.h,d.depthM,d.depthM/2+.015,d.surface??'trim',`facadeDetail/${component}/${d.id}/piece-${i}`);
+        if(d.shadow!==undefined&&!(d.shadow>=.3&&d.shadow<=.95))throw new Error('Unsupported facade detail shadow');
+        for(const [i,p]of pieces.entries()){const m=box(p.x,p.y,p.w,p.h,d.depthM,d.depthM/2+.015,d.surface??'trim',`facadeDetail/${component}/${d.id}/piece-${i}`);if(d.shadow!==undefined)m.material=shadedMaterial(m.material as T.MeshStandardMaterial,d.shadow);}
         // Rectangular subtraction leaves the upper corners of a shaped head
         // empty. Restore only the masonry outside its exact sampled outer arch,
         // clipped to this detail and cut around every other opening.
