@@ -296,7 +296,17 @@ interface Layout { openings: CanalhouseOpening[]; glazedBays: CanalhouseGlazedBa
 const SHOP = {pierM: 0.3, glassBottomM: 0.55, fasciaM: 0.62, fasciaGapM: 0.08};
 
 /** Regular bay grid fitted to width/height. `heightTop` is where full storeys end. */
-function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
+/**
+ * Round A (2026-12-02, Fable critique 1, "frame weight"): pre-1940 window frames in the strips read 0.1-0.12 m wide (a
+ * painted kozijn round a sash), against the kit's 0.07 m. A front built before `beforeYear` (3DBAG oorspronkelijkbouwjaar)
+ * that states no `windowFrames.frame` draws its storey windows with `frameM` frames, and their mullions and rails at
+ * `barM` (the sash's own meeting rail and stiles) instead of the frame width; kinds that state their bar widths keep them.
+ * A stated frame, a later or unknown year: unchanged.
+ */
+export const PREWAR_JOINERY = {beforeYear: 1940, frameM: 0.115, barM: 0.06} as const;
+export const isPreWar = (builtYear: number | null | undefined) => typeof builtYear === 'number' && builtYear > 0 && builtYear < PREWAR_JOINERY.beforeYear;
+function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean} = {preWar: false}): Layout {
+  const kitFrame = era.preWar && f.windowFrames?.frame === undefined, frameM = f.windowFrames?.frame ?? (kitFrame ? PREWAR_JOINERY.frameM : 0.07);
   // A souterrain (half-sunk storey under a bel-etage) is a full storey, not a 0.7-1.2 m plinth: one more storey unit.
   const souterrain = f.souterrain === true && f.basement !== 'none';
   let basement = f.basement !== 'none' && !souterrain ? clamp(heightTop * 0.07, 0.7, 1.2) : 0;
@@ -313,7 +323,8 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
   const bays = Array.isArray(f.bays) ? f.bays : Array(n).fill(f.bays);
   const bars = WINDOW_BARS[f.windows], segmental = f.windows === 'arched' ? {head: 'segmental' as const, headRiseM: 0.18, headSegments: 4} : {};
   // Per-storey pane layout (`storeyWindows`), else the front's.
-  const barsFor = (s: number, axis?: number | null) => {
+  const barsFor = (s: number, axis?: number | null) => { const b = barsOf(s, axis); return kitFrame && (b.verticalBars?.length || b.horizontalBars?.length) && b.mullionWidthM === undefined ? {...b, mullionWidthM: PREWAR_JOINERY.barM} : b; };
+  const barsOf = (s: number, axis?: number | null) => {
     // `axisWindows`: a per-axis kind on the window storeys wins over the storey's and the front's.
     const ak = s > 0 && axis !== undefined && axis !== null ? f.axisWindows?.[String(axis)] : undefined;
     if (ak) return lightPiers(ak, WINDOW_BARS[ak], f.windowFrames?.frame);
@@ -496,7 +507,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       if (balcony) {
         balconies.push({storey: s, bay: b});
         const balW = Math.min(winW * 1.15, winW + 0.3 * Math.max(0, pitch - winW));
-        openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - balW / 2, bottomM: y + 0.04, widthM: balW, heightM: Math.min(h - 0.2, winH + sill - 0.04), trimWidthM: f.windowFrames?.frame ?? 0.07, ...barsFor(s, plan.axis(b)), ...segmental, frameSurface: 'trim', barSurface: 'trim'});
+        openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - balW / 2, bottomM: y + 0.04, widthM: balW, heightM: Math.min(h - 0.2, winH + sill - 0.04), trimWidthM: frameM, ...barsFor(s, plan.axis(b)), ...segmental, frameSurface: 'trim', barSurface: 'trim'});
         continue;
       }
       if (ladder) {
@@ -512,7 +523,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       if (s === 0 && f.wideGround && b >= f.wideGround.from && b <= f.wideGround.to) {
         if (b === f.wideGround.from) {
           const lights = f.wideGround.to - f.wideGround.from + 1, left = centre - winW / 2, right = plan.centre(f.wideGround.to) + plan.w(f.wideGround.to) / 2;
-          openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: round(left), bottomM: y + Math.min(sill, h - 0.12 - winH), widthM: round(right - left), heightM: winH, trimWidthM: 0.07, ...barsFor(s, plan.axis(b)), verticalBars: Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), frameSurface: 'trim', barSurface: 'trim'});
+          openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: round(left), bottomM: y + Math.min(sill, h - 0.12 - winH), widthM: round(right - left), heightM: winH, trimWidthM: 0.07, ...barsOf(s, plan.axis(b)), verticalBars: Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), frameSurface: 'trim', barSurface: 'trim'});
         }
         continue;
       }
@@ -520,7 +531,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       const head = axisHead ? axisHead(winW) : s > 0 || f.archedStoreys?.includes(s) || headStorey(s) ? headFor(s, winW) : {};
       // A round head needs height for its arch above the sash rail.
       const h2 = 'headRiseM' in head && head.headRiseM! > 0.3 ? Math.min(h - 0.25, Math.max(winH, head.headRiseM! / 0.42)) : winH;
-      openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - winW / 2, bottomM: y + Math.min(sill, h - 0.12 - h2), widthM: winW, heightM: h2, trimWidthM: f.windowFrames?.frame ?? 0.07, ...barsFor(s, plan.axis(b)), ...head, frameSurface: 'trim', barSurface: 'trim'});
+      openings.push({id: `s${s}-b${b}`, kind: 'window', leftM: centre - winW / 2, bottomM: y + Math.min(sill, h - 0.12 - h2), widthM: winW, heightM: h2, trimWidthM: frameM, ...barsFor(s, plan.axis(b)), ...head, frameSurface: 'trim', barSurface: 'trim'});
     }
     if (school) {
       const mine = openings.filter(o => new RegExp(`^s${s}-b\\d+[ab]?$`).test(o.id));
@@ -907,7 +918,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const corniceH = front.entablature && front.cornice !== 'none' ? front.entablature.rise : {none: 0, simple: 0.35, bracketed: 0.55, heavy: 0.8, frieze: 1.6}[front.cornice];
     // A tall plain parapet (`parapet`, De Baarsjes): the full storeys end `courses` brick courses under the eaves.
     const parapetM = front.parapet && !gabled ? round(front.parapet.courses * COURSE_M) : null;
-    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15));
+    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear)});
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;
     if (rosetteCut) { layout.openings = rosetteCut.openings; warnings.push(...rosetteCut.missing.map(m => `${front.id}: rosette ${m}`)); }

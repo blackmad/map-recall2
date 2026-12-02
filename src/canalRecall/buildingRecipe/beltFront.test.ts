@@ -59,9 +59,9 @@ test('616A: the street door in the base on the left bay, no stoop door; white fr
   const eared = el.dressings!.value.filter(d => d.id.startsWith('eared-head-')).map(d => d.id.replace('eared-head-', ''));
   assert.deepEqual([...new Set(eared.map(id => id.split('-')[0]))].sort(), ['s2', 's3']);
   assert.deepEqual(earedStoreys(f.windowFrames!, 4), [2, 3]);
-  // Without the belt fields the same front fits with the stoop-less default frames and no eared dressing.
+  // Without the belt fields the same front fits with the stoop-less default frames (Round A: 0.115 m before 1940) and no eared dressing.
   const plain = fit(without(i, ['windowFrames', 'basementDoor']), R1).recipe.elevations[0];
-  assert.ok(plain.openings!.value.filter(o => /^s\d+-b\d+$/.test(o.id)).every(o => o.trimWidthM === 0.07));
+  assert.ok(plain.openings!.value.filter(o => /^s\d+-b\d+$/.test(o.id)).every(o => o.trimWidthM === 0.115));
   assert.ok(!(plain.dressings?.value ?? []).some(d => d.id.startsWith('eared-')));
 });
 

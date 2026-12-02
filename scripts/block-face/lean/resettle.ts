@@ -1,6 +1,6 @@
 /**
  * Round A: settle and render only (no author, no model calls). Loads a face's staged intent and the facade-compare of
- * its render, runs the code settles that read the strip (glass, arch ring tone, ground run, crown halves), writes the
+ * its render, runs the code settles that read the strip (glass, frame colour, arch ring tone, ground run, crown halves), writes the
  * settled intent to <out>/intent.json; render it with preview-intent.ts.
  *
  *   node --import tsx scripts/block-face/lean/resettle.ts --face=<id> --from=<dir with intent.json + review/> --out=<dir>
@@ -15,11 +15,14 @@ import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRu
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {designOfIntent, frontReadings, readRaw} from './windowSize.ts';
 import {glassReads} from './glassRead.ts';
+import {frameReads} from './frameRead.ts';
+import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
 
 export const RESETTLE_HOOKS: ((c: {face: string; raw: Awaited<ReturnType<typeof readRaw>>; strip: any; fc: any[]; intent: BlockFaceIntent; fd: ReturnType<typeof designsFromIntent>; windows: ReturnType<typeof frontReadings>}) => string[])[] = [
   c => settleGlassTones(c.fd, glassReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
+  c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
   c => { const g = groundReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc}); return settleGroundRuns(c.fd, g.plots, g.reads).map(x => x.receipt); },
   c => settleCrownHalves(c.fd).map(x => x.receipt),
