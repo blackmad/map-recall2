@@ -80,3 +80,20 @@ test('6 doors: door-leaf panels carry a shadow ring; a pre-1940 front stands its
   assert.ok(door.panels!.length >= 2);
   for (const p of door.panels!) assert.equal(p.shadow, DOOR_LEAF.panelShadow);
 });
+
+test('8 crown halves read the strip: a notch over the party wall is two gables (hasebroek-90-98, mieris-14-22, mieris-24-30); a half crown keeps its gable light under the outline', async () => {
+  const {settleCrownHalves} = await import('./crownHalves.ts');
+  const mk = () => ({designs: [
+    {id: 'a', design: {fronts: [{gable: 'neck', crownAt: {from: 0.62, to: 1}, crownRise: 1.05}]}},
+    {id: 'b', design: {fronts: [{gable: 'neck', crownAt: {from: 0, to: 0.38}, crownRise: 1.1}]}},
+  ], plots: [{pandId: 'p1', design: 'a'}, {pandId: 'p2', design: 'b'}]}) as any;
+  const two = mk(), out = settleCrownHalves(two, () => ({party: 16.8, a: 17.9, b: 17.8}));
+  assert.equal(out[0].drawn, false);
+  assert.equal(out[0].two, true);
+  assert.equal(two.designs[0].design.fronts[0].crownHalf, undefined, 'two gables stay whole');
+  const one = mk();
+  assert.equal(settleCrownHalves(one, () => ({party: 18.2, a: 17.4, b: 17.5}))[0].drawn, true, 'the apex over the party wall: one gable');
+  assert.equal(one.designs[1].design.fronts[0].crownHalf, 'right');
+  const un = mk();
+  assert.equal(settleCrownHalves(un, () => null)[0].drawn, true, 'no strip read: as round 20b');
+});

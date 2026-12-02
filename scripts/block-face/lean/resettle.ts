@@ -12,6 +12,7 @@ import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/block
 import {settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
 import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {crownTopReader} from './crownTops.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {settleCorniceShadows} from '../../../src/canalRecall/blockFace/lean/white.ts';
 import {settleSeriesTints} from '../../../src/canalRecall/blockFace/lean/seriesTint.ts';
@@ -27,7 +28,7 @@ export const RESETTLE_HOOKS: ((c: {face: string; raw: Awaited<ReturnType<typeof 
   c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
   c => { const g = groundReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc}); return settleGroundRuns(c.fd, g.plots, g.reads).map(x => x.receipt); },
-  c => settleCrownHalves(c.fd).map(x => x.receipt),
+  c => settleCrownHalves(c.fd, crownTopReader(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre})).map(x => x.receipt),
   c => settleCorniceShadows(c.fd as any),
   c => settleSeriesTints(c.fd),
 ];

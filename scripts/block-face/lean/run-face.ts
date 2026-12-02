@@ -63,6 +63,7 @@ import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameR
 import {settleSeriesTints} from '../../../src/canalRecall/blockFace/lean/seriesTint.ts';
 import {settleCorniceShadows} from '../../../src/canalRecall/blockFace/lean/white.ts';
 import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {crownTopReader} from './crownTops.ts';
 import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
 import {doorRead} from './door-read.ts';
 import {settleDoorLeaves} from '../../../src/canalRecall/blockFace/lean/doorRead.ts';
@@ -347,13 +348,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // Round 20 (groundRun.ts, David on hals-5-19): neighbouring ground fronts that read one finish on the strip keep one
       // ground storey top (the strip's band line) and one ground colour.
-      const gr = groundReads(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
+      const stripRaw = await readRaw(ff.strip.image);
+      const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
       const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads);
       if (groundRuns.length) state.stages.groundRun = groundRuns;
       // Round 20 (crownHalves.ts, David on mieris-32-50): two gables standing on one party wall are one gable over it.
-      const halves = settleCrownHalves(fd);
+      const halves = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
       if (halves.length) state.stages.crownHalves = halves;
-      for (const x of halves.filter(y => !y.drawn)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
+      for (const x of halves.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -539,6 +541,20 @@ export async function runFace(face: string, o: RunOptions = {}) {
       console.log(`${face}: window size settled on the revised front splits (${moved.map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
       try { rounds.push(await selfCheck(ff, intent, designOf, 'pw', rowEaves, splits)); }
       catch (e) { revise.push({pass: 'pw', compileError: `after the window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); intent = expandToIntent(fd); }
+    }
+  }
+  // Round A 8 (round 20b leftover): a revise patch can draw two gables on a party wall again (a crown variant, crownAt);
+  // the crown halves settle again on the revised designs, with one recompile.
+  if (revise.length) {
+    const unhalved = JSON.stringify(fd.designs), unplaced = JSON.stringify(fd.plots);
+    const again = settleCrownHalves(fd, crownTopReader(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre}));
+    if (again.length) state.stages.crownHalves = [...(state.stages.crownHalves ?? []), ...again.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
+    for (const x of again.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
+    if (again.some(x => x.drawn)) {
+      intent = expandToIntent(fd);
+      console.log(`${face}: crown halves settled after the revise (${again.filter(x => x.drawn).map(x => x.pands.map(p => p.slice(-6)).join('|')).join(', ')}); recompiling`);
+      try { rounds.push(await selfCheck(ff, intent, designOf, 'ph', rowEaves, splits)); }
+      catch (e) { revise.push({pass: 'ph', compileError: `after the crown halves: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unhalved); fd.plots = JSON.parse(unplaced); intent = expandToIntent(fd); }
     }
   }
   if (revise.length) state.stages.revise = revise;
