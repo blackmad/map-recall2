@@ -9,7 +9,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {lngLatToRd} from '../../src/canalRecall/facade/rdNew.ts';
 import {exposedWalls, type Wall} from './select.ts';
-import {clearStandoff, pickLandmarkPand, rankFrontWalls, seesWall, sightBlocked, type PandCandidate, type PanoRecord, type Ring} from './landmark-front.ts';
+import {applyFrontOverride, clearStandoff, pickLandmarkPand, rankFrontWalls, seesWall, sightBlocked, type PandCandidate, type PanoRecord, type Ring} from './landmark-front.ts';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/landmark-front');
 type Fixture = {id: string; centre: {x: number; y: number}; ring?: {x: number; y: number}[]; bagYear?: number; namedPand?: string; pands: {id: string; year: number; ring: number[][]}[]; panos: {timestamp: string; geometry: {coordinates: number[]}}[]};
@@ -92,4 +92,18 @@ test('geometry: a house between camera and wall blocks the view; clear standoff 
   assert.ok(Math.abs(clearStandoff(w, [house]) - 7.7) < 0.05);
   assert.ok(!seesWall({x: 5, y: 30}, w, [house]));
   assert.ok(seesWall({x: 5, y: 6}, w, [house]));
+});
+
+test('named overrides: Nassaukerk street front and De Hallen tram-hall gables, with a reason', () => {
+  for (const [id, bearing, wrong] of [['nassaukerk', 314.4, 134.6], ['de-hallen', 336.9, 337.6]] as const) {
+    const {ranked} = front(id);
+    assert.ok(angle(ranked[0].bearing, wrong) < 2, `${id}: the ranking alone still picks the ${wrong} deg wall`);
+    const {ranked: fixed, override} = applyFrontOverride(id, ranked);
+    assert.ok(override && override.reason.length > 20, `${id}: override applied`);
+    assert.ok(angle(fixed[0].bearing, bearing) < 2 && fixed[0].visible.length > 0, `${id}: got ${fixed[0].bearing}`);
+    assert.ok(Math.hypot(fixed[0].wall.mid.x - override.mid.x, fixed[0].wall.mid.y - override.mid.y) <= 3);
+    assert.equal(fixed.length, ranked.length);
+  }
+  const {ranked} = front('zuiderkerk');
+  assert.equal(applyFrontOverride('zuiderkerk', ranked).ranked, ranked, 'no override: ranking unchanged');
 });
