@@ -1,6 +1,6 @@
 {
  "face": "mieris-14-22",
- "startedAt": "2026-12-02T01:03:30.851Z",
+ "startedAt": "2026-12-02T01:49:50.316Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -125,7 +125,7 @@
      "n": 1,
      "eaves": [
       16.75,
-      14.1
+      14.3
      ],
      "wall": [
       "#897759",
@@ -138,7 +138,7 @@
      "n": 2,
      "eaves": [
       15.25,
-      14.1
+      14.3
      ],
      "wall": [
       "#877555",
@@ -151,7 +151,7 @@
      "n": 3,
      "eaves": [
       15.25,
-      14.1
+      14.3
      ],
      "wall": [
       "#e2c29a",
@@ -164,7 +164,7 @@
      "n": 4,
      "eaves": [
       15.03,
-      14.1
+      14.3
      ],
      "wall": [
       "#977f61",
@@ -188,18 +188,18 @@
     }
    ],
    "notes": [
-    "1: Stucco cornice at ~14.0-14.1 over left part; right part rises as a flat-topped parapet block to ~16.6 over part of the width. Cornice read is main front.",
-    "2: Stucco cornice at ~14.1 on right; left has a flat-topped parapet block to ~16.6 over part of the width. Ornate iron balconies on the windows.",
-    "3: Stucco cornice at ~14.1 on left; right block rises to a small pointed neck gable crown at ~17.7, over part of the width.",
-    "4: Stucco cornice at ~14.1 on right; left block with small crowned gable to ~17.7 over part of the width.",
-    "5: Stucco cornice at ~14.0-14.2 on left, partly hidden by tree; right block flat-topped to ~16.6. Tree branches obscure."
+    "1: stucco cornice on left part; right part has a raised flat-topped attic block (to 16.7) over part of the width",
+    "2: stucco cornice; raised flat-topped attic block on left part only",
+    "3: stucco cornice; small neck gable with scrolls over right part",
+    "4: stucco cornice; small neck gable with scrolls over left part",
+    "5: stucco cornice partly hidden by branches; raised flat-topped attic block on right part"
    ]
   },
   "corniceBands": [
-   "#958b70",
-   "#baa583",
-   "#a19477",
-   "#9e8f74",
+   "#989577",
+   "#bdb086",
+   "#9c9875",
+   "#948d70",
    "#877b5f"
   ],
   "partition": {
@@ -234,12 +234,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 19010,
+     "cacheCreation": 19092,
      "cacheRead": 2028,
-     "output": 4772,
-     "total": 25812
+     "output": 6052,
+     "total": 27174
     },
-    "ms": 44493,
+    "ms": 58010,
     "repair": false
    },
    {
@@ -247,137 +247,18 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 15335,
+     "cacheCreation": 15441,
      "cacheRead": 2028,
-     "output": 2248,
-     "total": 19613
+     "output": 2928,
+     "total": 20399
     },
-    "ms": 16273,
-    "repair": true
-   },
-   {
-    "ok": true,
-    "cached": false,
-    "usage": {
-     "input": 2,
-     "cacheCreation": 15778,
-     "cacheRead": 2028,
-     "output": 2585,
-     "total": 20393
-    },
-    "ms": 19214,
+    "ms": 22381,
     "repair": true
    }
   ],
   "reconcile": {
-   "mismatches": [
-    {
-     "design": "d1",
-     "n": 1,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "fix": "plot 1 reads gable none; give its crown (crowns.blockRight) gable cornice (no gable; dormers stay) (a crown variant of its own when its neighbours differ)"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "fix": "plot 2 reads gable none; give its crown (crowns.blockLeft) gable cornice (no gable; dormers stay) (a crown variant of its own when its neighbours differ)"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "ground",
-     "read": "shop-window",
-     "drawn": "house door",
-     "fix": "plot 2's ground shows display glazing (BAG residential): groundFront kind pui (a residential ground never takes a shopfront) in a ground variant"
-    },
-    {
-     "design": "d1",
-     "n": 3,
-     "field": "gable",
-     "read": "neck",
-     "drawn": "step",
-     "fix": "plot 3 reads gable neck; give its crown (crowns.stepRight) gable neck (a crown variant of its own when its neighbours differ)"
-    },
-    {
-     "design": "d1",
-     "n": 4,
-     "field": "gable",
-     "read": "neck",
-     "drawn": "step",
-     "fix": "plot 4 reads gable neck; give its crown (crowns.stepLeft) gable neck (a crown variant of its own when its neighbours differ)"
-    },
-    {
-     "design": "d1",
-     "n": 5,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "fix": "plot 5 reads gable none; give its crown (crowns.blockRight) gable cornice (no gable; dormers stay) (a crown variant of its own when its neighbours differ)"
-    }
-   ],
-   "receipts": [
-    {
-     "design": "d1",
-     "n": 1,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "ground",
-     "read": "shop-window",
-     "drawn": "house door",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 3,
-     "field": "gable",
-     "read": "neck",
-     "drawn": "step",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 4,
-     "field": "gable",
-     "read": "neck",
-     "drawn": "step",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 5,
-     "field": "gable",
-     "read": "none",
-     "drawn": "neck",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 1,
-     "field": "roof",
-     "read": "dormers stand 2 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 2.67 m (median roof max - eaves): roof.rise 0.79 (2.69 m) and dormerFloor",
-     "drawn": "roof.rise 0.54 (1.85 m)",
-     "how": "code"
-    }
-   ]
+   "mismatches": [],
+   "receipts": []
   },
   "author": [
    {
@@ -392,31 +273,22 @@
     "firstErrors": [
      "Invalid block face mieris-14-22-d1:",
      "Invalid intent mieris-109324:",
-     "front front0.balconies: stone-console already projects; drop projecting",
-     "front front0.crownShoulderRise: a neck/bell flank height share in [0.2, 0.95] (gable neck, 0.1)",
-     "front front0.crownNeckWidth: a neck/bell neck share in [0.2, 0.8] (gable neck, 0.95)"
+     "front front0.dormerAt: one span per dormer (dormers 0)"
     ],
     "errors": [],
     "settled": [
      {
-      "component": "balconies.projecting",
-      "what": "the platform balcony already projects: projecting dropped (stone-console already projects; drop projecting)"
+      "component": "roofFront",
+      "what": "read but refused by the kit, not drawn: a mansard rises behind a cornice/flat front (gable neck)"
+     },
+     {
+      "component": "dormerSize",
+      "what": "read but refused by the kit, not drawn: not on a mansard (its dormers stand on the roof face)"
      }
     ]
    }
   ],
-  "windows": [
-   {
-    "design": "d1",
-    "front": 0,
-    "where": "type body",
-    "changes": {
-     "windowShare": 0.51
-    },
-    "receipt": "lean window size (strip openings, windowSize.ts): windowShare 0.51 (each plot's windows of 1.1 m over its front): strip window 1.1 m vs drawn 0.92 m (median over 1 plot(s): 132153); storey 1: strip window 0.58 of the storey (head 0.77) vs drawn 0.56 (1 plot(s): 109324); kept; storey 2: strip window 0.67 of the storey (head 0.84) vs drawn 0.59 (2 plot(s): 109324, 132153); kept; storey 3: strip window 0.55 of the storey (head 0.73) vs drawn 0.56 (1 plot(s): 136626); kept",
-    "unsettled": []
-   }
-  ],
+  "windows": [],
   "skyOverCornice": [
    1,
    2,
@@ -427,122 +299,116 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 21138,
-    "note": "The fixes: raised brick blocks on plots 1, 2 and 5 (plot 1's slate dormer removed), plot 2's ground back to a wooden house door, one balcony fewer on plots 1 and 4, and plot 2's iron window canopies. Two patches are guesses: the block height of 0.8 storeys is my estimate from the photo, not measured, and I set plot 2's groundUse to \"residential\" even though the description already lists it that way.",
+    "tokens": 21075,
+    "note": "Pass 2 makes 11 changes: a lower roof so the dormers stand against the sky, the two neck gables on plots 3 and 4 raised to about one storey, and a second balcony instead of a bay window on storey 1 of plots 2, 3 and 5. Plots 1 and 4 keep their bay windows and the iron window canopies on plot 2 are not drawn, both left unchanged because I couldn't be sure of them.",
     "applied": [
      {
       "op": "set",
-      "plot": 2,
-      "design": null,
-      "front": null,
-      "scope": "front",
-      "field": "groundUse",
-      "valueJson": "\"residential\"",
-      "why": "Plot 2's ground storey in the photo is a brown panelled wooden door with a lit transom in bay 0, then two ordinary sash windows. It is not the white glazed shopfront the render draws."
+      "plot": null,
+      "design": "d1",
+      "scope": "roof",
+      "field": "rise",
+      "valueJson": "0.3",
+      "why": "The photo shows sky right above the cornice and only a thin grey slate strip between the white dormers. The render draws a tall slate face."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
-      "front": null,
-      "scope": "front",
-      "field": "grounds.puiLeft.groundFront",
+      "scope": "roof",
+      "field": "pitchDeg",
+      "valueJson": "30",
+      "why": "The roof is low and mostly out of sight. The dormers stand proud against the sky in the photo."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "scope": "roof",
+      "field": "dormerFloor",
       "valueJson": "null",
-      "why": "Only plot 2 uses this ground variant. Its photo shows a plain brick ground with a wooden house door on the left and two windows, not a white glazed front, so the groundFront is removed and the door stays on bay 0."
+      "why": "The roof is low, so the dormers should stand on it against the sky, as in the photo."
      },
      {
       "op": "set",
-      "plot": 1,
-      "design": null,
-      "front": 0,
+      "plot": null,
+      "design": "d1",
       "scope": "front",
-      "field": "balconies.storeys",
-      "valueJson": "[2]",
-      "why": "Plot 1 in the photo has an iron balcony only on the second floor of the middle axis. The first-floor middle window is a plain wide window with no balcony."
+      "field": "crowns.main.crownRise",
+      "valueJson": "1.05",
+      "why": "On plot 4 the twin gable rises about one storey above the cornice. The render's gable is lower."
      },
      {
       "op": "set",
-      "plot": 4,
+      "plot": null,
+      "design": "d1",
+      "scope": "front",
+      "field": "crowns.gableR.crownRise",
+      "valueJson": "1.05",
+      "why": "On plot 3 the gable top stands about one storey above the cornice. The render's gable is lower."
+     },
+     {
+      "op": "set",
+      "plot": 2,
       "design": null,
-      "front": 0,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "Plot 2's photo shows a balcony on the middle axis of storey 1, not a projecting bay window."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": null,
       "scope": "front",
       "field": "balconies.storeys",
-      "valueJson": "[2]",
-      "why": "Plot 4 in the photo has a balcony only on the second floor. The first-floor middle axis is a wide window with stained-glass upper lights and no balcony."
+      "valueJson": "[1,2]",
+      "why": "Plot 2 has stone-console balconies with iron rails on the middle axis of both storeys 1 and 2."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "Plot 3's photo shows a balcony on the middle axis of storey 1, not a bay window."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 3 has iron-railed console balconies on the middle axis of storeys 1 and 2."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "Plot 5's photo shows a balcony on the middle axis of storey 1, not a bay window."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 5 has iron-railed console balconies stacked on the middle axis of storeys 1 and 2."
      }
     ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "design": null,
-       "front": 0,
-       "scope": "front",
-       "field": "tower",
-       "valueJson": "{\"bays\":{\"from\":2,\"to\":2},\"rise\":0.8}",
-       "why": "In the photo, plot 1 has a plumb brick block with an attic window rising above the cornice over its right axis. The render draws only a slate mansard with one dormer on the left."
-      },
-      "why": "Invalid block face mieris-14-22: |  - Invalid intent mieris-109324: |  - front front0.tower.cap: undefined not in pyramid|flat|stepped|merlons"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "design": null,
-       "front": 0,
-       "scope": "front",
-       "field": "dormers",
-       "valueJson": "0",
-       "why": "Plot 1 has no slate dormer on its left part in the photo, only a low flat roof edge. The raised block on the right carries the attic window."
-      },
-      "why": "Invalid block face mieris-14-22: |  - Invalid intent mieris-109324: |  - front front0.dormerStyle: needs dormers >= 1"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 2,
-       "design": null,
-       "front": 0,
-       "scope": "front",
-       "field": "tower",
-       "valueJson": "{\"bays\":{\"from\":0,\"to\":0},\"rise\":0.8}",
-       "why": "The raised brick block above the cornice carries on over plot 2's left axis, with a window in it. This continues plot 1's block across the party wall."
-      },
-      "why": "Invalid block face mieris-14-22: |  - Invalid intent mieris-142608: |  - front front0.tower.cap: undefined not in pyramid|flat|stepped|merlons"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 2,
-       "design": null,
-       "front": 0,
-       "scope": "front",
-       "field": "windowCanopies",
-       "valueJson": "{\"evidence\":\"ornamental wrought-iron canopies over every upper-storey window of plot 2 (first, second and top floor)\"}",
-       "why": "Plot 2's photo shows dark ornamental iron canopies over all its upper windows. The other plots don't have them."
-      },
-      "why": "Invalid block face mieris-14-22: |  - Invalid intent mieris-142608: |  - front front0.windowCanopies.storey: an upper storey index 1..3"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 5,
-       "design": null,
-       "front": 0,
-       "scope": "front",
-       "field": "tower",
-       "valueJson": "{\"bays\":{\"from\":2,\"to\":2},\"rise\":0.8}",
-       "why": "In the photo, plot 5 has a raised brick block with a window above the cornice over its right axis. The render shows only a mansard dormer."
-      },
-      "why": "Invalid block face mieris-14-22: |  - Invalid intent mieris-136626: |  - front front0.tower.cap: undefined not in pyramid|flat|stepped|merlons"
-     }
-    ],
+    "refused": [],
     "guard": {
      "kept": [
       "d1",
-      "own-109324",
-      "own-132153"
+      "own-142608",
+      "own-092773",
+      "own-136626"
      ],
      "worse": []
     }
@@ -554,8 +420,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "092773/triangle-budget, 132153/triangle-budget"
      },
      {
       "id": "opening-rows",
@@ -566,7 +432,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 109324 read 3 vs model 3; 142608 read 3 vs model 3; 092773 read 3 vs model 3; 132153 read 3 vs model 3; 136626 strip 3 vs model 3",
+      "detail": "window columns: 109324 read 3 vs model 3; 142608 read 3 vs model 3; 092773 read 3 vs model 3; 132153 read 3 vs model 3; 136626 read 3 vs model 3",
       "design": "d1"
      },
      {
@@ -578,7 +444,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 2.889 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 2.960 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -613,95 +479,21 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.2 (1 plot(s)), height share strip-drawn 0.02 (4 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.03 (4 storey reading(s))",
       "design": "d1"
+     },
+     {
+      "id": "budget-simplified",
+      "pass": true,
+      "detail": "092773: bracketed / heavy cornice drawn simple; 132153: bracketed / heavy cornice drawn simple; 092773: stone-console balconies drawn without their consoles; 132153: stone-console balconies drawn without their consoles"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "109324 hue -17 deg, too dark (-0.14); 142608 hue -13 deg, too grey (-0.10), too dark (-0.23); 092773 hue -14 deg, too grey (-0.22), too dark (-0.30); 132153 hue -13 deg, too grey (-0.14), too dark (-0.25); 136626 hue -16 deg"
+      "detail": "109324 hue -17 deg, too dark (-0.14); 142608 hue -13 deg, too grey (-0.11), too dark (-0.24); 092773 hue -14 deg, too grey (-0.23), too dark (-0.31); 132153 hue -13 deg, too grey (-0.15), too dark (-0.25); 136626 hue -16 deg"
      }
     ],
-    "triangles": 11990,
-    "instancing": {
-     "groups": [],
-     "savedPercent": 0
-    }
-   },
-   {
-    "dir": "artifacts/lean-faces/mieris-14-22/r0w",
-    "checks": [
-     {
-      "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
-     },
-     {
-      "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (60 % of 5 plots) vs model 3",
-      "design": "d1"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 109324 read 3 vs model 3; 142608 read 3 vs model 3; 092773 read 3 vs model 3; 132153 read 3 vs model 3; 136626 strip 3 vs model 3",
-      "design": "d1"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "colour",
-      "pass": false,
-      "detail": "strip over drawn (linear) median 2.889 (5 plots), bar 0.8-1.25"
-     },
-     {
-      "id": "eaves",
-      "pass": true,
-      "detail": "every plot within 0.6 m of the strip eaves"
-     },
-     {
-      "id": "dormers-on-roof",
-      "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top"
-     },
-     {
-      "id": "plots-drawn",
-      "pass": true,
-      "detail": "every plot drawn (cover >= 60 %)"
-     },
-     {
-      "id": "strip-gaps",
-      "pass": true,
-      "detail": "spans contiguous"
-     },
-     {
-      "id": "render-gaps",
-      "pass": true,
-      "detail": "no undrawn stretch inside the face"
-     },
-     {
-      "id": "parapet-roof",
-      "pass": true,
-      "detail": "no parapet front"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d1: width strip/drawn 1.2 (1 plot(s)), height share strip-drawn 0.02 (4 storey reading(s))",
-      "design": "d1"
-     },
-     {
-      "id": "wall-colour-photo",
-      "pass": true,
-      "detail": "109324 hue -18 deg, too dark (-0.13); 142608 hue -13 deg, too grey (-0.10), too dark (-0.23); 092773 hue -14 deg, too grey (-0.22), too dark (-0.30); 132153 hue -13 deg, too grey (-0.14), too dark (-0.25); 136626 hue -16 deg"
-     }
-    ],
-    "triangles": 11990,
+    "triangles": 13634,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -712,8 +504,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "132153/triangle-budget"
      },
      {
       "id": "opening-rows",
@@ -724,7 +516,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 109324 read 3 vs model 3; 142608 read 3 vs model 3; 092773 read 3 vs model 3; 132153 read 3 vs model 3; 136626 strip 3 vs model 3",
+      "detail": "window columns: 109324 read 3 vs model 3; 142608 read 3 vs model 3; 092773 read 3 vs model 3; 132153 read 3 vs model 3; 136626 read 3 vs model 3",
       "design": "d1"
      },
      {
@@ -746,7 +538,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top"
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (109324, 142608, 092773, 132153, 136626)"
      },
      {
       "id": "plots-drawn",
@@ -771,16 +563,21 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.2 (1 plot(s)), height share strip-drawn 0.02 (4 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.03 (4 storey reading(s))",
       "design": "d1"
+     },
+     {
+      "id": "budget-simplified",
+      "pass": true,
+      "detail": "092773: bracketed / heavy cornice drawn simple; 132153: bracketed / heavy cornice drawn simple; 092773: stone-console balconies drawn without their consoles; 132153: stone-console balconies drawn without their consoles"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "109324 hue -18 deg, too dark (-0.13); 142608 hue -13 deg, too grey (-0.10), too dark (-0.23); 092773 hue -14 deg, too grey (-0.22), too dark (-0.30); 132153 hue -14 deg, too grey (-0.13), too dark (-0.24); 136626 hue -16 deg"
+      "detail": "109324 hue -17 deg, too dark (-0.14); 142608 hue -13 deg, too grey (-0.10), too dark (-0.23); 092773 hue -14 deg, too grey (-0.22), too dark (-0.30); 132153 hue -13 deg, too grey (-0.15), too dark (-0.25); 136626 hue -16 deg"
      }
     ],
-    "triangles": 11524,
+    "triangles": 13334,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -791,11 +588,11 @@
    {
     "id": "opening-rows",
     "design": "d1",
-    "detail": "unread (4/5 plots flagged by exposure: 109324 luma 159 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 13 %): upper window storeys: strip 2 (60 % of 5 plots) vs model 3"
+    "detail": "unread (4/5 plots flagged by exposure: 109324 luma 158 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 12 %): upper window storeys: strip 2 (60 % of 5 plots) vs model 3"
    },
    {
     "id": "colour",
-    "detail": "unread (4 of 5 plots flagged by exposure: 109324 luma 159 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 13 %): strip over drawn (linear) median 2.889 (5 plots), bar 0.8-1.25"
+    "detail": "unread (4 of 5 plots flagged by exposure: 109324 luma 158 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 12 %): strip over drawn (linear) median 2.889 (5 plots), bar 0.8-1.25"
    }
   ]
  },
@@ -804,46 +601,52 @@
    "id": "d1",
    "kind": "shared",
    "plots": [
-    2,
-    3,
-    5
-   ]
-  },
-  {
-   "id": "own-109324",
-   "kind": "own",
-   "plots": [
-    1
-   ]
-  },
-  {
-   "id": "own-132153",
-   "kind": "own",
-   "plots": [
+    1,
     4
+   ]
+  },
+  {
+   "id": "own-142608",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  },
+  {
+   "id": "own-092773",
+   "kind": "own",
+   "plots": [
+    3
+   ]
+  },
+  {
+   "id": "own-136626",
+   "kind": "own",
+   "plots": [
+    5
    ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "bayWindows per plot",
-   "what": "plots 1 and 4: a projecting brick bay window on the centre axis of the first upper storey on consoles, carrying the balcony of the second upper storey (no stone-console balcony on storey 1 there) (plots 1, 2, 3, 4, 5)"
+   "component": "windowCanopies",
+   "what": "decorative wrought-iron hoods over every upper window, storeys 1-3, on plot 2 only (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "windowHoods (iron)",
-   "what": "plot 2: ornamental wrought-iron canopies over the windows of the upper storeys (all three axes on storeys 2-3, outer axes on storey 1) (plots 1, 2, 3, 4, 5)"
+   "component": "crown (gable edge)",
+   "what": "the rakes of the neck gables on plots 3 and 4 are stepped and crenellated, not smooth (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "crown dormer per plot",
-   "what": "mansard dormer positions vary per plot; each house has one white flat dormer (plots 1, 2, 3, 4, 5)"
+   "component": "per-plot body variants",
+   "what": "brick erker on storey 1 centre on plots 1 and 4, where plots 2, 3 and 5 have console balconies; these are set through the crown variants (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "balconies.projecting",
-   "what": "the platform balcony already projects: projecting dropped (stone-console already projects) (plots 1, 2, 3, 4, 5)"
+   "component": "roofFront",
+   "what": "read but refused by the kit, not drawn: a mansard rises behind a cornice/flat front (gable neck) (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "gable neck (stepped top)",
-   "what": "plots 3 and 4: the plumb-sided gable blocks end in a small stepped pointed top; drawn as a neck block with a pediment cap, the steps of the top are not drawn (plots 1, 2, 3, 4, 5)"
+   "component": "dormerSize",
+   "what": "read but refused by the kit, not drawn: not on a mansard (its dormers stand on the roof face) (plots 1, 2, 3, 4, 5)"
   }
  ],
  "staged": {
@@ -852,14 +655,13 @@
   "sheet": "artifacts/lean-faces/mieris-14-22/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 7580,
-  "author": 25812,
-  "author-repair": 19613,
-  "author-reconcile": 20393,
-  "revise-p2": 21138
+  "front-read": 8585,
+  "author": 27174,
+  "author-repair": 20399,
+  "revise-p2": 21075
  },
- "status": "staged",
- "why": "self-check and judge pass (unread on exposure: opening-rows/d1, colour); manifest entry staged, not installed",
- "tokens": 94536,
- "seconds": 146
+ "status": "held:self-check",
+ "why": "compile-gates: 132153/triangle-budget",
+ "tokens": 77233,
+ "seconds": 177
 }

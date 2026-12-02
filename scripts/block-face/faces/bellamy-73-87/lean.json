@@ -1,0 +1,343 @@
+{
+ "face": "bellamy-73-87",
+ "startedAt": "2026-12-02T02:01:08.787Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012152825",
+     "address": "Bellamystraat 73",
+     "year": 1984,
+     "widthM": 4.87,
+     "eaves": {
+      "bagM": 9.95,
+      "skylineM": 12.95,
+      "useM": 9.95,
+      "why": "3DBAG (skyline 12.95 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#805739",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159774",
+     "address": "Bellamystraat 75A",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 8.34,
+      "skylineM": 12.8,
+      "useM": 8.34,
+      "why": "3DBAG (skyline 12.8 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#6c4527",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160152",
+     "address": "Bellamystraat 75B",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.32,
+      "skylineM": 12.72,
+      "useM": 7.32,
+      "why": "3DBAG (skyline 12.72 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#846041",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162552",
+     "address": "Bellamystraat 77",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.34,
+      "skylineM": 11.55,
+      "useM": 7.34,
+      "why": "3DBAG (skyline 11.55 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#8c6444",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157007",
+     "address": "Bellamystraat 79B",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.3,
+      "skylineM": 11.57,
+      "useM": 7.3,
+      "why": "3DBAG (skyline 11.57 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#8c6343",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153031",
+     "address": "Bellamystraat 81",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.32,
+      "skylineM": 12.75,
+      "useM": 7.32,
+      "why": "3DBAG (skyline 12.75 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#8c6242",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160798",
+     "address": "Bellamystraat 83B",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.31,
+      "skylineM": 12.78,
+      "useM": 7.31,
+      "why": "3DBAG (skyline 12.78 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#8a6241",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160876",
+     "address": "Bellamystraat 85",
+     "year": 1984,
+     "widthM": 4.85,
+     "eaves": {
+      "bagM": 7.35,
+      "skylineM": 12.88,
+      "useM": 7.35,
+      "why": "3DBAG (skyline 12.88 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#865e3d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166916",
+     "address": "Bellamystraat 87A",
+     "year": 1984,
+     "widthM": 4.87,
+     "eaves": {
+      "bagM": 7.36,
+      "skylineM": 13,
+      "useM": 7.36,
+      "why": "3DBAG (skyline 13 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#805534",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      9.95,
+      11.8
+     ],
+     "wall": [
+      "#805739",
+      "#6f412c"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      8.34,
+      11.5
+     ],
+     "wall": [
+      "#6c4527",
+      "#805440"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      7.32,
+      7.32
+     ],
+     "wall": [
+      "#846041",
+      "#81533f"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      7.34,
+      7.34
+     ],
+     "wall": [
+      "#8c6444",
+      "#80543f"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      7.3,
+      7.3
+     ],
+     "wall": [
+      "#8c6343",
+      "#83533c"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      7.32,
+      7.32
+     ],
+     "wall": [
+      "#8c6242",
+      "#83523b"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 7,
+     "eaves": [
+      7.31,
+      7.31
+     ],
+     "wall": [
+      "#8a6241",
+      "#83533c"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 8,
+     "eaves": [
+      7.35,
+      7.35
+     ],
+     "wall": [
+      "#865e3d",
+      "#83523c"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 9,
+     "eaves": [
+      7.36,
+      7.36
+     ],
+     "wall": [
+      "#805534",
+      "#84523b"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Front hidden by scaffold and netting; the read is the top of the scaffold deck, so the cornice is uncertain.",
+    "2: Scaffold and sheeting hide the front; the height is the scaffold top.",
+    "3: Fully sheeted scaffold; the cornice is a guess.",
+    "4: Fully sheeted scaffold; the cornice is a guess.",
+    "5: Fully sheeted scaffold; the cornice is a guess.",
+    "6: Fully sheeted scaffold; the cornice is a guess.",
+    "7: Fully sheeted scaffold; the cornice is a guess.",
+    "8: Fully sheeted scaffold; the cornice is a guess.",
+    "9: Scaffold and sheeting hide the front; some brick and windows show low down."
+   ]
+  }
+ },
+ "status": "held:strip",
+ "why": "9 of 9 plot(s) under scaffold or a construction screen in the photo: 1 152825 scaffold, 2 159774 scaffold, 3 160152 scaffold, 4 162552 scaffold, 5 157007 scaffold, 6 153031 scaffold, 7 160798 scaffold, 8 160876 scaffold, 9 166916 scaffold",
+ "tokens": 9525,
+ "seconds": 16
+}
