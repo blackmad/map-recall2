@@ -130,3 +130,27 @@ export function rankFrontWalls(fp: { id: string; ring: Ring }, neighbours: { id:
     return { wall, bearing: bearingOf(wall), clearM, visible, days, score: wall.len * Math.min(days, DAYS_CAP) * Math.min(1, clearM / win.strict[0]) };
   }).sort((a, b) => b.score - a.score || b.wall.len - a.wall.len);
 }
+
+/**
+ * Named front overrides, judged on the rectified crops where the ranking picks a real but wrong wall of the right pand.
+ * Keyed by catalogue id; `mid` is the chosen wall's midpoint in RD (the wall whose midpoint lies within 3 m wins).
+ */
+export type FrontOverride = { mid: Rd; bearingDeg: number; reason: string };
+export const FRONT_OVERRIDES: Record<string, FrontOverride> = {
+  nassaukerk: {
+    mid: { x: 120263.1, y: 488451.9 }, bearingDeg: 314.4,
+    reason: 'the street front on De Wittenkade (arched windows, entrance canopy); the ranking took the 24.8 m back wall on the court (134.6 deg, 11 days), which shows the flats in front of the church',
+  },
+  'de-hallen': {
+    mid: { x: 119640.9, y: 486770.8 }, bearingDeg: 336.9,
+    reason: 'the tram-hall gables and tower on the Hannie Dankbaarpassage; the ranking took the 27.2 m section on the same side (337.6 deg) that faces the fenced yard',
+  },
+};
+/** Move the override wall (if any, and if it exists among the candidates) to the top; returns the ranking unchanged otherwise. */
+export function applyFrontOverride(id: string, ranked: FrontCandidate[], overrides: Record<string, FrontOverride> = FRONT_OVERRIDES): { ranked: FrontCandidate[]; override?: FrontOverride } {
+  const o = overrides[id];
+  if (!o) return { ranked };
+  const k = ranked.findIndex(c => Math.hypot(c.wall.mid.x - o.mid.x, c.wall.mid.y - o.mid.y) <= 3 && Math.abs(((c.bearing - o.bearingDeg + 540) % 360) - 180) <= 5);
+  if (k < 0) return { ranked };
+  return { ranked: [ranked[k], ...ranked.slice(0, k), ...ranked.slice(k + 1)], override: o };
+}

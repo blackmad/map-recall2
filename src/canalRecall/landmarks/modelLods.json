@@ -1717,26 +1717,26 @@
   }
  },
  "hash-marihuana-hemp-museum": {
-  "sourceHash": "3094990044b797a3",
+  "sourceHash": "24e4c652d7cdd3b2",
   "buildVersion": 2,
-  "bytes": 31904,
+  "bytes": 31956,
   "triangles": 1421,
   "lod2": {
-   "sourceHash": "3094990044b797a3",
+   "sourceHash": "24e4c652d7cdd3b2",
    "buildVersion": 6,
-   "bytes": 5668,
+   "bytes": 5720,
    "triangles": 141
   }
  },
  "hemp-gallery": {
-  "sourceHash": "e4754d6836b8343e",
+  "sourceHash": "c2d34095dfdd2846",
   "buildVersion": 2,
-  "bytes": 42860,
+  "bytes": 42912,
   "triangles": 2119,
   "lod2": {
-   "sourceHash": "e4754d6836b8343e",
+   "sourceHash": "c2d34095dfdd2846",
    "buildVersion": 6,
-   "bytes": 6460,
+   "bytes": 6512,
    "triangles": 218
   }
  },
@@ -5579,14 +5579,14 @@
   }
  },
  "brand-bij-ca": {
-  "sourceHash": "56a468177685e8e9",
+  "sourceHash": "e2905c50b9438d99",
   "buildVersion": 2,
-  "bytes": 76316,
+  "bytes": 76368,
   "triangles": 4738,
   "lod2": {
-   "sourceHash": "56a468177685e8e9",
+   "sourceHash": "e2905c50b9438d99",
    "buildVersion": 6,
-   "bytes": 31468,
+   "bytes": 31520,
    "triangles": 1499
   }
  },
