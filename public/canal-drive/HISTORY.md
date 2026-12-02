@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Five approved faces installed (2026-12-02)
+
+- hals-69-79, ruysch-307-393, schuyt-18-34, helmers-2-10 and lennepkade-1-17, approved by David for the first batch, were held by install audits.
+- The unblock lane fixed:
+  - the footprint gate's 10 % seam;
+  - within-walls reading a sparse phantom plane and a canted frame's weak axis;
+  - a dormer standing on a tower's bays;
+  - two z-fights on lennepkade.
+- Draws differ from the judged ones only by the Round A frames and heads (2.8–6.1 % of pixels).
+- David said "then you can install". All five passed gates and the GLB audit without force.
+- The first gate failed in `test:look` because the install's wall-exposure build found no strips; the lane strips were copied into staging.
+- schuyt-18-34's retail variant dropped with its old chunk (TODO).
+
 ## Faces E-2: a roofline read, a roofline claim, one window cell per row (2026-12-02)
 
 - `rooflineRead.ts` and `scripts/block-face/lean/roofline-read.ts` produce an ordered inventory of every element above the cornice, from a closed list, and map it onto existing fields. Anything without a field goes to `schemaLimits`. Every flush skyline bump of at least 1 m by 0.8 m must be claimed by an element, or the face holds. `seriesWindow.ts` sets one window height and head line per series.

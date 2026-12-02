@@ -3,6 +3,26 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Five more streets get their real house rows",
+      "text": "Five more rows are now drawn from their street photos: Frans Halsstraat 69–79, Ruyschstraat 307–393, Schuytstraat 18–34, Tweede Helmersstraat 2–10 and Jacob van Lennepkade 1–17. Each row's houses share one set of lines, so cornices, window rows, stone bands and dormers line up the way they do on the street. That makes nine rows in all.",
+      "where": [
+        4.87616,
+        52.3661
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-five-faces-lennepkade.jpg",
+          "alt": "Jacob van Lennepkade 1–17: street photo and the new row",
+          "caption": "Photo | game: Jacob van Lennepkade 1–17.",
+          "guard": {
+            "kind": "single",
+            "reason": "photo beside model"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Lighter window glass on ordinary rows",
       "text": "Windows on the city's ordinary houses were a dark navy that read darker than the brick around them, while the street photos show panes lighter than their wall on four fronts in five (1,921 fronts measured across the canal belt, Jordaan, De Pijp, Oud-West and West). The glass is now a cool grey set by its wall: lighter than dark brick, a little under a pale front. Block faces with measured glass are unchanged.",
       "where": [

@@ -83,6 +83,21 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - a plain apex tip or knob as a kit piece (7 reads on 3 faces, so it passes the field rule);
       - pale-stone crest tips (`crestFill: stone`);
       - cut the read to one call.
+    - **Five approved faces installed 2026-12-02** (ca6199d130): hals-69-79, ruysch-307-393, schuyt-18-34, helmers-2-10, lennepkade-1-17, after the unblock lane fixed their install audits. Nine faces are now installed. Follow-ups:
+      - **schuyt-18-34 lost its shops.** The install replaced the chunk its `kitRetail` variant drew on. Restage kit-retail on the new chunk and reinstall (visible regression, P1).
+      - Archive the five strips: ruysch-307-393 has none in `source-archive/block-face-strips`, and hals/schuyt lane strips differ from the archive.
+      - 15 older faces have no lod2 rows (hooft ×8, baerle-14-18/32-50/56-88, schuyt-7-15/8-16/17-33, bilder-233580-162444); `build:landmark-lods -- --chunks` would add them.
+      - Unreferenced files: `chunk-face-schuyt-18-34.kr.glb` and `chunk-face-ruysch-307-393-r1{,.lod2}.glb`.
+    - **Fable consult 4 (2026-12-02), the vibe gap:** rows miss the photo's tonal pattern, not its geometry. In rank order:
+      1. inverted part tones (arches, balconies, cornices);
+      2. gables drawn as boxes on a cream cornice shelf;
+      3. no darks or contact shade;
+      4. one flat terracotta, read from the brick face, not the wall as seen;
+      5. few big ornaments where the photo has many small;
+      6. no downpipes or chimneys;
+      7. identical glass in every pane.
+
+      Running: the part-tone settle with a polarity hold (lane face-tone), and E-3's cornice stop, top-window line and traced `crownOutline`, which also fixes the floating finials on mieris-24-30. **Waiting on David:** a city-wide contact-shade bake (under cornices, sills, balconies, erkers, window-recess tops) for every recipe house.
     - Queued from the consult:
       - a roofline inventory read (closed list, modelled on `door-read.ts`, about 5–8k subscription tokens a face) mapped to existing fields, with unclaimed skyline bumps held ("no silent drops at the roofline"); the vocabulary exists but goes unused (`crownStepCap` 0 uses, `finial` 1);
       - one component per family: steep wall gables with no cornice under them (hasebroek-105-115, hasebroek-90-98, heije-40-56, heije-41-53, bellamy-127-141) and bargeboard wall dormers (baerle-136-146);
