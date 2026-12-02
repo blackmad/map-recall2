@@ -43,13 +43,17 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - staging `__kit` over idle frames;
     - sub-marks in the game frame.
   - **First batch held (David 2026-12-01, "not really capturing the feel"):** the kit now draws console cornices, stone dormers, painted grounds (see HISTORY, Lennepkade). Restaged all 7 plus new ring faces (see HISTORY 2026-12-02); dark glass merged. Next: judge pass on the held faces; curved erkers and dormer aedicules need schema approval. Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
-  - **Face pipeline follow-ups (2026-12-02):** round 7 fixed the guard-rail balconies (`settleGuardRails`) and the budget (one revise now fits at 170–200k all-in), and added `partialGableEaves`. Round 8 is running on:
-    - white sash frames: panes draw dark where the photo shows white sashes;
-    - window widths where the strip and model column counts differ (honthorst 2.5 m against 0.8 m);
-    - slate-hooded dormer gables (baerle).
+  - **Face pipeline follow-ups (2026-12-02):** rounds 7–9 fixed big glass, budget, sash frames, casement lights, colour patch. Open:
+    - **Glass tint** (no field; waits on David): the main reason rows read darker than photos.
+    - **Long faces:** one revise can make structure worse on 14–17 plots (bree-151-195).
+    - **Front read on clipped pale brick:** it labels the brick red-brown (bellamy-127 plots 1–2); the colour patch can't correct that.
+    - **Kit gaps:** masonry mullions; coloured band courses (drawn grey-white); a raised flat tower or attic on one plot; neck/curved gables drawn as spikes; arched door surrounds; raised parapets.
     - **Still open:** Haparandaweg glass tags go in the block-kit palette, not `apply-material-slot-tags`. The bilder 236474 storey-3 window read puts the sill below the floor. lennepkade 152612 reads 1 storey where it has 3.
     - **Kit gaps seen (no fields added):** a 4 m segmental carriage arch (`doorArch` is semicircular and ≤ 2.6 m); paired arched doors; stone balustrade balconies; tripartite stone-framed windows; stair-tower piers rising above a parapet; a perforated brick parapet.
-  - **Seven new faces staged, not installed (2026-12-02):** baerle-136-146, honthorst-42-50, ruysdaelkade-75-85 (stages), heije-40-56, hooch-30-48, bellamy-127-141 and bellamy-113-121, likeness from fair–good down to poor. Their sheets are in `artifacts/face-r4/<face>/sheet-r7.png` of the face-r4 lane.
+  - **Faces staged, not installed (2026-12-02):** 17 lean faces from rounds 6–9, with sheets in `artifacts/face-r4/<face>/sheet-r9.png` (or `-r8`/`-r7`) of the face-r4 lane.
+    - Good: heije-40-56, bellamy-127-141, maes-113-121.
+    - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192.
+    - The rest are fair or poor. Installing any of them is David's call.
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
   - **Landmark tone picks left:** Krasnapolsky (165293) has trusted colours, brick `#8e7368` and stone `#c8c0b0`, but the model is held, and the brick bays between its stone piers need modelling before they can be tagged. The Nieuwe Kerk chapels are one averaged tone because the kit can't draw banded brick and stone, and its stone transept front needs its own palette name (it reads about 1.2× lighter). The Muntgebouw's cream dressings (still drawn `#cfc5ae`) read 0.50–0.63 of white and could be tagged next. The Westerkerk nave tag is chained to the tower's; a close, white-referenced crop from the Westermarkt would confirm it.

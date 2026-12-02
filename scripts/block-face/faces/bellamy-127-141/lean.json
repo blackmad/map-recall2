@@ -1,6 +1,6 @@
 {
  "face": "bellamy-127-141",
- "startedAt": "2026-12-01T22:29:55.107Z",
+ "startedAt": "2026-12-02T00:06:34.865Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -164,7 +164,7 @@
      "n": 4,
      "eaves": [
       14.7,
-      13
+      14.5
      ],
      "wall": [
       "#30342e",
@@ -177,7 +177,7 @@
      "n": 5,
      "eaves": [
       14.63,
-      13
+      14.4
      ],
      "wall": [
       "#30342e",
@@ -188,19 +188,19 @@
     }
    ],
    "notes": [
-    "1: Stucco bracketed cornice on right part at about 13.4 m. Washed-out photo. Plain triangular gable over the left part only.",
-    "2: Bracketed cornice on right part at about 13.4 m. Triangular gable over left part.",
-    "3: Bracketed cornice between two triangular gables at about 13.4 m. Dark, shaded brick. Window count includes partial edge windows.",
-    "4: Bracketed cornice at about 13.0 m, with dormers and a roof slope above. Two triangular gables. Bare trees obscure parts.",
-    "5: Bracketed cornice at about 13.0 m, with dormers and a roof slope above. Two triangular gables. Ground floor hidden by a yellow container."
+    "1: stucco cornice on right part; small pointed gable over left part, overexposed",
+    "2: stucco cornice right; pointed gable over left part",
+    "3: stucco cornice between two pointed gables; dark photo",
+    "4: gutter line behind dormers; two pointed gables; branches in front",
+    "5: gutter line, two pointed gables and a dormer; ground floor hidden by container"
    ]
   },
   "corniceBands": [
    "#adac9c",
    "#737d74",
    "#464c47",
-   "#1f2018",
-   "#232219"
+   "#29261e",
+   "#292923"
   ],
   "partition": {
    "method": "code+model",
@@ -241,34 +241,113 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
-     "input": 4,
-     "cacheCreation": 25216,
-     "cacheRead": 21726,
-     "output": 5835,
-     "total": 52781
+     "input": 2,
+     "cacheCreation": 21453,
+     "cacheRead": 2028,
+     "output": 4900,
+     "total": 28383
     },
-    "ms": 54593,
+    "ms": 0,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
-     "cacheCreation": 13985,
+     "cacheCreation": 14474,
      "cacheRead": 2028,
-     "output": 1323,
-     "total": 17338
+     "output": 1714,
+     "total": 18218
     },
-    "ms": 10263,
+    "ms": 0,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 15606,
+     "cacheRead": 2028,
+     "output": 2645,
+     "total": 20281
+    },
+    "ms": 0,
     "repair": true
    }
   ],
   "reconcile": {
-   "mismatches": [],
-   "receipts": []
+   "mismatches": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 1's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    }
+   ]
   },
   "author": [
    {
@@ -292,15 +371,767 @@
      "Invalid block face bellamy-127-141-d2:",
      "Invalid intent bellamy-134227:",
      "front front0.dormerAt[0]: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide",
+     "front front0.dormerAt[1]: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide",
      "front front0.dormerAt[2]: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide"
     ],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "dormerAt[2]",
+      "what": "read but refused by the kit, not drawn: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide"
+     }
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "bayFill": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "windowHeights": [
+      0.5,
+      0.82,
+      0.73,
+      0.66
+     ],
+     "headLines": [
+      0.86,
+      0.87,
+      0.79,
+      0.73
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): bayFill 0.75/0.75/0.75 (was 0.58/0.58/0.58): strip window 1.2 m vs drawn 0.92 m (median over 2 plot(s): 099202, 075066), x1.3; storey 1: strip window 0.85 of the storey (head 0.87) vs drawn 0.6 (1 plot(s): 075066); storey 2: strip window 0.73 of the storey (head 0.79) vs drawn 0.58 (1 plot(s): 075066); storey 3: strip window 0.66 of the storey (head 0.73) vs drawn 0.54 (1 plot(s): 075066)",
+    "unsettled": []
+   },
+   {
+    "design": "d2",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowHeights": [
+      0.5,
+      0.71,
+      0.62,
+      0.62
+     ],
+     "headLines": [
+      0.86,
+      0.76,
+      0.86,
+      0.86
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1 m vs drawn 1.02 m (median over 1 plot(s): 134227), within 12 % or no consensus; kept; storey 1: strip window 0.74 of the storey (head 0.76) vs drawn 0.58 (1 plot(s): 134227); storey 2: strip window 0.59 of the storey (head 0.64) vs drawn 0.59 (3 plot(s): 134227, 108097, 081452); kept; storey 3: strip window 0.61 of the storey (head 0.62) vs drawn 0.58 (3 plot(s): 134227, 108097, 081452); kept",
+    "unsettled": []
+   }
+  ],
+  "skyOverCornice": [
+   1,
+   2
+  ],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 21145,
+    "note": "Plot 5 loses its made-up white shop front and gets a brick ground storey, and plots 3-5 get their front door moved to the middle axis where the photo shows the paired doors; the side doors on axes 0 and 6 and the double doors in plots 1-2 are left as drawn.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "scope": "front",
+      "field": "grounds.pui.groundFront",
+      "valueJson": "null",
+      "why": "Plot 5's photo shows a brick ground storey with ordinary windows and doors (partly hidden by the yellow skip), like plots 3-4. It has no white shop front across the whole width, which is what the render draws."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "scope": "front",
+      "field": "doorBay",
+      "valueJson": "3",
+      "why": "On this row the main paired front doors with a transom sit on the middle axis (see plots 3-4). Plot 5 is the same type, so its door goes on axis 3, not on the left end axis."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "scope": "front",
+      "field": "doorBay",
+      "valueJson": "3",
+      "why": "Plot 3's photo shows the paired dark doors with a transom on the middle axis, under the wide middle window. The render puts the door on the far-left axis."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": null,
+      "scope": "front",
+      "field": "doorBay",
+      "valueJson": "3",
+      "why": "Plot 4's photo shows the dark paired doors on the middle axis, between the window pairs. The render puts the door on the far-left axis."
+     }
+    ],
+    "refused": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/bellamy-127-141/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 134227|108097"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 099202 read 3 vs model 3; 075066 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 3 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 5 (67 %) vs model 7",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (099202, 075066, 134227, 108097, 081452)"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d1: width strip/drawn 1.3 (2 plot(s)), height share strip-drawn 0.15 (3 storey reading(s)); drawn windows shorter than the photo's",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.03 (7 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "099202 too saturated (+0.14), too dark (-0.15); 075066 hue -19 deg, too saturated (+0.14); 134227 hue -36 deg, too saturated (+0.19), too light (+0.15); 108097 hue -27 deg, too light (+0.22); 081452 hue -31 deg, too saturated (+0.11), too light (+0.22)"
+     }
+    ],
+    "triangles": 15567,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 36.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/bellamy-127-141/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 134227|108097"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 099202 read 3 vs model 3; 075066 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 3 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 5 (67 %) vs model 7",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (099202, 075066, 134227, 108097, 081452)"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 0.98 (2 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.03 (7 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "099202 hue -14 deg, too saturated (+0.15), too dark (-0.16); 075066 too saturated (+0.16); 134227 hue -36 deg, too saturated (+0.19), too light (+0.15); 108097 hue -31 deg, too saturated (+0.10), too light (+0.22); 081452 hue -31 deg, too saturated (+0.11), too light (+0.22)"
+     }
+    ],
+    "triangles": 15567,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 36.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/bellamy-127-141/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 134227|108097"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 099202 read 3 vs model 3; 075066 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 3 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 5 (67 %) vs model 7",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (099202, 075066, 134227, 108097, 081452)"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 0.98 (2 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.03 (7 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "099202 hue -13 deg, too saturated (+0.18), too dark (-0.23); 075066 too saturated (+0.19); 134227 hue -36 deg, too saturated (+0.19), too light (+0.15); 108097 hue -31 deg, too saturated (+0.10), too light (+0.22); 081452 hue -31 deg, too saturated (+0.11), too light (+0.22)"
+     }
+    ],
+    "triangles": 15567,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 36.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/bellamy-127-141/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 134227|108097"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 099202 read 3 vs model 3; 075066 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 3 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 5 (67 %) vs model 7",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (099202, 075066, 134227, 108097, 081452)"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 0.98 (2 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.03 (7 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "099202 hue -13 deg, too saturated (+0.18), too dark (-0.23); 075066 too saturated (+0.19); 134227 hue -36 deg, too saturated (+0.19), too light (+0.15); 108097 hue -31 deg, too saturated (+0.10), too light (+0.22); 081452 hue -31 deg, too saturated (+0.11), too light (+0.22)"
+     }
+    ],
+    "triangles": 15567,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 36.9
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/bellamy-127-141/p2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 134227|108097"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 2 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 099202 read 3 vs model 3; 075066 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 3 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 5 (67 %) vs model 7",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (099202, 075066, 134227, 108097, 081452)"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 0.98 (2 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn 0.98 (1 plot(s)), height share strip-drawn 0.03 (7 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "099202 hue -13 deg, too saturated (+0.18), too dark (-0.23); 075066 too saturated (+0.19); 134227 hue -36 deg, too saturated (+0.19), too light (+0.15); 108097 hue -31 deg, too saturated (+0.10), too light (+0.22); 081452 hue -31 deg, too saturated (+0.11), too light (+0.22)"
+     }
+    ],
+    "triangles": 15395,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     "savedPercent": 62.8
+    }
+   }
+  ],
+  "unread": [
+   {
+    "id": "colour",
+    "detail": "unread (4 of 5 plots flagged by exposure: 099202 luma 165 clip 18 %, 134227 luma 62 clip 0 %, 108097 luma 36 clip 0 %, 081452 luma 45 clip 0 %): strip over drawn (linear) median 0.381 (5 plots), bar 0.8-1.25"
    }
   ]
  },
- "status": "failed",
- "why": "compile: 0363100012108097: Invalid observed dormer extent",
- "tokens": 104524,
- "seconds": 105
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "shared",
+   "plots": []
+  },
+  {
+   "id": "own-081452",
+   "kind": "own",
+   "plots": [
+    5
+   ]
+  },
+  {
+   "id": "own-134227",
+   "kind": "own",
+   "plots": [
+    3
+   ]
+  },
+  {
+   "id": "own-108097",
+   "kind": "own",
+   "plots": [
+    4
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "balconies",
+   "what": "low iron rails across the lower sash of the gable-axis windows on storeys 1-3 (plots 1, 2) (plots 1, 2)"
+  },
+  {
+   "component": "wall ornament",
+   "what": "rows of small light-green glazed tiles under the narrow right-axis windows (plots 1, 2) (plots 1, 2)"
+  },
+  {
+   "component": "crown",
+   "what": "gable sides rise plumb a little above the eaves before the rakes (plots 1, 2) (plots 1, 2)"
+  },
+  {
+   "component": "groundFront",
+   "what": "two doors side by side in the middle single axis under one upper window (plots 3, 4) (plots 3, 4, 5)"
+  },
+  {
+   "component": "balconies",
+   "what": "low iron rails across the lower sash of the tall windows on storeys 1-3 (plots 3, 4, 5) (plots 3, 4, 5)"
+  },
+  {
+   "component": "wall ornament",
+   "what": "rows of small light-green glazed tiles under the narrow-axis windows (plots 3, 4, 5) (plots 3, 4, 5)"
+  },
+  {
+   "component": "crown",
+   "what": "gable sides rise plumb a little above the eaves before the rakes (plots 3, 4, 5) (plots 3, 4, 5)"
+  },
+  {
+   "component": "dormerAt[2]",
+   "what": "read but refused by the kit, not drawn: {from, to} ascending, non-overlapping fractions of the front within 0..1, at least 0.1 wide (plots 3, 4, 5)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/bellamy-127-141/intent.json",
+  "manifestEntry": "artifacts/lean-faces/bellamy-127-141/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/bellamy-127-141/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "revise-p2": 42202
+ },
+ "status": "held:self-check",
+ "why": "compile-gates:  | interference 134227|108097; opening-cols/d2: window columns: strip 5 (67 %) vs model 7",
+ "tokens": 42202,
+ "seconds": 69
 }
