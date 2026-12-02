@@ -26,7 +26,9 @@ import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/b
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
-import {designRatios, keepHueInFamily} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {balance, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
+import {applyPatches} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
 import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
@@ -187,6 +189,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
+  let gains: [number, number, number] | undefined;
   const rounds: SelfCheckRun[] = [];
   let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false, guardSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
@@ -239,7 +242,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // Multi-front own designs: the front split measured on the strip (windowSize.ts fitFrontSplit); their fronts' windows
       // are settled on the next round (r0s), once the render draws the measured split.
       const ms = measureSplits(await readRaw(ff.strip.image), {face, strip: JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8')),
-        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
+        fc: JSON.parse(fs.readFileSync(path.join(run2.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
       splits = ms.measured;
       if (ms.log.length) state.stages.frontSplits = ms.log.map(l => ({design: l.design, pand: l.pand, receipt: l.receipt}));
       // Souterrain and stoop (openingRows.ts, souterrain.ts, David 2026-12-01 on koninginneweg-5-13): a design whose plots
@@ -307,7 +310,11 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // never patched toward the photo (nassau-145-152 149/147A/150 read "too grey" against a golden-hour strip).
       const off = ff.plots.map((p, i) => ({p, w: run.walls[i]})).filter(x => x.w && !x.w.pass && x.p.family !== 'dark');
       if (!off.length) break;
+      // Round 10: the photo wall white-balanced on the strip's white paint (colourPatch.ts whiteGains); the raw strip
+      // carried its warm cast into the brick (honthorst-42-50 plots 3-5 drew salmon).
+      gains ??= whiteGains(await readRaw(ff.strip.image), ff.pixelsPerMetre);
       for (const {p, w} of off) {
+        w!.photo = balance(w!.photo, gains);
         const lp = fd.plots.find(x => x.pandId === p.pandId)!, d = fd.designs.find(x => x.id === lp.design)!;
         // A coursed wall (`bands: courses`) shows its band colour over much of the wall (bilder-236022-167243 plot 1
         // drew a dark brick front yellow): the band moves with the brick.
@@ -333,9 +340,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if ([...ratios.values()].every(v => v === 1)) { console.log(`${face}: colour patch skipped: no design reads on a well-exposed strip`); break; }
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette;
-      if (pal?.brick) pal.brick = scaleWall(pal.brick, ratios.get(d.id)!);
+      if (pal?.brick) pal.brick = scaleLightness(pal.brick, ratios.get(d.id)!);
     }
-    for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleWall(p.placement.paletteOverrides.brick, ratios.get(p.design)!);
+    for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleLightness(p.placement.paletteOverrides.brick, ratios.get(p.design)!);
     colourPatched = true;
     keepFamilies();
     intent = expandToIntent(fd);
@@ -345,6 +352,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // call returns patches for structure and feel, the accepted ones are applied and the face recompiled; up to
   // `revisePasses` passes in all (the first is the authoring above), stopping on an empty patch list or the token reserve.
   const passes = o.revisePasses ?? REVISE.passes, revise: any[] = [];
+  let stripRaw: Awaited<ReturnType<typeof readRaw>> | undefined;
   // Where the strip shows sky directly above the cornice (skyRoof.ts): the only plots the revise prompt asks a low roof on.
   const skyPlots = passes > 1 ? skyPlotsFromStrip(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({px: p.px, eavesM: rowEaves.has(p.pandId) ? rowLineOf(ff.plots) : p.eaves.useM})), ppm: ff.pixelsPerMetre}) : [];
   if (passes > 1) state.stages.skyOverCornice = skyPlots;
@@ -367,14 +375,45 @@ export async function runFace(face: string, o: RunOptions = {}) {
     catch (e) { revise.push({pass, compileError: (e as Error).message.split('\n')[0], rolledBack: applied.length}); }
     if (!run) { fd.designs = before.designs; fd.plots = before.plots; intent = expandToIntent(fd); break; }
     rounds.push(run);
+    // Round 10 (reviseGuard.ts): a patch stays only where the plots it touched do not get worse on the measured
+    // per-plot score (self-checks, silhouette, roof colour against the strip); the others are dropped and the rest
+    // re-applied to the pre-revise designs (bree-151-195 round 9: d6's red roof grew, the self-checks did not move).
+    {
+      stripRaw ??= await readRaw(ff.strip.image);
+      const scoresOf = async (r: SelfCheckRun): Promise<PlotScore[]> => {
+        const m = await readRaw(r.modelOrtho), plots = ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), fail = failingPerPlot(r.checks, plots);
+        return ff.plots.map((p, i) => ({...plots[i], failing: fail[i], ...plotShape(stripRaw!, m, p.px, stripRaw!.height - (r.readings[i]?.stripEavesM ?? p.eaves.useM) * ff.pixelsPerMetre, ff.pixelsPerMetre)}));
+      };
+      const designAt = (n: number) => fd.plots[n - 1]?.design;
+      const touched = [...new Set(applied.map((x: any) => x.design ?? (x.plot ? designAt(x.plot) : undefined)).filter(Boolean))] as string[];
+      const g = judgeRevise(await scoresOf(prev), await scoresOf(run), touched);
+      const rec = revise.at(-1);
+      rec.guard = {kept: g.keep, worse: g.worse};
+      if (g.worse.length) {
+        const {kept, dropped} = guardPatches(applied, g.worse, designAt);
+        rec.guard.dropped = dropped.map(x => ({patch: x.patch, why: x.why}));
+        console.log(`${face} revise p${pass} guard: ${dropped.length} patch(es) dropped on ${g.worse.map(w => `${w.design} (${w.why})`).join(', ')}; ${kept.length} kept`);
+        const re = applyPatches({...fd, designs: before.designs, plots: before.plots}, kept as any);
+        fd.designs = re.fd.designs; fd.plots = re.fd.plots;
+        rounds.pop();
+        keepFamilies();
+        intent = expandToIntent(fd);
+        if (kept.length) {
+          try { rounds.push(await selfCheck(ff, intent, designOf, `p${pass}g`, rowEaves, splits)); }
+          catch (e) { rec.guard.compileError = (e as Error).message.split('\n')[0]; fd.designs = before.designs; fd.plots = before.plots; intent = expandToIntent(fd); break; }
+        } else break;
+      }
+    }
+    const run2 = rounds.at(-1)!;
     fd.authoring = {...(fd.authoring ?? {}), passes: pass} as any;
     // A plot the pass split into equal fronts (schuyt-18-34 plot 1, restage 2026-12-02) takes the split measured on the
     // strip (windowSize.ts fitFrontSplit), as an authored split does after r0, and is recompiled once.
-    const splitPands = new Set(applied.filter((x: any) => x.op === 'split').map((x: any) => ff.plots[x.plot - 1]?.pandId).filter(Boolean));
+    const droppedNow = new Set((revise.at(-1)?.guard?.dropped ?? []).map((d: any) => d.patch));
+    const splitPands = new Set(applied.filter((x: any) => x.op === 'split' && !droppedNow.has(x)).map((x: any) => ff.plots[x.plot - 1]?.pandId).filter(Boolean));
     if (splitPands.size) {
       const unsplit = JSON.stringify(fd.designs);
       const ms = measureSplits(await readRaw(ff.strip.image), {face, strip: JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8')),
-        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
+        fc: JSON.parse(fs.readFileSync(path.join(run2.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
       const fresh = ms.log.filter(l => splitPands.has(l.pand));
       if (fresh.length) state.stages.frontSplits = [...(state.stages.frontSplits ?? []), ...fresh.map(l => ({design: l.design, pand: l.pand, receipt: `revise p${pass}: ${l.receipt}`}))];
       for (const [k, v] of ms.measured) splits.set(k, v);
