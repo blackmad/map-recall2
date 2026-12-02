@@ -817,15 +817,15 @@
   }
  },
  "de-balie": {
-  "sourceHash": "7a9455fe4949ac04",
+  "sourceHash": "ef419bc4b3082817",
   "buildVersion": 2,
-  "bytes": 32656,
-  "triangles": 1788,
+  "bytes": 28660,
+  "triangles": 1276,
   "lod2": {
-   "sourceHash": "7a9455fe4949ac04",
+   "sourceHash": "ef419bc4b3082817",
    "buildVersion": 6,
-   "bytes": 6032,
-   "triangles": 136
+   "bytes": 6900,
+   "triangles": 162
   }
  },
  "anne-frank-house": {
@@ -2153,15 +2153,15 @@
   }
  },
  "singelkerk": {
-  "sourceHash": "28d0279e431b7354",
+  "sourceHash": "1568b8adef2c5d3f",
   "buildVersion": 2,
-  "bytes": 34488,
-  "triangles": 1404,
+  "bytes": 35268,
+  "triangles": 1434,
   "lod2": {
-   "sourceHash": "28d0279e431b7354",
+   "sourceHash": "1568b8adef2c5d3f",
    "buildVersion": 6,
-   "bytes": 15080,
-   "triangles": 603
+   "bytes": 14968,
+   "triangles": 597
   }
  },
  "sint-agneskerk": {
@@ -7660,6 +7660,18 @@
    "buildVersion": 6,
    "bytes": 4552,
    "triangles": 51
+  }
+ },
+ "homo-sapiens-colonnade": {
+  "sourceHash": "d29b25d32835037b",
+  "buildVersion": 2,
+  "bytes": 14640,
+  "triangles": 664,
+  "lod2": {
+   "sourceHash": "d29b25d32835037b",
+   "buildVersion": 6,
+   "bytes": 4568,
+   "triangles": 122
   }
  }
 }

@@ -310,6 +310,7 @@ import {buildOosterkerk} from './oosterkerk-builder';
 import {buildMaxEuwe} from './max-euwe-centrum-builder';
 import {buildHolocaustNamenmonument} from './holocaust-namenmonument-builder';
 import {buildSchouwburgpoort} from './voormalige-schouwburgpoort-builder';
+import {buildHomoSapiensColonnade} from './homo-sapiens-colonnade-builder';
 import {buildAcademieTheaterDans} from './academie-theater-dans-builder';
 import hospitals from './hospital-footprints.json';
 import {ALL_MANUAL_LANDMARKS as MANUAL_LANDMARKS} from '../../src/canalRecall/landmarks/manualModels';
@@ -1115,6 +1116,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='max-euwe-centrum')buildMaxEuwe(helpers);
     else if(id==='holocaust-namenmonument')buildHolocaustNamenmonument(w,d,helpers);
     else if(id==='voormalige-schouwburgpoort')buildSchouwburgpoort(helpers);
+    else if(id==='homo-sapiens-colonnade')buildHomoSapiensColonnade(helpers);
     else if(id==='academie-theater-dans')buildAcademieTheaterDans(w,d,helpers);
     else if(id==='maagdenhuis')buildMaagdenhuis(w,d,helpers);
     else if(id==='rembrandtmonument')buildRembrandtmonument(w,d,helpers);

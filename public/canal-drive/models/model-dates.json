@@ -1327,18 +1327,18 @@
       "dateSource": "asset-update"
     },
     "christ-church-groenburgwal": {
-      "updatedAt": "2026-10-20T10:16:34.559Z",
-      "version": "0b73cbdf7d3e629f",
+      "updatedAt": "2026-12-02T05:12:46.579Z",
+      "version": "b23a87412132e681",
       "dateSource": "asset-update"
     },
     "christ-church-groenburgwal.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.330Z",
-      "version": "6629a09b9e3e4c68",
+      "updatedAt": "2026-12-02T05:12:46.580Z",
+      "version": "4cd2f5d3c861f9d6",
       "dateSource": "asset-update"
     },
     "christ-church-groenburgwal.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.140Z",
-      "version": "2aadaf91c9bc89e5",
+      "updatedAt": "2026-12-02T05:12:46.581Z",
+      "version": "af4f3df6e434d704",
       "dateSource": "asset-update"
     },
     "cinecenter": {
@@ -1457,18 +1457,18 @@
       "dateSource": "asset-update"
     },
     "condomerie": {
-      "updatedAt": "2026-11-21T15:57:30.841Z",
-      "version": "cffc8c1356cf9c17",
+      "updatedAt": "2026-12-02T05:15:55.755Z",
+      "version": "c82617f1be24eaed",
       "dateSource": "asset-update"
     },
     "condomerie.lod1": {
-      "updatedAt": "2026-11-22T15:06:27.094Z",
-      "version": "e5d63aeb41e85d42",
+      "updatedAt": "2026-12-02T05:15:55.757Z",
+      "version": "4ba308ac1178be4c",
       "dateSource": "asset-update"
     },
     "condomerie.lod2": {
-      "updatedAt": "2026-11-22T15:06:27.094Z",
-      "version": "2b9166240e715d1f",
+      "updatedAt": "2026-12-02T05:15:55.757Z",
+      "version": "29ae01d5d88a18f4",
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam": {
@@ -1652,18 +1652,18 @@
       "dateSource": "asset-update"
     },
     "de-balie": {
-      "updatedAt": "2026-12-01T21:15:34.786Z",
-      "version": "7a9455fe4949ac04",
+      "updatedAt": "2026-12-02T07:35:18.206Z",
+      "version": "ef419bc4b3082817",
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-01T21:15:57.770Z",
-      "version": "9b85a72d1e421484",
+      "updatedAt": "2026-12-02T07:32:59.973Z",
+      "version": "b8e1bd2226441aab",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-01T21:15:57.855Z",
-      "version": "0f7bca3237cb8a68",
+      "updatedAt": "2026-12-02T07:33:00.259Z",
+      "version": "78181923dd89d471",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -3257,8 +3257,8 @@
       "dateSource": "asset-update"
     },
     "hemp-gallery.lod1": {
-      "updatedAt": "2026-12-02T04:44:22.175Z",
-      "version": "e173fcfa826d463e",
+      "updatedAt": "2026-12-02T04:49:12.938Z",
+      "version": "d60ffedfb35c8de2",
       "dateSource": "asset-update"
     },
     "hemp-gallery.lod2": {
@@ -3514,6 +3514,21 @@
     "holocaust-namenmonument.lod2": {
       "updatedAt": "2026-11-07T14:08:58.158Z",
       "version": "e91257d2ed2d53dd",
+      "dateSource": "asset-update"
+    },
+    "homo-sapiens-colonnade": {
+      "updatedAt": "2026-12-02T07:13:27.050Z",
+      "version": "d29b25d32835037b",
+      "dateSource": "asset-update"
+    },
+    "homo-sapiens-colonnade.lod1": {
+      "updatedAt": "2026-12-02T07:17:30.846Z",
+      "version": "3e16613d50dcfa61",
+      "dateSource": "asset-update"
+    },
+    "homo-sapiens-colonnade.lod2": {
+      "updatedAt": "2026-12-02T07:17:30.851Z",
+      "version": "44bfd154f78baf40",
       "dateSource": "asset-update"
     },
     "homomonument": {
@@ -4342,18 +4357,18 @@
       "dateSource": "asset-update"
     },
     "kleine-komedie": {
-      "updatedAt": "2026-10-20T10:11:50.547Z",
-      "version": "d525f9e9ea4b80ec",
+      "updatedAt": "2026-12-02T05:12:46.583Z",
+      "version": "557428fd16229a05",
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.396Z",
-      "version": "dd35c32ad668b962",
+      "updatedAt": "2026-12-02T05:12:46.583Z",
+      "version": "e8c457a19d2f0fef",
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.165Z",
-      "version": "9acb396c97f9275c",
+      "updatedAt": "2026-12-02T05:12:46.584Z",
+      "version": "db93c698c768c0f7",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
@@ -6267,18 +6282,18 @@
       "dateSource": "asset-update"
     },
     "pianola-museum": {
-      "updatedAt": "2026-10-20T10:13:08.547Z",
-      "version": "f8e211dedb552b92",
+      "updatedAt": "2026-12-02T05:12:46.584Z",
+      "version": "056ceb2d625350f5",
       "dateSource": "asset-update"
     },
     "pianola-museum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.690Z",
-      "version": "8e61b46fb4e49425",
+      "updatedAt": "2026-12-02T05:12:46.585Z",
+      "version": "4b53f9d9ef6538e9",
       "dateSource": "asset-update"
     },
     "pianola-museum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.178Z",
-      "version": "2618188f9f68345a",
+      "updatedAt": "2026-12-02T05:12:46.586Z",
+      "version": "13dcfcacaa676a2c",
       "dateSource": "asset-update"
     },
     "pieter-de-hoochstraat-13": {
@@ -7187,18 +7202,18 @@
       "dateSource": "asset-update"
     },
     "singelkerk": {
-      "updatedAt": "2026-12-01T21:26:59.951Z",
-      "version": "28d0279e431b7354",
+      "updatedAt": "2026-12-02T07:24:18.262Z",
+      "version": "1568b8adef2c5d3f",
       "dateSource": "asset-update"
     },
     "singelkerk.lod1": {
-      "updatedAt": "2026-12-01T21:28:03.533Z",
-      "version": "174f810bd2893faf",
+      "updatedAt": "2026-12-02T07:26:26.363Z",
+      "version": "298eecfc166e925f",
       "dateSource": "asset-update"
     },
     "singelkerk.lod2": {
-      "updatedAt": "2026-12-01T21:28:03.773Z",
-      "version": "ddda11d58dc2b01a",
+      "updatedAt": "2026-12-02T07:04:18.625Z",
+      "version": "06d300d06ad987e1",
       "dateSource": "asset-update"
     },
     "sint-agneskerk": {

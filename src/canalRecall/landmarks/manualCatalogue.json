@@ -1084,6 +1084,49 @@
   "bagYear": 1936
  },
  {
+  "id": "homo-sapiens-colonnade",
+  "name": "Homo Sapiens Non Urinat In Ventum colonnade",
+  "assetKind": "standalone-structure",
+  "landmarkId": "requested-homo-sapiens-colonnade",
+  "modelUrl": "./models/homo-sapiens-colonnade.glb",
+  "suppressOsmIds": [],
+  "spatialSuppression": false,
+  "surveyed": {
+   "anchor": [
+    4.883325032619018,
+    52.362881944905155
+   ],
+   "northOffsetDegrees": 0,
+   "source": "Baked native east/south axes (homo-sapiens-colonnade-builder.ts). The colonnade fills the 19.7 m gap on the common front line of BAG pands 0363100012174384 (SE) and 0363100012168684 (De Balie, NW): RD 120682.20,486220.63 -> 120674.22,486238.60 (BAG CC0), front bearing 66.1 deg; anchor = frieze-face centre. Column axes, heights and the inscription read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified onto that line: 2023-02-27 TMX7316010203-002985_pano_0003_000430 and 2024-12-11 b_20241211_0954_Track09_Sphere_00068, cross-checked 2022-04-22 and 2025-07-14. Depth 1.0 m and shaft taper from Wikimedia Commons photos (File:2021 Kleine-Gartmanplantsoen, Asd, Colonnade.jpg CC BY-SA 4.0; File:Colonnes Homo Sapiens Non Urinat In Ventum - Amsterdam (NL32) - 2024-11-25 - 1.jpg CC BY-SA 4.0; File:Homo sapiens non urinat in ventum (2711995093).jpg CC BY 2.0)."
+  },
+  "footprint": {
+   "centre": [
+    4.883325032619018,
+    52.362881944905155
+   ],
+   "headingDegrees": 336.06,
+   "lengthMetres": 18.64,
+   "widthMetres": 1.2
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 90,
+  "doubleSided": false,
+  "heightMetres": 11.9,
+  "bagYear": 1991,
+  "materialOverrides": {
+   "stone": "#bdbcb4",
+   "dark": "#3b3d3d"
+  },
+  "attribution": {
+   "title": "Homo Sapiens Non Urinat In Ventum: the 1991 screen colonnade between Kleine-Gartmanplantsoen and Max Euweplein (Zaanen Spanjers Architects)",
+   "author": "Map Recall",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Homo_sapiens_non_urinat_in_ventum",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry: seven columns on square pedestals, the architrave, the frieze with blocks over the columns and the cornice, and the frieze inscription HOMO SAPIENS NON URINAT IN VENTUM as dark channel letters, one word per bay. Proportions read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified onto the BAG front line and from Wikimedia Commons photos (CC BY / CC BY-SA); no photo pixels or imported meshes. Both neighbours are retained."
+  }
+ },
+ {
   "id": "anne-frank-house",
   "name": "Anne Frank House",
   "landmarkId": "extract_landmarks_614625734",
