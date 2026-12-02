@@ -16,15 +16,18 @@
 import type {AuthorAnswer} from './author.ts';
 import type {FrontReadFields} from './frontRead.ts';
 import {DORMER_FLOOR_MARGIN_M} from '../recipeRoof.ts';
+import {groundStripeZone, saysStripedGround} from './groundStripes.ts';
 
-export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays' | 'cornice' | 'storeys' | 'roof';
+export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays' | 'cornice' | 'storeys' | 'roof' | 'stripes';
 export interface ReadMismatch { design: string; n: number; field: ReadField; read: string; drawn: string; fix: string }
 export interface ReadReceipt { design: string; n: number; field: ReadField; read: string; drawn: string; how: 'repair' | 'code' | 'not-drawn'; why?: string }
 export interface ReadPlot { n: number; read?: FrontReadFields; use: string; gableOverFullWidth?: boolean;
   /** Round 6 (measuredFixes): the BAG build year and the storey counts BAG and the strip give. */
   year?: number; storeys?: {bag: number | null; strip: number};
   /** Round 6 (measuredFixes, dormer roof): the eaves the pipeline uses and the 3DBAG roof max, m above the pand ground. */
-  eavesM?: number; roofMaxM?: number }
+  eavesM?: number; roofMaxM?: number;
+  /** Round 13 (groundStripes.ts): the ground storey's stripe pitch and depth read off the strip, when a period reads. */
+  groundStripe?: {pitchM: number; stripeM: number} | null }
 
 type Obj = Record<string, any>;
 const NO_GABLE = new Set(['cornice', 'flat', undefined, null, 'none']);
@@ -274,7 +277,31 @@ export function measuredFixes(design: string, a0: AuthorAnswer, plots: ReadPlot[
   // 3. A parapet front draws no roof mass over it (parapetFlat).
   const flat = parapetFlat(a, plots);
   if (flat) tryFix('roof', flat.read, flat.drawn, x => { (x.design.roof as unknown as Obj).form = 'flat'; });
+  // 4. Round 13: a striped ground storey the design's own words state and its fields leave out (stripedGround).
+  const stripes = stripedGround(a, plots);
+  if (stripes) tryFix('stripes', stripes.read, 'plain brick', x => {
+    const f = x.design.fronts[0] as unknown as Obj, pal = x.design.palette as unknown as Obj;
+    f.brickStripes = [stripes.zone];
+    if (!pal.band) pal.band = pal.stone ?? STRIPE_BAND_FALLBACK;
+  });
   return {answer: a, receipts};
+}
+
+/** The stripe brick when the palette names neither a band nor a stone colour (a cream course). */
+export const STRIPE_BAND_FALLBACK = '#e2d6bd';
+/**
+ * Round 13 (reij-8-24): the design says its ground storey is striped (description or rhythm.groundFloor) and draws no
+ * brickStripes or speklagen: the zone over its ground storey, at the pitch the strip reads (the median over the plots
+ * where a period reads; groundStripes.ts defaults otherwise).
+ */
+export function stripedGround(a: AuthorAnswer, plots: ReadPlot[]): {read: string; zone: {rise: [number, number]; pitch: number; stripe: number}} | null {
+  const front = a.design.fronts[0] as unknown as Obj;
+  if (front.brickStripes || front.speklagen || front.bands === 'speklagen') return null;
+  if (!saysStripedGround(a.description, (a.rhythm as Obj | undefined)?.groundFloor)) return null;
+  const read = plots.map(p => p.groundStripe).filter((g): g is {pitchM: number; stripeM: number} => !!g).sort((x, y) => x.pitchM - y.pitchM);
+  const m = read.length ? read[read.length >> 1] : null;
+  const groundTop = (front.storeyHeights as number[] | undefined)?.[0] ?? 3.2;
+  return {read: `the design's own words: a striped ground storey${m ? ` (strip pitch ${m.pitchM} m, stripe ${m.stripeM} m)` : ' (no period read on the strip: default pitch)'}`, zone: groundStripeZone(groundTop, m)};
 }
 
 /**

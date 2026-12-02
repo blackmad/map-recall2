@@ -17,7 +17,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {faceFacts} from '../facts.ts';
+import {faceFacts, LEAN_OUT} from '../facts.ts';
 import {applyFrontRead, frontRead} from '../front-read.ts';
 import {selfCheck} from '../selfCheck.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
@@ -27,6 +27,8 @@ import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/bl
 import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {exposureUnread, stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import {judgeFace} from '../judge.ts';
+import {keepBetterJudged} from '../never-worse.ts';
+import {LAST_STAGED_DIR} from '../../../../src/canalRecall/blockFace/lean/neverWorse.ts';
 import type {JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
@@ -96,5 +98,10 @@ const numeric = {verdict: exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).e
   holds: exp.checks.filter(c => !c.pass && !RECAL_CHECKS.includes(c.id)).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`),
   unread: exp.unread.map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`)};
 fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, judgeNote, windows, judge: samples, numeric}, null, 1) + '\n');
+// Round 13 (never-worse.ts): a final restage that judges worse than the face's previous judged result keeps that one.
+if (/^judged/.test(path.basename(run.dir)) && !process.argv.includes('--no-keep-previous')) {
+  const k = keepBetterJudged(path.dirname(run.dir), run.dir, path.resolve(LEAN_OUT, LAST_STAGED_DIR, face));
+  if (k.keep === 'prev') console.log(`${face}: kept the previous judged draw (${k.why}); the new one is in rejected-draw/`);
+}
 if (process.argv.includes('--no-judge')) console.log(`${face} (no judge): ${numeric.verdict}${numeric.holds.length ? `\n  holds: ${numeric.holds.join('; ')}` : ''}${numeric.unread.length ? `\n  unread: ${numeric.unread.join('; ')}` : ''}`);
 console.log(`${face}: ${v.verdict} (${judgeNote})${v.holds.length ? `\n  holds: ${v.holds.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ')}` : ''}\n  repairs: ${v.repairs.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ') || '-'}`);

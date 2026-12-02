@@ -1,0 +1,96 @@
+/**
+ * Face round 13: striped ground storeys (reij-8-24), crowns as a series with their lights (mieris-14-22).
+ *   node --import tsx --test src/canalRecall/blockFace/lean/round13.test.ts
+ */
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {groundStripeZone, measureStripePitch, profilePeriod, saysStripedGround} from './groundStripes.ts';
+import {settleCrownSeries} from './crownSeries.ts';
+import {stripedGround} from './reconcile.ts';
+
+test('saysStripedGround: the design\'s own words (reij-8-24 d4: "striped ground storey under a white band")', () => {
+  assert.ok(saysStripedGround('1931 brick flat block ... striped ground storey under a white band', undefined));
+  assert.ok(saysStripedGround('', 'striped red/cream brick, house windows and a grey stairhall door'));
+  assert.ok(saysStripedGround('ground floor banded in cream', undefined));
+  assert.ok(!saysStripedGround('red brick, white window bands', 'house doors and windows'));
+  assert.ok(!saysStripedGround('a striped awning over the shop', 'shopfront'), 'an awning is no striped ground storey');
+});
+
+test('measureStripePitch: a synthetic striped ground reads its pitch; plain brick reads none', () => {
+  const ppm = 40, width = 200, height = 200, rgb = new Uint8Array(width * height * 3);
+  const paint = (striped: boolean) => {
+    for (let y = 0; y < height; y++) {
+      const m = (height - y) / ppm, pale = striped && m % 0.3 < 0.09;
+      for (let x = 0; x < width; x++) { const i = (y * width + x) * 3, v = pale ? 200 : 110 + ((x * 7 + y * 13) % 9); rgb[i] = v; rgb[i + 1] = pale ? 190 : 70; rgb[i + 2] = pale ? 170 : 55; }
+    }
+  };
+  paint(true);
+  const r = measureStripePitch({rgb, width, height}, [0, width], ppm)!;
+  assert.ok(r && Math.abs(r.pitchM - 0.3) <= 0.03, JSON.stringify(r));
+  assert.ok(r.stripeM >= 0.05 && r.stripeM <= 0.15);
+  paint(false);
+  assert.equal(measureStripePitch({rgb, width, height}, [0, width], ppm), null);
+  assert.equal(profilePeriod([1, 1, 1, 1, 1, 1, 1, 1], 2, 4), null, 'a flat profile has no period');
+});
+
+test('stripedGround: drawn from the words when the design has no stripes, at the strip pitch, under the ground storey top', () => {
+  const a: any = {description: 'striped ground storey under a white band', rhythm: {groundFloor: 'striped red/cream brick'}, plots: [], schemaLimits: [],
+    design: {fronts: [{storeyHeights: [4.4, 3, 3, 3, 3], bands: 'storey'}], roof: {}, palette: {stone: '#ffffff'}}};
+  const s = stripedGround(a, [{n: 1, use: 'residential', groundStripe: null}, {n: 2, use: 'residential', groundStripe: {pitchM: 0.25, stripeM: 0.11}}])!;
+  assert.deepEqual(s.zone, {rise: [0.25, 4.25], pitch: 0.25, stripe: 0.11});
+  assert.match(s.read, /strip pitch 0.25/);
+  assert.deepEqual(groundStripeZone(3.2, null), {rise: [0.25, 3.05], pitch: 0.35, stripe: 0.09}, 'no period read: the defaults');
+  a.design.fronts[0].brickStripes = [{rise: [0.3, 3], pitch: 0.3, stripe: 0.1}];
+  assert.equal(stripedGround(a, []), null, 'already drawn');
+  delete a.design.fronts[0].brickStripes; a.description = 'plain brick'; a.rhythm.groundFloor = 'doors and windows';
+  assert.equal(stripedGround(a, []), null, 'not stated');
+});
+
+test('settleCrownSeries: twin necks share the lower rise and carry a light; a low raised block gets a fitted light (mieris-14-22)', () => {
+  const type: any = {crowns: {main: {gable: 'neck', crownAt: {from: 0, to: 0.42}, crownRise: 1.05}, blockL: {gable: 'flat', tower: {bays: {from: 0, to: 0}, cap: 'flat', rise: 0.85}}}, body: {storeyHeights: [3.9, 3.35, 3.3, 3.25]}};
+  const own: any = {fronts: [{gable: 'neck', crownAt: {from: 0.58, to: 1}, crownRise: 0.83, storeyHeights: [3.9, 3.35, 3.3, 3.25]}]};
+  const explicit: any = {fronts: [{gable: 'neck', crownAt: {from: 0, to: 1}, crownRise: 1.4, atticWindows: 0, storeyHeights: [3, 3, 3]}]};
+  const designs: any[] = [{id: 'd1', type}, {id: 'own3', design: own}, {id: 'own9', design: explicit}];
+  const plots: any[] = [{pandId: 'p0000000000000001', design: 'd1', placement: {crown: 'blockL'}}, {pandId: 'p0000000000000003', design: 'own3'}, {pandId: 'p0000000000000004', design: 'd1'}, {pandId: 'p0000000000000009', design: 'own9'}];
+  const notes = settleCrownSeries(designs, plots);
+  assert.equal(own.fronts[0].crownRise, 0.83); assert.equal(type.crowns.main.crownRise, 0.83, 'the pair takes the lower rise');
+  assert.equal(own.fronts[0].atticWindows, 1); assert.equal(type.crowns.main.atticWindows, 1);
+  assert.equal(explicit.fronts[0].atticWindows, 0, 'an explicit 0 stays');
+  assert.equal(explicit.fronts[0].crownRise, 1.4, 'a full-width neck beside a 0.42 one is no twin');
+  const t = type.crowns.blockL.tower;
+  assert.equal(t.lights, 'per-axis');
+  // per-axis fits when eaves + 0.3 u + lightRise u <= top - 0.2 (fit.ts)
+  assert.ok(0.3 * 3.25 + t.lightRise * 3.25 <= 0.85 * 3.25 - 0.2 + 1e-9 && t.lightRise >= 0.3, String(t.lightRise));
+  assert.ok(notes.some(n => n.startsWith('series')));
+  assert.deepEqual(settleCrownSeries(designs, plots), [], 'idempotent');
+});
+
+test('keepJudged: never worse than the previous judged draw (obrecht-12-20: round 12 overwrote round 11)', async () => {
+  const {keepJudged} = await import('./neverWorse.ts');
+  const stage = {verdict: 'stage', holds: []}, hold = (plots: number[][]) => ({verdict: 'hold', holds: plots.map((p, i) => ({id: `h${i}`, plots: p}))});
+  assert.equal(keepJudged(null, hold([[1]])).keep, 'next', 'nothing kept: the new draw');
+  assert.equal(keepJudged(stage, hold([[5]])).keep, 'prev', 'staged beats held');
+  assert.equal(keepJudged(hold([[5]]), stage).keep, 'next');
+  assert.equal(keepJudged(stage, stage).keep, 'next', 'both stage: the new draw');
+  assert.equal(keepJudged(hold([[5]]), hold([[5], [1, 2]])).keep, 'prev', 'fewer holding plots');
+  assert.equal(keepJudged(hold([[1, 2]]), hold([[5]])).keep, 'next');
+  assert.equal(keepJudged(hold([[5]]), hold([[5], [5]])).keep, 'prev', 'same plots, fewer holds');
+  assert.equal(keepJudged(hold([[5]]), hold([[5]])).keep, 'next', 'a tie keeps the new draw');
+});
+
+test('keepBetterJudged: the previous judged result goes back in place, the new draw aside', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const {snapshotJudged, keepBetterJudged} = await import('../../../../scripts/block-face/lean/never-worse.ts');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'never-worse-')), out = path.join(tmp, 'face'), snap = path.join(tmp, '_last-judged', 'face');
+  const put = (f: string, s: string) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, s); };
+  put(path.join(out, 'intent.json'), 'r11'); put(path.join(out, 'judged', 'verdict.json'), JSON.stringify({verdict: 'stage', holds: []}));
+  assert.ok(snapshotJudged(out, snap));
+  put(path.join(out, 'intent.json'), 'r12'); put(path.join(out, 'judged', 'verdict.json'), JSON.stringify({verdict: 'hold', holds: [{id: 'storey-height', plots: [5]}]}));
+  const k = keepBetterJudged(out, path.join(out, 'judged'), snap);
+  assert.equal(k.keep, 'prev');
+  assert.equal(fs.readFileSync(path.join(out, 'intent.json'), 'utf8'), 'r11');
+  const v = JSON.parse(fs.readFileSync(path.join(out, 'judged', 'verdict.json'), 'utf8'));
+  assert.equal(v.verdict, 'stage'); assert.equal(v.keptPrevious.rejectedVerdict, 'hold');
+  assert.equal(fs.readFileSync(path.join(out, 'rejected-draw', 'intent.json'), 'utf8'), 'r12');
+  fs.rmSync(tmp, {recursive: true, force: true});
+});

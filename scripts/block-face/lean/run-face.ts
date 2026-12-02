@@ -25,6 +25,10 @@ import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.
 import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
+import {LAST_STAGED_DIR} from '../../../src/canalRecall/blockFace/lean/neverWorse.ts';
+import {snapshotJudged} from './never-worse.ts';
+import {settleCrownSeries} from '../../../src/canalRecall/blockFace/lean/crownSeries.ts';
+import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
 import {keepInFamily, screenedHold, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
@@ -87,6 +91,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const t0 = Date.now(), ledgerFace = o.ledgerFace ?? face;
   const tokens = () => faceTokens(ledgerFace, readLedger());
   const outDir = path.resolve(LEAN_OUT, face);
+  // Round 13 (neverWorse.ts): the face's judged result is kept aside before this run overwrites it; the restage puts it
+  // back when the new draw judges worse.
+  snapshotJudged(outDir, path.resolve(LEAN_OUT, LAST_STAGED_DIR, face));
   fs.mkdirSync(outDir, {recursive: true});
   const state: Record<string, any> = {face, startedAt: new Date().toISOString(), models: {author: o.authorModel ?? 'claude-sonnet-5-5', judge: o.judgeModel ?? 'claude-sonnet-5-5', partition: o.partitionModel ?? 'claude-haiku-5-5'}, stages: {}};
   const stop = (status: LeanStatus, why: string) => { state.status = status; state.why = why; state.tokens = tokens(); state.seconds = Math.round((Date.now() - t0) / 1000); writeState(face, state); console.log(`${face}: ${status} (${why}); ${state.tokens} tokens`); return state; };
@@ -136,6 +143,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const rgb = new Uint8Array(data.buffer, data.byteOffset, data.length);
     for (const p of ff.plots) { const b = measureCorniceBand({rgb, width: info.width, height: info.height, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM}); if (b) p.corniceBand = b.hex; }
     state.stages.corniceBands = ff.plots.map(p => p.corniceBand ?? null);
+    // Round 13 (groundStripes.ts): the ground storey's stripe pitch per plot, for a striped ground the author names.
+    for (const p of ff.plots) p.groundStripe = measureStripePitch({rgb, width: info.width, height: info.height}, p.px, ff.pixelsPerMetre);
   }
   if (retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
 
@@ -193,6 +202,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keep(po.brick, familyOfPlot(p.pandId), p.design); }
     // Round 12: no crown taller than its span or 3DBAG allows, after any patch (author.ts crownShapeCap).
     for (const n of capDesignCrowns(fd.designs, fd.plots as any, ff.plots)) console.log(`${face}: crown cap ${n}`);
+    // Round 13: twin crowns share one rise, gables and raised blocks carry their lights (crownSeries.ts).
+    for (const n of settleCrownSeries(fd.designs, fd.plots)) console.log(`${face}: crown series ${n}`);
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
