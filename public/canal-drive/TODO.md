@@ -48,6 +48,21 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - helmers-2-10: install audit `opening-outside` (2 parts, 0.9 m², worst a 0.75 m² glass pane 14.6 m up);
     - lennepkade-1-17: install audit `opening-outside` (a 1.4 m² door) and `zfight`/`zfight-tight` (roof slate on brick, two bricks 2 cm apart); its GLB also differs from the judged draw (stone, frames, glass).
     Next: fix each at its cause in the faces lane, restage, then install. helmers-79-97 draws its walls far darker than its strip (strip/drawn 6.2 linear; the sunny-look gain caps at 2.5): check the colour in game. Curved erkers and dormer aedicules need schema approval. Kit still can't say: cream stone gable stripes, smooth/rusticated stucco, dormer scroll consoles/acroteria, a dentil course within budget, arched door on a painted ground, erker balustrade aprons.
+  - **Independent critique of all 46 faces (Fable, 2026-12-02; morning page "Before more rows"):** massing is right, surface is wrong. Ranked:
+    1. glass value and frame colour/weight;
+    2. ground storey (door leaves, pairs, plinth; `doorPairs`/`doorSurround`/`plinth` exist in the schema but are missing from kit-digest);
+    3. window size settle (photos 0.63–0.68 of bay, 0.67–0.74 of storey; the height settle is not landing);
+    4. roofline (hidden roof → cornice only; timber verge, dormer spire, cross-plot gable);
+    5. arch ring shape and tone (71 of 118 lighter than the wall);
+    6. series tint median;
+    7. cornice measured in shadow comes out olive (`white.ts`);
+    8. comb teeth instead of squat lintel blocks (live on nassau-145-152 and blasius-74-110);
+    9. baked shadow bands;
+    10. balcony span and consoles;
+    11. stucco surrounds and pilasters;
+    12. transient states.
+    Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. Waiting on David's go for the order. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
+  - **Colonnade follow-ups:** a POI/card entry with trivia ("mock Latin for 'a wise man does not piss into the wind'"). The pale neighbour, Kleine-Gartmanplantsoen 14–28 (BAG 0363100012174384), is staged generic but the generic route ignores `windowHead: round`.
   - **Face pipeline follow-ups (2026-12-02):** rounds 7–9 fixed big glass, budget, sash frames, casement lights, colour patch. Open:
     - **Glass tint** (no field; waits on David): the main reason rows read darker than photos.
     - **reij-28-42:** the r14 author dropped the cream bays; the r13 draw is kept but holds on colour (drawn too light).
@@ -64,7 +79,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
       - window size and rhythm (bilder-52-58);
       - raised gables (mieris-32-50; rerun under current code first).
       - roofs (obrecht-12-20): an overhanging timber gable is drawn as a flush stone triangle; mansard dormers are drawn on a flat roof; a tree-hidden crown copied the neighbour's gable (invention under occlusion).
-      Landmark lane: the Singelkerk strip's half-gable is a sliced roof plane; draw the real top from the panoramas. David flagged hals on 2026-12-02: its ground storey lacks continuity. The photo shows one cream run with a single fascia band and teal frames, but it is drawn plot by plot. The fix is row-level ground-storey continuity in the faces lane. David also flagged mieris-14-22: its doors are narrow flat slabs, against wide double panelled, glazed doors under multi-pane fanlights in segmental arches. And bilder-52-58: its windows are too small and evenly spaced, against the photo's tall grouped windows with dark spandrels. Round 18 narrowed the audit change, which had also passed real defects. Round 19 restaged all nine under current code, each identical to its judged draw.
+      Singelkerk strip: steps and speklagen merged 2026-12-02, but it still reads as half a gable, because the other half is Singel 450 (BAG 0363100012176301, rijksmonument 5401), which draws a plain cornice house. 450's spec is staged (copy in `_pruned-sheets/landmark-r6-singel450-20261202/`). The generic route would draw a second full gable, so it needs the recipe route plus a kit gap closed: a gable axis inside a front whose left flank sits on the neighbour. Also undrawn: the chimney and the stucco entresol ground storey. David flagged hals on 2026-12-02: its ground storey lacks continuity. The photo shows one cream run with a single fascia band and teal frames, but it is drawn plot by plot. The fix is row-level ground-storey continuity in the faces lane. David also flagged mieris-14-22: its doors are narrow flat slabs, against wide double panelled, glazed doors under multi-pane fanlights in segmental arches. And bilder-52-58: its windows are too small and evenly spaced, against the photo's tall grouped windows with dark spandrels. Round 18 narrowed the audit change, which had also passed real defects. Round 19 restaged all nine under current code, each identical to its judged draw.
     - Now hold: obrecht-12-20 (plot 5 storey height; the r11 draw is lost) and bellamy-127-141 (interference).
     - Fair-good: honthorst-42-50, baerle-136-146, bree-152-192, hasebroek-90-98, miereveld-1-13, maes-106-114, obrecht-19-27, mieris-32-50.
     - Fair: mieris-14-22, evertsen-145-155, vermeer-35-53, vermeer-16-28, ruysdael-41-57, ruysdael-15-55, obrecht-53-73, bree-151-195. Poor-fair, do not install: ruysdael-59-99.

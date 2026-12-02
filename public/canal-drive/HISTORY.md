@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Landmarks: the Homo sapiens colonnade, De Balie's side, Singelkerk's steps (2026-12-02)
+
+- **New landmark `homo-sapiens-colonnade`** on Kleine-Gartmanplantsoen, in the 19.7 m gap between De Balie and BAG 0363100012174384. Nothing drew it before.
+  - Seven columns 2.68 m apart on 2.9 m pedestals, entablature to 11.9 m.
+  - The frieze reads HOMO SAPIENS NON URINAT IN VENTUM, one word per bay.
+  - Measured from four dated Gemeente panoramas. Beam depth and taper are from Wikimedia Commons photos (CC BY-SA 4.0, CC BY 2.0), cited in the catalogue.
+  - The real letters are incised in the same grey stone. They are drawn dark so they read at game distance.
+- **De Balie's SE side** was the blank flank of its fitted box. It now draws the white plaster wall and the brick wing's segmental-arched sash windows, measured from four panoramas.
+- **Singelkerk strip:**
+  - Before, it was the church's 3DBAG roof plane cut to 1.96 m. It now draws the NW flank of a crow-stepped gable, steps at 13.8–16.3 m, and two speklagen.
+  - It still reads as half a gable: the other half is on Singel 450, staged but not published (see TODO).
+
 ## First batch: three faces installed (2026-12-02)
 
 David approved nine first-batch faces in chat on 2026-12-02 (the restage of 3772e37511 and ac4c465909 on the new kit, plus lennepkade-1-17). Each face's staged lean intent (`lean.json` `staged.intent`, from the face-restage and face-r4 lanes) was compiled under current code without installing, and its GLB was compared with the judged draw. A face installed only when every gate and the install GLB audit passed with no `--force-install`.

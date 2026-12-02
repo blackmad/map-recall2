@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The Homo sapiens colonnade on Max Euweplein",
+      "text": "The columned gateway from Leidseplein into Max Euweplein now stands on Kleine-Gartmanplantsoen: seven columns and a frieze reading HOMO SAPIENS NON URINAT IN VENTUM, mock Latin for 'a wise man does not piss into the wind'. Behind the right-hand columns, De Balie's side is no longer blank brick: its white plastered wall and the brick wing with two rows of arched windows show through, as in the street photos.",
+      "where": [
+        4.88333,
+        52.36288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-homo-sapiens-colonnade.jpg",
+          "alt": "The Max Euweplein colonnade, before and after",
+          "caption": "Before | after: an empty gap becomes the colonnade with its inscription.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.08,
+              0.1,
+              0.84,
+              0.85
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-de-balie-side.jpg",
+          "alt": "De Balie's side behind the colonnade, before and after",
+          "caption": "Before | after: blank brick becomes the white wall and arched windows.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.33,
+              0.25,
+              0.25,
+              0.7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Three streets get their real house rows",
       "text": "Tweede Helmersstraat 79–97, Blasiusstraat 74–110 and Ruysdaelkade 3–13 are now drawn as whole rows read from street photos, not as stock houses one by one. Each row has one cornice line, its white stone bands, arched doors and iron balconies where the photos show them.",
       "where": "Tweede Helmersstraat 79-97; Blasiusstraat 74-110; Ruysdaelkade 3-13",
