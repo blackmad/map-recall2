@@ -28,7 +28,6 @@ import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/mod
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
-import {applyPatches} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
 import {applyPatches, REVISE} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
@@ -242,7 +241,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // Multi-front own designs: the front split measured on the strip (windowSize.ts fitFrontSplit); their fronts' windows
       // are settled on the next round (r0s), once the render draws the measured split.
       const ms = measureSplits(await readRaw(ff.strip.image), {face, strip: JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8')),
-        fc: JSON.parse(fs.readFileSync(path.join(run2.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
       splits = ms.measured;
       if (ms.log.length) state.stages.frontSplits = ms.log.map(l => ({design: l.design, pand: l.pand, receipt: l.receipt}));
       // Souterrain and stoop (openingRows.ts, souterrain.ts, David 2026-12-01 on koninginneweg-5-13): a design whose plots
