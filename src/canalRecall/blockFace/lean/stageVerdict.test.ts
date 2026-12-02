@@ -99,7 +99,10 @@ test('rule 4: the colour ratio holds only on well-exposed plots', () => {
   const over = Array(4).fill({meanLuma: 205, clippedShare: 0.5}), good = Array(4).fill({meanLuma: 110, clippedShare: 0.01}), dark = Array(4).fill({meanLuma: 48, clippedShare: 0});
   assert.equal(stageVerdict(base(4, {colourRatios: ratios, exposure: over})).verdict, 'stage', 'helmers: overexposed strip');
   assert.equal(stageVerdict(base(4, {colourRatios: Object.fromEntries(plots(4).map(p => [p.pandId, 0.5])), exposure: dark})).verdict, 'stage', 'bilder: crushed strip');
-  assert.equal(stageVerdict(base(4, {colourRatios: ratios, exposure: good})).verdict, 'hold');
+  // Round 12: x6.6 on a well-exposed strip is a reading the colour patch distrusts (outside its trust band 0.55-1.8):
+  // the authored colour is kept and the face is not held for it; a trusted reading off the bar still holds.
+  assert.equal(stageVerdict(base(4, {colourRatios: ratios, exposure: good})).verdict, 'stage');
+  assert.equal(stageVerdict(base(4, {colourRatios: Object.fromEntries(plots(4).map(p => [p.pandId, 1.6])), exposure: good})).verdict, 'hold');
   assert.equal(stageVerdict(base(4, {colourRatios: Object.fromEntries(plots(4).map(p => [p.pandId, 1.05])), exposure: good})).verdict, 'stage');
   // The exposure measure: a clipped wall.
   const rgb = new Uint8Array(10 * 10 * 3).fill(250);

@@ -37,6 +37,18 @@ export const gableClass = (g: unknown) => NO_GABLE.has(g as string) ? 'none' : C
  */
 export const plumbBlock = (crown: Record<string, unknown>) => CURVED.has(crown.gable as string) && crown.crownCap === 'pediment';
 const ARCHED = new Set(['relieving', 'segmental']);
+/**
+ * Arched window or relieving arch (face round 12, mieris-14-22): the comparison folds relieving and segmental into one
+ * arched class because the read confuses them plot by plot. When most of a design's arched reads (at least 2, and two
+ * thirds) agree on one side, a design drawn on the other side is a mismatch: round 11's author drew relieving arches
+ * over square windows where 4 of 5 plots read segmental (round 9's drew segmental), and nothing caught it.
+ */
+const sideOf = (k: unknown): 'window' | 'relieving' | null => k === 'segmental' || k === 'round' ? 'window' : k === 'relieving' ? 'relieving' : null;
+export function archMajority(plots: readonly ReadPlot[]): 'window' | 'relieving' | null {
+  const sides = plots.map(p => sideOf(p.read?.windowHead)).filter((x): x is 'window' | 'relieving' => x !== null);
+  const w = sides.filter(x => x === 'window').length, r = sides.length - w;
+  return sides.length >= 2 && Math.max(w, r) >= (2 / 3) * sides.length ? (w > r ? 'window' : 'relieving') : null;
+}
 export const headClass = (k: unknown) => k === undefined || k === null || k === 'flat' ? 'flat' : ARCHED.has(k as string) ? 'arched' : String(k);
 
 /** The front, crown and ground a plot draws under an author answer (one-plot designs draw front0 only). */
@@ -60,6 +72,7 @@ const upperBays = (f: Obj): number | null => {
 /** Every disagreement between a design's front read and what it draws, per plot. */
 export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[]): ReadMismatch[] {
   const out: ReadMismatch[] = [];
+  const archSide = archMajority(plots);
   for (const p of plots) {
     const r = p.read;
     if (!r) continue;
@@ -72,6 +85,9 @@ export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[
     if (r.windowHead !== 'unsure') {
       const want = headClass(r.windowHead), have = headClass(d.windowHead?.kind);
       if (want !== have) out.push({design, n: p.n, field: 'windowHead', read: r.windowHead, drawn: String(d.windowHead?.kind ?? 'flat'), fix: `plot ${p.n}'s upper windows read ${r.windowHead} heads: windowHead.kind ${r.windowHead}${plots.length > 1 ? ' (a crown variant\'s own windowHead when its neighbours differ)' : ''}`});
+      else if (want === 'arched' && archSide && archSide === sideOf(r.windowHead) && sideOf(d.windowHead?.kind) !== archSide) out.push({design, n: p.n, field: 'windowHead', read: r.windowHead, drawn: String(d.windowHead?.kind), fix: archSide === 'window'
+        ? `plot ${p.n}'s windows are arched themselves (${r.windowHead}), as most of this design's plots read: windowHead.kind ${r.windowHead}, no tympanum (a relieving arch draws a square window under the arch)`
+        : `plot ${p.n}'s windows are square under a brick arch, as most of this design's plots read: windowHead.kind relieving with its tympanum`});
     }
     if (r.ground === 'shop-window' && !d.ground.shopfront && !d.ground.groundFront) out.push({design, n: p.n, field: 'ground', read: 'shop-window', drawn: 'house door', fix: `plot ${p.n}'s ground shows display glazing (BAG ${p.use}): ${p.use === 'residential' ? 'groundFront kind pui (a residential ground never takes a shopfront)' : 'a shopfront, or groundFront pui'} in a ground variant`});
     if (r.ground === 'house' && (d.ground.shopfront || d.ground.groundFront?.kind === 'pui') && p.use === 'residential') out.push({design, n: p.n, field: 'ground', read: 'house', drawn: d.ground.shopfront ? 'shopfront' : 'pui', fix: `plot ${p.n}'s ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)`});

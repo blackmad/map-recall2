@@ -49,3 +49,43 @@ test('capDesignCrowns: shared designs per crown variant, own designs on their fr
   assert.equal(designs[1].design.fronts[0].crownRise, 0.75);
   assert.deepEqual(capDesignCrowns(designs, plots, facts), [], 'idempotent');
 });
+
+test('reconcile: arched windows vs relieving arches by the design\'s majority read (mieris-14-22 round 11 drew relieving where 4 of 5 read segmental)', async () => {
+  const {archMajority, readMismatches, reconcileInCode} = await import('./reconcile.ts');
+  const read = (windowHead: string) => ({gable: 'none', stepCap: 'none', windowHead, ground: 'house', erker: 'none', cols: 3, wideCols: 0, colsSure: false}) as any;
+  const plots: any[] = ['segmental', 'relieving', 'segmental', 'segmental', 'segmental'].map((h, i) => ({n: i + 1, use: 'residential', read: read(h)}));
+  assert.equal(archMajority(plots), 'window');
+  const answer = (windowHead: unknown): any => ({description: 'x', design: {fronts: [{id: 'front0', storeys: 4, bays: 3, gable: 'cornice', cornice: 'simple', windowHead}], roof: {material: 'slate'}, palette: {}}, plots: plots.map(p => ({n: p.n})), rhythm: {}, schemaLimits: []});
+  const m = readMismatches('d1', answer({kind: 'relieving', tympanum: 'band'}), plots).filter(x => x.field === 'windowHead');
+  assert.deepEqual(m.map(x => x.n), [1, 3, 4, 5], 'the majority plots are charged; plot 2 (the read that agrees with the drawing) is not');
+  assert.match(m[0].fix, /arched themselves/);
+  assert.deepEqual(readMismatches('d1', answer({kind: 'segmental'}), plots).filter(x => x.field === 'windowHead'), [], 'round 9\'s drawing passes');
+  // split reads (2 and 2): no majority, the folded class stands
+  assert.equal(archMajority(plots.slice(0, 4).map((p, i) => ({...p, read: read(i % 2 ? 'relieving' : 'segmental')}))), null);
+  // the code fix draws the arched window on those plots, the kit accepting it
+  const r = reconcileInCode('d1', answer({kind: 'relieving', tympanum: 'band'}), plots, () => []);
+  const kinds = plots.map(p => { const c = r.answer.plots.find((x: any) => x.n === p.n)?.crown; return c && c !== 'main' ? (r.answer.crowns as any)[c].windowHead?.kind : (r.answer.design.fronts[0] as any).windowHead.kind; });
+  assert.deepEqual(kinds, ['segmental', 'relieving', 'segmental', 'segmental', 'segmental']);
+});
+
+test('colour gate: a reading the patch distrusted (outside the trust band) does not hold; trusted plots still gate (obrecht-12-20)', async () => {
+  const {stageVerdict, exposureUnread} = await import('./stageVerdict.ts');
+  const plots = ['a', 'b', 'c', 'd', 'e'].map((pandId, i) => ({n: i + 1, pandId}));
+  const exposure = plots.map(() => ({meanLuma: 120, clippedShare: 0.01}));
+  const judge: any[] = [{plots: plots.map(p => ({n: p.n, verdict: 'pass', tags: []})), identicalPlots: 'n/a'}];
+  const colour = {id: 'colour', pass: false, detail: 'strip over drawn (linear) median 0.466'} as any;
+  // d1/d2 plots read 0.38-0.47 (left as authored), d3's patched plots 0.9-1.0
+  const ratios = {a: 0.381, b: 0.469, c: 0.47, d: 0.92, e: 1.01};
+  const v = stageVerdict({plots, checks: [colour], judge, exposure, colourRatios: ratios});
+  assert.equal(v.holds.filter(h => h.id === 'colour').length, 0);
+  assert.match(v.repairs.find(h => h.id === 'colour')!.what, /authored colour kept on 3 plot\(s\)/);
+  const u = exposureUnread({plots, checks: [colour], exposure, colourRatios: ratios});
+  assert.equal(u.checks.find(c => c.id === 'colour')!.pass, true, 'the trusted median 0.965 passes');
+  // a trusted reading outside the bar still holds
+  const off = stageVerdict({plots, checks: [colour], judge, exposure, colourRatios: {a: 0.6, b: 0.62, c: 0.65, d: 0.7, e: 0.6}});
+  assert.equal(off.holds.filter(h => h.id === 'colour').length, 1);
+  // every reading distrusted: unread, not held
+  const all = exposureUnread({plots, checks: [colour], exposure, colourRatios: {a: 0.4, b: 0.45, c: 0.38, d: 0.41, e: 0.44}});
+  assert.equal(all.checks.filter(c => c.id === 'colour').length, 0);
+  assert.match(all.unread[0].detail!, /beyond the colour patch's trust band/);
+});

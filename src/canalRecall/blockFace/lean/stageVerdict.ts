@@ -26,6 +26,7 @@
 import {codedPlots, faceVerdict, type JudgeAnswer, type JudgeTag} from './judge.ts';
 import type {CheckResult} from './selfCheck.ts';
 import {RECAL_CHECKS, type Exposure} from './faceDefects.ts';
+import {COLOUR_PATCH} from './colourPatch.ts';
 
 export const STAGE_RULES = {
   /** Rule 2: the face holds when MORE than this share of its plots carry a persistent structural miss. */
@@ -172,12 +173,14 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
     }
   }
 
-  // Rule 4: the colour ratio on the plots the strip exposes well.
+  // Rule 4: the colour ratio on the plots the strip exposes well, and reads within the colour patch's trust band.
   if (i.colourRatios) {
     const ok = (pand: string) => { const k = i.plots.findIndex(p => p.pandId === pand), e = i.exposure?.[k]; return !!e && e.clippedShare <= r.exposure.clippedMax && e.meanLuma >= r.exposure.lumaMin && e.meanLuma <= r.exposure.lumaMax; };
-    const all = Object.entries(i.colourRatios), read = all.filter(([p]) => ok(p)), med = median(read.map(([, v]) => v));
+    const exposed = Object.entries(i.colourRatios).filter(([p]) => ok(p)), distrust = exposed.filter(([, v]) => !trusted(v));
+    const all = Object.entries(i.colourRatios).filter(([p]) => !distrust.some(([q]) => q === p)), read = all.filter(([p]) => ok(p)), med = median(read.map(([, v]) => v));
     const [lo, hi] = r.overDrawn;
-    if (!all.length) { /* no brick plot */ }
+    if (distrust.length) repairs.push({id: 'colour', rule: '4', what: `authored colour kept on ${distrust.length} plot(s): the strip reads ${distrust.map(([p, v]) => `${p.slice(-6)} x${v.toFixed(2)}`).join(', ')}, beyond the colour patch's trust band ${COLOUR_PATCH.trust.join('-')} (the panorama's exposure, not the brick)`});
+    if (!all.length) { /* no brick plot, or every exposed reading distrusted */ }
     else if (read.length / all.length < r.colourReadShare) repairs.push({id: 'colour', rule: '4', what: `colour ratio not read: ${all.length - read.length} of ${all.length} plots clipped or crushed on the strip (${all.map(([p]) => { const e = i.exposure?.[i.plots.findIndex(x => x.pandId === p)]; return e ? `${p.slice(-6)} luma ${Math.round(e.meanLuma)} clip ${Math.round(e.clippedShare * 100)} %` : `${p.slice(-6)} unread`; }).join(', ')})`});
     else if (med < lo || med > hi) holds.push({id: 'colour', rule: '4', what: `strip over drawn wall (linear) median ${med.toFixed(3)} on ${read.length} well-exposed plots, bar ${lo}-${hi}`});
   } else {
@@ -222,6 +225,12 @@ export function legacyVerdict(i: Pick<StageInput, 'checks' | 'judge'>): {verdict
   return {verdict: why.length ? 'hold' : 'stage', why};
 }
 
+/**
+ * Face round 12: a strip-over-drawn reading outside the colour patch's trust band is the reading the patch distrusted
+ * (it left the design's authored colour, colourPatch.ts designRatios); it neither holds the face nor votes in the median.
+ * The authored colour is still kept in its front-read family (keepInFamily), which is the tolerance it is judged by.
+ */
+const trusted = (v: number) => v >= COLOUR_PATCH.trust[0] && v <= COLOUR_PATCH.trust[1];
 /** A strip wall the exposure check flags: clipped past `clippedMax` or mean luma outside `lumaMin..lumaMax`. */
 export function exposureFlagged(e: Exposure | null | undefined, r: StageRules = STAGE_RULES): boolean {
   return !!e && (e.clippedShare > r.exposure.clippedMax || e.meanLuma < r.exposure.lumaMin || e.meanLuma > r.exposure.lumaMax);
@@ -247,12 +256,19 @@ export function exposureUnread(i: {plots: {pandId: string}[]; checks: CheckResul
       if (pands.length && flagged.length * 2 >= pands.length) unread.push({...c, detail: `unread (${flagged.length}/${pands.length} plots flagged by exposure: ${say(flagged)}): ${c.detail}`});
       else checks.push(c);
     } else if (c.id === 'colour' && i.colourRatios) {
-      const all = Object.entries(i.colourRatios), read = all.filter(([p]) => { const e = expOf(p); return !!e && !exposureFlagged(e, r); });
-      if (!all.length) checks.push(c);
-      else if (read.length / all.length < r.colourReadShare) unread.push({...c, detail: `unread (${all.length - read.length} of ${all.length} plots flagged by exposure: ${say(all.filter(([p]) => !read.some(([q]) => q === p)).map(([p]) => p))}): ${c.detail}`});
+      const exposed = (p: string) => { const e = expOf(p); return !!e && !exposureFlagged(e, r); };
+      const every = Object.entries(i.colourRatios), lit = every.filter(([p]) => exposed(p));
+      // Exposure first, as before: too few well-exposed plots and the ratio is unread.
+      if (!every.length) checks.push(c);
+      else if (lit.length / every.length < r.colourReadShare) unread.push({...c, detail: `unread (${every.length - lit.length} of ${every.length} plots flagged by exposure: ${say(every.filter(([p]) => !exposed(p)).map(([p]) => p))}): ${c.detail}`});
       else {
-        const med = median(read.map(([, v]) => v)), [lo, hi] = r.overDrawn;
-        checks.push({...c, pass: med >= lo && med <= hi, detail: `strip over drawn (linear) median ${med.toFixed(3)} on ${read.length} well-exposed plots of ${all.length}, bar ${lo}-${hi}`});
+        // Round 12: a well-exposed reading outside the colour patch's trust band does not vote (authored colour kept).
+        const distrust = lit.filter(([, v]) => !trusted(v)), read = lit.filter(([, v]) => trusted(v));
+        if (!read.length) unread.push({...c, detail: `unread (the strip reads ${distrust.map(([p, v]) => `${p.slice(-6)} x${v.toFixed(2)}`).join(', ')}, beyond the colour patch's trust band: authored colour kept): ${c.detail}`});
+        else {
+          const med = median(read.map(([, v]) => v)), [lo, hi] = r.overDrawn;
+          checks.push({...c, pass: med >= lo && med <= hi, detail: `strip over drawn (linear) median ${med.toFixed(3)} on ${read.length} well-exposed plots of ${every.length}${distrust.length ? ` (${distrust.length} beyond the trust band, authored colour kept)` : ''}, bar ${lo}-${hi}`});
+        }
       }
     } else checks.push(c);
   }

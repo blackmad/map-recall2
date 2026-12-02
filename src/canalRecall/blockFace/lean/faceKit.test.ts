@@ -240,7 +240,7 @@ test('exposure: opening-rows and colour are unread, not pass or hold, on strips 
   assert.deepEqual(b.checks.map(c => `${c.id}/${c.design}`), ['opening-rows/d5'], 'plot 6 reads at luma 71.6: its row count still gates');
   // Well-exposed majority: the colour ratio is re-read on the exposed plots and gates on that.
   const ok = exposureUnread({...bilder, exposure: bilder.exposure.map(e => ({...e, meanLuma: 120})), checks: [bilder.checks[2]]});
-  assert.equal(ok.unread.length, 0); assert.equal(ok.checks[0].pass, false); assert.match(ok.checks[0].detail, /median 0\.534 on 3 well-exposed/);
+  assert.equal(ok.unread.length, 0); assert.equal(ok.checks[0].pass, false); assert.match(ok.checks[0].detail, /median 0\.578 on 1 well-exposed plots of 3 \(2 beyond the trust band/, 'round 12: 0.486 and 0.534 are beyond the colour patch trust band and do not vote');
   assert.equal(exposureFlagged(null), false); assert.equal(exposureFlagged({meanLuma: 120, clippedShare: 0.2}), true);
   // Passing checks and a run with no exposure are untouched.
   assert.deepEqual(exposureUnread({...helmers, exposure: undefined}).checks.length, 4);
