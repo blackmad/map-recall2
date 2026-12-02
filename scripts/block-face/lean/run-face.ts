@@ -265,7 +265,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const stripCrowns = new Set<string>();
   const roofSeen = (pand: string) => { const r = ff.plots.find(p => p.pandId === pand)?.read?.roof; return r === 'visible' ? true : r ? false : undefined; };
   const settleCrowns = async (runDir: string, when: string) => {
-    const cs = await crownSettlesFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, roofMaxM: p.roofMaxM})), ppm: ff.pixelsPerMetre, fd, runDir, anchor: o.anchor, roofSeen, cameras: stripCameras(ff.strip)});
+    const cs = await crownSettlesFromRound(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, roofMaxM: p.roofMaxM})), ppm: ff.pixelsPerMetre, fd, runDir, anchor: o.anchor, roofSeen, cameras: stripCameras(stripRecord)});
     for (const x of cs) console.log(`${face}: ${when}: ${x.receipt}`);
     for (const x of cs.filter(y => y.drawn)) for (const p of x.pands) stripCrowns.add(p);
     if (cs.length) state.stages.crownAnchor = [...(state.stages.crownAnchor ?? []), ...cs.map(x => ({...x, when}))];
