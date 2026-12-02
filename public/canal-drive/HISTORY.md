@@ -17,6 +17,7 @@ David approved Round A after the independent critique. It adds no new descriptio
   - half-crown gable lights moved under the outline.
 - **Coplanar overlap:** reij's 1.15 m² came from brick stripes over the stone plinth; stripes now start at the plinth top.
 - **fit-golden moved, on purpose:** 191 recipes for frames, 10 for rings, 63 for door reveals and 151 for the shadow band.
+- **Tile compiler pilot golden updated:** +12 triangles per Bilderdijkstraat face house, from the cornice shadow band. The game changes only at the next tile or world recompile.
 - **Blocking check:** crops of the installed faces against their photos (Nassaukade, Blasius, Helmers, Ruysdaelkade) show no visible regression after the tympanum gate.
 - **Results:** all 46 faces were re-rendered under one code version (`artifacts/face-r4/roundA/` in the lane worktree).
   - On the critique's worst rows the change is small: Bellamyplein's cream small-pane windows, stepped gable blocks and roof terraces need description and kit work (Rounds B and C).

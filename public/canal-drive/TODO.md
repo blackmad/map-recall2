@@ -68,7 +68,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - David's call on the Ruysch cornice reversal;
     - a guard against glassTone equal to the wall (miereveld);
     - lennepkade-19-43 segmental heads have no ring.
-  - Next is Round B (description): show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first). Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
+  - Next is Round B (description): show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first).
+  - **The next tile/world recompile carries Round A to every recipe house** (frames, door reveals, cornice shadow band; the pilot golden moved by +12 triangles per Bilderdijkstraat face house). Before that recompile, ride or frame a sample of ordinary recipe houses outside the faces. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
   - **Round 20b leftovers (lane face-r4):**
     - run `crownHalves` after the revise;
     - find the 1.2 m² coplanar overlap on hals/reij (door-leaf geometry?);
