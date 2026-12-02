@@ -666,6 +666,36 @@
     "artifacts/face-e1/sheets/mieris-24-30-e1.png"
    ],
    "verdict": "the roof should be taller: at rise 0.72/0.74 the mansard reads 1.36-1.38 m in the panorama view, level with the photo's zinc face; towers, gables, crests and claws unchanged (intent diff: the two rises only). Gates pass."
+  },
+  "partToneF": {
+   "when": "2026-12-02",
+   "code": "916cd79197",
+   "mode": "anchored part-tone settle (scripts/block-face/lean/part-tone.ts) on the latest record; no author, no model calls; nothing staged or installed",
+   "from": "face-mieris-20261202/artifacts/face-mieris/new",
+   "out": "artifacts/face-tone/mieris-24-30/after (face-tone-20261202 worktree)",
+   "intentSha256": "f1830c56ba1570189ae0859a3013a3b3836ad2833ea04dc7879a6110b6b08064",
+   "polarity": {
+    "before": 6,
+    "after": 0
+   },
+   "receipts": [
+    "lean part tone (partTone.ts): own-121101 arch on plots 1 reads 1.10x the wall on the strip, drawn 0.73x (saturation 0.94x | 1.03x the wall's): the ring takes its own tone #d5c1ae",
+    "lean part tone (partTone.ts): own-121101 tympanum on plots 1 reads 1.14x the wall on the strip, drawn 0.74x (saturation 1.04x | 0.99x the wall's): the dark tympanum is dropped (the strip shows the field as the wall or lighter)",
+    "lean part tone (partTone.ts): own-121101 balcony on plots 1 reads 0.88x the wall on the strip, drawn 1.15x (saturation 0.86x | 0.02x the wall's): platform and consoles take #a79b8d",
+    "lean part tone (partTone.ts): own-109538 arch on plots 2 reads 1.25x the wall on the strip, drawn 0.71x (saturation 0.97x | 1.00x the wall's): the ring takes its own tone #efd7c6",
+    "lean part tone (partTone.ts): own-109538 tympanum on plots 2 reads 1.09x the wall on the strip, drawn 0.73x (saturation 0.95x | 0.97x the wall's): the dark tympanum is dropped (the strip shows the field as the wall or lighter)",
+    "lean part tone (partTone.ts): own-109538 balcony on plots 2 reads 0.80x the wall on the strip, drawn 1.39x (saturation 0.94x | 0.00x the wall's): platform and consoles take #8f8d78",
+    "lean part tone (partTone.ts): mieris-24-30-d2 arch on plots 3, 4 reads 1.09x the wall on the strip, drawn 0.71x (saturation 1.08x | 1.01x the wall's): the ring takes its own tone #f0d7c6",
+    "lean part tone (partTone.ts): mieris-24-30-d2 tympanum on plots 3, 4 reads 1.21x the wall on the strip, drawn 0.73x (saturation 1.19x | 1.00x the wall's): the dark tympanum is dropped (the strip shows the field as the wall or lighter)",
+    "lean part tone (partTone.ts): mieris-24-30-d2 balcony on plots 3, 4 reads 0.78x the wall on the strip, drawn 1.85x (saturation 0.98x | 0.00x the wall's): platform and consoles take #9c9d89",
+    "lean part tone (partTone.ts): own-121101 balcony correction: drawn 0.74x against the strip's 0.88x, scaled x1.18 to #c6b7a7",
+    "lean part tone (partTone.ts): own-109538 arch correction: drawn 1.21x against the strip's 1.42x, scaled x1.17 to #ffe5d3",
+    "lean part tone (partTone.ts): mieris-24-30-d2 balcony correction: drawn 1.17x against the strip's 0.78x, scaled x0.67 to #68695b"
+   ],
+   "holds": [],
+   "sheet": "artifacts/face-tone/mieris-24-30/mieris-24-30-tone.png (face-tone-20261202 worktree)",
+   "squint": "artifacts/face-tone/mieris-24-30/mieris-24-30-squint.png (face-tone-20261202 worktree)",
+   "verdict": "better: the arch heads now read as the photo's pale salmon eyebrows over every window (before: dark brown hoods, the opposite polarity), the tympanum fill the strip does not show is dropped, and the iron balconies read dark as photographed instead of white slabs; cornice, bands, frames, roof and everything David approved untouched. Polarity 6 -> 0. The eyebrows still read thinner than the photo's (a ring, not a ring plus tympanum)."
   }
  },
  "status": "failed",

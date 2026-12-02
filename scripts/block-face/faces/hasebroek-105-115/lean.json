@@ -1082,7 +1082,26 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "partToneF": {
+   "when": "2026-12-02",
+   "code": "916cd79197",
+   "mode": "anchored part-tone settle (scripts/block-face/lean/part-tone.ts) on the latest record; no author, no model calls; nothing staged or installed",
+   "from": "face-r4-20261202/artifacts/face-r4/roundA/hasebroek-105-115",
+   "out": "artifacts/face-tone/hasebroek-105-115/p1 (face-tone-20261202 worktree)",
+   "intentSha256": "0730813f3932c17cf67071bfb5c10a0efeab78f088af61ab519243cbbb19ba6d",
+   "polarity": {
+    "before": 0,
+    "after": 0
+   },
+   "receipts": [
+    "lean part tone (partTone.ts): own-233665 cornice on plots 4 reads 1.05x the wall on the strip, drawn 2.91x (saturation 0.44x | 0.17x the wall's): the strip cannot tell the cornice from the wall: merged, drawn in the wall brick #533d36"
+   ],
+   "holds": [],
+   "sheet": "artifacts/face-tone/hasebroek-105-115/hasebroek-105-115-tone.png (face-tone-20261202 worktree)",
+   "squint": "artifacts/face-tone/hasebroek-105-115/hasebroek-105-115-squint.png (face-tone-20261202 worktree)",
+   "verdict": "better: plot 4 (no. 115, own-233665) loses the cream cornice line the photo does not show (strip 1.05x the wall, drawn 2.91x); its eaves now meet the roof in the wall brick as photographed. Plots 1-3 keep their pale eaves line: the strip reads 1.28-1.40x there."
+  }
  },
  "designs": [
   {

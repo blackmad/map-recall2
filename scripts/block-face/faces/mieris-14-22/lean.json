@@ -958,6 +958,35 @@
     "dormers read about 0.3 m taller than the strip's white dormers",
     "no. 22 and no. 14 left axes: a pale glazed roof structure to about +1.0 m"
    ]
+  },
+  "partToneF": {
+   "when": "2026-12-02",
+   "code": "916cd79197",
+   "mode": "anchored part-tone settle (scripts/block-face/lean/part-tone.ts) on the latest record; no author, no model calls; nothing staged or installed",
+   "from": "face-e1-20261202/artifacts/face-e1/e1/mieris-14-22/s1",
+   "out": "artifacts/face-tone/mieris-14-22/after (face-tone-20261202 worktree)",
+   "intentSha256": "5ebc8f4bf16e64d35e9d2dbacd55e5050aac36ad5bac9c881299daa30b5313ac",
+   "polarity": {
+    "before": 0,
+    "after": 0
+   },
+   "receipts": [
+    "lean part tone (partTone.ts): own-109324 balcony on plots 1 reads 0.99x the wall on the strip, drawn 1.72x (saturation 0.58x | 0.00x the wall's): platform and consoles take #b0b7a9",
+    "lean part tone (partTone.ts): own-142608 balcony on plots 2 reads 0.95x the wall on the strip, drawn 1.85x (saturation 0.79x | 0.00x the wall's): platform and consoles take #d2c6b3",
+    "lean part tone (partTone.ts): own-142608 dormer on plots 2 reads 1.07x the wall on the strip, drawn 0.76x (saturation 0.30x | 0.48x the wall's): the dormer body takes #d1e4e6",
+    "lean part tone (partTone.ts): own-092773 dormer on plots 3 reads 1.01x the wall on the strip, drawn 0.75x (saturation 0.34x | 0.49x the wall's): the dormer body takes #d6dedd",
+    "lean part tone (partTone.ts): own-132153 balcony on plots 4 reads 0.87x the wall on the strip, drawn 1.38x (saturation 0.65x | 0.00x the wall's): platform and consoles take #b5b3a5",
+    "lean part tone (partTone.ts): own-136626 balcony on plots 5 reads 1.19x the wall on the strip, drawn 1.82x (saturation 0.72x | 0.01x the wall's): platform and consoles take #cacbb4",
+    "lean part tone (partTone.ts): own-109324 balcony correction: drawn 1.24x against the strip's 0.99x, scaled x0.80 to #8d9388",
+    "lean part tone (partTone.ts): own-142608 balcony correction: drawn 1.45x against the strip's 0.95x, scaled x0.66 to #8b8376",
+    "lean part tone (partTone.ts): own-142608 dormer correction: drawn 1.86x against the strip's 1.07x, scaled x0.58 to #788384",
+    "lean part tone (partTone.ts): own-092773 dormer correction: drawn 1.76x against the strip's 1.01x, scaled x0.57 to #7b807f",
+    "lean part tone (partTone.ts): own-136626 balcony correction: drawn 1.46x against the strip's 1.19x, scaled x0.82 to #a5a693"
+   ],
+   "holds": [],
+   "sheet": "artifacts/face-tone/mieris-14-22/mieris-14-22-tone.png (face-tone-20261202 worktree)",
+   "squint": "artifacts/face-tone/mieris-14-22/mieris-14-22-squint.png (face-tone-20261202 worktree)",
+   "verdict": "better: the balcony platforms and consoles now read dark grey under the iron rails as photographed (before: white slabs at 1.4-1.9x the wall). The arch rings were left: relative to the wall they already match (photo 0.95-1.19x, drawn 1.17x); the 'saturated orange' Fable saw is the whole face's saturation, wall included. The dormer body tone (#d1e4e6/#d6dedd) is set but invisible from the street: the kit draws the dormer front as a glass box, which the photo shows as a white panel (kit gap)."
   }
  },
  "designs": [
