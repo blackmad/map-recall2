@@ -817,15 +817,15 @@
   }
  },
  "de-balie": {
-  "sourceHash": "7a9455fe4949ac04",
+  "sourceHash": "ef419bc4b3082817",
   "buildVersion": 2,
-  "bytes": 32656,
-  "triangles": 1788,
+  "bytes": 28660,
+  "triangles": 1276,
   "lod2": {
-   "sourceHash": "7a9455fe4949ac04",
+   "sourceHash": "ef419bc4b3082817",
    "buildVersion": 6,
-   "bytes": 6032,
-   "triangles": 136
+   "bytes": 6900,
+   "triangles": 162
   }
  },
  "anne-frank-house": {

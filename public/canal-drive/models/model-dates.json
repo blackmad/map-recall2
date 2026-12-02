@@ -1652,18 +1652,18 @@
       "dateSource": "asset-update"
     },
     "de-balie": {
-      "updatedAt": "2026-12-01T21:15:34.786Z",
-      "version": "7a9455fe4949ac04",
+      "updatedAt": "2026-12-02T07:35:18.206Z",
+      "version": "ef419bc4b3082817",
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-01T21:15:57.770Z",
-      "version": "9b85a72d1e421484",
+      "updatedAt": "2026-12-02T07:32:59.973Z",
+      "version": "b8e1bd2226441aab",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-01T21:15:57.855Z",
-      "version": "0f7bca3237cb8a68",
+      "updatedAt": "2026-12-02T07:33:00.259Z",
+      "version": "78181923dd89d471",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -7207,8 +7207,8 @@
       "dateSource": "asset-update"
     },
     "singelkerk.lod1": {
-      "updatedAt": "2026-12-02T07:04:18.625Z",
-      "version": "4f7417a8b53f6610",
+      "updatedAt": "2026-12-02T07:26:26.363Z",
+      "version": "298eecfc166e925f",
       "dateSource": "asset-update"
     },
     "singelkerk.lod2": {

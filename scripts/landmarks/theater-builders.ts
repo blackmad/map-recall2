@@ -79,5 +79,22 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   // Three pointed dormers on the mansard and the chimney stacks.
   for(const x of [-5.4,0,5.4]){const z=zf-1.1;box(x,eave+.8,z,1.3,1.6,1.1,s);box(x,eave+1.05,z+.56,.75,1.1,.08,pane);gable(x,eave+2.4,z,1.5,1.1,1.2,'slate');}
   for(const x of [-7.2,-1.3,1.8,7.9])box(x,eave+2.6,zf-3.6,.6,2.2,.6,brick);
+  // SE side on the Max Euweplein passage, seen through the Homo Sapiens colonnade (lane landmark-r6-20261202, David's
+  // review 2026-12-02: "blank sloping brick wall"). Rectified onto the BAG side 0363100012168684 (RD 120674.22,486238.60
+  // -> 120657.75,486231.26, facing 156; artifacts/landmark-r6/fronts2/debalie-se: 2025-07-14 _02108, 2024-12-11
+  // Track09_Sphere_00224, 2022-04-26 _002545_pano_0000_000038, 2022-12-14 _002857_pano_0005_000066, 30-35 deg oblique):
+  // behind the 1 m pavilion return, a white-plastered wall to ~8.6 m from the front corner, then the red-brown brick wing
+  // with two rows of tall segmental-headed sash windows in white frames, axes ~9.6 / 13.0 / 15.6 m back, lower lights
+  // ~2.0-5.9 m, upper ~7.6-11.2 m. The fitted box runs deeper than the 18 m BAG side; the rest stays plain brick.
+  {const sx=-wd/2,face=(g:T.BufferGeometry,c:C,dz:number,y:number,out:number)=>{g.rotateY(-Math.PI/2);add(g,c,sx-out,y,zf-dz);};
+   box(sx-.06,0,zf-1.0-3.8,.12,eave-.3,7.6,'white');
+   const seg=(w:number,h:number)=>{const sh=new T.Shape(),rise=w*.18,R=(w*w/4+rise*rise)/(2*rise),th=Math.asin(Math.min(1,(w/2)/R));
+    sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(w/2,h-rise);sh.absarc(0,h-rise-(R-rise),R,Math.PI/2-th,Math.PI/2+th,false);sh.closePath();return sh;};
+   for(const d of [9.6,13.0,15.6])for(const [y0,y1] of [[2.0,5.9],[7.6,11.2]]){const w=1.3,h=y1-y0;
+    face(new T.ExtrudeGeometry(seg(w+.36,h+.24),{depth:.06,bevelEnabled:false,curveSegments:6}),brick,d,y0-.12,.005);
+    face(new T.ExtrudeGeometry(seg(w+.16,h+.1),{depth:.06,bevelEnabled:false,curveSegments:6}),'white',d,y0-.05,.065);
+    face(new T.ExtrudeGeometry(seg(w,h),{depth:.08,bevelEnabled:false,curveSegments:6}),pane,d,y0,.125);
+    box(sx-.229,y0,zf-d,.05,h-w*.18,.07,'white');box(sx-.229,y0+h*.48,zf-d,.05,.07,w,'white');box(sx-.16,y0-.18,zf-d,.32,.12,w+.3,s);}
+  }
  }else throw new Error(`No theatre builder for ${id}`);
 }
