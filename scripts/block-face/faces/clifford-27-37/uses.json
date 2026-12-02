@@ -1,0 +1,117 @@
+{
+ "street": "Cliffordstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118668",
+   "addresses": [
+    "Cliffordstraat 27",
+    "Cliffordstraat 29",
+    "Cliffordstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000606210"
+    },
+    {
+     "address": "Cliffordstraat 27",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012575923"
+    },
+    {
+     "address": "Cliffordstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012575924"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4692244705,
+     "lngLat": [
+      4.8719021,
+      52.3836905
+     ],
+     "tags": {
+      "amenity": "internet_cafe",
+      "name": "Goldenlive Cybernet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12165126025,
+     "lngLat": [
+      4.8719603,
+      52.3837438
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012062138",
+   "addresses": [
+    "Cliffordstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000606219"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109282",
+   "addresses": [
+    "Cliffordstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000606227"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106579",
+   "addresses": [
+    "Cliffordstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000606232"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

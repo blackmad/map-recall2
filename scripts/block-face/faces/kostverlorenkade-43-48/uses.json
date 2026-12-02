@@ -1,0 +1,218 @@
+{
+ "street": "Tweede Kostverlorenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012145755",
+   "addresses": [
+    "Tweede Kostverlorenkade 43A",
+    "Tweede Kostverlorenkade 43B",
+    "Tweede Kostverlorenkade 43C",
+    "Tweede Kostverlorenkade 43D",
+    "Tweede Kostverlorenkade 44A",
+    "Tweede Kostverlorenkade 44B",
+    "Tweede Kostverlorenkade 44C",
+    "Tweede Kostverlorenkade 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 43A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552274"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 43B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552275"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 43C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552276"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 44A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552278"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 44B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552279"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 44C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552280"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 44D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000552281"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 43D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000552277"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129073",
+   "addresses": [
+    "Tweede Kostverlorenkade 45A",
+    "Tweede Kostverlorenkade 45B",
+    "Tweede Kostverlorenkade 45C",
+    "Tweede Kostverlorenkade 45D",
+    "Tweede Kostverlorenkade 45E",
+    "Tweede Kostverlorenkade 46A",
+    "Tweede Kostverlorenkade 46B",
+    "Tweede Kostverlorenkade 46C",
+    "Tweede Kostverlorenkade 46D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 45A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552282"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 45B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552283"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 45C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552284"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 45D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552285"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 45E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000552286"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 46A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552287"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 46B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552288"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 46C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552289"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 46D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000552290"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142375",
+   "addresses": [
+    "Tweede Kostverlorenkade 47A",
+    "Tweede Kostverlorenkade 47B",
+    "Tweede Kostverlorenkade 47C",
+    "Tweede Kostverlorenkade 47D",
+    "Tweede Kostverlorenkade 48A",
+    "Tweede Kostverlorenkade 48B",
+    "Tweede Kostverlorenkade 48C",
+    "Tweede Kostverlorenkade 48D",
+    "Tweede Kostverlorenkade 48E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 47A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552291"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 47B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552292"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 47C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000552293"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 47D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000552294"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 48A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000552295"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 48B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000552296"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 48C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000552297"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 48D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000552298"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 48E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000552299"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "street": "Elisabeth Wolffstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012113462",
+   "addresses": [
+    "Elisabeth Wolffstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000631812"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122616",
+   "addresses": [
+    "Elisabeth Wolffstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000631804"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122615",
+   "addresses": [
+    "Elisabeth Wolffstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000631796"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129617",
+   "addresses": [
+    "Elisabeth Wolffstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000631788"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "street": "Wormerveerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012252835",
+   "addresses": [
+    "Wormerveerstraat 15",
+    "Wormerveerstraat 15A",
+    "Wormerveerstraat 15B",
+    "Wormerveerstraat 15C",
+    "Wormerveerstraat 15D",
+    "Wormerveerstraat 15E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 15",
+     "use": "onderwijsfunctie",
+     "areaM2": 2803,
+     "bagId": "0363010000876447"
+    }
+   ],
+   "units": 97,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098297",
+   "addresses": [
+    "Wormerveerstraat 17",
+    "Wormerveerstraat 19",
+    "Wormerveerstraat 21",
+    "Wormerveerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000876449"
+    },
+    {
+     "address": "Wormerveerstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000876455"
+    },
+    {
+     "address": "Wormerveerstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000876451"
+    },
+    {
+     "address": "Wormerveerstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000876453"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

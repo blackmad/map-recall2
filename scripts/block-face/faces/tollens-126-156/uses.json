@@ -1,0 +1,154 @@
+{
+ "street": "Tollensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150141",
+   "addresses": [
+    "Tollensstraat 144",
+    "Tollensstraat 146",
+    "Tollensstraat 148",
+    "Tollensstraat 150",
+    "Tollensstraat 152",
+    "Tollensstraat 154",
+    "Tollensstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tollensstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828843"
+    },
+    {
+     "address": "Tollensstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828845"
+    },
+    {
+     "address": "Tollensstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828847"
+    },
+    {
+     "address": "Tollensstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000828849"
+    },
+    {
+     "address": "Tollensstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828851"
+    },
+    {
+     "address": "Tollensstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000828853"
+    },
+    {
+     "address": "Tollensstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828855"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092539",
+   "addresses": [
+    "Tollensstraat 130",
+    "Tollensstraat 132",
+    "Tollensstraat 134",
+    "Tollensstraat 136",
+    "Tollensstraat 138",
+    "Tollensstraat 140",
+    "Tollensstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tollensstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828829"
+    },
+    {
+     "address": "Tollensstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000828831"
+    },
+    {
+     "address": "Tollensstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828833"
+    },
+    {
+     "address": "Tollensstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000828835"
+    },
+    {
+     "address": "Tollensstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828837"
+    },
+    {
+     "address": "Tollensstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000828839"
+    },
+    {
+     "address": "Tollensstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000828841"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142681",
+   "addresses": [
+    "Tollensstraat 126",
+    "Tollensstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 103",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000681805"
+    },
+    {
+     "address": "Tollensstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000828825"
+    },
+    {
+     "address": "Tollensstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000828827"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

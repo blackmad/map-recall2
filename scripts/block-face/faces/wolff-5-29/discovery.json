@@ -1,0 +1,1560 @@
+{
+ "street": "Elisabeth Wolffstraat",
+ "seed": "0363100012137148",
+ "members": [
+  "0363100012137148",
+  "0363100012149927",
+  "0363100012067053",
+  "0363100012095604",
+  "0363100012085213",
+  "0363100012127599",
+  "0363100012076925",
+  "0363100012091225",
+  "0363100012105973",
+  "0363100012093543",
+  "0363100012096622",
+  "0363100012086108",
+  "0363100012128419"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012128419 (face continues: 107399)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061795",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012063125",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012074050"
+  },
+  {
+   "pandId": "0363100012063322",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012064564",
+   "reason": "frontage 40.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012064672",
+   "reason": "frontage 32.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012065838",
+   "reason": "frontage 86.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012066463",
+   "reason": "frontage 68.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012066507",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012107399"
+  },
+  {
+   "pandId": "0363100012066717",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012067297",
+   "reason": "frontage 69.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068700",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068752",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068872",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068912",
+   "reason": "frontage 97.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068938",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012070135",
+   "reason": "frontage 119.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012071855",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012072157",
+   "reason": "frontage 114.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012073890",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012074050",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012134676"
+  },
+  {
+   "pandId": "0363100012075156",
+   "reason": "frontage 98.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012077162",
+   "reason": "frontage 40.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012078402",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012079579",
+   "reason": "frontage 108.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012081422",
+   "reason": "frontage 76.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012081781",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012081794",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012083175",
+   "reason": "frontage 115.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012083456",
+   "reason": "frontage 174.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012084210",
+   "reason": "frontage 42.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012063077",
+   "reason": "frontage 150.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012064291",
+   "reason": "frontage 144.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012065903",
+   "reason": "frontage 109.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012067598",
+   "reason": "frontage 38.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012068330",
+   "reason": "frontage 107.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012069855",
+   "reason": "frontage 216.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012076749",
+   "reason": "frontage 114.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012077880",
+   "reason": "frontage 40.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012077888",
+   "reason": "frontage 38.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012077995",
+   "reason": "frontage 126.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012079850",
+   "reason": "frontage 162.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012080804",
+   "reason": "frontage 235.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012080836",
+   "reason": "frontage 30.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012081848",
+   "reason": "frontage 150.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012082703",
+   "reason": "frontage 243.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012083793",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012124211"
+  },
+  {
+   "pandId": "0363100012085495",
+   "reason": "frontage 43.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012085816",
+   "reason": "frontage 66.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012087264",
+   "reason": "frontage 71.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012088314",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012063125"
+  },
+  {
+   "pandId": "0363100012088920",
+   "reason": "frontage 40.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012089628",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012090600",
+   "reason": "frontage 41.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012090601",
+   "reason": "frontage 43.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012091395",
+   "reason": "frontage 143.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012091485",
+   "reason": "frontage 44.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012093079",
+   "reason": "frontage 156.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012093620",
+   "reason": "frontage 150.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012093711",
+   "reason": "frontage 166.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012094559",
+   "reason": "frontage 149.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012095019",
+   "reason": "frontage 199.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012095336",
+   "reason": "frontage 79.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012097114",
+   "reason": "frontage 180.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012098702",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012100310",
+   "reason": "frontage 92.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012100509",
+   "reason": "frontage 76.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012101744",
+   "reason": "frontage 187.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012102029",
+   "reason": "frontage 76.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012102654",
+   "reason": "frontage 107.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012104333",
+   "reason": "frontage 119.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012105162",
+   "reason": "frontage 198.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012105186",
+   "reason": "frontage 104.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012086076",
+   "reason": "frontage 48.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012086480",
+   "reason": "frontage 168.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012086878",
+   "reason": "frontage 144.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012089058",
+   "reason": "frontage 121.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012089586",
+   "reason": "frontage 38.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012089902",
+   "reason": "frontage 156.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012091881",
+   "reason": "frontage 107.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012093309",
+   "reason": "frontage 110.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012093946",
+   "reason": "frontage 41.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012095814",
+   "reason": "frontage 129.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012096066",
+   "reason": "frontage 38.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012096164",
+   "reason": "frontage 132.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012098774",
+   "reason": "frontage 46.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012098775",
+   "reason": "frontage 45.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012099292",
+   "reason": "frontage 122.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012101270",
+   "reason": "frontage 181.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012103128",
+   "reason": "frontage 258.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012103503",
+   "reason": "frontage 133.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012106124",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012106936",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012107963",
+   "reason": "frontage 182.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012108144",
+   "reason": "frontage 171.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012108956",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012110524",
+   "reason": "frontage 187.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012110912",
+   "reason": "frontage 71.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012111006",
+   "reason": "frontage 174.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012111602",
+   "reason": "frontage 57.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012112034",
+   "reason": "frontage 129.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012113217",
+   "reason": "frontage 192.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012114294",
+   "reason": "frontage 198.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012114491",
+   "reason": "frontage 44.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012114497",
+   "reason": "frontage 125.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012115414",
+   "reason": "frontage 44.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012116121",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012117417",
+   "reason": "frontage 168.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012117683",
+   "reason": "frontage 225.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012118328",
+   "reason": "frontage 67.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012118412",
+   "reason": "frontage 68.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012118633",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012118921",
+   "reason": "frontage 32.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012118964",
+   "reason": "frontage 37.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012119093",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012137148"
+  },
+  {
+   "pandId": "0363100012120053",
+   "reason": "frontage 97.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012120186",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012120633",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012120892",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012121061",
+   "reason": "frontage 88.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012122905",
+   "reason": "frontage 139.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123232",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123588",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012107485",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012066507"
+  },
+  {
+   "pandId": "0363100012109388",
+   "reason": "frontage 108.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012109420",
+   "reason": "frontage 128.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012110417",
+   "reason": "frontage 143.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012112384",
+   "reason": "frontage 40.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012113152",
+   "reason": "frontage 43.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012113471",
+   "reason": "frontage 38.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012114631",
+   "reason": "frontage 36.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012115483",
+   "reason": "frontage 109.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012120183",
+   "reason": "frontage 107.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123006",
+   "reason": "frontage 41.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123007",
+   "reason": "frontage 41.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123744",
+   "reason": "frontage 95.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012123983",
+   "reason": "frontage 162.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012124095",
+   "reason": "frontage 91.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012125061",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012125556",
+   "reason": "frontage 129.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012125592",
+   "reason": "frontage 206.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012125629",
+   "reason": "frontage 38.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012126285",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012126339",
+   "reason": "frontage 68.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012126909",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012127433",
+   "reason": "frontage 135.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012128449",
+   "reason": "frontage 82.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012129218",
+   "reason": "frontage 39.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012130740",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012130852",
+   "reason": "frontage 186.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012131224",
+   "reason": "frontage 68.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132050",
+   "reason": "frontage 141.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132346",
+   "reason": "frontage 49.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132492",
+   "reason": "frontage 203.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132684",
+   "reason": "frontage 162.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012133005",
+   "reason": "frontage 44.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012134527",
+   "reason": "frontage 64.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012134562",
+   "reason": "frontage 180.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012135154",
+   "reason": "frontage 95.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012136889",
+   "reason": "frontage 201.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012138123",
+   "reason": "frontage 165.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012138133",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012125896",
+   "reason": "frontage 42.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012126136",
+   "reason": "frontage 237.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012129784",
+   "reason": "frontage 248.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012129992",
+   "reason": "frontage 138.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012130345",
+   "reason": "frontage 120.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012130468",
+   "reason": "frontage 44.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012130469",
+   "reason": "frontage 44.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012131653",
+   "reason": "frontage 38.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132077",
+   "reason": "frontage 111.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012132271",
+   "reason": "frontage 107.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012136574",
+   "reason": "frontage 32.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012136575",
+   "reason": "frontage 32.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012136827",
+   "reason": "frontage 136.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012138556",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012140626",
+   "reason": "frontage 163.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012141266",
+   "reason": "frontage 73.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012142878",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012143138",
+   "reason": "frontage 168.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012144149",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012144505",
+   "reason": "frontage 156.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012144569",
+   "reason": "frontage 113.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012144895",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012145270",
+   "reason": "frontage 144.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012145373",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012145593",
+   "reason": "frontage 131.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012146821",
+   "reason": "frontage 137.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012147482",
+   "reason": "frontage 30.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012148168",
+   "reason": "frontage 66.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012149058",
+   "reason": "frontage 108.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012150299",
+   "reason": "frontage 175.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012151070",
+   "reason": "frontage 78.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012151218",
+   "reason": "frontage 40.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012151455",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012151960",
+   "reason": "frontage 177.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012154082",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012155233",
+   "reason": "frontage 100.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012183176",
+   "reason": "frontage 121.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012183566",
+   "reason": "frontage 111.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012184239",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012184607",
+   "reason": "frontage 151.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012184701",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012085213"
+  },
+  {
+   "pandId": "0363100012184824",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012129617"
+  },
+  {
+   "pandId": "0363100012186275",
+   "reason": "frontage 35.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012186580",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012113076"
+  },
+  {
+   "pandId": "0363100012187325",
+   "reason": "frontage 123.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012138402",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012124211"
+  },
+  {
+   "pandId": "0363100012140685",
+   "reason": "frontage 184.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012140815",
+   "reason": "frontage 163.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012141698",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012124211"
+  },
+  {
+   "pandId": "0363100012142087",
+   "reason": "frontage 39.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012142088",
+   "reason": "frontage 39.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012148915",
+   "reason": "frontage 30.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012153177",
+   "reason": "frontage 142.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012159766",
+   "reason": "frontage 137.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012160399",
+   "reason": "frontage 132.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012164855",
+   "reason": "frontage 157.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012188064",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012096622"
+  },
+  {
+   "pandId": "0363100012189302",
+   "reason": "frontage 125.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012189422",
+   "reason": "frontage 53.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012190703",
+   "reason": "frontage 30.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012191666",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012149927"
+  },
+  {
+   "pandId": "0363100012191713",
+   "reason": "frontage 106.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012192154",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012095604"
+  },
+  {
+   "pandId": "0363100012192598",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012076925"
+  },
+  {
+   "pandId": "0363100012192712",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012067053"
+  },
+  {
+   "pandId": "0363100012193420",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012122616"
+  },
+  {
+   "pandId": "0363100012194172",
+   "reason": "frontage 42.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012194173",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012194174",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012194963",
+   "reason": "frontage 86.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012196719",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012198504",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012198505",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012199364",
+   "reason": "frontage 138.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012199466",
+   "reason": "frontage 173.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012199509",
+   "reason": "frontage 97.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012200337",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012202517",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012203073",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012067053"
+  },
+  {
+   "pandId": "0363100012203766",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012203876",
+   "reason": "frontage 182.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012203877",
+   "reason": "frontage 180.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012204035",
+   "reason": "frontage 81.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012205045",
+   "reason": "frontage 35.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012205203",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012205353",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012113462"
+  },
+  {
+   "pandId": "0363100012205659",
+   "reason": "frontage 32.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012205959",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012205964",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012122616"
+  },
+  {
+   "pandId": "0363100012205970",
+   "reason": "frontage 162.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012206909",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012067053"
+  },
+  {
+   "pandId": "0363100012208207",
+   "reason": "frontage 30.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012208729",
+   "reason": "frontage 165.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012189662",
+   "reason": "frontage 31.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012189747",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012125476"
+  },
+  {
+   "pandId": "0363100012190659",
+   "reason": "frontage 31.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012193196",
+   "reason": "frontage 145.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012195681",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012123626"
+  },
+  {
+   "pandId": "0363100012195712",
+   "reason": "frontage 30.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012200518",
+   "reason": "frontage 30.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012200823",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012125476"
+  },
+  {
+   "pandId": "0363100012201047",
+   "reason": "frontage 163.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012201917",
+   "reason": "frontage 123.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012201918",
+   "reason": "frontage 128.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012201921",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012125553"
+  },
+  {
+   "pandId": "0363100012203129",
+   "reason": "frontage 136.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012210193",
+   "reason": "frontage 133.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012210687",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012085213"
+  },
+  {
+   "pandId": "0363100012210803",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012095604"
+  },
+  {
+   "pandId": "0363100012212086",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012137148"
+  },
+  {
+   "pandId": "0363100012212820",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012212939",
+   "reason": "frontage 49.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012215464",
+   "reason": "frontage 95.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012215465",
+   "reason": "frontage 94.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012216955",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012217063",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012217920",
+   "reason": "frontage 121.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012217921",
+   "reason": "frontage 116.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012217948",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012113076"
+  },
+  {
+   "pandId": "0363100012219045",
+   "reason": "frontage 149.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012221152",
+   "reason": "frontage 160.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012223113",
+   "reason": "frontage 183.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012223433",
+   "reason": "frontage 136.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012223482",
+   "reason": "frontage 153.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012223563",
+   "reason": "frontage 119.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012223623",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012137148"
+  },
+  {
+   "pandId": "0363100012224173",
+   "reason": "frontage 32.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012224530",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012226261",
+   "reason": "frontage 130.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012226262",
+   "reason": "frontage 128.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012226263",
+   "reason": "frontage 140.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012226264",
+   "reason": "frontage 138.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012227621",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012137148"
+  },
+  {
+   "pandId": "0363100012227730",
+   "reason": "frontage 31.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012227923",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012228476",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012122615"
+  },
+  {
+   "pandId": "0363100012228818",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012229052",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012137148"
+  },
+  {
+   "pandId": "0363100012229664",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012229889",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012127599"
+  },
+  {
+   "pandId": "0363100012230132",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012231082",
+   "reason": "frontage 87.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012231385",
+   "reason": "frontage 103.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012231640",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012076925"
+  },
+  {
+   "pandId": "0363100012232846",
+   "reason": "frontage 167.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012233462",
+   "reason": "frontage 127.7 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012233542",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012237123"
+  },
+  {
+   "pandId": "0363100012234748",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012076925"
+  },
+  {
+   "pandId": "0363100012210194",
+   "reason": "frontage 133.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012214694",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012086108"
+  },
+  {
+   "pandId": "0363100012215540",
+   "reason": "frontage 139.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012215541",
+   "reason": "frontage 139.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012218007",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012125553"
+  },
+  {
+   "pandId": "0363100012222724",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012236302"
+  },
+  {
+   "pandId": "0363100012225469",
+   "reason": "frontage 30.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012230306",
+   "reason": "frontage 126.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012230486",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012139367"
+  },
+  {
+   "pandId": "0363100012234760",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012235709",
+   "reason": "frontage 84.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236755",
+   "reason": "frontage 86.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236870",
+   "reason": "frontage 85.3 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237055",
+   "reason": "frontage 96.2 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237123",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237186",
+   "reason": "frontage 36.6 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237247",
+   "reason": "no frontage on Elisabeth Wolffstraat: No footprint edge faces Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237249",
+   "reason": "sightline to Elisabeth Wolffstraat crosses 0363100012085453"
+  },
+  {
+   "pandId": "0363100012237259",
+   "reason": "frontage 32.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237335",
+   "reason": "frontage 154.0 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012243802",
+   "reason": "frontage 144.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012235313",
+   "reason": "frontage 135.5 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012235445",
+   "reason": "frontage 127.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236003",
+   "reason": "frontage 146.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236266",
+   "reason": "frontage 139.9 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236418",
+   "reason": "frontage 152.1 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012236973",
+   "reason": "frontage 115.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237082",
+   "reason": "frontage 107.8 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012237142",
+   "reason": "frontage 112.4 m from Elisabeth Wolffstraat"
+  },
+  {
+   "pandId": "0363100012063790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113462",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134676",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151039",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166622",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012137148",
+   "alongM": 0,
+   "widthM": 7,
+   "eavesM": 12.77,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012149927",
+   "alongM": 7.01,
+   "widthM": 7.02,
+   "eavesM": 12.64,
+   "roofMaxM": 17.58,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067053",
+   "alongM": 14.02,
+   "widthM": 7.01,
+   "eavesM": 12.61,
+   "roofMaxM": 17.36,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012095604",
+   "alongM": 21.03,
+   "widthM": 7.01,
+   "eavesM": 12.46,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012085213",
+   "alongM": 28.04,
+   "widthM": 7.01,
+   "eavesM": 12.51,
+   "roofMaxM": 16.39,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127599",
+   "alongM": 35.05,
+   "widthM": 7.01,
+   "eavesM": 12.77,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076925",
+   "alongM": 42.06,
+   "widthM": 7.01,
+   "eavesM": 12.81,
+   "roofMaxM": 17.72,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012091225",
+   "alongM": 49.07,
+   "widthM": 7.01,
+   "eavesM": 12.88,
+   "roofMaxM": 15.57,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105973",
+   "alongM": 56.08,
+   "widthM": 7,
+   "eavesM": 12.65,
+   "roofMaxM": 16.15,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012093543",
+   "alongM": 63.08,
+   "widthM": 7,
+   "eavesM": 12.79,
+   "roofMaxM": 15.57,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096622",
+   "alongM": 70.08,
+   "widthM": 7,
+   "eavesM": 13.2,
+   "roofMaxM": 15.75,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086108",
+   "alongM": 77.08,
+   "widthM": 7,
+   "eavesM": 12.77,
+   "roofMaxM": 15.97,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128419",
+   "alongM": 84.09,
+   "widthM": 6.97,
+   "eavesM": 14,
+   "roofMaxM": 17.25,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  }
+ ]
+}

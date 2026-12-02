@@ -1,0 +1,64 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083175",
+   "addresses": [
+    "De Clercqstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 125-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000617172"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104333",
+   "addresses": [
+    "De Clercqstraat 127",
+    "De Clercqstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 129",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000546045"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8989008154,
+     "lngLat": [
+      4.8653231,
+      52.369898
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:street": "De Clercqstraat",
+      "amenity": "pub",
+      "name": "Café Thuys",
+      "start_date": "2005",
+      "website": "https://www.cafe-thuys.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

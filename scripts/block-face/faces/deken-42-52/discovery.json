@@ -1,0 +1,799 @@
+{
+ "street": "Agatha Dekenstraat",
+ "seed": "0363100012155507",
+ "members": [
+  "0363100012166207",
+  "0363100012163978",
+  "0363100012157799",
+  "0363100012159576",
+  "0363100012093238",
+  "0363100012155507"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012164493 21.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012157433 6.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061822",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012097002"
+  },
+  {
+   "pandId": "0363100012071671",
+   "reason": "frontage 78.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012071805",
+   "reason": "frontage 77.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "frontage 91.0 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012100992",
+   "reason": "frontage 45.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012106314",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012093535"
+  },
+  {
+   "pandId": "0363100012111661",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012156356"
+  },
+  {
+   "pandId": "0363100012140723",
+   "reason": "frontage 78.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012152126",
+   "reason": "frontage 78.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012066222",
+   "reason": "frontage 47.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012067143",
+   "reason": "frontage 62.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012072007",
+   "reason": "frontage 72.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012153331"
+  },
+  {
+   "pandId": "0363100012091722",
+   "reason": "frontage 76.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012093786",
+   "reason": "frontage 118.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012101150",
+   "reason": "frontage 55.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012112967",
+   "reason": "frontage 105.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012116959",
+   "reason": "frontage 52.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012125392",
+   "reason": "frontage 81.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012144382",
+   "reason": "frontage 69.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153154",
+   "reason": "frontage 96.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153217",
+   "reason": "frontage 53.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153430",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012159339"
+  },
+  {
+   "pandId": "0363100012133765",
+   "reason": "frontage 68.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012145890",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153729",
+   "reason": "frontage 36.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153819",
+   "reason": "frontage 67.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012154229",
+   "reason": "frontage 37.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012154230",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157187",
+   "reason": "frontage 37.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153391",
+   "reason": "frontage 35.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012153468",
+   "reason": "frontage 35.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012156935",
+   "reason": "frontage 45.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158919",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157443",
+   "reason": "frontage 76.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157730",
+   "reason": "frontage 91.8 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157876",
+   "reason": "frontage 35.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158350",
+   "reason": "frontage 31.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158557",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012159339",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012166207"
+  },
+  {
+   "pandId": "0363100012159793",
+   "reason": "frontage 48.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012159962",
+   "reason": "frontage 34.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012160094",
+   "reason": "frontage 94.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012160346",
+   "reason": "frontage 86.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161009",
+   "reason": "frontage 76.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012162005",
+   "reason": "frontage 38.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012162287",
+   "reason": "frontage 102.0 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012163272",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012159339"
+  },
+  {
+   "pandId": "0363100012163720",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157188",
+   "reason": "frontage 37.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157981",
+   "reason": "frontage 36.8 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158294",
+   "reason": "frontage 36.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158920",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012160333",
+   "reason": "frontage 96.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161466",
+   "reason": "frontage 67.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161590",
+   "reason": "frontage 36.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161591",
+   "reason": "frontage 36.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012162176",
+   "reason": "frontage 67.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012162389",
+   "reason": "frontage 68.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012162979",
+   "reason": "frontage 67.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012163665",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012163666",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012157274",
+   "reason": "frontage 66.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158103",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012156338"
+  },
+  {
+   "pandId": "0363100012158295",
+   "reason": "frontage 36.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012158384",
+   "reason": "frontage 35.0 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012160350",
+   "reason": "frontage 40.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161002",
+   "reason": "frontage 67.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012161564",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012156338"
+  },
+  {
+   "pandId": "0363100012163844",
+   "reason": "frontage 66.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012166622",
+   "reason": "frontage 37.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012183222",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012183687",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012158588"
+  },
+  {
+   "pandId": "0363100012184048",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012155691"
+  },
+  {
+   "pandId": "0363100012187120",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012162551"
+  },
+  {
+   "pandId": "0363100012187121",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012187272",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012104730"
+  },
+  {
+   "pandId": "0363100012190040",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012164888"
+  },
+  {
+   "pandId": "0363100012192418",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012197370",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012199597",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012157946"
+  },
+  {
+   "pandId": "0363100012205835",
+   "reason": "frontage 86.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012164492",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012165448",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012153331"
+  },
+  {
+   "pandId": "0363100012166505",
+   "reason": "frontage 76.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012166965",
+   "reason": "frontage 43.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012183366",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012185144",
+   "reason": "frontage 76.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012187019",
+   "reason": "frontage 58.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012187969",
+   "reason": "frontage 40.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012191260",
+   "reason": "frontage 48.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012191958",
+   "reason": "frontage 57.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012197601",
+   "reason": "frontage 57.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012202718",
+   "reason": "frontage 53.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012204471",
+   "reason": "frontage 31.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012163869",
+   "reason": "frontage 87.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012165666",
+   "reason": "frontage 68.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012166586",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012167185",
+   "reason": "frontage 67.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012167414",
+   "reason": "frontage 37.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012167415",
+   "reason": "frontage 37.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012184484",
+   "reason": "frontage 30.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012185724",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012203742",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012158492"
+  },
+  {
+   "pandId": "0363100012205837",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012236901"
+  },
+  {
+   "pandId": "0363100012208869",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012164759"
+  },
+  {
+   "pandId": "0363100012165766",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012156338"
+  },
+  {
+   "pandId": "0363100012165925",
+   "reason": "frontage 66.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012165926",
+   "reason": "frontage 66.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012166272",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012156338"
+  },
+  {
+   "pandId": "0363100012187885",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012152661"
+  },
+  {
+   "pandId": "0363100012191455",
+   "reason": "frontage 39.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012197462",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012161113"
+  },
+  {
+   "pandId": "0363100012200535",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012161113"
+  },
+  {
+   "pandId": "0363100012208475",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012159817"
+  },
+  {
+   "pandId": "0363100012210126",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012125260"
+  },
+  {
+   "pandId": "0363100012212378",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012215193",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012218605",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012153108"
+  },
+  {
+   "pandId": "0363100012219880",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012158848"
+  },
+  {
+   "pandId": "0363100012222427",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012224860",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012152635"
+  },
+  {
+   "pandId": "0363100012229405",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012232726",
+   "reason": "frontage 30.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236739",
+   "reason": "frontage 63.0 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012208946",
+   "reason": "frontage 36.8 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012212769",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012216958",
+   "reason": "frontage 43.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012221150",
+   "reason": "frontage 55.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012222290",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012226226",
+   "reason": "frontage 49.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012230727",
+   "reason": "no frontage on Agatha Dekenstraat: No footprint edge faces Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012233538",
+   "reason": "frontage 56.4 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "frontage 85.5 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012233696",
+   "reason": "frontage 57.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236297",
+   "reason": "frontage 65.6 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236554",
+   "reason": "frontage 40.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236761",
+   "reason": "frontage 74.9 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236819",
+   "reason": "frontage 44.3 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236856",
+   "reason": "frontage 36.8 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012237316",
+   "reason": "frontage 114.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012239620",
+   "reason": "frontage 87.7 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012210667",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012157753"
+  },
+  {
+   "pandId": "0363100012212751",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012157753"
+  },
+  {
+   "pandId": "0363100012215357",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012164759"
+  },
+  {
+   "pandId": "0363100012218331",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012153427"
+  },
+  {
+   "pandId": "0363100012218550",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012163536"
+  },
+  {
+   "pandId": "0363100012223327",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012236901"
+  },
+  {
+   "pandId": "0363100012236612",
+   "reason": "frontage 68.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012210596",
+   "reason": "frontage 56.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012211540",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012159817"
+  },
+  {
+   "pandId": "0363100012222723",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012152661"
+  },
+  {
+   "pandId": "0363100012230607",
+   "reason": "sightline to Agatha Dekenstraat crosses 0363100012163536"
+  },
+  {
+   "pandId": "0363100012232032",
+   "reason": "frontage 60.8 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012233518",
+   "reason": "frontage 35.2 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012236057",
+   "reason": "frontage 69.1 m from Agatha Dekenstraat"
+  },
+  {
+   "pandId": "0363100012067946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106023",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120306",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125260",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153427",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155691",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156338",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152661",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158848",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162551",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159817",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164759",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236901",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012166207",
+   "alongM": -25.64,
+   "widthM": 4.67,
+   "eavesM": 9.81,
+   "roofMaxM": 12.7,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163978",
+   "alongM": -20.73,
+   "widthM": 5.16,
+   "eavesM": 9.42,
+   "roofMaxM": 12.42,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157799",
+   "alongM": -15.57,
+   "widthM": 5.16,
+   "eavesM": 9.38,
+   "roofMaxM": 12.45,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159576",
+   "alongM": -10.41,
+   "widthM": 5.16,
+   "eavesM": 9.39,
+   "roofMaxM": 12.47,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012093238",
+   "alongM": -5.24,
+   "widthM": 5.16,
+   "eavesM": 9.54,
+   "roofMaxM": 12.14,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155507",
+   "alongM": 0,
+   "widthM": 5.33,
+   "eavesM": 9.93,
+   "roofMaxM": 12.14,
+   "storeys3dbag": 4,
+   "builtYear": 1875,
+   "uncertainty": []
+  }
+ ]
+}

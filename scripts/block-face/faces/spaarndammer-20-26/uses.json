@@ -1,0 +1,194 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071868",
+   "addresses": [
+    "Spaarndammerstraat 24A",
+    "Spaarndammerstraat 24B",
+    "Spaarndammerstraat 24C",
+    "Spaarndammerstraat 24D",
+    "Spaarndammerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000814950"
+    },
+    {
+     "address": "Spaarndammerstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000814951"
+    },
+    {
+     "address": "Spaarndammerstraat 26",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000814957"
+    },
+    {
+     "address": "Spaarndammerstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012098955"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733722850,
+     "lngLat": [
+      4.8815241,
+      52.387051
+     ],
+     "tags": {
+      "amenity": "veterinary",
+      "name": "Dierenkliniek Amsterdam",
+      "opening_hours": "Mo,We,Fr 09:00-20:00; Tu,Th 09:00-18:00; Sa 10:00-13:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118476",
+   "addresses": [
+    "Spaarndammerstraat 22A",
+    "Spaarndammerstraat 22B",
+    "Spaarndammerstraat 22E",
+    "Spaarndammerstraat 22F",
+    "Spaarndammerstraat 22C",
+    "Spaarndammerstraat 22G",
+    "Spaarndammerstraat 22D",
+    "Spaarndammerstraat 22H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814924"
+    },
+    {
+     "address": "Spaarndammerstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814925"
+    },
+    {
+     "address": "Spaarndammerstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814926"
+    },
+    {
+     "address": "Spaarndammerstraat 22F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814927"
+    },
+    {
+     "address": "Spaarndammerstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814928"
+    },
+    {
+     "address": "Spaarndammerstraat 22G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814929"
+    },
+    {
+     "address": "Spaarndammerstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814930"
+    },
+    {
+     "address": "Spaarndammerstraat 22H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814931"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113240",
+   "addresses": [
+    "Spaarndammerstraat 20A",
+    "Spaarndammerstraat 20F",
+    "Spaarndammerstraat 20D",
+    "Spaarndammerstraat 20H",
+    "Spaarndammerstraat 20G",
+    "Spaarndammerstraat 20C",
+    "Spaarndammerstraat 20E",
+    "Spaarndammerstraat 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000809726"
+    },
+    {
+     "address": "Spaarndammerstraat 20F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000809729"
+    },
+    {
+     "address": "Spaarndammerstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000812241"
+    },
+    {
+     "address": "Spaarndammerstraat 20H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000812242"
+    },
+    {
+     "address": "Spaarndammerstraat 20G",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000812240"
+    },
+    {
+     "address": "Spaarndammerstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000812119"
+    },
+    {
+     "address": "Spaarndammerstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000809727"
+    },
+    {
+     "address": "Spaarndammerstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000809728"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

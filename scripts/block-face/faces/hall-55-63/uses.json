@@ -1,0 +1,118 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134204",
+   "addresses": [
+    "Van Hallstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 55-H",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001008204"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073657",
+   "addresses": [
+    "Van Hallstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001019646"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124864",
+   "addresses": [
+    "Van Hallstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 59-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000839307"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 148575696,
+     "lngLat": [
+      4.8707229,
+      52.3827964
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1051GZ",
+      "addr:street": "Van Hallstraat",
+      "amenity": "fuel",
+      "brand": "TinQ",
+      "brand:wikidata": "Q2132028",
+      "compressed_air": "no",
+      "fuel:diesel": "yes",
+      "fuel:e10": "yes",
+      "name": "TinQ",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "operator": "TinQ",
+      "website": "https://www.tinq.nl/tankstations/amsterdam-van-hallstraat",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140421",
+   "addresses": [
+    "Van Hallstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000839312"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109596",
+   "addresses": [
+    "Van Hallstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000967547"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

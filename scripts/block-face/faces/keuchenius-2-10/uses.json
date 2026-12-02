@@ -1,0 +1,127 @@
+{
+ "street": "Tweede Keucheniusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237066",
+   "addresses": [
+    "Tweede Keucheniusstraat 8",
+    "Tweede Keucheniusstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Keucheniusstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000552165"
+    },
+    {
+     "address": "Tweede Keucheniusstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010001002785"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104959",
+   "addresses": [
+    "Tweede Keucheniusstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Keucheniusstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552157"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14024371609,
+     "lngLat": [
+      4.8693029,
+      52.3806869
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "6"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012109691",
+   "addresses": [
+    "Tweede Keucheniusstraat 2",
+    "Tweede Keucheniusstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 202",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000835177"
+    },
+    {
+     "address": "Van Beuningenplein 204",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000835178"
+    },
+    {
+     "address": "Tweede Keucheniusstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001002784"
+    },
+    {
+     "address": "Van Beuningenplein 198",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001000648"
+    },
+    {
+     "address": "Van Beuningenplein 200",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000835176"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14024371608,
+     "lngLat": [
+      4.8694113,
+      52.3807047
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "yes",
+      "material": "wood",
+      "seats": "6"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  }
+ ]
+}

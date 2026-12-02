@@ -1,0 +1,206 @@
+{
+ "street": "Joan Melchior Kemperstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164009",
+   "addresses": [
+    "Joan Melchior Kemperstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 95-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000691233"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157623",
+   "addresses": [
+    "Joan Melchior Kemperstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000691237"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167019",
+   "addresses": [
+    "Joan Melchior Kemperstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691241"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236150",
+   "addresses": [
+    "Joan Melchior Kemperstraat 101",
+    "Joan Melchior Kemperstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691249"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691260"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153082",
+   "addresses": [
+    "Joan Melchior Kemperstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691270"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156204",
+   "addresses": [
+    "Joan Melchior Kemperstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691279"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164483",
+   "addresses": [
+    "Joan Melchior Kemperstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691287"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156570",
+   "addresses": [
+    "Joan Melchior Kemperstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691295"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236372",
+   "addresses": [
+    "Joan Melchior Kemperstraat 113",
+    "Joan Melchior Kemperstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691303"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000691311"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236218",
+   "addresses": [
+    "Joan Melchior Kemperstraat 117",
+    "Joan Melchior Kemperstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691319"
+    },
+    {
+     "address": "Joan Melchior Kemperstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000691324"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166767",
+   "addresses": [
+    "Joan Melchior Kemperstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joan Melchior Kemperstraat 121-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001000683"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

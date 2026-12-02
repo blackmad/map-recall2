@@ -1,0 +1,311 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012087765",
+   "addresses": [
+    "Van Hogendorpstraat 166",
+    "Van Hogendorpstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 65",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000839321"
+    },
+    {
+     "address": "Van Hogendorpstraat 166-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000840768"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809003068,
+     "lngLat": [
+      4.8708325,
+      52.3826681
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:postcode": "1051GZ",
+      "addr:street": "Van Hallstraat",
+      "amenity": "restaurant",
+      "image": "https://debuurman-amsterdam.nl/wp-content/uploads/2025/04/DB-Restaurant-and-Staff-WEB-0804.jpg",
+      "name": "De Buurman",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "phone": "+31 20 488 5872",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://debuurman-amsterdam.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012143653",
+   "addresses": [
+    "Van Hogendorpstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 164-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000840760"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065928",
+   "addresses": [
+    "Van Hogendorpstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 162-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840752"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150370",
+   "addresses": [
+    "Van Hogendorpstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840744"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071374",
+   "addresses": [
+    "Van Hogendorpstraat 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840736"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097829",
+   "addresses": [
+    "Van Hogendorpstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 156-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001167768"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118666",
+   "addresses": [
+    "Van Hogendorpstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 154-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000955841"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095033",
+   "addresses": [
+    "Van Hogendorpstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001003460"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117722",
+   "addresses": [
+    "Van Hogendorpstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001003459"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076894",
+   "addresses": [
+    "Van Hogendorpstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840696"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096828",
+   "addresses": [
+    "Van Hogendorpstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000840688"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098539",
+   "addresses": [
+    "Van Hogendorpstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840680"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079051",
+   "addresses": [
+    "Van Hogendorpstraat 140",
+    "Van Hogendorpstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 142-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000840667"
+    },
+    {
+     "address": "Van Hogendorpstraat 140-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003721265"
+    },
+    {
+     "address": "Van Hogendorpstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010003721267"
+    },
+    {
+     "address": "Van Hogendorpstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012065460"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111343",
+   "addresses": [
+    "Van Hogendorpstraat 136",
+    "Van Hogendorpstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 60",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001005611"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809002059,
+     "lngLat": [
+      4.8722543,
+      52.3829169
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1051EN",
+      "addr:street": "Groen van Prinstererstraat",
+      "name": "Brain Boost",
+      "office": "tutoring",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://brainboost.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

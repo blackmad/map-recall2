@@ -1,0 +1,242 @@
+{
+ "street": "De Kempenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127181",
+   "addresses": [
+    "De Kempenaerstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000617678"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062217",
+   "addresses": [
+    "De Kempenaerstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000617671"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136394",
+   "addresses": [
+    "De Kempenaerstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617664"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127915",
+   "addresses": [
+    "De Kempenaerstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000617657"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064054",
+   "addresses": [
+    "De Kempenaerstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001003484"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084753",
+   "addresses": [
+    "De Kempenaerstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077013",
+   "addresses": [
+    "De Kempenaerstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617637"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135061",
+   "addresses": [
+    "De Kempenaerstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000617629"
+    },
+    {
+     "address": "De Kempenaerstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012134906"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108233",
+   "addresses": [
+    "De Kempenaerstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000617622"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076827",
+   "addresses": [
+    "De Kempenaerstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001000650"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136608",
+   "addresses": [
+    "De Kempenaerstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 863",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000986633"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12154994901,
+     "lngLat": [
+      4.8690166,
+      52.3821758
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010494"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    },
+    {
+     "type": "way",
+     "id": 1355688082,
+     "lngLat": [
+      4.8690694,
+      52.3821607
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 1355688082,
+     "lngLat": [
+      4.8690694,
+      52.3821607
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  }
+ ]
+}

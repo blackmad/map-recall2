@@ -1,0 +1,1106 @@
+{
+ "street": "Spaarndammerstraat",
+ "seed": "0363100012237238",
+ "members": [
+  "0363100012237238",
+  "0363100012159261",
+  "0363100012154274",
+  "0363100012153255",
+  "0363100012160009",
+  "0363100012159391",
+  "0363100012164384",
+  "0363100012162969",
+  "0363100012159343",
+  "0363100012159517",
+  "0363100012077988",
+  "0363100012163365",
+  "0363100012075551",
+  "0363100012167346",
+  "0363100012153186",
+  "0363100012129863",
+  "0363100012156849"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012123575 32.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012166991 20.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012067529",
+   "reason": "frontage 32.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012083445",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012076075"
+  },
+  {
+   "pandId": "0363100012061525",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012065163",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012065164",
+   "reason": "frontage 58.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012067007",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012075138",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012079817",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012080441",
+   "reason": "frontage 37.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012081120",
+   "reason": "frontage 62.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012081453",
+   "reason": "frontage 40.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012081711",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012085057",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012086160",
+   "reason": "frontage 98.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012090039",
+   "reason": "frontage 44.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012061538",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012062969",
+   "reason": "frontage 86.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012063555",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012065969",
+   "reason": "frontage 66.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012068068",
+   "reason": "frontage 48.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012068106",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012072255"
+  },
+  {
+   "pandId": "0363100012071331",
+   "reason": "frontage 134.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012071632",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012075607",
+   "reason": "frontage 137.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012075608",
+   "reason": "frontage 121.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012078614",
+   "reason": "frontage 149.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012081178",
+   "reason": "frontage 53.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012081793",
+   "reason": "frontage 54.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "frontage 44.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012084457",
+   "reason": "frontage 49.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012085082",
+   "reason": "frontage 70.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012085928",
+   "reason": "frontage 48.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012087309",
+   "reason": "frontage 34.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012088449",
+   "reason": "frontage 76.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012089186",
+   "reason": "frontage 61.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012089494",
+   "reason": "frontage 45.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012090165",
+   "reason": "frontage 30.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012091248",
+   "reason": "frontage 85.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012104517",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012091533",
+   "reason": "frontage 38.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012094348",
+   "reason": "frontage 38.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012094647",
+   "reason": "frontage 63.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012095556",
+   "reason": "frontage 65.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012095873",
+   "reason": "frontage 65.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012097630",
+   "reason": "frontage 64.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012099922",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012099992",
+   "reason": "frontage 60.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012101865",
+   "reason": "frontage 34.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012102214",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012105029",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012105235",
+   "reason": "frontage 61.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012106465",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012106943",
+   "reason": "frontage 60.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012107314",
+   "reason": "frontage 59.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012108904",
+   "reason": "frontage 45.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012091461",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012237238"
+  },
+  {
+   "pandId": "0363100012091548",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012156849"
+  },
+  {
+   "pandId": "0363100012091647",
+   "reason": "frontage 120.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012092181",
+   "reason": "frontage 121.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012093931",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012094776",
+   "reason": "frontage 35.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012096357",
+   "reason": "frontage 40.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012097753",
+   "reason": "frontage 36.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012097932",
+   "reason": "frontage 141.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012098195",
+   "reason": "frontage 55.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012099135",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012099553",
+   "reason": "frontage 44.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012100205",
+   "reason": "frontage 93.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012100704",
+   "reason": "frontage 65.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012101532",
+   "reason": "frontage 44.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012102117",
+   "reason": "frontage 52.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012103259",
+   "reason": "frontage 37.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012105832",
+   "reason": "frontage 121.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012105908",
+   "reason": "frontage 95.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012107076",
+   "reason": "frontage 40.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012107480",
+   "reason": "frontage 121.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012108255",
+   "reason": "frontage 121.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012108378",
+   "reason": "frontage 41.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012108979",
+   "reason": "frontage 53.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012110279",
+   "reason": "frontage 123.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012111188",
+   "reason": "frontage 121.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012111664",
+   "reason": "frontage 38.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012113465",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012114094",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012114255",
+   "reason": "frontage 61.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012118932",
+   "reason": "frontage 59.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012119116",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012121563",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012129747",
+   "reason": "frontage 58.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012130356",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012131050",
+   "reason": "frontage 63.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012138312",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012140416",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012140621",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012141217",
+   "reason": "frontage 38.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012112863",
+   "reason": "frontage 38.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012112936",
+   "reason": "frontage 145.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012113141",
+   "reason": "frontage 84.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012113143",
+   "reason": "frontage 82.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012114011",
+   "reason": "frontage 46.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012117476",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012068106"
+  },
+  {
+   "pandId": "0363100012120660",
+   "reason": "frontage 33.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012124746",
+   "reason": "frontage 76.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012128832",
+   "reason": "frontage 42.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012129349",
+   "reason": "frontage 140.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012129553",
+   "reason": "frontage 96.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012130030",
+   "reason": "frontage 85.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012130326",
+   "reason": "frontage 96.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012130655",
+   "reason": "frontage 44.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012130732",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012132264",
+   "reason": "frontage 60.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012133863",
+   "reason": "frontage 121.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012134473",
+   "reason": "frontage 37.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012134911",
+   "reason": "frontage 67.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012135692",
+   "reason": "frontage 150.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012141831",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012070262"
+  },
+  {
+   "pandId": "0363100012143641",
+   "reason": "frontage 52.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012144432",
+   "reason": "frontage 30.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012144459",
+   "reason": "frontage 40.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012150920",
+   "reason": "frontage 38.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012153882",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012154319",
+   "reason": "frontage 37.9 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012158840",
+   "reason": "frontage 42.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012159516",
+   "reason": "frontage 37.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012147695",
+   "reason": "frontage 38.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012147837",
+   "reason": "frontage 64.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012148261",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012150227",
+   "reason": "frontage 120.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012153400",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012156474"
+  },
+  {
+   "pandId": "0363100012154907",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012155968",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012166991"
+  },
+  {
+   "pandId": "0363100012156013",
+   "reason": "frontage 40.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012156014",
+   "reason": "frontage 40.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012156237",
+   "reason": "frontage 95.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012158035",
+   "reason": "frontage 37.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012158717",
+   "reason": "frontage 95.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012161034",
+   "reason": "frontage 37.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012161321",
+   "reason": "frontage 37.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012162590",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012156474"
+  },
+  {
+   "pandId": "0363100012165356",
+   "reason": "frontage 95.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012166827",
+   "reason": "frontage 95.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012167206",
+   "reason": "frontage 35.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012183827",
+   "reason": "frontage 32.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012189063",
+   "reason": "frontage 33.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012193461",
+   "reason": "frontage 32.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012193466",
+   "reason": "frontage 54.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012195023",
+   "reason": "frontage 49.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012203374",
+   "reason": "frontage 36.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012204179",
+   "reason": "frontage 34.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012204225",
+   "reason": "frontage 49.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012205005",
+   "reason": "frontage 37.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012205036",
+   "reason": "frontage 52.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012205141",
+   "reason": "frontage 48.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012210427",
+   "reason": "frontage 50.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012212716",
+   "reason": "frontage 50.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012214585",
+   "reason": "frontage 32.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012225164",
+   "reason": "frontage 32.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012230018",
+   "reason": "frontage 48.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012230360",
+   "reason": "frontage 53.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012231777",
+   "reason": "frontage 51.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012233917",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012233918",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012184085",
+   "reason": "frontage 52.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012185855",
+   "reason": "frontage 31.0 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012185856",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012130079"
+  },
+  {
+   "pandId": "0363100012185857",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012144613"
+  },
+  {
+   "pandId": "0363100012185858",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012144613"
+  },
+  {
+   "pandId": "0363100012185859",
+   "reason": "frontage 38.1 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012185860",
+   "reason": "frontage 41.3 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012185861",
+   "reason": "frontage 39.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012185862",
+   "reason": "frontage 46.7 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012198465",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012130079"
+  },
+  {
+   "pandId": "0363100012206177",
+   "reason": "frontage 30.5 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012207163",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012161836"
+  },
+  {
+   "pandId": "0363100012207774",
+   "reason": "frontage 48.4 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012211176",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012159517"
+  },
+  {
+   "pandId": "0363100012217587",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012153068"
+  },
+  {
+   "pandId": "0363100012218676",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012220892",
+   "reason": "frontage 38.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012222852",
+   "reason": "frontage 70.2 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012223462",
+   "reason": "frontage 31.6 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012225600",
+   "reason": "frontage 47.8 m from Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012227663",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012078811"
+  },
+  {
+   "pandId": "0363100012228488",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012070262"
+  },
+  {
+   "pandId": "0363100012235655",
+   "reason": "no frontage on Spaarndammerstraat: No footprint edge faces Spaarndammerstraat"
+  },
+  {
+   "pandId": "0363100012236569",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012165868"
+  },
+  {
+   "pandId": "0363100012253955",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012233615"
+  },
+  {
+   "pandId": "0363100012245770",
+   "reason": "sightline to Spaarndammerstraat crosses 0363100012153400"
+  },
+  {
+   "pandId": "0363100012076075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071691",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078811",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087659",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113240",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118476",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127052",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145022",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160377",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236893",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233661",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236915",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012237238",
+   "alongM": 0,
+   "widthM": 7.5,
+   "eavesM": 14.55,
+   "roofMaxM": 18,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159261",
+   "alongM": 6.61,
+   "widthM": 5.73,
+   "eavesM": 14.96,
+   "roofMaxM": 19.9,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154274",
+   "alongM": 12.34,
+   "widthM": 5.73,
+   "eavesM": 14.98,
+   "roofMaxM": 19.68,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153255",
+   "alongM": 20.94,
+   "widthM": 11.46,
+   "eavesM": 14.93,
+   "roofMaxM": 19.72,
+   "storeys3dbag": 5,
+   "builtYear": 1882,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160009",
+   "alongM": 29.53,
+   "widthM": 5.73,
+   "eavesM": 14.87,
+   "roofMaxM": 17.96,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159391",
+   "alongM": 35.4,
+   "widthM": 6,
+   "eavesM": 14.73,
+   "roofMaxM": 18.01,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164384",
+   "alongM": 41.4,
+   "widthM": 6,
+   "eavesM": 14.82,
+   "roofMaxM": 18.03,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162969",
+   "alongM": 47.4,
+   "widthM": 6,
+   "eavesM": 14.79,
+   "roofMaxM": 17.84,
+   "storeys3dbag": 0,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159343",
+   "alongM": 52.9,
+   "widthM": 5.01,
+   "eavesM": 14.55,
+   "roofMaxM": 17.14,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159517",
+   "alongM": 57.91,
+   "widthM": 5.01,
+   "eavesM": 14.48,
+   "roofMaxM": 16.94,
+   "storeys3dbag": 0,
+   "builtYear": 1901,
+   "uncertainty": [
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain."
+   ]
+  },
+  {
+   "pandId": "0363100012077988",
+   "alongM": 62.92,
+   "widthM": 5.01,
+   "eavesM": 14.42,
+   "roofMaxM": 16.89,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163365",
+   "alongM": 67.93,
+   "widthM": 5.01,
+   "eavesM": 14.36,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 0,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012075551",
+   "alongM": 72.94,
+   "widthM": 5.01,
+   "eavesM": 13.48,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167346",
+   "alongM": 77.95,
+   "widthM": 5.01,
+   "eavesM": 14.3,
+   "roofMaxM": 16.74,
+   "storeys3dbag": 5,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153186",
+   "alongM": 82.96,
+   "widthM": 5.01,
+   "eavesM": 14.19,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 0,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012129863",
+   "alongM": 87.98,
+   "widthM": 5.01,
+   "eavesM": 14.11,
+   "roofMaxM": 19.28,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156849",
+   "alongM": 93.44,
+   "widthM": 5.92,
+   "eavesM": 13.93,
+   "roofMaxM": 16.6,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  }
+ ]
+}

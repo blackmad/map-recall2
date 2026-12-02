@@ -1,0 +1,190 @@
+{
+ "street": "Jan Hanzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066222",
+   "addresses": [
+    "Jan Hanzenstraat 26",
+    "Jan Hanzenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 166,
+     "bagId": "0363010000684877"
+    },
+    {
+     "address": "Jan Hanzenstraat 28-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000684885"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6001196526,
+     "lngLat": [
+      4.8663036,
+      52.3682269
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-05-10",
+      "cuisine": "italian",
+      "name": "Spaghetteria Pasta Bar",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 8711667100,
+     "lngLat": [
+      4.8664303,
+      52.3682519
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "28",
+      "addr:postcode": "1053SR",
+      "addr:street": "Jan Hanzenstraat",
+      "check_date": "2025-05-10",
+      "name": "Gordijnenhuis Madina",
+      "shop": "curtain",
+      "website": "https://www.facebook.com/gordijnenhuis.madina"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8736208912,
+     "lngLat": [
+      4.8665062,
+      52.3682669
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1053SR",
+      "addr:street": "Jan Hanzenstraat",
+      "check_date": "2025-05-10",
+      "name": "Sign Shop",
+      "office": "yes",
+      "website": "https://signshop.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012187969",
+   "addresses": [
+    "Jan Hanzenstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012067099"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157876",
+   "addresses": [
+    "Jan Hanzenstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000684864"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158350",
+   "addresses": [
+    "Jan Hanzenstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001024842"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153430",
+   "addresses": [
+    "Jan Hanzenstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001971226"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163272",
+   "addresses": [
+    "Jan Hanzenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000684849"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159339",
+   "addresses": [
+    "Jan Hanzenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003684935"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

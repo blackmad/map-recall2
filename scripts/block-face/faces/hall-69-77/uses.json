@@ -1,0 +1,107 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012075584",
+   "addresses": [
+    "Van Hallstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000839326"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093948",
+   "addresses": [
+    "Van Hallstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001003586"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116738",
+   "addresses": [
+    "Van Hallstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 73-H",
+     "use": "industriefunctie",
+     "areaM2": 117,
+     "bagId": "0363010000839335"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118548",
+   "addresses": [
+    "Van Hallstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000839340"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096723947,
+     "lngLat": [
+      4.870842,
+      52.3823116
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110720",
+   "addresses": [
+    "Van Hallstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001003587"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

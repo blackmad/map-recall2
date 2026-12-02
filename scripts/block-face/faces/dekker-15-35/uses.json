@@ -1,0 +1,130 @@
+{
+ "street": "Douwes Dekkerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012116959",
+   "addresses": [
+    "Douwes Dekkerstraat 15",
+    "Douwes Dekkerstraat 17",
+    "Douwes Dekkerstraat 19",
+    "Douwes Dekkerstraat 21",
+    "Douwes Dekkerstraat 23",
+    "Douwes Dekkerstraat 25",
+    "Douwes Dekkerstraat 27",
+    "Douwes Dekkerstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000756165"
+    },
+    {
+     "address": "Douwes Dekkerstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000756167"
+    },
+    {
+     "address": "Douwes Dekkerstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000756168"
+    },
+    {
+     "address": "Douwes Dekkerstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000756169"
+    },
+    {
+     "address": "Douwes Dekkerstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000756170"
+    },
+    {
+     "address": "Douwes Dekkerstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000759447"
+    },
+    {
+     "address": "Douwes Dekkerstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000795539"
+    },
+    {
+     "address": "Douwes Dekkerstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756166"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233696",
+   "addresses": [
+    "Douwes Dekkerstraat 31",
+    "Douwes Dekkerstraat 33",
+    "Douwes Dekkerstraat 35",
+    "Douwes Dekkerstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 31",
+     "use": "industriefunctie",
+     "areaM2": 18,
+     "bagId": "0363010000626002"
+    },
+    {
+     "address": "Douwes Dekkerstraat 37",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000626016"
+    },
+    {
+     "address": "Jan Hanzenstraat 32",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000946494"
+    },
+    {
+     "address": "Jan Hanzenstraat 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012072641"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6001196526,
+     "lngLat": [
+      4.8663036,
+      52.3682269
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-05-10",
+      "cuisine": "italian",
+      "name": "Spaghetteria Pasta Bar",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

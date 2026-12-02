@@ -1,0 +1,304 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103897",
+   "addresses": [
+    "Van Hogendorpstraat 175",
+    "Van Hogendorpstraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 62",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001008190"
+    },
+    {
+     "address": "Groen van Prinstererstraat 62",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010010902439"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165116726,
+     "lngLat": [
+      4.8723639,
+      52.3827922
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012121949",
+   "addresses": [
+    "Van Hogendorpstraat 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 179-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840797"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079801",
+   "addresses": [
+    "Van Hogendorpstraat 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 181-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840801"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100343",
+   "addresses": [
+    "Van Hogendorpstraat 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 183-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000840805"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073397",
+   "addresses": [
+    "Van Hogendorpstraat 185"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 185-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001006490"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095452",
+   "addresses": [
+    "Van Hogendorpstraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 187-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840813"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092449",
+   "addresses": [
+    "Van Hogendorpstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 189-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000840817"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137808",
+   "addresses": [
+    "Van Hogendorpstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 191-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001003572"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122267",
+   "addresses": [
+    "Van Hogendorpstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 193-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840825"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129546",
+   "addresses": [
+    "Van Hogendorpstraat 195",
+    "Van Hogendorpstraat 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 195-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000840829"
+    },
+    {
+     "address": "Van Hogendorpstraat 197-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005581"
+    },
+    {
+     "address": "Van Hogendorpstraat 195-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001975201"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123777",
+   "addresses": [
+    "Van Hogendorpstraat 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 199-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000840836"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106066",
+   "addresses": [
+    "Van Hogendorpstraat 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 201-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000840841"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137229",
+   "addresses": [
+    "Van Hogendorpstraat 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 203-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000840845"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089420",
+   "addresses": [
+    "Van Hogendorpstraat 205",
+    "Van Hogendorpstraat 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000839323"
+    },
+    {
+     "address": "Van Hogendorpstraat 205-H",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010001023662"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096670636,
+     "lngLat": [
+      4.8710169,
+      52.3825496
+     ],
+     "tags": {
+      "amenity": "charging_station"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.5
+    },
+    {
+     "type": "node",
+     "id": 12096727520,
+     "lngLat": [
+      4.8708813,
+      52.3825231
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.2
+    }
+   ]
+  }
+ ]
+}

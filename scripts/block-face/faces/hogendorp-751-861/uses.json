@@ -1,0 +1,432 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152192",
+   "addresses": [
+    "Van Hogendorpstraat 751",
+    "Van Hogendorpstraat 753",
+    "Van Hogendorpstraat 755",
+    "Van Hogendorpstraat 757",
+    "Van Hogendorpstraat 759",
+    "Van Hogendorpstraat 761",
+    "Van Hogendorpstraat 763",
+    "Van Hogendorpstraat 765"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 751",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840856"
+    },
+    {
+     "address": "Van Hogendorpstraat 753",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840857"
+    },
+    {
+     "address": "Van Hogendorpstraat 755",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840858"
+    },
+    {
+     "address": "Van Hogendorpstraat 757",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840859"
+    },
+    {
+     "address": "Van Hogendorpstraat 759",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840860"
+    },
+    {
+     "address": "Van Hogendorpstraat 761",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840861"
+    },
+    {
+     "address": "Van Hogendorpstraat 763",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840862"
+    },
+    {
+     "address": "Van Hogendorpstraat 765",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840863"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11223010093,
+     "lngLat": [
+      4.8703627,
+      52.3824615
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010792-1"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 12137211090,
+     "lngLat": [
+      4.8704526,
+      52.382453
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012124297",
+   "addresses": [
+    "Van Hogendorpstraat 767",
+    "Van Hogendorpstraat 769",
+    "Van Hogendorpstraat 771",
+    "Van Hogendorpstraat 777",
+    "Van Hogendorpstraat 779",
+    "Van Hogendorpstraat 781"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 767",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840864"
+    },
+    {
+     "address": "Van Hogendorpstraat 769",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840865"
+    },
+    {
+     "address": "Van Hogendorpstraat 771",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840866"
+    },
+    {
+     "address": "Van Hogendorpstraat 777",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840867"
+    },
+    {
+     "address": "Van Hogendorpstraat 779",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000840868"
+    },
+    {
+     "address": "Van Hogendorpstraat 781",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840869"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069167",
+   "addresses": [
+    "Van Hogendorpstraat 783",
+    "Van Hogendorpstraat 785",
+    "Van Hogendorpstraat 789",
+    "Van Hogendorpstraat 791",
+    "Van Hogendorpstraat 793",
+    "Van Hogendorpstraat 795"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 783",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840870"
+    },
+    {
+     "address": "Van Hogendorpstraat 785",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840871"
+    },
+    {
+     "address": "Van Hogendorpstraat 789",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840872"
+    },
+    {
+     "address": "Van Hogendorpstraat 791",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840873"
+    },
+    {
+     "address": "Van Hogendorpstraat 793",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840874"
+    },
+    {
+     "address": "Van Hogendorpstraat 795",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840875"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110023",
+   "addresses": [
+    "Van Hogendorpstraat 799",
+    "Van Hogendorpstraat 801",
+    "Van Hogendorpstraat 803",
+    "Van Hogendorpstraat 807",
+    "Van Hogendorpstraat 809",
+    "Van Hogendorpstraat 813"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 799",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840876"
+    },
+    {
+     "address": "Van Hogendorpstraat 801",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840877"
+    },
+    {
+     "address": "Van Hogendorpstraat 803",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840878"
+    },
+    {
+     "address": "Van Hogendorpstraat 807",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840879"
+    },
+    {
+     "address": "Van Hogendorpstraat 809",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000840880"
+    },
+    {
+     "address": "Van Hogendorpstraat 813",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000840881"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119148",
+   "addresses": [
+    "Van Hogendorpstraat 815",
+    "Van Hogendorpstraat 817",
+    "Van Hogendorpstraat 819",
+    "Van Hogendorpstraat 823",
+    "Van Hogendorpstraat 825",
+    "Van Hogendorpstraat 829"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 815",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000840882"
+    },
+    {
+     "address": "Van Hogendorpstraat 817",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840883"
+    },
+    {
+     "address": "Van Hogendorpstraat 819",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840884"
+    },
+    {
+     "address": "Van Hogendorpstraat 823",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840885"
+    },
+    {
+     "address": "Van Hogendorpstraat 825",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840886"
+    },
+    {
+     "address": "Van Hogendorpstraat 829",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000840887"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096986",
+   "addresses": [
+    "Van Hogendorpstraat 833",
+    "Van Hogendorpstraat 835",
+    "Van Hogendorpstraat 837",
+    "Van Hogendorpstraat 839",
+    "Van Hogendorpstraat 841",
+    "Van Hogendorpstraat 843"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 833",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840888"
+    },
+    {
+     "address": "Van Hogendorpstraat 835",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000840889"
+    },
+    {
+     "address": "Van Hogendorpstraat 837",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000840890"
+    },
+    {
+     "address": "Van Hogendorpstraat 839",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000840891"
+    },
+    {
+     "address": "Van Hogendorpstraat 841",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000840892"
+    },
+    {
+     "address": "Van Hogendorpstraat 843",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000840893"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063497",
+   "addresses": [
+    "Van Hogendorpstraat 847",
+    "Van Hogendorpstraat 849",
+    "Van Hogendorpstraat 851",
+    "Van Hogendorpstraat 853",
+    "Van Hogendorpstraat 855",
+    "Van Hogendorpstraat 857",
+    "Van Hogendorpstraat 859",
+    "Van Hogendorpstraat 861"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 847",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000840894"
+    },
+    {
+     "address": "Van Hogendorpstraat 849",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840895"
+    },
+    {
+     "address": "Van Hogendorpstraat 851",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840896"
+    },
+    {
+     "address": "Van Hogendorpstraat 853",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840897"
+    },
+    {
+     "address": "Van Hogendorpstraat 855",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000840898"
+    },
+    {
+     "address": "Van Hogendorpstraat 857",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840899"
+    },
+    {
+     "address": "Van Hogendorpstraat 859",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840900"
+    },
+    {
+     "address": "Van Hogendorpstraat 861",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000840901"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

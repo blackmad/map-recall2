@@ -1,0 +1,73 @@
+{
+ "street": "Van Alphenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167065",
+   "addresses": [
+    "Van Alphenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000834683"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164668",
+   "addresses": [
+    "Van Alphenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000834691"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165189",
+   "addresses": [
+    "Van Alphenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000834699"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163869",
+   "addresses": [
+    "Van Alphenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000834706"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "street": "Knollendamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012147600",
+   "addresses": [
+    "Knollendamstraat 67",
+    "Knollendamstraat 69",
+    "Knollendamstraat 71",
+    "Knollendamstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000708457"
+    },
+    {
+     "address": "Knollendamstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000708459"
+    },
+    {
+     "address": "Knollendamstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000708453"
+    },
+    {
+     "address": "Knollendamstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000708455"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133437",
+   "addresses": [
+    "Knollendamstraat 75",
+    "Knollendamstraat 77",
+    "Knollendamstraat 79",
+    "Knollendamstraat 81",
+    "Knollendamstraat 83",
+    "Knollendamstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000708461"
+    },
+    {
+     "address": "Knollendamstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000708467"
+    },
+    {
+     "address": "Knollendamstraat 85",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000708468"
+    },
+    {
+     "address": "Knollendamstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000708466"
+    },
+    {
+     "address": "Knollendamstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000708463"
+    },
+    {
+     "address": "Knollendamstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000708465"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

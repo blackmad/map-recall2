@@ -1,0 +1,139 @@
+{
+ "street": "Westzaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068106",
+   "addresses": [
+    "Westzaanstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000867046"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117476",
+   "addresses": [
+    "Westzaanstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000867038"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144432",
+   "addresses": [
+    "Westzaanstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000867030"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094776",
+   "addresses": [
+    "Westzaanstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000867022"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108378",
+   "addresses": [
+    "Westzaanstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000867014"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114011",
+   "addresses": [
+    "Westzaanstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000867006"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102117",
+   "addresses": [
+    "Westzaanstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000866999"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141831",
+   "addresses": [
+    "Westzaanstraat 6",
+    "Westzaanstraat 10",
+    "Westzaanstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 562,
+     "bagId": "0363010000866987"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

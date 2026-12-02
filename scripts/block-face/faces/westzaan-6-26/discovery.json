@@ -1,0 +1,497 @@
+{
+ "street": "Westzaanstraat",
+ "seed": "0363100012141831",
+ "members": [
+  "0363100012068106",
+  "0363100012117476",
+  "0363100012144432",
+  "0363100012094776",
+  "0363100012108378",
+  "0363100012114011",
+  "0363100012102117",
+  "0363100012141831"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012068106 (face continues: 072255)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061525",
+   "reason": "frontage 87.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012119116",
+   "reason": "frontage 86.4 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012070262",
+   "reason": "frontage 40.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012071632",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012078811",
+   "reason": "frontage 35.2 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012081178",
+   "reason": "frontage 60.5 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012081793",
+   "reason": "frontage 85.3 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012090165",
+   "reason": "frontage 74.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012091461",
+   "reason": "frontage 71.3 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012093931",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012097082",
+   "reason": "frontage 46.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012097753",
+   "reason": "frontage 77.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012098195",
+   "reason": "frontage 46.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012107171",
+   "reason": "sightline to Westzaanstraat crosses 0363100012064221"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "frontage 50.9 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012120660",
+   "reason": "frontage 31.7 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012123575",
+   "reason": "frontage 32.8 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012127052",
+   "reason": "frontage 103.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012128832",
+   "reason": "frontage 42.5 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012130079",
+   "reason": "sightline to Westzaanstraat crosses 0363100012068106"
+  },
+  {
+   "pandId": "0363100012132264",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012133613",
+   "reason": "sightline to Westzaanstraat crosses 0363100012072255"
+  },
+  {
+   "pandId": "0363100012134155",
+   "reason": "frontage 35.4 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012134473",
+   "reason": "sightline to Westzaanstraat crosses 0363100012065164"
+  },
+  {
+   "pandId": "0363100012136611",
+   "reason": "sightline to Westzaanstraat crosses 0363100012064221"
+  },
+  {
+   "pandId": "0363100012140621",
+   "reason": "frontage 86.4 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012153882",
+   "reason": "frontage 86.7 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012143641",
+   "reason": "frontage 73.4 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012144613",
+   "reason": "sightline to Westzaanstraat crosses 0363100012072255"
+  },
+  {
+   "pandId": "0363100012147695",
+   "reason": "frontage 118.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012147837",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012148261",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012150227",
+   "reason": "frontage 87.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012153255",
+   "reason": "frontage 86.5 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012153400",
+   "reason": "frontage 125.2 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012154274",
+   "reason": "frontage 80.9 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012156474",
+   "reason": "frontage 129.7 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012158035",
+   "reason": "sightline to Westzaanstraat crosses 0363100012065164"
+  },
+  {
+   "pandId": "0363100012159261",
+   "reason": "frontage 75.3 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012159343",
+   "reason": "frontage 119.8 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012159391",
+   "reason": "frontage 103.1 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012159517",
+   "reason": "frontage 124.2 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012160009",
+   "reason": "frontage 97.7 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012160377",
+   "reason": "frontage 87.2 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012161034",
+   "reason": "sightline to Westzaanstraat crosses 0363100012065164"
+  },
+  {
+   "pandId": "0363100012161321",
+   "reason": "sightline to Westzaanstraat crosses 0363100012129747"
+  },
+  {
+   "pandId": "0363100012162590",
+   "reason": "frontage 127.4 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012162969",
+   "reason": "frontage 114.2 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012164384",
+   "reason": "frontage 108.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012184085",
+   "reason": "frontage 31.6 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012185855",
+   "reason": "sightline to Westzaanstraat crosses 0363100012094776"
+  },
+  {
+   "pandId": "0363100012185856",
+   "reason": "sightline to Westzaanstraat crosses 0363100012144432"
+  },
+  {
+   "pandId": "0363100012185857",
+   "reason": "sightline to Westzaanstraat crosses 0363100012117476"
+  },
+  {
+   "pandId": "0363100012185858",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012185859",
+   "reason": "frontage 65.7 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012185860",
+   "reason": "sightline to Westzaanstraat crosses 0363100012114011"
+  },
+  {
+   "pandId": "0363100012185861",
+   "reason": "sightline to Westzaanstraat crosses 0363100012108378"
+  },
+  {
+   "pandId": "0363100012185862",
+   "reason": "sightline to Westzaanstraat crosses 0363100012102117"
+  },
+  {
+   "pandId": "0363100012198465",
+   "reason": "sightline to Westzaanstraat crosses 0363100012144432"
+  },
+  {
+   "pandId": "0363100012206177",
+   "reason": "no frontage on Westzaanstraat: No footprint edge faces Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012207774",
+   "reason": "sightline to Westzaanstraat crosses 0363100012118932"
+  },
+  {
+   "pandId": "0363100012220892",
+   "reason": "sightline to Westzaanstraat crosses 0363100012064221"
+  },
+  {
+   "pandId": "0363100012225600",
+   "reason": "sightline to Westzaanstraat crosses 0363100012065164"
+  },
+  {
+   "pandId": "0363100012227663",
+   "reason": "frontage 30.9 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012228488",
+   "reason": "frontage 35.8 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012235655",
+   "reason": "sightline to Westzaanstraat crosses 0363100012138312"
+  },
+  {
+   "pandId": "0363100012237238",
+   "reason": "frontage 68.0 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012245770",
+   "reason": "frontage 123.1 m from Westzaanstraat"
+  },
+  {
+   "pandId": "0363100012065163",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065164",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113465",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121563",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012061538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085928",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233917",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236080",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012068106",
+   "alongM": -45.42,
+   "widthM": 6.1,
+   "eavesM": 16.08,
+   "roofMaxM": 16.1,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012117476",
+   "alongM": -39.33,
+   "widthM": 6.09,
+   "eavesM": 16.09,
+   "roofMaxM": 16.1,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012144432",
+   "alongM": -33.41,
+   "widthM": 5.74,
+   "eavesM": 16.09,
+   "roofMaxM": 16.1,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012094776",
+   "alongM": -27.67,
+   "widthM": 5.75,
+   "eavesM": 16.08,
+   "roofMaxM": 16.12,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012108378",
+   "alongM": -21.93,
+   "widthM": 5.73,
+   "eavesM": 16.06,
+   "roofMaxM": 16.07,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012114011",
+   "alongM": -16.18,
+   "widthM": 5.76,
+   "eavesM": 16.04,
+   "roofMaxM": 16.09,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012102117",
+   "alongM": -10.48,
+   "widthM": 5.64,
+   "eavesM": 16.1,
+   "roofMaxM": 16.11,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012141831",
+   "alongM": 0,
+   "widthM": 15.32,
+   "eavesM": 16.09,
+   "roofMaxM": 16.1,
+   "storeys3dbag": 4,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

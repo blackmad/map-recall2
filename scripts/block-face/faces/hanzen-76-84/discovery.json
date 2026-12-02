@@ -1,0 +1,494 @@
+{
+ "street": "Jan Hanzenstraat",
+ "seed": "0363100012118514",
+ "members": [
+  "0363100012161211",
+  "0363100012064751",
+  "0363100012118514"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012161211 (face continues: 087338 137097 164087 111836 155942 098305 161752 163673)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012089000 22.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071805",
+   "reason": "frontage 77.1 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "frontage 77.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012081059",
+   "reason": "no frontage on Jan Hanzenstraat: No footprint edge faces Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012061723",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012086668"
+  },
+  {
+   "pandId": "0363100012064013",
+   "reason": "frontage 77.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012064752",
+   "reason": "frontage 38.0 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012065055",
+   "reason": "frontage 105.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012065825",
+   "reason": "frontage 77.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012067143",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012233538"
+  },
+  {
+   "pandId": "0363100012067622",
+   "reason": "frontage 60.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012067749",
+   "reason": "frontage 71.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012069844",
+   "reason": "frontage 54.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012073104",
+   "reason": "frontage 31.8 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "frontage 40.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012079796",
+   "reason": "frontage 77.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012083242",
+   "reason": "frontage 40.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012086476",
+   "reason": "frontage 36.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012086668",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012111819"
+  },
+  {
+   "pandId": "0363100012090456",
+   "reason": "frontage 48.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012090634",
+   "reason": "frontage 31.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012091181",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012069921"
+  },
+  {
+   "pandId": "0363100012091626",
+   "reason": "frontage 80.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012092267",
+   "reason": "frontage 77.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012092484",
+   "reason": "frontage 55.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012094018",
+   "reason": "frontage 77.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012094639",
+   "reason": "frontage 52.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012096163",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012236532"
+  },
+  {
+   "pandId": "0363100012096370",
+   "reason": "frontage 69.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012099917",
+   "reason": "frontage 37.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012099972",
+   "reason": "frontage 55.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012103152",
+   "reason": "frontage 77.6 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012103549",
+   "reason": "frontage 53.8 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012107941",
+   "reason": "frontage 43.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012108264",
+   "reason": "frontage 53.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012110457",
+   "reason": "frontage 81.8 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012112287",
+   "reason": "frontage 46.6 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012115852",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012086668"
+  },
+  {
+   "pandId": "0363100012116959",
+   "reason": "frontage 39.1 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012117439",
+   "reason": "frontage 75.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012117685",
+   "reason": "frontage 53.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012119330",
+   "reason": "frontage 47.8 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012123901",
+   "reason": "frontage 77.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012125497",
+   "reason": "frontage 49.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012127784",
+   "reason": "frontage 72.6 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012140769",
+   "reason": "frontage 53.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012141125",
+   "reason": "frontage 32.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012143198",
+   "reason": "frontage 77.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012144382",
+   "reason": "frontage 34.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012146138",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012061723"
+  },
+  {
+   "pandId": "0363100012153154",
+   "reason": "frontage 52.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012153189",
+   "reason": "frontage 79.1 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012153671",
+   "reason": "frontage 75.0 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012153737",
+   "reason": "frontage 79.1 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012156584",
+   "reason": "frontage 36.9 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012157119",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012066083"
+  },
+  {
+   "pandId": "0363100012157145",
+   "reason": "frontage 79.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012157443",
+   "reason": "frontage 58.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012157515",
+   "reason": "frontage 52.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012157730",
+   "reason": "frontage 52.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012159950",
+   "reason": "frontage 79.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012160346",
+   "reason": "frontage 58.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012161009",
+   "reason": "frontage 40.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012161048",
+   "reason": "frontage 75.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012161685",
+   "reason": "frontage 50.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012162169",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012119239"
+  },
+  {
+   "pandId": "0363100012162287",
+   "reason": "frontage 52.6 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012162936",
+   "reason": "frontage 75.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012164429",
+   "reason": "frontage 52.6 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012164456",
+   "reason": "frontage 50.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012164752",
+   "reason": "frontage 56.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012165951",
+   "reason": "frontage 75.0 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012166505",
+   "reason": "frontage 52.8 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012166638",
+   "reason": "frontage 79.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012166668",
+   "reason": "frontage 56.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012166945",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012066083"
+  },
+  {
+   "pandId": "0363100012167197",
+   "reason": "frontage 52.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012185144",
+   "reason": "frontage 46.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012204851",
+   "reason": "no frontage on Jan Hanzenstraat: No footprint edge faces Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012205527",
+   "reason": "no frontage on Jan Hanzenstraat: No footprint edge faces Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012208580",
+   "reason": "frontage 38.3 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "frontage 77.2 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012236297",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012067143"
+  },
+  {
+   "pandId": "0363100012236761",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012072007"
+  },
+  {
+   "pandId": "0363100012236801",
+   "reason": "frontage 51.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012236919",
+   "reason": "frontage 71.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012237021",
+   "reason": "frontage 77.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012237138",
+   "reason": "frontage 53.4 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012237189",
+   "reason": "frontage 51.7 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012240536",
+   "reason": "sightline to Jan Hanzenstraat crosses 0363100012106541"
+  },
+  {
+   "pandId": "0363100012570570",
+   "reason": "frontage 49.5 m from Jan Hanzenstraat"
+  },
+  {
+   "pandId": "0363100012066083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085436",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112967",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143043",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153104",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153358",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164276",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236307",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239620",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161211",
+   "alongM": -15.64,
+   "widthM": 4.05,
+   "eavesM": 9.14,
+   "roofMaxM": 13.64,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064751",
+   "alongM": -8.93,
+   "widthM": 9.29,
+   "eavesM": 4.19,
+   "roofMaxM": 6.58,
+   "storeys3dbag": 3,
+   "builtYear": 2011,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118514",
+   "alongM": 0,
+   "widthM": 3.07,
+   "eavesM": 11.02,
+   "roofMaxM": 13.57,
+   "storeys3dbag": 3,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

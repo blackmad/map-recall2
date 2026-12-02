@@ -1,0 +1,260 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112384",
+   "addresses": [
+    "Bilderdijkkade 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 20-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000585320"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136574",
+   "addresses": [
+    "Bilderdijkkade 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 18A-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000585308"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136575",
+   "addresses": [
+    "Bilderdijkkade 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 18-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000585304"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131653",
+   "addresses": [
+    "Bilderdijkkade 16A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 16A-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000585289"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067598",
+   "addresses": [
+    "Bilderdijkkade 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 16-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000585285"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077888",
+   "addresses": [
+    "Bilderdijkkade 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 14-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000585281"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113471",
+   "addresses": [
+    "Bilderdijkkade 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 12-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000585276"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089586",
+   "addresses": [
+    "Bilderdijkkade 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000585264"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129218",
+   "addresses": [
+    "Bilderdijkkade 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000585253"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064564",
+   "addresses": [
+    "Bilderdijkkade 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 6A-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001008249"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077162",
+   "addresses": [
+    "Bilderdijkkade 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001172069"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151218",
+   "addresses": [
+    "Bilderdijkkade 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 4A-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000585231"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090600",
+   "addresses": [
+    "Bilderdijkkade 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000585227"
+    },
+    {
+     "address": "Bilderdijkkade 4-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010011872100"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090601",
+   "addresses": [
+    "Bilderdijkkade 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 2-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000585219"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6670188165,
+     "lngLat": [
+      4.8672501,
+      52.3715148
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "bottle": "yes",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107122",
+   "addresses": [
+    "Van Hogendorpstraat 901",
+    "Van Hogendorpstraat 903",
+    "Van Hogendorpstraat 905"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 901",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001030633"
+    },
+    {
+     "address": "Van Hogendorpstraat 905",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012073648"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081704",
+   "addresses": [
+    "Van Hogendorpstraat 909",
+    "Van Hogendorpstraat 911",
+    "Van Hogendorpstraat 913",
+    "Van Hogendorpstraat 915"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 911",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000840924"
+    },
+    {
+     "address": "Van Hogendorpstraat 913",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000840925"
+    },
+    {
+     "address": "Van Hogendorpstraat 915",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000840926"
+    },
+    {
+     "address": "Van Hogendorpstraat 909",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000840923"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

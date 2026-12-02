@@ -1,0 +1,61 @@
+{
+ "street": "Douwes Dekkerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012140723",
+   "addresses": [
+    "Douwes Dekkerstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 18-H",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000625963"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071671",
+   "addresses": [
+    "Douwes Dekkerstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 16-H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000625960"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13732982539,
+     "lngLat": [
+      4.8656389,
+      52.3688892
+     ],
+     "tags": {
+      "artwork_type": "mural",
+      "name": "Curiosity 2015",
+      "tourism": "artwork",
+      "wikidata": "Q124656529",
+      "wikimedia_commons": "Category:Curiosity 2015",
+      "wikipedia": "nl:Curiosity 2015"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  }
+ ]
+}

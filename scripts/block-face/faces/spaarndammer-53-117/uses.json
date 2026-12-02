@@ -1,0 +1,575 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166991",
+   "addresses": [
+    "Spaarndammerstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000815111"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788284915,
+     "lngLat": [
+      4.8793786,
+      52.3891668
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-H",
+      "addr:postcode": "1013TA",
+      "addr:street": "Spaarndammerstraat",
+      "air_conditioning": "yes",
+      "amenity": "cafe",
+      "check_date": "2025-05-03",
+      "level": "0",
+      "name": "Moos",
+      "opening_hours": "Mo-We 10:00-24:00, Th 11:00-01:00, Fr 11:00-03:00, Sa 10:00-03:00, Su 10:00-24:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://moos.goudvisch.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3012264018,
+     "lngLat": [
+      4.8795073,
+      52.3891796
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2023-11-20",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165868",
+   "addresses": [
+    "Spaarndammerstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 55-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000815125"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9041202339,
+     "lngLat": [
+      4.8793547,
+      52.3892175
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55-H",
+      "addr:postcode": "1013TA",
+      "addr:street": "Spaarndammerstraat",
+      "air_conditioning": "yes",
+      "amenity": "restaurant",
+      "check_date": "2025-05-05",
+      "level": "0",
+      "name": "Dignita Westerpark",
+      "opening_hours": "Mo-Fr 08:00-15:30; Sa-Su 08:30-16:30",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://eatwelldogood.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12343848156,
+     "lngLat": [
+      4.8793651,
+      52.3892068
+     ],
+     "tags": {
+      "addr:housenumber": "55-H",
+      "addr:postcode": "1013TA",
+      "addr:street": "Spaarndammerstraat",
+      "air_conditioning": "yes",
+      "amenity": "cafe",
+      "changing_table": "yes",
+      "check_date": "2025-05-03",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "level": "0",
+      "name": "Dignita Westerpark",
+      "opening_hours": "Mo-Fr 08:30-15:30; Sa-Su 08:30-16:30",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 846 9206",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "toilets": "yes",
+      "toilets:menstrual_products": "no",
+      "toilets:wheelchair": "no",
+      "website": "https://eatwelldogood.nl/dignita-westerpark/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153837",
+   "addresses": [
+    "Spaarndammerstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 57-H",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000815130"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070877",
+   "addresses": [
+    "Spaarndammerstraat 57A",
+    "Spaarndammerstraat 59",
+    "Spaarndammerstraat 61A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 59",
+     "use": "winkelfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001170421"
+    },
+    {
+     "address": "Spaarndammerstraat 61A-1",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001170422"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788285196,
+     "lngLat": [
+      4.8792633,
+      52.3893252
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1013TA",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "pharmacy",
+      "check_date": "2025-05-20",
+      "check_date:opening_hours": "2025-05-20",
+      "healthcare": "pharmacy",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Spaarndammer Apotheek",
+      "opening_hours": "Mo-Fr 08:30-12:30,14:00-17:30; Sa,Su,PH off",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.spaarndammerapotheek.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012137862",
+   "addresses": [
+    "Spaarndammerstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 63",
+     "use": "winkelfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000815149"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161836",
+   "addresses": [
+    "Spaarndammerstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 65-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000815154"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788285324,
+     "lngLat": [
+      4.879166,
+      52.3894653
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65-H",
+      "addr:postcode": "1013TA",
+      "addr:street": "Spaarndammerstraat",
+      "name": "Slagerij Westerpark Halal",
+      "shop": "butcher",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153068",
+   "addresses": [
+    "Spaarndammerstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001975950"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9076719055,
+     "lngLat": [
+      4.8791173,
+      52.3894984
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2025-05-03",
+      "cuisine": "kebab",
+      "drive_through": "no",
+      "name": "Erol Doner kebab",
+      "opening_hours": "Mo-Sa 07:30-21:00; Su 11:15-21:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236461",
+   "addresses": [
+    "Spaarndammerstraat 69",
+    "Spaarndammerstraat 71",
+    "Spaarndammerstraat 73",
+    "Spaarndammerstraat 73A",
+    "Spaarndammerstraat 75",
+    "Spaarndammerstraat 75A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 73-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001005570"
+    },
+    {
+     "address": "Spaarndammerstraat 73-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 742,
+     "bagId": "0363010001975951"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105975",
+   "addresses": [
+    "Spaarndammerstraat 77",
+    "Spaarndammerstraat 77B",
+    "Spaarndammerstraat 77A",
+    "Spaarndammerstraat 79",
+    "Spaarndammerstraat 81",
+    "Spaarndammerstraat 81D",
+    "Spaarndammerstraat 81C",
+    "Spaarndammerstraat 81B",
+    "Spaarndammerstraat 81A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 77-H",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001975952"
+    },
+    {
+     "address": "Spaarndammerstraat 81D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012603395"
+    },
+    {
+     "address": "Spaarndammerstraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012603394"
+    },
+    {
+     "address": "Spaarndammerstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012603393"
+    },
+    {
+     "address": "Spaarndammerstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012603392"
+    },
+    {
+     "address": "Spaarndammerstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012603391"
+    },
+    {
+     "address": "Spaarndammerstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012603390"
+    },
+    {
+     "address": "Spaarndammerstraat 79",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012603389"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093478",
+   "addresses": [
+    "Spaarndammerstraat 83A",
+    "Spaarndammerstraat 83B",
+    "Spaarndammerstraat 83C",
+    "Spaarndammerstraat 83D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 83A",
+     "use": "winkelfunctie",
+     "areaM2": 283,
+     "bagId": "0363010000642817"
+    },
+    {
+     "address": "Spaarndammerstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000768034"
+    },
+    {
+     "address": "Spaarndammerstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000795861"
+    },
+    {
+     "address": "Spaarndammerstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000846951"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13428358601,
+     "lngLat": [
+      4.8788379,
+      52.3898649
+     ],
+     "tags": {
+      "addr:housenumber": "83a",
+      "addr:street": "Spaarndammerstraat",
+      "name": "Fietspiraat",
+      "shop": "bicycle",
+      "website": "https://www.fietspiraat.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138368",
+   "addresses": [
+    "Spaarndammerstraat 85C",
+    "Spaarndammerstraat 85A",
+    "Spaarndammerstraat 85B",
+    "Spaarndammerstraat 87A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 87A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000703327"
+    },
+    {
+     "address": "Spaarndammerstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000945425"
+    },
+    {
+     "address": "Spaarndammerstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000945423"
+    },
+    {
+     "address": "Spaarndammerstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000945424"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138367",
+   "addresses": [
+    "Spaarndammerstraat 89A",
+    "Spaarndammerstraat 89B",
+    "Spaarndammerstraat 89C",
+    "Spaarndammerstraat 91A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000559023"
+    },
+    {
+     "address": "Spaarndammerstraat 91A",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000703328"
+    },
+    {
+     "address": "Spaarndammerstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000946016"
+    },
+    {
+     "address": "Spaarndammerstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000946017"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788286092,
+     "lngLat": [
+      4.8787535,
+      52.3899734
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91A",
+      "addr:postcode": "1013TC",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "restaurant",
+      "contact:website": "https://www.yayang.nl",
+      "cuisine": "asian",
+      "name": "yayang gezonder & bijzonder",
+      "opening_hours": "Tu-Su 16:00-20:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

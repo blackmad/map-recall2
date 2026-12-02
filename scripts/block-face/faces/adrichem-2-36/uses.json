@@ -1,0 +1,172 @@
+{
+ "street": "Adrichemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097932",
+   "addresses": [
+    "Adrichemstraat 16",
+    "Adrichemstraat 18",
+    "Adrichemstraat 20",
+    "Adrichemstraat 22",
+    "Adrichemstraat 24",
+    "Adrichemstraat 26",
+    "Adrichemstraat 28",
+    "Adrichemstraat 30",
+    "Adrichemstraat 32",
+    "Adrichemstraat 34",
+    "Adrichemstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adrichemstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000902728"
+    },
+    {
+     "address": "Adrichemstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000902729"
+    },
+    {
+     "address": "Adrichemstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000902730"
+    },
+    {
+     "address": "Adrichemstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000902731"
+    },
+    {
+     "address": "Adrichemstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000902732"
+    },
+    {
+     "address": "Adrichemstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000902733"
+    },
+    {
+     "address": "Adrichemstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000902735"
+    },
+    {
+     "address": "Adrichemstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000902736"
+    },
+    {
+     "address": "Adrichemstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000902734"
+    },
+    {
+     "address": "Adrichemstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000902724"
+    },
+    {
+     "address": "Adrichemstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000902726"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3818274364,
+     "lngLat": [
+      4.8773938,
+      52.3885742
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2024-08-28",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012133863",
+   "addresses": [
+    "Adrichemstraat 2",
+    "Adrichemstraat 4",
+    "Adrichemstraat 6",
+    "Adrichemstraat 8",
+    "Adrichemstraat 10",
+    "Adrichemstraat 12",
+    "Adrichemstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adrichemstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000902716"
+    },
+    {
+     "address": "Adrichemstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000902714"
+    },
+    {
+     "address": "Adrichemstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000902710"
+    },
+    {
+     "address": "Adrichemstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000902722"
+    },
+    {
+     "address": "Adrichemstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000902718"
+    },
+    {
+     "address": "Adrichemstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000902720"
+    },
+    {
+     "address": "Adrichemstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000902712"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

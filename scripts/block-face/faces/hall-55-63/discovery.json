@@ -1,0 +1,684 @@
+{
+ "street": "Van Hallstraat",
+ "seed": "0363100012134204",
+ "members": [
+  "0363100012134204",
+  "0363100012073657",
+  "0363100012124864",
+  "0363100012140421",
+  "0363100012109596"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012134204 (face continues: 136739)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012109596 (face continues: 087765)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062138",
+   "reason": "frontage 84.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012063243",
+   "reason": "sightline to Van Hallstraat crosses 0363100012114912"
+  },
+  {
+   "pandId": "0363100012063349",
+   "reason": "frontage 67.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012065635",
+   "reason": "frontage 86.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012065926",
+   "reason": "frontage 94.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012065928",
+   "reason": "sightline to Van Hallstraat crosses 0363100012087765"
+  },
+  {
+   "pandId": "0363100012069167",
+   "reason": "sightline to Van Hallstraat crosses 0363100012124297"
+  },
+  {
+   "pandId": "0363100012071374",
+   "reason": "frontage 40.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012072813",
+   "reason": "sightline to Van Hallstraat crosses 0363100012081408"
+  },
+  {
+   "pandId": "0363100012073397",
+   "reason": "frontage 77.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012076382",
+   "reason": "frontage 31.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012076894",
+   "reason": "frontage 70.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012077712",
+   "reason": "frontage 52.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012078379",
+   "reason": "frontage 37.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012079051",
+   "reason": "frontage 87.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012079801",
+   "reason": "frontage 89.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012079810",
+   "reason": "frontage 59.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012081233",
+   "reason": "frontage 71.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012081772",
+   "reason": "frontage 98.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012081773",
+   "reason": "frontage 93.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012085699",
+   "reason": "frontage 30.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012085823",
+   "reason": "sightline to Van Hallstraat crosses 0363100012063243"
+  },
+  {
+   "pandId": "0363100012089446",
+   "reason": "frontage 48.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012090812",
+   "reason": "frontage 42.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012092449",
+   "reason": "frontage 65.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012095033",
+   "reason": "frontage 58.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012095452",
+   "reason": "frontage 71.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012095728",
+   "reason": "frontage 37.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012096251",
+   "reason": "sightline to Van Hallstraat crosses 0363100012081408"
+  },
+  {
+   "pandId": "0363100012096277",
+   "reason": "frontage 73.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012096380",
+   "reason": "frontage 36.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012096427",
+   "reason": "frontage 65.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012096828",
+   "reason": "frontage 75.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012096986",
+   "reason": "frontage 71.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012097829",
+   "reason": "frontage 46.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012098310",
+   "reason": "frontage 75.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012098539",
+   "reason": "frontage 81.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012099140",
+   "reason": "frontage 60.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012100343",
+   "reason": "frontage 83.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012101069",
+   "reason": "frontage 46.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012101231",
+   "reason": "frontage 96.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012102116",
+   "reason": "frontage 62.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012103022",
+   "reason": "sightline to Van Hallstraat crosses 0363100012068213"
+  },
+  {
+   "pandId": "0363100012104787",
+   "reason": "frontage 72.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012106041",
+   "reason": "frontage 81.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012106066",
+   "reason": "sightline to Van Hallstraat crosses 0363100012089420"
+  },
+  {
+   "pandId": "0363100012106579",
+   "reason": "frontage 72.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012106798",
+   "reason": "frontage 97.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012109282",
+   "reason": "frontage 78.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012109861",
+   "reason": "frontage 38.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012110023",
+   "reason": "frontage 42.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012110445",
+   "reason": "frontage 48.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012111343",
+   "reason": "frontage 99.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012111398",
+   "reason": "frontage 82.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012111544",
+   "reason": "frontage 57.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012112123",
+   "reason": "frontage 42.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012113682",
+   "reason": "frontage 76.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012114425",
+   "reason": "frontage 76.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012116297",
+   "reason": "frontage 53.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012116487",
+   "reason": "frontage 82.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012116834",
+   "reason": "sightline to Van Hallstraat crosses 0363100012068213"
+  },
+  {
+   "pandId": "0363100012117722",
+   "reason": "frontage 64.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012118574",
+   "reason": "frontage 67.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012118666",
+   "reason": "frontage 52.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012118668",
+   "reason": "frontage 90.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012119148",
+   "reason": "frontage 57.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012119327",
+   "reason": "frontage 85.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012120661",
+   "reason": "frontage 93.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012121316",
+   "reason": "sightline to Van Hallstraat crosses 0363100012136739"
+  },
+  {
+   "pandId": "0363100012121949",
+   "reason": "frontage 94.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012122267",
+   "reason": "frontage 53.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012122502",
+   "reason": "frontage 91.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012122941",
+   "reason": "frontage 30.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012122996",
+   "reason": "frontage 48.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012123777",
+   "reason": "frontage 35.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012124297",
+   "reason": "sightline to Van Hallstraat crosses 0363100012152192"
+  },
+  {
+   "pandId": "0363100012127747",
+   "reason": "frontage 97.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012128486",
+   "reason": "frontage 36.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012129279",
+   "reason": "frontage 53.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012129546",
+   "reason": "frontage 41.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012130009",
+   "reason": "frontage 47.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012132889",
+   "reason": "frontage 69.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012133736",
+   "reason": "frontage 97.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012135555",
+   "reason": "frontage 66.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012136981",
+   "reason": "frontage 58.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012137229",
+   "reason": "sightline to Van Hallstraat crosses 0363100012089420"
+  },
+  {
+   "pandId": "0363100012137687",
+   "reason": "frontage 59.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012137808",
+   "reason": "frontage 59.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012141030",
+   "reason": "frontage 43.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012143466",
+   "reason": "frontage 97.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012143653",
+   "reason": "sightline to Van Hallstraat crosses 0363100012087765"
+  },
+  {
+   "pandId": "0363100012148873",
+   "reason": "frontage 87.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012150370",
+   "reason": "frontage 35.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012151139",
+   "reason": "frontage 64.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012151407",
+   "reason": "frontage 33.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012152095",
+   "reason": "frontage 54.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012155083",
+   "reason": "frontage 79.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012185338",
+   "reason": "frontage 89.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012185358",
+   "reason": "frontage 42.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012185359",
+   "reason": "frontage 51.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012185892",
+   "reason": "frontage 31.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012185893",
+   "reason": "sightline to Van Hallstraat crosses 0363100012124864"
+  },
+  {
+   "pandId": "0363100012186754",
+   "reason": "frontage 32.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012186755",
+   "reason": "frontage 35.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012191241",
+   "reason": "frontage 64.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012193144",
+   "reason": "frontage 59.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012193154",
+   "reason": "frontage 43.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012193402",
+   "reason": "frontage 39.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012195493",
+   "reason": "frontage 46.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012195494",
+   "reason": "frontage 49.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012197950",
+   "reason": "frontage 30.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012198217",
+   "reason": "frontage 83.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012198371",
+   "reason": "frontage 78.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012198552",
+   "reason": "frontage 45.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012200320",
+   "reason": "frontage 87.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012201031",
+   "reason": "frontage 51.6 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012208527",
+   "reason": "frontage 52.0 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012208708",
+   "reason": "frontage 60.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012208709",
+   "reason": "frontage 63.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012209728",
+   "reason": "frontage 60.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012212048",
+   "reason": "frontage 39.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012212260",
+   "reason": "sightline to Van Hallstraat crosses 0363100012128909"
+  },
+  {
+   "pandId": "0363100012213417",
+   "reason": "frontage 42.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012214855",
+   "reason": "sightline to Van Hallstraat crosses 0363100012134204"
+  },
+  {
+   "pandId": "0363100012215497",
+   "reason": "frontage 74.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012219480",
+   "reason": "frontage 53.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012220458",
+   "reason": "frontage 34.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012222519",
+   "reason": "sightline to Van Hallstraat crosses 0363100012124864"
+  },
+  {
+   "pandId": "0363100012227328",
+   "reason": "frontage 49.8 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012227398",
+   "reason": "frontage 75.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012227660",
+   "reason": "sightline to Van Hallstraat crosses 0363100012128909"
+  },
+  {
+   "pandId": "0363100012227661",
+   "reason": "sightline to Van Hallstraat crosses 0363100012128909"
+  },
+  {
+   "pandId": "0363100012227774",
+   "reason": "frontage 90.9 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012227918",
+   "reason": "frontage 56.1 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012228256",
+   "reason": "frontage 30.3 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012230294",
+   "reason": "sightline to Van Hallstraat crosses 0363100012128909"
+  },
+  {
+   "pandId": "0363100012232307",
+   "reason": "frontage 46.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012233015",
+   "reason": "frontage 88.4 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012233054",
+   "reason": "frontage 35.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012233421",
+   "reason": "sightline to Van Hallstraat crosses 0363100012121316"
+  },
+  {
+   "pandId": "0363100012235531",
+   "reason": "frontage 63.5 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012235641",
+   "reason": "frontage 33.2 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012236733",
+   "reason": "frontage 94.7 m from Van Hallstraat"
+  },
+  {
+   "pandId": "0363100012236988",
+   "reason": "sightline to Van Hallstraat crosses 0363100012063243"
+  },
+  {
+   "pandId": "0363100012082890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104236",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104288",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108216",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118954",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128127",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152192",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012134204",
+   "alongM": 0,
+   "widthM": 6.06,
+   "eavesM": 12.36,
+   "roofMaxM": 15.35,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012073657",
+   "alongM": 5.88,
+   "widthM": 5.7,
+   "eavesM": 14.76,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124864",
+   "alongM": 11.55,
+   "widthM": 5.64,
+   "eavesM": 14.68,
+   "roofMaxM": 14.73,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140421",
+   "alongM": 17.18,
+   "widthM": 5.61,
+   "eavesM": 14.73,
+   "roofMaxM": 14.77,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109596",
+   "alongM": 23.02,
+   "widthM": 6.07,
+   "eavesM": 14.76,
+   "roofMaxM": 14.76,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+{
+ "street": "De Clercqstraat",
+ "seed": "0363100012123744",
+ "members": [
+  "0363100012123744",
+  "0363100012065838",
+  "0363100012151070",
+  "0363100012087264",
+  "0363100012134527"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061822",
+   "reason": "frontage 53.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012063322",
+   "reason": "frontage 31.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012066463",
+   "reason": "frontage 34.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012066717",
+   "reason": "frontage 36.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012067946",
+   "reason": "frontage 67.3 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012068872",
+   "reason": "frontage 33.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012076925",
+   "reason": "frontage 60.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012078402",
+   "reason": "frontage 49.4 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012081855",
+   "reason": "frontage 52.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012083300",
+   "reason": "frontage 47.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012083456",
+   "reason": "frontage 55.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012084210",
+   "reason": "sightline to De Clercqstraat crosses 0363100012088920"
+  },
+  {
+   "pandId": "0363100012085213",
+   "reason": "frontage 74.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012088137",
+   "reason": "frontage 54.2 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012089262",
+   "reason": "frontage 60.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012091225",
+   "reason": "frontage 53.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012091485",
+   "reason": "frontage 47.7 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012097002",
+   "reason": "frontage 51.3 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012099446",
+   "reason": "frontage 50.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012100992",
+   "reason": "frontage 61.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012104730",
+   "reason": "frontage 70.3 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012105973",
+   "reason": "frontage 46.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012106023",
+   "reason": "frontage 73.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012108956",
+   "reason": "frontage 94.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012113462",
+   "reason": "sightline to De Clercqstraat crosses 0363100012085453"
+  },
+  {
+   "pandId": "0363100012114491",
+   "reason": "frontage 34.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012115414",
+   "reason": "frontage 41.1 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012118412",
+   "reason": "sightline to De Clercqstraat crosses 0363100012126339"
+  },
+  {
+   "pandId": "0363100012118633",
+   "reason": "sightline to De Clercqstraat crosses 0363100012065838"
+  },
+  {
+   "pandId": "0363100012120306",
+   "reason": "frontage 60.8 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012122615",
+   "reason": "frontage 31.2 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012122616",
+   "reason": "sightline to De Clercqstraat crosses 0363100012085453"
+  },
+  {
+   "pandId": "0363100012124095",
+   "reason": "sightline to De Clercqstraat crosses 0363100012123744"
+  },
+  {
+   "pandId": "0363100012125556",
+   "reason": "frontage 91.4 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012126339",
+   "reason": "sightline to De Clercqstraat crosses 0363100012131224"
+  },
+  {
+   "pandId": "0363100012127599",
+   "reason": "frontage 67.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012129617",
+   "reason": "frontage 36.8 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012138123",
+   "reason": "frontage 44.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012144895",
+   "reason": "sightline to De Clercqstraat crosses 0363100012123744"
+  },
+  {
+   "pandId": "0363100012145373",
+   "reason": "no frontage on De Clercqstraat: No footprint edge faces De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012148884",
+   "reason": "frontage 56.7 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012151960",
+   "reason": "frontage 63.3 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012159842",
+   "reason": "frontage 46.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012183566",
+   "reason": "frontage 33.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012184824",
+   "reason": "frontage 36.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012186275",
+   "reason": "sightline to De Clercqstraat crosses 0363100012205045"
+  },
+  {
+   "pandId": "0363100012186580",
+   "reason": "sightline to De Clercqstraat crosses 0363100012088314"
+  },
+  {
+   "pandId": "0363100012189422",
+   "reason": "sightline to De Clercqstraat crosses 0363100012132346"
+  },
+  {
+   "pandId": "0363100012191713",
+   "reason": "frontage 31.2 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012193420",
+   "reason": "sightline to De Clercqstraat crosses 0363100012147482"
+  },
+  {
+   "pandId": "0363100012194172",
+   "reason": "sightline to De Clercqstraat crosses 0363100012085495"
+  },
+  {
+   "pandId": "0363100012197529",
+   "reason": "frontage 41.3 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012197530",
+   "reason": "frontage 38.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012199509",
+   "reason": "sightline to De Clercqstraat crosses 0363100012100310"
+  },
+  {
+   "pandId": "0363100012205045",
+   "reason": "sightline to De Clercqstraat crosses 0363100012237186"
+  },
+  {
+   "pandId": "0363100012205353",
+   "reason": "sightline to De Clercqstraat crosses 0363100012237249"
+  },
+  {
+   "pandId": "0363100012205659",
+   "reason": "frontage 34.5 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012205964",
+   "reason": "sightline to De Clercqstraat crosses 0363100012147482"
+  },
+  {
+   "pandId": "0363100012212939",
+   "reason": "sightline to De Clercqstraat crosses 0363100012132346"
+  },
+  {
+   "pandId": "0363100012217920",
+   "reason": "frontage 36.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012217921",
+   "reason": "frontage 35.0 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012217948",
+   "reason": "sightline to De Clercqstraat crosses 0363100012088314"
+  },
+  {
+   "pandId": "0363100012224173",
+   "reason": "sightline to De Clercqstraat crosses 0363100012118921"
+  },
+  {
+   "pandId": "0363100012228476",
+   "reason": "frontage 30.5 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012231082",
+   "reason": "sightline to De Clercqstraat crosses 0363100012236870"
+  },
+  {
+   "pandId": "0363100012233462",
+   "reason": "sightline to De Clercqstraat crosses 0363100012104333"
+  },
+  {
+   "pandId": "0363100012236739",
+   "reason": "frontage 47.5 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012236755",
+   "reason": "frontage 33.5 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012236924",
+   "reason": "frontage 43.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012236991",
+   "reason": "frontage 39.8 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012237055",
+   "reason": "frontage 36.4 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012237247",
+   "reason": "sightline to De Clercqstraat crosses 0363100012104333"
+  },
+  {
+   "pandId": "0363100012237259",
+   "reason": "frontage 34.6 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012237335",
+   "reason": "frontage 41.2 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012243802",
+   "reason": "frontage 61.9 m from De Clercqstraat"
+  },
+  {
+   "pandId": "0363100012063125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068912",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081422",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083175",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085495",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100310",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104333",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111602",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131224",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132346",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012230132",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237249",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012123744",
+   "alongM": 0,
+   "widthM": 13.08,
+   "eavesM": 13.41,
+   "roofMaxM": 17.83,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012065838",
+   "alongM": 11.54,
+   "widthM": 10.06,
+   "eavesM": 15.02,
+   "roofMaxM": 19.32,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012151070",
+   "alongM": 20.12,
+   "widthM": 7.3,
+   "eavesM": 15.13,
+   "roofMaxM": 19.42,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087264",
+   "alongM": 27.23,
+   "widthM": 7.32,
+   "eavesM": 15.14,
+   "roofMaxM": 19.36,
+   "storeys3dbag": 0,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134527",
+   "alongM": 34.19,
+   "widthM": 7.32,
+   "eavesM": 15.02,
+   "roofMaxM": 19.38,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  }
+ ]
+}

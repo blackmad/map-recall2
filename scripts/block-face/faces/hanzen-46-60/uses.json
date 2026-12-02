@@ -1,0 +1,124 @@
+{
+ "street": "Jan Hanzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237316",
+   "addresses": [
+    "Jan Hanzenstraat 58",
+    "Jan Hanzenstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 58-H",
+     "use": "industriefunctie",
+     "areaM2": 353,
+     "bagId": "0363010000684941"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091722",
+   "addresses": [
+    "Jan Hanzenstraat 50",
+    "Jan Hanzenstraat 52",
+    "Jan Hanzenstraat 54",
+    "Jan Hanzenstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 221,
+     "bagId": "0363010000625999"
+    },
+    {
+     "address": "Douwes Dekkerstraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000626003"
+    },
+    {
+     "address": "Jan Hanzenstraat 50-H",
+     "use": "winkelfunctie",
+     "areaM2": 266,
+     "bagId": "0363010012085247"
+    },
+    {
+     "address": "Jan Hanzenstraat 54-H",
+     "use": "industriefunctie",
+     "areaM2": 384,
+     "bagId": "0363010012085248"
+    },
+    {
+     "address": "Douwes Dekkerstraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012105744"
+    }
+   ],
+   "units": 21,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8711667099,
+     "lngLat": [
+      4.8658616,
+      52.3681366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "50-52",
+      "addr:postcode": "1053ST",
+      "addr:street": "Jan Hanzenstraat",
+      "check_date": "2025-05-10",
+      "name": "Cetas Satellite",
+      "shop": "electronics",
+      "website": "http://www.cetascom.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012125392",
+   "addresses": [
+    "Jan Hanzenstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000684917"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072007",
+   "addresses": [
+    "Jan Hanzenstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 46-H",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010000684909"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

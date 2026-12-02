@@ -1,0 +1,415 @@
+{
+ "street": "Korte Schimmelstraat",
+ "seed": "0363100012107941",
+ "members": [
+  "0363100012064752",
+  "0363100012107941"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012064752 (face continues: 118514)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012107941 (face continues: 090456)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012071671",
+   "reason": "frontage 58.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012071805",
+   "reason": "frontage 57.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "frontage 47.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012081059",
+   "reason": "frontage 49.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012106314",
+   "reason": "frontage 79.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012061723",
+   "reason": "frontage 83.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012064013",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012123901"
+  },
+  {
+   "pandId": "0363100012064751",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012118514"
+  },
+  {
+   "pandId": "0363100012065825",
+   "reason": "frontage 32.6 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012066083",
+   "reason": "frontage 114.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012069844",
+   "reason": "frontage 54.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012069921",
+   "reason": "frontage 101.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012072007",
+   "reason": "frontage 54.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "frontage 88.7 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012080571",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012143043"
+  },
+  {
+   "pandId": "0363100012085436",
+   "reason": "frontage 95.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012086476",
+   "reason": "frontage 30.1 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012086668",
+   "reason": "frontage 81.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012087338",
+   "reason": "frontage 99.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012091334",
+   "reason": "frontage 113.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012091722",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012092267",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012064013"
+  },
+  {
+   "pandId": "0363100012092484",
+   "reason": "frontage 58.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012093786",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012094018",
+   "reason": "frontage 37.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012094639",
+   "reason": "frontage 54.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012096163",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012096370",
+   "reason": "frontage 83.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012098305",
+   "reason": "frontage 42.0 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012099917",
+   "reason": "frontage 85.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012099972",
+   "reason": "frontage 73.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012106541",
+   "reason": "frontage 117.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012111819",
+   "reason": "frontage 80.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012111836",
+   "reason": "frontage 60.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012112967",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012093786"
+  },
+  {
+   "pandId": "0363100012115852",
+   "reason": "frontage 82.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012116959",
+   "reason": "frontage 73.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012119239",
+   "reason": "frontage 106.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012123901",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012125392",
+   "reason": "frontage 48.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012125497",
+   "reason": "frontage 82.0 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012136389",
+   "reason": "frontage 50.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012137097",
+   "reason": "frontage 84.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012140723",
+   "reason": "frontage 60.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012152126",
+   "reason": "frontage 62.0 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012205835",
+   "reason": "frontage 65.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012218434",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012141125",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012143043",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012236307"
+  },
+  {
+   "pandId": "0363100012143198",
+   "reason": "frontage 42.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012152444",
+   "reason": "frontage 91.6 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012153154",
+   "reason": "frontage 38.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012155942",
+   "reason": "frontage 60.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012156584",
+   "reason": "frontage 45.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012157443",
+   "reason": "frontage 53.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012157515",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012157730",
+   "reason": "frontage 43.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012160094",
+   "reason": "frontage 35.7 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012160346",
+   "reason": "frontage 49.0 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012161009",
+   "reason": "frontage 52.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012161211",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012064751"
+  },
+  {
+   "pandId": "0363100012161685",
+   "reason": "frontage 58.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012161752",
+   "reason": "frontage 36.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012162287",
+   "reason": "frontage 33.7 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012162574",
+   "reason": "frontage 121.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012163673",
+   "reason": "frontage 32.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164087",
+   "reason": "frontage 78.5 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164276",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164429",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012164456",
+   "reason": "frontage 65.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164752",
+   "reason": "frontage 44.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012166505",
+   "reason": "frontage 52.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012166668",
+   "reason": "frontage 49.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012167197",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012185144",
+   "reason": "frontage 52.4 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012204851",
+   "reason": "frontage 66.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012205527",
+   "reason": "frontage 60.9 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012208580",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012233538",
+   "reason": "frontage 65.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "frontage 52.2 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012233696",
+   "reason": "frontage 73.6 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236532",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012080571"
+  },
+  {
+   "pandId": "0363100012236761",
+   "reason": "frontage 48.3 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236801",
+   "reason": "frontage 52.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012237021",
+   "reason": "no frontage on Korte Schimmelstraat: No footprint edge faces Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012237189",
+   "reason": "frontage 51.8 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012237316",
+   "reason": "sightline to Korte Schimmelstraat crosses 0363100012089000"
+  },
+  {
+   "pandId": "0363100012239620",
+   "reason": "frontage 48.6 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012570570",
+   "reason": "frontage 82.0 m from Korte Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012079796",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236307",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012064752",
+   "alongM": -5.34,
+   "widthM": 5.4,
+   "eavesM": 11.95,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107941",
+   "alongM": 0,
+   "widthM": 5.28,
+   "eavesM": 12.01,
+   "roofMaxM": 15.81,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  }
+ ]
+}

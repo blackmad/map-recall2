@@ -1,0 +1,222 @@
+{
+ "street": "Schimmelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103152",
+   "addresses": [
+    "Schimmelstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 40-H",
+     "use": "industriefunctie,overige gebruiksfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000806698"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079796",
+   "addresses": [
+    "Schimmelstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 38-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000806687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123901",
+   "addresses": [
+    "Schimmelstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 36-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005894"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237021",
+   "addresses": [
+    "Schimmelstraat 32",
+    "Schimmelstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001005893"
+    },
+    {
+     "address": "Schimmelstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000806675"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064013",
+   "addresses": [
+    "Schimmelstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000806669"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092267",
+   "addresses": [
+    "Schimmelstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000806662"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065825",
+   "addresses": [
+    "Schimmelstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001172958"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094018",
+   "addresses": [
+    "Schimmelstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000806649"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143198",
+   "addresses": [
+    "Schimmelstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001987525"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074213",
+   "addresses": [
+    "Schimmelstraat 20",
+    "Schimmelstraat 20A",
+    "Schimmelstraat 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000806635"
+    },
+    {
+     "address": "Schimmelstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011117328"
+    },
+    {
+     "address": "Schimmelstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010011117329"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233664",
+   "addresses": [
+    "Schimmelstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000806615"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071805",
+   "addresses": [
+    "Schimmelstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 20",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000625967"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123744",
+   "addresses": [
+    "De Clercqstraat 134",
+    "De Clercqstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 136",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 301,
+     "bagId": "0363010000617192"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809204815,
+     "lngLat": [
+      4.8655748,
+      52.3701341
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136",
+      "addr:postcode": "1052NP",
+      "addr:street": "De Clercqstraat",
+      "amenity": "bar",
+      "check_date": "2024-10-02",
+      "cuisine": "regional",
+      "name": "Spelletjescafé 2 Klaveren",
+      "opening_hours": "Mo-Sa 11:00-24:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012065838",
+   "addresses": [
+    "De Clercqstraat 130",
+    "De Clercqstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 130",
+     "use": "winkelfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000617184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151070",
+   "addresses": [
+    "De Clercqstraat 126",
+    "De Clercqstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 128",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000617183"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809203304,
+     "lngLat": [
+      4.8658951,
+      52.3701224
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "128",
+      "addr:postcode": "1052NP",
+      "addr:street": "De Clercqstraat",
+      "amenity": "restaurant",
+      "name": "Belly Pepper",
+      "opening_hours": "We-Su 09:00-15:30",
+      "panoramax": "e7ad5a17-afd1-47ae-a8f8-4157c0de3af9",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.belly-pepper.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12907577175,
+     "lngLat": [
+      4.865974,
+      52.370057
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087264",
+   "addresses": [
+    "De Clercqstraat 122",
+    "De Clercqstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 122",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000617164"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12907577175,
+     "lngLat": [
+      4.865974,
+      52.370057
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012134527",
+   "addresses": [
+    "De Clercqstraat 118",
+    "De Clercqstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 120",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000617159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

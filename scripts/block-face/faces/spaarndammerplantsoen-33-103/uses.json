@@ -1,0 +1,359 @@
+{
+ "street": "Spaarndammerplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098296",
+   "addresses": [
+    "Spaarndammerplantsoen 33",
+    "Spaarndammerplantsoen 35",
+    "Spaarndammerplantsoen 37",
+    "Spaarndammerplantsoen 39",
+    "Spaarndammerplantsoen 41",
+    "Spaarndammerplantsoen 43",
+    "Spaarndammerplantsoen 45",
+    "Spaarndammerplantsoen 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 33",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000814771"
+    },
+    {
+     "address": "Spaarndammerplantsoen 37",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000814775"
+    },
+    {
+     "address": "Spaarndammerplantsoen 41",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814779"
+    },
+    {
+     "address": "Spaarndammerplantsoen 39",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000814777"
+    },
+    {
+     "address": "Spaarndammerplantsoen 35",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000814773"
+    },
+    {
+     "address": "Spaarndammerplantsoen 47",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000814785"
+    },
+    {
+     "address": "Spaarndammerplantsoen 45",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000814783"
+    },
+    {
+     "address": "Spaarndammerplantsoen 43",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000814781"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061904",
+   "addresses": [
+    "Spaarndammerplantsoen 49",
+    "Spaarndammerplantsoen 51",
+    "Spaarndammerplantsoen 53",
+    "Spaarndammerplantsoen 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 49",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000814787"
+    },
+    {
+     "address": "Spaarndammerplantsoen 53",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000814791"
+    },
+    {
+     "address": "Spaarndammerplantsoen 55",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000814793"
+    },
+    {
+     "address": "Spaarndammerplantsoen 51",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000814789"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133176",
+   "addresses": [
+    "Spaarndammerplantsoen 57",
+    "Spaarndammerplantsoen 59",
+    "Spaarndammerplantsoen 61",
+    "Spaarndammerplantsoen 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 59",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814797"
+    },
+    {
+     "address": "Spaarndammerplantsoen 61",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814799"
+    },
+    {
+     "address": "Spaarndammerplantsoen 63",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000814801"
+    },
+    {
+     "address": "Spaarndammerplantsoen 57",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000814795"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087028",
+   "addresses": [
+    "Spaarndammerplantsoen 65",
+    "Spaarndammerplantsoen 67",
+    "Spaarndammerplantsoen 69",
+    "Spaarndammerplantsoen 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 65",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000814803"
+    },
+    {
+     "address": "Spaarndammerplantsoen 71",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000814809"
+    },
+    {
+     "address": "Spaarndammerplantsoen 67",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000814805"
+    },
+    {
+     "address": "Spaarndammerplantsoen 69",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000814807"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112925",
+   "addresses": [
+    "Spaarndammerplantsoen 73",
+    "Spaarndammerplantsoen 75",
+    "Spaarndammerplantsoen 77",
+    "Spaarndammerplantsoen 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 75",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000814813"
+    },
+    {
+     "address": "Spaarndammerplantsoen 73",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000814811"
+    },
+    {
+     "address": "Spaarndammerplantsoen 79",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000814817"
+    },
+    {
+     "address": "Spaarndammerplantsoen 77",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000814815"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110686",
+   "addresses": [
+    "Spaarndammerplantsoen 81",
+    "Spaarndammerplantsoen 83",
+    "Spaarndammerplantsoen 85",
+    "Spaarndammerplantsoen 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 83",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814821"
+    },
+    {
+     "address": "Spaarndammerplantsoen 85",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814823"
+    },
+    {
+     "address": "Spaarndammerplantsoen 81",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000814819"
+    },
+    {
+     "address": "Spaarndammerplantsoen 87",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000814825"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075238",
+   "addresses": [
+    "Spaarndammerplantsoen 89",
+    "Spaarndammerplantsoen 91",
+    "Spaarndammerplantsoen 93",
+    "Spaarndammerplantsoen 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 95",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000814833"
+    },
+    {
+     "address": "Spaarndammerplantsoen 91",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814829"
+    },
+    {
+     "address": "Spaarndammerplantsoen 93",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814831"
+    },
+    {
+     "address": "Spaarndammerplantsoen 89",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000814827"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080216",
+   "addresses": [
+    "Spaarndammerplantsoen 97",
+    "Spaarndammerplantsoen 99",
+    "Spaarndammerplantsoen 101",
+    "Spaarndammerplantsoen 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerplantsoen 97",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000814835"
+    },
+    {
+     "address": "Spaarndammerplantsoen 101",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000814839"
+    },
+    {
+     "address": "Spaarndammerplantsoen 99",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000814837"
+    },
+    {
+     "address": "Spaarndammerplantsoen 103",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000814841"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788286445,
+     "lngLat": [
+      4.8752762,
+      52.3893606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1013XR",
+      "addr:street": "Spaarndammerplantsoen",
+      "email": "localguideamsterdam@gmail.com",
+      "image": "https://www.facebook.com/113947137194110/photos/a.113948573860633/113986090523548",
+      "information": "office",
+      "internet_access": "yes",
+      "name": "Amsterdam Local Tourguide",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "information"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "street": "Van Beuningenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080520",
+   "addresses": [
+    "Van Beuningenstraat 202",
+    "Van Beuningenstraat 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 202-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000835753"
+    },
+    {
+     "address": "Van Hallstraat 97",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000839382"
+    },
+    {
+     "address": "Van Beuningenstraat 204-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001008201"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9204846474,
+     "lngLat": [
+      4.8711817,
+      52.3816348
+     ],
+     "tags": {
+      "addr:housenumber": "97",
+      "addr:street": "Van Hallstraat",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name": "Ferment Wine & Coffee bar",
+      "opening_hours": "Mo-Su 08:30-23:00",
+      "outdoor_seating": "yes",
+      "website": "https://www.instagram.com/ferment.ams/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12222067092,
+     "lngLat": [
+      4.8710999,
+      52.3816363
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012124817",
+   "addresses": [
+    "Van Beuningenstraat 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 200-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000835744"
+    },
+    {
+     "address": "Van Beuningenstraat 200-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000835748"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071765",
+   "addresses": [
+    "Van Beuningenstraat 194A",
+    "Van Beuningenstraat 194B",
+    "Van Beuningenstraat 194C",
+    "Van Beuningenstraat 194D",
+    "Van Beuningenstraat 194E",
+    "Van Beuningenstraat 196A",
+    "Van Beuningenstraat 196B",
+    "Van Beuningenstraat 198A",
+    "Van Beuningenstraat 198B",
+    "Van Beuningenstraat 198C",
+    "Van Beuningenstraat 198D",
+    "Van Beuningenstraat 198E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 194A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001032193"
+    },
+    {
+     "address": "Van Beuningenstraat 194B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001032196"
+    },
+    {
+     "address": "Van Beuningenstraat 194C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001032202"
+    },
+    {
+     "address": "Van Beuningenstraat 194D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001032205"
+    },
+    {
+     "address": "Van Beuningenstraat 194E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001032207"
+    },
+    {
+     "address": "Van Beuningenstraat 196A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001032213"
+    },
+    {
+     "address": "Van Beuningenstraat 196B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001032216"
+    },
+    {
+     "address": "Van Beuningenstraat 198A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001032231"
+    },
+    {
+     "address": "Van Beuningenstraat 198B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001032233"
+    },
+    {
+     "address": "Van Beuningenstraat 198C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001032234"
+    },
+    {
+     "address": "Van Beuningenstraat 198D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001032236"
+    },
+    {
+     "address": "Van Beuningenstraat 198E",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001032237"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071785",
+   "addresses": [
+    "Van Beuningenstraat 190A",
+    "Van Beuningenstraat 190E",
+    "Van Beuningenstraat 190D",
+    "Van Beuningenstraat 190B",
+    "Van Beuningenstraat 190C",
+    "Van Beuningenstraat 192A",
+    "Van Beuningenstraat 192B",
+    "Van Beuningenstraat 192C",
+    "Van Beuningenstraat 192D",
+    "Van Beuningenstraat 192E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 190A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032169"
+    },
+    {
+     "address": "Van Beuningenstraat 192A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032179"
+    },
+    {
+     "address": "Van Beuningenstraat 192B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001032183"
+    },
+    {
+     "address": "Van Beuningenstraat 192C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032185"
+    },
+    {
+     "address": "Van Beuningenstraat 192D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032187"
+    },
+    {
+     "address": "Van Beuningenstraat 192E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032189"
+    },
+    {
+     "address": "Van Beuningenstraat 190E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001032174"
+    },
+    {
+     "address": "Van Beuningenstraat 190D",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001032172"
+    },
+    {
+     "address": "Van Beuningenstraat 190B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032170"
+    },
+    {
+     "address": "Van Beuningenstraat 190C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001032171"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115460",
+   "addresses": [
+    "Van Beuningenstraat 186A",
+    "Van Beuningenstraat 186B",
+    "Van Beuningenstraat 186C",
+    "Van Beuningenstraat 186D",
+    "Van Beuningenstraat 186E",
+    "Van Beuningenstraat 188A",
+    "Van Beuningenstraat 188B",
+    "Van Beuningenstraat 188C",
+    "Van Beuningenstraat 188D",
+    "Van Beuningenstraat 188E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 186A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032158"
+    },
+    {
+     "address": "Van Beuningenstraat 186B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001032159"
+    },
+    {
+     "address": "Van Beuningenstraat 186C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032160"
+    },
+    {
+     "address": "Van Beuningenstraat 186D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032161"
+    },
+    {
+     "address": "Van Beuningenstraat 186E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032162"
+    },
+    {
+     "address": "Van Beuningenstraat 188A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032163"
+    },
+    {
+     "address": "Van Beuningenstraat 188B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001032164"
+    },
+    {
+     "address": "Van Beuningenstraat 188C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032165"
+    },
+    {
+     "address": "Van Beuningenstraat 188D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032166"
+    },
+    {
+     "address": "Van Beuningenstraat 188E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032168"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129312",
+   "addresses": [
+    "Van Beuningenstraat 182A",
+    "Van Beuningenstraat 182B",
+    "Van Beuningenstraat 182C",
+    "Van Beuningenstraat 182D",
+    "Van Beuningenstraat 182E",
+    "Van Beuningenstraat 184A",
+    "Van Beuningenstraat 184B",
+    "Van Beuningenstraat 184C",
+    "Van Beuningenstraat 184D",
+    "Van Beuningenstraat 184E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 182A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001031871"
+    },
+    {
+     "address": "Van Beuningenstraat 182B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001031872"
+    },
+    {
+     "address": "Van Beuningenstraat 182C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001031873"
+    },
+    {
+     "address": "Van Beuningenstraat 182D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032151"
+    },
+    {
+     "address": "Van Beuningenstraat 182E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032152"
+    },
+    {
+     "address": "Van Beuningenstraat 184A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032153"
+    },
+    {
+     "address": "Van Beuningenstraat 184B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032154"
+    },
+    {
+     "address": "Van Beuningenstraat 184C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032155"
+    },
+    {
+     "address": "Van Beuningenstraat 184D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032156"
+    },
+    {
+     "address": "Van Beuningenstraat 184E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001032157"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125793",
+   "addresses": [
+    "Van Beuningenstraat 178A",
+    "Van Beuningenstraat 178B",
+    "Van Beuningenstraat 178C",
+    "Van Beuningenstraat 178D",
+    "Van Beuningenstraat 180C",
+    "Van Beuningenstraat 180D",
+    "Van Beuningenstraat 180A",
+    "Van Beuningenstraat 180B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenstraat 178A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001031835"
+    },
+    {
+     "address": "Van Beuningenstraat 178B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001031836"
+    },
+    {
+     "address": "Van Beuningenstraat 178C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001031838"
+    },
+    {
+     "address": "Van Beuningenstraat 178D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001031841"
+    },
+    {
+     "address": "Van Beuningenstraat 180C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001031867"
+    },
+    {
+     "address": "Van Beuningenstraat 180D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001031868"
+    },
+    {
+     "address": "Van Beuningenstraat 180A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001031869"
+    },
+    {
+     "address": "Van Beuningenstraat 180B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001031870"
+    },
+    {
+     "address": "Groen van Prinstererstraat 92",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 786,
+     "bagId": "0363010001970892"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

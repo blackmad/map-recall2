@@ -1,0 +1,41 @@
+{
+ "street": "Korte Schimmelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012064752",
+   "addresses": [
+    "Korte Schimmelstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Schimmelstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000714555"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107941",
+   "addresses": [
+    "Korte Schimmelstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Schimmelstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000714551"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

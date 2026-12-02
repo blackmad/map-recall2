@@ -1,0 +1,478 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237238",
+   "addresses": [
+    "Spaarndammerstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000814915"
+    },
+    {
+     "address": "Zaandijkstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001027450"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733746922,
+     "lngLat": [
+      4.8801256,
+      52.3882374
+     ],
+     "tags": {
+      "amenity": "bar",
+      "check_date": "2025-05-20",
+      "check_date:opening_hours": "2025-05-20",
+      "name": "Rum Barrel",
+      "opening_hours": "We,Th 18:00-24:00, Fr,Sa 18:00-02:00; Su-Tu,PH off",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159261",
+   "addresses": [
+    "Spaarndammerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000814919"
+    },
+    {
+     "address": "Spaarndammerstraat 19-O",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000814920"
+    },
+    {
+     "address": "Spaarndammerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012132810"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154274",
+   "addresses": [
+    "Spaarndammerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000814939"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153255",
+   "addresses": [
+    "Spaarndammerstraat 23",
+    "Spaarndammerstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001965306"
+    },
+    {
+     "address": "Spaarndammerstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001965307"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160009",
+   "addresses": [
+    "Spaarndammerstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000814958"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159391",
+   "addresses": [
+    "Spaarndammerstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000814971"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164384",
+   "addresses": [
+    "Spaarndammerstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000814984"
+    },
+    {
+     "address": "Spaarndammerstraat 31-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000815001"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162969",
+   "addresses": [
+    "Spaarndammerstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000815017"
+    },
+    {
+     "address": "Spaarndammerstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012077313"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159343",
+   "addresses": [
+    "Spaarndammerstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 35-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000815023"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788284179,
+     "lngLat": [
+      4.8797947,
+      52.3886847
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35-H",
+      "addr:postcode": "1013SR",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "restaurant",
+      "name": "Orient kitchen",
+      "opening_hours": "Tu-Su 16:15-21:30; Mo,PH off",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159517",
+   "addresses": [
+    "Spaarndammerstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000815037"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077988",
+   "addresses": [
+    "Spaarndammerstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000815043"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733746241,
+     "lngLat": [
+      4.8797381,
+      52.3887704
+     ],
+     "tags": {
+      "healthcare": "alternative",
+      "healthcare:speciality": "acupuncture",
+      "name": "Ana"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163365",
+   "addresses": [
+    "Spaarndammerstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 41-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000815055"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733684663,
+     "lngLat": [
+      4.8796943,
+      52.3888072
+     ],
+     "tags": {
+      "check_date": "2025-09-26",
+      "name": "Nanninga Burger",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012075551",
+   "addresses": [
+    "Spaarndammerstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 43-H",
+     "use": "industriefunctie",
+     "areaM2": 118,
+     "bagId": "0363010000815060"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167346",
+   "addresses": [
+    "Spaarndammerstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 45-H",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000815073"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733715110,
+     "lngLat": [
+      4.8796345,
+      52.3888829
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2025-05-03",
+      "cuisine": "sushi",
+      "name": "45 Yummie",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153186",
+   "addresses": [
+    "Spaarndammerstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 47-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000815082"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733756568,
+     "lngLat": [
+      4.8796048,
+      52.3889327
+     ],
+     "tags": {
+      "check_date": "2025-09-26",
+      "female": "yes",
+      "name": "The Hair Life",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012129863",
+   "addresses": [
+    "Spaarndammerstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 49-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000815092"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156849",
+   "addresses": [
+    "Spaarndammerstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 51-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001003080"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788284876,
+     "lngLat": [
+      4.8795317,
+      52.3890075
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51-H",
+      "addr:postcode": "1013ST",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Spaarndammer",
+      "brand": "De Pizzabakkers",
+      "brand:website": "https://www.depizzabakkers.nl",
+      "brand:wikidata": "Q124218622",
+      "brewery": "yes",
+      "check_date": "2025-05-03",
+      "cuisine": "pizza",
+      "email": "spaarndammer@depizzabakkers.nl",
+      "level": "0",
+      "name": "De Pizzabakkers",
+      "opening_hours": "Mo-Th,Su 17:00-22:00; Fr-Sa 17:00-23:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 2234824",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "toilets": "yes",
+      "website": "https://www.depizzabakkers.nl/vestigingen/amsterdam-spaarndammer/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

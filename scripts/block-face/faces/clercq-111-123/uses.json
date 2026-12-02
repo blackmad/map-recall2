@@ -1,0 +1,159 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012131224",
+   "addresses": [
+    "De Clercqstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 111-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000617131"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081422",
+   "addresses": [
+    "De Clercqstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 113-H",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000617136"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236870",
+   "addresses": [
+    "De Clercqstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 115-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000617141"
+    },
+    {
+     "address": "De Clercqstraat 115-1",
+     "use": "logiesfunctie",
+     "areaM2": 302,
+     "bagId": "0363010003767282"
+    },
+    {
+     "address": "De Clercqstraat 115-1",
+     "use": "logiesfunctie",
+     "areaM2": 385,
+     "bagId": "0363010012143279"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809201108,
+     "lngLat": [
+      4.8660187,
+      52.3698485
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115-H",
+      "addr:postcode": "1053AJ",
+      "addr:street": "De Clercqstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-10-02",
+      "name": "Hotel Larende",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://www.hotellarende.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012100310",
+   "addresses": [
+    "De Clercqstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 117-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000617148"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068912",
+   "addresses": [
+    "De Clercqstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 119-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000617155"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105186",
+   "addresses": [
+    "De Clercqstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 121-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000617160"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079579",
+   "addresses": [
+    "De Clercqstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001030305"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

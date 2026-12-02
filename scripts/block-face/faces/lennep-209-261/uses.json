@@ -1,0 +1,671 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083040",
+   "addresses": [
+    "Jacob van Lennepstraat 209",
+    "Jacob van Lennepstraat 211",
+    "Jacob van Lennepstraat 213",
+    "Jacob van Lennepstraat 215",
+    "Jacob van Lennepstraat 217",
+    "Jacob van Lennepstraat 219",
+    "Jacob van Lennepstraat 221",
+    "Jacob van Lennepstraat 223",
+    "Jacob van Lennepstraat 225",
+    "Jacob van Lennepstraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000681899"
+    },
+    {
+     "address": "Jacob van Lennepstraat 211",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000681900"
+    },
+    {
+     "address": "Jacob van Lennepstraat 213",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000681901"
+    },
+    {
+     "address": "Jacob van Lennepstraat 215",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000681902"
+    },
+    {
+     "address": "Jacob van Lennepstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000681903"
+    },
+    {
+     "address": "Jacob van Lennepstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001022604"
+    },
+    {
+     "address": "Jacob van Lennepstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001022605"
+    },
+    {
+     "address": "Jacob van Lennepstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001022606"
+    },
+    {
+     "address": "Jacob van Lennepstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001022607"
+    },
+    {
+     "address": "Jacob van Lennepstraat 227",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001022608"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164024",
+   "addresses": [
+    "Jacob van Lennepstraat 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 229-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000681906"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160952",
+   "addresses": [
+    "Jacob van Lennepstraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 231-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000681916"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159427",
+   "addresses": [
+    "Jacob van Lennepstraat 233A",
+    "Jacob van Lennepstraat 233B",
+    "Jacob van Lennepstraat 233C",
+    "Jacob van Lennepstraat 233D",
+    "Jacob van Lennepstraat 233E",
+    "Jacob van Lennepstraat 235A",
+    "Jacob van Lennepstraat 235B",
+    "Jacob van Lennepstraat 235C",
+    "Jacob van Lennepstraat 235D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 233A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000681930"
+    },
+    {
+     "address": "Jacob van Lennepstraat 233B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681931"
+    },
+    {
+     "address": "Jacob van Lennepstraat 233C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681932"
+    },
+    {
+     "address": "Jacob van Lennepstraat 233D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681933"
+    },
+    {
+     "address": "Jacob van Lennepstraat 233E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681934"
+    },
+    {
+     "address": "Jacob van Lennepstraat 235A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000681940"
+    },
+    {
+     "address": "Jacob van Lennepstraat 235B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000681941"
+    },
+    {
+     "address": "Jacob van Lennepstraat 235C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681942"
+    },
+    {
+     "address": "Jacob van Lennepstraat 235D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681943"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164307",
+   "addresses": [
+    "Jacob van Lennepstraat 237A",
+    "Jacob van Lennepstraat 237B",
+    "Jacob van Lennepstraat 237C",
+    "Jacob van Lennepstraat 237D",
+    "Jacob van Lennepstraat 237E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 237A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000681944"
+    },
+    {
+     "address": "Jacob van Lennepstraat 237B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681945"
+    },
+    {
+     "address": "Jacob van Lennepstraat 237C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681946"
+    },
+    {
+     "address": "Jacob van Lennepstraat 237D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681947"
+    },
+    {
+     "address": "Jacob van Lennepstraat 237E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681948"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162044",
+   "addresses": [
+    "Jacob van Lennepstraat 239A",
+    "Jacob van Lennepstraat 239B",
+    "Jacob van Lennepstraat 239C",
+    "Jacob van Lennepstraat 239D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 239A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681949"
+    },
+    {
+     "address": "Jacob van Lennepstraat 239B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681950"
+    },
+    {
+     "address": "Jacob van Lennepstraat 239C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681951"
+    },
+    {
+     "address": "Jacob van Lennepstraat 239D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000681952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166229",
+   "addresses": [
+    "Jacob van Lennepstraat 241A",
+    "Jacob van Lennepstraat 241B",
+    "Jacob van Lennepstraat 241C",
+    "Jacob van Lennepstraat 241D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 241A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681953"
+    },
+    {
+     "address": "Jacob van Lennepstraat 241B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000681954"
+    },
+    {
+     "address": "Jacob van Lennepstraat 241C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681956"
+    },
+    {
+     "address": "Jacob van Lennepstraat 241D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000681957"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166698",
+   "addresses": [
+    "Jacob van Lennepstraat 243A",
+    "Jacob van Lennepstraat 243B",
+    "Jacob van Lennepstraat 243C",
+    "Jacob van Lennepstraat 243D",
+    "Jacob van Lennepstraat 243E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 243A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000681958"
+    },
+    {
+     "address": "Jacob van Lennepstraat 243B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681959"
+    },
+    {
+     "address": "Jacob van Lennepstraat 243C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681960"
+    },
+    {
+     "address": "Jacob van Lennepstraat 243D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681961"
+    },
+    {
+     "address": "Jacob van Lennepstraat 243E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000681962"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163727",
+   "addresses": [
+    "Jacob van Lennepstraat 245A",
+    "Jacob van Lennepstraat 245B",
+    "Jacob van Lennepstraat 245C",
+    "Jacob van Lennepstraat 245D",
+    "Jacob van Lennepstraat 245E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 245A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000681963"
+    },
+    {
+     "address": "Jacob van Lennepstraat 245B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681964"
+    },
+    {
+     "address": "Jacob van Lennepstraat 245C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681965"
+    },
+    {
+     "address": "Jacob van Lennepstraat 245D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681966"
+    },
+    {
+     "address": "Jacob van Lennepstraat 245E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681967"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157356",
+   "addresses": [
+    "Jacob van Lennepstraat 247A",
+    "Jacob van Lennepstraat 247B",
+    "Jacob van Lennepstraat 247C",
+    "Jacob van Lennepstraat 247D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 247A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681968"
+    },
+    {
+     "address": "Jacob van Lennepstraat 247B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681969"
+    },
+    {
+     "address": "Jacob van Lennepstraat 247C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681970"
+    },
+    {
+     "address": "Jacob van Lennepstraat 247D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681971"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164145",
+   "addresses": [
+    "Jacob van Lennepstraat 249A",
+    "Jacob van Lennepstraat 249B",
+    "Jacob van Lennepstraat 249C",
+    "Jacob van Lennepstraat 249D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 249A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681972"
+    },
+    {
+     "address": "Jacob van Lennepstraat 249B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681973"
+    },
+    {
+     "address": "Jacob van Lennepstraat 249C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681974"
+    },
+    {
+     "address": "Jacob van Lennepstraat 249D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000681975"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157344",
+   "addresses": [
+    "Jacob van Lennepstraat 251A",
+    "Jacob van Lennepstraat 251B",
+    "Jacob van Lennepstraat 251C",
+    "Jacob van Lennepstraat 251D",
+    "Jacob van Lennepstraat 251E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 251A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000681976"
+    },
+    {
+     "address": "Jacob van Lennepstraat 251B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000681977"
+    },
+    {
+     "address": "Jacob van Lennepstraat 251C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681978"
+    },
+    {
+     "address": "Jacob van Lennepstraat 251D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681987"
+    },
+    {
+     "address": "Jacob van Lennepstraat 251E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000681988"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161924",
+   "addresses": [
+    "Jacob van Lennepstraat 253B",
+    "Jacob van Lennepstraat 253C",
+    "Jacob van Lennepstraat 253D",
+    "Jacob van Lennepstraat 253E",
+    "Jacob van Lennepstraat 253A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 253B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681990"
+    },
+    {
+     "address": "Jacob van Lennepstraat 253C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681991"
+    },
+    {
+     "address": "Jacob van Lennepstraat 253D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681992"
+    },
+    {
+     "address": "Jacob van Lennepstraat 253E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000681993"
+    },
+    {
+     "address": "Jacob van Lennepstraat 253A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000985180"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164300",
+   "addresses": [
+    "Jacob van Lennepstraat 255A",
+    "Jacob van Lennepstraat 255B",
+    "Jacob van Lennepstraat 255C",
+    "Jacob van Lennepstraat 255D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 255A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681994"
+    },
+    {
+     "address": "Jacob van Lennepstraat 255B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681995"
+    },
+    {
+     "address": "Jacob van Lennepstraat 255C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681996"
+    },
+    {
+     "address": "Jacob van Lennepstraat 255D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000985160"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157513",
+   "addresses": [
+    "Jacob van Lennepstraat 257A",
+    "Jacob van Lennepstraat 257B",
+    "Jacob van Lennepstraat 257C",
+    "Jacob van Lennepstraat 257D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 257A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000681998"
+    },
+    {
+     "address": "Jacob van Lennepstraat 257B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681999"
+    },
+    {
+     "address": "Jacob van Lennepstraat 257C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000682000"
+    },
+    {
+     "address": "Jacob van Lennepstraat 257D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000682001"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161735",
+   "addresses": [
+    "Jacob van Lennepstraat 259A",
+    "Jacob van Lennepstraat 259B",
+    "Jacob van Lennepstraat 259C",
+    "Jacob van Lennepstraat 259D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 259A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000682018"
+    },
+    {
+     "address": "Jacob van Lennepstraat 259B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000682019"
+    },
+    {
+     "address": "Jacob van Lennepstraat 259C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000682020"
+    },
+    {
+     "address": "Jacob van Lennepstraat 259D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000985233"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

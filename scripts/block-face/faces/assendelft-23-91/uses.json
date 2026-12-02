@@ -1,0 +1,299 @@
+{
+ "street": "Assendelftstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089494",
+   "addresses": [
+    "Assendelftstraat 23",
+    "Assendelftstraat 25",
+    "Assendelftstraat 27",
+    "Assendelftstraat 29",
+    "Assendelftstraat 31",
+    "Assendelftstraat 33",
+    "Assendelftstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573103"
+    },
+    {
+     "address": "Assendelftstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573104"
+    },
+    {
+     "address": "Assendelftstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573106"
+    },
+    {
+     "address": "Assendelftstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573107"
+    },
+    {
+     "address": "Assendelftstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573108"
+    },
+    {
+     "address": "Assendelftstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573109"
+    },
+    {
+     "address": "Assendelftstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000573105"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099553",
+   "addresses": [
+    "Assendelftstraat 37",
+    "Assendelftstraat 39",
+    "Assendelftstraat 41",
+    "Assendelftstraat 43",
+    "Assendelftstraat 45",
+    "Assendelftstraat 47",
+    "Assendelftstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573110"
+    },
+    {
+     "address": "Assendelftstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573111"
+    },
+    {
+     "address": "Assendelftstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573112"
+    },
+    {
+     "address": "Assendelftstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573113"
+    },
+    {
+     "address": "Assendelftstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000573114"
+    },
+    {
+     "address": "Assendelftstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573115"
+    },
+    {
+     "address": "Assendelftstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000573117"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101532",
+   "addresses": [
+    "Assendelftstraat 51",
+    "Assendelftstraat 53",
+    "Assendelftstraat 55",
+    "Assendelftstraat 57",
+    "Assendelftstraat 59",
+    "Assendelftstraat 61",
+    "Assendelftstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573119"
+    },
+    {
+     "address": "Assendelftstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573122"
+    },
+    {
+     "address": "Assendelftstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573126"
+    },
+    {
+     "address": "Assendelftstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573128"
+    },
+    {
+     "address": "Assendelftstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573130"
+    },
+    {
+     "address": "Assendelftstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573132"
+    },
+    {
+     "address": "Assendelftstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000573124"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083510",
+   "addresses": [
+    "Assendelftstraat 65",
+    "Assendelftstraat 67",
+    "Assendelftstraat 69",
+    "Assendelftstraat 71",
+    "Assendelftstraat 73",
+    "Assendelftstraat 75",
+    "Assendelftstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573134"
+    },
+    {
+     "address": "Assendelftstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573136"
+    },
+    {
+     "address": "Assendelftstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573138"
+    },
+    {
+     "address": "Assendelftstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573140"
+    },
+    {
+     "address": "Assendelftstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573142"
+    },
+    {
+     "address": "Assendelftstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573144"
+    },
+    {
+     "address": "Assendelftstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000573146"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130655",
+   "addresses": [
+    "Assendelftstraat 79",
+    "Assendelftstraat 81",
+    "Assendelftstraat 83",
+    "Assendelftstraat 85",
+    "Assendelftstraat 87",
+    "Assendelftstraat 89",
+    "Assendelftstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000573148"
+    },
+    {
+     "address": "Assendelftstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000573150"
+    },
+    {
+     "address": "Assendelftstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000573152"
+    },
+    {
+     "address": "Assendelftstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573156"
+    },
+    {
+     "address": "Assendelftstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573158"
+    },
+    {
+     "address": "Assendelftstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573160"
+    },
+    {
+     "address": "Assendelftstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573154"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

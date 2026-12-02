@@ -1,0 +1,66 @@
+{
+ "street": "Tolbrugstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083300",
+   "addresses": [
+    "Tolbrugstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolbrugstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000828692"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081855",
+   "addresses": [
+    "Tolbrugstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolbrugstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000828696"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148884",
+   "addresses": [
+    "Tolbrugstraat 7"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089262",
+   "addresses": [
+    "Tolbrugstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolbrugstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000828703"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

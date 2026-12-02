@@ -1,0 +1,170 @@
+{
+ "street": "Zaanstraat",
+ "seed": "0363100012091248",
+ "members": [
+  "0363100012129553",
+  "0363100012100205",
+  "0363100012091248"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012091647 62.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012091248 (face continues: 088449 085082 147837 128832)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012070262",
+   "reason": "frontage 105.5 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012072255",
+   "reason": "frontage 84.6 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012078811",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "frontage 79.5 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012090165",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012091461",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012096357",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012097082",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012097753",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012100704",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012101532",
+   "reason": "frontage 87.4 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012123575",
+   "reason": "sightline to Zaanstraat crosses 0363100012147837"
+  },
+  {
+   "pandId": "0363100012124746",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012130030",
+   "reason": "sightline to Zaanstraat crosses 0363100012105908"
+  },
+  {
+   "pandId": "0363100012130079",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012130655",
+   "reason": "frontage 71.3 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012133613",
+   "reason": "frontage 92.2 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012144613",
+   "reason": "frontage 95.6 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012153255",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012154274",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012159261",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012160009",
+   "reason": "frontage 106.0 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012162470",
+   "reason": "frontage 57.7 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012222852",
+   "reason": "sightline to Zaanstraat crosses 0363100012088449"
+  },
+  {
+   "pandId": "0363100012236080",
+   "reason": "frontage 37.0 m from Zaanstraat"
+  },
+  {
+   "pandId": "0363100012237238",
+   "reason": "no frontage on Zaanstraat: No footprint edge faces Zaanstraat"
+  },
+  {
+   "pandId": "0363100012065969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105908",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012129553",
+   "alongM": -18.73,
+   "widthM": 8.1,
+   "eavesM": 12.68,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100205",
+   "alongM": -9.79,
+   "widthM": 9.79,
+   "eavesM": 12.54,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012091248",
+   "alongM": 0,
+   "widthM": 9.79,
+   "eavesM": 12.59,
+   "roofMaxM": 15.39,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  }
+ ]
+}

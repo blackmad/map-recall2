@@ -1,0 +1,366 @@
+{
+ "street": "Zaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100854",
+   "addresses": [
+    "Zaanstraat 165",
+    "Zaanstraat 166",
+    "Zaanstraat 167",
+    "Zaanstraat 168",
+    "Zaanstraat 169",
+    "Zaanstraat 170",
+    "Zaanstraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000877496"
+    },
+    {
+     "address": "Zaanstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877497"
+    },
+    {
+     "address": "Zaanstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877498"
+    },
+    {
+     "address": "Zaanstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000877499"
+    },
+    {
+     "address": "Zaanstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877500"
+    },
+    {
+     "address": "Zaanstraat 170",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877501"
+    },
+    {
+     "address": "Zaanstraat 171",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000877502"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136998",
+   "addresses": [
+    "Zaanstraat 157",
+    "Zaanstraat 158",
+    "Zaanstraat 159",
+    "Zaanstraat 160",
+    "Zaanstraat 161",
+    "Zaanstraat 162",
+    "Zaanstraat 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000877489"
+    },
+    {
+     "address": "Zaanstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877490"
+    },
+    {
+     "address": "Zaanstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877491"
+    },
+    {
+     "address": "Zaanstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000877492"
+    },
+    {
+     "address": "Zaanstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877493"
+    },
+    {
+     "address": "Zaanstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877494"
+    },
+    {
+     "address": "Zaanstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000877495"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129783",
+   "addresses": [
+    "Zaanstraat 149",
+    "Zaanstraat 150",
+    "Zaanstraat 151",
+    "Zaanstraat 152",
+    "Zaanstraat 153",
+    "Zaanstraat 154",
+    "Zaanstraat 155",
+    "Zaanstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 149",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000877481"
+    },
+    {
+     "address": "Zaanstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877482"
+    },
+    {
+     "address": "Zaanstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877483"
+    },
+    {
+     "address": "Zaanstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877484"
+    },
+    {
+     "address": "Zaanstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877485"
+    },
+    {
+     "address": "Zaanstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877486"
+    },
+    {
+     "address": "Zaanstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877487"
+    },
+    {
+     "address": "Zaanstraat 156",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000877488"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096286",
+   "addresses": [
+    "Zaanstraat 141",
+    "Zaanstraat 142",
+    "Zaanstraat 143",
+    "Zaanstraat 144",
+    "Zaanstraat 145",
+    "Zaanstraat 146",
+    "Zaanstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 141",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877474"
+    },
+    {
+     "address": "Zaanstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877475"
+    },
+    {
+     "address": "Zaanstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877476"
+    },
+    {
+     "address": "Zaanstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877477"
+    },
+    {
+     "address": "Zaanstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877478"
+    },
+    {
+     "address": "Zaanstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877479"
+    },
+    {
+     "address": "Zaanstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877480"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067929",
+   "addresses": [
+    "Zaanstraat 133",
+    "Zaanstraat 134",
+    "Zaanstraat 135",
+    "Zaanstraat 136",
+    "Zaanstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000877469"
+    },
+    {
+     "address": "Zaanstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000877470"
+    },
+    {
+     "address": "Zaanstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000877471"
+    },
+    {
+     "address": "Zaanstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000877472"
+    },
+    {
+     "address": "Zaanstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000877473"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140625",
+   "addresses": [
+    "Zaanstraat 129",
+    "Zaanstraat 130",
+    "Zaanstraat 131",
+    "Zaanstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000877466"
+    },
+    {
+     "address": "Zaanstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000877467"
+    },
+    {
+     "address": "Zaanstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000877468"
+    },
+    {
+     "address": "Zaanstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000877465"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099145",
+   "addresses": [
+    "Zaanstraat 125",
+    "Zaanstraat 126",
+    "Zaanstraat 127",
+    "Zaanstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000877461"
+    },
+    {
+     "address": "Zaanstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000877462"
+    },
+    {
+     "address": "Zaanstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000877463"
+    },
+    {
+     "address": "Zaanstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000877464"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

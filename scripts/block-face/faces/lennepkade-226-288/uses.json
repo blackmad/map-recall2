@@ -1,0 +1,636 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069069",
+   "addresses": [
+    "Jacob van Lennepkade 276",
+    "Jacob van Lennepkade 278A",
+    "Jacob van Lennepkade 278B",
+    "Jacob van Lennepkade 278C",
+    "Jacob van Lennepkade 278D",
+    "Jacob van Lennepkade 280A",
+    "Jacob van Lennepkade 280B",
+    "Jacob van Lennepkade 280C",
+    "Jacob van Lennepkade 280D",
+    "Jacob van Lennepkade 282A",
+    "Jacob van Lennepkade 282B",
+    "Jacob van Lennepkade 282C",
+    "Jacob van Lennepkade 284A",
+    "Jacob van Lennepkade 284B",
+    "Jacob van Lennepkade 284C",
+    "Jacob van Lennepkade 284D",
+    "Jacob van Lennepkade 286A",
+    "Jacob van Lennepkade 286B",
+    "Jacob van Lennepkade 286C",
+    "Jacob van Lennepkade 286D",
+    "Jacob van Lennepkade 288"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 276",
+     "use": "industriefunctie",
+     "areaM2": 370,
+     "bagId": "0363010000680947"
+    },
+    {
+     "address": "Jacob van Lennepkade 278A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000680952"
+    },
+    {
+     "address": "Jacob van Lennepkade 278B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680953"
+    },
+    {
+     "address": "Jacob van Lennepkade 278C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000680954"
+    },
+    {
+     "address": "Jacob van Lennepkade 278D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000680955"
+    },
+    {
+     "address": "Jacob van Lennepkade 280A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000680960"
+    },
+    {
+     "address": "Jacob van Lennepkade 280B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000680961"
+    },
+    {
+     "address": "Jacob van Lennepkade 280C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000680962"
+    },
+    {
+     "address": "Jacob van Lennepkade 282A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000680967"
+    },
+    {
+     "address": "Jacob van Lennepkade 282B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000680968"
+    },
+    {
+     "address": "Jacob van Lennepkade 282C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000680969"
+    },
+    {
+     "address": "Jacob van Lennepkade 284A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680974"
+    },
+    {
+     "address": "Jacob van Lennepkade 284B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680975"
+    },
+    {
+     "address": "Jacob van Lennepkade 284C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680976"
+    },
+    {
+     "address": "Jacob van Lennepkade 284D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000680977"
+    },
+    {
+     "address": "Jacob van Lennepkade 286A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680982"
+    },
+    {
+     "address": "Jacob van Lennepkade 286B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680983"
+    },
+    {
+     "address": "Jacob van Lennepkade 286C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000680984"
+    },
+    {
+     "address": "Jacob van Lennepkade 286D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000680985"
+    },
+    {
+     "address": "Jacob van Lennepkade 288",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000680990"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 111",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000686183"
+    },
+    {
+     "address": "Jacob van Lennepkade 280D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001041558"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8932661544,
+     "lngLat": [
+      4.8638079,
+      52.3633502
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "111",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-16",
+      "name": "Weleda City Spa Amsterdam",
+      "opening_hours": "Tu,We,Sa,Su 10:00-17:00; Th,Fr 10:00-21:00",
+      "shop": "massage",
+      "website": "https://cityspa.weleda.nl/amsterdam",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012078050",
+   "addresses": [
+    "Jacob van Lennepkade 272A",
+    "Jacob van Lennepkade 272B",
+    "Jacob van Lennepkade 272C",
+    "Jacob van Lennepkade 272D",
+    "Jacob van Lennepkade 274A",
+    "Jacob van Lennepkade 274B",
+    "Jacob van Lennepkade 274C",
+    "Jacob van Lennepkade 274D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 272A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680931"
+    },
+    {
+     "address": "Jacob van Lennepkade 272B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680932"
+    },
+    {
+     "address": "Jacob van Lennepkade 272C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680933"
+    },
+    {
+     "address": "Jacob van Lennepkade 274A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680939"
+    },
+    {
+     "address": "Jacob van Lennepkade 274B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680940"
+    },
+    {
+     "address": "Jacob van Lennepkade 274C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680941"
+    },
+    {
+     "address": "Jacob van Lennepkade 274D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680942"
+    },
+    {
+     "address": "Jacob van Lennepkade 272D",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000680934"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107979",
+   "addresses": [
+    "Jacob van Lennepkade 268A",
+    "Jacob van Lennepkade 268B",
+    "Jacob van Lennepkade 268C",
+    "Jacob van Lennepkade 268D",
+    "Jacob van Lennepkade 270A",
+    "Jacob van Lennepkade 270B",
+    "Jacob van Lennepkade 270C",
+    "Jacob van Lennepkade 270D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 268A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680916"
+    },
+    {
+     "address": "Jacob van Lennepkade 268B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680917"
+    },
+    {
+     "address": "Jacob van Lennepkade 268C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680918"
+    },
+    {
+     "address": "Jacob van Lennepkade 268D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680919"
+    },
+    {
+     "address": "Jacob van Lennepkade 270A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680923"
+    },
+    {
+     "address": "Jacob van Lennepkade 270B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680924"
+    },
+    {
+     "address": "Jacob van Lennepkade 270C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680925"
+    },
+    {
+     "address": "Jacob van Lennepkade 270D",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000680926"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081413",
+   "addresses": [
+    "Jacob van Lennepkade 256C",
+    "Jacob van Lennepkade 256D",
+    "Jacob van Lennepkade 256E",
+    "Jacob van Lennepkade 256A",
+    "Jacob van Lennepkade 256B",
+    "Jacob van Lennepkade 258A",
+    "Jacob van Lennepkade 258B",
+    "Jacob van Lennepkade 258C",
+    "Jacob van Lennepkade 258D",
+    "Jacob van Lennepkade 258E",
+    "Jacob van Lennepkade 260A",
+    "Jacob van Lennepkade 260B",
+    "Jacob van Lennepkade 260C",
+    "Jacob van Lennepkade 260D",
+    "Jacob van Lennepkade 260E",
+    "Jacob van Lennepkade 262A",
+    "Jacob van Lennepkade 262B",
+    "Jacob van Lennepkade 262C",
+    "Jacob van Lennepkade 262D",
+    "Jacob van Lennepkade 264A",
+    "Jacob van Lennepkade 264B",
+    "Jacob van Lennepkade 264C",
+    "Jacob van Lennepkade 264D",
+    "Jacob van Lennepkade 266A",
+    "Jacob van Lennepkade 266B",
+    "Jacob van Lennepkade 266C",
+    "Jacob van Lennepkade 266D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 256C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680863"
+    },
+    {
+     "address": "Jacob van Lennepkade 256D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680864"
+    },
+    {
+     "address": "Jacob van Lennepkade 256E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000680865"
+    },
+    {
+     "address": "Jacob van Lennepkade 258A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000680870"
+    },
+    {
+     "address": "Jacob van Lennepkade 258B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000680871"
+    },
+    {
+     "address": "Jacob van Lennepkade 258C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000680872"
+    },
+    {
+     "address": "Jacob van Lennepkade 258D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000680873"
+    },
+    {
+     "address": "Jacob van Lennepkade 258E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680874"
+    },
+    {
+     "address": "Jacob van Lennepkade 260A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000680880"
+    },
+    {
+     "address": "Jacob van Lennepkade 260B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000680881"
+    },
+    {
+     "address": "Jacob van Lennepkade 260C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000680882"
+    },
+    {
+     "address": "Jacob van Lennepkade 260D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000680883"
+    },
+    {
+     "address": "Jacob van Lennepkade 260E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680884"
+    },
+    {
+     "address": "Jacob van Lennepkade 262A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680890"
+    },
+    {
+     "address": "Jacob van Lennepkade 262B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680891"
+    },
+    {
+     "address": "Jacob van Lennepkade 262C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680892"
+    },
+    {
+     "address": "Jacob van Lennepkade 262D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000680893"
+    },
+    {
+     "address": "Jacob van Lennepkade 264A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000680899"
+    },
+    {
+     "address": "Jacob van Lennepkade 264B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680900"
+    },
+    {
+     "address": "Jacob van Lennepkade 264C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000680901"
+    },
+    {
+     "address": "Jacob van Lennepkade 264D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000680902"
+    },
+    {
+     "address": "Jacob van Lennepkade 266A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680908"
+    },
+    {
+     "address": "Jacob van Lennepkade 266B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680909"
+    },
+    {
+     "address": "Jacob van Lennepkade 266C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000680910"
+    },
+    {
+     "address": "Jacob van Lennepkade 266D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000680911"
+    },
+    {
+     "address": "Jacob van Lennepkade 256A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000680861"
+    },
+    {
+     "address": "Jacob van Lennepkade 256B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000680862"
+    }
+   ],
+   "units": 27,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121018",
+   "addresses": [
+    "Jacob van Lennepkade 226",
+    "Jacob van Lennepkade 228",
+    "Jacob van Lennepkade 230",
+    "Jacob van Lennepkade 232",
+    "Jacob van Lennepkade 234",
+    "Jacob van Lennepkade 236",
+    "Jacob van Lennepkade 238",
+    "Jacob van Lennepkade 240",
+    "Jacob van Lennepkade 242",
+    "Jacob van Lennepkade 244",
+    "Jacob van Lennepkade 246",
+    "Jacob van Lennepkade 248",
+    "Jacob van Lennepkade 250",
+    "Jacob van Lennepkade 252",
+    "Jacob van Lennepkade 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 226",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680772"
+    },
+    {
+     "address": "Jacob van Lennepkade 228",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000680778"
+    },
+    {
+     "address": "Jacob van Lennepkade 230",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000680784"
+    },
+    {
+     "address": "Jacob van Lennepkade 232",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000680790"
+    },
+    {
+     "address": "Jacob van Lennepkade 234",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680791"
+    },
+    {
+     "address": "Jacob van Lennepkade 236",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000680797"
+    },
+    {
+     "address": "Jacob van Lennepkade 238",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000680803"
+    },
+    {
+     "address": "Jacob van Lennepkade 240",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680814"
+    },
+    {
+     "address": "Jacob van Lennepkade 242",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000680819"
+    },
+    {
+     "address": "Jacob van Lennepkade 244",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680825"
+    },
+    {
+     "address": "Jacob van Lennepkade 246",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680832"
+    },
+    {
+     "address": "Jacob van Lennepkade 248",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000680838"
+    },
+    {
+     "address": "Jacob van Lennepkade 250",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000680845"
+    },
+    {
+     "address": "Jacob van Lennepkade 252",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000680850"
+    },
+    {
+     "address": "Jacob van Lennepkade 254",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000680856"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  }
+ ]
+}

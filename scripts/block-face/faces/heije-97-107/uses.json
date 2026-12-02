@@ -1,0 +1,272 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152677",
+   "addresses": [
+    "Jan Pieter Heijestraat 97",
+    "Jan Pieter Heijestraat 101A",
+    "Jan Pieter Heijestraat 101B",
+    "Jan Pieter Heijestraat 101C",
+    "Jan Pieter Heijestraat 101D",
+    "Jan Pieter Heijestraat 101E",
+    "Jan Pieter Heijestraat 101F",
+    "Jan Pieter Heijestraat 101G",
+    "Jan Pieter Heijestraat 101H",
+    "Jan Pieter Heijestraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 263A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000682026"
+    },
+    {
+     "address": "Jacob van Lennepstraat 263B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000682027"
+    },
+    {
+     "address": "Jacob van Lennepstraat 263C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000682028"
+    },
+    {
+     "address": "Jacob van Lennepstraat 263D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000682029"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 97",
+     "use": "winkelfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000686141"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000686146"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000686147"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000686148"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000686149"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686150"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000686151"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686152"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 101H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000686153"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000686154"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1697854981,
+     "lngLat": [
+      4.8635479,
+      52.3637379
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date": "2025-01-16",
+      "recycling:paper": "yes",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "node",
+     "id": 2019505670,
+     "lngLat": [
+      4.8635703,
+      52.3637031
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97-99",
+      "addr:postcode": "1053JE",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2026-05-25",
+      "name": "De Stadsbouwmarkt",
+      "opening_hours": "Mo,Tu,We,Fr 09:00-18:00; Th 09:00-20:00; Sa 09:00-17:00",
+      "payment:cash": "yes",
+      "phone": "+31 20 334 5099",
+      "shop": "doityourself",
+      "website": "https://www.stadsbouwmarkt.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166656",
+   "addresses": [
+    "Jan Pieter Heijestraat 105",
+    "Jan Pieter Heijestraat 107A",
+    "Jan Pieter Heijestraat 107B",
+    "Jan Pieter Heijestraat 107C",
+    "Jan Pieter Heijestraat 107D",
+    "Jan Pieter Heijestraat 107E",
+    "Jan Pieter Heijestraat 107F",
+    "Jan Pieter Heijestraat 107G",
+    "Jan Pieter Heijestraat 107H",
+    "Jan Pieter Heijestraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 105",
+     "use": "winkelfunctie",
+     "areaM2": 276,
+     "bagId": "0363010000686155"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686170"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686171"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000686172"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686173"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000686174"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686175"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000686176"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 107H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000686177"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 109",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000686179"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 105",
+     "use": "winkelfunctie",
+     "areaM2": 510,
+     "bagId": "0363010012087372"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899417125,
+     "lngLat": [
+      4.8636681,
+      52.3635368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105-109",
+      "addr:postcode": "1053GN",
+      "addr:street": "Jan Pieter Heijestraat",
+      "brand": "Ekoplaza",
+      "brand:wikidata": "Q47017915",
+      "brand:wikipedia": "nl:Ekoplaza",
+      "email": "jpheijestraat@ekoplaza.nl",
+      "name": "Ekoplaza",
+      "name:nl": "Ekoplaza",
+      "opening_hours": "Mo-Sa 08:30-20:00; Su 10:00-19:00",
+      "organic": "only",
+      "payment:cash": "yes",
+      "phone": "+31 20 618 2887",
+      "shop": "supermarket",
+      "website": "https://www.ekoplaza.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

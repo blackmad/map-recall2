@@ -1,0 +1,550 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127052",
+   "addresses": [
+    "Spaarndammerstraat 470",
+    "Spaarndammerstraat 472",
+    "Spaarndammerstraat 474",
+    "Spaarndammerstraat 476",
+    "Spaarndammerstraat 478",
+    "Spaarndammerstraat 480",
+    "Spaarndammerstraat 482",
+    "Spaarndammerstraat 484",
+    "Spaarndammerstraat 486",
+    "Spaarndammerstraat 488",
+    "Spaarndammerstraat 490"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 472",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000815376"
+    },
+    {
+     "address": "Spaarndammerstraat 482",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000815381"
+    },
+    {
+     "address": "Spaarndammerstraat 490",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 545,
+     "bagId": "0363010000815385"
+    },
+    {
+     "address": "Spaarndammerstraat 480",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000815380"
+    },
+    {
+     "address": "Spaarndammerstraat 484",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000815382"
+    },
+    {
+     "address": "Spaarndammerstraat 470",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000815375"
+    },
+    {
+     "address": "Spaarndammerstraat 474",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000815377"
+    },
+    {
+     "address": "Spaarndammerstraat 486",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000815383"
+    },
+    {
+     "address": "Spaarndammerstraat 488",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000815384"
+    },
+    {
+     "address": "Spaarndammerstraat 476",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000815378"
+    },
+    {
+     "address": "Spaarndammerstraat 478",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000815379"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788129544,
+     "lngLat": [
+      4.8799997,
+      52.3889092
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "490",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "air_conditioning": "yes",
+      "amenity": "library",
+      "check_date": "2024-11-15",
+      "email": "klantenservice@oba.nl",
+      "internet_access": "wlan",
+      "name": "OBA Spaarndammerbuurt",
+      "opening_hours": "Mo 14:00-17:30; Tu-Fr 09:30-17:30; Sa 11:00-17:00",
+      "operator": "OBA",
+      "operator:type": "public",
+      "operator:wikidata": "Q2105660",
+      "phone": "+31 20 523 0900",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.oba.nl/vestigingen/oba-spaarndammerbuurt.html",
+      "wheelchair": "yes",
+      "wikidata": "Q60290410"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160377",
+   "addresses": [
+    "Spaarndammerstraat 460A",
+    "Spaarndammerstraat 460B",
+    "Spaarndammerstraat 460C",
+    "Spaarndammerstraat 460"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 460A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000994195"
+    },
+    {
+     "address": "Spaarndammerstraat 460B",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000994196"
+    },
+    {
+     "address": "Spaarndammerstraat 460C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 413,
+     "bagId": "0363010000994197"
+    },
+    {
+     "address": "Spaarndammerstraat 460",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1139,
+     "bagId": "0363010012131428"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119910",
+   "addresses": [
+    "Spaarndammerstraat 410",
+    "Spaarndammerstraat 412",
+    "Spaarndammerstraat 414",
+    "Spaarndammerstraat 416",
+    "Spaarndammerstraat 418",
+    "Spaarndammerstraat 420",
+    "Spaarndammerstraat 422",
+    "Spaarndammerstraat 424",
+    "Spaarndammerstraat 428",
+    "Spaarndammerstraat 430",
+    "Spaarndammerstraat 432",
+    "Spaarndammerstraat 434",
+    "Spaarndammerstraat 436",
+    "Spaarndammerstraat 438",
+    "Spaarndammerstraat 440",
+    "Spaarndammerstraat 442",
+    "Spaarndammerstraat 444",
+    "Spaarndammerstraat 446",
+    "Spaarndammerstraat 448",
+    "Spaarndammerstraat 450",
+    "Spaarndammerstraat 452",
+    "Spaarndammerstraat 454"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 412",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000815352"
+    },
+    {
+     "address": "Spaarndammerstraat 414",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815353"
+    },
+    {
+     "address": "Spaarndammerstraat 424",
+     "use": "winkelfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000815358"
+    },
+    {
+     "address": "Spaarndammerstraat 428",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000815359"
+    },
+    {
+     "address": "Spaarndammerstraat 444",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000815367"
+    },
+    {
+     "address": "Spaarndammerstraat 446",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000815368"
+    },
+    {
+     "address": "Spaarndammerstraat 448",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000815369"
+    },
+    {
+     "address": "Spaarndammerstraat 450",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000815370"
+    },
+    {
+     "address": "Spaarndammerstraat 452",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000815371"
+    },
+    {
+     "address": "Spaarndammerstraat 454",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000815373"
+    },
+    {
+     "address": "Spaarndammerstraat 420",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815356"
+    },
+    {
+     "address": "Spaarndammerstraat 410",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000815351"
+    },
+    {
+     "address": "Spaarndammerstraat 416",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000815354"
+    },
+    {
+     "address": "Spaarndammerstraat 434",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000815362"
+    },
+    {
+     "address": "Spaarndammerstraat 436",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815363"
+    },
+    {
+     "address": "Spaarndammerstraat 432",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000815361"
+    },
+    {
+     "address": "Spaarndammerstraat 442",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000815366"
+    },
+    {
+     "address": "Spaarndammerstraat 418",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815355"
+    },
+    {
+     "address": "Spaarndammerstraat 430",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000815360"
+    },
+    {
+     "address": "Spaarndammerstraat 440",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815365"
+    },
+    {
+     "address": "Spaarndammerstraat 422",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815357"
+    },
+    {
+     "address": "Spaarndammerstraat 438",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000815364"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788129031,
+     "lngLat": [
+      4.8804316,
+      52.3883897
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "424",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "air_conditioning": "yes",
+      "amenity": "restaurant",
+      "check_date": "2025-05-03",
+      "level": "0",
+      "microbrewery": "no",
+      "name": "Freud",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "toilets": "yes",
+      "website": "https://restaurantfreud.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012097082",
+   "addresses": [
+    "Spaarndammerstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 72-H",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000815183"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070262",
+   "addresses": [
+    "Spaarndammerstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 70-H",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000815174"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078811",
+   "addresses": [
+    "Spaarndammerstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 68-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000815165"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788130971,
+     "lngLat": [
+      4.8806231,
+      52.3881537
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "68-H",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "fast_food",
+      "branch": "Amsterdam Westerpark",
+      "brand": "Papa John's",
+      "brand:website": "https://www.papajohns.co.nl",
+      "brand:wikidata": "Q2759586",
+      "cuisine": "pizza",
+      "delivery": "yes",
+      "name": "Papa John's",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.papajohns.co.nl/branch/amsterdam-spaarndammerbuurt/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012130079",
+   "addresses": [
+    "Spaarndammerstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 66-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000815158"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144613",
+   "addresses": [
+    "Spaarndammerstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 64-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000815150"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788130784,
+     "lngLat": [
+      4.880687,
+      52.3880547
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64-H",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "name": "Strips",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012133613",
+   "addresses": [
+    "Spaarndammerstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 62-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000815145"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788130540,
+     "lngLat": [
+      4.8807349,
+      52.3880146
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62-H",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "fast_food",
+      "name": "Boy's",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012072255",
+   "addresses": [
+    "Spaarndammerstraat 58",
+    "Spaarndammerstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 58",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000815137"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158012",
+   "addresses": [
+    "Van Hallstraat 3"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161960",
+   "addresses": [
+    "Van Hallstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001013455"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235884",
+   "addresses": [
+    "Van Hallstraat 7",
+    "Van Hallstraat 9A",
+    "Van Hallstraat 9B",
+    "Van Hallstraat 9C",
+    "Van Hallstraat 9D",
+    "Van Hallstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000839169"
+    },
+    {
+     "address": "Van Hallstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001003135"
+    },
+    {
+     "address": "Van Hallstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001003136"
+    },
+    {
+     "address": "Van Hallstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001003137"
+    },
+    {
+     "address": "Van Hallstraat 9D",
+     "use": "winkelfunctie",
+     "areaM2": 299,
+     "bagId": "0363010001003138"
+    },
+    {
+     "address": "Van Hallstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001020522"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162754",
+   "addresses": [
+    "Van Hallstraat 13"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159707",
+   "addresses": [
+    "Van Hallstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000839185"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096670634,
+     "lngLat": [
+      4.869847,
+      52.3848535
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 12096716222,
+     "lngLat": [
+      4.8698546,
+      52.3848348
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157053",
+   "addresses": [
+    "Van Hallstraat 17A",
+    "Van Hallstraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000839190"
+    },
+    {
+     "address": "Van Hallstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001003132"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156065",
+   "addresses": [
+    "Van Hallstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000839194"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163175",
+   "addresses": [
+    "Van Hallstraat 21A",
+    "Van Hallstraat 21B",
+    "Van Hallstraat 21C",
+    "Van Hallstraat 21D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 21A",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001003143"
+    },
+    {
+     "address": "Van Hallstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001003144"
+    },
+    {
+     "address": "Van Hallstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001003145"
+    },
+    {
+     "address": "Van Hallstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001003146"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12154982131,
+     "lngLat": [
+      4.8700147,
+      52.3847438
+     ],
+     "tags": {
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12165097651,
+     "lngLat": [
+      4.8699127,
+      52.3847161
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "operator": "Gemeente Amsterdam",
+      "ref": "16070",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158128",
+   "addresses": [
+    "Van Hallstraat 23B",
+    "Van Hallstraat 23A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 23B",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010001003134"
+    },
+    {
+     "address": "Van Hallstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001003133"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

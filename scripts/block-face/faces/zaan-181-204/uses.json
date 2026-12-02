@@ -1,0 +1,268 @@
+{
+ "street": "Zaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155198",
+   "addresses": [
+    "Zaanstraat 201",
+    "Zaanstraat 202",
+    "Zaanstraat 203",
+    "Zaanstraat 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000877534"
+    },
+    {
+     "address": "Zaanstraat 202",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000877532"
+    },
+    {
+     "address": "Zaanstraat 203",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000877533"
+    },
+    {
+     "address": "Zaanstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877531"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154716",
+   "addresses": [
+    "Zaanstraat 197",
+    "Zaanstraat 198",
+    "Zaanstraat 199",
+    "Zaanstraat 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000877529"
+    },
+    {
+     "address": "Zaanstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000877527"
+    },
+    {
+     "address": "Zaanstraat 198",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000877528"
+    },
+    {
+     "address": "Zaanstraat 200",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000877530"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12141694301,
+     "lngLat": [
+      4.8755083,
+      52.3891749
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16169",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012062068",
+   "addresses": [
+    "Zaanstraat 189",
+    "Zaanstraat 190",
+    "Zaanstraat 191",
+    "Zaanstraat 192A",
+    "Zaanstraat 192",
+    "Zaanstraat 193",
+    "Zaanstraat 194",
+    "Zaanstraat 195",
+    "Zaanstraat 195A",
+    "Zaanstraat 195B",
+    "Zaanstraat 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000877519"
+    },
+    {
+     "address": "Zaanstraat 190",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877520"
+    },
+    {
+     "address": "Zaanstraat 191",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877521"
+    },
+    {
+     "address": "Zaanstraat 193",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000877523"
+    },
+    {
+     "address": "Zaanstraat 194",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877524"
+    },
+    {
+     "address": "Zaanstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877525"
+    },
+    {
+     "address": "Zaanstraat 196",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877526"
+    },
+    {
+     "address": "Zaanstraat 192A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012067157"
+    },
+    {
+     "address": "Zaanstraat 195A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012160774"
+    },
+    {
+     "address": "Zaanstraat 195B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012160775"
+    },
+    {
+     "address": "Zaanstraat 192",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000877522"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12141694301,
+     "lngLat": [
+      4.8755083,
+      52.3891749
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "16169",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012088126",
+   "addresses": [
+    "Zaanstraat 181",
+    "Zaanstraat 182",
+    "Zaanstraat 183",
+    "Zaanstraat 184",
+    "Zaanstraat 185",
+    "Zaanstraat 186",
+    "Zaanstraat 187",
+    "Zaanstraat 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000877511"
+    },
+    {
+     "address": "Zaanstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877512"
+    },
+    {
+     "address": "Zaanstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877513"
+    },
+    {
+     "address": "Zaanstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877515"
+    },
+    {
+     "address": "Zaanstraat 186",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000877516"
+    },
+    {
+     "address": "Zaanstraat 188",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877518"
+    },
+    {
+     "address": "Zaanstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000877514"
+    },
+    {
+     "address": "Zaanstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000877517"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

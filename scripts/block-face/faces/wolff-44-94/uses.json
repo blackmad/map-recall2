@@ -1,0 +1,309 @@
+{
+ "street": "Elisabeth Wolffstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167414",
+   "addresses": [
+    "Elisabeth Wolffstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000631973"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167415",
+   "addresses": [
+    "Elisabeth Wolffstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 68-H",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000631963"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154230",
+   "addresses": [
+    "Elisabeth Wolffstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 66-H",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001009806"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 66-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010012610860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154229",
+   "addresses": [
+    "Elisabeth Wolffstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 64-H",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000631944"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163666",
+   "addresses": [
+    "Elisabeth Wolffstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000631938"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163665",
+   "addresses": [
+    "Elisabeth Wolffstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000631930"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145890",
+   "addresses": [
+    "Elisabeth Wolffstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001000624"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166586",
+   "addresses": [
+    "Elisabeth Wolffstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000980087"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158920",
+   "addresses": [
+    "Elisabeth Wolffstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000631908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158919",
+   "addresses": [
+    "Elisabeth Wolffstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000631901"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166622",
+   "addresses": [
+    "Elisabeth Wolffstraat 50",
+    "Elisabeth Wolffstraat 50A",
+    "Elisabeth Wolffstraat 50B",
+    "Elisabeth Wolffstraat 50C",
+    "Elisabeth Wolffstraat 50D",
+    "Elisabeth Wolffstraat 50E",
+    "Elisabeth Wolffstraat 50F",
+    "Elisabeth Wolffstraat 50G",
+    "Elisabeth Wolffstraat 50H",
+    "Elisabeth Wolffstraat 50K",
+    "Elisabeth Wolffstraat 50L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 50",
+     "use": "onderwijsfunctie",
+     "areaM2": 1701,
+     "bagId": "0363010000631897"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010012085433"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010012085434"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012085435"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010012085436"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50E",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012085437"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50F",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012085438"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50G",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010012085439"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012085440"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50K",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012085441"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 50L",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010012085442"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063790",
+   "addresses": [
+    "Elisabeth Wolffstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000631890"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151039",
+   "addresses": [
+    "Elisabeth Wolffstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000631883"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113076",
+   "addresses": [
+    "Elisabeth Wolffstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000631875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

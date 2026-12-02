@@ -1,0 +1,117 @@
+{
+ "street": "Van Hogendorpstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012144476",
+   "addresses": [
+    "Van Hogendorpstraat 865",
+    "Van Hogendorpstraat 867",
+    "Van Hogendorpstraat 869",
+    "Van Hogendorpstraat 871",
+    "Van Hogendorpstraat 873"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 865",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000840904"
+    },
+    {
+     "address": "Van Hogendorpstraat 867",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840905"
+    },
+    {
+     "address": "Van Hogendorpstraat 869",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840906"
+    },
+    {
+     "address": "Van Hogendorpstraat 871",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000840907"
+    },
+    {
+     "address": "Van Hogendorpstraat 873",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000840908"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236863",
+   "addresses": [
+    "Van Hogendorpstraat 881",
+    "Van Hogendorpstraat 883",
+    "Van Hogendorpstraat 885",
+    "Van Hogendorpstraat 887",
+    "Van Hogendorpstraat 897"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 883",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000840912"
+    },
+    {
+     "address": "Van Hogendorpstraat 885",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840913"
+    },
+    {
+     "address": "Van Hogendorpstraat 887",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840914"
+    },
+    {
+     "address": "Van Hogendorpstraat 897",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012069104"
+    },
+    {
+     "address": "Van Hogendorpstraat 881",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000840911"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120601",
+   "addresses": [
+    "Van Hogendorpstraat 889",
+    "Van Hogendorpstraat 891",
+    "Van Hogendorpstraat 893",
+    "Van Hogendorpstraat 895",
+    "Van Hogendorpstraat 899"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hogendorpstraat 895",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000840918"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

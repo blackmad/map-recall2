@@ -1,0 +1,147 @@
+{
+ "street": "Knollendamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161751",
+   "addresses": [
+    "Knollendamstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 3-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000708410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163529",
+   "addresses": [
+    "Knollendamstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001039339"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167134",
+   "addresses": [
+    "Knollendamstraat 7A",
+    "Knollendamstraat 7B",
+    "Knollendamstraat 7C",
+    "Knollendamstraat 7E",
+    "Knollendamstraat 7F",
+    "Knollendamstraat 7G",
+    "Knollendamstraat 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001039341"
+    },
+    {
+     "address": "Knollendamstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001039342"
+    },
+    {
+     "address": "Knollendamstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001039343"
+    },
+    {
+     "address": "Knollendamstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001039344"
+    },
+    {
+     "address": "Knollendamstraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001039345"
+    },
+    {
+     "address": "Knollendamstraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001039346"
+    },
+    {
+     "address": "Knollendamstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001039347"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164619",
+   "addresses": [
+    "Knollendamstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001039340"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155312",
+   "addresses": [
+    "Knollendamstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000708436"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157531",
+   "addresses": [
+    "Knollendamstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Knollendamstraat 13-H",
+     "use": "kantoorfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000708443"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

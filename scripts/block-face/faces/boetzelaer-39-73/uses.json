@@ -1,0 +1,343 @@
+{
+ "street": "Van Boetzelaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233610",
+   "addresses": [
+    "Van Boetzelaerstraat 39",
+    "Van Boetzelaerstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 76",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001008198"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809004856,
+     "lngLat": [
+      4.8725556,
+      52.3822621
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76",
+      "addr:postcode": "1051EP",
+      "addr:street": "Groen van Prinstererstraat",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "name": "Gregario Cycling Services",
+      "opening_hours": "Tu-Sa 08:00-18:00",
+      "phone": "+31 6 39341788",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.gregariocs.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3521449142,
+     "lngLat": [
+      4.8725638,
+      52.3822801
+     ],
+     "tags": {
+      "office": "accountant"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012075197",
+   "addresses": [
+    "Van Boetzelaerstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835951"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129866",
+   "addresses": [
+    "Van Boetzelaerstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000835959"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111398",
+   "addresses": [
+    "Van Boetzelaerstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000835966"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098310",
+   "addresses": [
+    "Van Boetzelaerstraat 49",
+    "Van Boetzelaerstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 49",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000835974"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132889",
+   "addresses": [
+    "Van Boetzelaerstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835987"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151139",
+   "addresses": [
+    "Van Boetzelaerstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000835995"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137687",
+   "addresses": [
+    "Van Boetzelaerstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000836003"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116297",
+   "addresses": [
+    "Van Boetzelaerstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000836011"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122996",
+   "addresses": [
+    "Van Boetzelaerstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000836018"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149476",
+   "addresses": [
+    "Van Boetzelaerstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001000577"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101698",
+   "addresses": [
+    "Van Boetzelaerstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000836034"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107422",
+   "addresses": [
+    "Van Boetzelaerstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000981004"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077186",
+   "addresses": [
+    "Van Boetzelaerstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Boetzelaerstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000836050"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148562",
+   "addresses": [
+    "Van Boetzelaerstraat 71"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149103",
+   "addresses": [
+    "Van Boetzelaerstraat 71",
+    "Van Boetzelaerstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 81",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000836058"
+    },
+    {
+     "address": "Van Hallstraat 81",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012062347"
+    },
+    {
+     "address": "Van Boetzelaerstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012062345"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096670585,
+     "lngLat": [
+      4.8710869,
+      52.3820663
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 12096717775,
+     "lngLat": [
+      4.8710591,
+      52.3820593
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  }
+ ]
+}

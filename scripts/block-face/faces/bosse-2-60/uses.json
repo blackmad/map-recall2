@@ -1,0 +1,375 @@
+{
+ "street": "Van Bossestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012067770",
+   "addresses": [
+    "Van Bossestraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836595"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111811",
+   "addresses": [
+    "Van Bossestraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000836587"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149084",
+   "addresses": [
+    "Van Bossestraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000836579"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122971",
+   "addresses": [
+    "Van Bossestraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000836571"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140942",
+   "addresses": [
+    "Van Bossestraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836563"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099636",
+   "addresses": [
+    "Van Bossestraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000836555"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236756",
+   "addresses": [
+    "Van Bossestraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000836547"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237338",
+   "addresses": [
+    "Van Bossestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000836539"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148340",
+   "addresses": [
+    "Van Bossestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836535"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061734",
+   "addresses": [
+    "Van Bossestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836527"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078365",
+   "addresses": [
+    "Van Bossestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836519"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092597",
+   "addresses": [
+    "Van Bossestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000836511"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114688",
+   "addresses": [
+    "Van Bossestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000836503"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105716",
+   "addresses": [
+    "Van Bossestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000836495"
+    },
+    {
+     "address": "Van Bossestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012151896"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117128",
+   "addresses": [
+    "Van Bossestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000836487"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129811",
+   "addresses": [
+    "Van Bossestraat 8",
+    "Van Bossestraat 8A",
+    "Van Bossestraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000836479"
+    },
+    {
+     "address": "Van Bossestraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010011290795"
+    },
+    {
+     "address": "Van Bossestraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010011290796"
+    },
+    {
+     "address": "Van Bossestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012079520"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127698",
+   "addresses": [
+    "Van Bossestraat 6",
+    "Van Bossestraat 6B",
+    "Van Bossestraat 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000836471"
+    },
+    {
+     "address": "Van Bossestraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012064417"
+    },
+    {
+     "address": "Van Bossestraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012064418"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128961",
+   "addresses": [
+    "Van Bossestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000836463"
+    },
+    {
+     "address": "Van Bossestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012064535"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097678",
+   "addresses": [
+    "Van Bossestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000836455"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13999886198,
+     "lngLat": [
+      4.8682564,
+      52.3820166
+     ],
+     "tags": {
+      "amenity": "childcare",
+      "name": "fier BSO+"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

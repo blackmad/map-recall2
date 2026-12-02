@@ -1,0 +1,88 @@
+{
+ "street": "Zaandijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096357",
+   "addresses": [
+    "Zaandijkstraat 10A",
+    "Zaandijkstraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaandijkstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000877251"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097753",
+   "addresses": [
+    "Zaandijkstraat 8",
+    "Zaandijkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaandijkstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877233"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090165",
+   "addresses": [
+    "Zaandijkstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaandijkstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000877219"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091461",
+   "addresses": [
+    "Zaandijkstraat 4",
+    "Zaandijkstraat 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaandijkstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000947728"
+    },
+    {
+     "address": "Zaandijkstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010010914521"
+    },
+    {
+     "address": "Zaandijkstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012581617"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

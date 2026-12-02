@@ -1,0 +1,710 @@
+{
+ "street": "Korte Blekersstraat",
+ "seed": "0363100012236755",
+ "members": [
+  "0363100012099446",
+  "0363100012236739",
+  "0363100012236924",
+  "0363100012236991",
+  "0363100012237055",
+  "0363100012236755"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012099446 (face continues: 089262)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236755 (face continues: 066463)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063125",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012063322",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012063790",
+   "reason": "frontage 40.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012065838",
+   "reason": "frontage 74.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012066507",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012066717",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012067946",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012088137"
+  },
+  {
+   "pandId": "0363100012068872",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012068912",
+   "reason": "frontage 35.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012071671",
+   "reason": "frontage 48.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012071805",
+   "reason": "frontage 58.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012074050",
+   "reason": "frontage 55.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "frontage 54.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012079579",
+   "reason": "frontage 40.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012081422",
+   "reason": "frontage 32.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012081855",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012089262"
+  },
+  {
+   "pandId": "0363100012083175",
+   "reason": "frontage 41.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012083300",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012081855"
+  },
+  {
+   "pandId": "0363100012084210",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012114491"
+  },
+  {
+   "pandId": "0363100012085453",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012085495",
+   "reason": "frontage 69.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012087264",
+   "reason": "frontage 69.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012088137",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012088314",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012088920",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012084210"
+  },
+  {
+   "pandId": "0363100012093535",
+   "reason": "frontage 42.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012100310",
+   "reason": "frontage 31.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012104333",
+   "reason": "frontage 54.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012104730",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012097002"
+  },
+  {
+   "pandId": "0363100012105186",
+   "reason": "frontage 36.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012106023",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012067946"
+  },
+  {
+   "pandId": "0363100012106314",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012100992"
+  },
+  {
+   "pandId": "0363100012107399",
+   "reason": "frontage 99.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012111602",
+   "reason": "frontage 67.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012111661",
+   "reason": "frontage 78.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012113076",
+   "reason": "frontage 44.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012113462",
+   "reason": "frontage 96.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012114491",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012118412",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012066463"
+  },
+  {
+   "pandId": "0363100012118633",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "frontage 78.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012107485",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012118921",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012120306",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012088137"
+  },
+  {
+   "pandId": "0363100012123744",
+   "reason": "frontage 79.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012124095",
+   "reason": "frontage 85.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012125260",
+   "reason": "frontage 44.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012125629",
+   "reason": "frontage 35.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012126339",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012066463"
+  },
+  {
+   "pandId": "0363100012131224",
+   "reason": "frontage 30.3 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012132346",
+   "reason": "frontage 68.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012133005",
+   "reason": "frontage 33.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012134527",
+   "reason": "frontage 68.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012134676",
+   "reason": "frontage 57.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012140723",
+   "reason": "frontage 54.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012144895",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012147482",
+   "reason": "frontage 73.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012148884",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012089262"
+  },
+  {
+   "pandId": "0363100012151039",
+   "reason": "frontage 41.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012151070",
+   "reason": "frontage 71.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012152635",
+   "reason": "frontage 70.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012153108",
+   "reason": "frontage 66.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012153427",
+   "reason": "frontage 79.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012155691",
+   "reason": "frontage 49.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012156356",
+   "reason": "frontage 78.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012157753",
+   "reason": "frontage 93.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012157946",
+   "reason": "frontage 35.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158018",
+   "reason": "frontage 84.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158492",
+   "reason": "frontage 84.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158588",
+   "reason": "frontage 53.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158848",
+   "reason": "frontage 57.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158919",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012162551",
+   "reason": "frontage 40.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012164759",
+   "reason": "frontage 88.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012164888",
+   "reason": "frontage 61.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012166622",
+   "reason": "frontage 38.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012183222",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012183566",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236991"
+  },
+  {
+   "pandId": "0363100012143198",
+   "reason": "frontage 55.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012165448",
+   "reason": "frontage 78.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012124211",
+   "reason": "frontage 79.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012141698",
+   "reason": "frontage 85.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012145890",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012154229",
+   "reason": "frontage 73.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012154230",
+   "reason": "frontage 78.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012158920",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012163665",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012163666",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012166586",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012167414",
+   "reason": "frontage 85.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012167415",
+   "reason": "frontage 82.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012183687",
+   "reason": "frontage 58.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012184048",
+   "reason": "frontage 55.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012186275",
+   "reason": "frontage 95.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012186580",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012187120",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012187121",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012187272",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012061822"
+  },
+  {
+   "pandId": "0363100012189422",
+   "reason": "frontage 89.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012190040",
+   "reason": "frontage 67.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012191713",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236991"
+  },
+  {
+   "pandId": "0363100012192418",
+   "reason": "frontage 55.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012194172",
+   "reason": "frontage 90.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012197370",
+   "reason": "frontage 63.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012197529",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236739"
+  },
+  {
+   "pandId": "0363100012197530",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236739"
+  },
+  {
+   "pandId": "0363100012199509",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012237055"
+  },
+  {
+   "pandId": "0363100012199597",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012205045",
+   "reason": "frontage 91.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012205353",
+   "reason": "frontage 93.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012205659",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012114491"
+  },
+  {
+   "pandId": "0363100012205835",
+   "reason": "frontage 37.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012205964",
+   "reason": "frontage 93.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012210126",
+   "reason": "frontage 51.3 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012212378",
+   "reason": "frontage 59.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012212939",
+   "reason": "frontage 94.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012215193",
+   "reason": "frontage 67.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012217920",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236924"
+  },
+  {
+   "pandId": "0363100012217921",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236924"
+  },
+  {
+   "pandId": "0363100012217948",
+   "reason": "frontage 36.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012218434",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012218605",
+   "reason": "frontage 71.1 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012219880",
+   "reason": "frontage 63.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012222427",
+   "reason": "frontage 75.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012224173",
+   "reason": "frontage 31.9 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012224860",
+   "reason": "frontage 74.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012229405",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012230132",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012231082",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012236755"
+  },
+  {
+   "pandId": "0363100012232726",
+   "reason": "frontage 71.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012233462",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "frontage 55.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012184484",
+   "reason": "frontage 83.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012185724",
+   "reason": "frontage 79.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012203742",
+   "reason": "frontage 87.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012208869",
+   "reason": "frontage 92.2 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012210667",
+   "reason": "frontage 96.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012212751",
+   "reason": "frontage 96.3 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012215357",
+   "reason": "frontage 92.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012218331",
+   "reason": "frontage 83.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012223327",
+   "reason": "frontage 100.5 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012236302",
+   "reason": "frontage 73.0 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012236870",
+   "reason": "frontage 30.7 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012236901",
+   "reason": "frontage 97.3 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012237186",
+   "reason": "frontage 71.4 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012237247",
+   "reason": "no frontage on Korte Blekersstraat: No footprint edge faces Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012237249",
+   "reason": "frontage 78.6 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012237259",
+   "reason": "frontage 99.8 m from Korte Blekersstraat"
+  },
+  {
+   "pandId": "0363100012237335",
+   "reason": "sightline to Korte Blekersstraat crosses 0363100012081855"
+  },
+  {
+   "pandId": "0363100012061822",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115414",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152126",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012099446",
+   "alongM": -47.59,
+   "widthM": 7.71,
+   "eavesM": 11.78,
+   "roofMaxM": 15.03,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236739",
+   "alongM": -38.85,
+   "widthM": 9.77,
+   "eavesM": 11.83,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236924",
+   "alongM": -29.11,
+   "widthM": 9.69,
+   "eavesM": 11.84,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236991",
+   "alongM": -19.43,
+   "widthM": 9.68,
+   "eavesM": 11.78,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237055",
+   "alongM": -9.75,
+   "widthM": 9.68,
+   "eavesM": 11.86,
+   "roofMaxM": 15.04,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236755",
+   "alongM": 0,
+   "widthM": 9.81,
+   "eavesM": 11.86,
+   "roofMaxM": 14.95,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

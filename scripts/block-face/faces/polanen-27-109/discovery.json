@@ -1,0 +1,1003 @@
+{
+ "street": "Polanenstraat",
+ "seed": "0363100012111188",
+ "members": [
+  "0363100012111188",
+  "0363100012105832",
+  "0363100012107480",
+  "0363100012108255",
+  "0363100012092181",
+  "0363100012087251"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012111188 (face continues: 133863)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012119661 48.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061904",
+   "reason": "frontage 77.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012062059",
+   "reason": "sightline to Polanenstraat crosses 0363100012084343"
+  },
+  {
+   "pandId": "0363100012062068",
+   "reason": "frontage 118.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012062577",
+   "reason": "frontage 103.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012064867",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012066154",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012067929",
+   "reason": "frontage 87.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012068068",
+   "reason": "frontage 162.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012068517",
+   "reason": "frontage 73.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012069416",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012070877",
+   "reason": "frontage 86.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012071331",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012071564",
+   "reason": "frontage 122.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012072676",
+   "reason": "frontage 31.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012072779",
+   "reason": "frontage 35.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012075084",
+   "reason": "frontage 35.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012075238",
+   "reason": "frontage 121.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012075551",
+   "reason": "frontage 95.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012075607",
+   "reason": "sightline to Polanenstraat crosses 0363100012075608"
+  },
+  {
+   "pandId": "0363100012075608",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012077988",
+   "reason": "frontage 99.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012078614",
+   "reason": "frontage 38.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012078985",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012079013",
+   "reason": "sightline to Polanenstraat crosses 0363100012082119"
+  },
+  {
+   "pandId": "0363100012080072",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012080216",
+   "reason": "frontage 130.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012082072",
+   "reason": "frontage 36.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012083661",
+   "reason": "frontage 110.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012084164",
+   "reason": "frontage 36.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012084343",
+   "reason": "sightline to Polanenstraat crosses 0363100012102822"
+  },
+  {
+   "pandId": "0363100012084457",
+   "reason": "frontage 163.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012085082",
+   "reason": "frontage 162.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012086017",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012086871",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012087028",
+   "reason": "frontage 96.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012088126",
+   "reason": "frontage 113.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012088449",
+   "reason": "frontage 153.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012088762",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012089494",
+   "reason": "frontage 61.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012090165",
+   "reason": "frontage 127.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012091248",
+   "reason": "frontage 144.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012091461",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012091548",
+   "reason": "frontage 70.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012091647",
+   "reason": "frontage 62.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012093478",
+   "reason": "frontage 79.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012093849",
+   "reason": "frontage 34.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012094088",
+   "reason": "frontage 214.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012094301",
+   "reason": "frontage 35.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012094781",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012095279",
+   "reason": "frontage 35.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012095309",
+   "reason": "frontage 35.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012095926",
+   "reason": "frontage 67.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012096286",
+   "reason": "frontage 91.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012096357",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012096892",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012097326",
+   "reason": "frontage 122.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012097753",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012097932",
+   "reason": "sightline to Polanenstraat crosses 0363100012133863"
+  },
+  {
+   "pandId": "0363100012098296",
+   "reason": "frontage 62.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012098297",
+   "reason": "frontage 62.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012099135",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012099145",
+   "reason": "frontage 84.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012099553",
+   "reason": "frontage 69.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012099626",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012100205",
+   "reason": "frontage 136.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012100580",
+   "reason": "sightline to Polanenstraat crosses 0363100012082119"
+  },
+  {
+   "pandId": "0363100012100704",
+   "reason": "frontage 129.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012100854",
+   "reason": "frontage 103.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012100994",
+   "reason": "frontage 123.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012101532",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012103342",
+   "reason": "frontage 122.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012105908",
+   "reason": "frontage 123.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012105975",
+   "reason": "frontage 84.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012107076",
+   "reason": "frontage 62.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012107643",
+   "reason": "frontage 34.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012108979",
+   "reason": "frontage 167.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012110519",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012110686",
+   "reason": "frontage 115.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012112863",
+   "reason": "frontage 152.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012112925",
+   "reason": "frontage 109.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012112936",
+   "reason": "frontage 49.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012113753",
+   "reason": "frontage 83.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012114359",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012118474",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "frontage 155.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012121785",
+   "reason": "frontage 78.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012123225",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012123575",
+   "reason": "frontage 133.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012124746",
+   "reason": "frontage 126.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012127052",
+   "reason": "frontage 131.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012127236",
+   "reason": "frontage 35.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012128560",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012128832",
+   "reason": "frontage 178.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012129553",
+   "reason": "frontage 129.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012129783",
+   "reason": "frontage 96.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012129863",
+   "reason": "frontage 91.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012130030",
+   "reason": "frontage 124.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012130245",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012130655",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012133176",
+   "reason": "frontage 88.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012133580",
+   "reason": "frontage 62.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012134214",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012134911",
+   "reason": "frontage 35.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012135409",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012135692",
+   "reason": "frontage 36.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012136998",
+   "reason": "frontage 102.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012137286",
+   "reason": "frontage 36.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012137862",
+   "reason": "frontage 90.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012138367",
+   "reason": "frontage 76.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012138368",
+   "reason": "frontage 89.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012139630",
+   "reason": "frontage 80.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012139631",
+   "reason": "frontage 90.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012140625",
+   "reason": "frontage 87.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012141325",
+   "reason": "frontage 70.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012141392",
+   "reason": "frontage 62.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012141800",
+   "reason": "frontage 62.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012144157",
+   "reason": "frontage 36.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012144459",
+   "reason": "frontage 35.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012147600",
+   "reason": "sightline to Polanenstraat crosses 0363100012133437"
+  },
+  {
+   "pandId": "0363100012147695",
+   "reason": "frontage 155.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012147837",
+   "reason": "frontage 171.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012148811",
+   "reason": "frontage 108.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012149945",
+   "reason": "frontage 37.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012151182",
+   "reason": "frontage 96.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012152129",
+   "reason": "frontage 33.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012153068",
+   "reason": "frontage 85.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012153186",
+   "reason": "frontage 92.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012153255",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012153400",
+   "reason": "frontage 138.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012153837",
+   "reason": "frontage 89.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012154274",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012154331",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012154716",
+   "reason": "frontage 128.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012154907",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012155087",
+   "reason": "frontage 34.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012155198",
+   "reason": "frontage 135.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012155312",
+   "reason": "frontage 67.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012155968",
+   "reason": "frontage 84.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012156013",
+   "reason": "frontage 62.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012156014",
+   "reason": "frontage 62.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012156474",
+   "reason": "frontage 126.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012156849",
+   "reason": "frontage 86.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012157531",
+   "reason": "frontage 62.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012158703",
+   "reason": "frontage 122.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012159261",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012159343",
+   "reason": "frontage 103.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012159391",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012159517",
+   "reason": "frontage 95.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012159932",
+   "reason": "frontage 122.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012160009",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012160377",
+   "reason": "frontage 139.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012161608",
+   "reason": "frontage 80.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012161751",
+   "reason": "frontage 87.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012161836",
+   "reason": "frontage 89.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012162470",
+   "reason": "frontage 176.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012162590",
+   "reason": "frontage 132.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012162969",
+   "reason": "frontage 106.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012163365",
+   "reason": "frontage 97.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012163529",
+   "reason": "frontage 82.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012164384",
+   "reason": "frontage 109.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012164619",
+   "reason": "frontage 72.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012165586",
+   "reason": "frontage 90.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012165868",
+   "reason": "frontage 84.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012166991",
+   "reason": "frontage 89.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012167134",
+   "reason": "frontage 77.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012167206",
+   "reason": "frontage 73.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012167346",
+   "reason": "frontage 87.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012184855",
+   "reason": "frontage 153.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012185106",
+   "reason": "sightline to Polanenstraat crosses 0363100012087251"
+  },
+  {
+   "pandId": "0363100012186816",
+   "reason": "frontage 80.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012190826",
+   "reason": "frontage 73.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012195119",
+   "reason": "frontage 103.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198073",
+   "reason": "frontage 78.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198074",
+   "reason": "frontage 76.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198075",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198123",
+   "reason": "frontage 127.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198124",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198125",
+   "reason": "frontage 120.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198126",
+   "reason": "frontage 121.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198127",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198128",
+   "reason": "frontage 91.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198130",
+   "reason": "frontage 93.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198132",
+   "reason": "frontage 107.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198133",
+   "reason": "frontage 109.1 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012198134",
+   "reason": "frontage 76.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012200531",
+   "reason": "sightline to Polanenstraat crosses 0363100012119661"
+  },
+  {
+   "pandId": "0363100012200532",
+   "reason": "sightline to Polanenstraat crosses 0363100012087251"
+  },
+  {
+   "pandId": "0363100012204409",
+   "reason": "frontage 76.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012204584",
+   "reason": "frontage 96.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012206879",
+   "reason": "frontage 101.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012207163",
+   "reason": "frontage 82.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012207170",
+   "reason": "sightline to Polanenstraat crosses 0363100012118671"
+  },
+  {
+   "pandId": "0363100012208418",
+   "reason": "frontage 218.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012208647",
+   "reason": "frontage 153.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012211176",
+   "reason": "frontage 95.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012217587",
+   "reason": "frontage 83.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012221510",
+   "reason": "frontage 90.4 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012221511",
+   "reason": "frontage 88.3 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012222344",
+   "reason": "frontage 118.8 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012222852",
+   "reason": "frontage 156.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012223080",
+   "reason": "frontage 144.0 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012225335",
+   "reason": "frontage 153.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012233560",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012233655",
+   "reason": "frontage 34.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012236080",
+   "reason": "frontage 201.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012236461",
+   "reason": "frontage 75.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012236569",
+   "reason": "frontage 74.5 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012236935",
+   "reason": "frontage 122.2 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012237238",
+   "reason": "no frontage on Polanenstraat: No footprint edge faces Polanenstraat"
+  },
+  {
+   "pandId": "0363100012245770",
+   "reason": "frontage 144.6 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012251650",
+   "reason": "frontage 62.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012252835",
+   "reason": "frontage 62.7 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012254575",
+   "reason": "frontage 71.9 m from Polanenstraat"
+  },
+  {
+   "pandId": "0363100012062969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118671",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122346",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125362",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133437",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147929",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156237",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158717",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165356",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166827",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012184029",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012111188",
+   "alongM": 0,
+   "widthM": 17.58,
+   "eavesM": 11.52,
+   "roofMaxM": 11.52,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105832",
+   "alongM": 17.58,
+   "widthM": 17.58,
+   "eavesM": 11.5,
+   "roofMaxM": 11.51,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107480",
+   "alongM": 35.15,
+   "widthM": 17.58,
+   "eavesM": 11.52,
+   "roofMaxM": 11.52,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012108255",
+   "alongM": 52.73,
+   "widthM": 17.58,
+   "eavesM": 11.51,
+   "roofMaxM": 11.52,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012092181",
+   "alongM": 70.31,
+   "widthM": 17.58,
+   "eavesM": 11.52,
+   "roofMaxM": 11.53,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087251",
+   "alongM": 87.83,
+   "widthM": 17.47,
+   "eavesM": 11.58,
+   "roofMaxM": 11.58,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  }
+ ]
+}

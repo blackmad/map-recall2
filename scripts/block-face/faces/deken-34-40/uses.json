@@ -1,0 +1,73 @@
+{
+ "street": "Agatha Dekenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157433",
+   "addresses": [
+    "Agatha Dekenstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 40-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000562402"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153331",
+   "addresses": [
+    "Agatha Dekenstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000562394"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158018",
+   "addresses": [
+    "Agatha Dekenstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 36-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000562388"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156356",
+   "addresses": [
+    "Agatha Dekenstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000562383"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

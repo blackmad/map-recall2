@@ -1,0 +1,104 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165814",
+   "addresses": [
+    "Van Hallstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000839241"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155860",
+   "addresses": [
+    "Van Hallstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001013676"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096721490,
+     "lngLat": [
+      4.8702496,
+      52.383844
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012093817",
+   "addresses": [
+    "Van Hallstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000839250"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104423",
+   "addresses": [
+    "Van Hallstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000839255"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067850",
+   "addresses": [
+    "Van Hallstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000839260"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

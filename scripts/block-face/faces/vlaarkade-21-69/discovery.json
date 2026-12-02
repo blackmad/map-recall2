@@ -1,0 +1,414 @@
+{
+ "street": "Martin Vlaarkade",
+ "seed": "0363100012143641",
+ "members": [
+  "0363100012098195",
+  "0363100012081178",
+  "0363100012143641"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012075138",
+   "reason": "frontage 52.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012081711",
+   "reason": "frontage 31.0 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012106465",
+   "reason": "frontage 71.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012114094",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012140416"
+  },
+  {
+   "pandId": "0363100012121563",
+   "reason": "frontage 32.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012140416",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012140621",
+   "reason": "frontage 52.1 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012061538",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012068068",
+   "reason": "frontage 67.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012068106",
+   "reason": "frontage 52.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012070262",
+   "reason": "frontage 62.4 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012071632",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012148261"
+  },
+  {
+   "pandId": "0363100012072255",
+   "reason": "frontage 58.0 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012075551",
+   "reason": "frontage 89.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012077988",
+   "reason": "frontage 86.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012078811",
+   "reason": "frontage 61.0 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "frontage 117.9 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012085928",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012089186"
+  },
+  {
+   "pandId": "0363100012090165",
+   "reason": "frontage 107.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012091461",
+   "reason": "frontage 100.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012094776",
+   "reason": "frontage 36.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012096357",
+   "reason": "frontage 116.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012097082",
+   "reason": "frontage 60.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012097326",
+   "reason": "frontage 77.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012097753",
+   "reason": "frontage 113.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012099135",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012100994",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012102117",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012108378",
+   "reason": "frontage 31.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012108979",
+   "reason": "frontage 52.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012112863",
+   "reason": "frontage 48.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012113141",
+   "reason": "frontage 52.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012114011",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012117476",
+   "reason": "frontage 46.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "frontage 52.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012123575",
+   "reason": "frontage 89.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012127052",
+   "reason": "frontage 40.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012129863",
+   "reason": "frontage 95.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012130079",
+   "reason": "frontage 59.4 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012130655",
+   "reason": "frontage 119.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012130732",
+   "reason": "frontage 45.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012133613",
+   "reason": "frontage 58.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012153882",
+   "reason": "frontage 48.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012233917",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012085057"
+  },
+  {
+   "pandId": "0363100012233918",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012085057"
+  },
+  {
+   "pandId": "0363100012144432",
+   "reason": "frontage 41.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012144613",
+   "reason": "frontage 58.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012147695",
+   "reason": "sightline to Martin Vlaarkade crosses 0363100012071632"
+  },
+  {
+   "pandId": "0363100012150227",
+   "reason": "frontage 43.1 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012153186",
+   "reason": "frontage 93.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012153255",
+   "reason": "frontage 85.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012153400",
+   "reason": "frontage 57.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012154274",
+   "reason": "frontage 86.1 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012156474",
+   "reason": "frontage 68.0 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012156849",
+   "reason": "frontage 98.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012158703",
+   "reason": "frontage 106.0 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012159261",
+   "reason": "frontage 86.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012159343",
+   "reason": "frontage 84.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012159391",
+   "reason": "frontage 83.9 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012159517",
+   "reason": "frontage 85.7 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012160009",
+   "reason": "frontage 84.4 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012160377",
+   "reason": "frontage 38.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012162590",
+   "reason": "frontage 62.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012162969",
+   "reason": "frontage 84.1 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012163365",
+   "reason": "frontage 87.9 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012164384",
+   "reason": "frontage 83.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012167346",
+   "reason": "frontage 91.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185855",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185856",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185857",
+   "reason": "frontage 51.6 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185858",
+   "reason": "frontage 53.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185859",
+   "reason": "frontage 34.1 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185860",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185861",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012185862",
+   "reason": "frontage 35.3 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012198465",
+   "reason": "frontage 51.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012211176",
+   "reason": "frontage 101.9 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012218676",
+   "reason": "no frontage on Martin Vlaarkade: No footprint edge faces Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012227663",
+   "reason": "frontage 51.2 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012228488",
+   "reason": "frontage 53.5 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012237238",
+   "reason": "frontage 87.4 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012245770",
+   "reason": "frontage 49.8 m from Martin Vlaarkade"
+  },
+  {
+   "pandId": "0363100012085057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012063555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089186",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132264",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141831",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148261",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012098195",
+   "alongM": -24.28,
+   "widthM": 12.56,
+   "eavesM": 13.8,
+   "roofMaxM": 13.84,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081178",
+   "alongM": -11.5,
+   "widthM": 13,
+   "eavesM": 13.77,
+   "roofMaxM": 13.82,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012143641",
+   "alongM": 0,
+   "widthM": 10.01,
+   "eavesM": 13.84,
+   "roofMaxM": 13.88,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  }
+ ]
+}

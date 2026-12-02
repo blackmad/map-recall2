@@ -1,0 +1,73 @@
+{
+ "street": "Douwes Dekkerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161009",
+   "addresses": [
+    "Douwes Dekkerstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000625991"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185144",
+   "addresses": [
+    "Douwes Dekkerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 26-H",
+     "use": "kantoorfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000625981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166505",
+   "addresses": [
+    "Douwes Dekkerstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000625971"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157443",
+   "addresses": [
+    "Douwes Dekkerstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Douwes Dekkerstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000625968"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

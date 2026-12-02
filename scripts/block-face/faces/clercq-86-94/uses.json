@@ -1,0 +1,82 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107399",
+   "addresses": [
+    "De Clercqstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000617060"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066507",
+   "addresses": [
+    "De Clercqstraat 92"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107485",
+   "addresses": [
+    "De Clercqstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000617052"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080836",
+   "addresses": [
+    "De Clercqstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000617044"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096066",
+   "addresses": [
+    "De Clercqstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000617036"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "street": "Eerste Keucheniusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012147199",
+   "addresses": [
+    "Eerste Keucheniusstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000740405"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089675",
+   "addresses": [
+    "Eerste Keucheniusstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000547176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106666",
+   "addresses": [
+    "Eerste Keucheniusstraat 32L",
+    "Eerste Keucheniusstraat 32M",
+    "Eerste Keucheniusstraat 32N",
+    "Eerste Keucheniusstraat 32F",
+    "Eerste Keucheniusstraat 32C",
+    "Eerste Keucheniusstraat 32K",
+    "Eerste Keucheniusstraat 32G",
+    "Eerste Keucheniusstraat 32A",
+    "Eerste Keucheniusstraat 32H",
+    "Eerste Keucheniusstraat 32J",
+    "Eerste Keucheniusstraat 32D",
+    "Eerste Keucheniusstraat 32B",
+    "Eerste Keucheniusstraat 32E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 32L",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000841769"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32M",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000986678"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32N",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000986680"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000665159"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000657456"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32K",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000795824"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000724444"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000657453"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000785012"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32J",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000785013"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000657457"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000657455"
+    },
+    {
+     "address": "Eerste Keucheniusstraat 32E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000657460"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113890",
+   "addresses": [
+    "Eerste Keucheniusstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547164"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065829",
+   "addresses": [
+    "Eerste Keucheniusstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000547156"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069316",
+   "addresses": [
+    "Eerste Keucheniusstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000547148"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072753",
+   "addresses": [
+    "Eerste Keucheniusstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000547141"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113595",
+   "addresses": [
+    "Eerste Keucheniusstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000547133"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154540",
+   "addresses": [
+    "Eerste Keucheniusstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000547125"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100218",
+   "addresses": [
+    "Eerste Keucheniusstraat 18"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078053",
+   "addresses": [
+    "Eerste Keucheniusstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001003902"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100652",
+   "addresses": [
+    "Eerste Keucheniusstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547102"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116388",
+   "addresses": [
+    "Eerste Keucheniusstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000547093"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154636",
+   "addresses": [
+    "Eerste Keucheniusstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000547085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110331",
+   "addresses": [
+    "Eerste Keucheniusstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Keucheniusstraat 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000547077"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

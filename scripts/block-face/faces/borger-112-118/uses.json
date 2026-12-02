@@ -1,0 +1,152 @@
+{
+ "street": "Borgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084548",
+   "addresses": [
+    "Borgerstraat 114A",
+    "Borgerstraat 114B",
+    "Borgerstraat 114E",
+    "Borgerstraat 114C",
+    "Borgerstraat 114D",
+    "Borgerstraat 116B",
+    "Borgerstraat 116C",
+    "Borgerstraat 116D",
+    "Borgerstraat 116E",
+    "Borgerstraat 116A",
+    "Borgerstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 114A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000591708"
+    },
+    {
+     "address": "Borgerstraat 116B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000591715"
+    },
+    {
+     "address": "Borgerstraat 116C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000591716"
+    },
+    {
+     "address": "Borgerstraat 116D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000591717"
+    },
+    {
+     "address": "Borgerstraat 118",
+     "use": "onderwijsfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000591720"
+    },
+    {
+     "address": "Borgerstraat 114B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591709"
+    },
+    {
+     "address": "Borgerstraat 114E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591712"
+    },
+    {
+     "address": "Borgerstraat 114C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591710"
+    },
+    {
+     "address": "Borgerstraat 114D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591711"
+    },
+    {
+     "address": "Borgerstraat 116E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000591718"
+    },
+    {
+     "address": "Borgerstraat 116A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591714"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072041",
+   "addresses": [
+    "Borgerstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 112",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 467,
+     "bagId": "0363010000591706"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809770005,
+     "lngLat": [
+      4.8648889,
+      52.3647834
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "112",
+      "addr:postcode": "1053PX",
+      "addr:street": "Borgerstraat",
+      "amenity": "arts_centre",
+      "check_date": "2025-06-09",
+      "name": "Studio Borgerstraat",
+      "note": "Basically a place that rents out rooms/studios which are suitable for dance/singing/theatre lessons, workshops or performances.",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.studioborgerstraat.nl/nl/over-ons",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10984789535,
+     "lngLat": [
+      4.8649356,
+      52.3647612
+     ],
+     "tags": {
+      "artwork_type": "mural",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

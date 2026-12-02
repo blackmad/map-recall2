@@ -1,0 +1,693 @@
+{
+ "street": "Tweede Keucheniusstraat",
+ "seed": "0363100012109691",
+ "members": [
+  "0363100012237066",
+  "0363100012104959",
+  "0363100012109691"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012237066 (face continues: 133641)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061734",
+   "reason": "frontage 118.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012061960",
+   "reason": "frontage 62.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012063302",
+   "reason": "frontage 48.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012065450",
+   "reason": "frontage 109.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012067144",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012067269",
+   "reason": "frontage 54.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012067770",
+   "reason": "frontage 73.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012069354",
+   "reason": "frontage 40.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012069971",
+   "reason": "frontage 59.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012070150",
+   "reason": "frontage 98.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012072349",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012135408"
+  },
+  {
+   "pandId": "0363100012072756",
+   "reason": "frontage 59.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012074557",
+   "reason": "frontage 54.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012074645",
+   "reason": "frontage 62.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012074663",
+   "reason": "frontage 74.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012074734",
+   "reason": "frontage 35.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012075471",
+   "reason": "frontage 42.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012075862",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012093683"
+  },
+  {
+   "pandId": "0363100012078365",
+   "reason": "frontage 123.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012079445",
+   "reason": "frontage 68.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012079546",
+   "reason": "frontage 68.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012081095",
+   "reason": "frontage 54.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012081225",
+   "reason": "frontage 63.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012081851",
+   "reason": "frontage 64.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012082241",
+   "reason": "frontage 39.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012082753",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012088185"
+  },
+  {
+   "pandId": "0363100012083114",
+   "reason": "frontage 44.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012085555",
+   "reason": "frontage 61.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012087550",
+   "reason": "frontage 100.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012087628",
+   "reason": "frontage 78.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012090326",
+   "reason": "frontage 88.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012090370",
+   "reason": "frontage 55.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012090612",
+   "reason": "frontage 34.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012091496",
+   "reason": "frontage 69.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012091662",
+   "reason": "frontage 66.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012092448",
+   "reason": "frontage 77.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012093683",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012109691"
+  },
+  {
+   "pandId": "0363100012095827",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012132392"
+  },
+  {
+   "pandId": "0363100012096416",
+   "reason": "frontage 43.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012097128",
+   "reason": "frontage 78.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012099636",
+   "reason": "frontage 98.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012100041",
+   "reason": "frontage 51.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012100048",
+   "reason": "frontage 31.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012101389",
+   "reason": "frontage 53.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012103499",
+   "reason": "frontage 77.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012104826",
+   "reason": "frontage 75.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012105064",
+   "reason": "frontage 37.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012106259",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012106824",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012107615",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012109168",
+   "reason": "frontage 39.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012109256",
+   "reason": "frontage 51.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012109268",
+   "reason": "frontage 56.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012110373",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012111227",
+   "reason": "frontage 64.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012111576",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012105016"
+  },
+  {
+   "pandId": "0363100012111811",
+   "reason": "frontage 78.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012113425",
+   "reason": "frontage 34.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012113484",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012125687"
+  },
+  {
+   "pandId": "0363100012114647",
+   "reason": "frontage 63.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012117377",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012088185"
+  },
+  {
+   "pandId": "0363100012117837",
+   "reason": "frontage 98.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012118106",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012095827"
+  },
+  {
+   "pandId": "0363100012119028",
+   "reason": "frontage 33.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012121644",
+   "reason": "frontage 44.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012122971",
+   "reason": "frontage 88.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012124655",
+   "reason": "frontage 83.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012125325",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012105016"
+  },
+  {
+   "pandId": "0363100012126272",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012122389"
+  },
+  {
+   "pandId": "0363100012126567",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012125687"
+  },
+  {
+   "pandId": "0363100012127181",
+   "reason": "frontage 108.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012128427",
+   "reason": "frontage 32.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012128485",
+   "reason": "frontage 68.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012130944",
+   "reason": "frontage 49.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012132286",
+   "reason": "frontage 48.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012132327",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012132758",
+   "reason": "frontage 38.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012133131",
+   "reason": "frontage 34.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012133155",
+   "reason": "frontage 49.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012133180",
+   "reason": "frontage 65.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012133346",
+   "reason": "frontage 53.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012133767",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012133641"
+  },
+  {
+   "pandId": "0363100012134211",
+   "reason": "frontage 100.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012134712",
+   "reason": "frontage 47.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012136908",
+   "reason": "frontage 99.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012140942",
+   "reason": "frontage 93.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012141468",
+   "reason": "frontage 101.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012142427",
+   "reason": "frontage 44.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012142448",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012135408"
+  },
+  {
+   "pandId": "0363100012145610",
+   "reason": "frontage 115.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012147874",
+   "reason": "frontage 49.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012148340",
+   "reason": "frontage 113.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012148572",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012149084",
+   "reason": "frontage 83.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012149501",
+   "reason": "frontage 60.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012150932",
+   "reason": "frontage 37.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012151038",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012133641"
+  },
+  {
+   "pandId": "0363100012155015",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012072349"
+  },
+  {
+   "pandId": "0363100012185797",
+   "reason": "frontage 56.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012186960",
+   "reason": "frontage 96.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012186961",
+   "reason": "frontage 97.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012186990",
+   "reason": "frontage 68.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012192112",
+   "reason": "frontage 85.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012192530",
+   "reason": "frontage 68.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012192531",
+   "reason": "frontage 71.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012193127",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012193128",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012194936",
+   "reason": "frontage 38.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012196843",
+   "reason": "frontage 41.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012198666",
+   "reason": "frontage 114.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012199796",
+   "reason": "frontage 105.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012201620",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012208136",
+   "reason": "frontage 92.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012208259",
+   "reason": "frontage 88.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012208512",
+   "reason": "frontage 71.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212451",
+   "reason": "frontage 58.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212452",
+   "reason": "frontage 57.9 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212453",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212454",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212456",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212457",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012212458",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012215652",
+   "reason": "frontage 65.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012218041",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012218042"
+  },
+  {
+   "pandId": "0363100012218042",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012233510"
+  },
+  {
+   "pandId": "0363100012219227",
+   "reason": "frontage 111.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012219444",
+   "reason": "frontage 68.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012221208",
+   "reason": "frontage 48.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012221835",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012104959"
+  },
+  {
+   "pandId": "0363100012222030",
+   "reason": "frontage 90.8 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012222549",
+   "reason": "frontage 78.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012222664",
+   "reason": "frontage 60.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012222665",
+   "reason": "frontage 66.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012223323",
+   "reason": "frontage 111.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012224086",
+   "reason": "frontage 30.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012225326",
+   "reason": "frontage 50.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012225327",
+   "reason": "sightline to Tweede Keucheniusstraat crosses 0363100012105016"
+  },
+  {
+   "pandId": "0363100012228570",
+   "reason": "frontage 30.3 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012232288",
+   "reason": "frontage 68.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012233458",
+   "reason": "frontage 69.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012233464",
+   "reason": "frontage 58.6 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012233644",
+   "reason": "frontage 99.1 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012233698",
+   "reason": "frontage 72.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012235111",
+   "reason": "frontage 74.5 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012236756",
+   "reason": "frontage 103.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012237338",
+   "reason": "frontage 108.7 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012237936",
+   "reason": "frontage 46.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012240525",
+   "reason": "frontage 97.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012240526",
+   "reason": "no frontage on Tweede Keucheniusstraat: No footprint edge faces Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012242444",
+   "reason": "frontage 52.0 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012255120",
+   "reason": "frontage 98.4 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012255121",
+   "reason": "frontage 95.2 m from Tweede Keucheniusstraat"
+  },
+  {
+   "pandId": "0363100012088185",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135408",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012225328",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012237066",
+   "alongM": -14.59,
+   "widthM": 6.65,
+   "eavesM": 11.87,
+   "roofMaxM": 15.04,
+   "storeys3dbag": 5,
+   "builtYear": 1916,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012104959",
+   "alongM": -8.41,
+   "widthM": 5.74,
+   "eavesM": 12.64,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109691",
+   "alongM": 0,
+   "widthM": 11.08,
+   "eavesM": 12.91,
+   "roofMaxM": 15.33,
+   "storeys3dbag": 5,
+   "builtYear": 1914,
+   "uncertainty": []
+  }
+ ]
+}

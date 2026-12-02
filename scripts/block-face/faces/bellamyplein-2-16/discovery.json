@@ -1,0 +1,908 @@
+{
+ "street": "Bellamyplein",
+ "seed": "0363100012156935",
+ "members": [
+  "0363100012156338",
+  "0363100012161564",
+  "0363100012158103",
+  "0363100012166272",
+  "0363100012165766",
+  "0363100012158384",
+  "0363100012160350",
+  "0363100012156935"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012166207 21.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012236057 20.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012093535",
+   "reason": "frontage 77.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012104730",
+   "reason": "frontage 103.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012111661",
+   "reason": "frontage 62.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012125260",
+   "reason": "frontage 100.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012152635",
+   "reason": "frontage 70.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153108",
+   "reason": "frontage 78.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153427",
+   "reason": "frontage 65.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012155691",
+   "reason": "frontage 96.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012156356",
+   "reason": "frontage 61.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157753",
+   "reason": "frontage 52.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158018",
+   "reason": "frontage 55.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "frontage 50.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012093238",
+   "reason": "frontage 32.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012101150",
+   "reason": "frontage 37.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012129411",
+   "reason": "frontage 53.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012145798",
+   "reason": "frontage 36.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012146613",
+   "reason": "frontage 53.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153267",
+   "reason": "sightline to Bellamyplein crosses 0363100012158488"
+  },
+  {
+   "pandId": "0363100012153331",
+   "reason": "frontage 49.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153430",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012155507",
+   "reason": "frontage 37.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157433",
+   "reason": "frontage 43.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157799",
+   "reason": "sightline to Bellamyplein crosses 0363100012163978"
+  },
+  {
+   "pandId": "0363100012157876",
+   "reason": "frontage 35.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012106699",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012133765",
+   "reason": "frontage 108.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012145890",
+   "reason": "frontage 106.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012152662",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153729",
+   "reason": "frontage 68.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153819",
+   "reason": "frontage 57.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012154229",
+   "reason": "frontage 93.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012154230",
+   "reason": "frontage 89.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012155926",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157187",
+   "reason": "frontage 76.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157188",
+   "reason": "frontage 72.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157962",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157981",
+   "reason": "frontage 64.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158186",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158187",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158252",
+   "reason": "frontage 106.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012152424",
+   "reason": "sightline to Bellamyplein crosses 0363100012157933"
+  },
+  {
+   "pandId": "0363100012152661",
+   "reason": "frontage 35.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153391",
+   "reason": "frontage 43.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153468",
+   "reason": "frontage 39.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157274",
+   "reason": "frontage 42.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012157933",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158492",
+   "reason": "frontage 61.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158588",
+   "reason": "frontage 91.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158848",
+   "reason": "frontage 87.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012162551",
+   "reason": "frontage 105.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012164759",
+   "reason": "frontage 57.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012164888",
+   "reason": "frontage 83.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158350",
+   "reason": "frontage 31.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012159339",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012159576",
+   "reason": "sightline to Bellamyplein crosses 0363100012157799"
+  },
+  {
+   "pandId": "0363100012159817",
+   "reason": "sightline to Bellamyplein crosses 0363100012156338"
+  },
+  {
+   "pandId": "0363100012161113",
+   "reason": "frontage 31.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163272",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163536",
+   "reason": "frontage 40.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163978",
+   "reason": "sightline to Bellamyplein crosses 0363100012166207"
+  },
+  {
+   "pandId": "0363100012158294",
+   "reason": "frontage 51.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012160832",
+   "reason": "frontage 66.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012161466",
+   "reason": "frontage 52.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012161590",
+   "reason": "frontage 56.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012161591",
+   "reason": "frontage 59.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012162176",
+   "reason": "frontage 73.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012162389",
+   "reason": "frontage 83.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012162979",
+   "reason": "frontage 62.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163665",
+   "reason": "frontage 102.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163666",
+   "reason": "frontage 98.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163869",
+   "reason": "frontage 84.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012164265",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012164266",
+   "reason": "frontage 69.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012164668",
+   "reason": "frontage 94.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012165189",
+   "reason": "frontage 89.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012158295",
+   "reason": "frontage 47.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012159487",
+   "reason": "frontage 38.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012159726",
+   "reason": "frontage 67.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012160567",
+   "reason": "sightline to Bellamyplein crosses 0363100012152424"
+  },
+  {
+   "pandId": "0363100012161002",
+   "reason": "sightline to Bellamyplein crosses 0363100012236057"
+  },
+  {
+   "pandId": "0363100012161899",
+   "reason": "frontage 53.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012162136",
+   "reason": "frontage 64.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012163844",
+   "reason": "frontage 47.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012183687",
+   "reason": "frontage 95.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012184048",
+   "reason": "frontage 99.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012190040",
+   "reason": "frontage 87.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012192418",
+   "reason": "frontage 101.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012197370",
+   "reason": "frontage 93.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012165448",
+   "reason": "frontage 47.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012183366",
+   "reason": "frontage 33.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012187019",
+   "reason": "frontage 43.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012187969",
+   "reason": "frontage 40.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012189128",
+   "reason": "sightline to Bellamyplein crosses 0363100012158488"
+  },
+  {
+   "pandId": "0363100012191260",
+   "reason": "frontage 35.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012191801",
+   "reason": "frontage 42.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012191958",
+   "reason": "frontage 43.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012202718",
+   "reason": "frontage 43.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012204471",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012165666",
+   "reason": "frontage 89.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012167065",
+   "reason": "frontage 97.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012167179",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012167185",
+   "reason": "frontage 68.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012167414",
+   "reason": "frontage 81.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012167415",
+   "reason": "frontage 85.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012183400",
+   "reason": "frontage 75.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012184062",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012184484",
+   "reason": "frontage 71.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012184940",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012185724",
+   "reason": "frontage 76.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012192587",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012192790",
+   "reason": "frontage 80.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012193416",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012203742",
+   "reason": "frontage 65.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012205250",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012205251",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012205837",
+   "reason": "frontage 51.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012206760",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012165925",
+   "reason": "frontage 37.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012165926",
+   "reason": "frontage 32.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012166164",
+   "reason": "frontage 58.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012166236",
+   "reason": "frontage 69.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012166815",
+   "reason": "frontage 33.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012183193",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012187885",
+   "reason": "frontage 42.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012189633",
+   "reason": "frontage 55.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012190223",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012191455",
+   "reason": "sightline to Bellamyplein crosses 0363100012158384"
+  },
+  {
+   "pandId": "0363100012197462",
+   "reason": "frontage 38.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012200535",
+   "reason": "frontage 36.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012210126",
+   "reason": "frontage 104.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012212378",
+   "reason": "frontage 97.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012215193",
+   "reason": "frontage 88.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012218605",
+   "reason": "frontage 82.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012219880",
+   "reason": "frontage 91.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012222427",
+   "reason": "frontage 80.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012224860",
+   "reason": "frontage 74.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012232726",
+   "reason": "frontage 84.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012206956",
+   "reason": "frontage 32.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012207111",
+   "reason": "frontage 33.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012208946",
+   "reason": "sightline to Bellamyplein crosses 0363100012163720"
+  },
+  {
+   "pandId": "0363100012210008",
+   "reason": "frontage 33.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012212769",
+   "reason": "frontage 33.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012216958",
+   "reason": "sightline to Bellamyplein crosses 0363100012158557"
+  },
+  {
+   "pandId": "0363100012222272",
+   "reason": "frontage 43.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012222290",
+   "reason": "frontage 34.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012226226",
+   "reason": "frontage 37.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012229220",
+   "reason": "sightline to Bellamyplein crosses 0363100012158488"
+  },
+  {
+   "pandId": "0363100012230727",
+   "reason": "frontage 33.3 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012233028",
+   "reason": "frontage 43.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236187",
+   "reason": "sightline to Bellamyplein crosses 0363100012153267"
+  },
+  {
+   "pandId": "0363100012236554",
+   "reason": "frontage 32.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236819",
+   "reason": "frontage 38.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236856",
+   "reason": "sightline to Bellamyplein crosses 0363100012164492"
+  },
+  {
+   "pandId": "0363100012208869",
+   "reason": "frontage 63.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012209312",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012210667",
+   "reason": "frontage 59.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012212751",
+   "reason": "frontage 57.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012215357",
+   "reason": "frontage 61.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012216177",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012216870",
+   "reason": "frontage 70.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012218331",
+   "reason": "frontage 70.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012218550",
+   "reason": "frontage 46.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012222420",
+   "reason": "frontage 80.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012223327",
+   "reason": "frontage 55.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236612",
+   "reason": "frontage 79.4 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012208475",
+   "reason": "frontage 34.0 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012211540",
+   "reason": "frontage 32.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012217503",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012217958",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012222723",
+   "reason": "frontage 40.7 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012226406",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012230607",
+   "reason": "frontage 44.9 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012233518",
+   "reason": "sightline to Bellamyplein crosses 0363100012156935"
+  },
+  {
+   "pandId": "0363100012235778",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236448",
+   "reason": "frontage 43.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012236901",
+   "reason": "frontage 43.8 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012241870",
+   "reason": "frontage 88.1 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012243774",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012243775",
+   "reason": "frontage 32.2 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012243776",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012243777",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012247852",
+   "reason": "no frontage on Bellamyplein: No footprint edge faces Bellamyplein"
+  },
+  {
+   "pandId": "0363100012247939",
+   "reason": "frontage 68.6 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012248049",
+   "reason": "frontage 54.5 m from Bellamyplein"
+  },
+  {
+   "pandId": "0363100012153217",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158488",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163720",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164224",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164493",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012210596",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012232032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236693",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012156338",
+   "alongM": -41.23,
+   "widthM": 4.58,
+   "eavesM": 12.21,
+   "roofMaxM": 16.22,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161564",
+   "alongM": -36.11,
+   "widthM": 6.08,
+   "eavesM": 12.03,
+   "roofMaxM": 16.2,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012158103",
+   "alongM": -30.15,
+   "widthM": 5.86,
+   "eavesM": 10.86,
+   "roofMaxM": 15.43,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166272",
+   "alongM": -24.02,
+   "widthM": 6.39,
+   "eavesM": 11.08,
+   "roofMaxM": 15.72,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165766",
+   "alongM": -17.63,
+   "widthM": 6.4,
+   "eavesM": 13.17,
+   "roofMaxM": 16.42,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158384",
+   "alongM": -11.5,
+   "widthM": 5.86,
+   "eavesM": 13.18,
+   "roofMaxM": 16.4,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160350",
+   "alongM": -5.63,
+   "widthM": 5.86,
+   "eavesM": 13.05,
+   "roofMaxM": 16.49,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156935",
+   "alongM": 0,
+   "widthM": 5.41,
+   "eavesM": 13.28,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

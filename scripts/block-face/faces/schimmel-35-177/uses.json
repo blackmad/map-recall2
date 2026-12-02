@@ -1,0 +1,351 @@
+{
+ "street": "Schimmelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090456",
+   "addresses": [
+    "Schimmelstraat 35",
+    "Schimmelstraat 37",
+    "Schimmelstraat 39B",
+    "Schimmelstraat 39F",
+    "Schimmelstraat 39C",
+    "Schimmelstraat 39G",
+    "Schimmelstraat 39E",
+    "Schimmelstraat 39A",
+    "Schimmelstraat 39D",
+    "Schimmelstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Schimmelstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000714547"
+    },
+    {
+     "address": "Schimmelstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000806682"
+    },
+    {
+     "address": "Schimmelstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000806692"
+    },
+    {
+     "address": "Schimmelstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000806696"
+    },
+    {
+     "address": "Schimmelstraat 41",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000806702"
+    },
+    {
+     "address": "Schimmelstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000806693"
+    },
+    {
+     "address": "Korte Schimmelstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000714546"
+    },
+    {
+     "address": "Schimmelstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000806686"
+    },
+    {
+     "address": "Schimmelstraat 39G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000806697"
+    },
+    {
+     "address": "Korte Schimmelstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000714543"
+    },
+    {
+     "address": "Korte Schimmelstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000714548"
+    },
+    {
+     "address": "Korte Schimmelstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000714550"
+    },
+    {
+     "address": "Schimmelstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000806695"
+    },
+    {
+     "address": "Korte Schimmelstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000714545"
+    },
+    {
+     "address": "Korte Schimmelstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000714544"
+    },
+    {
+     "address": "Korte Schimmelstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000714530"
+    },
+    {
+     "address": "Korte Schimmelstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000714549"
+    },
+    {
+     "address": "Schimmelstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000806691"
+    },
+    {
+     "address": "Schimmelstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000806694"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086476",
+   "addresses": [
+    "Schimmelstraat 41A",
+    "Schimmelstraat 41B",
+    "Schimmelstraat 41C",
+    "Schimmelstraat 41D",
+    "Schimmelstraat 41E",
+    "Schimmelstraat 41F",
+    "Schimmelstraat 41G",
+    "Schimmelstraat 41H",
+    "Schimmelstraat 41I"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001005934"
+    },
+    {
+     "address": "Schimmelstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001005935"
+    },
+    {
+     "address": "Schimmelstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001005936"
+    },
+    {
+     "address": "Schimmelstraat 41E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001005937"
+    },
+    {
+     "address": "Schimmelstraat 41F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001005938"
+    },
+    {
+     "address": "Schimmelstraat 41G",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001005939"
+    },
+    {
+     "address": "Schimmelstraat 41H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001005940"
+    },
+    {
+     "address": "Schimmelstraat 41I",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001005941"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164752",
+   "addresses": [
+    "Schimmelstraat 43A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000806705"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166668",
+   "addresses": [
+    "Schimmelstraat 43B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010011831113"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069844",
+   "addresses": [
+    "Schimmelstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000806709"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092484",
+   "addresses": [
+    "Schimmelstraat 157",
+    "Schimmelstraat 159",
+    "Schimmelstraat 161",
+    "Schimmelstraat 163",
+    "Schimmelstraat 165",
+    "Schimmelstraat 167",
+    "Schimmelstraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806734"
+    },
+    {
+     "address": "Schimmelstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806735"
+    },
+    {
+     "address": "Schimmelstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000806736"
+    },
+    {
+     "address": "Schimmelstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806737"
+    },
+    {
+     "address": "Schimmelstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806739"
+    },
+    {
+     "address": "Schimmelstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000806740"
+    },
+    {
+     "address": "Schimmelstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000806738"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099972",
+   "addresses": [
+    "Schimmelstraat 171",
+    "Schimmelstraat 173",
+    "Schimmelstraat 175",
+    "Schimmelstraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 173",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806742"
+    },
+    {
+     "address": "Schimmelstraat 175",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806743"
+    },
+    {
+     "address": "Schimmelstraat 177",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000806744"
+    },
+    {
+     "address": "Schimmelstraat 171",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000806741"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

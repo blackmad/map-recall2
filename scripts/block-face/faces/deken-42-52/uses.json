@@ -1,0 +1,121 @@
+{
+ "street": "Agatha Dekenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166207",
+   "addresses": [
+    "Agatha Dekenstraat 52"
+   ],
+   "groundUnits": [],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736208911,
+     "lngLat": [
+      4.8670714,
+      52.36842
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50",
+      "addr:postcode": "1053AR",
+      "addr:street": "Agatha Dekenstraat",
+      "amenity": "bar",
+      "check_date": "2025-05-10",
+      "name": "Lounge Cafe L.A.",
+      "website": "https://www.facebook.com/loungecafela/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163978",
+   "addresses": [
+    "Agatha Dekenstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 50-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000562435"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157799",
+   "addresses": [
+    "Agatha Dekenstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000562427"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159576",
+   "addresses": [
+    "Agatha Dekenstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000562421"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093238",
+   "addresses": [
+    "Agatha Dekenstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000697538"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155507",
+   "addresses": [
+    "Agatha Dekenstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001012781"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

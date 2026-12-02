@@ -1,0 +1,106 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160602",
+   "addresses": [
+    "Van Hallstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001008200"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165703",
+   "addresses": [
+    "Van Hallstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001003167"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236202",
+   "addresses": [
+    "Van Hallstraat 29",
+    "Van Hallstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000839217"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233417",
+   "addresses": [
+    "Van Hallstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000839226"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158200",
+   "addresses": [
+    "Van Hallstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000839231"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159445",
+   "addresses": [
+    "Van Hallstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000839236"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

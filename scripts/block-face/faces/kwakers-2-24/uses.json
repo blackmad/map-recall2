@@ -1,0 +1,396 @@
+{
+ "street": "Kwakersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236057",
+   "addresses": [
+    "Kwakersstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000716489"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736208907,
+     "lngLat": [
+      4.8682637,
+      52.3683934
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1053WD",
+      "addr:street": "Kwakersstraat",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "La Parole",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157933",
+   "addresses": [
+    "Kwakersstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 22-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000716485"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12006313893,
+     "lngLat": [
+      4.8683718,
+      52.3683751
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "12219",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    },
+    {
+     "type": "node",
+     "id": 12006318255,
+     "lngLat": [
+      4.8683414,
+      52.3684102
+     ],
+     "tags": {
+      "name": "Kloaq",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152424",
+   "addresses": [
+    "Kwakersstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 20-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001021271"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12006287256,
+     "lngLat": [
+      4.8684219,
+      52.3684397
+     ],
+     "tags": {
+      "name": "Brouwer Zobuoglu",
+      "office": "lawyer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160567",
+   "addresses": [
+    "Kwakersstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000716478"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166815",
+   "addresses": [
+    "Kwakersstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000716474"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159487",
+   "addresses": [
+    "Kwakersstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 14-H",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000716471"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4382403798,
+     "lngLat": [
+      4.8686619,
+      52.3684725
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1053WD",
+      "addr:street": "Kwakersstraat",
+      "check_date": "2025-01-17",
+      "email": "info@loginpc.nl",
+      "name": "Login",
+      "name:nl": "Login",
+      "opening_hours": "Mo-Fr 10:00-17:00",
+      "operator": "Scip/De Regenboogroep",
+      "phone": "+31 20 489 6536",
+      "shop": "computer",
+      "website": "https://www.loginpc.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236448",
+   "addresses": [
+    "Kwakersstraat 10",
+    "Kwakersstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000716463"
+    },
+    {
+     "address": "Kwakersstraat 12-H",
+     "use": "industriefunctie",
+     "areaM2": 123,
+     "bagId": "0363010000716467"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736415288,
+     "lngLat": [
+      4.8688028,
+      52.3685179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1053WC",
+      "addr:street": "Kwakersstraat",
+      "check_date": "2025-01-17",
+      "check_date:opening_hours": "2023-06-15",
+      "name": "Ekerbiçer",
+      "opening_hours": "Mo-Fr 09:00-20:00, Sa 09:00-18:00",
+      "shop": "tailor",
+      "website": "http://ekerbicer.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8736415289,
+     "lngLat": [
+      4.8687243,
+      52.3685015
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1053WD",
+      "addr:street": "Kwakersstraat",
+      "name": "Tati",
+      "opening_hours": "Th-Su 11:00-19:00",
+      "shop": "second_hand",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161899",
+   "addresses": [
+    "Kwakersstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001014548"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736415287,
+     "lngLat": [
+      4.8688799,
+      52.3685351
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1053WC",
+      "addr:street": "Kwakersstraat",
+      "amenity": "bar",
+      "indoor_seating": "yes",
+      "name": "Café Bellamy",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166164",
+   "addresses": [
+    "Kwakersstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 6-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000716455"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12006319291,
+     "lngLat": [
+      4.8689521,
+      52.3685571
+     ],
+     "tags": {
+      "name": "More",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162136",
+   "addresses": [
+    "Kwakersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 4-H",
+     "use": "kantoorfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001009631"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736415286,
+     "lngLat": [
+      4.8690288,
+      52.3685748
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1053WC",
+      "addr:street": "Kwakersstraat",
+      "check_date:opening_hours": "2023-06-15",
+      "name": "Agaath Administraties",
+      "office": "accountant",
+      "opening_hours:signed": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166236",
+   "addresses": [
+    "Kwakersstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kwakersstraat 2-H",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000716447"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

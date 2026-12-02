@@ -1,0 +1,142 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120876",
+   "addresses": [
+    "Houtmankade 58A",
+    "Houtmankade 58B",
+    "Houtmankade 58C",
+    "Houtmankade 58D",
+    "Houtmankade 58E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 58A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000673599"
+    },
+    {
+     "address": "Houtmankade 58B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000673600"
+    },
+    {
+     "address": "Houtmankade 58C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000673601"
+    },
+    {
+     "address": "Houtmankade 58D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000673602"
+    },
+    {
+     "address": "Houtmankade 58E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010000673603"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3014234090,
+     "lngLat": [
+      4.883664,
+      52.3877176
+     ],
+     "tags": {
+      "amenity": "post_box"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012149556",
+   "addresses": [
+    "Houtmankade 54",
+    "Houtmankade 56A",
+    "Houtmankade 56B",
+    "Houtmankade 56C",
+    "Houtmankade 56D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 54",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000673594"
+    },
+    {
+     "address": "Houtmankade 56A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673595"
+    },
+    {
+     "address": "Houtmankade 56B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673596"
+    },
+    {
+     "address": "Houtmankade 56C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673597"
+    },
+    {
+     "address": "Houtmankade 56D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673598"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130217",
+   "addresses": [
+    "Houtmankade 48",
+    "Houtmankade 50",
+    "Houtmankade 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 48",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000673591"
+    },
+    {
+     "address": "Houtmankade 50",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000673592"
+    },
+    {
+     "address": "Houtmankade 52",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000673593"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

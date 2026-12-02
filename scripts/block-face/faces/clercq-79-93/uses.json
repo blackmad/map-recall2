@@ -1,0 +1,214 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086076",
+   "addresses": [
+    "De Clercqstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 79-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000617012"
+    },
+    {
+     "address": "De Clercqstraat 79-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 222,
+     "bagId": "0363010012086226"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125896",
+   "addresses": [
+    "De Clercqstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 81-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000617020"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11530866466,
+     "lngLat": [
+      4.8678617,
+      52.3702579
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "name": "Jinju"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012114631",
+   "addresses": [
+    "De Clercqstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 83-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000617028"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148915",
+   "addresses": [
+    "De Clercqstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000617032"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083793",
+   "addresses": [
+    "De Clercqstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 87-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000617040"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809248618,
+     "lngLat": [
+      4.8676227,
+      52.3701973
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87-H",
+      "addr:postcode": "1053AG",
+      "addr:street": "De Clercqstraat",
+      "amenity": "fast_food",
+      "branch": "West",
+      "brand": "Freddy Fryday",
+      "brand:website": "https://www.freddyfryday.nl",
+      "email": "info@freddyfryday.nl",
+      "name": "Freddy Fryday",
+      "opening_hours": "Mo-Tu 16:00-22:00; We-Sa 12:00-22:00; Su 13:00-22:00",
+      "phone": "+31 20 341 83 29",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://freddyfryday.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138402",
+   "addresses": [
+    "De Clercqstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 89-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000617048"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141698",
+   "addresses": [
+    "De Clercqstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000986011"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124211",
+   "addresses": [
+    "De Clercqstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 93-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000617065"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6001905759,
+     "lngLat": [
+      4.8673721,
+      52.3701107
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93",
+      "addr:postcode": "1053AG",
+      "addr:street": "De Clercqstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "name": "Pazzi",
+      "opening_hours": "Su-Th 17:00-22:00; Fr-Sa 17:00-22:30",
+      "panoramax": "5e8515d1-4211-499c-93d9-b4294a89d626",
+      "website": "https://pazziamsterdam.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

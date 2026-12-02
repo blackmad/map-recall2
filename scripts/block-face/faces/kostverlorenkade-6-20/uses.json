@@ -1,0 +1,158 @@
+{
+ "street": "Tweede Kostverlorenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237259",
+   "addresses": [
+    "Tweede Kostverlorenkade 6",
+    "Tweede Kostverlorenkade 7",
+    "Tweede Kostverlorenkade 8",
+    "Tweede Kostverlorenkade 9",
+    "Tweede Kostverlorenkade 10",
+    "Tweede Kostverlorenkade 11",
+    "Tweede Kostverlorenkade 12",
+    "Tweede Kostverlorenkade 12H",
+    "Tweede Kostverlorenkade 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 12",
+     "use": "industriefunctie",
+     "areaM2": 979,
+     "bagId": "0363010000552232"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 6-H",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010011909889"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 7-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010011909890"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 8-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010011909891"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 12H",
+     "use": "woonfunctie",
+     "areaM2": 534,
+     "bagId": "0363010011909892"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 13-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010011909893"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 9-H",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010012063385"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012063386"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 11-H",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012063387"
+    }
+   ],
+   "units": 30,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068872",
+   "addresses": [
+    "Tweede Kostverlorenkade 14",
+    "Tweede Kostverlorenkade 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 15",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 356,
+     "bagId": "0363010000552239"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9021333212,
+     "lngLat": [
+      4.8658263,
+      52.3703873
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "check_date": "2024-10-02",
+      "name": "Buurtkamer Kostelijk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118633",
+   "addresses": [
+    "Tweede Kostverlorenkade 16",
+    "Tweede Kostverlorenkade 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 17",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000552243"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144895",
+   "addresses": [
+    "Tweede Kostverlorenkade 18",
+    "Tweede Kostverlorenkade 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 18",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000552244"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124095",
+   "addresses": [
+    "Tweede Kostverlorenkade 20"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

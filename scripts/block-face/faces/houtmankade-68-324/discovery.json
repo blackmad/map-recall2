@@ -1,0 +1,418 @@
+{
+ "street": "Houtmankade",
+ "seed": "0363100012104517",
+ "members": [
+  "0363100012104517",
+  "0363100012083445",
+  "0363100012067529",
+  "0363100012080441",
+  "0363100012108904",
+  "0363100012147100"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012076075",
+   "reason": "sightline to Houtmankade crosses 0363100012104517"
+  },
+  {
+   "pandId": "0363100012077474",
+   "reason": "frontage 40.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012171450",
+   "reason": "sightline to Houtmankade crosses 0363100012177072"
+  },
+  {
+   "pandId": "0363100012171513",
+   "reason": "sightline to Houtmankade crosses 0363100012171450"
+  },
+  {
+   "pandId": "0363100012172629",
+   "reason": "sightline to Houtmankade crosses 0363100012171510"
+  },
+  {
+   "pandId": "0363100012064466",
+   "reason": "sightline to Houtmankade crosses 0363100012080979"
+  },
+  {
+   "pandId": "0363100012071691",
+   "reason": "frontage 83.2 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012073958",
+   "reason": "sightline to Houtmankade crosses 0363100012100106"
+  },
+  {
+   "pandId": "0363100012080979",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012081120",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012081453",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012090039",
+   "reason": "frontage 78.3 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012091533",
+   "reason": "frontage 53.4 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012094348",
+   "reason": "frontage 60.2 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012094647",
+   "reason": "frontage 44.4 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012095556",
+   "reason": "frontage 38.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012095873",
+   "reason": "frontage 32.5 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012097630",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012101865",
+   "reason": "frontage 46.5 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012105029",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012105235",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012107314",
+   "reason": "frontage 55.9 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012111664",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012114255",
+   "reason": "frontage 50.1 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012131050",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012141217",
+   "reason": "frontage 73.6 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012150920",
+   "reason": "frontage 66.9 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012154319",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012158840",
+   "reason": "frontage 81.9 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012159516",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012071868",
+   "reason": "frontage 108.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012087659",
+   "reason": "frontage 118.1 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012103259",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012113240",
+   "reason": "frontage 92.6 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012118476",
+   "reason": "frontage 100.6 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012145022",
+   "reason": "frontage 114.4 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012148539",
+   "reason": "frontage 122.2 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012177066",
+   "reason": "sightline to Houtmankade crosses 0363100012177071"
+  },
+  {
+   "pandId": "0363100012177067",
+   "reason": "frontage 32.9 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012177068",
+   "reason": "frontage 30.4 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012177069",
+   "reason": "sightline to Houtmankade crosses 0363100012177070"
+  },
+  {
+   "pandId": "0363100012177071",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012236867",
+   "reason": "sightline to Houtmankade crosses 0363100012076075"
+  },
+  {
+   "pandId": "0363100012236893",
+   "reason": "frontage 49.5 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012237387",
+   "reason": "frontage 58.3 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012189063",
+   "reason": "frontage 79.2 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012193461",
+   "reason": "frontage 52.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012193466",
+   "reason": "frontage 78.3 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012195023",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012203374",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012204179",
+   "reason": "frontage 36.2 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012204180",
+   "reason": "frontage 31.1 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012205005",
+   "reason": "frontage 86.8 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012205036",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012205141",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012210427",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012212716",
+   "reason": "frontage 52.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012214585",
+   "reason": "frontage 39.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012225164",
+   "reason": "frontage 75.0 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012230018",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012230360",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012231777",
+   "reason": "no frontage on Houtmankade: No footprint edge faces Houtmankade"
+  },
+  {
+   "pandId": "0363100012233615",
+   "reason": "frontage 67.1 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012236915",
+   "reason": "frontage 76.0 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012253955",
+   "reason": "frontage 68.3 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012183827",
+   "reason": "frontage 103.7 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012223462",
+   "reason": "frontage 107.1 m from Houtmankade"
+  },
+  {
+   "pandId": "0363100012078545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171449",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172632",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086160",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100106",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177065",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177073",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012225520",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012104517",
+   "alongM": 0,
+   "widthM": 6.39,
+   "eavesM": 13.31,
+   "roofMaxM": 16.9,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012083445",
+   "alongM": 6.19,
+   "widthM": 6.02,
+   "eavesM": 14.25,
+   "roofMaxM": 16.71,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012067529",
+   "alongM": 12.25,
+   "widthM": 6.08,
+   "eavesM": 13.25,
+   "roofMaxM": 16.62,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080441",
+   "alongM": 19.25,
+   "widthM": 7.93,
+   "eavesM": 3.98,
+   "roofMaxM": 16.55,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012108904",
+   "alongM": 30.29,
+   "widthM": 14.06,
+   "eavesM": 13.53,
+   "roofMaxM": 16.88,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012147100",
+   "alongM": 44.67,
+   "widthM": 14.71,
+   "eavesM": 16.62,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "street": "Westzaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089186",
+   "addresses": [
+    "Westzaanstraat 61A",
+    "Westzaanstraat 61B",
+    "Westzaanstraat 61C",
+    "Westzaanstraat 61D",
+    "Westzaanstraat 63A",
+    "Westzaanstraat 63B",
+    "Westzaanstraat 63C",
+    "Westzaanstraat 63D",
+    "Westzaanstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867113"
+    },
+    {
+     "address": "Westzaanstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867114"
+    },
+    {
+     "address": "Westzaanstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867115"
+    },
+    {
+     "address": "Westzaanstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000867116"
+    },
+    {
+     "address": "Westzaanstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867117"
+    },
+    {
+     "address": "Westzaanstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867118"
+    },
+    {
+     "address": "Westzaanstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867119"
+    },
+    {
+     "address": "Westzaanstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000867120"
+    },
+    {
+     "address": "Westzaanstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000867121"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085928",
+   "addresses": [
+    "Westzaanstraat 67A",
+    "Westzaanstraat 67B",
+    "Westzaanstraat 67C",
+    "Westzaanstraat 67D",
+    "Westzaanstraat 69A",
+    "Westzaanstraat 69C",
+    "Westzaanstraat 69D",
+    "Westzaanstraat 69E",
+    "Westzaanstraat 69B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867122"
+    },
+    {
+     "address": "Westzaanstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867123"
+    },
+    {
+     "address": "Westzaanstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867124"
+    },
+    {
+     "address": "Westzaanstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000867125"
+    },
+    {
+     "address": "Westzaanstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867126"
+    },
+    {
+     "address": "Westzaanstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867128"
+    },
+    {
+     "address": "Westzaanstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867129"
+    },
+    {
+     "address": "Westzaanstraat 69E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000867130"
+    },
+    {
+     "address": "Westzaanstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000867127"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087309",
+   "addresses": [
+    "Westzaanstraat 71A",
+    "Westzaanstraat 71B",
+    "Westzaanstraat 71C",
+    "Westzaanstraat 71D",
+    "Westzaanstraat 73A",
+    "Westzaanstraat 73B",
+    "Westzaanstraat 73C",
+    "Westzaanstraat 73D",
+    "Westzaanstraat 73E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867131"
+    },
+    {
+     "address": "Westzaanstraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867132"
+    },
+    {
+     "address": "Westzaanstraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000867133"
+    },
+    {
+     "address": "Westzaanstraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000867134"
+    },
+    {
+     "address": "Westzaanstraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867135"
+    },
+    {
+     "address": "Westzaanstraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867136"
+    },
+    {
+     "address": "Westzaanstraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867137"
+    },
+    {
+     "address": "Westzaanstraat 73D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000867138"
+    },
+    {
+     "address": "Westzaanstraat 73E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000867139"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064221",
+   "addresses": [
+    "Westzaanstraat 87A",
+    "Westzaanstraat 89A",
+    "Westzaanstraat 91A",
+    "Westzaanstraat 91B",
+    "Westzaanstraat 91C",
+    "Westzaanstraat 91D",
+    "Westzaanstraat 93A",
+    "Westzaanstraat 93B",
+    "Westzaanstraat 93C",
+    "Westzaanstraat 93D",
+    "Westzaanstraat 95B",
+    "Westzaanstraat 95A",
+    "Westzaanstraat 95D",
+    "Westzaanstraat 95C",
+    "Westzaanstraat 97A",
+    "Westzaanstraat 97B",
+    "Westzaanstraat 97C",
+    "Westzaanstraat 97D",
+    "Westzaanstraat 99A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807347"
+    },
+    {
+     "address": "Westzaanstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807376"
+    },
+    {
+     "address": "Westzaanstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807377"
+    },
+    {
+     "address": "Westzaanstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807378"
+    },
+    {
+     "address": "Westzaanstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807595"
+    },
+    {
+     "address": "Westzaanstraat 97D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000808581"
+    },
+    {
+     "address": "Westzaanstraat 99A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000808582"
+    },
+    {
+     "address": "Westzaanstraat 89A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000808583"
+    },
+    {
+     "address": "Spaarndammerstraat 54A",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000808585"
+    },
+    {
+     "address": "Westzaanstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807250"
+    },
+    {
+     "address": "Westzaanstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807251"
+    },
+    {
+     "address": "Westzaanstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807252"
+    },
+    {
+     "address": "Westzaanstraat 91C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807253"
+    },
+    {
+     "address": "Westzaanstraat 91D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807254"
+    },
+    {
+     "address": "Westzaanstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807283"
+    },
+    {
+     "address": "Westzaanstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807284"
+    },
+    {
+     "address": "Westzaanstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807285"
+    },
+    {
+     "address": "Westzaanstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807313"
+    },
+    {
+     "address": "Westzaanstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000807314"
+    },
+    {
+     "address": "Westzaanstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000807315"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4744845821,
+     "lngLat": [
+      4.8809967,
+      52.3877124
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54A",
+      "addr:postcode": "1013SX",
+      "addr:street": "Spaarndammerstraat",
+      "contact:phone": "+31 20 370 5181",
+      "name": "Kweek Stadstuinwinkel",
+      "shop": "garden_centre",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

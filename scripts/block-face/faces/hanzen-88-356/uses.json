@@ -1,0 +1,349 @@
+{
+ "street": "Jan Hanzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115529",
+   "addresses": [
+    "Jan Hanzenstraat 344",
+    "Jan Hanzenstraat 346",
+    "Jan Hanzenstraat 348",
+    "Jan Hanzenstraat 350",
+    "Jan Hanzenstraat 352",
+    "Jan Hanzenstraat 354",
+    "Jan Hanzenstraat 356"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 344",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000685065"
+    },
+    {
+     "address": "Jan Hanzenstraat 346",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000685066"
+    },
+    {
+     "address": "Jan Hanzenstraat 348",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000685067"
+    },
+    {
+     "address": "Jan Hanzenstraat 356",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000685071"
+    },
+    {
+     "address": "Jan Hanzenstraat 354",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000685070"
+    },
+    {
+     "address": "Jan Hanzenstraat 352",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000685069"
+    },
+    {
+     "address": "Jan Hanzenstraat 350",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000685068"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091334",
+   "addresses": [
+    "Jan Hanzenstraat 330",
+    "Jan Hanzenstraat 332",
+    "Jan Hanzenstraat 334",
+    "Jan Hanzenstraat 336",
+    "Jan Hanzenstraat 338",
+    "Jan Hanzenstraat 340",
+    "Jan Hanzenstraat 342"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 330",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000685058"
+    },
+    {
+     "address": "Jan Hanzenstraat 332",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000685059"
+    },
+    {
+     "address": "Jan Hanzenstraat 334",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000685060"
+    },
+    {
+     "address": "Jan Hanzenstraat 336",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000685061"
+    },
+    {
+     "address": "Jan Hanzenstraat 338",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000685062"
+    },
+    {
+     "address": "Jan Hanzenstraat 340",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000685063"
+    },
+    {
+     "address": "Jan Hanzenstraat 342",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000685064"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087338",
+   "addresses": [
+    "Jan Hanzenstraat 316",
+    "Jan Hanzenstraat 318",
+    "Jan Hanzenstraat 320",
+    "Jan Hanzenstraat 322",
+    "Jan Hanzenstraat 324",
+    "Jan Hanzenstraat 326",
+    "Jan Hanzenstraat 328"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 316",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000685051"
+    },
+    {
+     "address": "Jan Hanzenstraat 318",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000685052"
+    },
+    {
+     "address": "Jan Hanzenstraat 320",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000685053"
+    },
+    {
+     "address": "Jan Hanzenstraat 322",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000685054"
+    },
+    {
+     "address": "Jan Hanzenstraat 324",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000685055"
+    },
+    {
+     "address": "Jan Hanzenstraat 326",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000685056"
+    },
+    {
+     "address": "Jan Hanzenstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000685057"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137097",
+   "addresses": [
+    "Jan Hanzenstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 114",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000685019"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 276303116,
+     "lngLat": [
+      4.8639009,
+      52.3677687
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "height": "11.7",
+      "name": "El Tawheed",
+      "ref:bag": "0363100012137097",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1914",
+      "wikidata": "Q526708",
+      "wikipedia": "nl:Stichting El Tawheed"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 276303116,
+     "lngLat": [
+      4.8639009,
+      52.3677687
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "height": "11.7",
+      "name": "El Tawheed",
+      "ref:bag": "0363100012137097",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1914",
+      "wikidata": "Q526708",
+      "wikipedia": "nl:Stichting El Tawheed"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164087",
+   "addresses": [
+    "Jan Hanzenstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 112-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000685015"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111836",
+   "addresses": [
+    "Jan Hanzenstraat 108",
+    "Jan Hanzenstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000685000"
+    },
+    {
+     "address": "Jan Hanzenstraat 110-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000685007"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155942",
+   "addresses": [
+    "Jan Hanzenstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000684993"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098305",
+   "addresses": [
+    "Jan Hanzenstraat 90",
+    "Jan Hanzenstraat 92",
+    "Jan Hanzenstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 94-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012085257"
+    },
+    {
+     "address": "Jan Hanzenstraat 90-H",
+     "use": "industriefunctie",
+     "areaM2": 241,
+     "bagId": "0363010000684977"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161752",
+   "addresses": [
+    "Jan Hanzenstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000684974"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

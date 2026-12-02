@@ -1,0 +1,227 @@
+{
+ "street": "Bellamyplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156338",
+   "addresses": [
+    "Bellamyplein 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000579920"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736208910,
+     "lngLat": [
+      4.8673148,
+      52.3684069
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1053AS",
+      "addr:street": "Bellamyplein",
+      "amenity": "cafe",
+      "name": "Dak Showroom by Dak Coffee Roasters"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12791641301,
+     "lngLat": [
+      4.8673127,
+      52.3684059
+     ],
+     "tags": {
+      "addr:housenumber": "16",
+      "addr:street": "Bellamyplein",
+      "check_date": "2025-05-10",
+      "name": "Dak Showroom",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa-Su 09:00-17:00",
+      "shop": "coffee",
+      "website": "https://www.dakcoffeeroasters.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161564",
+   "addresses": [
+    "Bellamyplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 14-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000579916"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158103",
+   "addresses": [
+    "Bellamyplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001171687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166272",
+   "addresses": [
+    "Bellamyplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000579908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165766",
+   "addresses": [
+    "Bellamyplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000579889"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736208909,
+     "lngLat": [
+      4.8676877,
+      52.3683951
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1053AS",
+      "addr:street": "Bellamyplein",
+      "name": "Kalender Kleermaker",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158384",
+   "addresses": [
+    "Bellamyplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 6-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000579885"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160350",
+   "addresses": [
+    "Bellamyplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 4-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000579881"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156935",
+   "addresses": [
+    "Bellamyplein 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bellamyplein 2-H",
+     "use": "kantoorfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000579877"
+    },
+    {
+     "address": "Elisabeth Wolffstraat 96-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000632048"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8736208908,
+     "lngLat": [
+      4.8679606,
+      52.3683918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1053AS",
+      "addr:street": "Bellamyplein",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisarsten Bellamyplein",
+      "opening_hours": "Mo-Fr 08:00-12:00,13:30-17:00",
+      "phone": "+31 20 618 2131",
+      "website": "https://bellamyplein.praktijkinfo.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

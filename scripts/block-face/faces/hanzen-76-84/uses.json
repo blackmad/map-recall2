@@ -1,0 +1,148 @@
+{
+ "street": "Jan Hanzenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161211",
+   "addresses": [
+    "Jan Hanzenstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000684968"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064751",
+   "addresses": [
+    "Jan Hanzenstraat 78D",
+    "Jan Hanzenstraat 78C",
+    "Jan Hanzenstraat 80",
+    "Jan Hanzenstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010011291318"
+    },
+    {
+     "address": "Jan Hanzenstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010011291319"
+    },
+    {
+     "address": "Jan Hanzenstraat 78D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010011291320"
+    },
+    {
+     "address": "Jan Hanzenstraat 78C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010011291322"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118514",
+   "addresses": [
+    "Jan Hanzenstraat 76",
+    "Jan Hanzenstraat 78",
+    "Jan Hanzenstraat 78A",
+    "Jan Hanzenstraat 78B",
+    "Jan Hanzenstraat 78E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Hanzenstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001975208"
+    },
+    {
+     "address": "Jan Hanzenstraat 78A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010011073775"
+    },
+    {
+     "address": "Jan Hanzenstraat 78B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010011073776"
+    },
+    {
+     "address": "Jan Hanzenstraat 76-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010011122270"
+    },
+    {
+     "address": "Korte Schimmelstraat 12",
+     "use": "onderwijsfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011122272"
+    },
+    {
+     "address": "Korte Schimmelstraat 14",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011122273"
+    },
+    {
+     "address": "Korte Schimmelstraat 16",
+     "use": "kantoorfunctie",
+     "areaM2": 44,
+     "bagId": "0363010011122274"
+    },
+    {
+     "address": "Korte Schimmelstraat 18",
+     "use": "kantoorfunctie",
+     "areaM2": 43,
+     "bagId": "0363010011122275"
+    },
+    {
+     "address": "Jan Hanzenstraat 78E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012072776"
+    },
+    {
+     "address": "Korte Schimmelstraat 18",
+     "use": "sportfunctie",
+     "areaM2": 188,
+     "bagId": "0363010012124675"
+    },
+    {
+     "address": "Korte Schimmelstraat 14",
+     "use": "kantoorfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012170819"
+    },
+    {
+     "address": "Korte Schimmelstraat 18",
+     "use": "sportfunctie",
+     "areaM2": 149,
+     "bagId": "0363010012170820"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

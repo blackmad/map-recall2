@@ -1,0 +1,358 @@
+{
+ "street": "Van Noordtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012245770",
+   "addresses": [
+    "Van Noordtstraat 5A",
+    "Van Noordtstraat 5B",
+    "Van Noordtstraat 5D",
+    "Van Noordtstraat 5F",
+    "Van Noordtstraat 5H",
+    "Van Noordtstraat 5C",
+    "Van Noordtstraat 5E",
+    "Van Noordtstraat 5G",
+    "Van Noordtstraat 5K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Noordtstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012097171"
+    },
+    {
+     "address": "Van Noordtstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012097172"
+    },
+    {
+     "address": "Van Noordtstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012097173"
+    },
+    {
+     "address": "Van Noordtstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012097174"
+    },
+    {
+     "address": "Van Noordtstraat 5H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012097175"
+    },
+    {
+     "address": "Van Noordtstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012097176"
+    },
+    {
+     "address": "Van Noordtstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012097177"
+    },
+    {
+     "address": "Van Noordtstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012097178"
+    },
+    {
+     "address": "Van Noordtstraat 5K",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012097179"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153400",
+   "addresses": [
+    "Van Noordtstraat 7A",
+    "Van Noordtstraat 7B",
+    "Van Noordtstraat 7C",
+    "Van Noordtstraat 7D",
+    "Van Noordtstraat 7E",
+    "Van Noordtstraat 7F",
+    "Van Noordtstraat 9A",
+    "Van Noordtstraat 9G",
+    "Van Noordtstraat 9F",
+    "Van Noordtstraat 9B",
+    "Van Noordtstraat 9N",
+    "Van Noordtstraat 9M",
+    "Van Noordtstraat 9U",
+    "Van Noordtstraat 9T"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Noordtstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000843636"
+    },
+    {
+     "address": "Van Noordtstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000843637"
+    },
+    {
+     "address": "Van Noordtstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000843638"
+    },
+    {
+     "address": "Van Noordtstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000843639"
+    },
+    {
+     "address": "Van Noordtstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000843640"
+    },
+    {
+     "address": "Van Noordtstraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000843641"
+    },
+    {
+     "address": "Van Noordtstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062373"
+    },
+    {
+     "address": "Van Noordtstraat 9G",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062376"
+    },
+    {
+     "address": "Van Noordtstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062377"
+    },
+    {
+     "address": "Van Noordtstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062378"
+    },
+    {
+     "address": "Van Noordtstraat 9N",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062383"
+    },
+    {
+     "address": "Van Noordtstraat 9M",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062384"
+    },
+    {
+     "address": "Van Noordtstraat 9U",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012062390"
+    },
+    {
+     "address": "Van Noordtstraat 9T",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012062391"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162590",
+   "addresses": [
+    "Van Noordtstraat 9A",
+    "Van Noordtstraat 9B",
+    "Van Noordtstraat 9C",
+    "Van Noordtstraat 9D",
+    "Van Noordtstraat 9H",
+    "Van Noordtstraat 9P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Noordtstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000843643"
+    },
+    {
+     "address": "Van Noordtstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000843644"
+    },
+    {
+     "address": "Van Noordtstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000843646"
+    },
+    {
+     "address": "Van Noordtstraat 9H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012062385"
+    },
+    {
+     "address": "Van Noordtstraat 9P",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012062386"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156474",
+   "addresses": [
+    "Van Noordtstraat 9E",
+    "Van Noordtstraat 9D",
+    "Van Noordtstraat 9L",
+    "Van Noordtstraat 9K",
+    "Van Noordtstraat 9R",
+    "Van Noordtstraat 9W",
+    "Van Noordtstraat 9S",
+    "Van Noordtstraat 9V",
+    "Van Noordtstraat 11A",
+    "Van Noordtstraat 11B",
+    "Van Noordtstraat 11C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 516",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000815386"
+    },
+    {
+     "address": "Van Noordtstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000843648"
+    },
+    {
+     "address": "Van Noordtstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000843649"
+    },
+    {
+     "address": "Van Noordtstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000843650"
+    },
+    {
+     "address": "Van Noordtstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062374"
+    },
+    {
+     "address": "Van Noordtstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062375"
+    },
+    {
+     "address": "Van Noordtstraat 9L",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062380"
+    },
+    {
+     "address": "Van Noordtstraat 9K",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062381"
+    },
+    {
+     "address": "Van Noordtstraat 9R",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062382"
+    },
+    {
+     "address": "Van Noordtstraat 9W",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012062387"
+    },
+    {
+     "address": "Van Noordtstraat 9S",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062389"
+    },
+    {
+     "address": "Spaarndammerstraat 516",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 302,
+     "bagId": "0363010012062392"
+    },
+    {
+     "address": "Van Noordtstraat 9V",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012062388"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2788129779,
+     "lngLat": [
+      4.8799077,
+      52.3890116
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "516",
+      "addr:postcode": "1013SZ",
+      "addr:street": "Spaarndammerstraat",
+      "amenity": "cafe",
+      "bar": "yes",
+      "check_date": "2025-09-24",
+      "name": "Cafe Walvis",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.walvis-amsterdam.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "street": "Van Hallstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076456",
+   "addresses": [
+    "Van Hallstraat 85",
+    "Van Hallstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000839354"
+    },
+    {
+     "address": "Van Hallstraat 87-H",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000839359"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12109913759,
+     "lngLat": [
+      4.871112,
+      52.3819023
+     ],
+     "tags": {
+      "name": "Florin",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12117454437,
+     "lngLat": [
+      4.8711051,
+      52.3818782
+     ],
+     "tags": {
+      "office": "guide"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012088735",
+   "addresses": [
+    "Van Hallstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001000652"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092427",
+   "addresses": [
+    "Van Hallstraat 91",
+    "Van Hallstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hallstraat 93-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000839369"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809006861,
+     "lngLat": [
+      4.8711515,
+      52.3817707
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91-2",
+      "addr:postcode": "1051HA",
+      "addr:street": "Van Hallstraat",
+      "healthcare": "alternative",
+      "name": "Cry Cool",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12096733389,
+     "lngLat": [
+      4.8711554,
+      52.3817392
+     ],
+     "tags": {
+      "healthcare": "alternative",
+      "healthcare:speciality": "chiropractic",
+      "name": "Inter Chiro"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

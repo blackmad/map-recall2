@@ -1,0 +1,160 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111602",
+   "addresses": [
+    "De Clercqstraat 114",
+    "De Clercqstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 114",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000617140"
+    },
+    {
+     "address": "De Clercqstraat 114",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012156047"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132346",
+   "addresses": [
+    "De Clercqstraat 110",
+    "De Clercqstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 112",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000617135"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8989029383,
+     "lngLat": [
+      4.8663028,
+      52.3701792
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "112;114",
+      "addr:postcode": "1052NN",
+      "addr:street": "De Clercqstraat",
+      "check_date": "2024-10-02",
+      "name": "Bloemenweelde",
+      "phone": "+31 20 616 8704",
+      "shop": "florist",
+      "website": "https://bloemenweelde-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012085495",
+   "addresses": [
+    "De Clercqstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 108-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000617120"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237186",
+   "addresses": [
+    "De Clercqstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 106-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000617112"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147482",
+   "addresses": [
+    "De Clercqstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 104-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000617104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237249",
+   "addresses": [
+    "De Clercqstraat 100",
+    "De Clercqstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 100-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000617088"
+    },
+    {
+     "address": "De Clercqstraat 102-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000617096"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085453",
+   "addresses": [
+    "De Clercqstraat 96",
+    "De Clercqstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 96",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000617076"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

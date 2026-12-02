@@ -1,0 +1,146 @@
+{
+ "street": "Zaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012085082",
+   "addresses": [
+    "Zaanstraat 28",
+    "Zaanstraat 29",
+    "Zaanstraat 30",
+    "Zaanstraat 31",
+    "Zaanstraat 32",
+    "Zaanstraat 33",
+    "Zaanstraat 34",
+    "Zaanstraat 34A",
+    "Zaanstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000877399"
+    },
+    {
+     "address": "Zaanstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877400"
+    },
+    {
+     "address": "Zaanstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000877401"
+    },
+    {
+     "address": "Zaanstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877402"
+    },
+    {
+     "address": "Zaanstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000877403"
+    },
+    {
+     "address": "Zaanstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877404"
+    },
+    {
+     "address": "Zaanstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000986903"
+    },
+    {
+     "address": "Zaanstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986915"
+    },
+    {
+     "address": "Zaanstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003721262"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147837",
+   "addresses": [
+    "Zaanstraat 20",
+    "Zaanstraat 21",
+    "Zaanstraat 22",
+    "Zaanstraat 23",
+    "Zaanstraat 24",
+    "Zaanstraat 25",
+    "Zaanstraat 26",
+    "Zaanstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zaanstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877390"
+    },
+    {
+     "address": "Zaanstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000877391"
+    },
+    {
+     "address": "Zaanstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877392"
+    },
+    {
+     "address": "Zaanstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877393"
+    },
+    {
+     "address": "Zaanstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000877394"
+    },
+    {
+     "address": "Zaanstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000877395"
+    },
+    {
+     "address": "Zaanstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000877396"
+    },
+    {
+     "address": "Zaanstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000877397"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

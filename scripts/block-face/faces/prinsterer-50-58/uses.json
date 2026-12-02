@@ -1,0 +1,89 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069105",
+   "addresses": [
+    "Groen van Prinstererstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 58-H",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000651271"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127747",
+   "addresses": [
+    "Groen van Prinstererstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000651264"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065926",
+   "addresses": [
+    "Groen van Prinstererstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001970130"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120661",
+   "addresses": [
+    "Groen van Prinstererstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000651250"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081772",
+   "addresses": [
+    "Groen van Prinstererstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000651242"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

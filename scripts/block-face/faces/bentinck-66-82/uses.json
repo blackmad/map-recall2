@@ -1,0 +1,192 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103022",
+   "addresses": [
+    "Bentinckstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000581014"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076382",
+   "addresses": [
+    "Bentinckstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000581006"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095728",
+   "addresses": [
+    "Bentinckstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 78",
+     "use": "bijeenkomstfunctie,onderwijsfunctie",
+     "areaM2": 1382,
+     "bagId": "0363010000581001"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1749824179,
+     "lngLat": [
+      4.8712643,
+      52.3831834
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "bottle": "no",
+      "fountain": "bubbler",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 13138361144,
+     "lngLat": [
+      4.8713501,
+      52.3832176
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "30"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118574",
+   "addresses": [
+    "Bentinckstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000580994"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096277",
+   "addresses": [
+    "Bentinckstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000580982"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155083",
+   "addresses": [
+    "Bentinckstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000580974"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119327",
+   "addresses": [
+    "Bentinckstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000942875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122502",
+   "addresses": [
+    "Bentinckstraat 66",
+    "Bentinckstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001000524"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165129602,
+     "lngLat": [
+      4.8720672,
+      52.3834399
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

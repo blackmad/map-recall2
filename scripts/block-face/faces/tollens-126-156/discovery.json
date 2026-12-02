@@ -1,0 +1,230 @@
+{
+ "street": "Tollensstraat",
+ "seed": "0363100012142681",
+ "members": [
+  "0363100012150141",
+  "0363100012092539",
+  "0363100012142681"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012150141 (face continues: 148304)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012120409 26.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062449",
+   "reason": "frontage 46.1 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012062705",
+   "reason": "frontage 39.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012064324",
+   "reason": "frontage 64.7 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012069448",
+   "reason": "frontage 33.1 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012072076",
+   "reason": "frontage 58.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012073632",
+   "reason": "frontage 46.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012083407",
+   "reason": "frontage 58.7 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012084689",
+   "reason": "frontage 59.6 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012085543",
+   "reason": "frontage 84.0 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012086143",
+   "reason": "frontage 35.9 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012087175",
+   "reason": "frontage 72.9 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012087549",
+   "reason": "frontage 92.2 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012089891",
+   "reason": "frontage 55.6 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012094465",
+   "reason": "frontage 44.4 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012094491",
+   "reason": "frontage 107.1 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012094735",
+   "reason": "sightline to Tollensstraat crosses 0363100012120409"
+  },
+  {
+   "pandId": "0363100012097220",
+   "reason": "frontage 58.4 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012108706",
+   "reason": "frontage 62.0 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012112201",
+   "reason": "sightline to Tollensstraat crosses 0363100012112840"
+  },
+  {
+   "pandId": "0363100012112435",
+   "reason": "frontage 61.4 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012119054",
+   "reason": "frontage 30.6 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012121762",
+   "reason": "frontage 31.9 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012122277",
+   "reason": "sightline to Tollensstraat crosses 0363100012142681"
+  },
+  {
+   "pandId": "0363100012122931",
+   "reason": "frontage 79.9 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012128818",
+   "reason": "frontage 45.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012130663",
+   "reason": "frontage 47.4 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012132364",
+   "reason": "frontage 76.7 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012135583",
+   "reason": "frontage 30.9 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012141247",
+   "reason": "frontage 75.4 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012141675",
+   "reason": "frontage 52.1 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012146866",
+   "reason": "frontage 61.0 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012151346",
+   "reason": "sightline to Tollensstraat crosses 0363100012151264"
+  },
+  {
+   "pandId": "0363100012202474",
+   "reason": "frontage 41.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012233657",
+   "reason": "frontage 32.3 m from Tollensstraat"
+  },
+  {
+   "pandId": "0363100012068987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112840",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148345",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151264",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012202611",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012150141",
+   "alongM": -28.26,
+   "widthM": 15.33,
+   "eavesM": 10.25,
+   "roofMaxM": 11.7,
+   "storeys3dbag": 4,
+   "builtYear": 1977,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012092539",
+   "alongM": -12.86,
+   "widthM": 15.48,
+   "eavesM": 10.33,
+   "roofMaxM": 11.73,
+   "storeys3dbag": 4,
+   "builtYear": 1977,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012142681",
+   "alongM": 0,
+   "widthM": 5.35,
+   "eavesM": 5.79,
+   "roofMaxM": 8.94,
+   "storeys3dbag": 3,
+   "builtYear": 1977,
+   "uncertainty": []
+  }
+ ]
+}

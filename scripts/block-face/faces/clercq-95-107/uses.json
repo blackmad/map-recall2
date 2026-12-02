@@ -1,0 +1,188 @@
+{
+ "street": "De Clercqstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134676",
+   "addresses": [
+    "De Clercqstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 95-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000617072"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809249588,
+     "lngLat": [
+      4.867075,
+      52.3700819
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95-H",
+      "addr:postcode": "1053AH",
+      "addr:street": "De Clercqstraat",
+      "amenity": "restaurant",
+      "email": "sjors@vantspit.nl",
+      "name": "Van 't Spit",
+      "opening_hours": "Mo-Su 17:00-01:00",
+      "phone": "+31 20 358 3878",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://vantspit.nl/amsterdam-west"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012074050",
+   "addresses": [
+    "De Clercqstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 97-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000617077"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4854317984,
+     "lngLat": [
+      4.8670228,
+      52.3700531
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1053AH",
+      "addr:street": "De Clercqstraat",
+      "name": "JunJun",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-18:00",
+      "phone": "+31 20 683 7252",
+      "second_hand": "yes",
+      "shop": "second_hand",
+      "website": "https://www.junjun.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012063125",
+   "addresses": [
+    "De Clercqstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000617084"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088314",
+   "addresses": [
+    "De Clercqstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 101-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000617092"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118921",
+   "addresses": [
+    "De Clercqstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000617100"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125629",
+   "addresses": [
+    "De Clercqstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 105-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000617108"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133005",
+   "addresses": [
+    "De Clercqstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Clercqstraat 107-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000617116"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13012082001,
+     "lngLat": [
+      4.8666168,
+      52.3699733
+     ],
+     "tags": {
+      "name": "Aquarium Vintage",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

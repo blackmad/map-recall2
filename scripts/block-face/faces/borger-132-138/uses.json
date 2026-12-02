@@ -1,0 +1,139 @@
+{
+ "street": "Borgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012105909",
+   "addresses": [
+    "Borgerstraat 136A",
+    "Borgerstraat 136B",
+    "Borgerstraat 136C",
+    "Borgerstraat 136D",
+    "Borgerstraat 138A",
+    "Borgerstraat 138B",
+    "Borgerstraat 138C",
+    "Borgerstraat 138D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 136A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000591764"
+    },
+    {
+     "address": "Borgerstraat 136B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000591765"
+    },
+    {
+     "address": "Borgerstraat 136C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000591766"
+    },
+    {
+     "address": "Borgerstraat 136D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000591767"
+    },
+    {
+     "address": "Borgerstraat 138A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000591776"
+    },
+    {
+     "address": "Borgerstraat 138B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591777"
+    },
+    {
+     "address": "Borgerstraat 138C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000591778"
+    },
+    {
+     "address": "Borgerstraat 138D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000591779"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064134",
+   "addresses": [
+    "Borgerstraat 132B",
+    "Borgerstraat 132C",
+    "Borgerstraat 132D",
+    "Borgerstraat 132A",
+    "Borgerstraat 134B",
+    "Borgerstraat 134C",
+    "Borgerstraat 134D",
+    "Borgerstraat 134A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 132B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000591748"
+    },
+    {
+     "address": "Borgerstraat 132C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000591749"
+    },
+    {
+     "address": "Borgerstraat 132D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000591750"
+    },
+    {
+     "address": "Borgerstraat 134B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000591756"
+    },
+    {
+     "address": "Borgerstraat 134C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000591757"
+    },
+    {
+     "address": "Borgerstraat 134D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000591758"
+    },
+    {
+     "address": "Borgerstraat 134A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000591755"
+    },
+    {
+     "address": "Borgerstraat 132A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591747"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236915",
+   "addresses": [
+    "Spaarndammerstraat 16A",
+    "Spaarndammerstraat 16B",
+    "Spaarndammerstraat 16D",
+    "Spaarndammerstraat 16E",
+    "Spaarndammerstraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000814910"
+    },
+    {
+     "address": "Spaarndammerstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000814911"
+    },
+    {
+     "address": "Spaarndammerstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814913"
+    },
+    {
+     "address": "Spaarndammerstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814914"
+    },
+    {
+     "address": "Spaarndammerstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000814912"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233615",
+   "addresses": [
+    "Spaarndammerstraat 14A",
+    "Spaarndammerstraat 14B",
+    "Spaarndammerstraat 14C",
+    "Spaarndammerstraat 14D",
+    "Spaarndammerstraat 14E",
+    "Spaarndammerstraat 14F",
+    "Spaarndammerstraat 14G",
+    "Spaarndammerstraat 14H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814902"
+    },
+    {
+     "address": "Spaarndammerstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814903"
+    },
+    {
+     "address": "Spaarndammerstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814904"
+    },
+    {
+     "address": "Spaarndammerstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000814905"
+    },
+    {
+     "address": "Spaarndammerstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000814906"
+    },
+    {
+     "address": "Spaarndammerstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814907"
+    },
+    {
+     "address": "Spaarndammerstraat 14G",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814908"
+    },
+    {
+     "address": "Spaarndammerstraat 14H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000814909"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237387",
+   "addresses": [
+    "Spaarndammerstraat 12A",
+    "Spaarndammerstraat 12B",
+    "Spaarndammerstraat 12C",
+    "Spaarndammerstraat 12D",
+    "Spaarndammerstraat 12E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000814894"
+    },
+    {
+     "address": "Spaarndammerstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000814895"
+    },
+    {
+     "address": "Spaarndammerstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000814896"
+    },
+    {
+     "address": "Spaarndammerstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814897"
+    },
+    {
+     "address": "Spaarndammerstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814898"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236893",
+   "addresses": [
+    "Spaarndammerstraat 10A",
+    "Spaarndammerstraat 10D",
+    "Spaarndammerstraat 10E",
+    "Spaarndammerstraat 10B",
+    "Spaarndammerstraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000814888"
+    },
+    {
+     "address": "Spaarndammerstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814891"
+    },
+    {
+     "address": "Spaarndammerstraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814892"
+    },
+    {
+     "address": "Spaarndammerstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000814889"
+    },
+    {
+     "address": "Spaarndammerstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000814890"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077474",
+   "addresses": [
+    "Spaarndammerstraat 8A",
+    "Spaarndammerstraat 8B",
+    "Spaarndammerstraat 8C",
+    "Spaarndammerstraat 8D",
+    "Spaarndammerstraat 8F",
+    "Spaarndammerstraat 8G",
+    "Spaarndammerstraat 8H",
+    "Spaarndammerstraat 8E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000814879"
+    },
+    {
+     "address": "Spaarndammerstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814880"
+    },
+    {
+     "address": "Spaarndammerstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814881"
+    },
+    {
+     "address": "Spaarndammerstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000814882"
+    },
+    {
+     "address": "Spaarndammerstraat 8F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814884"
+    },
+    {
+     "address": "Spaarndammerstraat 8G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814885"
+    },
+    {
+     "address": "Spaarndammerstraat 8H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000814886"
+    },
+    {
+     "address": "Spaarndammerstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814883"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236867",
+   "addresses": [
+    "Spaarndammerstraat 4A",
+    "Spaarndammerstraat 4B",
+    "Spaarndammerstraat 4D",
+    "Spaarndammerstraat 4F",
+    "Spaarndammerstraat 4G",
+    "Spaarndammerstraat 4H",
+    "Spaarndammerstraat 4E",
+    "Spaarndammerstraat 4C",
+    "Spaarndammerstraat 6A",
+    "Spaarndammerstraat 6B",
+    "Spaarndammerstraat 6C",
+    "Spaarndammerstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000814867"
+    },
+    {
+     "address": "Spaarndammerstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000814868"
+    },
+    {
+     "address": "Spaarndammerstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000814870"
+    },
+    {
+     "address": "Spaarndammerstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000814872"
+    },
+    {
+     "address": "Spaarndammerstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000814873"
+    },
+    {
+     "address": "Spaarndammerstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000814874"
+    },
+    {
+     "address": "Spaarndammerstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000814875"
+    },
+    {
+     "address": "Spaarndammerstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814876"
+    },
+    {
+     "address": "Spaarndammerstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814877"
+    },
+    {
+     "address": "Spaarndammerstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000814878"
+    },
+    {
+     "address": "Spaarndammerstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000814871"
+    },
+    {
+     "address": "Spaarndammerstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814869"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076075",
+   "addresses": [
+    "Spaarndammerstraat 2B",
+    "Spaarndammerstraat 2C",
+    "Spaarndammerstraat 2D",
+    "Spaarndammerstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000814864"
+    },
+    {
+     "address": "Spaarndammerstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000814865"
+    },
+    {
+     "address": "Spaarndammerstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000814866"
+    },
+    {
+     "address": "Spaarndammerstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000814863"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

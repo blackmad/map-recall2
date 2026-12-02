@@ -1,0 +1,237 @@
+{
+ "street": "Adrichemstraat",
+ "seed": "0363100012075608",
+ "members": [
+  "0363100012075608",
+  "0363100012075607"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012075608 (face continues: 065969)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068517",
+   "reason": "frontage 40.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012070877",
+   "reason": "frontage 92.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012071331",
+   "reason": "frontage 49.3 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012078614",
+   "reason": "sightline to Adrichemstraat crosses 0363100012075607"
+  },
+  {
+   "pandId": "0363100012078985",
+   "reason": "frontage 56.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "no frontage on Adrichemstraat: No footprint edge faces Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012086017",
+   "reason": "frontage 62.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012088762",
+   "reason": "frontage 80.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012089494",
+   "reason": "frontage 61.6 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012091548",
+   "reason": "frontage 70.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012091647",
+   "reason": "frontage 61.4 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012095926",
+   "reason": "frontage 38.2 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012099553",
+   "reason": "frontage 69.0 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012099626",
+   "reason": "frontage 84.8 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012101532",
+   "reason": "no frontage on Adrichemstraat: No footprint edge faces Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012105832",
+   "reason": "frontage 36.8 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012105908",
+   "reason": "frontage 123.0 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012107480",
+   "reason": "frontage 54.4 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012108255",
+   "reason": "frontage 71.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012110519",
+   "reason": "frontage 75.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012111188",
+   "reason": "sightline to Adrichemstraat crosses 0363100012133863"
+  },
+  {
+   "pandId": "0363100012112936",
+   "reason": "frontage 33.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012114359",
+   "reason": "frontage 57.8 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012118474",
+   "reason": "frontage 66.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012121785",
+   "reason": "frontage 43.5 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012124746",
+   "reason": "frontage 126.7 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012128560",
+   "reason": "frontage 71.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012129553",
+   "reason": "frontage 129.3 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012130030",
+   "reason": "frontage 124.5 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012133580",
+   "reason": "frontage 47.6 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012135692",
+   "reason": "sightline to Adrichemstraat crosses 0363100012097932"
+  },
+  {
+   "pandId": "0363100012137286",
+   "reason": "frontage 39.2 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012141800",
+   "reason": "frontage 36.8 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012149945",
+   "reason": "frontage 45.3 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012153837",
+   "reason": "frontage 93.0 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012155968",
+   "reason": "frontage 86.2 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012156013",
+   "reason": "frontage 65.0 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012156014",
+   "reason": "frontage 67.5 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012156849",
+   "reason": "frontage 86.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012165868",
+   "reason": "frontage 87.4 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012166991",
+   "reason": "frontage 91.0 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012167206",
+   "reason": "frontage 75.8 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012167346",
+   "reason": "frontage 87.4 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012233560",
+   "reason": "frontage 93.9 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012236569",
+   "reason": "frontage 81.2 m from Adrichemstraat"
+  },
+  {
+   "pandId": "0363100012097932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133863",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141392",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012075608",
+   "alongM": 0,
+   "widthM": 15.7,
+   "eavesM": 8.76,
+   "roofMaxM": 8.76,
+   "storeys3dbag": 4,
+   "builtYear": 1978,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012075607",
+   "alongM": 17.69,
+   "widthM": 19.69,
+   "eavesM": 8.74,
+   "roofMaxM": 8.76,
+   "storeys3dbag": 3,
+   "builtYear": 1978,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

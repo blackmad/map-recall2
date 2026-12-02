@@ -1,0 +1,558 @@
+{
+ "street": "Schimmelstraat",
+ "seed": "0363100012160346",
+ "members": [
+  "0363100012160346",
+  "0363100012157730",
+  "0363100012153154",
+  "0363100012162287",
+  "0363100012164429",
+  "0363100012157515",
+  "0363100012167197"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012160346 (face continues: 157443)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012167197 (face continues: 089000)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061822",
+   "reason": "frontage 57.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012067946",
+   "reason": "frontage 50.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012071671",
+   "reason": "sightline to Schimmelstraat crosses 0363100012071805"
+  },
+  {
+   "pandId": "0363100012081059",
+   "reason": "no frontage on Schimmelstraat: No footprint edge faces Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012089262",
+   "reason": "frontage 81.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012097002",
+   "reason": "frontage 59.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012099446",
+   "reason": "frontage 81.7 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012100992",
+   "reason": "frontage 57.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012104730",
+   "reason": "frontage 32.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012106023",
+   "reason": "frontage 44.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012125260",
+   "reason": "frontage 32.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012140723",
+   "reason": "sightline to Schimmelstraat crosses 0363100012071805"
+  },
+  {
+   "pandId": "0363100012152126",
+   "reason": "frontage 39.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012064751",
+   "reason": "frontage 34.1 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012064752",
+   "reason": "sightline to Schimmelstraat crosses 0363100012090456"
+  },
+  {
+   "pandId": "0363100012066222",
+   "reason": "frontage 34.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012067143",
+   "reason": "frontage 84.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012072007",
+   "reason": "frontage 53.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012080571",
+   "reason": "frontage 76.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012083242",
+   "reason": "frontage 108.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012091722",
+   "reason": "frontage 30.7 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012093238",
+   "reason": "frontage 33.7 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012093786",
+   "reason": "frontage 74.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012098305",
+   "reason": "frontage 34.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012101150",
+   "reason": "frontage 97.2 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012107941",
+   "reason": "sightline to Schimmelstraat crosses 0363100012090456"
+  },
+  {
+   "pandId": "0363100012112967",
+   "reason": "frontage 74.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012118514",
+   "reason": "frontage 32.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012125392",
+   "reason": "frontage 50.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012143043",
+   "reason": "frontage 75.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012144382",
+   "reason": "frontage 102.7 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012153108",
+   "reason": "no frontage on Schimmelstraat: No footprint edge faces Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012155691",
+   "reason": "sightline to Schimmelstraat crosses 0363100012158588"
+  },
+  {
+   "pandId": "0363100012157946",
+   "reason": "frontage 40.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012158018",
+   "reason": "sightline to Schimmelstraat crosses 0363100012156356"
+  },
+  {
+   "pandId": "0363100012158588",
+   "reason": "sightline to Schimmelstraat crosses 0363100012153108"
+  },
+  {
+   "pandId": "0363100012158848",
+   "reason": "sightline to Schimmelstraat crosses 0363100012153108"
+  },
+  {
+   "pandId": "0363100012162551",
+   "reason": "frontage 35.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164888",
+   "reason": "no frontage on Schimmelstraat: No footprint edge faces Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012153331",
+   "reason": "sightline to Schimmelstraat crosses 0363100012156356"
+  },
+  {
+   "pandId": "0363100012153430",
+   "reason": "frontage 48.2 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012155507",
+   "reason": "sightline to Schimmelstraat crosses 0363100012156356"
+  },
+  {
+   "pandId": "0363100012155942",
+   "reason": "frontage 51.1 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012156584",
+   "reason": "sightline to Schimmelstraat crosses 0363100012164752"
+  },
+  {
+   "pandId": "0363100012157433",
+   "reason": "sightline to Schimmelstraat crosses 0363100012156356"
+  },
+  {
+   "pandId": "0363100012157799",
+   "reason": "frontage 44.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012157876",
+   "reason": "frontage 48.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012158350",
+   "reason": "frontage 48.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012158557",
+   "reason": "frontage 92.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012159339",
+   "reason": "frontage 48.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012159576",
+   "reason": "frontage 38.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012159962",
+   "reason": "frontage 97.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012160094",
+   "reason": "frontage 73.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012161009",
+   "reason": "sightline to Schimmelstraat crosses 0363100012157443"
+  },
+  {
+   "pandId": "0363100012161211",
+   "reason": "frontage 51.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012161752",
+   "reason": "frontage 51.2 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012162005",
+   "reason": "frontage 103.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012163272",
+   "reason": "frontage 48.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012163673",
+   "reason": "frontage 51.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012163720",
+   "reason": "frontage 86.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012163978",
+   "reason": "frontage 49.1 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164276",
+   "reason": "frontage 74.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164492",
+   "reason": "frontage 81.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012164493",
+   "reason": "frontage 74.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012166207",
+   "reason": "frontage 54.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012166505",
+   "reason": "sightline to Schimmelstraat crosses 0363100012157443"
+  },
+  {
+   "pandId": "0363100012166965",
+   "reason": "frontage 108.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012183366",
+   "reason": "frontage 109.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012185144",
+   "reason": "sightline to Schimmelstraat crosses 0363100012157443"
+  },
+  {
+   "pandId": "0363100012187272",
+   "reason": "sightline to Schimmelstraat crosses 0363100012106314"
+  },
+  {
+   "pandId": "0363100012205835",
+   "reason": "frontage 35.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012218434",
+   "reason": "sightline to Schimmelstraat crosses 0363100012092267"
+  },
+  {
+   "pandId": "0363100012187019",
+   "reason": "frontage 102.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012187969",
+   "reason": "frontage 48.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012191260",
+   "reason": "frontage 96.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012191958",
+   "reason": "frontage 100.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012197601",
+   "reason": "frontage 92.7 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012202718",
+   "reason": "frontage 92.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012204471",
+   "reason": "frontage 39.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012208580",
+   "reason": "sightline to Schimmelstraat crosses 0363100012167197"
+  },
+  {
+   "pandId": "0363100012208946",
+   "reason": "frontage 87.1 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012212769",
+   "reason": "frontage 114.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012216958",
+   "reason": "frontage 95.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012221150",
+   "reason": "frontage 92.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012222272",
+   "reason": "frontage 114.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012222290",
+   "reason": "frontage 98.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012226226",
+   "reason": "frontage 93.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012230727",
+   "reason": "frontage 103.8 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012233028",
+   "reason": "frontage 112.6 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012233538",
+   "reason": "frontage 75.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012233696",
+   "reason": "sightline to Schimmelstraat crosses 0363100012116959"
+  },
+  {
+   "pandId": "0363100012236297",
+   "reason": "frontage 90.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236307",
+   "reason": "frontage 75.4 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236554",
+   "reason": "frontage 75.3 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236761",
+   "reason": "frontage 41.9 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236819",
+   "reason": "frontage 75.5 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012236856",
+   "reason": "frontage 75.2 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012237316",
+   "reason": "frontage 31.2 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012239620",
+   "reason": "frontage 73.0 m from Schimmelstraat"
+  },
+  {
+   "pandId": "0363100012071805",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064013",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079796",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103152",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123901",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143198",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153427",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237021",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012160346",
+   "alongM": 0,
+   "widthM": 4.86,
+   "eavesM": 9.83,
+   "roofMaxM": 13.17,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157730",
+   "alongM": 4.98,
+   "widthM": 5.1,
+   "eavesM": 9.43,
+   "roofMaxM": 12.12,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153154",
+   "alongM": 10.08,
+   "widthM": 5.12,
+   "eavesM": 9.46,
+   "roofMaxM": 12.11,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162287",
+   "alongM": 15.2,
+   "widthM": 5.12,
+   "eavesM": 9.86,
+   "roofMaxM": 12.27,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164429",
+   "alongM": 20.32,
+   "widthM": 5.12,
+   "eavesM": 9.52,
+   "roofMaxM": 12.45,
+   "storeys3dbag": 4,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157515",
+   "alongM": 25.44,
+   "widthM": 5.13,
+   "eavesM": 9.23,
+   "roofMaxM": 12.66,
+   "storeys3dbag": 3,
+   "builtYear": 1992,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167197",
+   "alongM": 30.58,
+   "widthM": 5.15,
+   "eavesM": 9.59,
+   "roofMaxM": 12.6,
+   "storeys3dbag": 4,
+   "builtYear": 1992,
+   "uncertainty": []
+  }
+ ]
+}

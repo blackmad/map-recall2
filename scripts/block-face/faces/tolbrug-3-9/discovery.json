@@ -1,0 +1,393 @@
+{
+ "street": "Tolbrugstraat",
+ "seed": "0363100012083300",
+ "members": [
+  "0363100012083300",
+  "0363100012081855",
+  "0363100012148884",
+  "0363100012089262"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012083300 (face continues: 237335)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012100992 27.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061822",
+   "reason": "frontage 44.2 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012063322",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012066717"
+  },
+  {
+   "pandId": "0363100012065524",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012065838",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012066463",
+   "reason": "frontage 65.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012066717",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012237335"
+  },
+  {
+   "pandId": "0363100012068912",
+   "reason": "frontage 59.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012071671",
+   "reason": "frontage 48.9 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012071805",
+   "reason": "frontage 58.9 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012074213",
+   "reason": "frontage 54.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012078402",
+   "reason": "frontage 48.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012079579",
+   "reason": "frontage 56.4 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012081059",
+   "reason": "frontage 78.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012081422",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012083175",
+   "reason": "frontage 51.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012083456",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012085495",
+   "reason": "frontage 126.0 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012087264",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012088920",
+   "reason": "frontage 100.9 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012093535",
+   "reason": "frontage 84.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012097002",
+   "reason": "frontage 65.2 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012099446",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012100310",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012102538",
+   "reason": "frontage 58.2 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012104333",
+   "reason": "frontage 43.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012104730",
+   "reason": "frontage 74.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012105186",
+   "reason": "frontage 57.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012106314",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012107963",
+   "reason": "frontage 86.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012110524",
+   "reason": "frontage 93.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012111602",
+   "reason": "frontage 111.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012113163",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012118412",
+   "reason": "frontage 75.1 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012118633",
+   "reason": "frontage 100.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012123744",
+   "reason": "frontage 78.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012124095",
+   "reason": "frontage 83.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012126339",
+   "reason": "frontage 77.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012131224",
+   "reason": "frontage 85.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012132346",
+   "reason": "frontage 118.1 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012064013",
+   "reason": "frontage 58.9 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012065825",
+   "reason": "frontage 58.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012073298",
+   "reason": "frontage 90.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012092267",
+   "reason": "frontage 61.1 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012094018",
+   "reason": "frontage 57.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012116959",
+   "reason": "frontage 83.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012123901",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012133005",
+   "reason": "frontage 106.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012134527",
+   "reason": "frontage 104.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012138123",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012140723",
+   "reason": "frontage 54.4 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012144895",
+   "reason": "frontage 92.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012147482",
+   "reason": "frontage 138.4 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012151070",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012151960",
+   "reason": "frontage 79.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012183566",
+   "reason": "frontage 43.2 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012187272",
+   "reason": "frontage 68.0 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012189422",
+   "reason": "frontage 123.6 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012191713",
+   "reason": "frontage 47.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012197529",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012081855"
+  },
+  {
+   "pandId": "0363100012197530",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012199509",
+   "reason": "frontage 55.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012205835",
+   "reason": "frontage 37.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012217920",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012217921",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012218434",
+   "reason": "frontage 57.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012230132",
+   "reason": "frontage 81.1 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012231082",
+   "reason": "frontage 64.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012233462",
+   "reason": "frontage 33.8 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012236739",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012099446"
+  },
+  {
+   "pandId": "0363100012236755",
+   "reason": "frontage 56.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012236870",
+   "reason": "no frontage on Tolbrugstraat: No footprint edge faces Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012236924",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012099446"
+  },
+  {
+   "pandId": "0363100012236991",
+   "reason": "frontage 37.5 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012237055",
+   "reason": "frontage 46.9 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012237186",
+   "reason": "frontage 132.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012237247",
+   "reason": "sightline to Tolbrugstraat crosses 0363100012063322"
+  },
+  {
+   "pandId": "0363100012143198",
+   "reason": "frontage 55.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012165448",
+   "reason": "frontage 114.3 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012205527",
+   "reason": "frontage 96.0 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012233664",
+   "reason": "frontage 55.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012237021",
+   "reason": "frontage 62.7 m from Tolbrugstraat"
+  },
+  {
+   "pandId": "0363100012152126",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012083300",
+   "alongM": 0,
+   "widthM": 5.17,
+   "eavesM": 11.81,
+   "roofMaxM": 15.3,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081855",
+   "alongM": 5.56,
+   "widthM": 5.95,
+   "eavesM": 11.58,
+   "roofMaxM": 17.17,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148884",
+   "alongM": 11.51,
+   "widthM": 5.95,
+   "eavesM": 11.58,
+   "roofMaxM": 14.8,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012089262",
+   "alongM": 17.91,
+   "widthM": 6.85,
+   "eavesM": 11.43,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "street": "De Kempenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151311",
+   "addresses": [
+    "De Kempenaerstraat 5A",
+    "De Kempenaerstraat 5B",
+    "De Kempenaerstraat 5D",
+    "De Kempenaerstraat 7A",
+    "De Kempenaerstraat 7B",
+    "De Kempenaerstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000617619"
+    },
+    {
+     "address": "De Kempenaerstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000617620"
+    },
+    {
+     "address": "De Kempenaerstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000617621"
+    },
+    {
+     "address": "De Kempenaerstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000617626"
+    },
+    {
+     "address": "De Kempenaerstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617627"
+    },
+    {
+     "address": "De Kempenaerstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000617628"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1355688083,
+     "lngLat": [
+      4.8692202,
+      52.3819304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "way",
+     "id": 1355688083,
+     "lngLat": [
+      4.8692202,
+      52.3819304
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012134184",
+   "addresses": [
+    "De Kempenaerstraat 9B",
+    "De Kempenaerstraat 9C",
+    "De Kempenaerstraat 9D",
+    "De Kempenaerstraat 9A",
+    "De Kempenaerstraat 13B",
+    "De Kempenaerstraat 13C",
+    "De Kempenaerstraat 13D",
+    "De Kempenaerstraat 13A"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000617634"
+    },
+    {
+     "address": "De Kempenaerstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000617635"
+    },
+    {
+     "address": "De Kempenaerstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000617636"
+    },
+    {
+     "address": "De Kempenaerstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617647"
+    },
+    {
+     "address": "De Kempenaerstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617648"
+    },
+    {
+     "address": "De Kempenaerstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617649"
+    },
+    {
+     "address": "De Kempenaerstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000617646"
+    },
+    {
+     "address": "De Kempenaerstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000617633"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141468",
+   "addresses": [
+    "De Kempenaerstraat 15A",
+    "De Kempenaerstraat 15B",
+    "De Kempenaerstraat 15C",
+    "De Kempenaerstraat 17A",
+    "De Kempenaerstraat 17B",
+    "De Kempenaerstraat 17D"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000617654"
+    },
+    {
+     "address": "De Kempenaerstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617655"
+    },
+    {
+     "address": "De Kempenaerstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000617656"
+    },
+    {
+     "address": "De Kempenaerstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000617661"
+    },
+    {
+     "address": "De Kempenaerstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000617662"
+    },
+    {
+     "address": "De Kempenaerstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000617663"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1355688081,
+     "lngLat": [
+      4.8693432,
+      52.3816024
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1355688081,
+     "lngLat": [
+      4.8693432,
+      52.3816024
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "perpendicular",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090326",
+   "addresses": [
+    "De Kempenaerstraat 19B",
+    "De Kempenaerstraat 19C",
+    "De Kempenaerstraat 19D",
+    "De Kempenaerstraat 21A",
+    "De Kempenaerstraat 21B",
+    "De Kempenaerstraat 21C"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Kempenaerstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000617668"
+    },
+    {
+     "address": "De Kempenaerstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000617669"
+    },
+    {
+     "address": "De Kempenaerstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000617670"
+    },
+    {
+     "address": "De Kempenaerstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000617675"
+    },
+    {
+     "address": "De Kempenaerstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000617676"
+    },
+    {
+     "address": "De Kempenaerstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000617677"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12154987972,
+     "lngLat": [
+      4.8694031,
+      52.3814894
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

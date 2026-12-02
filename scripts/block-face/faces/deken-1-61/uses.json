@@ -1,0 +1,348 @@
+{
+ "street": "Agatha Dekenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012088920",
+   "addresses": [
+    "Agatha Dekenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000562294"
+    },
+    {
+     "address": "De Clercqstraat 109-H",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000617124"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809199712,
+     "lngLat": [
+      4.8665259,
+      52.3699361
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "109-H",
+      "addr:postcode": "1053AH",
+      "addr:street": "De Clercqstraat",
+      "hairdresser": "barber",
+      "male": "yes",
+      "name": "Matrix Salon",
+      "opening_hours": "Mo-Su 09:00-21:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 86109903",
+      "reservation": "recommended",
+      "shop": "hairdresser",
+      "source": "local_knowledge",
+      "website": "https://matrixsalon.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084210",
+   "addresses": [
+    "Agatha Dekenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000562309"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114491",
+   "addresses": [
+    "Agatha Dekenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000562313"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115414",
+   "addresses": [
+    "Agatha Dekenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000562317"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091485",
+   "addresses": [
+    "Agatha Dekenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000562322"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088137",
+   "addresses": [
+    "Agatha Dekenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000562327"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120306",
+   "addresses": [
+    "Agatha Dekenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000562332"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067946",
+   "addresses": [
+    "Agatha Dekenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000562337"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106023",
+   "addresses": [
+    "Agatha Dekenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000562342"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157946",
+   "addresses": [
+    "Agatha Dekenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000562347"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162551",
+   "addresses": [
+    "Agatha Dekenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000562352"
+    },
+    {
+     "address": "Agatha Dekenstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012128262"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125260",
+   "addresses": [
+    "Agatha Dekenstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001165523"
+    },
+    {
+     "address": "Agatha Dekenstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012103306"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155691",
+   "addresses": [
+    "Agatha Dekenstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000957209"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158588",
+   "addresses": [
+    "Agatha Dekenstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000562371"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158848",
+   "addresses": [
+    "Agatha Dekenstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 33-H",
+     "use": "kantoorfunctie",
+     "areaM2": 15,
+     "bagId": "0363010000562379"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164888",
+   "addresses": [
+    "Agatha Dekenstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000562384"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153108",
+   "addresses": [
+    "Agatha Dekenstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 37-H",
+     "use": "kantoorfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001009803"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152635",
+   "addresses": [
+    "Agatha Dekenstraat 39",
+    "Agatha Dekenstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 39-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000562397"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

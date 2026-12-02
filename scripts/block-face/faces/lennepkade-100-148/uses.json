@@ -1,0 +1,401 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012094491",
+   "addresses": [
+    "Jacob van Lennepkade 146A",
+    "Jacob van Lennepkade 146B",
+    "Jacob van Lennepkade 146C",
+    "Jacob van Lennepkade 148A",
+    "Jacob van Lennepkade 148B",
+    "Jacob van Lennepkade 148C",
+    "Jacob van Lennepkade 148D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 146A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680595"
+    },
+    {
+     "address": "Jacob van Lennepkade 146B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680596"
+    },
+    {
+     "address": "Jacob van Lennepkade 146C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680597"
+    },
+    {
+     "address": "Jacob van Lennepkade 148A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680602"
+    },
+    {
+     "address": "Jacob van Lennepkade 148B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680603"
+    },
+    {
+     "address": "Jacob van Lennepkade 148C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680604"
+    },
+    {
+     "address": "Jacob van Lennepkade 148D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680605"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087549",
+   "addresses": [
+    "Jacob van Lennepkade 138",
+    "Jacob van Lennepkade 140A",
+    "Jacob van Lennepkade 140B",
+    "Jacob van Lennepkade 142A",
+    "Jacob van Lennepkade 142B",
+    "Jacob van Lennepkade 144A",
+    "Jacob van Lennepkade 144B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 138",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680572"
+    },
+    {
+     "address": "Jacob van Lennepkade 140A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680577"
+    },
+    {
+     "address": "Jacob van Lennepkade 140B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680578"
+    },
+    {
+     "address": "Jacob van Lennepkade 142A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680583"
+    },
+    {
+     "address": "Jacob van Lennepkade 142B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680584"
+    },
+    {
+     "address": "Jacob van Lennepkade 144A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680589"
+    },
+    {
+     "address": "Jacob van Lennepkade 144B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680590"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132364",
+   "addresses": [
+    "Jacob van Lennepkade 130",
+    "Jacob van Lennepkade 132A",
+    "Jacob van Lennepkade 132B",
+    "Jacob van Lennepkade 134A",
+    "Jacob van Lennepkade 134B",
+    "Jacob van Lennepkade 136A",
+    "Jacob van Lennepkade 136B",
+    "Jacob van Lennepkade 136C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 130",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680552"
+    },
+    {
+     "address": "Jacob van Lennepkade 132A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680553"
+    },
+    {
+     "address": "Jacob van Lennepkade 132B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680554"
+    },
+    {
+     "address": "Jacob van Lennepkade 134A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680559"
+    },
+    {
+     "address": "Jacob van Lennepkade 134B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680560"
+    },
+    {
+     "address": "Jacob van Lennepkade 136A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680565"
+    },
+    {
+     "address": "Jacob van Lennepkade 136B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000680566"
+    },
+    {
+     "address": "Jacob van Lennepkade 136C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000680567"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146866",
+   "addresses": [
+    "Jacob van Lennepkade 122",
+    "Jacob van Lennepkade 124A",
+    "Jacob van Lennepkade 124B",
+    "Jacob van Lennepkade 126A",
+    "Jacob van Lennepkade 126B",
+    "Jacob van Lennepkade 128A",
+    "Jacob van Lennepkade 128B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 122",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680528"
+    },
+    {
+     "address": "Jacob van Lennepkade 124A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680536"
+    },
+    {
+     "address": "Jacob van Lennepkade 124B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680537"
+    },
+    {
+     "address": "Jacob van Lennepkade 126A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680543"
+    },
+    {
+     "address": "Jacob van Lennepkade 126B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680544"
+    },
+    {
+     "address": "Jacob van Lennepkade 128A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680550"
+    },
+    {
+     "address": "Jacob van Lennepkade 128B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000680551"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073632",
+   "addresses": [
+    "Jacob van Lennepkade 114",
+    "Jacob van Lennepkade 116A",
+    "Jacob van Lennepkade 116B",
+    "Jacob van Lennepkade 118A",
+    "Jacob van Lennepkade 118B",
+    "Jacob van Lennepkade 120A",
+    "Jacob van Lennepkade 120B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 114",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680506"
+    },
+    {
+     "address": "Jacob van Lennepkade 116A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680511"
+    },
+    {
+     "address": "Jacob van Lennepkade 116B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680512"
+    },
+    {
+     "address": "Jacob van Lennepkade 118A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680515"
+    },
+    {
+     "address": "Jacob van Lennepkade 118B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680516"
+    },
+    {
+     "address": "Jacob van Lennepkade 120A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680521"
+    },
+    {
+     "address": "Jacob van Lennepkade 120B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680522"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135583",
+   "addresses": [
+    "Jacob van Lennepkade 106",
+    "Jacob van Lennepkade 108A",
+    "Jacob van Lennepkade 108B",
+    "Jacob van Lennepkade 110A",
+    "Jacob van Lennepkade 110B",
+    "Jacob van Lennepkade 112A",
+    "Jacob van Lennepkade 112B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 106",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680474"
+    },
+    {
+     "address": "Jacob van Lennepkade 108A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000680482"
+    },
+    {
+     "address": "Jacob van Lennepkade 108B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680483"
+    },
+    {
+     "address": "Jacob van Lennepkade 110A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680491"
+    },
+    {
+     "address": "Jacob van Lennepkade 110B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680492"
+    },
+    {
+     "address": "Jacob van Lennepkade 112A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000680500"
+    },
+    {
+     "address": "Jacob van Lennepkade 112B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680501"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148304",
+   "addresses": [
+    "Jacob van Lennepkade 100",
+    "Jacob van Lennepkade 102",
+    "Jacob van Lennepkade 104A",
+    "Jacob van Lennepkade 104B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 100",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000680462"
+    },
+    {
+     "address": "Jacob van Lennepkade 102",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000680463"
+    },
+    {
+     "address": "Jacob van Lennepkade 104A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000680464"
+    },
+    {
+     "address": "Jacob van Lennepkade 104B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000680465"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

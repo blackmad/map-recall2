@@ -1,0 +1,136 @@
+{
+ "street": "Van Beuningenplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233673",
+   "addresses": [
+    "Van Beuningenplein 1",
+    "Van Beuningenplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 1-H",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000835026"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12096704593,
+     "lngLat": [
+      4.871273,
+      52.3815214
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "node",
+     "id": 12096712542,
+     "lngLat": [
+      4.8712409,
+      52.3815187
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236820",
+   "addresses": [
+    "Van Beuningenplein 5",
+    "Van Beuningenplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000992662"
+    },
+    {
+     "address": "Van Beuningenplein 7-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000992663"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12194224342,
+     "lngLat": [
+      4.8713029,
+      52.3813142
+     ],
+     "tags": {
+      "craft": "handicraft",
+      "name": "Atelier Braaksma"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233432",
+   "addresses": [
+    "Van Beuningenplein 9",
+    "Van Beuningenplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Beuningenplein 9-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000992671"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233593",
+   "addresses": [
+    "Van Beuningenplein 13",
+    "Van Beuningenplein 15"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12194234940,
+     "lngLat": [
+      4.8714082,
+      52.3810421
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "street": "Rochussenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012087550",
+   "addresses": [
+    "Rochussenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000794481"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134211",
+   "addresses": [
+    "Rochussenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000794474"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136908",
+   "addresses": [
+    "Rochussenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000794466"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233644",
+   "addresses": [
+    "Rochussenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000794458"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117837",
+   "addresses": [
+    "Rochussenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000794450"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070150",
+   "addresses": [
+    "Rochussenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rochussenstraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000794442"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

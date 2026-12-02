@@ -1,0 +1,340 @@
+{
+ "street": "Haarlemmerweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163916",
+   "addresses": [
+    "Haarlemmerweg 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 177-H",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000657562"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808993721,
+     "lngLat": [
+      4.8713455,
+      52.3852941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "177-H",
+      "addr:postcode": "1051LB",
+      "addr:street": "Haarlemmerweg",
+      "name": "Nieuwe Communistische Partij van Nederland",
+      "office": "political_party",
+      "phone": "+31 20 682 5019",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://ncpn.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153258",
+   "addresses": [
+    "Haarlemmerweg 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 179-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657566"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157836",
+   "addresses": [
+    "Haarlemmerweg 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 181-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000657570"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161663",
+   "addresses": [
+    "Haarlemmerweg 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 183-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657573"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163376",
+   "addresses": [
+    "Haarlemmerweg 185"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 185-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000657577"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158739",
+   "addresses": [
+    "Haarlemmerweg 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 187-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000657581"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161677",
+   "addresses": [
+    "Haarlemmerweg 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 189-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000657586"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163500",
+   "addresses": [
+    "Haarlemmerweg 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 191-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000657590"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166292",
+   "addresses": [
+    "Haarlemmerweg 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 193-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000657594"
+    },
+    {
+     "address": "Haarlemmerweg 193-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012590510"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160507",
+   "addresses": [
+    "Haarlemmerweg 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 195-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000657598"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159206",
+   "addresses": [
+    "Haarlemmerweg 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 197-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000657602"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153058",
+   "addresses": [
+    "Haarlemmerweg 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 199-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657606"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166968",
+   "addresses": [
+    "Haarlemmerweg 199A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 199A-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000657610"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160400",
+   "addresses": [
+    "Haarlemmerweg 201",
+    "Haarlemmerweg 201A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 201-H",
+     "use": "winkelfunctie",
+     "areaM2": 467,
+     "bagId": "0363010000657614"
+    },
+    {
+     "address": "Haarlemmerweg 201A-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005558"
+    },
+    {
+     "address": "Haarlemmerweg 201-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 478,
+     "bagId": "0363010012064861"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164086",
+   "addresses": [
+    "Haarlemmerweg 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 203-H",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000657621"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154282",
+   "addresses": [
+    "Haarlemmerweg 205"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 205-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657625"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166609",
+   "addresses": [
+    "Haarlemmerweg 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 207-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657629"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157137",
+   "addresses": [
+    "Haarlemmerweg 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Haarlemmerweg 209-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000657633"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "street": "Westzaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012129747",
+   "addresses": [
+    "Westzaanstraat 35",
+    "Westzaanstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000867072"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067007",
+   "addresses": [
+    "Westzaanstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000867076"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138312",
+   "addresses": [
+    "Westzaanstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000867080"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065163",
+   "addresses": [
+    "Westzaanstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867084"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113465",
+   "addresses": [
+    "Westzaanstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867088"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121563",
+   "addresses": [
+    "Westzaanstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867093"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081711",
+   "addresses": [
+    "Westzaanstraat 49",
+    "Westzaanstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000867100"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

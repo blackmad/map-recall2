@@ -1,0 +1,277 @@
+{
+ "street": "Bentinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012081773",
+   "addresses": [
+    "Bentinckstraat 77",
+    "Bentinckstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001000523"
+    },
+    {
+     "address": "Groen van Prinstererstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001022980"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4692244703,
+     "lngLat": [
+      4.8721203,
+      52.3832254
+     ],
+     "tags": {
+      "name": "Mama Maria",
+      "opening_hours": "Tu-Sa 12:00-17:00",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148873",
+   "addresses": [
+    "Bentinckstraat 81"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116487",
+   "addresses": [
+    "Bentinckstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000581018"
+    },
+    {
+     "address": "Bentinckstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012063110"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113682",
+   "addresses": [
+    "Bentinckstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000581021"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081233",
+   "addresses": [
+    "Bentinckstraat 87B",
+    "Bentinckstraat 87A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001045791"
+    },
+    {
+     "address": "Bentinckstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001045792"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079810",
+   "addresses": [
+    "Bentinckstraat 89",
+    "Bentinckstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001022768"
+    },
+    {
+     "address": "Bentinckstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001022769"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129279",
+   "addresses": [
+    "Bentinckstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001019566"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130009",
+   "addresses": [
+    "Bentinckstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 95-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000581042"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090812",
+   "addresses": [
+    "Bentinckstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001024425"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096380",
+   "addresses": [
+    "Bentinckstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000581050"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122941",
+   "addresses": [
+    "Bentinckstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000995763"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233421",
+   "addresses": [
+    "Bentinckstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001003413"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121316",
+   "addresses": [
+    "Bentinckstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000581062"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136739",
+   "addresses": [
+    "Bentinckstraat 107",
+    "Bentinckstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bentinckstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000581066"
+    },
+    {
+     "address": "Van Hallstraat 53",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000839295"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

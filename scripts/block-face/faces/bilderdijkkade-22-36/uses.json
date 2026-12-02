@@ -1,0 +1,233 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157201",
+   "addresses": [
+    "Bilderdijkkade 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 36-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000585414"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156610",
+   "addresses": [
+    "Bilderdijkkade 34A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 34A-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000585406"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164565",
+   "addresses": [
+    "Bilderdijkkade 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 34-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000585402"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072539",
+   "addresses": [
+    "Bilderdijkkade 32A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 32A-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000585398"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098774",
+   "addresses": [
+    "Bilderdijkkade 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 32-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000585394"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098775",
+   "addresses": [
+    "Bilderdijkkade 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 30A-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585389"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130469",
+   "addresses": [
+    "Bilderdijkkade 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 30-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585385"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130468",
+   "addresses": [
+    "Bilderdijkkade 28A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 28A-H",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000585377"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142088",
+   "addresses": [
+    "Bilderdijkkade 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 28-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000585373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142087",
+   "addresses": [
+    "Bilderdijkkade 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 26A-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585362"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123006",
+   "addresses": [
+    "Bilderdijkkade 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 26-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585357"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123007",
+   "addresses": [
+    "Bilderdijkkade 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 24A-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585350"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077880",
+   "addresses": [
+    "Bilderdijkkade 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 24-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585346"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093946",
+   "addresses": [
+    "Bilderdijkkade 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 22-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000585334"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

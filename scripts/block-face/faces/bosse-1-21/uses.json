@@ -1,0 +1,224 @@
+{
+ "street": "Van Bossestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137166",
+   "addresses": [
+    "Van Bossestraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 1-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000836451"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13999878934,
+     "lngLat": [
+      4.8684299,
+      52.382027
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity:motorcar": "2",
+      "operator": "Equans"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 13999899384,
+     "lngLat": [
+      4.8685103,
+      52.3820527
+     ],
+     "tags": {
+      "name": "Diana Shavga",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012126521",
+   "addresses": [
+    "Van Bossestraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000836459"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108417",
+   "addresses": [
+    "Van Bossestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000836467"
+    },
+    {
+     "address": "Van Bossestraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012075026"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077868",
+   "addresses": [
+    "Van Bossestraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836475"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062475",
+   "addresses": [
+    "Van Bossestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836483"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094684",
+   "addresses": [
+    "Van Bossestraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000836491"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107392",
+   "addresses": [
+    "Van Bossestraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836499"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128954",
+   "addresses": [
+    "Van Bossestraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836507"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081934",
+   "addresses": [
+    "Van Bossestraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836515"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145610",
+   "addresses": [
+    "Van Bossestraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000836523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065450",
+   "addresses": [
+    "Van Bossestraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Bossestraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000836531"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

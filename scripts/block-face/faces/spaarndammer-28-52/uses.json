@@ -1,0 +1,333 @@
+{
+ "street": "Spaarndammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107171",
+   "addresses": [
+    "Spaarndammerstraat 50",
+    "Spaarndammerstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000815098"
+    },
+    {
+     "address": "Spaarndammerstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000815104"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136611",
+   "addresses": [
+    "Spaarndammerstraat 46",
+    "Spaarndammerstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 46",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000815079"
+    },
+    {
+     "address": "Spaarndammerstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000815088"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134155",
+   "addresses": [
+    "Spaarndammerstraat 42",
+    "Spaarndammerstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 42",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000815059"
+    },
+    {
+     "address": "Spaarndammerstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000815066"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10983850965,
+     "lngLat": [
+      4.8811195,
+      52.3874646
+     ],
+     "tags": {
+      "amenity": "public_bookcase"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    },
+    {
+     "type": "node",
+     "id": 11733768982,
+     "lngLat": [
+      4.8811693,
+      52.387471
+     ],
+     "tags": {
+      "name": "B&HG",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233661",
+   "addresses": [
+    "Spaarndammerstraat 38",
+    "Spaarndammerstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 38",
+     "use": "sportfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000815042"
+    },
+    {
+     "address": "Spaarndammerstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000815048"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233439",
+   "addresses": [
+    "Spaarndammerstraat 34",
+    "Spaarndammerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000815022"
+    },
+    {
+     "address": "Spaarndammerstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000815030"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733742402,
+     "lngLat": [
+      4.8812813,
+      52.3873242
+     ],
+     "tags": {
+      "name": "Vintage 2.0",
+      "second_hand": "only",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148539",
+   "addresses": [
+    "Spaarndammerstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000815005"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733733242,
+     "lngLat": [
+      4.8813107,
+      52.3872739
+     ],
+     "tags": {
+      "name": "Borgman & Augustinus",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087659",
+   "addresses": [
+    "Spaarndammerstraat 30A",
+    "Spaarndammerstraat 30E",
+    "Spaarndammerstraat 30B",
+    "Spaarndammerstraat 30F",
+    "Spaarndammerstraat 30C",
+    "Spaarndammerstraat 30G",
+    "Spaarndammerstraat 30D",
+    "Spaarndammerstraat 30H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814962"
+    },
+    {
+     "address": "Spaarndammerstraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814963"
+    },
+    {
+     "address": "Spaarndammerstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814964"
+    },
+    {
+     "address": "Spaarndammerstraat 30F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000814965"
+    },
+    {
+     "address": "Spaarndammerstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000814966"
+    },
+    {
+     "address": "Spaarndammerstraat 30G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814967"
+    },
+    {
+     "address": "Spaarndammerstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814968"
+    },
+    {
+     "address": "Spaarndammerstraat 30H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814969"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145022",
+   "addresses": [
+    "Spaarndammerstraat 28E",
+    "Spaarndammerstraat 28B",
+    "Spaarndammerstraat 28F",
+    "Spaarndammerstraat 28C",
+    "Spaarndammerstraat 28G",
+    "Spaarndammerstraat 28D",
+    "Spaarndammerstraat 28H",
+    "Spaarndammerstraat 28A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarndammerstraat 28E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814933"
+    },
+    {
+     "address": "Spaarndammerstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814934"
+    },
+    {
+     "address": "Spaarndammerstraat 28F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000814935"
+    },
+    {
+     "address": "Spaarndammerstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814936"
+    },
+    {
+     "address": "Spaarndammerstraat 28G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814937"
+    },
+    {
+     "address": "Spaarndammerstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000814938"
+    },
+    {
+     "address": "Spaarndammerstraat 28H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000814961"
+    },
+    {
+     "address": "Spaarndammerstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000814932"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "street": "Adrichemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012075608",
+   "addresses": [
+    "Adrichemstraat 1",
+    "Adrichemstraat 3",
+    "Adrichemstraat 5",
+    "Adrichemstraat 7",
+    "Adrichemstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adrichemstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000902715"
+    },
+    {
+     "address": "Adrichemstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000902717"
+    },
+    {
+     "address": "Adrichemstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000902709"
+    },
+    {
+     "address": "Adrichemstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000902711"
+    },
+    {
+     "address": "Adrichemstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000902713"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075607",
+   "addresses": [
+    "Adrichemstraat 11",
+    "Adrichemstraat 13",
+    "Adrichemstraat 15",
+    "Adrichemstraat 17",
+    "Adrichemstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Adrichemstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000902721"
+    },
+    {
+     "address": "Adrichemstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000902723"
+    },
+    {
+     "address": "Adrichemstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000902725"
+    },
+    {
+     "address": "Adrichemstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000902727"
+    },
+    {
+     "address": "Adrichemstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000902719"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

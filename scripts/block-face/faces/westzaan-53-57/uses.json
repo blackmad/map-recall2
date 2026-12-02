@@ -1,0 +1,57 @@
+{
+ "street": "Westzaanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114094",
+   "addresses": [
+    "Westzaanstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867101"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140416",
+   "addresses": [
+    "Westzaanstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867105"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061538",
+   "addresses": [
+    "Westzaanstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westzaanstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000867109"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

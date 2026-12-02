@@ -1,0 +1,299 @@
+{
+ "street": "Houtrijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134911",
+   "addresses": [
+    "Houtrijkstraat 223",
+    "Houtrijkstraat 225",
+    "Houtrijkstraat 227",
+    "Houtrijkstraat 229",
+    "Houtrijkstraat 231",
+    "Houtrijkstraat 233",
+    "Houtrijkstraat 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtrijkstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000673938"
+    },
+    {
+     "address": "Houtrijkstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000673940"
+    },
+    {
+     "address": "Houtrijkstraat 235",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000673950"
+    },
+    {
+     "address": "Houtrijkstraat 231",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673946"
+    },
+    {
+     "address": "Houtrijkstraat 233",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673948"
+    },
+    {
+     "address": "Houtrijkstraat 229",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000673944"
+    },
+    {
+     "address": "Houtrijkstraat 227",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000673942"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072779",
+   "addresses": [
+    "Houtrijkstraat 237",
+    "Houtrijkstraat 239",
+    "Houtrijkstraat 241",
+    "Houtrijkstraat 243",
+    "Houtrijkstraat 245",
+    "Houtrijkstraat 247",
+    "Houtrijkstraat 249"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtrijkstraat 237",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000673952"
+    },
+    {
+     "address": "Houtrijkstraat 239",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000673954"
+    },
+    {
+     "address": "Houtrijkstraat 243",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000673958"
+    },
+    {
+     "address": "Houtrijkstraat 249",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000673964"
+    },
+    {
+     "address": "Houtrijkstraat 241",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000673956"
+    },
+    {
+     "address": "Houtrijkstraat 245",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000673960"
+    },
+    {
+     "address": "Houtrijkstraat 247",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000673962"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095309",
+   "addresses": [
+    "Houtrijkstraat 251",
+    "Houtrijkstraat 253",
+    "Houtrijkstraat 255",
+    "Houtrijkstraat 257",
+    "Houtrijkstraat 259",
+    "Houtrijkstraat 261",
+    "Houtrijkstraat 263"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtrijkstraat 255",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000673970"
+    },
+    {
+     "address": "Houtrijkstraat 251",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000673966"
+    },
+    {
+     "address": "Houtrijkstraat 253",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000673968"
+    },
+    {
+     "address": "Houtrijkstraat 257",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673972"
+    },
+    {
+     "address": "Houtrijkstraat 259",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673974"
+    },
+    {
+     "address": "Houtrijkstraat 261",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673976"
+    },
+    {
+     "address": "Houtrijkstraat 263",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673978"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095279",
+   "addresses": [
+    "Houtrijkstraat 265",
+    "Houtrijkstraat 267",
+    "Houtrijkstraat 269",
+    "Houtrijkstraat 271",
+    "Houtrijkstraat 273",
+    "Houtrijkstraat 275",
+    "Houtrijkstraat 277"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtrijkstraat 265",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000673980"
+    },
+    {
+     "address": "Houtrijkstraat 267",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000673982"
+    },
+    {
+     "address": "Houtrijkstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000673988"
+    },
+    {
+     "address": "Houtrijkstraat 269",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000673984"
+    },
+    {
+     "address": "Houtrijkstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000673986"
+    },
+    {
+     "address": "Houtrijkstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673992"
+    },
+    {
+     "address": "Houtrijkstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000673990"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094301",
+   "addresses": [
+    "Houtrijkstraat 279",
+    "Houtrijkstraat 281",
+    "Houtrijkstraat 283",
+    "Houtrijkstraat 285",
+    "Houtrijkstraat 287",
+    "Houtrijkstraat 289",
+    "Houtrijkstraat 291"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtrijkstraat 279",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000673994"
+    },
+    {
+     "address": "Houtrijkstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000673996"
+    },
+    {
+     "address": "Houtrijkstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000673998"
+    },
+    {
+     "address": "Houtrijkstraat 285",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000674000"
+    },
+    {
+     "address": "Houtrijkstraat 287",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000674002"
+    },
+    {
+     "address": "Houtrijkstraat 289",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000674004"
+    },
+    {
+     "address": "Houtrijkstraat 291",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000674006"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

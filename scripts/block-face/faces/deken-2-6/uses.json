@@ -1,0 +1,57 @@
+{
+ "street": "Agatha Dekenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066463",
+   "addresses": [
+    "Agatha Dekenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 6-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001009800"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118412",
+   "addresses": [
+    "Agatha Dekenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 4-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000562302"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126339",
+   "addresses": [
+    "Agatha Dekenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Agatha Dekenstraat 2-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000562298"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

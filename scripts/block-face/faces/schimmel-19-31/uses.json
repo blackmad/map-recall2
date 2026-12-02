@@ -1,0 +1,121 @@
+{
+ "street": "Schimmelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160346",
+   "addresses": [
+    "Schimmelstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000806619"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157730",
+   "addresses": [
+    "Schimmelstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000806639"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153154",
+   "addresses": [
+    "Schimmelstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000806646"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162287",
+   "addresses": [
+    "Schimmelstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000806653"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164429",
+   "addresses": [
+    "Schimmelstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000806660"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157515",
+   "addresses": [
+    "Schimmelstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000806666"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167197",
+   "addresses": [
+    "Schimmelstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schimmelstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000806673"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,668 @@
+{
+ "street": "Bilderdijkkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097220",
+   "addresses": [
+    "Bilderdijkkade 674",
+    "Bilderdijkkade 676",
+    "Bilderdijkkade 678",
+    "Bilderdijkkade 680",
+    "Bilderdijkkade 682",
+    "Bilderdijkkade 684",
+    "Bilderdijkkade 686",
+    "Bilderdijkkade 688",
+    "Bilderdijkkade 690",
+    "Bilderdijkkade 692",
+    "Bilderdijkkade 694",
+    "Bilderdijkkade 696"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 674",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000585767"
+    },
+    {
+     "address": "Bilderdijkkade 676",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000585768"
+    },
+    {
+     "address": "Bilderdijkkade 678",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000585769"
+    },
+    {
+     "address": "Bilderdijkkade 680",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000585770"
+    },
+    {
+     "address": "Bilderdijkkade 682",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000585771"
+    },
+    {
+     "address": "Bilderdijkkade 684",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000585772"
+    },
+    {
+     "address": "Bilderdijkkade 686",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000585773"
+    },
+    {
+     "address": "Bilderdijkkade 688",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000585774"
+    },
+    {
+     "address": "Bilderdijkkade 690",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000585775"
+    },
+    {
+     "address": "Bilderdijkkade 692",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000585776"
+    },
+    {
+     "address": "Bilderdijkkade 694",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000585777"
+    },
+    {
+     "address": "Bilderdijkkade 696",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000585778"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108706",
+   "addresses": [
+    "Bilderdijkkade 654",
+    "Bilderdijkkade 656",
+    "Bilderdijkkade 658",
+    "Bilderdijkkade 660",
+    "Bilderdijkkade 662",
+    "Bilderdijkkade 664",
+    "Bilderdijkkade 666",
+    "Bilderdijkkade 668",
+    "Bilderdijkkade 670",
+    "Bilderdijkkade 672"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 654",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000585757"
+    },
+    {
+     "address": "Bilderdijkkade 656",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000585758"
+    },
+    {
+     "address": "Bilderdijkkade 658",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000585759"
+    },
+    {
+     "address": "Bilderdijkkade 660",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000585760"
+    },
+    {
+     "address": "Bilderdijkkade 662",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000585761"
+    },
+    {
+     "address": "Bilderdijkkade 664",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000585762"
+    },
+    {
+     "address": "Bilderdijkkade 666",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000585763"
+    },
+    {
+     "address": "Bilderdijkkade 668",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000585764"
+    },
+    {
+     "address": "Bilderdijkkade 670",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000585765"
+    },
+    {
+     "address": "Bilderdijkkade 672",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000585766"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084689",
+   "addresses": [
+    "Bilderdijkkade 628A",
+    "Bilderdijkkade 628B",
+    "Bilderdijkkade 628C",
+    "Bilderdijkkade 628D",
+    "Bilderdijkkade 628",
+    "Bilderdijkkade 630A",
+    "Bilderdijkkade 630B",
+    "Bilderdijkkade 630C",
+    "Bilderdijkkade 630D",
+    "Bilderdijkkade 630E",
+    "Bilderdijkkade 630",
+    "Bilderdijkkade 632A",
+    "Bilderdijkkade 632B",
+    "Bilderdijkkade 632C",
+    "Bilderdijkkade 632D",
+    "Bilderdijkkade 632E",
+    "Bilderdijkkade 632",
+    "Bilderdijkkade 634A",
+    "Bilderdijkkade 634B",
+    "Bilderdijkkade 634C",
+    "Bilderdijkkade 634D",
+    "Bilderdijkkade 634E",
+    "Bilderdijkkade 634",
+    "Bilderdijkkade 636A",
+    "Bilderdijkkade 636B",
+    "Bilderdijkkade 636C",
+    "Bilderdijkkade 636D",
+    "Bilderdijkkade 636E",
+    "Bilderdijkkade 636",
+    "Bilderdijkkade 638A",
+    "Bilderdijkkade 638B",
+    "Bilderdijkkade 638C",
+    "Bilderdijkkade 638D",
+    "Bilderdijkkade 638E",
+    "Bilderdijkkade 638",
+    "Bilderdijkkade 640A",
+    "Bilderdijkkade 640B",
+    "Bilderdijkkade 640C",
+    "Bilderdijkkade 640D",
+    "Bilderdijkkade 640E",
+    "Bilderdijkkade 640"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 628A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952379"
+    },
+    {
+     "address": "Bilderdijkkade 634A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952381"
+    },
+    {
+     "address": "Bilderdijkkade 640A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952382"
+    },
+    {
+     "address": "Bilderdijkkade 630A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952383"
+    },
+    {
+     "address": "Bilderdijkkade 636A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952384"
+    },
+    {
+     "address": "Bilderdijkkade 632A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952385"
+    },
+    {
+     "address": "Bilderdijkkade 638A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952386"
+    },
+    {
+     "address": "Bilderdijkkade 628B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987181"
+    },
+    {
+     "address": "Bilderdijkkade 628C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987182"
+    },
+    {
+     "address": "Bilderdijkkade 628D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987183"
+    },
+    {
+     "address": "Bilderdijkkade 630B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987184"
+    },
+    {
+     "address": "Bilderdijkkade 630C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987185"
+    },
+    {
+     "address": "Bilderdijkkade 630D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987186"
+    },
+    {
+     "address": "Bilderdijkkade 630E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987187"
+    },
+    {
+     "address": "Bilderdijkkade 632B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987188"
+    },
+    {
+     "address": "Bilderdijkkade 632C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987189"
+    },
+    {
+     "address": "Bilderdijkkade 632D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987190"
+    },
+    {
+     "address": "Bilderdijkkade 632E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987191"
+    },
+    {
+     "address": "Bilderdijkkade 634B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987192"
+    },
+    {
+     "address": "Bilderdijkkade 634C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987193"
+    },
+    {
+     "address": "Bilderdijkkade 634D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987194"
+    },
+    {
+     "address": "Bilderdijkkade 634E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987195"
+    },
+    {
+     "address": "Bilderdijkkade 636B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987196"
+    },
+    {
+     "address": "Bilderdijkkade 636C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987197"
+    },
+    {
+     "address": "Bilderdijkkade 636D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987198"
+    },
+    {
+     "address": "Bilderdijkkade 636E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987199"
+    },
+    {
+     "address": "Bilderdijkkade 638B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987200"
+    },
+    {
+     "address": "Bilderdijkkade 638C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987201"
+    },
+    {
+     "address": "Bilderdijkkade 638D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987202"
+    },
+    {
+     "address": "Bilderdijkkade 638E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987203"
+    },
+    {
+     "address": "Bilderdijkkade 640B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987204"
+    },
+    {
+     "address": "Bilderdijkkade 640C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987205"
+    },
+    {
+     "address": "Bilderdijkkade 640D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987206"
+    },
+    {
+     "address": "Bilderdijkkade 640E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000987207"
+    },
+    {
+     "address": "Bilderdijkkade 628",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012114238"
+    },
+    {
+     "address": "Bilderdijkkade 630",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012114239"
+    },
+    {
+     "address": "Bilderdijkkade 632",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012114240"
+    },
+    {
+     "address": "Bilderdijkkade 634",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012114241"
+    },
+    {
+     "address": "Bilderdijkkade 636",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012114242"
+    },
+    {
+     "address": "Bilderdijkkade 638",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010012114243"
+    },
+    {
+     "address": "Bilderdijkkade 640",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012114244"
+    }
+   ],
+   "units": 41,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138597",
+   "addresses": [
+    "Bilderdijkkade 576",
+    "Bilderdijkkade 578",
+    "Bilderdijkkade 580",
+    "Bilderdijkkade 582",
+    "Bilderdijkkade 584",
+    "Bilderdijkkade 586",
+    "Bilderdijkkade 588",
+    "Bilderdijkkade 590",
+    "Bilderdijkkade 592",
+    "Bilderdijkkade 594",
+    "Bilderdijkkade 596",
+    "Bilderdijkkade 598",
+    "Bilderdijkkade 600",
+    "Bilderdijkkade 602",
+    "Bilderdijkkade 604",
+    "Bilderdijkkade 606",
+    "Bilderdijkkade 608",
+    "Bilderdijkkade 610",
+    "Bilderdijkkade 612",
+    "Bilderdijkkade 614",
+    "Bilderdijkkade 616",
+    "Bilderdijkkade 618",
+    "Bilderdijkkade 620",
+    "Bilderdijkkade 622",
+    "Bilderdijkkade 624",
+    "Bilderdijkkade 626"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bilderdijkkade 576",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952349"
+    },
+    {
+     "address": "Bilderdijkkade 578",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952350"
+    },
+    {
+     "address": "Bilderdijkkade 596",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000952352"
+    },
+    {
+     "address": "Bilderdijkkade 598",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952353"
+    },
+    {
+     "address": "Bilderdijkkade 602",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952355"
+    },
+    {
+     "address": "Bilderdijkkade 624",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952359"
+    },
+    {
+     "address": "Bilderdijkkade 580",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000952363"
+    },
+    {
+     "address": "Bilderdijkkade 582",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952364"
+    },
+    {
+     "address": "Bilderdijkkade 586",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952366"
+    },
+    {
+     "address": "Bilderdijkkade 588",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000952367"
+    },
+    {
+     "address": "Bilderdijkkade 590",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952368"
+    },
+    {
+     "address": "Bilderdijkkade 594",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952370"
+    },
+    {
+     "address": "Bilderdijkkade 604",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000952371"
+    },
+    {
+     "address": "Bilderdijkkade 606",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952372"
+    },
+    {
+     "address": "Bilderdijkkade 610",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952374"
+    },
+    {
+     "address": "Bilderdijkkade 612",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000952375"
+    },
+    {
+     "address": "Bilderdijkkade 614",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952376"
+    },
+    {
+     "address": "Bilderdijkkade 618",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000952378"
+    },
+    {
+     "address": "Bilderdijkkade 584",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952365"
+    },
+    {
+     "address": "Bilderdijkkade 608",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952373"
+    },
+    {
+     "address": "Bilderdijkkade 592",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952369"
+    },
+    {
+     "address": "Bilderdijkkade 626",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952360"
+    },
+    {
+     "address": "Bilderdijkkade 600",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952354"
+    },
+    {
+     "address": "Bilderdijkkade 622",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952357"
+    },
+    {
+     "address": "Bilderdijkkade 616",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000952377"
+    },
+    {
+     "address": "Bilderdijkkade 620",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000952356"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  }
+ ]
+}

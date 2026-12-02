@@ -1,0 +1,41 @@
+{
+ "street": "Tweede Keucheniusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233510",
+   "addresses": [
+    "Tweede Keucheniusstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Keucheniusstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000552189"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063342",
+   "addresses": [
+    "Tweede Keucheniusstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Keucheniusstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001036280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

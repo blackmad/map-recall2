@@ -1,0 +1,351 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164746",
+   "addresses": [
+    "Van der Hoopstraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 134-H",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000837945"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11767423361,
+     "lngLat": [
+      4.8702538,
+      52.3841424
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:street": "Van Hallstraat",
+      "amenity": "pub",
+      "name": "Cafe Brel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157249",
+   "addresses": [
+    "Van der Hoopstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000837941"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158429",
+   "addresses": [
+    "Van der Hoopstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837937"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080372281,
+     "lngLat": [
+      4.8704009,
+      52.3841122
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164222",
+   "addresses": [
+    "Van der Hoopstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000837928"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155986",
+   "addresses": [
+    "Van der Hoopstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000837920"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158576",
+   "addresses": [
+    "Van der Hoopstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000837912"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152956",
+   "addresses": [
+    "Van der Hoopstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837904"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080359017,
+     "lngLat": [
+      4.8707232,
+      52.3841653
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152716",
+   "addresses": [
+    "Van der Hoopstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000837896"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166305",
+   "addresses": [
+    "Van der Hoopstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837888"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162542",
+   "addresses": [
+    "Van der Hoopstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 116-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000837880"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156049",
+   "addresses": [
+    "Van der Hoopstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 114-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000837872"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080358748,
+     "lngLat": [
+      4.8709826,
+      52.3842771
+     ],
+     "tags": {
+      "name": "Semsema",
+      "opening_hours": "Mo 13:00-18:00; Tu-Sa 10:00-18:00",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163831",
+   "addresses": [
+    "Van der Hoopstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837864"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152547",
+   "addresses": [
+    "Van der Hoopstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000837856"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164056",
+   "addresses": [
+    "Van der Hoopstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837848"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158347",
+   "addresses": [
+    "Van der Hoopstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000837840"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156101",
+   "addresses": [
+    "Van der Hoopstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837832"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162127",
+   "addresses": [
+    "Van der Hoopstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000837824"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

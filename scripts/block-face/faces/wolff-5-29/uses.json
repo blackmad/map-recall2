@@ -1,0 +1,217 @@
+{
+ "street": "Elisabeth Wolffstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137148",
+   "addresses": [
+    "Elisabeth Wolffstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000631780"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149927",
+   "addresses": [
+    "Elisabeth Wolffstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000631784"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067053",
+   "addresses": [
+    "Elisabeth Wolffstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000631792"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095604",
+   "addresses": [
+    "Elisabeth Wolffstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000631800"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085213",
+   "addresses": [
+    "Elisabeth Wolffstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000631808"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127599",
+   "addresses": [
+    "Elisabeth Wolffstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000631816"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076925",
+   "addresses": [
+    "Elisabeth Wolffstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000631820"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091225",
+   "addresses": [
+    "Elisabeth Wolffstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000631824"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105973",
+   "addresses": [
+    "Elisabeth Wolffstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000631828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093543",
+   "addresses": [
+    "Elisabeth Wolffstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000631832"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096622",
+   "addresses": [
+    "Elisabeth Wolffstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000631836"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086108",
+   "addresses": [
+    "Elisabeth Wolffstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000631840"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128419",
+   "addresses": [
+    "Elisabeth Wolffstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Elisabeth Wolffstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000631844"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

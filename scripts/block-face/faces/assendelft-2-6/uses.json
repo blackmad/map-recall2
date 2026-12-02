@@ -1,0 +1,99 @@
+{
+ "street": "Assendelftstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167206",
+   "addresses": [
+    "Assendelftstraat 6A",
+    "Assendelftstraat 6B",
+    "Assendelftstraat 6C",
+    "Assendelftstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 6A",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010001039631"
+    },
+    {
+     "address": "Assendelftstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001039632"
+    },
+    {
+     "address": "Assendelftstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001039633"
+    },
+    {
+     "address": "Assendelftstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001039634"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236569",
+   "addresses": [
+    "Assendelftstraat 4A",
+    "Assendelftstraat 4C",
+    "Assendelftstraat 4B",
+    "Assendelftstraat 4D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 4A",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010001039627"
+    },
+    {
+     "address": "Assendelftstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001039629"
+    },
+    {
+     "address": "Assendelftstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001039628"
+    },
+    {
+     "address": "Assendelftstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001039630"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155968",
+   "addresses": [
+    "Assendelftstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Assendelftstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000986544"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

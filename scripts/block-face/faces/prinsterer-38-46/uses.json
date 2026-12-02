@@ -1,0 +1,98 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012106798",
+   "addresses": [
+    "Groen van Prinstererstraat 46"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12165129602,
+     "lngLat": [
+      4.8720672,
+      52.3834399
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012143466",
+   "addresses": [
+    "Groen van Prinstererstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000651222"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133736",
+   "addresses": [
+    "Groen van Prinstererstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000651215"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101231",
+   "addresses": [
+    "Groen van Prinstererstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000651208"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236733",
+   "addresses": [
+    "Groen van Prinstererstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000651200"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

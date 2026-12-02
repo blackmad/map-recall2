@@ -1,0 +1,685 @@
+{
+ "street": "Wormerveerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107643",
+   "addresses": [
+    "Wormerveerstraat 154",
+    "Wormerveerstraat 156",
+    "Wormerveerstraat 158",
+    "Wormerveerstraat 160",
+    "Wormerveerstraat 162",
+    "Wormerveerstraat 164",
+    "Wormerveerstraat 166",
+    "Wormerveerstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 154",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876513"
+    },
+    {
+     "address": "Wormerveerstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876514"
+    },
+    {
+     "address": "Wormerveerstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876515"
+    },
+    {
+     "address": "Wormerveerstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876516"
+    },
+    {
+     "address": "Wormerveerstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876517"
+    },
+    {
+     "address": "Wormerveerstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876518"
+    },
+    {
+     "address": "Wormerveerstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876519"
+    },
+    {
+     "address": "Wormerveerstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876520"
+    },
+    {
+     "address": "Knollendamstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001030851"
+    },
+    {
+     "address": "Knollendamstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001030855"
+    },
+    {
+     "address": "Knollendamstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001031026"
+    },
+    {
+     "address": "Knollendamstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001030857"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093849",
+   "addresses": [
+    "Wormerveerstraat 138",
+    "Wormerveerstraat 140",
+    "Wormerveerstraat 142",
+    "Wormerveerstraat 144",
+    "Wormerveerstraat 146",
+    "Wormerveerstraat 148",
+    "Wormerveerstraat 150",
+    "Wormerveerstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876505"
+    },
+    {
+     "address": "Wormerveerstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876506"
+    },
+    {
+     "address": "Wormerveerstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876507"
+    },
+    {
+     "address": "Wormerveerstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876508"
+    },
+    {
+     "address": "Wormerveerstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876509"
+    },
+    {
+     "address": "Wormerveerstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876510"
+    },
+    {
+     "address": "Wormerveerstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876511"
+    },
+    {
+     "address": "Wormerveerstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876512"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233655",
+   "addresses": [
+    "Wormerveerstraat 122",
+    "Wormerveerstraat 124",
+    "Wormerveerstraat 126",
+    "Wormerveerstraat 128",
+    "Wormerveerstraat 130",
+    "Wormerveerstraat 132",
+    "Wormerveerstraat 134",
+    "Wormerveerstraat 136",
+    "Wormerveerstraat 136A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876497"
+    },
+    {
+     "address": "Wormerveerstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876498"
+    },
+    {
+     "address": "Wormerveerstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876499"
+    },
+    {
+     "address": "Wormerveerstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876500"
+    },
+    {
+     "address": "Wormerveerstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876501"
+    },
+    {
+     "address": "Wormerveerstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876502"
+    },
+    {
+     "address": "Wormerveerstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876503"
+    },
+    {
+     "address": "Wormerveerstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876504"
+    },
+    {
+     "address": "Wormerveerstraat 136A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012161469"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233560",
+   "addresses": [
+    "Wormerveerstraat 106",
+    "Wormerveerstraat 108",
+    "Wormerveerstraat 110",
+    "Wormerveerstraat 112",
+    "Wormerveerstraat 114",
+    "Wormerveerstraat 116",
+    "Wormerveerstraat 118",
+    "Wormerveerstraat 120",
+    "Wormerveerstraat 120A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876489"
+    },
+    {
+     "address": "Wormerveerstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876490"
+    },
+    {
+     "address": "Wormerveerstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876491"
+    },
+    {
+     "address": "Wormerveerstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876492"
+    },
+    {
+     "address": "Wormerveerstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876493"
+    },
+    {
+     "address": "Wormerveerstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876494"
+    },
+    {
+     "address": "Wormerveerstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876495"
+    },
+    {
+     "address": "Wormerveerstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876496"
+    },
+    {
+     "address": "Wormerveerstraat 120A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012163948"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099626",
+   "addresses": [
+    "Wormerveerstraat 90",
+    "Wormerveerstraat 92",
+    "Wormerveerstraat 94",
+    "Wormerveerstraat 96",
+    "Wormerveerstraat 98",
+    "Wormerveerstraat 100",
+    "Wormerveerstraat 102",
+    "Wormerveerstraat 104",
+    "Wormerveerstraat 104A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876481"
+    },
+    {
+     "address": "Wormerveerstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876482"
+    },
+    {
+     "address": "Wormerveerstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876483"
+    },
+    {
+     "address": "Wormerveerstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876484"
+    },
+    {
+     "address": "Wormerveerstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876485"
+    },
+    {
+     "address": "Wormerveerstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876486"
+    },
+    {
+     "address": "Wormerveerstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876487"
+    },
+    {
+     "address": "Wormerveerstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000876488"
+    },
+    {
+     "address": "Wormerveerstraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012158698"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110519",
+   "addresses": [
+    "Wormerveerstraat 62",
+    "Wormerveerstraat 64",
+    "Wormerveerstraat 66",
+    "Wormerveerstraat 68",
+    "Wormerveerstraat 70",
+    "Wormerveerstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000876475"
+    },
+    {
+     "address": "Wormerveerstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000876476"
+    },
+    {
+     "address": "Wormerveerstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000876477"
+    },
+    {
+     "address": "Wormerveerstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000876478"
+    },
+    {
+     "address": "Wormerveerstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000876479"
+    },
+    {
+     "address": "Wormerveerstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000876480"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118474",
+   "addresses": [
+    "Wormerveerstraat 50",
+    "Wormerveerstraat 52",
+    "Wormerveerstraat 54",
+    "Wormerveerstraat 56",
+    "Wormerveerstraat 58",
+    "Wormerveerstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000876469"
+    },
+    {
+     "address": "Wormerveerstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000876470"
+    },
+    {
+     "address": "Wormerveerstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000876471"
+    },
+    {
+     "address": "Wormerveerstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000876472"
+    },
+    {
+     "address": "Wormerveerstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000876473"
+    },
+    {
+     "address": "Wormerveerstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000876474"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114359",
+   "addresses": [
+    "Wormerveerstraat 38",
+    "Wormerveerstraat 40",
+    "Wormerveerstraat 42",
+    "Wormerveerstraat 44",
+    "Wormerveerstraat 46",
+    "Wormerveerstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000876465"
+    },
+    {
+     "address": "Wormerveerstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000876466"
+    },
+    {
+     "address": "Wormerveerstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000876467"
+    },
+    {
+     "address": "Wormerveerstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000876468"
+    },
+    {
+     "address": "Wormerveerstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000986615"
+    },
+    {
+     "address": "Wormerveerstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000876463"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149945",
+   "addresses": [
+    "Wormerveerstraat 22",
+    "Wormerveerstraat 24",
+    "Wormerveerstraat 26",
+    "Wormerveerstraat 28",
+    "Wormerveerstraat 30",
+    "Wormerveerstraat 32",
+    "Wormerveerstraat 34",
+    "Wormerveerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876457"
+    },
+    {
+     "address": "Wormerveerstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876458"
+    },
+    {
+     "address": "Wormerveerstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000876459"
+    },
+    {
+     "address": "Wormerveerstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000876460"
+    },
+    {
+     "address": "Wormerveerstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000876461"
+    },
+    {
+     "address": "Wormerveerstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000876462"
+    },
+    {
+     "address": "Wormerveerstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000986617"
+    },
+    {
+     "address": "Wormerveerstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000876454"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137286",
+   "addresses": [
+    "Wormerveerstraat 16",
+    "Wormerveerstraat 18",
+    "Wormerveerstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876448"
+    },
+    {
+     "address": "Wormerveerstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876450"
+    },
+    {
+     "address": "Wormerveerstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000876452"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135692",
+   "addresses": [
+    "Wormerveerstraat 2",
+    "Wormerveerstraat 4",
+    "Wormerveerstraat 6",
+    "Wormerveerstraat 8",
+    "Wormerveerstraat 10",
+    "Wormerveerstraat 12",
+    "Wormerveerstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wormerveerstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000876409"
+    },
+    {
+     "address": "Wormerveerstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000876415"
+    },
+    {
+     "address": "Wormerveerstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000876422"
+    },
+    {
+     "address": "Wormerveerstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000876431"
+    },
+    {
+     "address": "Wormerveerstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000876437"
+    },
+    {
+     "address": "Wormerveerstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000876445"
+    },
+    {
+     "address": "Wormerveerstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000876446"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

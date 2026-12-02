@@ -1,0 +1,357 @@
+{
+ "street": "Polanenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012111188",
+   "addresses": [
+    "Polanenstraat 27",
+    "Polanenstraat 29",
+    "Polanenstraat 31",
+    "Polanenstraat 33",
+    "Polanenstraat 35",
+    "Polanenstraat 37",
+    "Polanenstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778888"
+    },
+    {
+     "address": "Polanenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000778889"
+    },
+    {
+     "address": "Polanenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778892"
+    },
+    {
+     "address": "Polanenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778893"
+    },
+    {
+     "address": "Polanenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778891"
+    },
+    {
+     "address": "Polanenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000778887"
+    },
+    {
+     "address": "Polanenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000778890"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105832",
+   "addresses": [
+    "Polanenstraat 41",
+    "Polanenstraat 43",
+    "Polanenstraat 45",
+    "Polanenstraat 47",
+    "Polanenstraat 49",
+    "Polanenstraat 51",
+    "Polanenstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778895"
+    },
+    {
+     "address": "Polanenstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000778896"
+    },
+    {
+     "address": "Polanenstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778899"
+    },
+    {
+     "address": "Polanenstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778904"
+    },
+    {
+     "address": "Polanenstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778907"
+    },
+    {
+     "address": "Polanenstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000778897"
+    },
+    {
+     "address": "Polanenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000778894"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107480",
+   "addresses": [
+    "Polanenstraat 55",
+    "Polanenstraat 57",
+    "Polanenstraat 59",
+    "Polanenstraat 61",
+    "Polanenstraat 63",
+    "Polanenstraat 65",
+    "Polanenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778923"
+    },
+    {
+     "address": "Polanenstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000778931"
+    },
+    {
+     "address": "Polanenstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778939"
+    },
+    {
+     "address": "Polanenstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778944"
+    },
+    {
+     "address": "Polanenstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778949"
+    },
+    {
+     "address": "Polanenstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778954"
+    },
+    {
+     "address": "Polanenstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000778915"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108255",
+   "addresses": [
+    "Polanenstraat 69",
+    "Polanenstraat 71",
+    "Polanenstraat 73",
+    "Polanenstraat 75",
+    "Polanenstraat 77",
+    "Polanenstraat 79",
+    "Polanenstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000778959"
+    },
+    {
+     "address": "Polanenstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778964"
+    },
+    {
+     "address": "Polanenstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000778969"
+    },
+    {
+     "address": "Polanenstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778976"
+    },
+    {
+     "address": "Polanenstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778977"
+    },
+    {
+     "address": "Polanenstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778981"
+    },
+    {
+     "address": "Polanenstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000778971"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092181",
+   "addresses": [
+    "Polanenstraat 83",
+    "Polanenstraat 85",
+    "Polanenstraat 87",
+    "Polanenstraat 89",
+    "Polanenstraat 91",
+    "Polanenstraat 93",
+    "Polanenstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000778984"
+    },
+    {
+     "address": "Polanenstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778988"
+    },
+    {
+     "address": "Polanenstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000994422"
+    },
+    {
+     "address": "Polanenstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000778982"
+    },
+    {
+     "address": "Polanenstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778987"
+    },
+    {
+     "address": "Polanenstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000778985"
+    },
+    {
+     "address": "Polanenstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778986"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087251",
+   "addresses": [
+    "Polanenstraat 97",
+    "Polanenstraat 99",
+    "Polanenstraat 101",
+    "Polanenstraat 103",
+    "Polanenstraat 105",
+    "Polanenstraat 107",
+    "Polanenstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Polanenstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000778989"
+    },
+    {
+     "address": "Polanenstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778990"
+    },
+    {
+     "address": "Polanenstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000778991"
+    },
+    {
+     "address": "Polanenstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000778994"
+    },
+    {
+     "address": "Polanenstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000778995"
+    },
+    {
+     "address": "Polanenstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000778993"
+    },
+    {
+     "address": "Polanenstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000778992"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

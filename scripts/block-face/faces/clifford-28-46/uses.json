@@ -1,0 +1,406 @@
+{
+ "street": "Cliffordstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114912",
+   "addresses": [
+    "Cliffordstraat 44",
+    "Cliffordstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000606264"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063243",
+   "addresses": [
+    "Cliffordstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000606249"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1094777844,
+     "lngLat": [
+      4.8706444,
+      52.3835897
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "10",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1094777844,
+     "lngLat": [
+      4.8706444,
+      52.3835897
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "10",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012085823",
+   "addresses": [
+    "Cliffordstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000606241"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1094777844,
+     "lngLat": [
+      4.8706444,
+      52.3835897
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "10",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1094777844,
+     "lngLat": [
+      4.8706444,
+      52.3835897
+     ],
+     "tags": {
+      "amenity": "parking",
+      "capacity": "10",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236988",
+   "addresses": [
+    "Cliffordstraat 36",
+    "Cliffordstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 36",
+     "use": "industriefunctie",
+     "areaM2": 882,
+     "bagId": "0363010000606231"
+    },
+    {
+     "address": "Cliffordstraat 38",
+     "use": "industriefunctie",
+     "areaM2": 572,
+     "bagId": "0363010000606236"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808999569,
+     "lngLat": [
+      4.8709232,
+      52.383702
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1051GV",
+      "addr:street": "Cliffordstraat",
+      "amenity": "theatre",
+      "email": "info@cliffordstudio.nl",
+      "name": "Clifford Studio",
+      "phone": "+31 20 682 8509",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.cliffordstudio.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13131503335,
+     "lngLat": [
+      4.8712966,
+      52.3837001
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 13131503337,
+     "lngLat": [
+      4.8713775,
+      52.3837167
+     ],
+     "tags": {
+      "amenity": "bench",
+      "armrest": "no",
+      "backrest": "no",
+      "material": "wood",
+      "seats": "4"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "way",
+     "id": 1094777849,
+     "lngLat": [
+      4.8708827,
+      52.3836194
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "way",
+     "id": 1094777849,
+     "lngLat": [
+      4.8708827,
+      52.3836194
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138461",
+   "addresses": [
+    "Cliffordstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000606223"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1094777845,
+     "lngLat": [
+      4.8716884,
+      52.3837726
+     ],
+     "tags": {
+      "amenity": "parking",
+      "fee": "yes",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1094777845,
+     "lngLat": [
+      4.8716884,
+      52.3837726
+     ],
+     "tags": {
+      "amenity": "parking",
+      "fee": "yes",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233495",
+   "addresses": [
+    "Cliffordstraat 28",
+    "Cliffordstraat 30B",
+    "Cliffordstraat 30A",
+    "Cliffordstraat 30D",
+    "Cliffordstraat 30K",
+    "Cliffordstraat 30F",
+    "Cliffordstraat 30H",
+    "Cliffordstraat 30G",
+    "Cliffordstraat 30C",
+    "Cliffordstraat 30E",
+    "Cliffordstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cliffordstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000606207"
+    },
+    {
+     "address": "Cliffordstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000651193"
+    },
+    {
+     "address": "Cliffordstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000651194"
+    },
+    {
+     "address": "Cliffordstraat 28",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001009979"
+    },
+    {
+     "address": "Cliffordstraat 30K",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000606218"
+    },
+    {
+     "address": "Cliffordstraat 30F",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000606217"
+    },
+    {
+     "address": "Cliffordstraat 30H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000606209"
+    },
+    {
+     "address": "Cliffordstraat 30G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000651195"
+    },
+    {
+     "address": "Cliffordstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000606216"
+    },
+    {
+     "address": "Cliffordstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000606214"
+    },
+    {
+     "address": "Cliffordstraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000606208"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1094777845,
+     "lngLat": [
+      4.8716884,
+      52.3837726
+     ],
+     "tags": {
+      "amenity": "parking",
+      "fee": "yes",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1094777845,
+     "lngLat": [
+      4.8716884,
+      52.3837726
+     ],
+     "tags": {
+      "amenity": "parking",
+      "fee": "yes",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

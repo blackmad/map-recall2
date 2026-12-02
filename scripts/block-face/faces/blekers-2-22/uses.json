@@ -1,0 +1,140 @@
+{
+ "street": "Korte Blekersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012099446",
+   "addresses": [
+    "Korte Blekersstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000713741"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236739",
+   "addresses": [
+    "Korte Blekersstraat 18",
+    "Korte Blekersstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 18-H",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000713731"
+    },
+    {
+     "address": "Korte Blekersstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000713736"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236924",
+   "addresses": [
+    "Korte Blekersstraat 14",
+    "Korte Blekersstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000713726"
+    },
+    {
+     "address": "Korte Blekersstraat 14-H",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000713721"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236991",
+   "addresses": [
+    "Korte Blekersstraat 10",
+    "Korte Blekersstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000713711"
+    },
+    {
+     "address": "Korte Blekersstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000713716"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237055",
+   "addresses": [
+    "Korte Blekersstraat 6",
+    "Korte Blekersstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 6-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000713701"
+    },
+    {
+     "address": "Korte Blekersstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000713706"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236755",
+   "addresses": [
+    "Korte Blekersstraat 2",
+    "Korte Blekersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Blekersstraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000713691"
+    },
+    {
+     "address": "Korte Blekersstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000713696"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

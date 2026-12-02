@@ -1,0 +1,373 @@
+{
+ "street": "Van der Hoopstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233480",
+   "addresses": [
+    "Van der Hoopstraat 93",
+    "Van der Hoopstraat 95",
+    "Van der Hoopstraat 97",
+    "Van der Hoopstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 95-H",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000837798"
+    },
+    {
+     "address": "Van der Hoopstraat 97-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001003127"
+    },
+    {
+     "address": "Van der Hoopstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001003130"
+    },
+    {
+     "address": "Van der Hoopstraat 93-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001007039"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12080370608,
+     "lngLat": [
+      4.8715493,
+      52.3842013
+     ],
+     "tags": {
+      "name": "Rolinka",
+      "opening_hours": "Tu,We 10:00-17:30; Th 09:00-21:00; Fr 09:00-17:30; Sa 08:00-17:00",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12080394939,
+     "lngLat": [
+      4.8714568,
+      52.3841788
+     ],
+     "tags": {
+      "name": "E.S.M. Phone House",
+      "shop": "mobile_phone"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12080408793,
+     "lngLat": [
+      4.871614,
+      52.3842124
+     ],
+     "tags": {
+      "craft": "upholsterer",
+      "name": "Sarah Doyer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159881",
+   "addresses": [
+    "Van der Hoopstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000837820"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156513",
+   "addresses": [
+    "Van der Hoopstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000837828"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159869",
+   "addresses": [
+    "Van der Hoopstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000837836"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155612",
+   "addresses": [
+    "Van der Hoopstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837844"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157468",
+   "addresses": [
+    "Van der Hoopstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837852"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157436",
+   "addresses": [
+    "Van der Hoopstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162366",
+   "addresses": [
+    "Van der Hoopstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837868"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159564",
+   "addresses": [
+    "Van der Hoopstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837876"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162694",
+   "addresses": [
+    "Van der Hoopstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000837884"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162666",
+   "addresses": [
+    "Van der Hoopstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000837892"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156773",
+   "addresses": [
+    "Van der Hoopstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000837900"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162012",
+   "addresses": [
+    "Van der Hoopstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000837908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155946",
+   "addresses": [
+    "Van der Hoopstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 125-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000837916"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165525",
+   "addresses": [
+    "Van der Hoopstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 127-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000837924"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155341",
+   "addresses": [
+    "Van der Hoopstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Hoopstraat 129-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000837932"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11767423362,
+     "lngLat": [
+      4.8703107,
+      52.383975
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:street": "Van der Hoopstraat",
+      "amenity": "fast_food",
+      "name": "Onze Hanny",
+      "opening_hours": "Su-Th 11:00-01:00, Fr,Sa 11:00-03:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11767423627,
+     "lngLat": [
+      4.8703224,
+      52.3839835
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Euronet",
+      "brand:wikidata": "Q5412010",
+      "drive_through": "no",
+      "indoor": "yes",
+      "operator": "Euronet",
+      "operator:wikidata": "Q5412010"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

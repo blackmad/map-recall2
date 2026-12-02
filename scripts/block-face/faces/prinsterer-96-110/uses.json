@@ -1,0 +1,115 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236868",
+   "addresses": [
+    "Groen van Prinstererstraat 108",
+    "Groen van Prinstererstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000992701"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082186",
+   "addresses": [
+    "Groen van Prinstererstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 106-H",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010000651432"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148684",
+   "addresses": [
+    "Groen van Prinstererstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000651428"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100878",
+   "addresses": [
+    "Groen van Prinstererstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000651424"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086011",
+   "addresses": [
+    "Groen van Prinstererstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 100-H",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000651416"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120622",
+   "addresses": [
+    "Groen van Prinstererstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041539"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094847",
+   "addresses": [
+    "Groen van Prinstererstraat 96"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

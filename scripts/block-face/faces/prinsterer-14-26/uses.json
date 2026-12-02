@@ -1,0 +1,153 @@
+{
+ "street": "Groen van Prinstererstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237137",
+   "addresses": [
+    "Groen van Prinstererstraat 26",
+    "Groen van Prinstererstraat 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001019654"
+    },
+    {
+     "address": "Groen van Prinstererstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001000686"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159656",
+   "addresses": [
+    "Groen van Prinstererstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000651146"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079179",
+   "addresses": [
+    "Groen van Prinstererstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000651138"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154167",
+   "addresses": [
+    "Groen van Prinstererstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 20-H",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000651130"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162024",
+   "addresses": [
+    "Groen van Prinstererstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000651122"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161602",
+   "addresses": [
+    "Groen van Prinstererstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000651114"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156861",
+   "addresses": [
+    "Groen van Prinstererstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Groen van Prinstererstraat 14-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001003498"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808992310,
+     "lngLat": [
+      4.8714104,
+      52.3847557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1051EE",
+      "addr:street": "Groen van Prinstererstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-07-07",
+      "check_date:opening_hours": "2026-07-07",
+      "name": "Pendergast",
+      "opening_hours": "Fr,Sa 17:00-23:00; We,Th,Su 17:00-22:00; Mo,Tu off",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "street": "Assendelftstraat",
+ "seed": "0363100012155968",
+ "members": [
+  "0363100012167206",
+  "0363100012236569",
+  "0363100012155968"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012167206 (face continues: 156013)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012155968 (face continues: 166991)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062969",
+   "reason": "frontage 82.4 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012068068",
+   "reason": "frontage 59.3 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012070877",
+   "reason": "sightline to Assendelftstraat crosses 0363100012153837"
+  },
+  {
+   "pandId": "0363100012071564",
+   "reason": "frontage 88.2 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012072779",
+   "reason": "frontage 128.5 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012075551",
+   "reason": "sightline to Assendelftstraat crosses 0363100012129863"
+  },
+  {
+   "pandId": "0363100012075607",
+   "reason": "frontage 75.3 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012075608",
+   "reason": "frontage 59.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012077988",
+   "reason": "frontage 37.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012084457",
+   "reason": "no frontage on Assendelftstraat: No footprint edge faces Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012090151",
+   "reason": "frontage 107.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012093478",
+   "reason": "frontage 93.9 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012096892",
+   "reason": "frontage 94.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012099135",
+   "reason": "no frontage on Assendelftstraat: No footprint edge faces Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012100994",
+   "reason": "sightline to Assendelftstraat crosses 0363100012097326"
+  },
+  {
+   "pandId": "0363100012103342",
+   "reason": "frontage 60.7 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012105975",
+   "reason": "frontage 85.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012107076",
+   "reason": "frontage 111.5 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012108979",
+   "reason": "frontage 57.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012111188",
+   "reason": "frontage 65.7 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012112863",
+   "reason": "frontage 38.8 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012113143",
+   "reason": "frontage 91.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012119910",
+   "reason": "frontage 70.2 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012127052",
+   "reason": "frontage 38.1 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012129863",
+   "reason": "sightline to Assendelftstraat crosses 0363100012156849"
+  },
+  {
+   "pandId": "0363100012133863",
+   "reason": "frontage 61.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012134911",
+   "reason": "frontage 111.7 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012137862",
+   "reason": "frontage 37.2 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012138367",
+   "reason": "frontage 103.3 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012138368",
+   "reason": "frontage 101.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012144459",
+   "reason": "frontage 99.5 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012147695",
+   "reason": "frontage 45.7 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012153068",
+   "reason": "frontage 49.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012153186",
+   "reason": "sightline to Assendelftstraat crosses 0363100012129863"
+  },
+  {
+   "pandId": "0363100012153255",
+   "reason": "frontage 36.7 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012153400",
+   "reason": "no frontage on Assendelftstraat: No footprint edge faces Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012153837",
+   "reason": "sightline to Assendelftstraat crosses 0363100012165868"
+  },
+  {
+   "pandId": "0363100012154274",
+   "reason": "frontage 36.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012154907",
+   "reason": "frontage 81.2 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012156014",
+   "reason": "sightline to Assendelftstraat crosses 0363100012156013"
+  },
+  {
+   "pandId": "0363100012158703",
+   "reason": "frontage 52.1 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012159261",
+   "reason": "frontage 36.5 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012159343",
+   "reason": "frontage 37.3 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012159391",
+   "reason": "frontage 37.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012159517",
+   "reason": "frontage 30.4 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012159932",
+   "reason": "frontage 74.1 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012160009",
+   "reason": "frontage 36.9 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012160377",
+   "reason": "frontage 58.4 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012161836",
+   "reason": "frontage 44.8 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012162590",
+   "reason": "no frontage on Assendelftstraat: No footprint edge faces Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012162969",
+   "reason": "frontage 37.2 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012163365",
+   "reason": "frontage 32.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012164384",
+   "reason": "frontage 37.1 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012165868",
+   "reason": "sightline to Assendelftstraat crosses 0363100012166991"
+  },
+  {
+   "pandId": "0363100012167346",
+   "reason": "sightline to Assendelftstraat crosses 0363100012129863"
+  },
+  {
+   "pandId": "0363100012207163",
+   "reason": "frontage 45.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012211176",
+   "reason": "frontage 30.4 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012217587",
+   "reason": "frontage 52.6 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012236461",
+   "reason": "frontage 55.0 m from Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012245770",
+   "reason": "no frontage on Assendelftstraat: No footprint edge faces Assendelftstraat"
+  },
+  {
+   "pandId": "0363100012065969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091548",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099553",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130655",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156849",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012167206",
+   "alongM": -10.76,
+   "widthM": 5.48,
+   "eavesM": 13.55,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236569",
+   "alongM": -5.26,
+   "widthM": 5.52,
+   "eavesM": 14.68,
+   "roofMaxM": 16.99,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155968",
+   "alongM": 0,
+   "widthM": 5.01,
+   "eavesM": 14.08,
+   "roofMaxM": 17.12,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": []
+  }
+ ]
+}

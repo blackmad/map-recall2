@@ -1,0 +1,487 @@
+{
+ "street": "Houtrijkstraat",
+ "seed": "0363100012134911",
+ "members": [
+  "0363100012134911",
+  "0363100012072779",
+  "0363100012095309",
+  "0363100012095279",
+  "0363100012094301"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012152129 30.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062969",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012064867",
+   "reason": "frontage 67.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012065969",
+   "reason": "frontage 50.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012066154",
+   "reason": "frontage 67.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012069416",
+   "reason": "frontage 67.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012070877",
+   "reason": "frontage 91.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012071564",
+   "reason": "frontage 73.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012072997",
+   "reason": "frontage 37.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012079013",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012152129"
+  },
+  {
+   "pandId": "0363100012080072",
+   "reason": "frontage 67.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012082119",
+   "reason": "frontage 34.0 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012084343",
+   "reason": "frontage 68.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012087251",
+   "reason": "frontage 62.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012088762",
+   "reason": "frontage 122.3 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012092181",
+   "reason": "frontage 65.8 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012093026",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012093478",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012093849",
+   "reason": "frontage 89.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012099626",
+   "reason": "frontage 93.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012100580",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012079013"
+  },
+  {
+   "pandId": "0363100012102822",
+   "reason": "frontage 62.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012105832",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012105975",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012107480",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012107643",
+   "reason": "frontage 89.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012108255",
+   "reason": "frontage 73.3 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012110519",
+   "reason": "frontage 96.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012114359",
+   "reason": "frontage 104.3 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012118474",
+   "reason": "frontage 99.9 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012118671",
+   "reason": "frontage 37.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012119661",
+   "reason": "frontage 62.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012122346",
+   "reason": "frontage 37.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012125362",
+   "reason": "frontage 37.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012127492",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012128560",
+   "reason": "frontage 125.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012130245",
+   "reason": "frontage 68.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012130326",
+   "reason": "frontage 37.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012133437",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012094301"
+  },
+  {
+   "pandId": "0363100012134041",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012134208",
+   "reason": "frontage 68.8 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012135409",
+   "reason": "frontage 67.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012137862",
+   "reason": "frontage 85.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012138367",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012107076"
+  },
+  {
+   "pandId": "0363100012138368",
+   "reason": "frontage 37.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012139630",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012107076"
+  },
+  {
+   "pandId": "0363100012139631",
+   "reason": "frontage 35.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012147600",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012094301"
+  },
+  {
+   "pandId": "0363100012147929",
+   "reason": "frontage 37.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012149627",
+   "reason": "frontage 36.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012153068",
+   "reason": "frontage 75.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012153837",
+   "reason": "frontage 102.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012154331",
+   "reason": "frontage 67.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012155312",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012157531"
+  },
+  {
+   "pandId": "0363100012155968",
+   "reason": "frontage 109.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012156013",
+   "reason": "frontage 100.0 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012156014",
+   "reason": "frontage 95.0 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012156237",
+   "reason": "frontage 37.0 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012156301",
+   "reason": "frontage 37.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012158717",
+   "reason": "frontage 39.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012159932",
+   "reason": "frontage 79.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012161608",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012107076"
+  },
+  {
+   "pandId": "0363100012161751",
+   "reason": "frontage 32.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012161836",
+   "reason": "frontage 81.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012162126",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012135194"
+  },
+  {
+   "pandId": "0363100012163529",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012155312"
+  },
+  {
+   "pandId": "0363100012164619",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012155312"
+  },
+  {
+   "pandId": "0363100012165356",
+   "reason": "frontage 36.3 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012165586",
+   "reason": "frontage 35.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012165868",
+   "reason": "frontage 107.3 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012166827",
+   "reason": "frontage 42.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012166991",
+   "reason": "frontage 113.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012167134",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012155312"
+  },
+  {
+   "pandId": "0363100012167206",
+   "reason": "frontage 100.9 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012167298",
+   "reason": "frontage 37.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012184029",
+   "reason": "frontage 34.5 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012185106",
+   "reason": "frontage 82.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012186816",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012107076"
+  },
+  {
+   "pandId": "0363100012191383",
+   "reason": "frontage 81.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012200531",
+   "reason": "frontage 82.7 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012200532",
+   "reason": "frontage 82.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012207163",
+   "reason": "frontage 75.8 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012207170",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012095279"
+  },
+  {
+   "pandId": "0363100012217587",
+   "reason": "frontage 71.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012222402",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012072615"
+  },
+  {
+   "pandId": "0363100012222403",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012072615"
+  },
+  {
+   "pandId": "0363100012222405",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012072615"
+  },
+  {
+   "pandId": "0363100012222406",
+   "reason": "sightline to Houtrijkstraat crosses 0363100012072615"
+  },
+  {
+   "pandId": "0363100012223080",
+   "reason": "frontage 89.2 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012233560",
+   "reason": "frontage 91.1 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012233655",
+   "reason": "frontage 89.8 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012236461",
+   "reason": "no frontage on Houtrijkstraat: No footprint edge faces Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012236569",
+   "reason": "frontage 81.4 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012236935",
+   "reason": "frontage 70.0 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012249762",
+   "reason": "frontage 63.7 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012252835",
+   "reason": "frontage 117.6 m from Houtrijkstraat"
+  },
+  {
+   "pandId": "0363100012107076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157531",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012134911",
+   "alongM": 0,
+   "widthM": 8.13,
+   "eavesM": 8.45,
+   "roofMaxM": 11.28,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012072779",
+   "alongM": 11.15,
+   "widthM": 14.18,
+   "eavesM": 8.46,
+   "roofMaxM": 12.98,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012095309",
+   "alongM": 25.27,
+   "widthM": 14.06,
+   "eavesM": 8.5,
+   "roofMaxM": 12.96,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012095279",
+   "alongM": 39.55,
+   "widthM": 14.5,
+   "eavesM": 8.51,
+   "roofMaxM": 11.37,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012094301",
+   "alongM": 53.83,
+   "widthM": 14.06,
+   "eavesM": 8.72,
+   "roofMaxM": 11.51,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

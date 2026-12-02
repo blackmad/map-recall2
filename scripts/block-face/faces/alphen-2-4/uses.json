@@ -1,0 +1,41 @@
+{
+ "street": "Van Alphenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160333",
+   "addresses": [
+    "Van Alphenstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000834695"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152418",
+   "addresses": [
+    "Van Alphenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Alphenstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000834687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

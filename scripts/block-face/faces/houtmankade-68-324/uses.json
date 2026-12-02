@@ -1,0 +1,182 @@
+{
+ "street": "Houtmankade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012104517",
+   "addresses": [
+    "Houtmankade 318",
+    "Houtmankade 320",
+    "Houtmankade 322",
+    "Houtmankade 324"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 318",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000673771"
+    },
+    {
+     "address": "Houtmankade 320",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000673772"
+    },
+    {
+     "address": "Houtmankade 322",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000673773"
+    },
+    {
+     "address": "Houtmankade 324",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000673774"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083445",
+   "addresses": [
+    "Houtmankade 310",
+    "Houtmankade 312",
+    "Houtmankade 314",
+    "Houtmankade 316"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 310",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673767"
+    },
+    {
+     "address": "Houtmankade 312",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000673768"
+    },
+    {
+     "address": "Houtmankade 314",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000673769"
+    },
+    {
+     "address": "Houtmankade 316",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000673770"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067529",
+   "addresses": [
+    "Houtmankade 302",
+    "Houtmankade 304",
+    "Houtmankade 306",
+    "Houtmankade 308"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 302",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000673763"
+    },
+    {
+     "address": "Houtmankade 308",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000673766"
+    },
+    {
+     "address": "Houtmankade 304",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673764"
+    },
+    {
+     "address": "Houtmankade 306",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000673765"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080441",
+   "addresses": [
+    "Houtmankade 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 76-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000673662"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108904",
+   "addresses": [
+    "Houtmankade 72",
+    "Houtmankade 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 72-H",
+     "use": "industriefunctie",
+     "areaM2": 156,
+     "bagId": "0363010000673648"
+    },
+    {
+     "address": "Houtmankade 74-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000673656"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147100",
+   "addresses": [
+    "Houtmankade 68",
+    "Houtmankade 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Houtmankade 68-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000673632"
+    },
+    {
+     "address": "Houtmankade 70-H",
+     "use": "industriefunctie",
+     "areaM2": 74,
+     "bagId": "0363010000673640"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}
