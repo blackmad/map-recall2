@@ -58,7 +58,7 @@ import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
 import {glassReads} from './glassRead.ts';
-import {settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
+import {dropWallGlass, settleGlassTones} from '../../../src/canalRecall/blockFace/lean/glassRead.ts';
 import {frameReads} from './frameRead.ts';
 import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
 import {settleSeriesTints} from '../../../src/canalRecall/blockFace/lean/seriesTint.ts';
@@ -225,6 +225,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if (held.length) state.stages.seriesCell = [...(state.stages.seriesCell ?? []), ...held];
   };
   const keepFamilies = () => {
+    // Round B item 5: no glassTone equal to the wall (an author's, a revise patch's or a read's).
+    for (const n of dropWallGlass(fd)) { console.log(`${face}: ${n}`); schemaLimits.push({component: 'glassTone', what: n}); }
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
       if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keep(pal.brick, fam, d.id);
@@ -370,7 +372,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.length > 0 || frameCols.length > 0 || shadowCornices.length > 0 || seriesTints.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.some(g => g.colour) || frameCols.length > 0 || shadowCornices.length > 0 || seriesTints.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
