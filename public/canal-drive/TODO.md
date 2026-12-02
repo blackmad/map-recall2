@@ -69,7 +69,14 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - a guard against glassTone equal to the wall (miereveld);
     - lennepkade-19-43 segmental heads have no ring.
   - **Round D merged 2026-12-02 (HISTORY): settle-only on the Round A intents, no re-author.** Of 8 pilots none came out better: 7 equal (5 byte-identical). I first called mieris-24-30 better; David rejected it (the two left plots share one parapet line in the photo but draw as a tower beside a lower block; the twin neck gables lose their scrolled shoulders and ornamented crest; the roof is a mansard with flat brick gables rising through it, not a low slate band), and its record was reverted. A mieris lane is fixing both with the existing gable-ornament vocabulary. The earlier staged Round C mieris stays held. Next:
-    - run the anchored settle over the remaining faces with Round A intents and keep only those judged better, roofline plot by plot (relative heights, gable count, gable character);
+    - Sweep done (38 faces): 18 draw as Round A, 7 equal, 1 worse (lennepkade-19-43, glass read orange from a sunset strip, not fixed), 12 called better by the lane. I reviewed the roofline sheets and kept no records: the six roofline gains (maes-32-42, obrecht-19-27, hasebroek-105-115, mieris-14-22, honthorst-30-40, hondecoeter-18-30) are measured but don't change the read, and mieris-14-22 has the same misses David rejected on mieris-24-30. Six are glass colour only. Settle guards merged (fc98ad0eb3). Settles on Round A have reached their limit; what's left is roofline vocabulary.
+    - **Roofline vocabulary is the next face round**, after David has seen the mieris-24-30 lane's result (first row of its kind). Shapes the faces need that the descriptions don't use or the kit can't draw:
+      - neck gables with scrolled shoulders and an ornamented crest (mieris-24-30, mieris-14-22);
+      - mansard sections with flat brick gables/parapet blocks rising flush through them (mieris-24-30, mieris-14-22, obrecht-19-27 centre);
+      - a stepped gable with a balustrade crest (maes-32-42);
+      - wall-dormer gables with dark projecting bargeboards and finials (baerle-136-146);
+      - gables whose bargeboards run down below the cornice (honthorst-30-40 118922, miereveld-1-13 079958);
+      - reader limits: a chimney read as a dormer (vermeer-35-53), warm glass from sunset strips (lennepkade-19-43).
     - lean authors leave gable ornament (wings/scrolls, crest, finial) unstated even though the kit draws it: check how many faces lose gable character this way;
     - per-plot roof rise (`placement.roof` has no `rise`, so the cap applies to the whole type);
     - rooftop terraces/pergolas (mieris 109538, ruysdael): read, not drawn;
