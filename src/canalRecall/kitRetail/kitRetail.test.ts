@@ -7,7 +7,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameKey, namesAgree, sideShopEvidence, sideStreetFaces, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
+import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, sideShopEvidence, sideStreetFaces, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
 import {kitRetailEnabled} from './flag.ts';
 import {chunkSpecWith} from '../landmarks/ordinaryChunks.ts';
 import type {ShopfrontIntent} from '../buildingRecipe/intent.ts';
@@ -145,4 +145,20 @@ test('block-face compile: an empty kit retail input is byte-identical; a live na
   assert.notDeepEqual(Buffer.from(filled.chunk.glb), Buffer.from(plain.chunk.glb));
   // The corner shop counts against the pand budget (the inferred rear grid spends what is left), so the chunk stays in budget.
   assert.ok(filled.chunk.report.triangles.chunk - plain.chunk.report.triangles.chunk < 600);
+});
+
+test('a nameless chain-template row takes its pand\'s OSM name; everything else is the same object', () => {
+  const gg: LiveShop = {template: 'gallgall', at: [4.87, 52.35], fsq: false, asOf: '2026-11-14'};
+  const chain = (t: Record<string, string>) => (/^gall ?& ?gall/i.test(t.name ?? '') ? 'gallgall' : null);
+  const use = {osm: [{tags: {shop: 'alcohol', name: 'Gall & Gall'}}]};
+  assert.deepEqual(nameChainFromOsm(gg, use, chain), {...gg, word: 'Gall & Gall'});
+  assert.equal(nameChainFromOsm(gg, {osm: [{tags: {shop: 'alcohol', name: 'Wijnhuis'}}]}, chain), gg);
+  assert.equal(nameChainFromOsm(gg, undefined, chain), gg);
+  const named = live('CANADA GOOSE');
+  assert.equal(nameChainFromOsm(named, use, chain), named);
+  const keyed: LiveShop = {...gg, chainKey: 'gallgall'};
+  assert.equal(nameChainFromOsm(keyed, use, chain), keyed);
+  assert.equal(nameChainFromOsm(null, use, chain), null);
+  // The filled word letters a nameless baked slot like any live name.
+  assert.equal(decideShopSlot(sf({name: undefined, sign: undefined}), nameChainFromOsm(gg, use, chain), '2022-03-21').word, 'GALL & GALL');
 });

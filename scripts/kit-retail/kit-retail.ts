@@ -25,9 +25,9 @@ import {loadTile, tileKeyAt} from '../../src/canalRecall/galleryPipeline.ts';
 import {lngLatToRd, rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
 import {RETAIL_CHAINS} from '../../src/canalRecall/retailChains.ts';
 import {indieTemplateForTags} from '../../src/canalRecall/retailIndependents.ts';
-import {templateForTags} from '../../src/canalRecall/retailTemplates.ts';
+import {CHAIN_TEMPLATES, templateForTags} from '../../src/canalRecall/retailTemplates.ts';
 import {applySideReads, bearingOf, parseSideFaceReads, readFor, type SideFaceRead, type SideFaceReads} from '../../src/canalRecall/kitRetail/sideFaceReads.ts';
-import {bakedNameOf, decidePand, liveShopOf, osmCheckDateOf, segDistance, sideShopEvidence, sideStreetFaces, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, sideShopEvidence, sideStreetFaces, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const BASE = 'public/data/extracts/amsterdam', FACES = 'scripts/block-face/faces', HOUSES = 'scripts/building-recipes/houses';
@@ -43,6 +43,8 @@ const reads: SideFaceReads | null = readsArg !== 'none' && fs.existsSync(readsAr
 type Vetoed = {lengthM: number; why: string; bearingDeg: number; read: SideFaceRead['v']; conf: number};
 const vetoedOf = new Map<string, Vetoed[]>(), clippedCount = {n: 0};
 const chainWord = (k: string) => RETAIL_CHAINS[k]?.word;
+// A nameless chain-template row takes its pand's OSM name (nameChainFromOsm): only chain templates, matched by tags.
+const chainTemplateOf = (tags: Record<string, string>) => { const t = templateForTags(tags); return t && (CHAIN_TEMPLATES as readonly string[]).includes(t) ? t : null; };
 
 // Streets (front-door highways, streetFronts.ts FRONT_HIGHWAYS) in RD, bucketed by 100 m.
 const FRONT = new Set(['residential', 'living_street', 'pedestrian', 'unclassified', 'tertiary', 'secondary', 'primary', 'tertiary_link', 'secondary_link', 'primary_link', 'cycleway', 'busway']);
@@ -90,7 +92,7 @@ interface Row {
 }
 
 async function pandInput(facts: BuildingFacts, intent: CanalHouseIntent, use: PandGroundUse | undefined): Promise<KitRetailPand> {
-  const live = liveShopOf(table, intent.pandId, chainWord, osmCheckDateOf(use));
+  const live = nameChainFromOsm(liveShopOf(table, intent.pandId, chainWord, osmCheckDateOf(use)), use, chainTemplateOf);
   const front = facts.fronts[0], c = front.endpointsRD[0], ll = rdToLngLat(c[0], c[1]);
   await ensureTiles(ll[0], ll[1]);
   const obstacles = near(wallBuckets, c[0], c[1]).filter(s => s.id !== intent.pandId);

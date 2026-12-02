@@ -65,6 +65,18 @@ export function liveShopOf(table: ShopTemplateTable, pandId: string, chainWord: 
     ...(table.awnings?.[key] ? {awning: table.awnings[key]} : {})};
 }
 
+/**
+ * A chain-template row (Gall & Gall, AH, ...) stores no name: the street template draws the chain's own wordmark. Inside
+ * a block face the chunk suppresses that template, so the sign slot stays blank. The pand's OSM shop (the face's
+ * uses.json) names it: take that name when `chainTemplateOf` maps its tags to the row's template. A row with a word or a
+ * chain key, or no matching OSM shop, comes back as the same object, so those faces stage byte-identically.
+ */
+export function nameChainFromOsm(live: LiveShop | null, use: PandGroundUse | undefined, chainTemplateOf: (tags: Record<string, string>) => string | null | undefined): LiveShop | null {
+  if (!live || live.word || live.chainKey) return live;
+  const hit = (use?.osm ?? []).find(o => o.tags?.name && chainTemplateOf(o.tags) === live.template);
+  return hit ? {...live, word: hit.tags!.name} : live;
+}
+
 /** Articles and joiners a shortened sign drops ("De Peperbol" / PEPERBOL, "Arie Op De Hoek" / ARIE OP HOEK, 't Centrum). */
 const STOP = new Set(['DE', 'HET', 'THE', 'T', 'EEN', 'EN', 'AND', 'LE', 'LA']);
 /** Upper-case letters and digits only, accents folded, articles and `&` dropped: the comparison key of a shop name. */
