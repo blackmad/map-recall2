@@ -31,6 +31,31 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Faces round 13: striped grounds, matching twin gables, measured buff brick (2026-12-02)
+
+- **Striped ground storeys:** reij-8-24's author wrote "striped red/cream brick" but drew plain brick. The glossary offered `brickStripes` only across a gable, and nothing compared the description with the fields. Fixed with:
+  - a stripe-pitch measurement on the strip (`groundStripes.ts`);
+  - a glossary line for striped ground storeys;
+  - a measuredFixes step that draws the zone when the words say so.
+
+  Two more fixes came out of the rerun:
+  - A door counted past the front's axes now settles to the nearest axis.
+  - `foldThinTopStoreys` folds a revise-made 1 m storey back into the one below.
+- **Crown series (`crownSeries.ts`):**
+  - Adjacent plots with the same gable kind and width share the lower rise, per the §16 series rule. mieris-14-22's twin gables had come out unequal because one was capped alone.
+  - Gabled crowns default to one attic light.
+  - A tower too low for its stock light gets one light per axis, sized to fit.
+- **Wall family from the white-balanced strip (`balancedFamily` in frontRead.ts):** three rules, each needing a run of 2 or more plots, so a lone washed-out plot keeps its read:
+  - *light*: the balanced L is at least 20 outside the read family's range;
+  - *overcast*: buff read yellow but measured inside brown;
+  - *dark brick*: read dark, chroma 8 or more, inside brown.
+
+  hondecoeter-18-30 went from red-brown to measured buff. wenslauer-1-35's dark plots went from grey to brown. A blanket nearest-box rule was rejected: it flipped about 60 plots.
+- **Never-worse guard (`neverWorse.ts`):** run-face snapshots the last judged draw, and restage restores it when a new draw is worse. A rerun once overwrote obrecht-12-20's better r11 draw. Its plot 5 is a shared storey-count problem (strip 3, BAG 4), not an r12 regression.
+- **Staged:** hals-5-19 (good), mieris-14-22 (fair-good to good), reij-8-24 (fair-good), obrecht-75-81 (fair-good).
+- **Held:** mieris-24-30 and reij-28-42 on the parapet-roof gate (reij-28-42 looks like a false hold on a pitched tile roof); hondecoeter-18-30 (bracketed balconies); wenslauer-1-35.
+- **Cost:** about 1.0M tokens this round; the wenslauer rerun alone took 190k.
+
 ## Faces round 12: crowns capped, arches kept, scaffold screened (2026-12-02)
 
 - **Neck proportions:** the chimney necks were not a prompt problem. `measuredCrown` in author.ts replaced the author's crown height with a skyline-plus-crown reading, which raised obrecht-19-27's necks from 1.1 to 1.93 storeys, above 3DBAG's roof max. Two caps now apply:
