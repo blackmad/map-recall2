@@ -1,0 +1,7 @@
+{
+ "canal-belt": ["herengracht", "keizersgracht", "prinsengracht", "singel", "leidsegracht", "reguliersgracht", "brouwersgracht"],
+ "jordaan": ["egelantiers", "anjeliers", "lindengracht", "tuin", "palm", "goudsbloemdwars", "goudsbloem", "wester", "egelantiersdwars", "linden", "palmgracht", "tuindwars", "anjeliersdwars", "lindendwars"],
+ "de-pijp": ["ostade", "cuyp", "lutma", "sarphatipark", "ceintuurbaan", "ruysdaelkade", "helst", "bol", "dou", "flinck", "steen", "tol", "toldwars", "hals", "heije"],
+ "oud-west": ["kinker", "bilderdijk", "bilderdijkkade", "lennep", "lennepkade", "overtoom", "clercq", "costa", "costakade", "borger", "helmers", "tollens", "kate"],
+ "west-postwar-candidates": ["marcantilaan", "slatuinenweg", "haarlemmerweg", "kostverloren", "wittenkade", "zwijgerlaan", "spaarndammer", "witten", "houtmankade", "admiralengracht", "jan"]
+}
