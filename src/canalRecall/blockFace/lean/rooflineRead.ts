@@ -203,11 +203,17 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
-/** The fitted upper storey (m) of a front at its eaves (fit.ts scales the storey weights to the eaves). */
-export function upperStoreyM(f: {storeyHeights?: number[]}, eavesM: number): number {
+/**
+ * The fitted upper storey (m) of a front at its eaves (fit.ts scales the storey weights to the eaves). A gabled front's
+ * storeys fill `eaves - 0.2` (fit.ts layoutFront), so its crownRise unit is that much shorter (`gabled`, Round E 3: the
+ * map divided by the eaves while the kit multiplied by eaves - 0.2, about 1.5 % of the rise).
+ */
+export function upperStoreyM(f: {storeyHeights?: number[]}, eavesM: number, gabled = false): number {
   const w = f.storeyHeights;
-  return w?.length ? w.at(-1)! * eavesM / w.reduce((s, x) => s + x, 0) : 3;
+  return w?.length ? w.at(-1)! * (eavesM - (gabled ? GABLED_STOREY_CUT_M : 0)) / w.reduce((s, x) => s + x, 0) : 3;
 }
+/** fit.ts lays a gabled front's storeys out under `eaves - 0.2`. */
+export const GABLED_STOREY_CUT_M = 0.2;
 
 /** The axes of a front whose centres stand inside a share span [a, b] of the front (the axis of most overlap if none). */
 export function axesUnder(f: {bays?: number | number[]; bayWidths?: number[]}, a: number, b: number): {from: number; to: number; edgeOff: number} | null {
@@ -381,7 +387,7 @@ export function mapRoofline(intent: BlockFaceIntent, resolved: Obj[], plots: Roo
         const snap = width.startsWith('stated') && width.includes('kept') ? 0 : width.startsWith('the strip') ? Math.min(r.snap, 0.2 * ppm / w) : r.snap;
         if (a < snap) a = 0; if (b > 1 - snap) b = 1;
         if (b - a < 0.2) { const c = (a + b) / 2; a = clamp(c - 0.1, 0, 0.8); b = a + 0.2; }
-        const m = gableCrown(e, p.eavesM, {from: r2(a), to: r2(b)}, halves ? (j === 0 ? 'left' : 'right') : undefined, r, {spanM: (r2(b) - r2(a)) * w / ppm, upperM: upperStoreyM(front0, p.eavesM)});
+        const m = gableCrown(e, p.eavesM, {from: r2(a), to: r2(b)}, halves ? (j === 0 ? 'left' : 'right') : undefined, r, {spanM: (r2(b) - r2(a)) * w / ppm, upperM: upperStoreyM(front0, p.eavesM, true)});
         if (width && !('limit' in m)) m.said.unshift(width);
         if ('limit' in m) { out.limits.push({component: 'gable outline', what: `${where} on ${p.pandId.slice(-6)}: ${m.limit}`}); said.push(`${p.pandId.slice(-6)} limit`); continue; }
         const hk = houseOf(p.pandId), cur = resolved[hk].fronts[0];

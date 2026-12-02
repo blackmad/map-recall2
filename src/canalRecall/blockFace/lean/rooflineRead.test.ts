@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {axesUnder, gableCrown, mapRoofline, measureGableOutline, measureGableShape, mergeCrests, normaliseRead1, rankLimits, ROOFLINE_READ1_SCHEMA, ROOFLINE_READ1_SYSTEM, skylineBumps, snapElements, unclaimedBumps, type RooflineElement, type RooflinePlot, type RooflineRead} from './rooflineRead.ts';
+import {axesUnder, gableCrown, upperStoreyM, mapRoofline, measureGableOutline, measureGableShape, mergeCrests, normaliseRead1, rankLimits, ROOFLINE_READ1_SCHEMA, ROOFLINE_READ1_SYSTEM, skylineBumps, snapElements, unclaimedBumps, type RooflineElement, type RooflinePlot, type RooflineRead} from './rooflineRead.ts';
 import type {BlockFaceIntent} from '../intent.ts';
 
 const PPM = 40;
@@ -209,4 +209,13 @@ test('Round E 3 one-call read: apexPiece and tipsEqual in the schema and prompt;
   const {finial: _f, ...base} = el({kind: 'gable'});
   const r = normaliseRead1({roof: {kind: 'flat', cover: 'unseen'}, elements: [{...base, apexPiece: 'spike'}, {...base, apexPiece: 'crab'}, {...base, apexPiece: 'none'}]});
   assert.deepEqual(r.elements.map(e => [e.finial, e.spike, e.apex]), [[false, true, 'spike'], [true, false, 'crab'], [false, false, 'none']]);
+});
+
+test('Round E 3 crownRise unit: a gabled front\'s top storey is fitted under eaves - 0.2, as fit.ts lays it out', () => {
+  const f = {storeyHeights: [4.5, 2.85, 2.9, 2.87]};
+  assert.ok(Math.abs(upperStoreyM(f, 14.1) - 2.87 * 14.1 / 13.12) < 1e-9);
+  assert.ok(Math.abs(upperStoreyM(f, 14.1, true) - 2.87 * 13.9 / 13.12) < 1e-9, 'hasebroek-105-115 133637: 3.04 m, the kit\'s attic storey');
+  // A measured point gable 2.16 m over 14.1 m eaves: crownRise x the kit's storey gives the strip apex back.
+  const m = gableCrown(el({kind: 'gable', outline: 'point', topM: 16.26}), 14.1, {from: 0.03, to: 0.59}, undefined, undefined, {upperM: upperStoreyM(f, 14.1, true)});
+  assert.ok('crown' in m && Math.abs(14.1 + m.crown.crownRise * upperStoreyM(f, 14.1, true) - 16.26) < 0.02);
 });
