@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Faces E-2: a roofline read, a roofline claim, one window cell per row (2026-12-02)
+
+- `rooflineRead.ts` and `scripts/block-face/lean/roofline-read.ts` produce an ordered inventory of every element above the cornice, from a closed list, and map it onto existing fields. Anything without a field goes to `schemaLimits`. Every flush skyline bump of at least 1 m by 0.8 m must be claimed by an element, or the face holds. `seriesWindow.ts` sets one window height and head line per series.
+- On mieris-14-22 the read reproduced E-1's raised blocks and gable positions with no hand edits. It drew the crest as a tip on every tread, which reads as a sawtooth, so E-1's approved shoulder-claw crest stays.
+- Better against the photo, and recorded: hasebroek-90-98 (vertical-sided wall gables, larger attic windows) and heije-41-53 (two gables and the raised centre block where Round A drew one triangle). Narrow steep gables came out too narrow on heije-40-56, hasebroek-105-115 and bellamy-127-141, which are not recorded.
+
 ## Faces E-1: judge in the photo's projection (2026-12-02)
 
 - Fable's third consult: the sheets compared a strip shot from about 10 m with an ortho elevation, so set-back roofs read compressed. Measured: a point d m behind the facade reads at c + (h − c)·D/(D + d), with camera c ≈ 2.44 m and D ≈ 10–11 m. A 2.4 m mansard reads 0.7–1.3 m. Round D's plumb `ridgeCap` was lowering real roofs (mieris-24-30 2.51 → 1.01 m).
