@@ -94,8 +94,14 @@ export const DORMER_HOSTED = " A proud dormer over that low roof needs a body (d
  * Round 20: the kit's refusals the revise must repair, as prompt lines, from the failing self-checks (compile-gates
  * detail `<pand6>/<gate>`). Only gates with a known author repair are listed; none = empty.
  */
-export function kitRepairs(checks: readonly {id: string; pass: boolean; detail?: string}[], plotOf: (pand6: string) => number | null): string[] {
+export function kitRepairs(checks: readonly {id: string; pass: boolean; detail?: string; design?: string}[], plotOf: (pand6: string) => number | null): string[] {
   const out: string[] = [];
+  // Round 20 (lairesse-7-19 round 19, held on opening-cols after two revise passes that never saw the count): the strip's
+  // window columns against the model's, per design, as the self-check measured them.
+  for (const c of checks) if (c.id === 'opening-cols' && !c.pass && c.detail) {
+    const plots = [...c.detail.matchAll(/(\d{6}) (?:strip(?:-wide)?|read) ([\d-]+) vs model (\d+)/g)].map(m => `plot ${plotOf(m[1]) ?? m[1]} photo ${m[2]}, drawn ${m[3]}`);
+    if (plots.length) out.push(`design ${c.design ?? '?'}: window columns per storey do not match the photo (${plots.join('; ')}): count the windows across one upper storey on the photo and set bays (or bayWidths/storeyAxes) to that count.`);
+  }
   for (const c of checks) if (c.id === 'compile-gates' && !c.pass) for (const m of (c.detail ?? '').matchAll(/(\d{6})\/dormers-hosted/g)) {
     const n = plotOf(m[1]);
     out.push(`plot ${n ?? m[1]}: the kit refused its dormers (dormers-hosted): white trim boxes standing more than 0.3 m over the roof top, with nothing behind them. Lower them to the photo's height (dormerSize.rise), give them a body (dormerBody), or, only if the photo shows the roof that high, roof.dormerFloor true.`);
@@ -126,7 +132,7 @@ If the render already reads like the photo, return an empty patch list.`;
 export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number; skyPlots?: readonly number[]; repairs?: readonly string[]}}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right. ${a.revise ? `Revision pass ${a.revise.pass}.` : `Compare round ${a.round}.`}
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-${a.revise ? reviseFocus(a.revise.pass, a.revise.of, a.revise.skyPlots) + '\n' : ''}${a.revise?.repairs?.length ? `THE KIT REFUSED (repair these first):\n${a.revise.repairs.map(r => `- ${r}`).join('\n')}\n` : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
+${a.revise ? reviseFocus(a.revise.pass, a.revise.of, a.revise.skyPlots) + '\n' : ''}${a.revise?.repairs?.length ? `THE KIT AND THE SELF-CHECK FOUND (repair these first):\n${a.revise.repairs.map(r => `- ${r}`).join('\n')}\n` : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
 CURRENT DESCRIPTION (designs, and per plot its design, crown/ground variant and placement):
 ${a.designs}
 

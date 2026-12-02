@@ -42,10 +42,16 @@ test('revise prompt: the proud-dormer ask names the host rule; a refusal becomes
   assert.equal(lines.length, 2);
   assert.match(lines[0], /^plot 3: the kit refused its dormers/);
   const p = patchPrompt({street: 'S', plots: 8, images: [], designs: '', digest: '', round: 1, revise: {pass: 2, of: 3, repairs: lines}});
-  assert.match(p, /THE KIT REFUSED \(repair these first\):\n- plot 3/);
-  assert.doesNotMatch(patchPrompt({street: 'S', plots: 8, images: [], designs: '', digest: '', round: 1, revise: {pass: 2, of: 3}}), /THE KIT REFUSED/);
+  assert.match(p, /THE KIT AND THE SELF-CHECK FOUND \(repair these first\):\n- plot 3/);
+  assert.doesNotMatch(patchPrompt({street: 'S', plots: 8, images: [], designs: '', digest: '', round: 1, revise: {pass: 2, of: 3}}), /THE KIT AND THE SELF-CHECK FOUND/);
 });
 
 test('glossary: dormers over a low roof', () => {
   assert.ok(KIT_GLOSSARY.some(l => l.startsWith('DORMERS OVER A LOW ROOF') && /dormers-hosted/.test(l)));
+});
+
+test('revise repairs: an opening-cols miss names the design, the plots and both counts (lairesse-7-19)', () => {
+  const lines = kitRepairs([{id: 'opening-cols', pass: false, design: 'd1', detail: 'window columns: 091058 strip-wide 5-7 vs model 3'}, {id: 'opening-cols', pass: true, design: 'd2', detail: 'window columns: 000001 strip 3 vs model 3'}], p => p === '091058' ? 1 : null);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^design d1: window columns .*plot 1 photo 5-7, drawn 3/);
 });
