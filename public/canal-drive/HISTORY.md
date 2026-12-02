@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Four more landmarks, and the Hemp Gallery's base (2026-12-02)
+
+Brick was measured against an in-frame white on two or three dates each:
+- **Ons' Lieve Heer op Solder:** `#786c62`, from 0.46–0.50 across three dates.
+- **Oost-Indisch Huis:** `#86716a`. Brick rows were picked between the stone bands from a luminance profile; the bands stay at the palette.
+- **Sexmuseum Venustempel:** `#766a65`.
+- **Allard Pierson, north elevation:** `#64564f`. The game frame is screened by its neighbours, so there is no usable pair.
+
+Hemp Gallery: the rusticated base is now grey stone `#474747` (it was navy), the joints are shadow lines, and the door panels are dark. Moving the panels onto the door face fixes a 4 cm floating-opening audit failure.
+
+Former C&A: the oriels, bands and quoins are tagged `#c8c3b6` (0.81–0.88 of white). The in-game change is invisible. The miss beside the photo is the oriel and bay geometry, not the colour.
+
+Skipped:
+- **Athenaeum:** one overcast date only.
+- **Dominicuskerk:** no white member.
+- **Begijnhofkapel:** the crop doesn't show the chapel front.
+- **Already hand-tinted:** Oudemanhuispoort, Raadhuisstraat-galerij, Arti and Coymanshuis.
+
 ## Faces round 16 (part 1) and three more landmarks (2026-12-02)
 
 Faces:
