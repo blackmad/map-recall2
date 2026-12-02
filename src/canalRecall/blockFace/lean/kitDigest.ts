@@ -150,6 +150,7 @@ export const NOT_FOR_AUTHORS: Readonly<Record<string, string>> = {
   basementDoor: 'canal-belt souterrain door (entrance.ts sets it)', stoopRails: 'canal-belt stoops (entrance.ts)', atticWindowWidth: 'canal-belt neck window; atticLight says it on faces',
   loggia: 'Transvaalbuurt 1922 loggias; no ring face', friezeVents: 'canal-belt attic lights', corbelTable: 'Duivelseiland corbel tables; no ring face', eavesOverhang: 'Plan Zuid flat-roof overhangs; no ring face',
   dormerParty: 'Treslong half dormers', dormerHoist: 'De Pijp shop rows', dormerCap: 'hoist caps (canal belt)',
+  dormerColour: 'code-set (partTone.ts reads the dormer body on the strip)',
 };
 
 /** The member names of an exported interface in the validator source (one level). */

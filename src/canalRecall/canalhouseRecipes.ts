@@ -126,7 +126,9 @@ export interface CanalhouseBalcony {
 export type CanalhouseDressing =
   | {id: string; kind: 'slab'; leftM: number; bottomM: number; widthM: number; heightM: number; depthM: number; surface: 'stone' | 'trim' | 'accent' | 'wall'}
   | {id: string; kind: 'awning'; style: 'straight' | 'dutch'; leftM: number; widthM: number; topM: number; dropM: number; projectM: number; valanceM: number; surface: 'awning'};
-export interface CanalhouseOrnament { id: string; profile: CanalhousePoint[]; depthM: number; fill?: 'trim' | 'wall' | 'stone' | 'accent' | 'shade' | 'shop'; rimWidthM?: number }
+export interface CanalhouseOrnament { id: string; profile: CanalhousePoint[]; depthM: number; fill?: 'trim' | 'wall' | 'stone' | 'accent' | 'shade' | 'shop'; rimWidthM?: number;
+  /** The field's own colour (#rrggbb) on the `fill` surface (an arch ring's measured tone, fit.ts `archRing.tone`). Absent = the surface's palette colour. */
+  colour?: string }
 /** One reusable lateral flight, including its independently observed open rail. */
 export interface CanalhouseApproach {
   topProfile:CanalhousePoint[]|null; groundM:number; backM:number; depthM:number;
@@ -966,7 +968,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         positive(o.depthM);if(o.depthM>.3||!o.id.trim()||ids.has(o.id))throw new Error('Invalid facade ornament');ids.add(o.id);
         if(o.profile.length<3||Math.abs(area(o.profile))<EPS||o.profile.some(([x,y])=>!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>length+EPS||y<0))throw new Error('Ornament escapes its facade');
         if(o.fill!==undefined&&!['trim','wall','stone','accent','shade','shop'].includes(o.fill))throw new Error('Unsupported ornament fill');
-        if(o.fill){const s=new T.Shape(o.profile.map(([x,y])=>new T.Vector2(x,y)));const g=new T.ExtrudeGeometry(s,{depth:o.depthM,bevelEnabled:false});g.translate(0,0,.09);add(g,o.fill,`ornament/${o.id}/field`,facade);}
+        if(o.colour!==undefined&&(!o.fill||!/^#[\da-f]{6}$/i.test(o.colour)))throw new Error('Invalid ornament colour');
+        if(o.fill){const s=new T.Shape(o.profile.map(([x,y])=>new T.Vector2(x,y)));const g=new T.ExtrudeGeometry(s,{depth:o.depthM,bevelEnabled:false});g.translate(0,0,.09);const m=add(g,o.fill,`ornament/${o.id}/field`,facade);if(o.colour!==undefined)m.material=new T.MeshStandardMaterial({color:o.colour,roughness:1});}
         if(o.rimWidthM!==undefined){positive(o.rimWidthM);for(let i=0;i<o.profile.length;i++){
           const [x,y]=o.profile[i],[xx,yy]=o.profile[(i+1)%o.profile.length],distance=Math.hypot(xx-x,yy-y);if(distance<EPS)continue;
           const g=new T.BoxGeometry(distance,o.rimWidthM,o.depthM);g.rotateZ(Math.atan2(yy-y,xx-x));g.translate((x+xx)/2,(y+yy)/2,.1+o.depthM);add(g,'trim',`ornament/${o.id}/rim`,facade);

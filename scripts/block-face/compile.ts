@@ -32,7 +32,7 @@ import type {KitRetailInput} from '../../src/canalRecall/kitRetail/kitRetail.ts'
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS = 'public/canal-drive/models/ordinary-buildings/chunks';
 
-export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailInput; outDir?: string; /** An intent other than faces/<face>/intent.json (the lean pipeline's candidate). */ intent?: unknown} = {}) {
+export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailInput; outDir?: string; /** An intent other than faces/<face>/intent.json (the lean pipeline's candidate). */ intent?: unknown; /** The part-tone mask compile (lean/partMask.ts): repaint by part class, skip the GLB audit. */ paintParts?: (group: import('three').Object3D) => void} = {}) {
   const t0 = performance.now();
   const dir = path.join(FACES, faceId), discovery = JSON.parse(await fs.readFile(path.join(dir, 'discovery.json'), 'utf8'));
   const face = validateBlockFace(extra.intent !== undefined ? JSON.parse(JSON.stringify(extra.intent)) : JSON.parse(await fs.readFile(path.join(dir, 'intent.json'), 'utf8')), discovery.members, fileTypeLoader());
@@ -46,7 +46,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   const photoGables = face.continuity.crownFromPhoto?.length ? await photoReadings(faceId) : undefined;
   const roofArg = arg('roof') as 'recipe' | 'survey' | undefined;
   if (roofArg && !['recipe', 'survey'].includes(roofArg)) throw Error('--roof=recipe|survey');
-  const result = await compileBlockFace(face, facts, name, {inferRears: !process.argv.includes('--no-rears'), strip, photoGables, roofSource: roofArg, terrainAt: sharedTerrain(), ...(extra.kitRetail ? {kitRetail: extra.kitRetail} : {})});
+  const result = await compileBlockFace(face, facts, name, {inferRears: !process.argv.includes('--no-rears'), strip, photoGables, roofSource: roofArg, terrainAt: sharedTerrain(), ...(extra.kitRetail ? {kitRetail: extra.kitRetail} : {}), ...(extra.paintParts ? {paintParts: extra.paintParts} : {})});
   if (result.recipeRoofs) for (const r of result.recipeRoofs) console.log(`  ${r.bands ? 'front' : 'recipe'} roof ${r.pandId.slice(-6)}: ${r.form} eaves ${r.eavesM} -> ridge ${r.ridgeM} m (3DBAG p95 ${r.capM}, max ${r.surveyMaxM}${r.crownTopM !== undefined ? `; crown line ${r.crownTopM}` : ''}); main depth ${r.mainDepthM}/${r.plotDepthM} m; wings ${r.wings.map(w => `${w.areaM2} m2 @${w.heightM}`).join(' ') || 'none'}; surfaces ${r.surfacesBefore} -> ${r.surfacesAfter}${r.bands ? ' | bands ' + r.bands.map(b => `${b.id} ${b.form} ${b.eavesM}->${b.ridgeM}${b.pitchDeg !== undefined ? ` @${b.pitchDeg}°` : ''}${b.sideEavesM !== undefined ? ` sides ${b.sideEavesM}` : ''}`).join(', ') : ''}${r.notes.length ? ' | ' + r.notes.join('; ') : ''}`);
   if (result.rowClamps) for (const c of result.rowClamps) console.log(`  row clamp ${c.pandId.slice(-6)} (${c.row}): ${c.note}`);
   if (result.photoCrowns) console.log(`  crowns from photo: ${result.photoCrowns.patches.map(p => `${p.pandId.slice(-6)}/${p.frontId} ${JSON.stringify(p.set)}`).join('; ') || 'none'}${result.photoCrowns.kept.length ? ` | kept authored: ${result.photoCrowns.kept.map(k => `${k.pand.slice(-6)}/${k.front} (${k.why})`).join('; ')}` : ''}`);
@@ -56,6 +56,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   await fs.writeFile(glbPath, result.chunk.glb);
   // The shared GLB audit, on what ships.
   let audit: any;
+  if (extra.paintParts) { await fs.writeFile(path.join(out, 'report.json'), JSON.stringify({face: faceId, name, mask: true, perPand: result.perPand, frame: result.chunk.frame}, null, 1) + '\n'); return undefined as never; /* the mask compile: callers read the chunk, not the result */ }
   try { audit = {exit: 0, out: execFileSync('npx', ['tsx', 'scripts/audit-glb-quality.ts', `--file=${glbPath}`], {encoding: 'utf8'}).trim().split('\n').slice(-12)}; }
   catch (e: any) { audit = {exit: e.status, out: String(e.stdout ?? '').trim().split('\n').slice(-12)}; }
   // The audit's hole check does not know party walls: trimming leaves the outline of each covered party wall as an

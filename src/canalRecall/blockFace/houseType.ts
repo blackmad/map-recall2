@@ -21,7 +21,7 @@ import type {HouseDesign, RhythmSpec} from './intent.ts';
 
 /** Everything above the cornice line: a crown variant sets exactly these (and nothing else). */
 export const CROWN_KEYS = ['gable', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'crownFinial',
-  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'crownGroups', 'tower', 'towers', 'hoist', 'parapet', 'eavesOverhang', 'dormerSize', 'dormerWindow', 'dormerLights', 'renderedGable', 'dormerBody', 'dormerHoist', 'shouldered', 'crownHalf', 'atticWindowWidth'] as const;
+  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'crownGroups', 'tower', 'towers', 'hoist', 'parapet', 'eavesOverhang', 'dormerSize', 'dormerWindow', 'dormerLights', 'renderedGable', 'dormerBody', 'dormerColour', 'dormerHoist', 'shouldered', 'crownHalf', 'atticWindowWidth'] as const;
 /**
  * Body fields a crown variant may also set (a gabled variant drops the cornice its cornice variant has). `windowHead` and
  * `windowSurround` (round 4, Ruyschstraat 323/355/371): the gabled houses of a row carry square heads with keystones

@@ -108,7 +108,7 @@ export function addTimberBalconies(group: T.Group, intent: CanalHouseIntent, rec
     const palette = recipe.elevations.find(e => e.id === f.id)?.palette?.value ?? recipe.palette.value;
     const trim = material(palette.trim), iron = material(palette.door), stone = material(palette.stone ?? palette.trim), ironDark = material(STONE_CONSOLE_IRON);
     for (const b of f.timberBalconies) {
-      const g = timberBalconyGeometry(b), slab = b.kind === 'stone-console' ? stone : b.kind === 'iron-bracketed' ? ironDark : trim;
+      const g = timberBalconyGeometry(b), slab = b.colour ? material(b.colour) : b.kind === 'stone-console' ? stone : b.kind === 'iron-bracketed' ? ironDark : trim;
       // Surface `paint` (slot paint: painted timber and iron, the frame texture cell, its own colour), not trim/door: those
       // export as opening slots, and the glb audit judged the brackets and the 0.6 m guard returns as windows outside their
       // wall (nassau-145-152, 18 parts; lane H7 r3, #354), as it did timber dormers (#81, dormerBody).

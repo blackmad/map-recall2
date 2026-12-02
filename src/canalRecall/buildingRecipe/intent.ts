@@ -567,6 +567,12 @@ export interface FrontIntent {
   windowHead?: {kind: typeof WINDOW_HEADS[number]; storeys?: number[];
       /** Segmental heads: the arch rise in metres (0.04..0.4) instead of 0.08 x the window width (Plantage Badlaan 13-21: a flattened basket arch, 0.15). Absent = byte-identical. */
       rise?: number; archRing?: {colour: typeof ARCH_RING_COLOURS[number]; style?: typeof ARCH_RING_STYLES[number]; keystone?: boolean; widthCourses?: number;
+      /**
+       * The ring's own colour (#rrggbb), drawn on the `colour` surface (part-tone round, 2026-12-02: mieris-24-30's flush
+       * salmon voussoirs at 1.5x the wall's luma had no slot; band and stone colour other parts). Set by code from the strip
+       * (lean/partTone.ts), never invented. Absent = byte-identical.
+       */
+      tone?: string;
       /** `style: springers`: [length outward from the arch foot, height] in metres (default [0.14, 0.18]). */
       springerSize?: [number, number];
       /** Relieving arches only: `round` = a semicircle over the span (rise = half the span) instead of the segmental 0.25. */
@@ -656,7 +662,13 @@ export interface FrontIntent {
     /** Storeys (of `storeys`) built in `style`; the others keep the library guard (a balconette over a timber balcony, Nassaukade 148). Default every storey. */
     styleStoreys?: number[];
     /** Bays per storey where they differ from `bays` (key = storey index): a full-width balcony on storey 1 under centre ones (Nassaukade 147). */
-    storeyBays?: Record<string, number[]> };
+    storeyBays?: Record<string, number[]>;
+    /**
+     * The platform and its consoles or brackets as the photo shows them (#rrggbb; timber-bracketed, stone-console and
+     * iron-bracketed only), instead of the trim, stone or iron colour (part-tone round, 2026-12-02: mieris-24-30's dark iron
+     * consoles drawn as white stone slabs). Set by code from the strip (lean/partTone.ts). Absent = byte-identical.
+     */
+    colour?: string };
   /**
    * Glazed bay windows (erkers). `bay`: the windows of these upper storeys in that bay become one projecting three-face
    * bay each. `bays` instead of `bay` (Amsterdam School multi-bay erker): ONE bay projecting 0.55 m over the span of the
@@ -935,6 +947,12 @@ export interface FrontIntent {
    * pediment or pointed front) in the wall colour; the frame, bars and pane stay trim and glass.
    */
   dormerBody?: typeof DORMER_BODIES[number];
+  /**
+   * The dormer body (cheeks, back, apron and front posts) as the photo shows it (#rrggbb), drawn smooth in that colour
+   * (part-tone round, 2026-12-02: bast-18-30 and mieris-14-22's white dormers drawn grey or as zinc boxes). Set by code
+   * from the strip (lean/partTone.ts). Absent = byte-identical.
+   */
+  dormerColour?: string;
   /**
    * A measured window in a solid dormer front (Djambistraat 1-35, Soendastraat 2-36, 1913: a 2.0 m pointed brick dormer holding
    * a 0.85 m two-light window over an apron): the window is `light` wide (0.4..2, clamped to leave 0.1 m posts) and sits on an
@@ -2126,6 +2144,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (f.balconies.rail !== undefined) { oneOf(f.balconies.rail, BALCONY_RAILS, `${at}.balconies.rail`); if (!platformStyle) problems.push(`${at}.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console or iron-bracketed one)`); }
       if (platformStyle && f.balconies.projecting) problems.push(`${at}.balconies: ${f.balconies.style} already projects; drop projecting`);
       if (platformStyle && f.repeat) problems.push(`${at}.balconies.style: ${f.balconies.style} not on a repeated front`);
+      if (f.balconies.colour !== undefined && (!platformStyle || typeof f.balconies.colour !== 'string' || !/^#[0-9a-f]{6}$/i.test(f.balconies.colour))) problems.push(`${at}.balconies.colour: "#rrggbb", on a timber-bracketed, stone-console or iron-bracketed balcony`);
       const bs = f.balconies.styleStoreys;
       if (bs !== undefined && (!f.balconies.style || !Array.isArray(bs) || !bs.length || bs.some(v => !f.balconies!.storeys.includes(v)))) problems.push(`${at}.balconies.styleStoreys: a style, and storeys from balconies.storeys`);
       for (const [k, v] of Object.entries(f.balconies.storeyBays ?? {})) {
@@ -2626,7 +2645,8 @@ function windowProblems(f: FrontIntent, at: string, oneOf: (v: unknown, allowed:
     if (h?.rise !== undefined && (h.kind !== 'segmental' || !(typeof h.rise === 'number' && h.rise >= 0.04 && h.rise <= 0.4))) p.push(`${at}.windowHead.rise: metres 0.04..0.4, only on a segmental head`);
     const r = h?.archRing;
     if (r !== undefined) {
-      for (const k of Object.keys(r ?? {})) if (!['colour', 'style', 'keystone', 'widthCourses', 'springerSize', 'shape', 'springGap'].includes(k)) p.push(`${at}.windowHead.archRing.${k}: unknown field (colour, style, keystone, widthCourses, springerSize, shape, springGap)`);
+      for (const k of Object.keys(r ?? {})) if (!['colour', 'style', 'keystone', 'widthCourses', 'springerSize', 'shape', 'springGap', 'tone'].includes(k)) p.push(`${at}.windowHead.archRing.${k}: unknown field (colour, style, keystone, widthCourses, springerSize, shape, springGap, tone)`);
+      if (r?.tone !== undefined && !(typeof r.tone === 'string' && /^#[0-9a-f]{6}$/i.test(r.tone))) p.push(`${at}.windowHead.archRing.tone: "#rrggbb"`);
       const sz = r?.springerSize;
       if (sz !== undefined && (r.style !== 'springers' || !Array.isArray(sz) || sz.length !== 2 || sz.some(v => !(typeof v === 'number' && v >= 0.06 && v <= 0.6)))) p.push(`${at}.windowHead.archRing.springerSize: [length, height] metres 0.06..0.6, with style "springers"`);
       if (r?.springGap !== undefined && (h?.kind !== 'relieving' || !(typeof r.springGap === 'number' && r.springGap >= 0 && r.springGap <= 1.2))) p.push(`${at}.windowHead.archRing.springGap: metres 0..1.2, only on a relieving arch`);
@@ -2709,6 +2729,7 @@ function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where
   if (f.roofFront === 'mansard' && f.gable !== 'cornice' && f.gable !== 'flat') problems.push(`${at}.roofFront: a mansard rises behind a cornice/flat front (gable ${f.gable})`);
   if (f.dormerCap !== undefined) problems.push(...dormerCapProblems(f, at));
   if (f.dormerStyle !== undefined) { oneOf(f.dormerStyle, DORMER_STYLES, `${at}.dormerStyle`); if (!f.dormers) problems.push(`${at}.dormerStyle: needs dormers >= 1`); }
+  if (f.dormerColour !== undefined && (!f.dormers || typeof f.dormerColour !== 'string' || !/^#[0-9a-f]{6}$/i.test(f.dormerColour))) problems.push(`${at}.dormerColour: "#rrggbb", with dormers >= 1`);
   if (f.dormerBody !== undefined) {
     if (!(DORMER_BODIES as readonly unknown[]).includes(f.dormerBody)) problems.push(`${at}.dormerBody: one of ${DORMER_BODIES.join(', ')} (or leave it out)`);
     if (!f.dormers) problems.push(`${at}.dormerBody: needs dormers >= 1`);

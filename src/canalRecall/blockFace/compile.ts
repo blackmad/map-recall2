@@ -595,6 +595,11 @@ export interface FacePlanOptions {
    * than the strip, and side street faces with shop use draw a shopfront (cornerShop.ts). Absent = byte-identical.
    */
   kitRetail?: KitRetailInput;
+  /**
+   * The part-tone mask compile (lean/partMask.ts `paintParts`): called on every compiled house group before it is baked,
+   * to repaint its meshes by part class. Review only; absent = byte-identical.
+   */
+  paintParts?: (group: T.Object3D) => void;
 }
 
 /** What the face compile decides before any GLB exists: the facts every pand is compiled from, and how its roof was chosen. */
@@ -737,7 +742,8 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const maxTriangles = BUDGET_TRIANGLES * intents[i].fronts.length - groupTriangles(built.group);
     rears.set(input.id, addInferredRear(built.group, f, built.anchorRD, report.storeyHeightsM, report.eavesM, built.recipe.palette.value.glass, built.recipe.palette.value.trim, ground.facts.filter((_, j) => j !== i), {maxTriangles}));
   };
-  const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate});
+  const paint = options.paintParts, decorated = paint ? (built: CompiledBuilding, input: {id: string}, i: number) => { decorate?.(built, input); paint(built.group); } : decorate;
+  const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate: decorated});
   let chunk = await compile();
   const frontSnaps: FrontSnap[] = [];
   for (let pass = 0; pass < 2; pass++) {

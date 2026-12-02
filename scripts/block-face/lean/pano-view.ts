@@ -24,6 +24,10 @@ import {medianFuse} from '../../../src/canalRecall/blockFace/strip.ts';
 import {panoView} from '../../../src/canalRecall/blockFace/lean/stripProjection.ts';
 import {readRaw, type Raw} from './windowSize.ts';
 import {skyline} from './skyline.ts';
+import {glbFile, pngOf} from '../../../src/canalRecall/glbRaster/render.ts';
+import {buildScene} from '../../../src/canalRecall/glbRaster/look.ts';
+import {rasteriseScene, srgbDecode} from '../../../src/canalRecall/glbRaster/raster.ts';
+import {idOfByte, idOfCodeHex, MASK_STEP, OTHER_ID} from '../../../src/canalRecall/blockFace/lean/partMask.ts';
 
 const SKY: [number, number, number] = [159, 184, 207];
 type Strip = {image: string; pixelsPerMetre: number; width: number; height: number; heightM: number; groundNAP: number; frame: {midRD: number[]; uRD: number[]; nRD: number[]}; x0M: number; x1M: number; cameraHeightM?: number;
@@ -42,14 +46,45 @@ export async function spanPoses(strip: Strip): Promise<Map<string, {x: number; y
   return out;
 }
 
-/** The model drawn as the strip sees it: strip-sized RGB, sky where nothing is drawn (the strip's grey where no pose). */
-export async function modelAsStrip(face: string, dir: string, o: {primary?: boolean} = {}): Promise<{png: Buffer; cams: {pandId: string; standoffM: number[]; heightM: number[]}[]}> {
+/**
+ * The part mask (lean/partMask.ts) of a painted chunk drawn from one view: unlit, no supersampling, black where nothing is
+ * drawn; the red byte is the part id (idOfByte).
+ */
+async function renderMask(glb: string, v: {eye: number[]; target: number[]; fov: number; width: number; height: number}): Promise<Buffer> {
+  const g = await glbFile(glb);
+  const coded = {...g, materials: g.materials.map(m => {
+    const id = idOfCodeHex(m.name.split('_')[0]), r = srgbDecode(id * MASK_STEP / 255);
+    return {...m, unlit: true, baseColorTexture: null, baseColor: [r, 0, 0, 1] as [number, number, number, number], emissive: [0, 0, 0] as [number, number, number], alphaMode: 'OPAQUE' as const};
+  })};
+  const scene = buildScene([{glb: coded}], {look: 'flat', ground: null, forceDoubleSided: true});
+  return pngOf(rasteriseScene(scene, {eye: v.eye, target: v.target, fov: v.fov, width: v.width, height: v.height}, {supersample: 1, background: [0, 0, 0]}));
+}
+
+/** Per pixel, the commonest id over the crops (a mask is fused by vote, not by median). */
+function modeFuse(crops: Uint8ClampedArray[], w: number, h: number): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(w * h * 4), n = new Uint16Array(OTHER_ID + 1);
+  for (let i = 0; i < w * h; i++) {
+    n.fill(0);
+    for (const c of crops) n[idOfByte(c[i * 4])]++;
+    let best = 0;
+    for (let k = 1; k <= OTHER_ID; k++) if (n[k] > n[best]) best = k;
+    out[i * 4] = best * MASK_STEP; out[i * 4 + 3] = 255;
+  }
+  return out;
+}
+
+/**
+ * The model drawn as the strip sees it: strip-sized RGB, sky where nothing is drawn (the strip's grey where no pose).
+ * With `mask` (a painted chunk, lean/partMask.ts), the part-id mask in the same frame instead: red byte = id, 0 = none.
+ */
+export async function modelAsStrip(face: string, dir: string, o: {primary?: boolean; mask?: string} = {}): Promise<{png: Buffer; cams: {pandId: string; standoffM: number[]; heightM: number[]}[]}> {
   const strip: Strip = JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8'));
   const report = JSON.parse(fs.readFileSync(path.join(dir, 'report.json'), 'utf8'));
-  const glb = path.join(dir, 'chunk.glb'), fr = report.frame as {midRD: number[]; uRD: number[]; nRD: number[]};
+  const glb = o.mask ?? path.join(dir, 'chunk.glb'), fr = report.frame as {midRD: number[]; uRD: number[]; nRD: number[]};
+  const BG: [number, number, number] = o.mask ? [0, 0, 0] : SKY;
   const local = (rd: readonly number[]): [number, number] => [(rd[0] - fr.midRD[0]) * fr.uRD[0] + (rd[1] - fr.midRD[1]) * fr.uRD[1], (rd[0] - fr.midRD[0]) * fr.nRD[0] + (rd[1] - fr.midRD[1]) * fr.nRD[1]];
   const poses = await spanPoses(strip), W = strip.width, H = strip.height, ppm = strip.pixelsPerMetre, top = strip.heightM;
-  const canvas = Buffer.alloc(W * H * 3, 128), cams: {pandId: string; standoffM: number[]; heightM: number[]}[] = [];
+  const canvas = Buffer.alloc(W * H * 3, o.mask ? 0 : 128), cams: {pandId: string; standoffM: number[]; heightM: number[]}[] = [];
   for (const sp of strip.spans) {
     const facts = JSON.parse(fs.readFileSync(path.join(FACES, face, 'pands', sp.pandId, 'facts.json'), 'utf8'));
     let [a, b] = (facts.fronts[0].endpointsRD as number[][]).map(local);
@@ -62,15 +97,15 @@ export async function modelAsStrip(face: string, dir: string, o: {primary?: bool
       const [ex, ez] = local([pose.x, pose.y]), v = panoView({eye: [ex, pose.z - strip.groundNAP, ez], a, b, topM: top, ppm});
       if (!v) continue;
       cam.standoffM.push(+v.standoffM.toFixed(2)); cam.heightM.push(+(pose.z - strip.groundNAP).toFixed(2));
-      const [img] = await renderModels([{file: glb}], [{eye: v.eye, target: v.target, fov: v.fov, width: v.width, height: v.height, background: '#9fb8cf', noGround: true}]);
+      const [img] = o.mask ? [await renderMask(glb, v)] : await renderModels([{file: glb}], [{eye: v.eye, target: v.target, fov: v.fov, width: v.width, height: v.height, background: '#9fb8cf', noGround: true}]);
       // The crop may run past the render's edge by a pixel of rounding: extend with sky.
-      const ext = await sharp(img).extend({top: 4, bottom: 4, left: 4, right: 4, background: {r: SKY[0], g: SKY[1], b: SKY[2]}}).toBuffer();
-      const cut = await sharp(ext).extract({left: v.crop.left + 4, top: v.crop.top + 4, width: v.crop.width, height: v.crop.height}).resize(wpx, H, {fit: 'fill'}).ensureAlpha().raw().toBuffer();
+      const ext = await sharp(img).extend({top: 4, bottom: 4, left: 4, right: 4, background: {r: BG[0], g: BG[1], b: BG[2]}}).toBuffer();
+      const cut = await sharp(ext).extract({left: v.crop.left + 4, top: v.crop.top + 4, width: v.crop.width, height: v.crop.height}).resize(wpx, H, o.mask ? {fit: 'fill', kernel: 'nearest'} : {fit: 'fill'}).ensureAlpha().raw().toBuffer();
       crops.push(new Uint8ClampedArray(cut.buffer, cut.byteOffset, cut.length));
     }
     cams.push(cam);
     if (!crops.length) continue;
-    const fused = medianFuse(crops, wpx, H);
+    const fused = o.mask ? modeFuse(crops, wpx, H) : medianFuse(crops, wpx, H);
     for (let y = 0; y < H; y++) for (let x = 0; x < wpx; x++) {
       const X = sp.px[0] + x;
       if (X < 0 || X >= W) continue;
@@ -87,7 +122,7 @@ export async function modelAsStrip(face: string, dir: string, o: {primary?: bool
     out = Buffer.alloc(canvas.length);
     for (let y = 0; y < H; y++) {
       const hm = ((H - y) / ppm - foot.offsetM) / k, my = Math.round(H - hm * ppm);
-      if (hm < 0 || my < 0 || my >= H) { for (let x = 0; x < W; x++) out.set(SKY, (y * W + x) * 3); continue; }
+      if (hm < 0 || my < 0 || my >= H) { for (let x = 0; x < W; x++) out.set(BG, (y * W + x) * 3); continue; }
       canvas.copy(out, y * W * 3, my * W * 3, (my + 1) * W * 3);
     }
   }
