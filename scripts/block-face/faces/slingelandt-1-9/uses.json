@@ -1,0 +1,104 @@
+{
+ "street": "Van Slingelandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107884",
+   "addresses": [
+    "Van Slingelandtstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 1",
+     "use": "industriefunctie",
+     "areaM2": 317,
+     "bagId": "0363010000846182"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151133",
+   "addresses": [
+    "Van Slingelandtstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000846184"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104107754,
+     "lngLat": [
+      4.8659377,
+      52.3818859
+     ],
+     "tags": {
+      "name": "Garnier Keukencentrum",
+      "shop": "kitchen",
+      "website": "https://www.garnierkeukencentrum.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012123656",
+   "addresses": [
+    "Van Slingelandtstraat 5",
+    "Van Slingelandtstraat 7",
+    "Van Slingelandtstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 5",
+     "use": "industriefunctie",
+     "areaM2": 274,
+     "bagId": "0363010000846186"
+    },
+    {
+     "address": "Van Slingelandtstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846190"
+    },
+    {
+     "address": "Van Slingelandtstraat 7A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000846189"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165972",
+   "addresses": [
+    "Van Slingelandtstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 9",
+     "use": "industriefunctie",
+     "areaM2": 250,
+     "bagId": "0363010000846191"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

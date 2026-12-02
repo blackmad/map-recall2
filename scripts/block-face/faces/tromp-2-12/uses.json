@@ -1,0 +1,121 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166491",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 98",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000559259"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5782829376,
+     "lngLat": [
+      4.8595375,
+      52.3724091
+     ],
+     "tags": {
+      "name": "Slijterij de Ruyter",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161328",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000731026"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164924",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000731034"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155963",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000731042"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164107",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000731050"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166513",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000731058"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

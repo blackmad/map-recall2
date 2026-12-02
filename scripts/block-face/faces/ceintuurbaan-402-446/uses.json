@@ -1,0 +1,580 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233579",
+   "addresses": [
+    "Ceintuurbaan 446"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 446-H",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000603158"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817835857,
+     "lngLat": [
+      4.9030582,
+      52.3552354
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "446-1",
+      "addr:postcode": "1074EC",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2025-06-12",
+      "check_date:opening_hours": "2025-06-12",
+      "name": "Ceintuur's Gebruikte Goederen",
+      "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00",
+      "phone": "+31 20 673 0347",
+      "shop": "appliance",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "http://ceintuursgebruiktegoederen.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159149",
+   "addresses": [
+    "Ceintuurbaan 444"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 444-H",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000603154"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164657",
+   "addresses": [
+    "Ceintuurbaan 442"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 442-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000603150"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159167",
+   "addresses": [
+    "Ceintuurbaan 440"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 440-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000603146"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162986",
+   "addresses": [
+    "Ceintuurbaan 438"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 438-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000603142"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162439",
+   "addresses": [
+    "Ceintuurbaan 436"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 436-H",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000603138"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157087",
+   "addresses": [
+    "Ceintuurbaan 434"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 434-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000603134"
+    },
+    {
+     "address": "Ceintuurbaan 434-H",
+     "use": "winkelfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012071210"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817835833,
+     "lngLat": [
+      4.902648,
+      52.3551011
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "434-H",
+      "addr:postcode": "1074EB",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2022-11-03",
+      "name": "Bol & Sanders",
+      "opening_hours": "Mo-Tu,Th-Sa 10:00-18:00; We,Su off",
+      "payment:american_express": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "musical_instrument",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157116",
+   "addresses": [
+    "Ceintuurbaan 432"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 432-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000603130"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817835828,
+     "lngLat": [
+      4.90261,
+      52.3550748
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "432",
+      "addr:postcode": "1074EB",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "cuisine": "tibetan",
+      "diet:vegetarian": "yes",
+      "name": "Momo Tibet",
+      "opening_hours": "Tu-Th 12:00-22:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
+      "phone": "+31 97005274357",
+      "source:date": "2014-03-24",
+      "website": "https://www.momotibet.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161577",
+   "addresses": [
+    "Ceintuurbaan 430"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12886632293,
+     "lngLat": [
+      4.9024588,
+      52.3551201
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166687",
+   "addresses": [
+    "Ceintuurbaan 428"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165217",
+   "addresses": [
+    "Ceintuurbaan 426"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 426-H",
+     "use": "winkelfunctie",
+     "areaM2": 229,
+     "bagId": "0363010000603120"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236254",
+   "addresses": [
+    "Ceintuurbaan 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 424-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000603116"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162345",
+   "addresses": [
+    "Ceintuurbaan 422"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 422-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000603112"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12886610825,
+     "lngLat": [
+      4.9022124,
+      52.3550342
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "26",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157127",
+   "addresses": [
+    "Ceintuurbaan 420"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 420-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000603108"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13898624606,
+     "lngLat": [
+      4.9021576,
+      52.3549452
+     ],
+     "tags": {
+      "name": "Deugd Erdem",
+      "opening_hours": "Tu-Fr 09:00-18:30; Mo 13:00-18:30; Sa 09:00-17:30; Su off",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155861",
+   "addresses": [
+    "Ceintuurbaan 418"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 418-H",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000603104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156306",
+   "addresses": [
+    "Ceintuurbaan 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 416-H",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000603100"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817835555,
+     "lngLat": [
+      4.9020301,
+      52.3549012
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "416-H",
+      "addr:postcode": "1074EA",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2025-08-25",
+      "name": "Schiffmacher en Veldhoen",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162825",
+   "addresses": [
+    "Ceintuurbaan 414"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 414-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003684884"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159851",
+   "addresses": [
+    "Ceintuurbaan 412"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12886633731,
+     "lngLat": [
+      4.9018098,
+      52.3549051
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "20",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236251",
+   "addresses": [
+    "Ceintuurbaan 402",
+    "Ceintuurbaan 406",
+    "Ceintuurbaan 408",
+    "Ceintuurbaan 410"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 406-H",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000603080"
+    },
+    {
+     "address": "Ceintuurbaan 410-H",
+     "use": "winkelfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000603089"
+    },
+    {
+     "address": "Ceintuurbaan 406-H",
+     "use": "industriefunctie",
+     "areaM2": 312,
+     "bagId": "0363010003716759"
+    },
+    {
+     "address": "Ceintuurbaan 408-H",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010011117850"
+    },
+    {
+     "address": "Ceintuurbaan 406-H",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012066761"
+    },
+    {
+     "address": "Ceintuurbaan 402-H",
+     "use": "winkelfunctie",
+     "areaM2": 746,
+     "bagId": "0363010012084716"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12886633731,
+     "lngLat": [
+      4.9018098,
+      52.3549051
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "20",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236643",
+   "addresses": [
+    "Ceintuurbaan 402",
+    "Ceintuurbaan 404"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 402-H",
+     "use": "winkelfunctie",
+     "areaM2": 298,
+     "bagId": "0363010000603074"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1208516713,
+     "lngLat": [
+      4.9015313,
+      52.3547358
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "402-H",
+      "addr:postcode": "1074EA",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Ceintuurbaan",
+      "brand": "Ekoplaza Foodmarqt",
+      "brand:website": "https://www.ekoplaza.nl/nl/foodmarqt",
+      "brand:wikidata": "Q140024015",
+      "email": "ceintuurbaan@ekoplaza.nl",
+      "name": "Ekoplaza Foodmarqt",
+      "not:brand:wikidata": "Q47017915",
+      "opening_hours": "Mo-Sa 08:30-20:30; Su 09:00-20:00",
+      "operator": "Ekoplaza",
+      "operator:wikidata": "Q47017915",
+      "organic": "only",
+      "payment:cards": "yes",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 787 0203",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ekoplaza.nl/nl/winkels/ekoplaza-foodmarqt-ceintuurbaan",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

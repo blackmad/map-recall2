@@ -1,0 +1,408 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061415",
+   "addresses": [
+    "Rustenburgerstraat 90",
+    "Rustenburgerstraat 92A",
+    "Rustenburgerstraat 92B",
+    "Rustenburgerstraat 92C",
+    "Rustenburgerstraat 94A",
+    "Rustenburgerstraat 94B",
+    "Rustenburgerstraat 94C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 92A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799212"
+    },
+    {
+     "address": "Rustenburgerstraat 92B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799213"
+    },
+    {
+     "address": "Rustenburgerstraat 92C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000799214"
+    },
+    {
+     "address": "Rustenburgerstraat 94A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000799215"
+    },
+    {
+     "address": "Rustenburgerstraat 94B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000799216"
+    },
+    {
+     "address": "Rustenburgerstraat 94C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000799217"
+    },
+    {
+     "address": "Rustenburgerstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000799211"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161360",
+   "addresses": [
+    "Rustenburgerstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000799210"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149755",
+   "addresses": [
+    "Rustenburgerstraat 86A",
+    "Rustenburgerstraat 86B",
+    "Rustenburgerstraat 86C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 86A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000799207"
+    },
+    {
+     "address": "Rustenburgerstraat 86B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000799208"
+    },
+    {
+     "address": "Rustenburgerstraat 86C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000799209"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156196",
+   "addresses": [
+    "Rustenburgerstraat 82",
+    "Rustenburgerstraat 82B",
+    "Rustenburgerstraat 82C",
+    "Rustenburgerstraat 82D",
+    "Rustenburgerstraat 82A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000799206"
+    },
+    {
+     "address": "Rustenburgerstraat 82B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012126855"
+    },
+    {
+     "address": "Rustenburgerstraat 82C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012126856"
+    },
+    {
+     "address": "Rustenburgerstraat 82D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012126857"
+    },
+    {
+     "address": "Rustenburgerstraat 82A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012126854"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159609",
+   "addresses": [
+    "Rustenburgerstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000799205"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160296",
+   "addresses": [
+    "Rustenburgerstraat 78",
+    "Rustenburgerstraat 78A",
+    "Rustenburgerstraat 78B",
+    "Rustenburgerstraat 78C",
+    "Rustenburgerstraat 78D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000799204"
+    },
+    {
+     "address": "Rustenburgerstraat 78A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012126728"
+    },
+    {
+     "address": "Rustenburgerstraat 78B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012126729"
+    },
+    {
+     "address": "Rustenburgerstraat 78C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012126730"
+    },
+    {
+     "address": "Rustenburgerstraat 78D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012126731"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073493",
+   "addresses": [
+    "Rustenburgerstraat 72",
+    "Rustenburgerstraat 74A",
+    "Rustenburgerstraat 74B",
+    "Rustenburgerstraat 74C",
+    "Rustenburgerstraat 76A",
+    "Rustenburgerstraat 76B",
+    "Rustenburgerstraat 76C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000799191"
+    },
+    {
+     "address": "Rustenburgerstraat 74A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799195"
+    },
+    {
+     "address": "Rustenburgerstraat 74B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799196"
+    },
+    {
+     "address": "Rustenburgerstraat 76A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799199"
+    },
+    {
+     "address": "Rustenburgerstraat 76B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799200"
+    },
+    {
+     "address": "Rustenburgerstraat 76C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000799201"
+    },
+    {
+     "address": "Rustenburgerstraat 74C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000799197"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161107",
+   "addresses": [
+    "Rustenburgerstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799186"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167411",
+   "addresses": [
+    "Rustenburgerstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799182"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157725",
+   "addresses": [
+    "Rustenburgerstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799177"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158687",
+   "addresses": [
+    "Rustenburgerstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799172"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166118",
+   "addresses": [
+    "Rustenburgerstraat 60",
+    "Rustenburgerstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000799158"
+    },
+    {
+     "address": "Rustenburgerstraat 62-H",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010000799165"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153743",
+   "addresses": [
+    "Rustenburgerstraat 56",
+    "Rustenburgerstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799147"
+    },
+    {
+     "address": "Rustenburgerstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799152"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161821",
+   "addresses": [
+    "Rustenburgerstraat 52",
+    "Rustenburgerstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799136"
+    },
+    {
+     "address": "Rustenburgerstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000799139"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "street": "Amsteldijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164743",
+   "addresses": [
+    "Amsteldijk 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 61-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000567271"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236838",
+   "addresses": [
+    "Amsteldijk 59B",
+    "Amsteldijk 59F",
+    "Amsteldijk 59D",
+    "Amsteldijk 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 60-H",
+     "use": "woonfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000567269"
+    },
+    {
+     "address": "Amsteldijk 59B",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012131495"
+    },
+    {
+     "address": "Amsteldijk 59F",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012131497"
+    },
+    {
+     "address": "Amsteldijk 59D",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012131496"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157957",
+   "addresses": [
+    "Amsteldijk 59",
+    "Amsteldijk 59C",
+    "Amsteldijk 59E",
+    "Amsteldijk 59G",
+    "Amsteldijk 59H",
+    "Amsteldijk 59A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amsteldijk 59",
+     "use": "industriefunctie",
+     "areaM2": 160,
+     "bagId": "0363010000567268"
+    },
+    {
+     "address": "Amsteldijk 59C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012131491"
+    },
+    {
+     "address": "Amsteldijk 59E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012131492"
+    },
+    {
+     "address": "Amsteldijk 59G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012131493"
+    },
+    {
+     "address": "Amsteldijk 59H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012156280"
+    },
+    {
+     "address": "Amsteldijk 59A",
+     "use": "woonfunctie",
+     "areaM2": 229,
+     "bagId": "0363010012131490"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

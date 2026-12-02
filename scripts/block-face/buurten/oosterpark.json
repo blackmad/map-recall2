@@ -1,0 +1,1994 @@
+{
+ "buurt": "Oosterpark",
+ "code": "MC02",
+ "identificatie": "03630980000336",
+ "slug": "oosterpark",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   123407.979,
+   486221.796
+  ],
+  [
+   123414.195,
+   486212.71
+  ],
+  [
+   123419.56,
+   486200.047
+  ],
+  [
+   123446.692,
+   486105.169
+  ],
+  [
+   123456.313,
+   486073.062
+  ],
+  [
+   123489.59,
+   485994.143
+  ],
+  [
+   123534.65,
+   485892.728
+  ],
+  [
+   123020.859,
+   485686.237
+  ],
+  [
+   122998.518,
+   485675.517
+  ],
+  [
+   122911.36,
+   485887.044
+  ],
+  [
+   122888.931,
+   485948.996
+  ],
+  [
+   122840.091,
+   486092.979
+  ],
+  [
+   122888.008,
+   486114.18
+  ],
+  [
+   122903.273,
+   486119.469
+  ],
+  [
+   122919.389,
+   486123.751
+  ],
+  [
+   122931.216,
+   486126.043
+  ],
+  [
+   123004.495,
+   486130.171
+  ],
+  [
+   123026.274,
+   486131.653
+  ],
+  [
+   123048.183,
+   486136.73
+  ],
+  [
+   123068.395,
+   486144.978
+  ],
+  [
+   123087.6,
+   486156.68
+  ],
+  [
+   123098.915,
+   486165.846
+  ],
+  [
+   123109.65,
+   486176.639
+  ],
+  [
+   123157.082,
+   486241.136
+  ],
+  [
+   123167.912,
+   486250.496
+  ],
+  [
+   123179.465,
+   486257.897
+  ],
+  [
+   123190.822,
+   486263.187
+  ],
+  [
+   123202.761,
+   486266.987
+  ],
+  [
+   123251.691,
+   486273.425
+  ],
+  [
+   123277.593,
+   486278.436
+  ],
+  [
+   123296.724,
+   486283.122
+  ],
+  [
+   123307.136,
+   486287.435
+  ],
+  [
+   123317.313,
+   486293.472
+  ],
+  [
+   123326.502,
+   486300.928
+  ],
+  [
+   123334.155,
+   486309.202
+  ],
+  [
+   123407.979,
+   486221.796
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "sgravesande-1-55",
+   "street": "'s-Gravesandestraat",
+   "side": "odd",
+   "seed": "0363100012236788",
+   "members": [
+    "0363100012236788"
+   ],
+   "numbers": [
+    1,
+    55
+   ],
+   "lengthM": 6.9
+  },
+  {
+   "id": "sgravesande-53-53",
+   "street": "'s-Gravesandestraat",
+   "side": "odd",
+   "seed": "0363100012156540",
+   "members": [
+    "0363100012156540"
+   ],
+   "numbers": [
+    53,
+    53
+   ],
+   "lengthM": 5.1
+  },
+  {
+   "id": "linnaeus-2-2",
+   "street": "Linnaeusstraat",
+   "side": "even",
+   "seed": "0363100012082861",
+   "members": [
+    "0363100012082861"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 41.3
+  },
+  {
+   "id": "linnaeus-2-2-570789",
+   "street": "Linnaeusstraat",
+   "side": "even",
+   "seed": "0363100012570789",
+   "members": [
+    "0363100012570789"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 1.8
+  },
+  {
+   "id": "linnaeus-2-2-192465",
+   "street": "Linnaeusstraat",
+   "side": "even",
+   "seed": "0363100012192465",
+   "members": [
+    "0363100012192465"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 1.7
+  },
+  {
+   "id": "linnaeus-2-2-192466",
+   "street": "Linnaeusstraat",
+   "side": "even",
+   "seed": "0363100012192466",
+   "members": [
+    "0363100012192466"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 3.5
+  },
+  {
+   "id": "linnaeus-2-2-096868",
+   "street": "Linnaeusstraat",
+   "side": "even",
+   "seed": "0363100012096868",
+   "members": [
+    "0363100012096868"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 5.6
+  },
+  {
+   "id": "mauritskade-30-30",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012160035",
+   "members": [
+    "0363100012160035"
+   ],
+   "numbers": [
+    30,
+    30
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-32-32",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012152921",
+   "members": [
+    "0363100012152921"
+   ],
+   "numbers": [
+    32,
+    32
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-34-34",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012165986",
+   "members": [
+    "0363100012165986"
+   ],
+   "numbers": [
+    34,
+    34
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-36-36",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012153160",
+   "members": [
+    "0363100012153160"
+   ],
+   "numbers": [
+    36,
+    36
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-38-38",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012159109",
+   "members": [
+    "0363100012159109"
+   ],
+   "numbers": [
+    38,
+    38
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-40-40",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012161351",
+   "members": [
+    "0363100012161351"
+   ],
+   "numbers": [
+    40,
+    40
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-42-42",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012157945",
+   "members": [
+    "0363100012157945",
+    "0363100012163873"
+   ],
+   "numbers": [
+    42,
+    42
+   ],
+   "lengthM": 8.8
+  },
+  {
+   "id": "mauritskade-42-42-166308",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012166308",
+   "members": [
+    "0363100012166308"
+   ],
+   "numbers": [
+    42,
+    42
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-44-44",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012161887",
+   "members": [
+    "0363100012161887"
+   ],
+   "numbers": [
+    44,
+    44
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-46-46",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012163901",
+   "members": [
+    "0363100012163901"
+   ],
+   "numbers": [
+    46,
+    46
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-48-48",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012156447",
+   "members": [
+    "0363100012156447"
+   ],
+   "numbers": [
+    48,
+    48
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-50-50",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012157302",
+   "members": [
+    "0363100012157302"
+   ],
+   "numbers": [
+    50,
+    50
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-52-52",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012160561",
+   "members": [
+    "0363100012160561"
+   ],
+   "numbers": [
+    52,
+    52
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-54-54",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012136272",
+   "members": [
+    "0363100012136272"
+   ],
+   "numbers": [
+    54,
+    54
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-56-56",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012236363",
+   "members": [
+    "0363100012236363"
+   ],
+   "numbers": [
+    56,
+    56
+   ],
+   "lengthM": 14.8
+  },
+  {
+   "id": "mauritskade-58-58",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012155611",
+   "members": [
+    "0363100012155611"
+   ],
+   "numbers": [
+    58,
+    58
+   ],
+   "lengthM": 33.2
+  },
+  {
+   "id": "mauritskade-62-63",
+   "street": "Mauritskade",
+   "side": "even",
+   "seed": "0363100012237251",
+   "members": [
+    "0363100012237251"
+   ],
+   "numbers": [
+    62,
+    63
+   ],
+   "lengthM": 13.6
+  },
+  {
+   "id": "mauritskade-29-29",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012164005",
+   "members": [
+    "0363100012164005"
+   ],
+   "numbers": [
+    29,
+    29
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-31-31",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012163723",
+   "members": [
+    "0363100012163723"
+   ],
+   "numbers": [
+    31,
+    31
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-33-33",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012157604",
+   "members": [
+    "0363100012157604"
+   ],
+   "numbers": [
+    33,
+    33
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-35-35",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012160845",
+   "members": [
+    "0363100012160845"
+   ],
+   "numbers": [
+    35,
+    35
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-37-37",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012159461",
+   "members": [
+    "0363100012159461"
+   ],
+   "numbers": [
+    37,
+    37
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-39-39",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012166063",
+   "members": [
+    "0363100012166063"
+   ],
+   "numbers": [
+    39,
+    39
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-41-41",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012163667",
+   "members": [
+    "0363100012163667"
+   ],
+   "numbers": [
+    41,
+    41
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-43-43",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012159906",
+   "members": [
+    "0363100012159906"
+   ],
+   "numbers": [
+    43,
+    43
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-45-45",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012162511",
+   "members": [
+    "0363100012162511"
+   ],
+   "numbers": [
+    45,
+    45
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-47-47",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012166976",
+   "members": [
+    "0363100012166976"
+   ],
+   "numbers": [
+    47,
+    47
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-49-49",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012157714",
+   "members": [
+    "0363100012157714"
+   ],
+   "numbers": [
+    49,
+    49
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-51-51",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012153341",
+   "members": [
+    "0363100012153341"
+   ],
+   "numbers": [
+    51,
+    51
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-53-53",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012164317",
+   "members": [
+    "0363100012164317"
+   ],
+   "numbers": [
+    53,
+    53
+   ],
+   "lengthM": 4.4
+  },
+  {
+   "id": "mauritskade-55-55",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012119609",
+   "members": [
+    "0363100012119609"
+   ],
+   "numbers": [
+    55,
+    55
+   ],
+   "lengthM": 44.1
+  },
+  {
+   "id": "mauritskade-55-55-220835",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012220835",
+   "members": [
+    "0363100012220835"
+   ],
+   "numbers": [
+    55,
+    55
+   ],
+   "lengthM": 19.9
+  },
+  {
+   "id": "mauritskade-57-57",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012235952",
+   "members": [
+    "0363100012235952"
+   ],
+   "numbers": [
+    57,
+    57
+   ],
+   "lengthM": 6.6
+  },
+  {
+   "id": "mauritskade-61-61",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012153693",
+   "members": [
+    "0363100012153693"
+   ],
+   "numbers": [
+    61,
+    61
+   ],
+   "lengthM": 9.7
+  },
+  {
+   "id": "mauritskade-61-61-202716",
+   "street": "Mauritskade",
+   "side": "odd",
+   "seed": "0363100012202716",
+   "members": [
+    "0363100012202716"
+   ],
+   "numbers": [
+    61,
+    61
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "oosterpark-14-14",
+   "street": "Oosterpark",
+   "side": "even",
+   "seed": "0363100012209129",
+   "members": [
+    "0363100012209129"
+   ],
+   "numbers": [
+    14,
+    14
+   ],
+   "lengthM": 3.8
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012236788",
+   "street": "'s-Gravesandestraat",
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    55
+   ],
+   "otherStreets": {
+    "Mauritskade": [
+     25,
+     26,
+     27
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 4,
+   "units": 39,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie,kantoorfunctie,logiesfunctie"
+   ],
+   "frontWidthM": 6.9,
+   "eavesM": 17.9,
+   "ridgeM": 22.6,
+   "roofMaxM": 27.3,
+   "normal": [
+    -0.943,
+    -0.334
+   ],
+   "frontMidRD": [
+    122878.98,
+    486013.84
+   ]
+  },
+  {
+   "pandId": "0363100012156540",
+   "street": "'s-Gravesandestraat",
+   "numbers": [
+    53
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie,logiesfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 10.4,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.946,
+    -0.325
+   ],
+   "frontMidRD": [
+    122897.05,
+    485956.52
+   ]
+  },
+  {
+   "pandId": "0363100012082861",
+   "street": "Linnaeusstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1968,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "bijeenkomstfunctie,logiesfunctie"
+   ],
+   "frontWidthM": 41.3,
+   "eavesM": 4.5,
+   "ridgeM": 38.9,
+   "roofMaxM": 46.8,
+   "normal": [
+    0.916,
+    0.402
+   ],
+   "frontMidRD": [
+    123375.02,
+    486094.2
+   ]
+  },
+  {
+   "pandId": "0363100012570789",
+   "street": "Linnaeusstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2022,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 1.8,
+   "eavesM": 2.9,
+   "ridgeM": 3.1,
+   "roofMaxM": 3,
+   "normal": [
+    0.911,
+    0.412
+   ],
+   "frontMidRD": [
+    123419.86,
+    486093.5
+   ]
+  },
+  {
+   "pandId": "0363100012192465",
+   "street": "Linnaeusstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 1.7,
+   "eavesM": 3.1,
+   "ridgeM": 3.2,
+   "roofMaxM": 3.1,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    123493.87,
+    485949.27
+   ]
+  },
+  {
+   "pandId": "0363100012192466",
+   "street": "Linnaeusstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 3.3,
+   "ridgeM": 3.3,
+   "roofMaxM": 3.3,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    123496.27,
+    485941.43
+   ]
+  },
+  {
+   "pandId": "0363100012096868",
+   "street": "Linnaeusstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1959,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 2.3,
+   "ridgeM": 2.4,
+   "roofMaxM": 2.4,
+   "normal": [
+    0.962,
+    0.271
+   ],
+   "frontMidRD": [
+    123436.65,
+    486082.8
+   ]
+  },
+  {
+   "pandId": "0363100012164005",
+   "street": "Mauritskade",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.1,
+   "ridgeM": 8.6,
+   "roofMaxM": 8.8,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122979.26,
+    486085.13
+   ]
+  },
+  {
+   "pandId": "0363100012160035",
+   "street": "Mauritskade",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.1,
+   "ridgeM": 8.7,
+   "roofMaxM": 8.8,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122979.95,
+    486080.76
+   ]
+  },
+  {
+   "pandId": "0363100012163723",
+   "street": "Mauritskade",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.9,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.155
+   ],
+   "frontMidRD": [
+    122980.64,
+    486076.4
+   ]
+  },
+  {
+   "pandId": "0363100012152921",
+   "street": "Mauritskade",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.8,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122981.32,
+    486072.03
+   ]
+  },
+  {
+   "pandId": "0363100012157604",
+   "street": "Mauritskade",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.9,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.155
+   ],
+   "frontMidRD": [
+    122982.01,
+    486067.66
+   ]
+  },
+  {
+   "pandId": "0363100012165986",
+   "street": "Mauritskade",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.7,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122982.7,
+    486063.3
+   ]
+  },
+  {
+   "pandId": "0363100012160845",
+   "street": "Mauritskade",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.7,
+   "roofMaxM": 8.8,
+   "normal": [
+    0.988,
+    0.155
+   ],
+   "frontMidRD": [
+    122983.39,
+    486058.93
+   ]
+  },
+  {
+   "pandId": "0363100012153160",
+   "street": "Mauritskade",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.9,
+   "roofMaxM": 9,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122984.07,
+    486054.57
+   ]
+  },
+  {
+   "pandId": "0363100012159461",
+   "street": "Mauritskade",
+   "numbers": [
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.8,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122984.76,
+    486050.2
+   ]
+  },
+  {
+   "pandId": "0363100012159109",
+   "street": "Mauritskade",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.8,
+   "roofMaxM": 8.9,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122985.45,
+    486045.84
+   ]
+  },
+  {
+   "pandId": "0363100012166063",
+   "street": "Mauritskade",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.2,
+   "ridgeM": 8.9,
+   "roofMaxM": 9.2,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122986.14,
+    486041.47
+   ]
+  },
+  {
+   "pandId": "0363100012161351",
+   "street": "Mauritskade",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.3,
+   "ridgeM": 8.9,
+   "roofMaxM": 9.1,
+   "normal": [
+    0.988,
+    0.155
+   ],
+   "frontMidRD": [
+    122986.82,
+    486037.1
+   ]
+  },
+  {
+   "pandId": "0363100012163667",
+   "street": "Mauritskade",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.3,
+   "ridgeM": 9.9,
+   "roofMaxM": 10,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122987.51,
+    486032.73
+   ]
+  },
+  {
+   "pandId": "0363100012157945",
+   "street": "Mauritskade",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.6,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.2,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122988.89,
+    486023.97
+   ]
+  },
+  {
+   "pandId": "0363100012163873",
+   "street": "Mauritskade",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.4,
+   "ridgeM": 9.9,
+   "roofMaxM": 10,
+   "normal": [
+    0.988,
+    0.156
+   ],
+   "frontMidRD": [
+    122988.2,
+    486028.35
+   ]
+  },
+  {
+   "pandId": "0363100012166308",
+   "street": "Mauritskade",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.9,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.4,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122997.12,
+    486022.84
+   ]
+  },
+  {
+   "pandId": "0363100012159906",
+   "street": "Mauritskade",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.7,
+   "ridgeM": 10.3,
+   "roofMaxM": 10.3,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122996.44,
+    486027.22
+   ]
+  },
+  {
+   "pandId": "0363100012161887",
+   "street": "Mauritskade",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 7.6,
+   "ridgeM": 10.2,
+   "roofMaxM": 10.2,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122995.75,
+    486031.59
+   ]
+  },
+  {
+   "pandId": "0363100012162511",
+   "street": "Mauritskade",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.6,
+   "ridgeM": 9.1,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122995.06,
+    486035.96
+   ]
+  },
+  {
+   "pandId": "0363100012163901",
+   "street": "Mauritskade",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9,
+   "roofMaxM": 9,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122994.38,
+    486040.33
+   ]
+  },
+  {
+   "pandId": "0363100012166976",
+   "street": "Mauritskade",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122993.71,
+    486044.7
+   ]
+  },
+  {
+   "pandId": "0363100012156447",
+   "street": "Mauritskade",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9.1,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122993,
+    486049.07
+   ]
+  },
+  {
+   "pandId": "0363100012157714",
+   "street": "Mauritskade",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.6,
+   "ridgeM": 9.2,
+   "roofMaxM": 9.6,
+   "normal": [
+    -0.988,
+    -0.156
+   ],
+   "frontMidRD": [
+    122992.32,
+    486053.44
+   ]
+  },
+  {
+   "pandId": "0363100012157302",
+   "street": "Mauritskade",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.988,
+    -0.156
+   ],
+   "frontMidRD": [
+    122991.63,
+    486057.8
+   ]
+  },
+  {
+   "pandId": "0363100012153341",
+   "street": "Mauritskade",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.6,
+   "ridgeM": 9.2,
+   "roofMaxM": 9.3,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122990.94,
+    486062.18
+   ]
+  },
+  {
+   "pandId": "0363100012160561",
+   "street": "Mauritskade",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9.2,
+   "roofMaxM": 9.2,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122990.26,
+    486066.55
+   ]
+  },
+  {
+   "pandId": "0363100012164317",
+   "street": "Mauritskade",
+   "numbers": [
+    53
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9,
+   "roofMaxM": 9.2,
+   "normal": [
+    -0.988,
+    -0.155
+   ],
+   "frontMidRD": [
+    122989.57,
+    486070.92
+   ]
+  },
+  {
+   "pandId": "0363100012136272",
+   "street": "Mauritskade",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 6.5,
+   "ridgeM": 9.1,
+   "roofMaxM": 9.1,
+   "normal": [
+    -0.988,
+    -0.156
+   ],
+   "frontMidRD": [
+    122988.88,
+    486075.28
+   ]
+  },
+  {
+   "pandId": "0363100012119609",
+   "street": "Mauritskade",
+   "numbers": [
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1913,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie",
+    "kantoorfunctie,industriefunctie"
+   ],
+   "frontWidthM": 44.1,
+   "eavesM": 5.6,
+   "ridgeM": 11.5,
+   "roofMaxM": 11.7,
+   "normal": [
+    -0.988,
+    -0.157
+   ],
+   "frontMidRD": [
+    123011.19,
+    486018.57
+   ]
+  },
+  {
+   "pandId": "0363100012220835",
+   "street": "Mauritskade",
+   "numbers": [
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "kantoorfunctie",
+    "industriefunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 8.3,
+   "ridgeM": 9.4,
+   "roofMaxM": 9.7,
+   "normal": [
+    -0.157,
+    0.988
+   ],
+   "frontMidRD": [
+    123013.01,
+    486089.07
+   ]
+  },
+  {
+   "pandId": "0363100012236363",
+   "street": "Mauritskade",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1931,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 14.8,
+   "eavesM": 6.7,
+   "ridgeM": 14,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.324,
+    0.946
+   ],
+   "frontMidRD": [
+    123015.97,
+    485990.35
+   ]
+  },
+  {
+   "pandId": "0363100012235952",
+   "street": "Mauritskade",
+   "numbers": [
+    57
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1916,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 11.4,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.31,
+    0.951
+   ],
+   "frontMidRD": [
+    123079.18,
+    486028.34
+   ]
+  },
+  {
+   "pandId": "0363100012155611",
+   "street": "Mauritskade",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1904,
+   "storeys3dbag": 4,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 33.2,
+   "eavesM": 17.5,
+   "ridgeM": 23.4,
+   "roofMaxM": 23.5,
+   "normal": [
+    -0.308,
+    0.951
+   ],
+   "frontMidRD": [
+    123067.18,
+    486101.57
+   ]
+  },
+  {
+   "pandId": "0363100012153693",
+   "street": "Mauritskade",
+   "numbers": [
+    61
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1908,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,kantoorfunctie,logiesfunctie,overige gebruiksfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 14.6,
+   "ridgeM": 21.1,
+   "roofMaxM": 21.1,
+   "normal": [
+    -0.514,
+    0.858
+   ],
+   "frontMidRD": [
+    123137.09,
+    486131.46
+   ]
+  },
+  {
+   "pandId": "0363100012202716",
+   "street": "Mauritskade",
+   "numbers": [
+    61
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1917,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 2.4,
+   "ridgeM": 2.6,
+   "roofMaxM": 2.5,
+   "normal": [
+    -0.387,
+    0.922
+   ],
+   "frontMidRD": [
+    123237.26,
+    486073.62
+   ]
+  },
+  {
+   "pandId": "0363100012237251",
+   "street": "Mauritskade",
+   "numbers": [
+    62,
+    63
+   ],
+   "otherStreets": {
+    "Linnaeusstraat": [
+     2
+    ]
+   },
+   "side": "even",
+   "builtYear": 1926,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "bijeenkomstfunctie",
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 13.6,
+   "eavesM": 16.2,
+   "ridgeM": 34.6,
+   "roofMaxM": 45.3,
+   "normal": [
+    -0.499,
+    0.867
+   ],
+   "frontMidRD": [
+    123260.73,
+    486214.01
+   ]
+  },
+  {
+   "pandId": "0363100012209129",
+   "street": "Oosterpark",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 4.3,
+   "ridgeM": 4.5,
+   "roofMaxM": 4.3,
+   "normal": [
+    0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    123026.55,
+    485701.43
+   ]
+  }
+ ]
+}

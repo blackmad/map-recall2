@@ -1,0 +1,568 @@
+{
+ "street": "Van Slingelandtstraat",
+ "seed": "0363100012062214",
+ "members": [
+  "0363100012156977",
+  "0363100012166640",
+  "0363100012150649",
+  "0363100012098339",
+  "0363100012062214"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012156977 (face continues: 091283)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012162342 51.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061340",
+   "reason": "frontage 137.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012061734",
+   "reason": "frontage 137.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012062475",
+   "reason": "frontage 157.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012071279",
+   "reason": "frontage 161.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012071467",
+   "reason": "frontage 96.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012071774",
+   "reason": "frontage 141.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012076564",
+   "reason": "frontage 139.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012077868",
+   "reason": "frontage 155.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012078365",
+   "reason": "frontage 134.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012078958",
+   "reason": "frontage 145.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012081704",
+   "reason": "frontage 119.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012081934",
+   "reason": "frontage 161.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012091077",
+   "reason": "frontage 135.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012092597",
+   "reason": "frontage 133.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012094683",
+   "reason": "frontage 165.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012094684",
+   "reason": "frontage 158.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012097678",
+   "reason": "frontage 130.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012101096",
+   "reason": "frontage 147.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012103666",
+   "reason": "frontage 208.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012105716",
+   "reason": "frontage 130.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012107122",
+   "reason": "frontage 124.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012107392",
+   "reason": "frontage 158.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012107783",
+   "reason": "frontage 145.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012108417",
+   "reason": "frontage 155.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012109922",
+   "reason": "no frontage on Van Slingelandtstraat: No footprint edge faces Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012063141",
+   "reason": "frontage 43.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012066058",
+   "reason": "frontage 77.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012070970",
+   "reason": "frontage 100.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012075461",
+   "reason": "frontage 55.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012076600",
+   "reason": "frontage 63.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012077195",
+   "reason": "frontage 32.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012082705",
+   "reason": "frontage 92.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012083029",
+   "reason": "frontage 30.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012097894",
+   "reason": "frontage 63.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012098845",
+   "reason": "frontage 77.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012098858",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012112532"
+  },
+  {
+   "pandId": "0363100012098864",
+   "reason": "frontage 55.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012102753",
+   "reason": "frontage 39.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012104281",
+   "reason": "frontage 94.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012111110",
+   "reason": "frontage 213.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012111986",
+   "reason": "frontage 197.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012114427",
+   "reason": "frontage 141.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012114688",
+   "reason": "frontage 131.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012117128",
+   "reason": "frontage 128.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012120601",
+   "reason": "frontage 160.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012126521",
+   "reason": "frontage 154.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012126883",
+   "reason": "frontage 97.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012127698",
+   "reason": "frontage 131.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012128954",
+   "reason": "frontage 160.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012128961",
+   "reason": "frontage 131.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012129811",
+   "reason": "frontage 128.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012131539",
+   "reason": "frontage 86.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012136141",
+   "reason": "frontage 141.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012137166",
+   "reason": "frontage 153.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012142130",
+   "reason": "frontage 135.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012148340",
+   "reason": "frontage 138.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012150650",
+   "reason": "frontage 169.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012155220",
+   "reason": "frontage 146.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012155319",
+   "reason": "frontage 189.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012160146",
+   "reason": "frontage 173.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012117105",
+   "reason": "frontage 60.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012117298",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012066133"
+  },
+  {
+   "pandId": "0363100012120325",
+   "reason": "frontage 104.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012123075",
+   "reason": "frontage 32.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012128310",
+   "reason": "frontage 32.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012128671",
+   "reason": "frontage 59.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012133820",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012091932"
+  },
+  {
+   "pandId": "0363100012134365",
+   "reason": "frontage 54.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012134484",
+   "reason": "frontage 90.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012135676",
+   "reason": "frontage 66.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012135832",
+   "reason": "frontage 113.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012138472",
+   "reason": "frontage 95.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012139410",
+   "reason": "frontage 43.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012141689",
+   "reason": "frontage 92.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012146220",
+   "reason": "frontage 65.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012146656",
+   "reason": "frontage 66.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012148823",
+   "reason": "frontage 60.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012152602",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012165786"
+  },
+  {
+   "pandId": "0363100012155075",
+   "reason": "frontage 92.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012184175",
+   "reason": "frontage 177.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012193820",
+   "reason": "frontage 186.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012199796",
+   "reason": "frontage 138.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012214935",
+   "reason": "frontage 185.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012214936",
+   "reason": "frontage 170.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012214937",
+   "reason": "frontage 192.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012214938",
+   "reason": "frontage 177.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012218549",
+   "reason": "frontage 168.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012236358",
+   "reason": "frontage 198.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012236756",
+   "reason": "frontage 142.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012237338",
+   "reason": "frontage 141.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012254099",
+   "reason": "frontage 61.8 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012188301",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012152602"
+  },
+  {
+   "pandId": "0363100012188763",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012139179"
+  },
+  {
+   "pandId": "0363100012188764",
+   "reason": "frontage 85.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012201621",
+   "reason": "frontage 32.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012201932",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012162342"
+  },
+  {
+   "pandId": "0363100012202597",
+   "reason": "frontage 42.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012205120",
+   "reason": "frontage 54.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012205256",
+   "reason": "frontage 37.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012208213",
+   "reason": "frontage 40.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012209698",
+   "reason": "frontage 106.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012209699",
+   "reason": "frontage 89.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012231061",
+   "reason": "frontage 46.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012241010",
+   "reason": "frontage 103.0 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012241624",
+   "reason": "frontage 90.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012066929",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091932",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129229",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147454",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151133",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012187845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012197294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012217300",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012156977",
+   "alongM": -97.81,
+   "widthM": 46.87,
+   "eavesM": 5.06,
+   "roofMaxM": 5.12,
+   "storeys3dbag": 0,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166640",
+   "alongM": -63.15,
+   "widthM": 22.46,
+   "eavesM": 4.76,
+   "roofMaxM": 10.44,
+   "storeys3dbag": 0,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012150649",
+   "alongM": -45.3,
+   "widthM": 13.23,
+   "eavesM": 7.5,
+   "roofMaxM": 10.42,
+   "storeys3dbag": 3,
+   "builtYear": 1994,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012098339",
+   "alongM": -31.31,
+   "widthM": 11.72,
+   "eavesM": 7.4,
+   "roofMaxM": 11.01,
+   "storeys3dbag": 3,
+   "builtYear": 1994,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012062214",
+   "alongM": 0,
+   "widthM": 50.89,
+   "eavesM": 6.71,
+   "roofMaxM": 8.23,
+   "storeys3dbag": 3,
+   "builtYear": 1957,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100258",
+   "addresses": [
+    "Kuipersstraat 1",
+    "Kuipersstraat 3A",
+    "Kuipersstraat 3B",
+    "Kuipersstraat 3C",
+    "Kuipersstraat 5A",
+    "Kuipersstraat 5B",
+    "Kuipersstraat 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000715848"
+    },
+    {
+     "address": "Kuipersstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000715849"
+    },
+    {
+     "address": "Kuipersstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000715850"
+    },
+    {
+     "address": "Kuipersstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000715851"
+    },
+    {
+     "address": "Kuipersstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000715854"
+    },
+    {
+     "address": "Kuipersstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000715855"
+    },
+    {
+     "address": "Kuipersstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000715856"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108232",
+   "addresses": [
+    "Kuipersstraat 7",
+    "Kuipersstraat 7A",
+    "Kuipersstraat 7B",
+    "Kuipersstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000715860"
+    },
+    {
+     "address": "Kuipersstraat 9",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012154565"
+    },
+    {
+     "address": "Kuipersstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012567724"
+    },
+    {
+     "address": "Kuipersstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012567725"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117052",
+   "addresses": [
+    "Kuipersstraat 15A",
+    "Kuipersstraat 15B",
+    "Kuipersstraat 15C",
+    "Kuipersstraat 15D",
+    "Kuipersstraat 15E",
+    "Kuipersstraat 15F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000715878"
+    },
+    {
+     "address": "Kuipersstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000715879"
+    },
+    {
+     "address": "Kuipersstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000715880"
+    },
+    {
+     "address": "Kuipersstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000715881"
+    },
+    {
+     "address": "Kuipersstraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000715882"
+    },
+    {
+     "address": "Kuipersstraat 15F",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000715883"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

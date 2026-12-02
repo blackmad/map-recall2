@@ -1,0 +1,96 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012099757",
+   "addresses": [
+    "Reinier Claeszenstraat 4",
+    "Reinier Claeszenstraat 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 4A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000790134"
+    },
+    {
+     "address": "Reinier Claeszenstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 460,
+     "bagId": "0363010001005475"
+    },
+    {
+     "address": "Reinier Claeszenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 484,
+     "bagId": "0363010012075160"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141717",
+   "addresses": [
+    "Reinier Claeszenstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 2A-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000790124"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812155176,
+     "lngLat": [
+      4.8625527,
+      52.3713649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A-H",
+      "addr:postcode": "1056WJ",
+      "addr:street": "Reinier Claeszenstraat",
+      "name": "Oz Dostlar Gida Pazari",
+      "payment:coins": "yes",
+      "payment:contactless": "yes",
+      "payment:maestro": "yes",
+      "payment:notes": "yes",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162032",
+   "addresses": [
+    "Reinier Claeszenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000790120"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

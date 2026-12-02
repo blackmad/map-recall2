@@ -1,0 +1,156 @@
+{
+ "face": "slingelandtplein-13-19",
+ "image": "staging/block-face/slingelandtplein-13-19/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2515,
+ "height": 489,
+ "groundNAP": 0.482,
+ "heightM": 12.22,
+ "frame": {
+  "midRD": [
+   119408.94931250002,
+   488599.830625
+  ],
+  "uRD": [
+   -0.04171369982355999,
+   0.9991296048296388
+  ],
+  "nRD": [
+   0.9991296048296388,
+   0.04171369982355999
+  ]
+ },
+ "x0M": -26.27,
+ "x1M": 36.62,
+ "date": "2017-04-26",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012076600",
+   "x0M": -26.27,
+   "x1M": -12.6,
+   "px": [
+    0,
+    547
+   ],
+   "date": "2017-04-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001207",
+     "timestamp": "2017-04-26T07:53:00.035890Z",
+     "distanceM": 5.7,
+     "obliquityDeg": 1.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001205",
+     "timestamp": "2017-04-26T07:52:56.050930Z",
+     "distanceM": 22.1,
+     "obliquityDeg": 25,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001206",
+     "timestamp": "2017-04-26T07:52:57.925750Z",
+     "distanceM": 13.5,
+     "obliquityDeg": 38.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148823",
+   "x0M": -9.29,
+   "x1M": -5.64,
+   "px": [
+    679,
+    825
+   ],
+   "date": "2017-04-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001208",
+     "timestamp": "2017-04-26T07:53:01.705720Z",
+     "distanceM": 5.7,
+     "obliquityDeg": 19.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128671",
+   "x0M": -1.4,
+   "x1M": 5.44,
+   "px": [
+    995,
+    1269
+   ],
+   "date": "2017-04-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001209",
+     "timestamp": "2017-04-26T07:53:03.255700Z",
+     "distanceM": 6.8,
+     "obliquityDeg": 9.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012117105",
+   "x0M": 13.12,
+   "x1M": 36.62,
+   "px": [
+    1576,
+    2516
+   ],
+   "date": "2017-04-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000280_pano_0000_001211",
+     "timestamp": "2017-04-26T07:53:06.135710Z",
+     "distanceM": 7,
+     "obliquityDeg": 30.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-04-17": 2,
+  "2020-08-18": 3,
+  "2016-08-03": 3,
+  "2022-05-02": 3,
+  "2025-10-02": 4,
+  "2019-11-08": 3,
+  "2021-12-30": 3,
+  "2018-06-20": 4,
+  "2017-04-26": 4,
+  "2024-09-11": 4,
+  "2021-02-24": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012148823": [
+    "2025_10_02_06_52_49_00726 2025-10-02 0/5",
+    "TMX7316010203-002367_pano_0006_000313 2021-12-30 0/5",
+    "TMX7316010203-000799_pano_0000_003235 2018-06-20 2/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

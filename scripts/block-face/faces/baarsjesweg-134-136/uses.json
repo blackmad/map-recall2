@@ -1,0 +1,48 @@
+{
+ "street": "Baarsjesweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155736",
+   "addresses": [
+    "Baarsjesweg 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 136-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000573895"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134996",
+   "addresses": [
+    "Baarsjesweg 134",
+    "Baarsjesweg 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 134-H",
+     "use": "industriefunctie",
+     "areaM2": 131,
+     "bagId": "0363010000573888"
+    },
+    {
+     "address": "Baarsjesweg 135-H",
+     "use": "kantoorfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001005369"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

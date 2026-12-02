@@ -1,0 +1,166 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095094",
+   "addresses": [
+    "Rustenburgerstraat 27",
+    "Rustenburgerstraat 29",
+    "Rustenburgerstraat 31A",
+    "Rustenburgerstraat 31B",
+    "Rustenburgerstraat 31C",
+    "Rustenburgerstraat 33A",
+    "Rustenburgerstraat 33B",
+    "Rustenburgerstraat 33C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799089"
+    },
+    {
+     "address": "Rustenburgerstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799090"
+    },
+    {
+     "address": "Rustenburgerstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799091"
+    },
+    {
+     "address": "Rustenburgerstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799094"
+    },
+    {
+     "address": "Rustenburgerstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799095"
+    },
+    {
+     "address": "Rustenburgerstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799096"
+    },
+    {
+     "address": "Rustenburgerstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000799085"
+    },
+    {
+     "address": "Rustenburgerstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000799084"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063235",
+   "addresses": [
+    "Rustenburgerstraat 37",
+    "Rustenburgerstraat 37D",
+    "Rustenburgerstraat 37C",
+    "Rustenburgerstraat 37B",
+    "Rustenburgerstraat 37A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000962022"
+    },
+    {
+     "address": "Rustenburgerstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012597991"
+    },
+    {
+     "address": "Rustenburgerstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012597990"
+    },
+    {
+     "address": "Rustenburgerstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012597989"
+    },
+    {
+     "address": "Rustenburgerstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012597988"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159995",
+   "addresses": [
+    "Rustenburgerstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000799104"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167413",
+   "addresses": [
+    "Rustenburgerstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000799114"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154280",
+   "addresses": [
+    "Rustenburgerstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000799120"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Vredenhofweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082705",
+   "addresses": [
+    "Vredenhofweg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vredenhofweg 7",
+     "use": "industriefunctie",
+     "areaM2": 325,
+     "bagId": "0363010000857938"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012241624",
+   "addresses": [
+    "Vredenhofweg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vredenhofweg 9",
+     "use": "industriefunctie",
+     "areaM2": 578,
+     "bagId": "0363010012075393"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135832",
+   "addresses": [
+    "Vredenhofweg 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vredenhofweg 9B",
+     "use": "industriefunctie",
+     "areaM2": 270,
+     "bagId": "0363010000546689"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155075",
+   "addresses": [
+    "Vredenhofweg 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vredenhofweg 9C",
+     "use": "sportfunctie",
+     "areaM2": 1083,
+     "bagId": "0363010000546725"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141689",
+   "addresses": [
+    "Vredenhofweg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vredenhofweg 11",
+     "use": "winkelfunctie",
+     "areaM2": 514,
+     "bagId": "0363010000546757"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

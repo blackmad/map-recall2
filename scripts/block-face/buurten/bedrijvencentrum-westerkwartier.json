@@ -1,0 +1,2486 @@
+{
+ "buurt": "Bedrijvencentrum Westerkwartier",
+ "code": "EG01",
+ "identificatie": "03630980000129",
+ "slug": "bedrijvencentrum-westerkwartier",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   119600.367,
+   488629.284
+  ],
+  [
+   119600.603,
+   488613.686
+  ],
+  [
+   119620.286,
+   488514.661
+  ],
+  [
+   119651.747,
+   488372.817
+  ],
+  [
+   119645.989,
+   488371.556
+  ],
+  [
+   119637.016,
+   488364.926
+  ],
+  [
+   119523.971,
+   488340.173
+  ],
+  [
+   119518.202,
+   488329.067
+  ],
+  [
+   119501.312,
+   488325.321
+  ],
+  [
+   119499.692,
+   488332.423
+  ],
+  [
+   119497.247,
+   488331.876
+  ],
+  [
+   119477.094,
+   488424.291
+  ],
+  [
+   119469.631,
+   488441.978
+  ],
+  [
+   119465.939,
+   488441.267
+  ],
+  [
+   119453.936,
+   488489.814
+  ],
+  [
+   119447.162,
+   488488.347
+  ],
+  [
+   119440.364,
+   488519.084
+  ],
+  [
+   119342.754,
+   488497.67
+  ],
+  [
+   119352.047,
+   488456.935
+  ],
+  [
+   119363.419,
+   488425.036
+  ],
+  [
+   119364.116,
+   488413.039
+  ],
+  [
+   119363.137,
+   488407.087
+  ],
+  [
+   119360.772,
+   488401.675
+  ],
+  [
+   119357.05,
+   488396.342
+  ],
+  [
+   119320.39,
+   488352.456
+  ],
+  [
+   119314.755,
+   488348.099
+  ],
+  [
+   119309.502,
+   488345.791
+  ],
+  [
+   119302.497,
+   488343.957
+  ],
+  [
+   119295.676,
+   488343.345
+  ],
+  [
+   119290.649,
+   488343.899
+  ],
+  [
+   119248.533,
+   488334.986
+  ],
+  [
+   119235.636,
+   488391.148
+  ],
+  [
+   119227.849,
+   488419.342
+  ],
+  [
+   119215.531,
+   488458.721
+  ],
+  [
+   119196.2,
+   488511.71
+  ],
+  [
+   119172.148,
+   488568.252
+  ],
+  [
+   119166.052,
+   488585.992
+  ],
+  [
+   119161.494,
+   488602.917
+  ],
+  [
+   119157.119,
+   488626.185
+  ],
+  [
+   119154.964,
+   488647.292
+  ],
+  [
+   119153.128,
+   488745.083
+  ],
+  [
+   119393.816,
+   488749.94
+  ],
+  [
+   119422.192,
+   488750.513
+  ],
+  [
+   119575.199,
+   488753.663
+  ],
+  [
+   119600.367,
+   488629.284
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "haarlemmerweg-305-307",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012104281",
+   "members": [
+    "0363100012070970",
+    "0363100012104281"
+   ],
+   "numbers": [
+    305,
+    307
+   ],
+   "lengthM": 6,
+   "intakeError": "Seed 0363100012104281 has no frontage on Haarlemmerweg: frontage 115.8 m from Haarlemmerweg"
+  },
+  {
+   "id": "haarlemmerweg-315-321",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012135676",
+   "members": [
+    "0363100012135676"
+   ],
+   "numbers": [
+    315,
+    321
+   ],
+   "lengthM": 36.7
+  },
+  {
+   "id": "haarlemmerweg-337-337",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012118325",
+   "members": [
+    "0363100012118325"
+   ],
+   "numbers": [
+    337,
+    337
+   ],
+   "lengthM": 31.9
+  },
+  {
+   "id": "haarlemmerweg-369-369",
+   "street": "Haarlemmerweg",
+   "side": "odd",
+   "seed": "0363100012078562",
+   "members": [
+    "0363100012078562"
+   ],
+   "numbers": [
+    369,
+    369
+   ],
+   "lengthM": 20.4
+  },
+  {
+   "id": "gogelweg-2-2",
+   "street": "Isaac Gogelweg",
+   "side": "even",
+   "seed": "0363100012131539",
+   "members": [
+    "0363100012131539"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 53.1
+  },
+  {
+   "id": "gogelweg-6-6",
+   "street": "Isaac Gogelweg",
+   "side": "even",
+   "seed": "0363100012102753",
+   "members": [
+    "0363100012102753"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 38.3
+  },
+  {
+   "id": "gogelweg-6-6-071467",
+   "street": "Isaac Gogelweg",
+   "side": "even",
+   "seed": "0363100012071467",
+   "members": [
+    "0363100012071467"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 20.6
+  },
+  {
+   "id": "bleiswijk-8-10",
+   "street": "Van Bleiswijkstraat",
+   "side": "even",
+   "seed": "0363100012110408",
+   "members": [
+    "0363100012110408"
+   ],
+   "numbers": [
+    8,
+    10
+   ],
+   "lengthM": 15.1
+  },
+  {
+   "id": "hogendorp-202-202",
+   "street": "Van Hogendorpstraat",
+   "side": "even",
+   "seed": "0363100012098864",
+   "members": [
+    "0363100012098864"
+   ],
+   "numbers": [
+    202,
+    202
+   ],
+   "lengthM": 16.6
+  },
+  {
+   "id": "slingelandtplein-8-8",
+   "street": "Van Slingelandtplein",
+   "side": "even",
+   "seed": "0363100012097894",
+   "members": [
+    "0363100012097894"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 32
+  },
+  {
+   "id": "slingelandtplein-1-11",
+   "street": "Van Slingelandtplein",
+   "side": "odd",
+   "seed": "0363100012098858",
+   "members": [
+    "0363100012098858",
+    "0363100012128310",
+    "0363100012063141",
+    "0363100012134365",
+    "0363100012146220",
+    "0363100012098845"
+   ],
+   "numbers": [
+    1,
+    11
+   ],
+   "lengthM": 63.1
+  },
+  {
+   "id": "slingelandtplein-13-19",
+   "street": "Van Slingelandtplein",
+   "side": "odd",
+   "seed": "0363100012076600",
+   "members": [
+    "0363100012076600",
+    "0363100012148823",
+    "0363100012128671",
+    "0363100012117105"
+   ],
+   "numbers": [
+    13,
+    19
+   ],
+   "lengthM": 47.6
+  },
+  {
+   "id": "slingelandtplein-21-21",
+   "street": "Van Slingelandtplein",
+   "side": "odd",
+   "seed": "0363100012134484",
+   "members": [
+    "0363100012134484"
+   ],
+   "numbers": [
+    21,
+    21
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "slingelandt-2-2",
+   "street": "Van Slingelandtstraat",
+   "side": "even",
+   "seed": "0363100012139179",
+   "members": [
+    "0363100012139179"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 10
+  },
+  {
+   "id": "slingelandt-4-14",
+   "street": "Van Slingelandtstraat",
+   "side": "even",
+   "seed": "0363100012159860",
+   "members": [
+    "0363100012162342",
+    "0363100012065775",
+    "0363100012159860"
+   ],
+   "numbers": [
+    4,
+    14
+   ],
+   "lengthM": 60.1
+  },
+  {
+   "id": "slingelandt-16-28",
+   "street": "Van Slingelandtstraat",
+   "side": "even",
+   "seed": "0363100012062214",
+   "members": [
+    "0363100012091283",
+    "0363100012156977",
+    "0363100012166640",
+    "0363100012150649",
+    "0363100012098339",
+    "0363100012062214"
+   ],
+   "numbers": [
+    16,
+    28
+   ],
+   "lengthM": 156.7,
+   "dropped": [
+    "0363100012091283"
+   ]
+  },
+  {
+   "id": "slingelandt-30-30",
+   "street": "Van Slingelandtstraat",
+   "side": "even",
+   "seed": "0363100012066133",
+   "members": [
+    "0363100012066133"
+   ],
+   "numbers": [
+    30,
+    30
+   ],
+   "lengthM": 9.5
+  },
+  {
+   "id": "slingelandt-32-32",
+   "street": "Van Slingelandtstraat",
+   "side": "even",
+   "seed": "0363100012117298",
+   "members": [
+    "0363100012117298"
+   ],
+   "numbers": [
+    32,
+    32
+   ],
+   "lengthM": 30.8
+  },
+  {
+   "id": "slingelandt-1-9",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012107884",
+   "members": [
+    "0363100012107884",
+    "0363100012151133",
+    "0363100012123656",
+    "0363100012165972"
+   ],
+   "numbers": [
+    1,
+    9
+   ],
+   "lengthM": 55
+  },
+  {
+   "id": "slingelandt-11-13",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012152602",
+   "members": [
+    "0363100012152602",
+    "0363100012165786"
+   ],
+   "numbers": [
+    11,
+    13
+   ],
+   "lengthM": 56.5,
+   "intakeError": "Seed 0363100012152602 has no frontage on Van Slingelandtstraat: sightline to Van Slingelandtstraat crosses 0363100012165786"
+  },
+  {
+   "id": "slingelandt-31-39",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012129229",
+   "members": [
+    "0363100012129229",
+    "0363100012147454",
+    "0363100012066929",
+    "0363100012118315",
+    "0363100012083416"
+   ],
+   "numbers": [
+    31,
+    39
+   ],
+   "lengthM": 65.7
+  },
+  {
+   "id": "slingelandt-41-43",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012091932",
+   "members": [
+    "0363100012091932",
+    "0363100012112532"
+   ],
+   "numbers": [
+    41,
+    43
+   ],
+   "lengthM": 16.2
+  },
+  {
+   "id": "slingelandt-45-45",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012077195",
+   "members": [
+    "0363100012077195"
+   ],
+   "numbers": [
+    45,
+    45
+   ],
+   "lengthM": 28.1
+  },
+  {
+   "id": "slingelandt-47-67",
+   "street": "Van Slingelandtstraat",
+   "side": "odd",
+   "seed": "0363100012088027",
+   "members": [
+    "0363100012088027"
+   ],
+   "numbers": [
+    47,
+    67
+   ],
+   "lengthM": 59.9
+  },
+  {
+   "id": "vredenhofweg-2-2",
+   "street": "Vredenhofweg",
+   "side": "even",
+   "seed": "0363100012071479",
+   "members": [
+    "0363100012071479"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 3
+  },
+  {
+   "id": "vredenhofweg-3-3",
+   "street": "Vredenhofweg",
+   "side": "odd",
+   "seed": "0363100012241010",
+   "members": [
+    "0363100012241010"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 12.6
+  },
+  {
+   "id": "vredenhofweg-5-5",
+   "street": "Vredenhofweg",
+   "side": "odd",
+   "seed": "0363100012138472",
+   "members": [
+    "0363100012138472"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 31.8
+  },
+  {
+   "id": "vredenhofweg-7-11",
+   "street": "Vredenhofweg",
+   "side": "odd",
+   "seed": "0363100012082705",
+   "members": [
+    "0363100012082705",
+    "0363100012241624",
+    "0363100012120325",
+    "0363100012135832",
+    "0363100012155075",
+    "0363100012141689"
+   ],
+   "numbers": [
+    7,
+    11
+   ],
+   "lengthM": 110.9
+  },
+  {
+   "id": "zeebergweg-2-12",
+   "street": "Zeebergweg",
+   "side": "even",
+   "seed": "0363100012133820",
+   "members": [
+    "0363100012066058",
+    "0363100012146656",
+    "0363100012075461",
+    "0363100012139410",
+    "0363100012123075",
+    "0363100012133820"
+   ],
+   "numbers": [
+    2,
+    12
+   ],
+   "lengthM": 59.8
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012104281",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    305
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 2.2,
+   "eavesM": 3.3,
+   "ridgeM": 8.7,
+   "roofMaxM": 8.7,
+   "normal": [
+    -0.218,
+    0.976
+   ],
+   "frontMidRD": [
+    119569.53,
+    488603.24
+   ]
+  },
+  {
+   "pandId": "0363100012070970",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    307
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 3.8,
+   "eavesM": 6.3,
+   "ridgeM": 8.6,
+   "roofMaxM": 8.6,
+   "normal": [
+    -0.219,
+    0.976
+   ],
+   "frontMidRD": [
+    119574.94,
+    488603.09
+   ]
+  },
+  {
+   "pandId": "0363100012135676",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    315,
+    317,
+    319,
+    321
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1921,
+   "storeys3dbag": 0,
+   "units": 19,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 36.7,
+   "eavesM": 13.7,
+   "ridgeM": 17,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.016,
+    1
+   ],
+   "frontMidRD": [
+    119553.54,
+    488714.35
+   ]
+  },
+  {
+   "pandId": "0363100012118325",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    337
+   ],
+   "otherStreets": {
+    "Vredenhofweg": [
+     1
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1954,
+   "storeys3dbag": 3,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 31.9,
+   "eavesM": 7.5,
+   "ridgeM": 7.6,
+   "roofMaxM": 7.5,
+   "normal": [
+    -0.02,
+    1
+   ],
+   "frontMidRD": [
+    119345.85,
+    488712.33
+   ]
+  },
+  {
+   "pandId": "0363100012249220",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    367
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "factsError": "No footprint edge faces Haarlemmerweg"
+  },
+  {
+   "pandId": "0363100012078562",
+   "street": "Haarlemmerweg",
+   "numbers": [
+    369
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1931,
+   "storeys3dbag": 3,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,logiesfunctie"
+   ],
+   "frontWidthM": 20.4,
+   "eavesM": 3.5,
+   "ridgeM": 12.4,
+   "roofMaxM": 12.4,
+   "normal": [
+    -0.46,
+    0.888
+   ],
+   "frontMidRD": [
+    119222.66,
+    488666.49
+   ]
+  },
+  {
+   "pandId": "0363100012131539",
+   "street": "Isaac Gogelweg",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 53.1,
+   "eavesM": 9.3,
+   "ridgeM": 10.8,
+   "roofMaxM": 10.8,
+   "normal": [
+    -0.977,
+    -0.215
+   ],
+   "frontMidRD": [
+    119602.98,
+    488397.15
+   ]
+  },
+  {
+   "pandId": "0363100012102753",
+   "street": "Isaac Gogelweg",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 38.3,
+   "eavesM": 7,
+   "ridgeM": 7.1,
+   "roofMaxM": 7,
+   "normal": [
+    0.217,
+    -0.976
+   ],
+   "frontMidRD": [
+    119557.22,
+    488472.56
+   ]
+  },
+  {
+   "pandId": "0363100012071467",
+   "street": "Isaac Gogelweg",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 20.6,
+   "eavesM": 5.8,
+   "ridgeM": 6.1,
+   "roofMaxM": 5.9,
+   "normal": [
+    0.216,
+    -0.976
+   ],
+   "frontMidRD": [
+    119601.48,
+    488497.27
+   ]
+  },
+  {
+   "pandId": "0363100012126883",
+   "street": "Isaac Gogelweg",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "factsError": "No footprint edge faces Isaac Gogelweg"
+  },
+  {
+   "pandId": "0363100012110408",
+   "street": "Van Bleiswijkstraat",
+   "numbers": [
+    8,
+    10
+   ],
+   "otherStreets": {
+    "Haarlemmerweg": [
+     325
+    ]
+   },
+   "side": "even",
+   "builtYear": 1913,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 15.2,
+   "ridgeM": 18,
+   "roofMaxM": 19.1,
+   "normal": [
+    0.207,
+    -0.978
+   ],
+   "frontMidRD": [
+    119535.59,
+    488658.17
+   ]
+  },
+  {
+   "pandId": "0363100012098864",
+   "street": "Van Hogendorpstraat",
+   "numbers": [
+    202
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 7.7,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.5,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119587.12,
+    488366.28
+   ]
+  },
+  {
+   "pandId": "0363100012098858",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 10.3,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.3,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119448.72,
+    488566.46
+   ]
+  },
+  {
+   "pandId": "0363100012128310",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 10.3,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.3,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119437.7,
+    488564.28
+   ]
+  },
+  {
+   "pandId": "0363100012063141",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 6.5,
+   "ridgeM": 10.4,
+   "roofMaxM": 6.6,
+   "normal": [
+    -0.21,
+    0.978
+   ],
+   "frontMidRD": [
+    119428.67,
+    488562.58
+   ]
+  },
+  {
+   "pandId": "0363100012134365",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 6.4,
+   "ridgeM": 6.6,
+   "roofMaxM": 6.4,
+   "normal": [
+    -0.211,
+    0.977
+   ],
+   "frontMidRD": [
+    119415.96,
+    488559.29
+   ]
+  },
+  {
+   "pandId": "0363100012097894",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 32,
+   "eavesM": 8.4,
+   "ridgeM": 8.5,
+   "roofMaxM": 8.4,
+   "normal": [
+    0.019,
+    -1
+   ],
+   "frontMidRD": [
+    119382.92,
+    488653.1
+   ]
+  },
+  {
+   "pandId": "0363100012146220",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.3,
+   "eavesM": 7.4,
+   "ridgeM": 6.7,
+   "roofMaxM": 7.4,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119405.08,
+    488557.92
+   ]
+  },
+  {
+   "pandId": "0363100012098845",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 6.4,
+   "ridgeM": 6.7,
+   "roofMaxM": 6.5,
+   "normal": [
+    -0.214,
+    0.977
+   ],
+   "frontMidRD": [
+    119394.17,
+    488555.02
+   ]
+  },
+  {
+   "pandId": "0363100012188764",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Van Slingelandtplein"
+  },
+  {
+   "pandId": "0363100012076600",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 13.7,
+   "eavesM": 6.4,
+   "ridgeM": 10.3,
+   "roofMaxM": 10.2,
+   "normal": [
+    1,
+    0.019
+   ],
+   "frontMidRD": [
+    119409.49,
+    488580.4
+   ]
+  },
+  {
+   "pandId": "0363100012148823",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 3.6,
+   "eavesM": 6.4,
+   "ridgeM": 7.3,
+   "roofMaxM": 6.4,
+   "normal": [
+    1,
+    0.016
+   ],
+   "frontMidRD": [
+    119409.81,
+    488592.4
+   ]
+  },
+  {
+   "pandId": "0363100012128671",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 6.5,
+   "ridgeM": 6.8,
+   "roofMaxM": 6.5,
+   "normal": [
+    1,
+    0.019
+   ],
+   "frontMidRD": [
+    119408.61,
+    488601.84
+   ]
+  },
+  {
+   "pandId": "0363100012117105",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 23.5,
+   "eavesM": 6.4,
+   "ridgeM": 8.3,
+   "roofMaxM": 8.8,
+   "normal": [
+    1,
+    0.019
+   ],
+   "frontMidRD": [
+    119407.88,
+    488624.68
+   ]
+  },
+  {
+   "pandId": "0363100012134484",
+   "street": "Van Slingelandtplein",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 6.4,
+   "ridgeM": 6.6,
+   "roofMaxM": 6.5,
+   "normal": [
+    -0.018,
+    1
+   ],
+   "frontMidRD": [
+    119374.19,
+    488634.23
+   ]
+  },
+  {
+   "pandId": "0363100012107884",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1966,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 3.8,
+   "ridgeM": 6.2,
+   "roofMaxM": 6.1,
+   "normal": [
+    0.977,
+    0.215
+   ],
+   "frontMidRD": [
+    119515.58,
+    488339.65
+   ]
+  },
+  {
+   "pandId": "0363100012139179",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1955,
+   "storeys3dbag": 2,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie,woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 6.3,
+   "ridgeM": 6.4,
+   "roofMaxM": 6.3,
+   "normal": [
+    -0.976,
+    -0.218
+   ],
+   "frontMidRD": [
+    119530.92,
+    488364.03
+   ]
+  },
+  {
+   "pandId": "0363100012151133",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1963,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 13.2,
+   "eavesM": 3.7,
+   "ridgeM": 3.9,
+   "roofMaxM": 3.8,
+   "normal": [
+    0.976,
+    0.216
+   ],
+   "frontMidRD": [
+    119512.62,
+    488354.33
+   ]
+  },
+  {
+   "pandId": "0363100012159860",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 21,
+   "eavesM": 5,
+   "ridgeM": 8.2,
+   "roofMaxM": 8.3,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119526.49,
+    488384.03
+   ]
+  },
+  {
+   "pandId": "0363100012123656",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    5,
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1963,
+   "storeys3dbag": 3,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 7.3,
+   "ridgeM": 7.3,
+   "roofMaxM": 7.3,
+   "normal": [
+    0.98,
+    0.2
+   ],
+   "frontMidRD": [
+    119509.52,
+    488368.07
+   ]
+  },
+  {
+   "pandId": "0363100012065775",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    6,
+    8,
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1960,
+   "storeys3dbag": 4,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 28,
+   "eavesM": 8.2,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.5,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119521.25,
+    488407.97
+   ]
+  },
+  {
+   "pandId": "0363100012165972",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1965,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 3.5,
+   "ridgeM": 3.7,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119506.9,
+    488380.29
+   ]
+  },
+  {
+   "pandId": "0363100012152602",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 32.3,
+   "eavesM": 4,
+   "ridgeM": 5,
+   "roofMaxM": 5,
+   "normal": [
+    0.976,
+    0.216
+   ],
+   "frontMidRD": [
+    119494.15,
+    488411.55
+   ]
+  },
+  {
+   "pandId": "0363100012165786",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 24.2,
+   "eavesM": 3.7,
+   "ridgeM": 4,
+   "roofMaxM": 3.8,
+   "normal": [
+    0.977,
+    0.215
+   ],
+   "frontMidRD": [
+    119498.91,
+    488416.73
+   ]
+  },
+  {
+   "pandId": "0363100012162342",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1960,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.1,
+   "eavesM": 3.4,
+   "ridgeM": 6.4,
+   "roofMaxM": 6.4,
+   "normal": [
+    -0.977,
+    -0.212
+   ],
+   "frontMidRD": [
+    119517.04,
+    488427.08
+   ]
+  },
+  {
+   "pandId": "0363100012062214",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    16,
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1957,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 50.9,
+   "eavesM": 6.7,
+   "ridgeM": 8.2,
+   "roofMaxM": 8.2,
+   "normal": [
+    -0.977,
+    -0.213
+   ],
+   "frontMidRD": [
+    119506.03,
+    488476.86
+   ]
+  },
+  {
+   "pandId": "0363100012098339",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 7.4,
+   "ridgeM": 11,
+   "roofMaxM": 11,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119499.34,
+    488507.44
+   ]
+  },
+  {
+   "pandId": "0363100012150649",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.2,
+   "eavesM": 7.5,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.4,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119496.38,
+    488521.12
+   ]
+  },
+  {
+   "pandId": "0363100012166640",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 22.5,
+   "eavesM": 4.8,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.4,
+   "normal": [
+    -0.977,
+    -0.215
+   ],
+   "frontMidRD": [
+    119492.51,
+    488538.54
+   ]
+  },
+  {
+   "pandId": "0363100012156977",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 46.9,
+   "eavesM": 5.1,
+   "ridgeM": 5.1,
+   "roofMaxM": 5.1,
+   "normal": [
+    -0.977,
+    -0.215
+   ],
+   "frontMidRD": [
+    119485.06,
+    488572.39
+   ]
+  },
+  {
+   "pandId": "0363100012091283",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 6.6,
+   "ridgeM": 6.6,
+   "roofMaxM": 6.6,
+   "normal": [
+    -0.977,
+    -0.211
+   ],
+   "frontMidRD": [
+    119478.85,
+    488600.92
+   ]
+  },
+  {
+   "pandId": "0363100012066133",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1985,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 2.7,
+   "ridgeM": 6.2,
+   "roofMaxM": 6.1,
+   "normal": [
+    -0.974,
+    -0.226
+   ],
+   "frontMidRD": [
+    119479.25,
+    488613.84
+   ]
+  },
+  {
+   "pandId": "0363100012129229",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 10.6,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119490.66,
+    488453.03
+   ]
+  },
+  {
+   "pandId": "0363100012117298",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 30.8,
+   "eavesM": 7.5,
+   "ridgeM": 10.4,
+   "roofMaxM": 10.6,
+   "normal": [
+    -0.942,
+    -0.336
+   ],
+   "frontMidRD": [
+    119498.2,
+    488615.03
+   ]
+  },
+  {
+   "pandId": "0363100012147454",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 10.6,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.977,
+    0.215
+   ],
+   "frontMidRD": [
+    119488.04,
+    488465.05
+   ]
+  },
+  {
+   "pandId": "0363100012066929",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 10.6,
+   "ridgeM": 10.7,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.977,
+    0.215
+   ],
+   "frontMidRD": [
+    119485.29,
+    488477.35
+   ]
+  },
+  {
+   "pandId": "0363100012118315",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2002,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 10.7,
+   "ridgeM": 10.8,
+   "roofMaxM": 10.7,
+   "normal": [
+    0.977,
+    0.215
+   ],
+   "frontMidRD": [
+    119482.63,
+    488489.67
+   ]
+  },
+  {
+   "pandId": "0363100012083416",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {
+    "Zeebergweg": [
+     1
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2000,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "winkelfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 15.9,
+   "eavesM": 10.5,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.8,
+   "normal": [
+    0.977,
+    0.214
+   ],
+   "frontMidRD": [
+    119479.5,
+    488503.57
+   ]
+  },
+  {
+   "pandId": "0363100012091932",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 6.5,
+   "ridgeM": 6.8,
+   "roofMaxM": 6.5,
+   "normal": [
+    0.977,
+    0.213
+   ],
+   "frontMidRD": [
+    119470.16,
+    488546.85
+   ]
+  },
+  {
+   "pandId": "0363100012112532",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 9,
+   "eavesM": 10.3,
+   "ridgeM": 10.5,
+   "roofMaxM": 10.3,
+   "normal": [
+    0.977,
+    0.213
+   ],
+   "frontMidRD": [
+    119466.05,
+    488565.66
+   ]
+  },
+  {
+   "pandId": "0363100012077195",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 28.1,
+   "eavesM": 4.3,
+   "ridgeM": 5.9,
+   "roofMaxM": 5.9,
+   "normal": [
+    1,
+    0.018
+   ],
+   "frontMidRD": [
+    119437.66,
+    488598.39
+   ]
+  },
+  {
+   "pandId": "0363100012088027",
+   "street": "Van Slingelandtstraat",
+   "numbers": [
+    47,
+    49,
+    51,
+    55,
+    59,
+    63,
+    67
+   ],
+   "otherStreets": {
+    "Van Slingelandtplein": [
+     2,
+     4,
+     6
+    ],
+    "Haarlemmerweg": [
+     331,
+     333
+    ]
+   },
+   "side": "odd",
+   "builtYear": 2001,
+   "storeys3dbag": 0,
+   "units": 13,
+   "groundUses": [
+    "kantoorfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie,kantoorfunctie"
+   ],
+   "frontWidthM": 59.9,
+   "eavesM": 12,
+   "ridgeM": 23,
+   "roofMaxM": 23,
+   "normal": [
+    1,
+    0.019
+   ],
+   "frontMidRD": [
+    119455.19,
+    488684.63
+   ]
+  },
+  {
+   "pandId": "0363100012128858",
+   "street": "Vredenhofpad",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "No footprint edge faces Vredenhofpad"
+  },
+  {
+   "pandId": "0363100012071479",
+   "street": "Vredenhofweg",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2005,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3,
+   "eavesM": 3.4,
+   "ridgeM": 3.4,
+   "roofMaxM": 3.4,
+   "normal": [
+    1,
+    0.028
+   ],
+   "frontMidRD": [
+    119311.6,
+    488698.19
+   ]
+  },
+  {
+   "pandId": "0363100012241010",
+   "street": "Vredenhofweg",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2013,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 6.9,
+   "ridgeM": 11.4,
+   "roofMaxM": 11.8,
+   "normal": [
+    -0.998,
+    -0.058
+   ],
+   "frontMidRD": [
+    119332.25,
+    488642.39
+   ]
+  },
+  {
+   "pandId": "0363100012138472",
+   "street": "Vredenhofweg",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1956,
+   "storeys3dbag": 2,
+   "units": 2,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 31.8,
+   "eavesM": 3.9,
+   "ridgeM": 7.1,
+   "roofMaxM": 7.1,
+   "normal": [
+    -0.976,
+    -0.216
+   ],
+   "frontMidRD": [
+    119336.41,
+    488616.92
+   ]
+  },
+  {
+   "pandId": "0363100012082705",
+   "street": "Vredenhofweg",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1952,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 6.7,
+   "ridgeM": 6.9,
+   "roofMaxM": 6.7,
+   "normal": [
+    -0.977,
+    -0.211
+   ],
+   "frontMidRD": [
+    119342.3,
+    488589.08
+   ]
+  },
+  {
+   "pandId": "0363100012120325",
+   "street": "Vredenhofweg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 18.6,
+   "eavesM": 4.7,
+   "ridgeM": 6.6,
+   "roofMaxM": 7.2,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119355.4,
+    488566.55
+   ]
+  },
+  {
+   "pandId": "0363100012135832",
+   "street": "Vredenhofweg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 29.3,
+   "eavesM": 4.7,
+   "ridgeM": 6.8,
+   "roofMaxM": 7,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119348.74,
+    488559.55
+   ]
+  },
+  {
+   "pandId": "0363100012155075",
+   "street": "Vredenhofweg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 4.8,
+   "ridgeM": 6.6,
+   "roofMaxM": 8.6,
+   "normal": [
+    -0.977,
+    -0.214
+   ],
+   "frontMidRD": [
+    119352.96,
+    488540.35
+   ]
+  },
+  {
+   "pandId": "0363100012241624",
+   "street": "Vredenhofweg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2017,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 6.9,
+   "ridgeM": 7.1,
+   "roofMaxM": 6.9,
+   "normal": [
+    -0.977,
+    -0.213
+   ],
+   "frontMidRD": [
+    119344.74,
+    488577.81
+   ]
+  },
+  {
+   "pandId": "0363100012141689",
+   "street": "Vredenhofweg",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1955,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 30,
+   "eavesM": 4.8,
+   "ridgeM": 6.6,
+   "roofMaxM": 7.3,
+   "normal": [
+    -0.977,
+    -0.215
+   ],
+   "frontMidRD": [
+    119357.41,
+    488520.85
+   ]
+  },
+  {
+   "pandId": "0363100012133820",
+   "street": "Zeebergweg",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 6.5,
+   "ridgeM": 7.4,
+   "roofMaxM": 6.5,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119457.25,
+    488527.39
+   ]
+  },
+  {
+   "pandId": "0363100012123075",
+   "street": "Zeebergweg",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 6.4,
+   "ridgeM": 7.3,
+   "roofMaxM": 6.4,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119446.31,
+    488525.08
+   ]
+  },
+  {
+   "pandId": "0363100012139410",
+   "street": "Zeebergweg",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 6.4,
+   "ridgeM": 6.5,
+   "roofMaxM": 6.4,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119435.41,
+    488522.6
+   ]
+  },
+  {
+   "pandId": "0363100012075461",
+   "street": "Zeebergweg",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 4.1,
+   "eavesM": 6.4,
+   "ridgeM": 6.5,
+   "roofMaxM": 6.4,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119421.02,
+    488519.46
+   ]
+  },
+  {
+   "pandId": "0363100012146656",
+   "street": "Zeebergweg",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 11.2,
+   "eavesM": 6.4,
+   "ridgeM": 7.4,
+   "roofMaxM": 6.5,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119413.57,
+    488517.82
+   ]
+  },
+  {
+   "pandId": "0363100012066058",
+   "street": "Zeebergweg",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 10.9,
+   "eavesM": 6.4,
+   "ridgeM": 6.7,
+   "roofMaxM": 6.5,
+   "normal": [
+    0.214,
+    -0.977
+   ],
+   "frontMidRD": [
+    119402.8,
+    488515.47
+   ]
+  }
+ ]
+}

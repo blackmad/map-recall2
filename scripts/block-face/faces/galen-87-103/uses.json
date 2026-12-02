@@ -1,0 +1,163 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126595",
+   "addresses": [
+    "Jan van Galenstraat 87",
+    "Jan van Galenstraat 89",
+    "Jan van Galenstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 87",
+     "use": "winkelfunctie",
+     "areaM2": 368,
+     "bagId": "0363010000687223"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113418",
+   "addresses": [
+    "Jan van Galenstraat 93",
+    "Jan van Galenstraat 95",
+    "Jan van Galenstraat 97"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268735859,
+     "lngLat": [
+      4.8611377,
+      52.3747719
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "87",
+      "addr:postcode": "1056BJ",
+      "addr:street": "Jan van Galenstraat",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "ref": "1056002",
+      "source": "Geldmaat",
+      "source:date": "2025-06-08",
+      "speech_output": "yes",
+      "website": "https://www.locatiewijzer.geldmaat.nl/nl/location/1056002"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12925463631,
+     "lngLat": [
+      4.8610907,
+      52.3748473
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "panoramax": "1b1660fa-7467-45c1-b621-4c405ce83a7d",
+      "ref": "14164",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012105138",
+   "addresses": [
+    "Jan van Galenstraat 99"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150718",
+   "addresses": [
+    "Jan van Galenstraat 101"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 175667559,
+     "lngLat": [
+      4.8608127,
+      52.3747142
+     ],
+     "tags": {
+      "amenity": "post_box"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268735847,
+     "lngLat": [
+      4.8607837,
+      52.3747276
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1056BJ",
+      "addr:street": "Jan van Galenstraat",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "name": "Albert Heijn",
+      "phone": "+31 20 616 2098",
+      "shop": "supermarket",
+      "website": "https://www.ah.nl/winkel/1282",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012121119",
+   "addresses": [
+    "Jan van Galenstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010000687274"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "street": "Van Slingelandtstraat",
+ "seed": "0363100012129229",
+ "members": [
+  "0363100012129229",
+  "0363100012147454",
+  "0363100012066929",
+  "0363100012118315",
+  "0363100012083416"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012165786 37.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012091932 44.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066058",
+   "reason": "frontage 77.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012075461",
+   "reason": "frontage 55.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012098845",
+   "reason": "frontage 77.3 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012102753",
+   "reason": "frontage 39.4 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012123075",
+   "reason": "frontage 32.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012133820",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012091932"
+  },
+  {
+   "pandId": "0363100012134365",
+   "reason": "frontage 54.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012139410",
+   "reason": "frontage 43.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012141689",
+   "reason": "frontage 92.7 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012146220",
+   "reason": "frontage 65.9 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012146656",
+   "reason": "frontage 66.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012152602",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012165786"
+  },
+  {
+   "pandId": "0363100012155075",
+   "reason": "frontage 92.5 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012188301",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012152602"
+  },
+  {
+   "pandId": "0363100012188763",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012139179"
+  },
+  {
+   "pandId": "0363100012201621",
+   "reason": "frontage 32.2 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012201932",
+   "reason": "sightline to Van Slingelandtstraat crosses 0363100012162342"
+  },
+  {
+   "pandId": "0363100012205120",
+   "reason": "frontage 54.6 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012231061",
+   "reason": "frontage 46.1 m from Van Slingelandtstraat"
+  },
+  {
+   "pandId": "0363100012062214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065775",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098339",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159860",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012230881",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012129229",
+   "alongM": 0,
+   "widthM": 12.02,
+   "eavesM": 10.59,
+   "roofMaxM": 10.67,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012147454",
+   "alongM": 12.31,
+   "widthM": 12.6,
+   "eavesM": 10.59,
+   "roofMaxM": 10.66,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012066929",
+   "alongM": 24.91,
+   "widthM": 12.6,
+   "eavesM": 10.63,
+   "roofMaxM": 10.65,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012118315",
+   "alongM": 37.51,
+   "widthM": 12.61,
+   "eavesM": 10.65,
+   "roofMaxM": 10.66,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012083416",
+   "alongM": 51.76,
+   "widthM": 15.9,
+   "eavesM": 10.48,
+   "roofMaxM": 10.84,
+   "storeys3dbag": 0,
+   "builtYear": 2000,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

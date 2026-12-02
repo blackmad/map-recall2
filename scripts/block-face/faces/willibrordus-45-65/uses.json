@@ -1,0 +1,263 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068059",
+   "addresses": [
+    "Sint Willibrordusstraat 45",
+    "Sint Willibrordusstraat 47",
+    "Sint Willibrordusstraat 49A",
+    "Sint Willibrordusstraat 49B",
+    "Sint Willibrordusstraat 49C",
+    "Sint Willibrordusstraat 49D",
+    "Sint Willibrordusstraat 49E",
+    "Sint Willibrordusstraat 49F",
+    "Sint Willibrordusstraat 51A",
+    "Sint Willibrordusstraat 51C",
+    "Sint Willibrordusstraat 51D",
+    "Sint Willibrordusstraat 51E",
+    "Sint Willibrordusstraat 51B",
+    "Sint Willibrordusstraat 51F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000818009"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000818014"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000818015"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000818016"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000818017"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000818024"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000818026"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000818027"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000818028"
+    },
+    {
+     "address": "Sint Willibrordusstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000818002"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000818018"
+    },
+    {
+     "address": "Sint Willibrordusstraat 49F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000818019"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000818025"
+    },
+    {
+     "address": "Sint Willibrordusstraat 51F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000818029"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237290",
+   "addresses": [
+    "Sint Willibrordusstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 53",
+     "use": "industriefunctie",
+     "areaM2": 1650,
+     "bagId": "0363010000818034"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 277257901,
+     "lngLat": [
+      4.9026176,
+      52.3543922
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "height": "17.5",
+      "name": "Masjid Al-Karam",
+      "ref:bag": "0363100012237290",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1904",
+      "website": "http://www.masjidalkaram.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 277257901,
+     "lngLat": [
+      4.9026176,
+      52.3543922
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "height": "17.5",
+      "name": "Masjid Al-Karam",
+      "ref:bag": "0363100012237290",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1904",
+      "website": "http://www.masjidalkaram.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162959",
+   "addresses": [
+    "Sint Willibrordusstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 57-H",
+     "use": "industriefunctie",
+     "areaM2": 88,
+     "bagId": "0363010000818043"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152414",
+   "addresses": [
+    "Sint Willibrordusstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 59-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000818051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162899",
+   "addresses": [
+    "Sint Willibrordusstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000984139"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165592",
+   "addresses": [
+    "Sint Willibrordusstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000818061"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163002",
+   "addresses": [
+    "Sint Willibrordusstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000818065"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

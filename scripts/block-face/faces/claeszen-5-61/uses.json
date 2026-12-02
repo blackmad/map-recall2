@@ -1,0 +1,201 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155569",
+   "addresses": [
+    "Reinier Claeszenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000790139"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153308",
+   "addresses": [
+    "Reinier Claeszenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000790147"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160534",
+   "addresses": [
+    "Reinier Claeszenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000790155"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152586",
+   "addresses": [
+    "Reinier Claeszenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000790159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163200",
+   "addresses": [
+    "Reinier Claeszenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000790164"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154095",
+   "addresses": [
+    "Reinier Claeszenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000790170"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162130",
+   "addresses": [
+    "Reinier Claeszenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000790178"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160729",
+   "addresses": [
+    "Reinier Claeszenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000790186"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153284",
+   "addresses": [
+    "Reinier Claeszenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000790194"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074490",
+   "addresses": [
+    "Reinier Claeszenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000991358"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166733",
+   "addresses": [
+    "Reinier Claeszenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000790209"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166228",
+   "addresses": [
+    "Reinier Claeszenstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000790216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

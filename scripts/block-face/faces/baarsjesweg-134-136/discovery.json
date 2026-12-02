@@ -1,0 +1,377 @@
+{
+ "street": "Baarsjesweg",
+ "seed": "0363100012134996",
+ "members": [
+  "0363100012155736",
+  "0363100012134996"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012125678 62.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012134996 (face continues: 127715 102538 078402)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061572",
+   "reason": "frontage 58.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012062405",
+   "reason": "frontage 33.0 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012068738",
+   "reason": "frontage 30.2 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012071431",
+   "reason": "frontage 111.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012072079",
+   "reason": "sightline to Baarsjesweg crosses 0363100012102538"
+  },
+  {
+   "pandId": "0363100012073448",
+   "reason": "sightline to Baarsjesweg crosses 0363100012125678"
+  },
+  {
+   "pandId": "0363100012075737",
+   "reason": "frontage 86.5 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012077154",
+   "reason": "frontage 119.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012077318",
+   "reason": "sightline to Baarsjesweg crosses 0363100012155736"
+  },
+  {
+   "pandId": "0363100012080906",
+   "reason": "frontage 52.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012081059",
+   "reason": "frontage 40.5 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012083497",
+   "reason": "frontage 73.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012085661",
+   "reason": "frontage 104.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012087433",
+   "reason": "frontage 65.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012088805",
+   "reason": "frontage 70.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012089407",
+   "reason": "frontage 50.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012092405",
+   "reason": "frontage 56.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012096252",
+   "reason": "sightline to Baarsjesweg crosses 0363100012102538"
+  },
+  {
+   "pandId": "0363100012096307",
+   "reason": "frontage 72.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012096634",
+   "reason": "frontage 56.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012098510",
+   "reason": "frontage 33.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012099093",
+   "reason": "frontage 112.4 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012101478",
+   "reason": "frontage 70.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012102543",
+   "reason": "frontage 70.5 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012110163",
+   "reason": "frontage 49.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012112821",
+   "reason": "sightline to Baarsjesweg crosses 0363100012102538"
+  },
+  {
+   "pandId": "0363100012117601",
+   "reason": "sightline to Baarsjesweg crosses 0363100012117640"
+  },
+  {
+   "pandId": "0363100012117640",
+   "reason": "sightline to Baarsjesweg crosses 0363100012123831"
+  },
+  {
+   "pandId": "0363100012121911",
+   "reason": "sightline to Baarsjesweg crosses 0363100012073448"
+  },
+  {
+   "pandId": "0363100012123326",
+   "reason": "frontage 89.0 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012123831",
+   "reason": "sightline to Baarsjesweg crosses 0363100012155736"
+  },
+  {
+   "pandId": "0363100012126005",
+   "reason": "frontage 59.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012131322",
+   "reason": "frontage 35.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012138123",
+   "reason": "sightline to Baarsjesweg crosses 0363100012078402"
+  },
+  {
+   "pandId": "0363100012140014",
+   "reason": "frontage 42.2 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012140947",
+   "reason": "frontage 81.4 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012062008",
+   "reason": "frontage 43.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012068590",
+   "reason": "frontage 40.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012075344",
+   "reason": "frontage 33.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012079796",
+   "reason": "no frontage on Baarsjesweg: No footprint edge faces Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012080161",
+   "reason": "frontage 55.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012097076",
+   "reason": "frontage 48.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012103152",
+   "reason": "no frontage on Baarsjesweg: No footprint edge faces Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012123901",
+   "reason": "no frontage on Baarsjesweg: No footprint edge faces Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012143413",
+   "reason": "frontage 70.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012146028",
+   "reason": "frontage 70.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012147610",
+   "reason": "frontage 53.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012151380",
+   "reason": "sightline to Baarsjesweg crosses 0363100012134996"
+  },
+  {
+   "pandId": "0363100012152040",
+   "reason": "frontage 50.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012152337",
+   "reason": "frontage 47.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012152449",
+   "reason": "frontage 41.5 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012152629",
+   "reason": "frontage 61.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012154016",
+   "reason": "sightline to Baarsjesweg crosses 0363100012155736"
+  },
+  {
+   "pandId": "0363100012155563",
+   "reason": "frontage 66.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012157685",
+   "reason": "frontage 41.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012157880",
+   "reason": "frontage 32.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012159382",
+   "reason": "sightline to Baarsjesweg crosses 0363100012102538"
+  },
+  {
+   "pandId": "0363100012160103",
+   "reason": "frontage 37.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012160455",
+   "reason": "frontage 64.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012160639",
+   "reason": "frontage 73.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012160829",
+   "reason": "frontage 43.4 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012161031",
+   "reason": "frontage 44.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012161581",
+   "reason": "frontage 38.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012162602",
+   "reason": "frontage 75.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012162840",
+   "reason": "frontage 36.4 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012164556",
+   "reason": "frontage 68.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012167350",
+   "reason": "frontage 31.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012167354",
+   "reason": "frontage 70.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012201595",
+   "reason": "frontage 69.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012201911",
+   "reason": "frontage 37.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012201913",
+   "reason": "frontage 48.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012201914",
+   "reason": "frontage 43.3 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012201915",
+   "reason": "frontage 65.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012202901",
+   "reason": "frontage 52.7 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012209557",
+   "reason": "frontage 69.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012210465",
+   "reason": "frontage 109.6 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012211014",
+   "reason": "frontage 53.8 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012215194",
+   "reason": "frontage 46.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012230243",
+   "reason": "frontage 47.9 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012233252",
+   "reason": "frontage 101.2 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012204851",
+   "reason": "frontage 39.0 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012205527",
+   "reason": "frontage 41.1 m from Baarsjesweg"
+  },
+  {
+   "pandId": "0363100012237021",
+   "reason": "no frontage on Baarsjesweg: No footprint edge faces Baarsjesweg"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012155736",
+   "alongM": -13.8,
+   "widthM": 13.58,
+   "eavesM": 7.82,
+   "roofMaxM": 10.49,
+   "storeys3dbag": 3,
+   "builtYear": 1928,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012134996",
+   "alongM": 0,
+   "widthM": 14.18,
+   "eavesM": 16.83,
+   "roofMaxM": 16.84,
+   "storeys3dbag": 5,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

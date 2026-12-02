@@ -1,0 +1,217 @@
+{
+ "street": "Van Slingelandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012129229",
+   "addresses": [
+    "Van Slingelandtstraat 31A",
+    "Van Slingelandtstraat 31B",
+    "Van Slingelandtstraat 31C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 31A",
+     "use": "industriefunctie",
+     "areaM2": 245,
+     "bagId": "0363010001012202"
+    },
+    {
+     "address": "Van Slingelandtstraat 31B",
+     "use": "industriefunctie",
+     "areaM2": 258,
+     "bagId": "0363010001012203"
+    },
+    {
+     "address": "Van Slingelandtstraat 31C",
+     "use": "industriefunctie",
+     "areaM2": 259,
+     "bagId": "0363010001012204"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12103970981,
+     "lngLat": [
+      4.8656185,
+      52.3827738
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "Yan Chuen Church"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12104105335,
+     "lngLat": [
+      4.865601,
+      52.3828009
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "LifeAccess"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012147454",
+   "addresses": [
+    "Van Slingelandtstraat 33A",
+    "Van Slingelandtstraat 33B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 33A",
+     "use": "industriefunctie",
+     "areaM2": 348,
+     "bagId": "0363010001012205"
+    },
+    {
+     "address": "Van Slingelandtstraat 33B",
+     "use": "industriefunctie",
+     "areaM2": 161,
+     "bagId": "0363010001012206"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066929",
+   "addresses": [
+    "Van Slingelandtstraat 35A",
+    "Van Slingelandtstraat 35B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 35A",
+     "use": "industriefunctie",
+     "areaM2": 348,
+     "bagId": "0363010001012207"
+    },
+    {
+     "address": "Van Slingelandtstraat 35B",
+     "use": "industriefunctie",
+     "areaM2": 161,
+     "bagId": "0363010001012208"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104079561,
+     "lngLat": [
+      4.8655314,
+      52.3830212
+     ],
+     "tags": {
+      "craft": "glaziery",
+      "name": "Accuut"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118315",
+   "addresses": [
+    "Van Slingelandtstraat 37A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 37A",
+     "use": "industriefunctie",
+     "areaM2": 509,
+     "bagId": "0363010001012209"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12103970979,
+     "lngLat": [
+      4.8654788,
+      52.3830955
+     ],
+     "tags": {
+      "name": "Marqt",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012083416",
+   "addresses": [
+    "Van Slingelandtstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 39",
+     "use": "winkelfunctie",
+     "areaM2": 1500,
+     "bagId": "0363010000994615"
+    },
+    {
+     "address": "Zeebergweg 1",
+     "use": "kantoorfunctie",
+     "areaM2": 607,
+     "bagId": "0363010000994616"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808945667,
+     "lngLat": [
+      4.8654193,
+      52.3832221
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1051CG",
+      "addr:street": "Van Slingelandtstraat",
+      "brand": "RataPlan",
+      "brand:website": "https://rataplan.nl/",
+      "brand:wikidata": "Q100890251",
+      "brand:wikipedia": "nl:RataPlan",
+      "email": "amsterdam@rataplan.nl",
+      "name": "RataPlan",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-17:00; Su 12:00-17:00",
+      "phone": "+31 88 8282782",
+      "second_hand": "only",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://rataplan.nl/rataplan-kringloopwinkels/kringloopwinkels-rataplan-amsterdam/rataplan-van-slingelandtstraat/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

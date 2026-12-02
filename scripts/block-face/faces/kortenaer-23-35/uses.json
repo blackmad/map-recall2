@@ -1,0 +1,190 @@
+{
+ "street": "Kortenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012140947",
+   "addresses": [
+    "Kortenaerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000710643"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073600",
+   "addresses": [
+    "Kortenaerstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000710647"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095368",
+   "addresses": [
+    "Kortenaerstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000710651"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136569",
+   "addresses": [
+    "Kortenaerstraat 29",
+    "Kortenaerstraat 29A",
+    "Kortenaerstraat 29B",
+    "Kortenaerstraat 29C",
+    "Kortenaerstraat 29E",
+    "Kortenaerstraat 29F",
+    "Kortenaerstraat 29G",
+    "Kortenaerstraat 29H",
+    "Kortenaerstraat 29K",
+    "Kortenaerstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000710655"
+    },
+    {
+     "address": "Kortenaerstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012143051"
+    },
+    {
+     "address": "Kortenaerstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012143052"
+    },
+    {
+     "address": "Kortenaerstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012143053"
+    },
+    {
+     "address": "Kortenaerstraat 29E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012143055"
+    },
+    {
+     "address": "Kortenaerstraat 29F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012145609"
+    },
+    {
+     "address": "Kortenaerstraat 29G",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012145610"
+    },
+    {
+     "address": "Kortenaerstraat 29H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012145611"
+    },
+    {
+     "address": "Kortenaerstraat 29K",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012145612"
+    },
+    {
+     "address": "Kortenaerstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012143054"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123475",
+   "addresses": [
+    "Kortenaerstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000710660"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113821",
+   "addresses": [
+    "Kortenaerstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000710664"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150191",
+   "addresses": [
+    "Kortenaerstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000604354"
+    },
+    {
+     "address": "Kortenaerstraat 35-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000710668"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

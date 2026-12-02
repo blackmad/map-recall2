@@ -1,0 +1,302 @@
+{
+ "street": "Vredenhofweg",
+ "seed": "0363100012082705",
+ "members": [
+  "0363100012082705",
+  "0363100012241624",
+  "0363100012135832",
+  "0363100012155075",
+  "0363100012141689"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012138472 28.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062214",
+   "reason": "frontage 153.7 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012063141",
+   "reason": "frontage 77.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012065775",
+   "reason": "no frontage on Vredenhofweg: No footprint edge faces Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012066058",
+   "reason": "frontage 47.3 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012066133",
+   "reason": "frontage 147.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012066929",
+   "reason": "frontage 109.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012075461",
+   "reason": "frontage 68.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012076600",
+   "reason": "frontage 46.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012077195",
+   "reason": "frontage 87.2 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012078562",
+   "reason": "frontage 82.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012083416",
+   "reason": "frontage 91.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012088027",
+   "reason": "frontage 39.1 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012091283",
+   "reason": "frontage 144.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012091932",
+   "reason": "frontage 113.1 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012097894",
+   "reason": "frontage 41.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012098339",
+   "reason": "frontage 145.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012098845",
+   "reason": "frontage 44.8 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012098858",
+   "reason": "frontage 100.2 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012102753",
+   "reason": "frontage 173.2 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012110408",
+   "reason": "frontage 158.0 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012112532",
+   "reason": "frontage 111.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012117105",
+   "reason": "frontage 46.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012117298",
+   "reason": "frontage 166.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012117623",
+   "reason": "frontage 153.5 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012118315",
+   "reason": "frontage 104.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012120325",
+   "reason": "sightline to Vredenhofweg crosses 0363100012135832"
+  },
+  {
+   "pandId": "0363100012123075",
+   "reason": "frontage 90.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012128310",
+   "reason": "frontage 89.1 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012128671",
+   "reason": "frontage 46.5 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012128858",
+   "reason": "frontage 128.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012129229",
+   "reason": "frontage 125.3 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012133820",
+   "reason": "frontage 101.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012134365",
+   "reason": "frontage 66.8 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012134484",
+   "reason": "frontage 45.5 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012135676",
+   "reason": "frontage 210.5 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012139410",
+   "reason": "frontage 79.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012146220",
+   "reason": "frontage 55.7 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012146656",
+   "reason": "frontage 58.0 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012147454",
+   "reason": "frontage 116.0 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012148823",
+   "reason": "frontage 46.5 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012150649",
+   "reason": "frontage 143.8 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012152602",
+   "reason": "no frontage on Vredenhofweg: No footprint edge faces Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012156214",
+   "reason": "frontage 170.3 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012156977",
+   "reason": "frontage 142.1 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012162342",
+   "reason": "frontage 178.4 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012165786",
+   "reason": "no frontage on Vredenhofweg: No footprint edge faces Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012166640",
+   "reason": "frontage 143.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012188301",
+   "reason": "frontage 145.8 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012188764",
+   "reason": "frontage 45.0 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012190829",
+   "reason": "frontage 106.9 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012201621",
+   "reason": "frontage 212.3 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012201932",
+   "reason": "frontage 192.7 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012205120",
+   "reason": "frontage 89.3 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012217300",
+   "reason": "frontage 106.6 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012249220",
+   "reason": "frontage 33.1 m from Vredenhofweg"
+  },
+  {
+   "pandId": "0363100012071479",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012082705",
+   "alongM": 0,
+   "widthM": 15.04,
+   "eavesM": 6.66,
+   "roofMaxM": 6.68,
+   "storeys3dbag": 0,
+   "builtYear": 1952,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012241624",
+   "alongM": 11.54,
+   "widthM": 8.04,
+   "eavesM": 6.9,
+   "roofMaxM": 6.93,
+   "storeys3dbag": 0,
+   "builtYear": 2017,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012135832",
+   "alongM": 30.22,
+   "widthM": 29.33,
+   "eavesM": 4.72,
+   "roofMaxM": 7.03,
+   "storeys3dbag": 0,
+   "builtYear": 1955,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155075",
+   "alongM": 49.89,
+   "widthM": 10,
+   "eavesM": 4.76,
+   "roofMaxM": 8.59,
+   "storeys3dbag": 0,
+   "builtYear": 1955,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012141689",
+   "alongM": 69.89,
+   "widthM": 30,
+   "eavesM": 4.77,
+   "roofMaxM": 7.29,
+   "storeys3dbag": 0,
+   "builtYear": 1955,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

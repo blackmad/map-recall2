@@ -1,0 +1,133 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153153",
+   "addresses": [
+    "Rustenburgerstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 4-H",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000799051"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4885479132,
+     "lngLat": [
+      4.9062379,
+      52.3540691
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012077277",
+   "addresses": [
+    "Rustenburgerstraat 2A",
+    "Rustenburgerstraat 2B",
+    "Rustenburgerstraat 2C",
+    "Rustenburgerstraat 2D",
+    "Rustenburgerstraat 2E",
+    "Rustenburgerstraat 2F",
+    "Rustenburgerstraat 2G",
+    "Rustenburgerstraat 2H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000799038"
+    },
+    {
+     "address": "Rustenburgerstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000799039"
+    },
+    {
+     "address": "Rustenburgerstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000799040"
+    },
+    {
+     "address": "Rustenburgerstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000799041"
+    },
+    {
+     "address": "Rustenburgerstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000799042"
+    },
+    {
+     "address": "Rustenburgerstraat 2F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000799043"
+    },
+    {
+     "address": "Rustenburgerstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000799049"
+    },
+    {
+     "address": "Rustenburgerstraat 2H",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000799050"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2042209982,
+     "lngLat": [
+      4.9062854,
+      52.3541976
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1074HX",
+      "addr:street": "Amsteldijk",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "email": "service@ctaste.nl",
+      "name": "ctaste",
+      "opening_hours": "We-Sa 16:30+; Su 11:00+",
+      "phone": "+31 20 675 2831",
+      "toilets:wheelchair": "no",
+      "website": "https://ctaste.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

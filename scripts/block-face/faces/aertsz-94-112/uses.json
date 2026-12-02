@@ -1,0 +1,188 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154218",
+   "addresses": [
+    "Pieter Aertszstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000774194"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162043",
+   "addresses": [
+    "Pieter Aertszstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000774186"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12873601133,
+     "lngLat": [
+      4.9045692,
+      52.3529689
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160008",
+   "addresses": [
+    "Pieter Aertszstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000774178"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157709",
+   "addresses": [
+    "Pieter Aertszstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 106",
+     "use": "onderwijsfunctie",
+     "areaM2": 1054,
+     "bagId": "0363010000774173"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091671",
+   "addresses": [
+    "Pieter Aertszstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000774165"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106060",
+   "addresses": [
+    "Pieter Aertszstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000774157"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150867",
+   "addresses": [
+    "Pieter Aertszstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000774149"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079012",
+   "addresses": [
+    "Pieter Aertszstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000774141"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148170",
+   "addresses": [
+    "Pieter Aertszstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000774133"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113348",
+   "addresses": [
+    "Pieter Aertszstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000774126"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

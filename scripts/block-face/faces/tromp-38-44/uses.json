@@ -1,0 +1,79 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069270",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000731161"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085190",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 40-H",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001005450"
+    },
+    {
+     "address": "Maarten Harpertszoon Trompstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012144241"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129261",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000731173"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075370",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000731181"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

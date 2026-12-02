@@ -1,0 +1,173 @@
+{
+ "face": "ruijterweg-92-96",
+ "image": "staging/block-face/ruijterweg-92-96/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 890,
+ "height": 903,
+ "groundNAP": -0.724,
+ "heightM": 22.58,
+ "frame": {
+  "midRD": [
+   119066.29610416667,
+   487265.6946666667
+  ],
+  "uRD": [
+   0.18567499289018685,
+   -0.9826112135606986
+  ],
+  "nRD": [
+   -0.9826112135606986,
+   -0.18567499289018685
+  ]
+ },
+ "x0M": -11.18,
+ "x1M": 11.07,
+ "date": "2022-12-12",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012098959",
+   "x0M": -11.18,
+   "x1M": -4.69,
+   "px": [
+    0,
+    260
+   ],
+   "date": "2022-12-12",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000296",
+     "timestamp": "2022-12-12T10:18:04.761510Z",
+     "distanceM": 12.8,
+     "obliquityDeg": 0,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000297",
+     "timestamp": "2022-12-12T10:18:06.686480Z",
+     "distanceM": 13.8,
+     "obliquityDeg": 21.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000295",
+     "timestamp": "2022-12-12T10:18:03.071530Z",
+     "distanceM": 13.7,
+     "obliquityDeg": 21.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157149",
+   "x0M": -4.69,
+   "x1M": 4.74,
+   "px": [
+    260,
+    637
+   ],
+   "date": "2022-12-12",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000298",
+     "timestamp": "2022-12-12T10:18:08.816470Z",
+     "distanceM": 13.1,
+     "obliquityDeg": 9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000297",
+     "timestamp": "2022-12-12T10:18:06.686480Z",
+     "distanceM": 13.2,
+     "obliquityDeg": 13,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000299",
+     "timestamp": "2022-12-12T10:18:11.051660Z",
+     "distanceM": 14.8,
+     "obliquityDeg": 28.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161067",
+   "x0M": 4.74,
+   "x1M": 11.07,
+   "px": [
+    637,
+    890
+   ],
+   "date": "2022-12-12",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000299",
+     "timestamp": "2022-12-12T10:18:11.051660Z",
+     "distanceM": 13.1,
+     "obliquityDeg": 3.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000300",
+     "timestamp": "2022-12-12T10:18:13.241440Z",
+     "distanceM": 13.8,
+     "obliquityDeg": 18,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002849_pano_0004_000298",
+     "timestamp": "2022-12-12T10:18:08.816470Z",
+     "distanceM": 14.2,
+     "obliquityDeg": 24.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2017-04-20": 3,
+  "2021-02-22": 3,
+  "2022-05-02": 3,
+  "2019-04-16": 3,
+  "2016-08-12": 3,
+  "2021-03-24": 3,
+  "2025-07-03": 3,
+  "2019-12-10": 3,
+  "2020-05-08": 3,
+  "2019-12-09": 3,
+  "2019-04-17": 3,
+  "2020-08-18": 3,
+  "2022-12-12": 3,
+  "2021-03-26": 3,
+  "2018-11-19": 3,
+  "2022-01-03": 3,
+  "2019-04-18": 3,
+  "2019-01-07": 3,
+  "2025-09-26": 1,
+  "2024-11-21": 0,
+  "2018-11-21": 0,
+  "2022-01-25": 0,
+  "2020-05-11": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

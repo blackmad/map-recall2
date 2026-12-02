@@ -1,0 +1,388 @@
+{
+ "street": "Rustenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162881",
+   "addresses": [
+    "Rustenburgerdwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000798998"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102575",
+   "addresses": [
+    "Rustenburgerdwarsstraat 3",
+    "Rustenburgerdwarsstraat 5",
+    "Rustenburgerdwarsstraat 7",
+    "Rustenburgerdwarsstraat 9",
+    "Rustenburgerdwarsstraat 11",
+    "Rustenburgerdwarsstraat 13",
+    "Rustenburgerdwarsstraat 15",
+    "Rustenburgerdwarsstraat 17",
+    "Rustenburgerdwarsstraat 19",
+    "Rustenburgerdwarsstraat 21",
+    "Rustenburgerdwarsstraat 23",
+    "Rustenburgerdwarsstraat 25",
+    "Rustenburgerdwarsstraat 27",
+    "Rustenburgerdwarsstraat 29",
+    "Rustenburgerdwarsstraat 31",
+    "Rustenburgerdwarsstraat 33",
+    "Rustenburgerdwarsstraat 35",
+    "Rustenburgerdwarsstraat 37",
+    "Rustenburgerdwarsstraat 39",
+    "Rustenburgerdwarsstraat 41",
+    "Rustenburgerdwarsstraat 43",
+    "Rustenburgerdwarsstraat 45",
+    "Rustenburgerdwarsstraat 47",
+    "Rustenburgerdwarsstraat 49",
+    "Rustenburgerdwarsstraat 51",
+    "Rustenburgerdwarsstraat 53",
+    "Rustenburgerdwarsstraat 55",
+    "Rustenburgerdwarsstraat 57",
+    "Rustenburgerdwarsstraat 59",
+    "Rustenburgerdwarsstraat 61",
+    "Rustenburgerdwarsstraat 63",
+    "Rustenburgerdwarsstraat 65",
+    "Rustenburgerdwarsstraat 67",
+    "Rustenburgerdwarsstraat 69",
+    "Rustenburgerdwarsstraat 71",
+    "Rustenburgerdwarsstraat 73",
+    "Rustenburgerdwarsstraat 75",
+    "Rustenburgerdwarsstraat 77",
+    "Rustenburgerdwarsstraat 79",
+    "Rustenburgerdwarsstraat 81",
+    "Rustenburgerdwarsstraat 83",
+    "Rustenburgerdwarsstraat 85",
+    "Rustenburgerdwarsstraat 87",
+    "Rustenburgerdwarsstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000557600"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000558248"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000797722"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000943498"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000943499"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943566"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943571"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943572"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943573"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943574"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943575"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000943576"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000943577"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000943578"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986413"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986414"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986415"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986416"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986417"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000986418"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986419"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986420"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986421"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986422"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986423"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986424"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986426"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986427"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986428"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986433"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986434"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986435"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986436"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986437"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986438"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986439"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986440"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986441"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986442"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986443"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986444"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986445"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986446"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000986447"
+    }
+   ],
+   "units": 44,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12873501961,
+     "lngLat": [
+      4.9047621,
+      52.3530635
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 12873649848,
+     "lngLat": [
+      4.9047364,
+      52.3531011
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    },
+    {
+     "type": "node",
+     "id": 12873719616,
+     "lngLat": [
+      4.904759,
+      52.3530821
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  }
+ ]
+}

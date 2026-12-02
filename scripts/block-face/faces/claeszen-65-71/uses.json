@@ -1,0 +1,70 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124663",
+   "addresses": [
+    "Reinier Claeszenstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000790360"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079241",
+   "addresses": [
+    "Reinier Claeszenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000790368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108844",
+   "addresses": [
+    "Reinier Claeszenstraat 69",
+    "Reinier Claeszenstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000790376"
+    },
+    {
+     "address": "Reinier Claeszenstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000790385"
+    },
+    {
+     "address": "Reinier Claeszenstraat 69-O",
+     "use": "industriefunctie",
+     "areaM2": 116,
+     "bagId": "0363010000790377"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

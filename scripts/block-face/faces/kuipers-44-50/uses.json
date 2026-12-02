@@ -1,0 +1,99 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126969",
+   "addresses": [
+    "Kuipersstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000715979"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110735",
+   "addresses": [
+    "Kuipersstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000715972"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089092",
+   "addresses": [
+    "Kuipersstraat 44A",
+    "Kuipersstraat 44B",
+    "Kuipersstraat 44C",
+    "Kuipersstraat 46A",
+    "Kuipersstraat 46C",
+    "Kuipersstraat 46B",
+    "Kuipersstraat 46D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000715959"
+    },
+    {
+     "address": "Kuipersstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000715960"
+    },
+    {
+     "address": "Kuipersstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000715961"
+    },
+    {
+     "address": "Kuipersstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000715965"
+    },
+    {
+     "address": "Kuipersstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000715967"
+    },
+    {
+     "address": "Kuipersstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000715966"
+    },
+    {
+     "address": "Kuipersstraat 46D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000715968"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

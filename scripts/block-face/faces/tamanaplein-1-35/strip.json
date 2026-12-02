@@ -1,0 +1,113 @@
+{
+ "face": "tamanaplein-1-35",
+ "image": "staging/block-face/tamanaplein-1-35/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1363,
+ "height": 647,
+ "groundNAP": 0.324,
+ "heightM": 16.17,
+ "frame": {
+  "midRD": [
+   122186.69593750002,
+   485197.76775
+  ],
+  "uRD": [
+   0.41185336344858564,
+   -0.9112501341651957
+  ],
+  "nRD": [
+   -0.9112501341651957,
+   -0.41185336344858564
+  ]
+ },
+ "x0M": -17.03,
+ "x1M": 17.03,
+ "date": "2021-04-21",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012149900",
+   "x0M": -17.03,
+   "x1M": 0,
+   "px": [
+    0,
+    681
+   ],
+   "date": "2021-04-21",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002112_pano_0001_001695",
+     "timestamp": "2021-04-21T12:42:57.971190Z",
+     "distanceM": 28,
+     "obliquityDeg": 31.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002112_pano_0001_001694",
+     "timestamp": "2021-04-21T12:42:56.841190Z",
+     "distanceM": 23.9,
+     "obliquityDeg": 37.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012091445",
+   "x0M": 0,
+   "x1M": 17.03,
+   "px": [
+    681,
+    1362
+   ],
+   "date": "2021-04-21",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002112_pano_0001_001354",
+     "timestamp": "2021-04-21T12:33:32.575270Z",
+     "distanceM": 6.5,
+     "obliquityDeg": 15.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2021-04-21": 2,
+  "2024-09-04": 1,
+  "2019-01-09": 1,
+  "2020-07-07": 1,
+  "2025-07-14": 1,
+  "2022-01-10": 0,
+  "2023-01-03": 1,
+  "2018-06-08": 1,
+  "2017-04-07": 1,
+  "2022-09-06": 1,
+  "2019-05-08": 0,
+  "2016-08-02": 1,
+  "2020-02-17": 0,
+  "2022-03-23": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012149900": [
+    "TMX7316010203-002112_pano_0001_001351 2021-04-21 0/5"
+   ],
+   "0363100012091445": [
+    "TMX7316010203-002112_pano_0001_001350 2021-04-21 0/5",
+    "TMX7316010203-002112_pano_0001_001351 2021-04-21 0/5",
+    "TMX7316010203-002112_pano_0001_001352 2021-04-21 0/5",
+    "TMX7316010203-002112_pano_0001_001353 2021-04-21 0/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

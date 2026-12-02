@@ -1,0 +1,105 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159584",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000731114"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156453",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000731121"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155501",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000731129"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166831",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000731137"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162324",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000731145"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163525",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000731153"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

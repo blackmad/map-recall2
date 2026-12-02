@@ -1,0 +1,207 @@
+{
+ "street": "Jacob van Wassenaar Obdamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150395",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000988430"
+    },
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012592065"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163679",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000682584"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165316",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010001988141"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162653",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000682576"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109036",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682569"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149902",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682565"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077983",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682561"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077197",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682557"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106913",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682553"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116855",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077154",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000682545"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099093",
+   "addresses": [
+    "Jacob van Wassenaar Obdamstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Wassenaar Obdamstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001023799"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

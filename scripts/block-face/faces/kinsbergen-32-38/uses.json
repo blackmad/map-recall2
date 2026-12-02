@@ -1,0 +1,78 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071695",
+   "addresses": [
+    "Van Kinsbergenstraat 36",
+    "Van Kinsbergenstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 38",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000841449"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001909870,
+     "lngLat": [
+      4.8605606,
+      52.3688366
+     ],
+     "tags": {
+      "name": "Fietspadje",
+      "service:bicycle:rental": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "service:bicycle:second_hand": "yes",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012075639",
+   "addresses": [
+    "Van Kinsbergenstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 34-H",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000841430"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087888",
+   "addresses": [
+    "Van Kinsbergenstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000981687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "face": "slatuinenweg-41-43",
+ "image": "staging/block-face/slatuinenweg-41-43/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 383,
+ "height": 318,
+ "groundNAP": -1.042,
+ "heightM": 7.95,
+ "frame": {
+  "midRD": [
+   119323.29343749999,
+   487044.007
+  ],
+  "uRD": [
+   -0.08861416503111849,
+   0.9960660268053708
+  ],
+  "nRD": [
+   0.9960660268053708,
+   0.08861416503111849
+  ]
+ },
+ "x0M": -4.8,
+ "x1M": 4.76,
+ "date": "2024-12-11",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012162602",
+   "x0M": -4.8,
+   "x1M": 0.02,
+   "px": [
+    0,
+    193
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012161955",
+   "x0M": 0.02,
+   "x1M": 4.76,
+   "px": [
+    193,
+    383
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-09": 0,
+  "2016-08-12": 0,
+  "2021-03-26": 0,
+  "2018-11-19": 0,
+  "2024-12-11": 0,
+  "2025-07-31": 0,
+  "2019-04-30": 0,
+  "2022-05-02": 0,
+  "2020-08-18": 0,
+  "2020-05-11": 0,
+  "2017-04-20": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012162602",
+   "0363100012161955"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 162602, 161955"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

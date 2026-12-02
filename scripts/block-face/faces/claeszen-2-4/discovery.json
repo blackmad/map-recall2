@@ -1,0 +1,373 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "seed": "0363100012141717",
+ "members": [
+  "0363100012099757",
+  "0363100012141717",
+  "0363100012162032"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012099757 (face continues: 118188 110477)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012162032 (face continues: 074818)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061920",
+   "reason": "frontage 66.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012069270",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012151612"
+  },
+  {
+   "pandId": "0363100012075370",
+   "reason": "frontage 32.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012079050",
+   "reason": "frontage 44.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012080199",
+   "reason": "no frontage on Reinier Claeszenstraat: No footprint edge faces Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012081728",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012074818"
+  },
+  {
+   "pandId": "0363100012085190",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012069270"
+  },
+  {
+   "pandId": "0363100012086159",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012118188"
+  },
+  {
+   "pandId": "0363100012086201",
+   "reason": "frontage 60.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012093711",
+   "reason": "frontage 102.9 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012094440",
+   "reason": "frontage 32.9 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012095572",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012119810"
+  },
+  {
+   "pandId": "0363100012099361",
+   "reason": "frontage 106.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "frontage 73.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012103717",
+   "reason": "frontage 38.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012104696",
+   "reason": "frontage 48.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012108144",
+   "reason": "frontage 103.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012111855",
+   "reason": "frontage 39.2 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012119810",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012160883"
+  },
+  {
+   "pandId": "0363100012121165",
+   "reason": "frontage 37.6 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012122031",
+   "reason": "frontage 103.8 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012123745",
+   "reason": "frontage 42.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012125556",
+   "reason": "frontage 109.4 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012129261",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012069270"
+  },
+  {
+   "pandId": "0363100012130280",
+   "reason": "frontage 45.4 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012130387",
+   "reason": "frontage 105.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012135616",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012086159"
+  },
+  {
+   "pandId": "0363100012138640",
+   "reason": "frontage 43.6 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012141894",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012118188"
+  },
+  {
+   "pandId": "0363100012149949",
+   "reason": "frontage 104.6 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012152913",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012074818"
+  },
+  {
+   "pandId": "0363100012153046",
+   "reason": "frontage 55.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012153438",
+   "reason": "frontage 60.4 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012153612",
+   "reason": "frontage 38.8 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012155501",
+   "reason": "frontage 33.2 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012155930",
+   "reason": "frontage 58.2 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012156053",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012162000"
+  },
+  {
+   "pandId": "0363100012156453",
+   "reason": "frontage 40.7 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012156827",
+   "reason": "frontage 65.1 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012156931",
+   "reason": "frontage 60.7 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012157910",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012159937"
+  },
+  {
+   "pandId": "0363100012157991",
+   "reason": "frontage 47.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012159575",
+   "reason": "frontage 42.1 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012159584",
+   "reason": "frontage 48.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012159937",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012074389"
+  },
+  {
+   "pandId": "0363100012160439",
+   "reason": "frontage 69.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012160600",
+   "reason": "frontage 30.7 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012160690",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012156053"
+  },
+  {
+   "pandId": "0363100012160747",
+   "reason": "frontage 55.7 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012160883",
+   "reason": "no frontage on Reinier Claeszenstraat: No footprint edge faces Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012161414",
+   "reason": "frontage 35.6 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012161574",
+   "reason": "no frontage on Reinier Claeszenstraat: No footprint edge faces Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012161765",
+   "reason": "frontage 36.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012162275",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012119810"
+  },
+  {
+   "pandId": "0363100012162324",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012163525"
+  },
+  {
+   "pandId": "0363100012162432",
+   "reason": "frontage 43.9 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012164194",
+   "reason": "frontage 31.1 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012164417",
+   "reason": "frontage 55.9 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012164435",
+   "reason": "frontage 55.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012164681",
+   "reason": "frontage 52.1 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012166313",
+   "reason": "no frontage on Reinier Claeszenstraat: No footprint edge faces Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012166346",
+   "reason": "no frontage on Reinier Claeszenstraat: No footprint edge faces Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012166473",
+   "reason": "frontage 48.1 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012166831",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012155569"
+  },
+  {
+   "pandId": "0363100012206422",
+   "reason": "frontage 31.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012207005",
+   "reason": "frontage 31.4 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012213758",
+   "reason": "frontage 31.3 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012217467",
+   "reason": "frontage 66.0 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012221228",
+   "reason": "frontage 31.6 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012221806",
+   "reason": "sightline to Reinier Claeszenstraat crosses 0363100012110477"
+  },
+  {
+   "pandId": "0363100012233424",
+   "reason": "frontage 64.5 m from Reinier Claeszenstraat"
+  },
+  {
+   "pandId": "0363100012074389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012196509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233643",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012099757",
+   "alongM": -7.26,
+   "widthM": 3.38,
+   "eavesM": 16.73,
+   "roofMaxM": 16.75,
+   "storeys3dbag": 5,
+   "builtYear": 1939,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012141717",
+   "alongM": 0,
+   "widthM": 6.33,
+   "eavesM": 16.66,
+   "roofMaxM": 17.58,
+   "storeys3dbag": 5,
+   "builtYear": 1939,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012162032",
+   "alongM": 8.77,
+   "widthM": 11.28,
+   "eavesM": 14.86,
+   "roofMaxM": 17.35,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

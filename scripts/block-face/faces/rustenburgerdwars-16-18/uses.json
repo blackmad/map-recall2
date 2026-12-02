@@ -1,0 +1,41 @@
+{
+ "street": "Rustenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071314",
+   "addresses": [
+    "Rustenburgerdwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000799034"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150525",
+   "addresses": [
+    "Rustenburgerdwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010011048102"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

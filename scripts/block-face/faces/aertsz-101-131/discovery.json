@@ -1,0 +1,2766 @@
+{
+ "street": "Pieter Aertszstraat",
+ "seed": "0363100012237113",
+ "members": [
+  "0363100012237113",
+  "0363100012109438",
+  "0363100012116877",
+  "0363100012077634",
+  "0363100012071131",
+  "0363100012112523",
+  "0363100012069214",
+  "0363100012126746",
+  "0363100012148855",
+  "0363100012097590",
+  "0363100012062438",
+  "0363100012160898"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012237113 (face continues: 091086)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012160898 (face continues: 166361)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063235",
+   "reason": "frontage 53.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012063615",
+   "reason": "frontage 195.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012067418",
+   "reason": "frontage 148.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012070203",
+   "reason": "frontage 196.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012070515",
+   "reason": "frontage 83.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012070633",
+   "reason": "frontage 83.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012070819",
+   "reason": "frontage 198.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012150525"
+  },
+  {
+   "pandId": "0363100012071600",
+   "reason": "frontage 101.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012073156",
+   "reason": "frontage 175.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012074480",
+   "reason": "frontage 128.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012061415",
+   "reason": "frontage 59.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012061546",
+   "reason": "frontage 41.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012061589",
+   "reason": "frontage 36.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012061700",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012091086"
+  },
+  {
+   "pandId": "0363100012061752",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012061806",
+   "reason": "frontage 33.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012062723",
+   "reason": "frontage 144.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012062754",
+   "reason": "frontage 165.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "frontage 65.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012063892",
+   "reason": "frontage 33.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012064201",
+   "reason": "frontage 128.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012064835",
+   "reason": "frontage 79.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012066832",
+   "reason": "frontage 104.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012067528",
+   "reason": "frontage 96.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012067755",
+   "reason": "frontage 79.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012067798",
+   "reason": "frontage 79.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012068000",
+   "reason": "frontage 74.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012068059",
+   "reason": "frontage 188.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012068577",
+   "reason": "frontage 114.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012068854",
+   "reason": "frontage 59.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012069318",
+   "reason": "frontage 115.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012069390",
+   "reason": "frontage 33.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012069880",
+   "reason": "frontage 114.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012071186",
+   "reason": "frontage 133.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012071427",
+   "reason": "frontage 35.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012072829",
+   "reason": "frontage 188.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012073493",
+   "reason": "frontage 65.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012073674",
+   "reason": "frontage 94.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012073719",
+   "reason": "frontage 157.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012074499",
+   "reason": "frontage 117.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012075307",
+   "reason": "frontage 34.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012075507",
+   "reason": "frontage 147.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012078036",
+   "reason": "frontage 173.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012078168",
+   "reason": "frontage 162.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012078755",
+   "reason": "frontage 171.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012079270",
+   "reason": "frontage 197.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012080877",
+   "reason": "frontage 138.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012082483",
+   "reason": "frontage 137.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012086996",
+   "reason": "frontage 139.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012089562",
+   "reason": "frontage 153.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012090759",
+   "reason": "frontage 124.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012091074",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012091445",
+   "reason": "frontage 90.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012091803",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012076016",
+   "reason": "frontage 33.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012076133",
+   "reason": "frontage 81.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012076503",
+   "reason": "frontage 115.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012076647",
+   "reason": "frontage 131.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012077141",
+   "reason": "frontage 31.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012077800",
+   "reason": "frontage 35.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012078664",
+   "reason": "frontage 189.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012078914",
+   "reason": "frontage 33.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012079221",
+   "reason": "frontage 37.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012079789",
+   "reason": "frontage 34.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012080657",
+   "reason": "frontage 200.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012081470",
+   "reason": "frontage 100.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012082996",
+   "reason": "frontage 94.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012084692",
+   "reason": "frontage 33.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012084891",
+   "reason": "frontage 33.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012085399",
+   "reason": "frontage 144.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012085646",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012087114",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012085287"
+  },
+  {
+   "pandId": "0363100012088211",
+   "reason": "frontage 93.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012089092",
+   "reason": "frontage 118.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012089122",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012084940"
+  },
+  {
+   "pandId": "0363100012089717",
+   "reason": "frontage 170.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 65.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012090280",
+   "reason": "frontage 135.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012090363",
+   "reason": "frontage 112.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012090796",
+   "reason": "frontage 34.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012091261",
+   "reason": "frontage 84.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012092241",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012093982",
+   "reason": "frontage 138.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095094",
+   "reason": "frontage 62.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095152",
+   "reason": "frontage 175.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095461",
+   "reason": "frontage 148.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012096177",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012096771",
+   "reason": "frontage 81.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012097210",
+   "reason": "frontage 134.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012097840",
+   "reason": "frontage 172.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012100810",
+   "reason": "frontage 167.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012102413",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012103307",
+   "reason": "frontage 173.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012107188",
+   "reason": "frontage 159.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012092426",
+   "reason": "frontage 123.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012093583",
+   "reason": "frontage 167.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012094739",
+   "reason": "frontage 144.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095424",
+   "reason": "frontage 141.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095877",
+   "reason": "frontage 118.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012095938",
+   "reason": "frontage 144.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012097413",
+   "reason": "frontage 144.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012097500",
+   "reason": "frontage 35.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012097597",
+   "reason": "frontage 86.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012098278",
+   "reason": "frontage 124.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012098576",
+   "reason": "frontage 167.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012099708",
+   "reason": "frontage 47.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "frontage 58.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012100059",
+   "reason": "frontage 34.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012100383",
+   "reason": "frontage 118.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012100735",
+   "reason": "frontage 117.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012100845",
+   "reason": "frontage 113.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012101738",
+   "reason": "frontage 145.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012103065",
+   "reason": "frontage 115.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012103310",
+   "reason": "frontage 118.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012104291",
+   "reason": "frontage 123.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012104669",
+   "reason": "frontage 152.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012104777",
+   "reason": "frontage 34.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012105086",
+   "reason": "frontage 33.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012106841",
+   "reason": "frontage 122.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012106900",
+   "reason": "frontage 143.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012107093",
+   "reason": "frontage 114.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012107795",
+   "reason": "frontage 162.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012108232",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012109755",
+   "reason": "frontage 127.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012111045",
+   "reason": "frontage 121.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012111502",
+   "reason": "frontage 146.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012111887",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012114828",
+   "reason": "frontage 147.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012117052",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012117429",
+   "reason": "frontage 119.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012118900",
+   "reason": "frontage 42.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012120960",
+   "reason": "frontage 153.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012120961",
+   "reason": "frontage 148.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012107967",
+   "reason": "frontage 145.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012108500",
+   "reason": "frontage 112.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012108512",
+   "reason": "frontage 177.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012108627",
+   "reason": "frontage 30.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012108704",
+   "reason": "frontage 38.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012109552",
+   "reason": "frontage 69.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012110205",
+   "reason": "frontage 121.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012110422",
+   "reason": "frontage 95.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012110735",
+   "reason": "frontage 116.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012111871",
+   "reason": "frontage 122.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012112288",
+   "reason": "frontage 35.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012113529",
+   "reason": "frontage 37.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012113594",
+   "reason": "frontage 143.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012113766",
+   "reason": "frontage 126.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012113892",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012084940"
+  },
+  {
+   "pandId": "0363100012114485",
+   "reason": "frontage 113.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012115498",
+   "reason": "frontage 191.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012116459",
+   "reason": "frontage 72.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012116609",
+   "reason": "frontage 143.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012116942",
+   "reason": "frontage 93.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012117346",
+   "reason": "frontage 57.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012117536",
+   "reason": "frontage 33.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012117639",
+   "reason": "frontage 74.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012118152",
+   "reason": "frontage 82.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012118233",
+   "reason": "frontage 35.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012119476",
+   "reason": "frontage 119.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012119695",
+   "reason": "frontage 74.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012119873",
+   "reason": "frontage 96.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012119906",
+   "reason": "frontage 132.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012119913",
+   "reason": "frontage 96.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012120726",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012085287"
+  },
+  {
+   "pandId": "0363100012121023",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012091086"
+  },
+  {
+   "pandId": "0363100012121187",
+   "reason": "frontage 57.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012122833",
+   "reason": "frontage 176.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012124796",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012125561",
+   "reason": "frontage 172.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012127158",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130160",
+   "reason": "frontage 176.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130193",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130532",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012131062",
+   "reason": "frontage 144.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012132209",
+   "reason": "frontage 171.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012133482",
+   "reason": "frontage 86.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "frontage 79.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012122683",
+   "reason": "frontage 59.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012123160",
+   "reason": "frontage 130.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012123695",
+   "reason": "frontage 34.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012123909",
+   "reason": "frontage 78.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012124846",
+   "reason": "frontage 34.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012125306",
+   "reason": "frontage 95.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 65.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012126969",
+   "reason": "frontage 115.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012127122",
+   "reason": "frontage 107.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012127314",
+   "reason": "frontage 154.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012127869",
+   "reason": "frontage 145.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012128118",
+   "reason": "frontage 143.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012128221",
+   "reason": "frontage 121.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012128636",
+   "reason": "frontage 159.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012128854",
+   "reason": "frontage 116.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012129217",
+   "reason": "frontage 134.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012129250",
+   "reason": "frontage 147.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012129453",
+   "reason": "frontage 113.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "frontage 65.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130350",
+   "reason": "frontage 116.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130592",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012122009"
+  },
+  {
+   "pandId": "0363100012130814",
+   "reason": "frontage 82.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130861",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012130896",
+   "reason": "frontage 118.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012131155",
+   "reason": "frontage 57.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012131359",
+   "reason": "frontage 143.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012131616",
+   "reason": "frontage 59.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 65.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012133439",
+   "reason": "frontage 66.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012133755",
+   "reason": "frontage 189.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134085",
+   "reason": "frontage 63.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134098",
+   "reason": "frontage 37.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134889",
+   "reason": "frontage 154.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012135562",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012136191",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012138611",
+   "reason": "frontage 194.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012138711",
+   "reason": "frontage 140.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012138786",
+   "reason": "frontage 174.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012139340",
+   "reason": "frontage 74.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012141011",
+   "reason": "frontage 79.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012141969",
+   "reason": "frontage 160.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "frontage 79.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012143330",
+   "reason": "frontage 176.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012145540",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012145728",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012146898",
+   "reason": "frontage 131.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134384",
+   "reason": "frontage 34.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134535",
+   "reason": "frontage 118.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012134909",
+   "reason": "frontage 119.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012135568",
+   "reason": "frontage 93.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012135645",
+   "reason": "frontage 33.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012135687",
+   "reason": "frontage 86.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012136012",
+   "reason": "frontage 142.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012136043",
+   "reason": "frontage 62.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 65.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012137703",
+   "reason": "frontage 95.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012139435",
+   "reason": "frontage 208.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012140016",
+   "reason": "frontage 164.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012140325",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012084940"
+  },
+  {
+   "pandId": "0363100012140897",
+   "reason": "frontage 122.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012141563",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012142792",
+   "reason": "frontage 140.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012142920",
+   "reason": "frontage 140.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012142954",
+   "reason": "frontage 190.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012142968",
+   "reason": "frontage 91.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012143087",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012068027"
+  },
+  {
+   "pandId": "0363100012143214",
+   "reason": "frontage 168.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012143582",
+   "reason": "frontage 59.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012143669",
+   "reason": "frontage 96.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012144560",
+   "reason": "frontage 58.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012145149",
+   "reason": "frontage 124.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012145496",
+   "reason": "frontage 143.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012145677",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012085287"
+  },
+  {
+   "pandId": "0363100012145884",
+   "reason": "frontage 168.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012146002",
+   "reason": "frontage 137.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012146295",
+   "reason": "frontage 118.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012147139",
+   "reason": "frontage 118.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012148235",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012148330",
+   "reason": "frontage 148.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149545",
+   "reason": "frontage 146.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149900",
+   "reason": "frontage 98.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012154218"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "frontage 108.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "frontage 37.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153340",
+   "reason": "frontage 32.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153393",
+   "reason": "frontage 101.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "frontage 34.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "frontage 93.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154128",
+   "reason": "frontage 70.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012147165",
+   "reason": "frontage 80.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012148828",
+   "reason": "frontage 58.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012148987",
+   "reason": "frontage 93.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149127",
+   "reason": "frontage 173.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149156",
+   "reason": "frontage 145.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149424",
+   "reason": "frontage 31.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012149755",
+   "reason": "frontage 61.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012150186",
+   "reason": "frontage 205.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012150505",
+   "reason": "frontage 60.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012150662",
+   "reason": "frontage 38.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012151189",
+   "reason": "frontage 138.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012151420",
+   "reason": "frontage 33.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012151897",
+   "reason": "frontage 152.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012151904",
+   "reason": "frontage 58.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152313",
+   "reason": "frontage 134.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152354",
+   "reason": "frontage 34.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152386",
+   "reason": "frontage 34.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152414",
+   "reason": "frontage 181.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152597",
+   "reason": "frontage 35.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152802",
+   "reason": "frontage 132.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152953",
+   "reason": "frontage 34.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012152969",
+   "reason": "frontage 41.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153014",
+   "reason": "frontage 61.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153036",
+   "reason": "frontage 166.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153137",
+   "reason": "frontage 95.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153615",
+   "reason": "frontage 120.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153641",
+   "reason": "frontage 61.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153743",
+   "reason": "frontage 70.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012153769",
+   "reason": "frontage 76.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154162",
+   "reason": "frontage 90.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154190",
+   "reason": "frontage 35.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154280",
+   "reason": "frontage 53.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156509",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012166360"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "frontage 84.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 97.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157420",
+   "reason": "frontage 105.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158021",
+   "reason": "frontage 101.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "frontage 88.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 102.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 111.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158551",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154300",
+   "reason": "frontage 40.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154491",
+   "reason": "frontage 192.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012154606",
+   "reason": "frontage 118.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012155372",
+   "reason": "frontage 178.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012155420",
+   "reason": "frontage 69.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012155460",
+   "reason": "frontage 73.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012155908",
+   "reason": "frontage 61.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156010",
+   "reason": "frontage 33.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156056",
+   "reason": "frontage 57.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156196",
+   "reason": "frontage 62.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156233",
+   "reason": "frontage 127.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "frontage 35.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156671",
+   "reason": "frontage 89.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 65.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156783",
+   "reason": "frontage 73.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156842",
+   "reason": "frontage 120.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156938",
+   "reason": "frontage 34.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012156944",
+   "reason": "frontage 39.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157267",
+   "reason": "frontage 184.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157557",
+   "reason": "frontage 62.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "frontage 87.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157694",
+   "reason": "frontage 75.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157725",
+   "reason": "frontage 67.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 65.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158079",
+   "reason": "frontage 34.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158127",
+   "reason": "frontage 34.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158177",
+   "reason": "frontage 106.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158306",
+   "reason": "frontage 92.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158362",
+   "reason": "frontage 133.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158396",
+   "reason": "frontage 57.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158457",
+   "reason": "frontage 57.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158506",
+   "reason": "frontage 74.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158687",
+   "reason": "frontage 68.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158705",
+   "reason": "frontage 93.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158734",
+   "reason": "frontage 167.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "frontage 117.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "frontage 33.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158927",
+   "reason": "frontage 67.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159472",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159661",
+   "reason": "frontage 37.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "frontage 34.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159976",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012156509"
+  },
+  {
+   "pandId": "0363100012159995",
+   "reason": "frontage 52.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160248",
+   "reason": "frontage 98.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "frontage 84.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "frontage 33.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158743",
+   "reason": "frontage 34.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158769",
+   "reason": "frontage 203.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158904",
+   "reason": "frontage 144.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158918",
+   "reason": "frontage 35.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012158988",
+   "reason": "frontage 60.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159100",
+   "reason": "frontage 166.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159162",
+   "reason": "frontage 75.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159489",
+   "reason": "frontage 42.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159556",
+   "reason": "frontage 169.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159609",
+   "reason": "frontage 63.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159686",
+   "reason": "frontage 155.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159723",
+   "reason": "frontage 209.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159754",
+   "reason": "frontage 168.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159805",
+   "reason": "frontage 57.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "frontage 35.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159861",
+   "reason": "frontage 224.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012159926",
+   "reason": "frontage 120.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "frontage 65.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160208",
+   "reason": "frontage 168.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160267",
+   "reason": "frontage 57.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160296",
+   "reason": "frontage 64.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160318",
+   "reason": "frontage 154.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160466",
+   "reason": "frontage 165.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160481",
+   "reason": "frontage 122.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160515",
+   "reason": "frontage 166.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160574",
+   "reason": "frontage 106.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160697",
+   "reason": "frontage 61.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012160765",
+   "reason": "frontage 168.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161107",
+   "reason": "frontage 66.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161176",
+   "reason": "frontage 93.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161271",
+   "reason": "frontage 88.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161278",
+   "reason": "frontage 107.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161329",
+   "reason": "frontage 76.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161354",
+   "reason": "frontage 144.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161360",
+   "reason": "frontage 61.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161510",
+   "reason": "frontage 176.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 102.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161821",
+   "reason": "frontage 72.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 98.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 107.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 93.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162361",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012156509"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "frontage 112.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "frontage 37.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162881",
+   "reason": "frontage 46.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 107.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "frontage 65.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163119",
+   "reason": "frontage 102.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163833",
+   "reason": "frontage 99.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "frontage 98.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161585",
+   "reason": "frontage 171.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161896",
+   "reason": "frontage 165.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012161900",
+   "reason": "frontage 88.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162104",
+   "reason": "frontage 161.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162109",
+   "reason": "frontage 165.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162241",
+   "reason": "frontage 34.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162335",
+   "reason": "frontage 165.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162343",
+   "reason": "frontage 144.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162409",
+   "reason": "frontage 57.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162434",
+   "reason": "frontage 169.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162456",
+   "reason": "frontage 112.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162524",
+   "reason": "frontage 58.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162704",
+   "reason": "frontage 214.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162790",
+   "reason": "frontage 155.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162880",
+   "reason": "frontage 92.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162899",
+   "reason": "frontage 180.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012162959",
+   "reason": "frontage 175.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163002",
+   "reason": "frontage 176.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163043",
+   "reason": "frontage 151.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163044",
+   "reason": "frontage 156.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163051",
+   "reason": "frontage 57.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163317",
+   "reason": "frontage 73.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163332",
+   "reason": "frontage 40.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163386",
+   "reason": "frontage 46.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163404",
+   "reason": "frontage 60.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163412",
+   "reason": "frontage 57.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163781",
+   "reason": "frontage 132.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163798",
+   "reason": "frontage 45.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012163861",
+   "reason": "frontage 107.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012164099",
+   "reason": "frontage 120.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012164410",
+   "reason": "frontage 35.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "frontage 103.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "frontage 34.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 93.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "frontage 35.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165915",
+   "reason": "frontage 160.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166245",
+   "reason": "frontage 131.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166360",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012166361"
+  },
+  {
+   "pandId": "0363100012166439",
+   "reason": "frontage 73.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "frontage 89.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167092",
+   "reason": "frontage 127.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "frontage 65.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167413",
+   "reason": "frontage 50.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012186814",
+   "reason": "frontage 125.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012187644",
+   "reason": "frontage 91.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "frontage 108.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012188361",
+   "reason": "frontage 146.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012190087",
+   "reason": "frontage 133.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012190345",
+   "reason": "frontage 121.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012164463",
+   "reason": "frontage 35.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012164769",
+   "reason": "frontage 169.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165256",
+   "reason": "frontage 120.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165592",
+   "reason": "frontage 180.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165778",
+   "reason": "frontage 120.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165788",
+   "reason": "frontage 168.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165829",
+   "reason": "frontage 57.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165883",
+   "reason": "frontage 34.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012165981",
+   "reason": "frontage 120.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166118",
+   "reason": "frontage 69.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166150",
+   "reason": "frontage 148.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166343",
+   "reason": "frontage 144.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166363",
+   "reason": "frontage 144.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166377",
+   "reason": "frontage 134.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166400",
+   "reason": "frontage 166.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166407",
+   "reason": "frontage 63.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166527",
+   "reason": "frontage 117.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166869",
+   "reason": "frontage 220.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012166930",
+   "reason": "frontage 35.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167143",
+   "reason": "frontage 88.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167175",
+   "reason": "frontage 57.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167315",
+   "reason": "frontage 145.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012167411",
+   "reason": "frontage 67.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012185047",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012133402"
+  },
+  {
+   "pandId": "0363100012187574",
+   "reason": "frontage 173.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012187700",
+   "reason": "frontage 119.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012188019",
+   "reason": "frontage 114.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012188405",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012078062"
+  },
+  {
+   "pandId": "0363100012189679",
+   "reason": "frontage 169.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012190798",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012150867"
+  },
+  {
+   "pandId": "0363100012191904",
+   "reason": "frontage 121.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012192992",
+   "reason": "frontage 121.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "frontage 78.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012204645",
+   "reason": "frontage 117.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012213021",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012214943",
+   "reason": "frontage 162.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "frontage 83.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "frontage 103.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012221815",
+   "reason": "frontage 154.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012221997",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012222474",
+   "reason": "frontage 151.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012225255",
+   "reason": "frontage 148.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012192476",
+   "reason": "frontage 139.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012194036",
+   "reason": "frontage 135.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012194095",
+   "reason": "frontage 161.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012195361",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012106060"
+  },
+  {
+   "pandId": "0363100012195391",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012069793"
+  },
+  {
+   "pandId": "0363100012196826",
+   "reason": "frontage 202.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012198724",
+   "reason": "frontage 162.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012199162",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012069793"
+  },
+  {
+   "pandId": "0363100012199195",
+   "reason": "frontage 172.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012199829",
+   "reason": "frontage 78.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012202213",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012079012"
+  },
+  {
+   "pandId": "0363100012202284",
+   "reason": "frontage 138.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012202285",
+   "reason": "frontage 135.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012202286",
+   "reason": "frontage 137.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012204379",
+   "reason": "frontage 160.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012204402",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012069214"
+  },
+  {
+   "pandId": "0363100012204470",
+   "reason": "frontage 132.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012205348",
+   "reason": "frontage 150.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012207467",
+   "reason": "frontage 81.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012207468",
+   "reason": "frontage 107.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012207767",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012113348"
+  },
+  {
+   "pandId": "0363100012207986",
+   "reason": "frontage 150.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012208575",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012115372"
+  },
+  {
+   "pandId": "0363100012208656",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012157709"
+  },
+  {
+   "pandId": "0363100012209390",
+   "reason": "frontage 133.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012211889",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012106060"
+  },
+  {
+   "pandId": "0363100012211964",
+   "reason": "frontage 160.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012214861",
+   "reason": "frontage 133.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012216280",
+   "reason": "frontage 36.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012217915",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012082866"
+  },
+  {
+   "pandId": "0363100012218036",
+   "reason": "frontage 83.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012218221",
+   "reason": "frontage 174.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012218616",
+   "reason": "frontage 133.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012218620",
+   "reason": "frontage 114.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012219795",
+   "reason": "frontage 135.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012220912",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012071131"
+  },
+  {
+   "pandId": "0363100012221530",
+   "reason": "frontage 37.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012224007",
+   "reason": "frontage 137.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012225406",
+   "reason": "frontage 209.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012226881",
+   "reason": "frontage 159.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "frontage 72.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233411",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233493",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "frontage 81.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012235439",
+   "reason": "frontage 160.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "frontage 63.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012235919",
+   "reason": "frontage 61.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236090",
+   "reason": "frontage 61.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "frontage 116.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "frontage 62.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 88.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236601",
+   "reason": "frontage 122.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012225762",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012069793"
+  },
+  {
+   "pandId": "0363100012227408",
+   "reason": "frontage 171.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012228803",
+   "reason": "frontage 33.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012228838",
+   "reason": "frontage 175.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012229035",
+   "reason": "frontage 137.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012229511",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012133402"
+  },
+  {
+   "pandId": "0363100012230058",
+   "reason": "frontage 128.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230059",
+   "reason": "frontage 128.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230060",
+   "reason": "frontage 129.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230061",
+   "reason": "frontage 129.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230079",
+   "reason": "frontage 129.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230253",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012148170"
+  },
+  {
+   "pandId": "0363100012230650",
+   "reason": "frontage 163.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012230651",
+   "reason": "frontage 170.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012232971",
+   "reason": "frontage 114.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233247",
+   "reason": "frontage 139.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233414",
+   "reason": "frontage 113.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 58.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233483",
+   "reason": "frontage 63.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233515",
+   "reason": "frontage 191.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233541",
+   "reason": "frontage 76.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233555",
+   "reason": "frontage 99.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233607",
+   "reason": "frontage 190.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233632",
+   "reason": "frontage 87.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233635",
+   "reason": "frontage 86.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233639",
+   "reason": "frontage 77.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233663",
+   "reason": "frontage 87.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233687",
+   "reason": "frontage 86.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012233700",
+   "reason": "frontage 205.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012234746",
+   "reason": "frontage 38.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012235935",
+   "reason": "frontage 152.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236135",
+   "reason": "frontage 173.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236290",
+   "reason": "frontage 111.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236304",
+   "reason": "frontage 64.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236350",
+   "reason": "frontage 57.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236395",
+   "reason": "frontage 80.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236948",
+   "reason": "frontage 106.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237334",
+   "reason": "frontage 140.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237378",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012239269",
+   "reason": "frontage 100.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "frontage 31.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012243678",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012243679",
+   "reason": "no frontage on Pieter Aertszstraat: No footprint edge faces Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012243680",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012102575"
+  },
+  {
+   "pandId": "0363100012243681",
+   "reason": "sightline to Pieter Aertszstraat crosses 0363100012102575"
+  },
+  {
+   "pandId": "0363100012246190",
+   "reason": "frontage 82.3 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "frontage 73.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236723",
+   "reason": "frontage 86.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236871",
+   "reason": "frontage 87.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236920",
+   "reason": "frontage 226.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236931",
+   "reason": "frontage 36.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236933",
+   "reason": "frontage 194.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236974",
+   "reason": "frontage 108.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012236986",
+   "reason": "frontage 122.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237003",
+   "reason": "frontage 43.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237009",
+   "reason": "frontage 110.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237019",
+   "reason": "frontage 217.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237048",
+   "reason": "frontage 36.2 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237110",
+   "reason": "frontage 192.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237131",
+   "reason": "frontage 63.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237173",
+   "reason": "frontage 112.6 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237194",
+   "reason": "frontage 69.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237208",
+   "reason": "frontage 143.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237290",
+   "reason": "frontage 176.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012237798",
+   "reason": "frontage 187.5 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012238680",
+   "reason": "frontage 114.4 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012240937",
+   "reason": "frontage 161.9 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012243272",
+   "reason": "frontage 57.0 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012249011",
+   "reason": "frontage 87.8 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012249012",
+   "reason": "frontage 82.1 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012253959",
+   "reason": "frontage 186.7 m from Pieter Aertszstraat"
+  },
+  {
+   "pandId": "0363100012063437",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069499",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078062",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079012",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084940",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085287",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089381",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091671",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012106060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115372",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122009",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123374",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154627",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159190",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012237113",
+   "alongM": 0,
+   "widthM": 5.3,
+   "eavesM": 12.75,
+   "roofMaxM": 17.01,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109438",
+   "alongM": 5.3,
+   "widthM": 5.3,
+   "eavesM": 13,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116877",
+   "alongM": 10.6,
+   "widthM": 5.3,
+   "eavesM": 12.89,
+   "roofMaxM": 16.05,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012077634",
+   "alongM": 15.9,
+   "widthM": 5.3,
+   "eavesM": 12.88,
+   "roofMaxM": 16.01,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012071131",
+   "alongM": 21.2,
+   "widthM": 5.3,
+   "eavesM": 12.97,
+   "roofMaxM": 15.9,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112523",
+   "alongM": 26.5,
+   "widthM": 5.3,
+   "eavesM": 13.03,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012069214",
+   "alongM": 31.8,
+   "widthM": 5.3,
+   "eavesM": 13.02,
+   "roofMaxM": 18.43,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012126746",
+   "alongM": 37.1,
+   "widthM": 5.3,
+   "eavesM": 13.01,
+   "roofMaxM": 15.93,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148855",
+   "alongM": 43.1,
+   "widthM": 6.7,
+   "eavesM": 13.24,
+   "roofMaxM": 17.97,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012097590",
+   "alongM": 50.12,
+   "widthM": 7.35,
+   "eavesM": 12.96,
+   "roofMaxM": 17.79,
+   "storeys3dbag": 5,
+   "builtYear": 1936,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012062438",
+   "alongM": 67.87,
+   "widthM": 28.15,
+   "eavesM": 12.25,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain."
+   ]
+  },
+  {
+   "pandId": "0363100012160898",
+   "alongM": 87.46,
+   "widthM": 11.03,
+   "eavesM": 12.9,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1899,
+   "uncertainty": []
+  }
+ ]
+}

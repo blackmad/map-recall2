@@ -1,0 +1,369 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061589",
+   "addresses": [
+    "Tolstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 91-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000829176"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817836795,
+     "lngLat": [
+      4.9034616,
+      52.3523465
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91-H",
+      "addr:postcode": "1074VG",
+      "addr:street": "Tolstraat",
+      "cannabis:medical": "yes",
+      "cannabis:recreational": "yes",
+      "indoor_seating": "yes",
+      "name": "Coffeeshop The Green House Pijp",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://greenhousecoffeeshops.com/locations/green-house-pijp-coffeeshop",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159857",
+   "addresses": [
+    "Tolstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 93-H",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010000829184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156359",
+   "addresses": [
+    "Tolstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 95-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000829193"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166930",
+   "addresses": [
+    "Tolstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 97-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000829197"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158918",
+   "addresses": [
+    "Tolstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 99-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000829201"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154190",
+   "addresses": [
+    "Tolstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 101-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000829208"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164410",
+   "addresses": [
+    "Tolstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 103-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000829212"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164463",
+   "addresses": [
+    "Tolstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 105-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000829216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152597",
+   "addresses": [
+    "Tolstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000829220"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165883",
+   "addresses": [
+    "Tolstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000829227"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159772",
+   "addresses": [
+    "Tolstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000829235"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925747813,
+     "lngLat": [
+      4.9043319,
+      52.3524294
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "motorcar": "yes",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153426",
+   "addresses": [
+    "Tolstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000829243"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925747813,
+     "lngLat": [
+      4.9043319,
+      52.3524294
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "motorcar": "yes",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165246",
+   "addresses": [
+    "Tolstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000829251"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161183",
+   "addresses": [
+    "Tolstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000829259"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925736784,
+     "lngLat": [
+      4.9044899,
+      52.3524766
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158895",
+   "addresses": [
+    "Tolstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000829267"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152948",
+   "addresses": [
+    "Tolstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000829275"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162711",
+   "addresses": [
+    "Tolstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000829283"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

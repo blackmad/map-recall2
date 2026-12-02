@@ -1,0 +1,41 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163178",
+   "addresses": [
+    "Reinier Claeszenstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001013619"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162000",
+   "addresses": [
+    "Reinier Claeszenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000731165"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

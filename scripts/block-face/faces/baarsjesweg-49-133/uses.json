@@ -1,0 +1,153 @@
+{
+ "street": "Baarsjesweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127715",
+   "addresses": [
+    "Baarsjesweg 133A",
+    "Baarsjesweg 133B",
+    "Baarsjesweg 133C",
+    "Baarsjesweg 133D",
+    "Baarsjesweg 133E",
+    "Baarsjesweg 133F",
+    "Baarsjesweg 133G",
+    "Baarsjesweg 133H",
+    "Baarsjesweg 133K",
+    "Baarsjesweg 133L",
+    "Baarsjesweg 133M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 133A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001170112"
+    },
+    {
+     "address": "Baarsjesweg 133B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001170113"
+    },
+    {
+     "address": "Baarsjesweg 133C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001170114"
+    },
+    {
+     "address": "Baarsjesweg 133D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001170115"
+    },
+    {
+     "address": "Baarsjesweg 133E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001170116"
+    },
+    {
+     "address": "Baarsjesweg 133F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001170117"
+    },
+    {
+     "address": "Baarsjesweg 133G",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001170118"
+    },
+    {
+     "address": "Baarsjesweg 133H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001170119"
+    },
+    {
+     "address": "Baarsjesweg 133K",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001170120"
+    },
+    {
+     "address": "Baarsjesweg 133L",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001170121"
+    },
+    {
+     "address": "Baarsjesweg 133M",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001170122"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102538",
+   "addresses": [
+    "Baarsjesweg 49",
+    "Baarsjesweg 50",
+    "Baarsjesweg 51",
+    "Baarsjesweg 52",
+    "Baarsjesweg 53",
+    "Baarsjesweg 54",
+    "Baarsjesweg 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 50",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000573881"
+    },
+    {
+     "address": "Baarsjesweg 52",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000573883"
+    },
+    {
+     "address": "Baarsjesweg 53",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573884"
+    },
+    {
+     "address": "Baarsjesweg 54",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000573885"
+    },
+    {
+     "address": "Baarsjesweg 49",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000573880"
+    },
+    {
+     "address": "Baarsjesweg 51",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000573882"
+    },
+    {
+     "address": "Baarsjesweg 55",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000573886"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

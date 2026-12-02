@@ -1,0 +1,251 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233424",
+   "addresses": [
+    "Admiraal De Ruijterweg 23",
+    "Admiraal De Ruijterweg 25",
+    "Admiraal De Ruijterweg 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 27",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 498,
+     "bagId": "0363010000600573"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1615748578,
+     "lngLat": [
+      4.8630949,
+      52.3707262
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1057JT",
+      "addr:street": "Admiraal De Ruijterweg",
+      "amenity": "cafe",
+      "internet_access": "yes",
+      "name": "Buongiorno Espressobar",
+      "opening_hours": "Mo-Fr 07:30-17:30; Sa 08:00-17:30; Su 09:00-17:30",
+      "outdoor_seating": "terrace",
+      "wheelchair": "no",
+      "wifi": "free"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160747",
+   "addresses": [
+    "Admiraal De Ruijterweg 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 29-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000559010"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166473",
+   "addresses": [
+    "Admiraal De Ruijterweg 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 31-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000559018"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159575",
+   "addresses": [
+    "Admiraal De Ruijterweg 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 33-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000559027"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161765",
+   "addresses": [
+    "Admiraal De Ruijterweg 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 35-H",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000559034"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160600",
+   "addresses": [
+    "Admiraal De Ruijterweg 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 37-H",
+     "use": "kantoorfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000559041"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095572",
+   "addresses": [
+    "Admiraal De Ruijterweg 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 39-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 335,
+     "bagId": "0363010011915009"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001663259,
+     "lngLat": [
+      4.862461,
+      52.3708514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1057JV",
+      "addr:street": "Admiraal De Ruijterweg",
+      "amenity": "restaurant",
+      "cuisine": "turkish",
+      "email": "info@mehtap.nl",
+      "name": "Mehtap",
+      "phone": "+31 20 612 4906",
+      "website": "http://mehtap.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162275",
+   "addresses": [
+    "Admiraal De Ruijterweg 41"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119810",
+   "addresses": [
+    "Admiraal De Ruijterweg 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 43-H",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000559058"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001664637,
+     "lngLat": [
+      4.8623503,
+      52.370871
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1057JV",
+      "addr:street": "Admiraal De Ruijterweg",
+      "name": "The Wine Spot",
+      "phone": "+31 20 737 2212",
+      "shop": "alcohol",
+      "website": "https://www.thewinespot.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160883",
+   "addresses": [
+    "Admiraal De Ruijterweg 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 45-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010011122385"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074389",
+   "addresses": [
+    "Admiraal De Ruijterweg 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 47-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000559072"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

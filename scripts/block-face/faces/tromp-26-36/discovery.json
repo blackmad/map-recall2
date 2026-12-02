@@ -1,0 +1,535 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "seed": "0363100012159584",
+ "members": [
+  "0363100012159584",
+  "0363100012156453",
+  "0363100012155501",
+  "0363100012166831",
+  "0363100012162324",
+  "0363100012163525"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012167083 26.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012151612 27.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061920",
+   "reason": "frontage 57.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012065652",
+   "reason": "frontage 106.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012066072",
+   "reason": "frontage 59.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012067945",
+   "reason": "frontage 68.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012071163",
+   "reason": "frontage 54.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012074179",
+   "reason": "frontage 45.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012074490",
+   "reason": "frontage 92.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012074920",
+   "reason": "frontage 59.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012077653",
+   "reason": "frontage 72.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012078992",
+   "reason": "frontage 67.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012080472",
+   "reason": "frontage 95.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012080524",
+   "reason": "frontage 80.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012080640",
+   "reason": "frontage 60.0 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012080968",
+   "reason": "frontage 56.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012086201",
+   "reason": "frontage 57.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012092045",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012151612"
+  },
+  {
+   "pandId": "0363100012093910",
+   "reason": "frontage 90.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012097234",
+   "reason": "frontage 82.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012097293",
+   "reason": "frontage 76.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012099757",
+   "reason": "frontage 36.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012100698",
+   "reason": "frontage 118.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "frontage 53.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012107471",
+   "reason": "frontage 52.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012107621",
+   "reason": "frontage 32.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012110477",
+   "reason": "frontage 31.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012110653",
+   "reason": "frontage 90.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012112358",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012236763"
+  },
+  {
+   "pandId": "0363100012114531",
+   "reason": "frontage 39.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012117123",
+   "reason": "frontage 101.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012120299",
+   "reason": "frontage 44.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012122266",
+   "reason": "frontage 61.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012126043",
+   "reason": "frontage 79.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012127849",
+   "reason": "frontage 65.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012129071",
+   "reason": "frontage 69.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012134483",
+   "reason": "frontage 87.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012139792",
+   "reason": "frontage 110.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012140405",
+   "reason": "frontage 84.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012140846",
+   "reason": "frontage 73.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012141717",
+   "reason": "frontage 44.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012141848",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012159584"
+  },
+  {
+   "pandId": "0363100012142344",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012092045"
+  },
+  {
+   "pandId": "0363100012142392",
+   "reason": "frontage 112.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012143912",
+   "reason": "frontage 62.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012144486",
+   "reason": "frontage 95.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012144841",
+   "reason": "frontage 46.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012145618",
+   "reason": "frontage 39.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012150749",
+   "reason": "frontage 74.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012151000",
+   "reason": "frontage 57.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012151582",
+   "reason": "frontage 34.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012152586",
+   "reason": "frontage 46.0 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012153284",
+   "reason": "frontage 86.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012153308",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012155569"
+  },
+  {
+   "pandId": "0363100012153490",
+   "reason": "frontage 56.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012154095",
+   "reason": "frontage 62.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012155569",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012163525"
+  },
+  {
+   "pandId": "0363100012156318",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012167083"
+  },
+  {
+   "pandId": "0363100012156455",
+   "reason": "frontage 58.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012160049",
+   "reason": "frontage 59.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012160440",
+   "reason": "frontage 59.0 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012160534",
+   "reason": "frontage 37.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012160729",
+   "reason": "frontage 78.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012162059",
+   "reason": "frontage 59.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012162130",
+   "reason": "frontage 70.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012163084",
+   "reason": "frontage 57.0 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012163178",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012162000"
+  },
+  {
+   "pandId": "0363100012163200",
+   "reason": "frontage 54.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012163938",
+   "reason": "frontage 57.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012164115",
+   "reason": "frontage 36.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012166228",
+   "reason": "frontage 104.1 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012166733",
+   "reason": "frontage 98.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012183195",
+   "reason": "frontage 82.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012183196",
+   "reason": "frontage 77.0 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012184110",
+   "reason": "frontage 54.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012184111",
+   "reason": "frontage 60.1 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012186323",
+   "reason": "frontage 48.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012192298",
+   "reason": "frontage 105.5 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012196509",
+   "reason": "frontage 32.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012202869",
+   "reason": "frontage 57.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012202870",
+   "reason": "frontage 52.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012206422",
+   "reason": "frontage 37.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012207005",
+   "reason": "frontage 31.9 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012209574",
+   "reason": "frontage 71.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012209575",
+   "reason": "frontage 65.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012213758",
+   "reason": "sightline to Maarten Harpertszoon Trompstraat crosses 0363100012129261"
+  },
+  {
+   "pandId": "0363100012217467",
+   "reason": "frontage 48.7 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012221228",
+   "reason": "frontage 43.2 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012221806",
+   "reason": "frontage 32.3 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012222219",
+   "reason": "frontage 99.6 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012229425",
+   "reason": "frontage 122.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012229934",
+   "reason": "frontage 116.8 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012233643",
+   "reason": "frontage 50.4 m from Maarten Harpertszoon Trompstraat"
+  },
+  {
+   "pandId": "0363100012086159",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118188",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141894",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155978",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156053",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161363",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161414",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162226",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163479",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164681",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164732",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166114",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012159584",
+   "alongM": 0,
+   "widthM": 8.5,
+   "eavesM": 12.76,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156453",
+   "alongM": 8.4,
+   "widthM": 8.3,
+   "eavesM": 12.9,
+   "roofMaxM": 17.19,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155501",
+   "alongM": 16.7,
+   "widthM": 8.3,
+   "eavesM": 13.46,
+   "roofMaxM": 17.25,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166831",
+   "alongM": 25,
+   "widthM": 8.3,
+   "eavesM": 12.83,
+   "roofMaxM": 17.14,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162324",
+   "alongM": 34.08,
+   "widthM": 9.85,
+   "eavesM": 12.65,
+   "roofMaxM": 19.29,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163525",
+   "alongM": 43.75,
+   "widthM": 9.5,
+   "eavesM": 13.01,
+   "roofMaxM": 16.8,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

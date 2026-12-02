@@ -1,0 +1,309 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069887",
+   "addresses": [
+    "Jan van Galenstraat 111B",
+    "Jan van Galenstraat 111C",
+    "Jan van Galenstraat 111D",
+    "Jan van Galenstraat 111E",
+    "Jan van Galenstraat 111F",
+    "Jan van Galenstraat 111A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 111B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001027179"
+    },
+    {
+     "address": "Jan van Galenstraat 111C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001027180"
+    },
+    {
+     "address": "Jan van Galenstraat 111D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001027181"
+    },
+    {
+     "address": "Jan van Galenstraat 111E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001027182"
+    },
+    {
+     "address": "Jan van Galenstraat 111F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027183"
+    },
+    {
+     "address": "Bestevâerstraat 59A",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027192"
+    },
+    {
+     "address": "Bestevâerstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001036383"
+    },
+    {
+     "address": "Jan van Galenstraat 111A",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001172297"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4270404059,
+     "lngLat": [
+      4.859388,
+      52.3746175
+     ],
+     "tags": {
+      "name": "Computer Support Amsterdam",
+      "shop": "computer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4270404062,
+     "lngLat": [
+      4.8594763,
+      52.3746117
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-06-19",
+      "name": "Coffee & Juices"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012099128",
+   "addresses": [
+    "Jan van Galenstraat 113",
+    "Jan van Galenstraat 115A",
+    "Jan van Galenstraat 115B",
+    "Jan van Galenstraat 115C",
+    "Jan van Galenstraat 115D",
+    "Jan van Galenstraat 115E",
+    "Jan van Galenstraat 115F",
+    "Jan van Galenstraat 115G",
+    "Jan van Galenstraat 115H",
+    "Jan van Galenstraat 115K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 115A",
+     "use": "industriefunctie",
+     "areaM2": 262,
+     "bagId": "0363010001027152"
+    },
+    {
+     "address": "Jan van Galenstraat 115B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027153"
+    },
+    {
+     "address": "Jan van Galenstraat 115C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027154"
+    },
+    {
+     "address": "Jan van Galenstraat 115D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027155"
+    },
+    {
+     "address": "Jan van Galenstraat 115E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027156"
+    },
+    {
+     "address": "Jan van Galenstraat 115F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027157"
+    },
+    {
+     "address": "Jan van Galenstraat 115G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027158"
+    },
+    {
+     "address": "Jan van Galenstraat 115H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001027159"
+    },
+    {
+     "address": "Jan van Galenstraat 115K",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001027160"
+    },
+    {
+     "address": "Jan van Galenstraat 113",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001027176"
+    },
+    {
+     "address": "Bestevâerstraat 55A",
+     "use": "kantoorfunctie",
+     "areaM2": 262,
+     "bagId": "0363010001027184"
+    },
+    {
+     "address": "Bestevâerstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001027185"
+    },
+    {
+     "address": "Bestevâerstraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001027186"
+    },
+    {
+     "address": "Bestevâerstraat 55D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001027187"
+    },
+    {
+     "address": "Bestevâerstraat 55E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001027188"
+    },
+    {
+     "address": "Bestevâerstraat 55F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001027189"
+    },
+    {
+     "address": "Bestevâerstraat 55G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001027190"
+    },
+    {
+     "address": "Bestevâerstraat 57",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001027191"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4270404060,
+     "lngLat": [
+      4.8592888,
+      52.3744602
+     ],
+     "tags": {
+      "name": "Euro Garage",
+      "shop": "car_repair",
+      "website": "https://euro-garage.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4270404061,
+     "lngLat": [
+      4.8595262,
+      52.3745475
+     ],
+     "tags": {
+      "name": "Jessica's Hoofdzaak",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160462",
+   "addresses": [
+    "Jan van Galenstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000687314"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164884",
+   "addresses": [
+    "Jan van Galenstraat 119",
+    "Jan van Galenstraat 119F",
+    "Jan van Galenstraat 119E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 119F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012171536"
+    },
+    {
+     "address": "Jan van Galenstraat 119E",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012171535"
+    },
+    {
+     "address": "Jan van Galenstraat 119-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000687322"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

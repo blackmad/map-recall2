@@ -1,0 +1,279 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155623",
+   "addresses": [
+    "Sint Willibrordusstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000817927"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153388",
+   "addresses": [
+    "Sint Willibrordusstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817935"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157006",
+   "addresses": [
+    "Sint Willibrordusstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000817943"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158541",
+   "addresses": [
+    "Sint Willibrordusstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000817951"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161192",
+   "addresses": [
+    "Sint Willibrordusstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000817959"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121530",
+   "addresses": [
+    "Sint Willibrordusstraat 33A",
+    "Sint Willibrordusstraat 33B",
+    "Sint Willibrordusstraat 33C",
+    "Sint Willibrordusstraat 33D",
+    "Sint Willibrordusstraat 33F",
+    "Sint Willibrordusstraat 33E",
+    "Sint Willibrordusstraat 35A",
+    "Sint Willibrordusstraat 35B",
+    "Sint Willibrordusstraat 35C",
+    "Sint Willibrordusstraat 35D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000817967"
+    },
+    {
+     "address": "Sint Willibrordusstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000817968"
+    },
+    {
+     "address": "Sint Willibrordusstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000817969"
+    },
+    {
+     "address": "Sint Willibrordusstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817970"
+    },
+    {
+     "address": "Sint Willibrordusstraat 33F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817972"
+    },
+    {
+     "address": "Sint Willibrordusstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000817973"
+    },
+    {
+     "address": "Sint Willibrordusstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000817974"
+    },
+    {
+     "address": "Sint Willibrordusstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000817975"
+    },
+    {
+     "address": "Sint Willibrordusstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000817977"
+    },
+    {
+     "address": "Sint Willibrordusstraat 33E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000817971"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12909609215,
+     "lngLat": [
+      4.9034921,
+      52.3547907
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237125",
+   "addresses": [
+    "Sint Willibrordusstraat 37B",
+    "Sint Willibrordusstraat 37C",
+    "Sint Willibrordusstraat 37D",
+    "Sint Willibrordusstraat 37E",
+    "Sint Willibrordusstraat 37A",
+    "Sint Willibrordusstraat 39A",
+    "Sint Willibrordusstraat 39B",
+    "Sint Willibrordusstraat 39C",
+    "Sint Willibrordusstraat 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817983"
+    },
+    {
+     "address": "Sint Willibrordusstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817984"
+    },
+    {
+     "address": "Sint Willibrordusstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817985"
+    },
+    {
+     "address": "Sint Willibrordusstraat 37E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817986"
+    },
+    {
+     "address": "Sint Willibrordusstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817990"
+    },
+    {
+     "address": "Sint Willibrordusstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817991"
+    },
+    {
+     "address": "Sint Willibrordusstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817992"
+    },
+    {
+     "address": "Sint Willibrordusstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817993"
+    },
+    {
+     "address": "Sint Willibrordusstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000817982"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253959",
+   "addresses": [
+    "Sint Willibrordusstraat 41",
+    "Sint Willibrordusstraat 41H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 41",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 572,
+     "bagId": "0363010000817997"
+    },
+    {
+     "address": "Sint Willibrordusstraat 41H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012152084"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

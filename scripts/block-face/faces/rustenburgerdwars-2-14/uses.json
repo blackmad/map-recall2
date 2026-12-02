@@ -1,0 +1,249 @@
+{
+ "street": "Rustenburgerdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166361",
+   "addresses": [
+    "Rustenburgerdwarsstraat 14"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166360",
+   "addresses": [
+    "Rustenburgerdwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000799023"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156509",
+   "addresses": [
+    "Rustenburgerdwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000799019"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159976",
+   "addresses": [
+    "Rustenburgerdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162361",
+   "addresses": [
+    "Rustenburgerdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799009"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153340",
+   "addresses": [
+    "Rustenburgerdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000799005"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159661",
+   "addresses": [
+    "Rustenburgerdwarsstraat 2A",
+    "Rustenburgerdwarsstraat 2B",
+    "Rustenburgerdwarsstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799002"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799003"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000799004"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118900",
+   "addresses": [
+    "Rustenburgerdwarsstraat 2D",
+    "Rustenburgerdwarsstraat 2E",
+    "Rustenburgerdwarsstraat 2F",
+    "Rustenburgerdwarsstraat 2G",
+    "Rustenburgerdwarsstraat 2H",
+    "Rustenburgerdwarsstraat 2K",
+    "Rustenburgerdwarsstraat 2L",
+    "Rustenburgerdwarsstraat 2M",
+    "Rustenburgerdwarsstraat 2N",
+    "Rustenburgerdwarsstraat 2P",
+    "Rustenburgerdwarsstraat 2R",
+    "Rustenburgerdwarsstraat 2S",
+    "Rustenburgerdwarsstraat 2T",
+    "Rustenburgerdwarsstraat 2U",
+    "Rustenburgerdwarsstraat 2V",
+    "Rustenburgerdwarsstraat 2W"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerdwarsstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000982375"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000982376"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2F",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000982379"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000982380"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000982381"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2K",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000982382"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2L",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000982383"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2M",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000982384"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2N",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000982385"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2P",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000982386"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2R",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000982387"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2S",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000982388"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2T",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000982389"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2U",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000982390"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2V",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000982391"
+    },
+    {
+     "address": "Rustenburgerdwarsstraat 2W",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000982392"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  }
+ ]
+}

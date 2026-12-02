@@ -1,0 +1,133 @@
+{
+ "face": "slatuinenweg-29-39",
+ "image": "staging/block-face/slatuinenweg-29-39/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1074,
+ "height": 372,
+ "groundNAP": -1.026,
+ "heightM": 9.31,
+ "frame": {
+  "midRD": [
+   119324.78785416666,
+   487026.46974999993
+  ],
+  "uRD": [
+   -0.07370232438127945,
+   0.9972802852662819
+  ],
+  "nRD": [
+   0.9972802852662819,
+   0.07370232438127945
+  ]
+ },
+ "x0M": -14.49,
+ "x1M": 12.36,
+ "date": "2024-12-11",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012152629",
+   "x0M": -14.49,
+   "x1M": -7.74,
+   "px": [
+    0,
+    270
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012160455",
+   "x0M": -7.74,
+   "x1M": -3.74,
+   "px": [
+    270,
+    430
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012155563",
+   "x0M": -3.74,
+   "x1M": 0.22,
+   "px": [
+    430,
+    588
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012164556",
+   "x0M": 0.22,
+   "x1M": 4.18,
+   "px": [
+    588,
+    747
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012167354",
+   "x0M": 4.18,
+   "x1M": 8.15,
+   "px": [
+    747,
+    906
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012160639",
+   "x0M": 8.15,
+   "x1M": 12.36,
+   "px": [
+    905,
+    1073
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2024-12-11": 0,
+  "2021-03-26": 0,
+  "2017-04-20": 0,
+  "2019-04-30": 0,
+  "2016-08-12": 0,
+  "2020-08-18": 0,
+  "2020-05-11": 0,
+  "2025-07-31": 0,
+  "2022-05-02": 0,
+  "2018-11-19": 0,
+  "2019-01-09": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012152629",
+   "0363100012160455",
+   "0363100012155563",
+   "0363100012164556",
+   "0363100012167354",
+   "0363100012160639"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "6 plot(s) have no panorama with a clear sight line: 152629, 160455, 155563, 164556, 167354, 160639"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

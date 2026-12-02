@@ -1,0 +1,266 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012092257",
+   "addresses": [
+    "Witte de Withstraat 184",
+    "Witte de Withstraat 184A",
+    "Witte de Withstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 186",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000874978"
+    },
+    {
+     "address": "Witte de Withstraat 184A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012099715"
+    },
+    {
+     "address": "Witte de Withstraat 186",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012099716"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160748",
+   "addresses": [
+    "Witte de Withstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 182-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000874971"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077342",
+   "addresses": [
+    "Witte de Withstraat 172",
+    "Witte de Withstraat 174",
+    "Witte de Withstraat 176",
+    "Witte de Withstraat 178",
+    "Witte de Withstraat 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 174",
+     "use": "winkelfunctie",
+     "areaM2": 406,
+     "bagId": "0363010000874963"
+    },
+    {
+     "address": "Witte de Withstraat 180",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000874970"
+    },
+    {
+     "address": "Witte de Withstraat 180",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 645,
+     "bagId": "0363010012148009"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133758",
+   "addresses": [
+    "Witte de Withstraat 162",
+    "Witte de Withstraat 164",
+    "Witte de Withstraat 166",
+    "Witte de Withstraat 168",
+    "Witte de Withstraat 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 162",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 288,
+     "bagId": "0363010000874948"
+    },
+    {
+     "address": "Witte de Withstraat 168",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000874955"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13982742121,
+     "lngLat": [
+      4.8591614,
+      52.3708292
+     ],
+     "tags": {
+      "name": "SAM SAM",
+      "opening_hours": "Sa 11:00-15:00; Su off",
+      "shop": "second_hand"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012061988",
+   "addresses": [
+    "Witte de Withstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001166859"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084128",
+   "addresses": [
+    "Witte de Withstraat 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001166860"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100056",
+   "addresses": [
+    "Witte de Withstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 156-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000874938"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13982662280,
+     "lngLat": [
+      4.8591926,
+      52.3706626
+     ],
+     "tags": {
+      "name": "Wash O Pratic",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "self_service": "yes",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012075116",
+   "addresses": [
+    "Witte de Withstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 154-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000874934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128340",
+   "addresses": [
+    "Witte de Withstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000874930"
+    },
+    {
+     "address": "Witte de Withstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012085295"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080771",
+   "addresses": [
+    "Witte de Withstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001027627"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084363",
+   "addresses": [
+    "Witte de Withstraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 148-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000995126"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

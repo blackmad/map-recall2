@@ -1,0 +1,126 @@
+{
+ "face": "kortenaer-8-32",
+ "image": "staging/block-face/kortenaer-8-32/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2172,
+ "height": 845,
+ "groundNAP": 0.501,
+ "heightM": 21.13,
+ "frame": {
+  "midRD": [
+   119256.90237499999,
+   486959.1095
+  ],
+  "uRD": [
+   0.8841696081368885,
+   -0.4671660347746411
+  ],
+  "nRD": [
+   -0.4671660347746411,
+   -0.8841696081368885
+  ]
+ },
+ "x0M": -32.25,
+ "x1M": 22.04,
+ "date": "2021-03-26",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012075737",
+   "x0M": -32.25,
+   "x1M": 3.12,
+   "px": [
+    0,
+    1415
+   ],
+   "date": "2021-03-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004322",
+     "timestamp": "2021-03-26T10:55:06.223200Z",
+     "distanceM": 10.5,
+     "obliquityDeg": 0.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004323",
+     "timestamp": "2021-03-26T10:55:07.428210Z",
+     "distanceM": 11.6,
+     "obliquityDeg": 25.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004321",
+     "timestamp": "2021-03-26T10:55:04.843270Z",
+     "distanceM": 11.7,
+     "obliquityDeg": 26.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012201595",
+   "x0M": 7.08,
+   "x1M": 22.04,
+   "px": [
+    1573,
+    2171
+   ],
+   "date": "2021-03-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004328",
+     "timestamp": "2021-03-26T10:55:14.623140Z",
+     "distanceM": 8.7,
+     "obliquityDeg": 4.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004327",
+     "timestamp": "2021-03-26T10:55:12.493190Z",
+     "distanceM": 10.4,
+     "obliquityDeg": 23.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002063_pano_0000_004329",
+     "timestamp": "2021-03-26T10:55:46.263020Z",
+     "distanceM": 9.6,
+     "obliquityDeg": 31.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-08-12": 1,
+  "2022-01-03": 1,
+  "2022-12-14": 1,
+  "2019-01-09": 1,
+  "2025-07-31": 2,
+  "2024-12-11": 1,
+  "2017-04-20": 2,
+  "2022-05-02": 1,
+  "2018-11-19": 2,
+  "2021-03-26": 2,
+  "2021-02-22": 1,
+  "2019-04-30": 2,
+  "2020-05-11": 1
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

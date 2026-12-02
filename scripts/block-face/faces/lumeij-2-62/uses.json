@@ -1,0 +1,198 @@
+{
+ "street": "Lumeijstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012125526",
+   "addresses": [
+    "Lumeijstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000729981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079911",
+   "addresses": [
+    "Lumeijstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000729973"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128362",
+   "addresses": [
+    "Lumeijstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001989357"
+    },
+    {
+     "address": "Lumeijstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012119391"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080472",
+   "addresses": [
+    "Lumeijstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000729955"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134483",
+   "addresses": [
+    "Lumeijstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000729947"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080524",
+   "addresses": [
+    "Lumeijstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000729938"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077653",
+   "addresses": [
+    "Lumeijstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000729931"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127849",
+   "addresses": [
+    "Lumeijstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000729921"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151000",
+   "addresses": [
+    "Lumeijstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000729913"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141848",
+   "addresses": [
+    "Lumeijstraat 2",
+    "Lumeijstraat 4",
+    "Lumeijstraat 6",
+    "Lumeijstraat 8",
+    "Lumeijstraat 10",
+    "Lumeijstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lumeijstraat 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 378,
+     "bagId": "0363010000729871"
+    },
+    {
+     "address": "Lumeijstraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 149,
+     "bagId": "0363010001005447"
+    },
+    {
+     "address": "Lumeijstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 324,
+     "bagId": "0363010001005448"
+    },
+    {
+     "address": "Lumeijstraat 12-H",
+     "use": "industriefunctie",
+     "areaM2": 161,
+     "bagId": "0363010001005449"
+    }
+   ],
+   "units": 25,
+   "osm": []
+  }
+ ]
+}

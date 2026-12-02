@@ -1,0 +1,167 @@
+{
+ "street": "Van Slingelandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162342",
+   "addresses": [
+    "Van Slingelandtstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 14",
+     "use": "industriefunctie",
+     "areaM2": 202,
+     "bagId": "0363010000846192"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104099969,
+     "lngLat": [
+      4.8661015,
+      52.3825736
+     ],
+     "tags": {
+      "name": "Car Health",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012065775",
+   "addresses": [
+    "Van Slingelandtstraat 6",
+    "Van Slingelandtstraat 8A",
+    "Van Slingelandtstraat 8B",
+    "Van Slingelandtstraat 8C",
+    "Van Slingelandtstraat 8D",
+    "Van Slingelandtstraat 8E",
+    "Van Slingelandtstraat 10A",
+    "Van Slingelandtstraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010001024011"
+    },
+    {
+     "address": "Van Slingelandtstraat 8A",
+     "use": "industriefunctie",
+     "areaM2": 77,
+     "bagId": "0363010001024012"
+    },
+    {
+     "address": "Van Slingelandtstraat 8B",
+     "use": "industriefunctie",
+     "areaM2": 77,
+     "bagId": "0363010001024013"
+    },
+    {
+     "address": "Van Slingelandtstraat 8C",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010001024014"
+    },
+    {
+     "address": "Van Slingelandtstraat 10A",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010001024015"
+    },
+    {
+     "address": "Van Slingelandtstraat 10B",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010001024016"
+    },
+    {
+     "address": "Van Slingelandtstraat 8D",
+     "use": "industriefunctie",
+     "areaM2": 237,
+     "bagId": "0363010001970319"
+    },
+    {
+     "address": "Van Slingelandtstraat 8E",
+     "use": "industriefunctie",
+     "areaM2": 220,
+     "bagId": "0363010001970320"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104073834,
+     "lngLat": [
+      4.866179,
+      52.3823711
+     ],
+     "tags": {
+      "name": "Check",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12104090626,
+     "lngLat": [
+      4.866166,
+      52.3824523
+     ],
+     "tags": {
+      "craft": "painter",
+      "name": "Bont"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159860",
+   "addresses": [
+    "Van Slingelandtstraat 4",
+    "Van Slingelandtstraat 4A",
+    "Van Slingelandtstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 4",
+     "use": "industriefunctie",
+     "areaM2": 368,
+     "bagId": "0363010000846185"
+    },
+    {
+     "address": "Van Slingelandtstraat 4A",
+     "use": "industriefunctie",
+     "areaM2": 853,
+     "bagId": "0363010001173343"
+    },
+    {
+     "address": "Van Slingelandtstraat 4B",
+     "use": "industriefunctie",
+     "areaM2": 853,
+     "bagId": "0363010001173344"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

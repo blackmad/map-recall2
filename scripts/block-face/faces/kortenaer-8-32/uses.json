@@ -1,0 +1,76 @@
+{
+ "street": "Kortenaerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012075737",
+   "addresses": [
+    "Kortenaerstraat 30",
+    "Kortenaerstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 30",
+     "use": "onderwijsfunctie",
+     "areaM2": 2026,
+     "bagId": "0363010000710659"
+    },
+    {
+     "address": "Kortenaerstraat 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 668,
+     "bagId": "0363010001005443"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012201595",
+   "addresses": [
+    "Kortenaerstraat 8",
+    "Kortenaerstraat 10",
+    "Kortenaerstraat 12",
+    "Kortenaerstraat 24",
+    "Kortenaerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kortenaerstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000984471"
+    },
+    {
+     "address": "Kortenaerstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000984472"
+    },
+    {
+     "address": "Kortenaerstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000984473"
+    },
+    {
+     "address": "Kortenaerstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000984491"
+    },
+    {
+     "address": "Kortenaerstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000984492"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157109",
+   "addresses": [
+    "Chasséstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 63",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012080554"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2814133593,
+     "lngLat": [
+      4.8612229,
+      52.3711225
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1057JX",
+      "addr:street": "Admiraal De Ruijterweg",
+      "amenity": "restaurant",
+      "cuisine": "salad",
+      "name": "SLA",
+      "opening_hours": "Mo-Su 11:30-21:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://ilovesla.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155930",
+   "addresses": [
+    "Chasséstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000604429"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153046",
+   "addresses": [
+    "Chasséstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000604421"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164417",
+   "addresses": [
+    "Chasséstraat 92",
+    "Chasséstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000604407"
+    },
+    {
+     "address": "Chasséstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000604413"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156931",
+   "addresses": [
+    "Chasséstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000604402"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156827",
+   "addresses": [
+    "Chasséstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000604398"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080199",
+   "addresses": [
+    "Chasséstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000604395"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156188",
+   "addresses": [
+    "Chasséstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010011266352"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

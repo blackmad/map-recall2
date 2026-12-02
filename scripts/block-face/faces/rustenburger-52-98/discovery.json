@@ -1,0 +1,2259 @@
+{
+ "street": "Rustenburgerstraat",
+ "seed": "0363100012161821",
+ "members": [
+  "0363100012061415",
+  "0363100012161360",
+  "0363100012149755",
+  "0363100012156196",
+  "0363100012159609",
+  "0363100012160296",
+  "0363100012073493",
+  "0363100012161107",
+  "0363100012167411",
+  "0363100012157725",
+  "0363100012158687",
+  "0363100012166118",
+  "0363100012153743",
+  "0363100012161821"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012061415 (face continues: 143582)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012161821 (face continues: 139340 141011 096771 070515 133482 145728 127158 130532 102413 233411)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064030",
+   "reason": "frontage 106.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012064948",
+   "reason": "frontage 78.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012070633",
+   "reason": "frontage 149.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012071314",
+   "reason": "frontage 94.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012071600",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012145728"
+  },
+  {
+   "pandId": "0363100012072078",
+   "reason": "frontage 117.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012073899",
+   "reason": "frontage 78.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012074480",
+   "reason": "frontage 51.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012082483",
+   "reason": "frontage 52.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012090759",
+   "reason": "frontage 50.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012091074",
+   "reason": "frontage 54.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012061589",
+   "reason": "frontage 90.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012061700",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012061546"
+  },
+  {
+   "pandId": "0363100012061806",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012061546"
+  },
+  {
+   "pandId": "0363100012062438",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012099708"
+  },
+  {
+   "pandId": "0363100012063114",
+   "reason": "frontage 119.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012063892",
+   "reason": "frontage 85.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012064835",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012061415"
+  },
+  {
+   "pandId": "0363100012066832",
+   "reason": "frontage 47.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012067528",
+   "reason": "frontage 42.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012067755",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012161360"
+  },
+  {
+   "pandId": "0363100012067798",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012109552"
+  },
+  {
+   "pandId": "0363100012068000",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012121187"
+  },
+  {
+   "pandId": "0363100012068059",
+   "reason": "frontage 127.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012069214",
+   "reason": "frontage 37.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012069499",
+   "reason": "frontage 58.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012071131",
+   "reason": "frontage 33.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012073719",
+   "reason": "frontage 100.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012076133",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012073493"
+  },
+  {
+   "pandId": "0363100012077141",
+   "reason": "frontage 85.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012077634",
+   "reason": "frontage 34.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012077800",
+   "reason": "frontage 87.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012078062",
+   "reason": "frontage 58.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012079012",
+   "reason": "frontage 63.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012079221",
+   "reason": "frontage 91.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012081470",
+   "reason": "frontage 47.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012084940",
+   "reason": "frontage 60.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012085287",
+   "reason": "frontage 60.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012087114",
+   "reason": "frontage 66.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012089092",
+   "reason": "frontage 49.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012089122",
+   "reason": "frontage 67.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012089381",
+   "reason": "frontage 60.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012089717",
+   "reason": "frontage 103.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012089838",
+   "reason": "frontage 121.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012091445",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012149900"
+  },
+  {
+   "pandId": "0363100012091803",
+   "reason": "frontage 54.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012094395",
+   "reason": "frontage 136.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012094547",
+   "reason": "frontage 34.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012096177",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012127158"
+  },
+  {
+   "pandId": "0363100012096704",
+   "reason": "frontage 134.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012097210",
+   "reason": "frontage 52.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012100258",
+   "reason": "frontage 33.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012102247",
+   "reason": "frontage 106.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012154280"
+  },
+  {
+   "pandId": "0363100012107188",
+   "reason": "frontage 80.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012108232",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012144515"
+  },
+  {
+   "pandId": "0363100012109755",
+   "reason": "frontage 195.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012109803",
+   "reason": "frontage 53.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012111887",
+   "reason": "frontage 53.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012112864",
+   "reason": "frontage 136.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012117052",
+   "reason": "frontage 31.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012117250",
+   "reason": "frontage 179.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012091086",
+   "reason": "frontage 40.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012091671",
+   "reason": "frontage 66.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012092426",
+   "reason": "frontage 67.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012097413",
+   "reason": "frontage 79.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012097590",
+   "reason": "frontage 41.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012097597",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012156196"
+  },
+  {
+   "pandId": "0363100012101738",
+   "reason": "frontage 78.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012103109",
+   "reason": "frontage 58.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012106060",
+   "reason": "frontage 65.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012106900",
+   "reason": "frontage 79.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012107795",
+   "reason": "frontage 101.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012107967",
+   "reason": "frontage 78.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012108704",
+   "reason": "frontage 91.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012109438",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012237048"
+  },
+  {
+   "pandId": "0363100012109552",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012143582"
+  },
+  {
+   "pandId": "0363100012110422",
+   "reason": "frontage 43.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012110735",
+   "reason": "frontage 49.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012111196",
+   "reason": "frontage 105.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012111469",
+   "reason": "frontage 104.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012111871",
+   "reason": "frontage 67.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012112523",
+   "reason": "frontage 36.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012113348",
+   "reason": "frontage 61.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012113529",
+   "reason": "frontage 90.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012113892",
+   "reason": "frontage 79.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012116459",
+   "reason": "frontage 125.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012116609",
+   "reason": "frontage 80.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012116877",
+   "reason": "frontage 34.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012117429",
+   "reason": "frontage 50.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012121211",
+   "reason": "frontage 80.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012124134",
+   "reason": "frontage 87.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012124270",
+   "reason": "frontage 106.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012124796",
+   "reason": "frontage 32.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012131061",
+   "reason": "frontage 93.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012131738",
+   "reason": "frontage 69.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012134264",
+   "reason": "frontage 144.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012134787",
+   "reason": "frontage 78.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012134889",
+   "reason": "frontage 79.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012135562",
+   "reason": "frontage 53.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012136191",
+   "reason": "frontage 54.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012136622",
+   "reason": "frontage 78.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012118233",
+   "reason": "frontage 88.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012119695",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012131155"
+  },
+  {
+   "pandId": "0363100012120127",
+   "reason": "frontage 155.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012120726",
+   "reason": "frontage 78.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012121023",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012061546"
+  },
+  {
+   "pandId": "0363100012121530",
+   "reason": "frontage 129.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012122009",
+   "reason": "frontage 58.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012122987",
+   "reason": "frontage 58.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012123374",
+   "reason": "frontage 58.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012125306",
+   "reason": "frontage 42.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012125337",
+   "reason": "frontage 120.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012126746",
+   "reason": "frontage 37.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012126969",
+   "reason": "frontage 49.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012127122",
+   "reason": "frontage 53.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012127869",
+   "reason": "frontage 79.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012128636",
+   "reason": "frontage 101.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012129217",
+   "reason": "frontage 75.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012129250",
+   "reason": "frontage 78.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012130215",
+   "reason": "frontage 118.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012130592",
+   "reason": "frontage 78.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012132171",
+   "reason": "frontage 122.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012133723",
+   "reason": "frontage 60.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012134085",
+   "reason": "frontage 117.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012134098",
+   "reason": "frontage 89.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012136012",
+   "reason": "frontage 80.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012136481",
+   "reason": "frontage 123.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012137703",
+   "reason": "frontage 43.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012139435",
+   "reason": "frontage 153.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012140325",
+   "reason": "frontage 73.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012147485",
+   "reason": "frontage 159.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012143221",
+   "reason": "frontage 147.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012145540",
+   "reason": "frontage 55.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012146784",
+   "reason": "frontage 78.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012146898",
+   "reason": "frontage 51.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012148235",
+   "reason": "frontage 54.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012150194",
+   "reason": "frontage 77.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012150525",
+   "reason": "frontage 87.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012151490",
+   "reason": "frontage 173.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152296",
+   "reason": "frontage 107.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152508",
+   "reason": "frontage 107.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152948",
+   "reason": "frontage 103.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153084",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012077277"
+  },
+  {
+   "pandId": "0363100012153128",
+   "reason": "frontage 60.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153159",
+   "reason": "frontage 202.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153330",
+   "reason": "frontage 200.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153340",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012118900"
+  },
+  {
+   "pandId": "0363100012153393",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012139340"
+  },
+  {
+   "pandId": "0363100012153426",
+   "reason": "frontage 96.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012143214",
+   "reason": "frontage 105.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012143669",
+   "reason": "frontage 42.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012145677",
+   "reason": "frontage 72.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012147165",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012073493"
+  },
+  {
+   "pandId": "0363100012148170",
+   "reason": "frontage 62.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012148855",
+   "reason": "frontage 42.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012149127",
+   "reason": "frontage 103.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012149387",
+   "reason": "frontage 58.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012149424",
+   "reason": "frontage 84.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012150186",
+   "reason": "frontage 151.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012150867",
+   "reason": "frontage 64.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152313",
+   "reason": "frontage 75.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152414",
+   "reason": "frontage 125.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152597",
+   "reason": "frontage 96.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152802",
+   "reason": "frontage 74.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012152971",
+   "reason": "frontage 154.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153036",
+   "reason": "frontage 112.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153137",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012161821"
+  },
+  {
+   "pandId": "0363100012153388",
+   "reason": "frontage 131.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153453",
+   "reason": "frontage 31.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153539",
+   "reason": "frontage 45.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012153847",
+   "reason": "frontage 159.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012154128",
+   "reason": "frontage 133.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012154218",
+   "reason": "frontage 75.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155412",
+   "reason": "frontage 151.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155621",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012077277"
+  },
+  {
+   "pandId": "0363100012155919",
+   "reason": "frontage 132.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156151",
+   "reason": "frontage 31.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156509",
+   "reason": "frontage 44.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156588",
+   "reason": "frontage 152.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156818",
+   "reason": "frontage 198.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157202",
+   "reason": "frontage 164.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157307",
+   "reason": "frontage 113.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157343",
+   "reason": "frontage 226.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157420",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012070515"
+  },
+  {
+   "pandId": "0363100012153615",
+   "reason": "frontage 67.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012154162",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012157725"
+  },
+  {
+   "pandId": "0363100012154190",
+   "reason": "frontage 93.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012154627",
+   "reason": "frontage 59.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155125",
+   "reason": "frontage 58.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155372",
+   "reason": "frontage 124.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155380",
+   "reason": "frontage 170.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155420",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012162524"
+  },
+  {
+   "pandId": "0363100012155460",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012236350"
+  },
+  {
+   "pandId": "0363100012155623",
+   "reason": "frontage 131.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155861",
+   "reason": "frontage 179.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012155955",
+   "reason": "frontage 166.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156233",
+   "reason": "frontage 73.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156306",
+   "reason": "frontage 186.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156359",
+   "reason": "frontage 91.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156671",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012167411"
+  },
+  {
+   "pandId": "0363100012156767",
+   "reason": "frontage 125.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156842",
+   "reason": "frontage 68.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012156922",
+   "reason": "frontage 229.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157006",
+   "reason": "frontage 129.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157087",
+   "reason": "frontage 174.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157116",
+   "reason": "frontage 186.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157127",
+   "reason": "frontage 184.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157267",
+   "reason": "frontage 130.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157339",
+   "reason": "frontage 161.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157671",
+   "reason": "frontage 143.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157709",
+   "reason": "frontage 70.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157882",
+   "reason": "frontage 202.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157912",
+   "reason": "frontage 199.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157957",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012252878"
+  },
+  {
+   "pandId": "0363100012158021",
+   "reason": "frontage 30.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158048",
+   "reason": "frontage 154.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158137",
+   "reason": "frontage 168.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158322",
+   "reason": "frontage 198.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158341",
+   "reason": "frontage 106.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158467",
+   "reason": "frontage 178.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158551",
+   "reason": "frontage 134.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158745",
+   "reason": "frontage 186.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158784",
+   "reason": "frontage 200.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158895",
+   "reason": "frontage 97.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158927",
+   "reason": "frontage 132.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159472",
+   "reason": "frontage 133.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159661",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012118900"
+  },
+  {
+   "pandId": "0363100012159772",
+   "reason": "frontage 96.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157694",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012155420"
+  },
+  {
+   "pandId": "0363100012157815",
+   "reason": "frontage 154.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157900",
+   "reason": "frontage 31.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012157922",
+   "reason": "frontage 124.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158046",
+   "reason": "frontage 31.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158171",
+   "reason": "frontage 165.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158177",
+   "reason": "frontage 47.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158195",
+   "reason": "frontage 230.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158306",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012166118"
+  },
+  {
+   "pandId": "0363100012158362",
+   "reason": "frontage 75.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158401",
+   "reason": "frontage 154.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158541",
+   "reason": "frontage 129.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158559",
+   "reason": "frontage 175.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158705",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012153743"
+  },
+  {
+   "pandId": "0363100012158727",
+   "reason": "frontage 155.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158734",
+   "reason": "frontage 102.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158762",
+   "reason": "frontage 154.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158769",
+   "reason": "frontage 149.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158918",
+   "reason": "frontage 93.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012158945",
+   "reason": "frontage 171.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159149",
+   "reason": "frontage 185.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159167",
+   "reason": "frontage 187.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159264",
+   "reason": "frontage 231.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159686",
+   "reason": "frontage 100.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159723",
+   "reason": "frontage 155.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159851",
+   "reason": "frontage 178.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159976",
+   "reason": "frontage 39.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160008",
+   "reason": "frontage 73.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160136",
+   "reason": "frontage 132.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160248",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012139340"
+  },
+  {
+   "pandId": "0363100012160330",
+   "reason": "frontage 196.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160898",
+   "reason": "frontage 54.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160934",
+   "reason": "frontage 133.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161060",
+   "reason": "frontage 149.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161101",
+   "reason": "frontage 199.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161183",
+   "reason": "frontage 97.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161322",
+   "reason": "frontage 125.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161664",
+   "reason": "frontage 171.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162036",
+   "reason": "frontage 166.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162043",
+   "reason": "frontage 74.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162057",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012153084"
+  },
+  {
+   "pandId": "0363100012162216",
+   "reason": "frontage 176.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162308",
+   "reason": "frontage 196.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162338",
+   "reason": "frontage 162.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162361",
+   "reason": "frontage 34.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162442",
+   "reason": "frontage 204.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162446",
+   "reason": "frontage 181.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012159857",
+   "reason": "frontage 90.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160181",
+   "reason": "frontage 125.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160208",
+   "reason": "frontage 102.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160318",
+   "reason": "frontage 100.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160481",
+   "reason": "frontage 68.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160515",
+   "reason": "frontage 102.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160574",
+   "reason": "frontage 52.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012160765",
+   "reason": "frontage 102.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161023",
+   "reason": "frontage 155.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161176",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012153743"
+  },
+  {
+   "pandId": "0363100012161192",
+   "reason": "frontage 128.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161271",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012161107"
+  },
+  {
+   "pandId": "0363100012161278",
+   "reason": "frontage 48.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161577",
+   "reason": "frontage 186.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161585",
+   "reason": "frontage 118.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161676",
+   "reason": "frontage 156.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161853",
+   "reason": "frontage 229.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012161900",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012161821"
+  },
+  {
+   "pandId": "0363100012162060",
+   "reason": "frontage 156.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162104",
+   "reason": "frontage 107.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162159",
+   "reason": "frontage 156.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162345",
+   "reason": "frontage 183.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162439",
+   "reason": "frontage 174.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162711",
+   "reason": "frontage 104.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162781",
+   "reason": "frontage 203.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162881",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012154280"
+  },
+  {
+   "pandId": "0363100012163060",
+   "reason": "frontage 173.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163105",
+   "reason": "frontage 126.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163119",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012141011"
+  },
+  {
+   "pandId": "0363100012163187",
+   "reason": "frontage 198.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163362",
+   "reason": "frontage 133.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163833",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012139340"
+  },
+  {
+   "pandId": "0363100012163933",
+   "reason": "frontage 225.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164136",
+   "reason": "frontage 132.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164284",
+   "reason": "frontage 164.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164461",
+   "reason": "frontage 133.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164743",
+   "reason": "frontage 40.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165146",
+   "reason": "frontage 203.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165199",
+   "reason": "frontage 168.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162456",
+   "reason": "frontage 58.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162478",
+   "reason": "frontage 180.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162689",
+   "reason": "frontage 31.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162704",
+   "reason": "frontage 160.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162790",
+   "reason": "frontage 100.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162825",
+   "reason": "frontage 181.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162880",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012166118"
+  },
+  {
+   "pandId": "0363100012162899",
+   "reason": "frontage 125.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162959",
+   "reason": "frontage 118.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012162986",
+   "reason": "frontage 187.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163002",
+   "reason": "frontage 122.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163043",
+   "reason": "frontage 97.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163044",
+   "reason": "frontage 102.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163054",
+   "reason": "frontage 230.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163210",
+   "reason": "frontage 121.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163317",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012165829"
+  },
+  {
+   "pandId": "0363100012163326",
+   "reason": "frontage 154.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163522",
+   "reason": "frontage 31.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163781",
+   "reason": "frontage 78.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163861",
+   "reason": "frontage 47.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012163960",
+   "reason": "frontage 31.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164025",
+   "reason": "frontage 228.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164078",
+   "reason": "frontage 230.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164099",
+   "reason": "frontage 67.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164332",
+   "reason": "frontage 32.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164410",
+   "reason": "frontage 94.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164463",
+   "reason": "frontage 95.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164657",
+   "reason": "frontage 190.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164909",
+   "reason": "frontage 154.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165246",
+   "reason": "frontage 97.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165576",
+   "reason": "frontage 159.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165737",
+   "reason": "frontage 102.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165843",
+   "reason": "frontage 132.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165903",
+   "reason": "frontage 119.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165915",
+   "reason": "frontage 76.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166360",
+   "reason": "frontage 49.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166361",
+   "reason": "frontage 54.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166439",
+   "reason": "frontage 133.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166566",
+   "reason": "frontage 196.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166724",
+   "reason": "frontage 132.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166858",
+   "reason": "frontage 154.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166894",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012077277"
+  },
+  {
+   "pandId": "0363100012166974",
+   "reason": "frontage 199.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012167084",
+   "reason": "frontage 107.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012167249",
+   "reason": "frontage 127.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012183405",
+   "reason": "frontage 68.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012187644",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012139340"
+  },
+  {
+   "pandId": "0363100012188257",
+   "reason": "frontage 175.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012188361",
+   "reason": "frontage 70.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012188861",
+   "reason": "frontage 71.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012197366",
+   "reason": "frontage 162.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012200543",
+   "reason": "frontage 146.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165217",
+   "reason": "frontage 185.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165592",
+   "reason": "frontage 125.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165883",
+   "reason": "frontage 96.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166150",
+   "reason": "frontage 80.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166377",
+   "reason": "frontage 80.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166400",
+   "reason": "frontage 102.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166407",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012162524"
+  },
+  {
+   "pandId": "0363100012166527",
+   "reason": "frontage 63.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166687",
+   "reason": "frontage 186.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166828",
+   "reason": "frontage 126.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012166930",
+   "reason": "frontage 91.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012167143",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012158687"
+  },
+  {
+   "pandId": "0363100012167315",
+   "reason": "frontage 91.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012186129",
+   "reason": "frontage 174.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012187574",
+   "reason": "frontage 120.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012187700",
+   "reason": "frontage 62.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012188405",
+   "reason": "frontage 76.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012189679",
+   "reason": "frontage 108.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012190798",
+   "reason": "frontage 86.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012191904",
+   "reason": "frontage 60.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012195361",
+   "reason": "frontage 87.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012199195",
+   "reason": "frontage 117.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012202113",
+   "reason": "frontage 169.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012211320",
+   "reason": "frontage 71.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012213021",
+   "reason": "frontage 68.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012213465",
+   "reason": "frontage 69.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012214847",
+   "reason": "frontage 71.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012214943",
+   "reason": "frontage 70.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012216380",
+   "reason": "frontage 71.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012218280",
+   "reason": "frontage 111.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012218634",
+   "reason": "frontage 151.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012220078",
+   "reason": "frontage 171.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012221815",
+   "reason": "frontage 72.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012221997",
+   "reason": "frontage 68.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012222474",
+   "reason": "frontage 71.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012225255",
+   "reason": "frontage 71.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012226881",
+   "reason": "frontage 68.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012227997",
+   "reason": "frontage 141.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012229160",
+   "reason": "frontage 69.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233459",
+   "reason": "frontage 137.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233493",
+   "reason": "frontage 55.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233533",
+   "reason": "frontage 88.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233539",
+   "reason": "frontage 63.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233667",
+   "reason": "frontage 136.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233686",
+   "reason": "frontage 144.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012235439",
+   "reason": "frontage 70.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012235910",
+   "reason": "frontage 128.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012202213",
+   "reason": "frontage 85.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012202284",
+   "reason": "frontage 72.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012202285",
+   "reason": "frontage 69.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012202286",
+   "reason": "frontage 72.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012204402",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012163332"
+  },
+  {
+   "pandId": "0363100012204470",
+   "reason": "frontage 66.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012207468",
+   "reason": "frontage 54.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012207767",
+   "reason": "frontage 83.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012208656",
+   "reason": "frontage 85.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012211889",
+   "reason": "frontage 87.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012216280",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012152969"
+  },
+  {
+   "pandId": "0363100012218221",
+   "reason": "frontage 120.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012218616",
+   "reason": "frontage 66.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012220912",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012154300"
+  },
+  {
+   "pandId": "0363100012221530",
+   "reason": "frontage 91.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012221804",
+   "reason": "frontage 173.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012222111",
+   "reason": "frontage 172.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012227408",
+   "reason": "frontage 117.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012228803",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012061546"
+  },
+  {
+   "pandId": "0363100012228838",
+   "reason": "frontage 120.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012230253",
+   "reason": "frontage 84.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012232971",
+   "reason": "frontage 61.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233414",
+   "reason": "frontage 49.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012233579",
+   "reason": "frontage 185.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012234746",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012163386"
+  },
+  {
+   "pandId": "0363100012235919",
+   "reason": "frontage 130.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236090",
+   "reason": "frontage 129.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236174",
+   "reason": "frontage 197.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236362",
+   "reason": "frontage 200.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236478",
+   "reason": "frontage 183.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236480",
+   "reason": "frontage 129.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236597",
+   "reason": "frontage 157.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236625",
+   "reason": "frontage 138.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236684",
+   "reason": "frontage 107.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236838",
+   "reason": "frontage 33.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236851",
+   "reason": "frontage 132.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237135",
+   "reason": "frontage 85.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237255",
+   "reason": "frontage 106.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237334",
+   "reason": "frontage 53.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237378",
+   "reason": "frontage 53.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012238252",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012144515"
+  },
+  {
+   "pandId": "0363100012238253",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012144515"
+  },
+  {
+   "pandId": "0363100012238254",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012238252"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "frontage 33.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012095094"
+  },
+  {
+   "pandId": "0363100012243678",
+   "reason": "frontage 39.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012243679",
+   "reason": "frontage 42.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012243680",
+   "reason": "frontage 52.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012243681",
+   "reason": "frontage 55.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012235932",
+   "reason": "frontage 226.7 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012235935",
+   "reason": "frontage 98.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236135",
+   "reason": "frontage 119.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236251",
+   "reason": "frontage 169.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236254",
+   "reason": "frontage 185.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236290",
+   "reason": "frontage 48.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236304",
+   "reason": "frontage 117.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236392",
+   "reason": "frontage 229.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236395",
+   "reason": "sightline to Rustenburgerstraat crosses 0363100012155420"
+  },
+  {
+   "pandId": "0363100012236643",
+   "reason": "frontage 177.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236780",
+   "reason": "frontage 30.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236931",
+   "reason": "frontage 90.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236974",
+   "reason": "frontage 48.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012236986",
+   "reason": "frontage 61.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237003",
+   "reason": "frontage 97.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237009",
+   "reason": "frontage 48.4 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237113",
+   "reason": "frontage 33.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237125",
+   "reason": "frontage 129.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237173",
+   "reason": "frontage 48.8 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237208",
+   "reason": "frontage 76.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012237290",
+   "reason": "frontage 119.0 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012238680",
+   "reason": "frontage 60.6 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246190",
+   "reason": "frontage 44.9 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246229",
+   "reason": "frontage 101.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246234",
+   "reason": "frontage 66.3 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012570405",
+   "reason": "frontage 140.1 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100100092325",
+   "reason": "frontage 188.2 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012253959",
+   "reason": "frontage 122.5 m from Rustenburgerstraat"
+  },
+  {
+   "pandId": "0363100012063235",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012061546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099708",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118900",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130193",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149900",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152386",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154300",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156944",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158127",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159489",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162241",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163332",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163386",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163798",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167413",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239269",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252878",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012061415",
+   "alongM": -100.02,
+   "widthM": 20.01,
+   "eavesM": 8.72,
+   "roofMaxM": 11.43,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161360",
+   "alongM": -87.06,
+   "widthM": 5.95,
+   "eavesM": 7.69,
+   "roofMaxM": 10.71,
+   "storeys3dbag": 3,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012149755",
+   "alongM": -80.1,
+   "widthM": 7.98,
+   "eavesM": 8.7,
+   "roofMaxM": 8.74,
+   "storeys3dbag": 3,
+   "builtYear": 1986,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156196",
+   "alongM": -73.65,
+   "widthM": 4.92,
+   "eavesM": 12.28,
+   "roofMaxM": 14.55,
+   "storeys3dbag": 4,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159609",
+   "alongM": -68.74,
+   "widthM": 4.92,
+   "eavesM": 6.72,
+   "roofMaxM": 9.26,
+   "storeys3dbag": 3,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160296",
+   "alongM": -63.82,
+   "widthM": 4.91,
+   "eavesM": 11.72,
+   "roofMaxM": 14.37,
+   "storeys3dbag": 4,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012073493",
+   "alongM": -53.98,
+   "widthM": 14.74,
+   "eavesM": 8.63,
+   "roofMaxM": 11.38,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161107",
+   "alongM": -44.04,
+   "widthM": 5.13,
+   "eavesM": 10.99,
+   "roofMaxM": 13.31,
+   "storeys3dbag": 4,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167411",
+   "alongM": -38.92,
+   "widthM": 5.12,
+   "eavesM": 11.01,
+   "roofMaxM": 13.34,
+   "storeys3dbag": 4,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157725",
+   "alongM": -33.79,
+   "widthM": 5.13,
+   "eavesM": 11.04,
+   "roofMaxM": 13.28,
+   "storeys3dbag": 4,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158687",
+   "alongM": -28.67,
+   "widthM": 5.13,
+   "eavesM": 11.04,
+   "roofMaxM": 13.29,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166118",
+   "alongM": -20.87,
+   "widthM": 10.45,
+   "eavesM": 13.82,
+   "roofMaxM": 18.44,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012153743",
+   "alongM": -10.43,
+   "widthM": 10.43,
+   "eavesM": 11.16,
+   "roofMaxM": 13.12,
+   "storeys3dbag": 4,
+   "builtYear": 1908,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012161821",
+   "alongM": 0,
+   "widthM": 10.43,
+   "eavesM": 11.11,
+   "roofMaxM": 13.15,
+   "storeys3dbag": 4,
+   "builtYear": 1908,
+   "uncertainty": []
+  }
+ ]
+}

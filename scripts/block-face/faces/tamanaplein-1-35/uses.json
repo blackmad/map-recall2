@@ -1,0 +1,153 @@
+{
+ "street": "Dora Tamanaplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012149900",
+   "addresses": [
+    "Dora Tamanaplein 1",
+    "Dora Tamanaplein 3",
+    "Dora Tamanaplein 5",
+    "Dora Tamanaplein 7",
+    "Dora Tamanaplein 9",
+    "Dora Tamanaplein 11",
+    "Dora Tamanaplein 13",
+    "Dora Tamanaplein 15",
+    "Dora Tamanaplein 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dora Tamanaplein 5",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000929492"
+    },
+    {
+     "address": "Dora Tamanaplein 7",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000929493"
+    },
+    {
+     "address": "Dora Tamanaplein 9",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000929494"
+    },
+    {
+     "address": "Dora Tamanaplein 11",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929495"
+    },
+    {
+     "address": "Dora Tamanaplein 13",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929496"
+    },
+    {
+     "address": "Dora Tamanaplein 15",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929497"
+    },
+    {
+     "address": "Dora Tamanaplein 17",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000929498"
+    },
+    {
+     "address": "Dora Tamanaplein 1",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000929490"
+    },
+    {
+     "address": "Dora Tamanaplein 3",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000929491"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091445",
+   "addresses": [
+    "Dora Tamanaplein 19",
+    "Dora Tamanaplein 21",
+    "Dora Tamanaplein 23",
+    "Dora Tamanaplein 25",
+    "Dora Tamanaplein 27",
+    "Dora Tamanaplein 29",
+    "Dora Tamanaplein 31",
+    "Dora Tamanaplein 33",
+    "Dora Tamanaplein 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dora Tamanaplein 19",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929499"
+    },
+    {
+     "address": "Dora Tamanaplein 21",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929500"
+    },
+    {
+     "address": "Dora Tamanaplein 23",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929501"
+    },
+    {
+     "address": "Dora Tamanaplein 25",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000929502"
+    },
+    {
+     "address": "Dora Tamanaplein 27",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929503"
+    },
+    {
+     "address": "Dora Tamanaplein 29",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929504"
+    },
+    {
+     "address": "Dora Tamanaplein 31",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929505"
+    },
+    {
+     "address": "Dora Tamanaplein 33",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000929506"
+    },
+    {
+     "address": "Dora Tamanaplein 35",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000929507"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

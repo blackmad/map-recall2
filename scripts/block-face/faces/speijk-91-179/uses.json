@@ -1,0 +1,443 @@
+{
+ "street": "Van Speijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112293",
+   "addresses": [
+    "Van Speijkstraat 91B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 91B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000846456"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082038",
+   "addresses": [
+    "Van Speijkstraat 93A",
+    "Van Speijkstraat 93B",
+    "Van Speijkstraat 93C",
+    "Van Speijkstraat 93D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000846461"
+    },
+    {
+     "address": "Van Speijkstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000846462"
+    },
+    {
+     "address": "Van Speijkstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000846463"
+    },
+    {
+     "address": "Van Speijkstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000846464"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086332",
+   "addresses": [
+    "Van Speijkstraat 95A",
+    "Van Speijkstraat 95B",
+    "Van Speijkstraat 95C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846469"
+    },
+    {
+     "address": "Van Speijkstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846470"
+    },
+    {
+     "address": "Van Speijkstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846471"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137798",
+   "addresses": [
+    "Van Speijkstraat 97A",
+    "Van Speijkstraat 97B",
+    "Van Speijkstraat 97C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000846476"
+    },
+    {
+     "address": "Van Speijkstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846478"
+    },
+    {
+     "address": "Van Speijkstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000846479"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066228",
+   "addresses": [
+    "Van Speijkstraat 99A",
+    "Van Speijkstraat 99B",
+    "Van Speijkstraat 99C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 99A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846487"
+    },
+    {
+     "address": "Van Speijkstraat 99B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846488"
+    },
+    {
+     "address": "Van Speijkstraat 99C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846489"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121136",
+   "addresses": [
+    "Van Speijkstraat 101A",
+    "Van Speijkstraat 101B",
+    "Van Speijkstraat 101C",
+    "Van Speijkstraat 101D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846494"
+    },
+    {
+     "address": "Van Speijkstraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000846495"
+    },
+    {
+     "address": "Van Speijkstraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846496"
+    },
+    {
+     "address": "Van Speijkstraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846497"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064647",
+   "addresses": [
+    "Van Speijkstraat 103A",
+    "Van Speijkstraat 103B",
+    "Van Speijkstraat 103C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 103A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000846502"
+    },
+    {
+     "address": "Van Speijkstraat 103B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000846503"
+    },
+    {
+     "address": "Van Speijkstraat 103C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846504"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069026",
+   "addresses": [
+    "Van Speijkstraat 105A",
+    "Van Speijkstraat 105B",
+    "Van Speijkstraat 105C",
+    "Van Speijkstraat 105D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 105A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846509"
+    },
+    {
+     "address": "Van Speijkstraat 105B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000846510"
+    },
+    {
+     "address": "Van Speijkstraat 105C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846511"
+    },
+    {
+     "address": "Van Speijkstraat 105D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846512"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111522",
+   "addresses": [
+    "Van Speijkstraat 107A",
+    "Van Speijkstraat 107B",
+    "Van Speijkstraat 107C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000846519"
+    },
+    {
+     "address": "Van Speijkstraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846520"
+    },
+    {
+     "address": "Van Speijkstraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846521"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084050",
+   "addresses": [
+    "Van Speijkstraat 109A",
+    "Van Speijkstraat 109B",
+    "Van Speijkstraat 109C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 109A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000846527"
+    },
+    {
+     "address": "Van Speijkstraat 109B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846528"
+    },
+    {
+     "address": "Van Speijkstraat 109C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846529"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128948",
+   "addresses": [
+    "Van Speijkstraat 111A",
+    "Van Speijkstraat 111B",
+    "Van Speijkstraat 111C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 111A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000846534"
+    },
+    {
+     "address": "Van Speijkstraat 111B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846535"
+    },
+    {
+     "address": "Van Speijkstraat 111C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000846536"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094685",
+   "addresses": [
+    "Van Speijkstraat 113A",
+    "Van Speijkstraat 113B",
+    "Van Speijkstraat 113C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 113A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000846540"
+    },
+    {
+     "address": "Van Speijkstraat 113B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846541"
+    },
+    {
+     "address": "Van Speijkstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000846542"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088988",
+   "addresses": [
+    "Van Speijkstraat 115A",
+    "Van Speijkstraat 115B",
+    "Van Speijkstraat 115C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 115A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846550"
+    },
+    {
+     "address": "Van Speijkstraat 115B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846551"
+    },
+    {
+     "address": "Van Speijkstraat 115C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000846552"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105523",
+   "addresses": [
+    "Van Speijkstraat 117A",
+    "Van Speijkstraat 117B",
+    "Van Speijkstraat 117C",
+    "Van Speijkstraat 117D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 117A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000846557"
+    },
+    {
+     "address": "Van Speijkstraat 117B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000846558"
+    },
+    {
+     "address": "Van Speijkstraat 117C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846559"
+    },
+    {
+     "address": "Van Speijkstraat 117D",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000846560"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

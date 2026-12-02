@@ -1,0 +1,91 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012105105",
+   "addresses": [
+    "Witte de Withstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 104-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000874757"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102216",
+   "addresses": [
+    "Witte de Withstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 102-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 398,
+     "bagId": "0363010000586165"
+    },
+    {
+     "address": "Van Kinsbergenstraat 52-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000841498"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 30812410,
+     "lngLat": [
+      4.859174,
+      52.3687954
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "check_date": "2021-01-04"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 2814119489,
+     "lngLat": [
+      4.8593,
+      52.3687859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "102",
+      "addr:postcode": "1057ZG",
+      "addr:street": "Witte de Withstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza;pasta",
+      "email": "dewith@buurman.pizza",
+      "indoor_seating": "yes",
+      "name": "Buurman & Buurman Eetwinkel De With",
+      "opening_hours": "Mo 00:00-01:00,16:00-23:00; Tu-Th 16:00-23:00; Fr 16:00-24:00; Sa,Su 00:00-01:00,15:00-24:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 262 3883",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://buurman-amsterdam.pizza/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

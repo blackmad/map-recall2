@@ -1,0 +1,619 @@
+{
+ "street": "Servaes Noutsstraat",
+ "seed": "0363100012162478",
+ "members": [
+  "0363100012162060",
+  "0363100012157339",
+  "0363100012158171",
+  "0363100012155380",
+  "0363100012158559",
+  "0363100012162478"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012162478 (face continues: 233579)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012081662",
+   "reason": "frontage 53.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012152374",
+   "reason": "frontage 74.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012153248",
+   "reason": "frontage 48.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012153682",
+   "reason": "frontage 42.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012153683",
+   "reason": "frontage 37.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157058",
+   "reason": "frontage 55.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012147485",
+   "reason": "frontage 75.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012064030",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012072078",
+   "reason": "frontage 48.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012134889",
+   "reason": "frontage 69.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012068059",
+   "reason": "frontage 53.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012073719",
+   "reason": "frontage 91.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012089717",
+   "reason": "frontage 30.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012097413",
+   "reason": "frontage 65.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012101738",
+   "reason": "frontage 60.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012106900",
+   "reason": "frontage 67.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012107795",
+   "reason": "frontage 66.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012107967",
+   "reason": "frontage 61.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012111196",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012111469",
+   "reason": "frontage 34.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012120127",
+   "reason": "frontage 53.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012127869",
+   "reason": "frontage 63.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012128636",
+   "reason": "frontage 78.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012129250",
+   "reason": "frontage 60.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012139435",
+   "reason": "frontage 95.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012143214",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012149127",
+   "reason": "frontage 35.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012150186",
+   "reason": "frontage 108.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012152414",
+   "reason": "frontage 92.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012152971",
+   "reason": "frontage 65.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012153388",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012157006"
+  },
+  {
+   "pandId": "0363100012155372",
+   "reason": "frontage 116.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012155623",
+   "reason": "frontage 31.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012155861",
+   "reason": "frontage 80.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012155955",
+   "reason": "frontage 121.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012156306",
+   "reason": "frontage 85.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012156922",
+   "reason": "frontage 84.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157006",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157087",
+   "reason": "frontage 37.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157116",
+   "reason": "frontage 43.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157127",
+   "reason": "frontage 74.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157267",
+   "reason": "frontage 111.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157457",
+   "reason": "frontage 46.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012157815",
+   "reason": "frontage 75.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158195",
+   "reason": "frontage 73.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159166",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159306",
+   "reason": "frontage 64.8 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159320",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012160373",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012161327",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162975",
+   "reason": "frontage 70.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012163381",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012164295",
+   "reason": "frontage 52.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012164465",
+   "reason": "frontage 81.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012164503",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158401",
+   "reason": "frontage 91.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158541",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158727",
+   "reason": "frontage 61.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158734",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158762",
+   "reason": "frontage 79.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158769",
+   "reason": "frontage 120.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012158945",
+   "reason": "frontage 119.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159149",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012233579"
+  },
+  {
+   "pandId": "0363100012159167",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012159149"
+  },
+  {
+   "pandId": "0363100012159264",
+   "reason": "frontage 62.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159723",
+   "reason": "frontage 120.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012159851",
+   "reason": "frontage 97.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012160208",
+   "reason": "frontage 36.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012160515",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012160765",
+   "reason": "frontage 37.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012161023",
+   "reason": "frontage 32.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012161192",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012161577",
+   "reason": "frontage 48.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012161676",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012157339"
+  },
+  {
+   "pandId": "0363100012161853",
+   "reason": "frontage 96.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162159",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012162060"
+  },
+  {
+   "pandId": "0363100012162345",
+   "reason": "frontage 68.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162439",
+   "reason": "frontage 33.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162704",
+   "reason": "frontage 119.8 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162825",
+   "reason": "frontage 91.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162856",
+   "reason": "frontage 56.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162899",
+   "reason": "frontage 97.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162959",
+   "reason": "frontage 87.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012162986",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012159149"
+  },
+  {
+   "pandId": "0363100012163002",
+   "reason": "frontage 107.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012163054",
+   "reason": "frontage 68.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012163210",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012163326",
+   "reason": "frontage 70.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012164078",
+   "reason": "frontage 78.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166095",
+   "reason": "frontage 67.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166117",
+   "reason": "frontage 79.8 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166301",
+   "reason": "frontage 62.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166745",
+   "reason": "frontage 73.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012167221",
+   "reason": "frontage 57.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012167396",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012196480",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012196749",
+   "reason": "frontage 45.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012206662",
+   "reason": "frontage 48.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012208535",
+   "reason": "frontage 38.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012214297",
+   "reason": "frontage 47.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012224865",
+   "reason": "frontage 48.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012235973",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012236845",
+   "reason": "frontage 31.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012164657",
+   "reason": "sightline to Servaes Noutsstraat crosses 0363100012159149"
+  },
+  {
+   "pandId": "0363100012164909",
+   "reason": "frontage 87.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012165217",
+   "reason": "frontage 58.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012165592",
+   "reason": "frontage 101.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166150",
+   "reason": "frontage 58.8 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166400",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166687",
+   "reason": "frontage 53.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012166828",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012186129",
+   "reason": "frontage 62.7 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012189679",
+   "reason": "frontage 60.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012202113",
+   "reason": "frontage 87.5 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012215539",
+   "reason": "frontage 87.6 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012218221",
+   "reason": "frontage 104.1 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012221804",
+   "reason": "frontage 85.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012222111",
+   "reason": "frontage 90.8 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012228838",
+   "reason": "frontage 99.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012236135",
+   "reason": "frontage 113.0 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012236251",
+   "reason": "frontage 102.3 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012236254",
+   "reason": "frontage 63.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012236392",
+   "reason": "frontage 89.9 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012237125",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012237208",
+   "reason": "frontage 59.2 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012237290",
+   "reason": "frontage 68.4 m from Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012253959",
+   "reason": "no frontage on Servaes Noutsstraat: No footprint edge faces Servaes Noutsstraat"
+  },
+  {
+   "pandId": "0363100012152357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160241",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164778",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012162060",
+   "alongM": -23.92,
+   "widthM": 3.63,
+   "eavesM": 15.21,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157339",
+   "alongM": -19.65,
+   "widthM": 4.91,
+   "eavesM": 15.76,
+   "roofMaxM": 16.25,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158171",
+   "alongM": -14.74,
+   "widthM": 4.91,
+   "eavesM": 16.88,
+   "roofMaxM": 16.9,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155380",
+   "alongM": -9.82,
+   "widthM": 4.91,
+   "eavesM": 15.14,
+   "roofMaxM": 17.07,
+   "storeys3dbag": 5,
+   "builtYear": 1897,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158559",
+   "alongM": -4.91,
+   "widthM": 4.91,
+   "eavesM": 18.66,
+   "roofMaxM": 18.69,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162478",
+   "alongM": 0,
+   "widthM": 4.91,
+   "eavesM": 17.4,
+   "roofMaxM": 22.82,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  }
+ ]
+}

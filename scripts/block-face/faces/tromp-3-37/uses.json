@@ -1,0 +1,191 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156053",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000731157"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160690",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000731149"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161414",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000731141"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162432",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000731133"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164681",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000731125"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153438",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000731118"
+    },
+    {
+     "address": "Maarten Harpertszoon Trompstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012611673"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160439",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000731110"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162226",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000731102"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159453",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000731094"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164732",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000731086"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156325",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000731078"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

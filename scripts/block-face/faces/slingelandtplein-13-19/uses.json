@@ -1,0 +1,111 @@
+{
+ "street": "Van Slingelandtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076600",
+   "addresses": [
+    "Van Slingelandtplein 13",
+    "Van Slingelandtplein 13A",
+    "Van Slingelandtplein 13B",
+    "Van Slingelandtplein 13C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 13",
+     "use": "industriefunctie",
+     "areaM2": 223,
+     "bagId": "0363010001000675"
+    },
+    {
+     "address": "Van Slingelandtplein 13A",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 278,
+     "bagId": "0363010012171829"
+    },
+    {
+     "address": "Van Slingelandtplein 13B",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 219,
+     "bagId": "0363010012171830"
+    },
+    {
+     "address": "Van Slingelandtplein 13C",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012171831"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148823",
+   "addresses": [
+    "Van Slingelandtplein 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 15",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 724,
+     "bagId": "0363010001000676"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128671",
+   "addresses": [
+    "Van Slingelandtplein 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 17",
+     "use": "industriefunctie",
+     "areaM2": 490,
+     "bagId": "0363010001000677"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117105",
+   "addresses": [
+    "Van Slingelandtplein 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 19",
+     "use": "industriefunctie",
+     "areaM2": 960,
+     "bagId": "0363010001000678"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13973209032,
+     "lngLat": [
+      4.8643463,
+      52.3842877
+     ],
+     "tags": {
+      "name": "Ore Energy",
+      "office": "company",
+      "website": "https://www.oreenergy.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

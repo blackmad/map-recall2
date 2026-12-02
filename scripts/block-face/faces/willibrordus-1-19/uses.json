@@ -1,0 +1,260 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160136",
+   "addresses": [
+    "Sint Willibrordusstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000817881"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160934",
+   "addresses": [
+    "Sint Willibrordusstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000817885"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164461",
+   "addresses": [
+    "Sint Willibrordusstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000817888"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163362",
+   "addresses": [
+    "Sint Willibrordusstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000817891"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166724",
+   "addresses": [
+    "Sint Willibrordusstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000817895"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165843",
+   "addresses": [
+    "Sint Willibrordusstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000817902"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164136",
+   "addresses": [
+    "Sint Willibrordusstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000817908"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155919",
+   "addresses": [
+    "Sint Willibrordusstraat 15",
+    "Sint Willibrordusstraat 15A",
+    "Sint Willibrordusstraat 15B",
+    "Sint Willibrordusstraat 15C",
+    "Sint Willibrordusstraat 15D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010001024228"
+    },
+    {
+     "address": "Sint Willibrordusstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012154748"
+    },
+    {
+     "address": "Sint Willibrordusstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012154749"
+    },
+    {
+     "address": "Sint Willibrordusstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012154750"
+    },
+    {
+     "address": "Sint Willibrordusstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012154751"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072078",
+   "addresses": [
+    "Sint Willibrordusstraat 17",
+    "Sint Willibrordusstraat 17B",
+    "Sint Willibrordusstraat 17A",
+    "Sint Willibrordusstraat 17C",
+    "Sint Willibrordusstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1192,
+     "bagId": "0363010000817870"
+    },
+    {
+     "address": "Sint Willibrordusstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000817913"
+    },
+    {
+     "address": "Sint Willibrordusstraat 17B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001963572"
+    },
+    {
+     "address": "Sint Willibrordusstraat 17A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001963634"
+    },
+    {
+     "address": "Sint Willibrordusstraat 17C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001963760"
+    },
+    {
+     "address": "Sint Willibrordusstraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1421,
+     "bagId": "0363010012075962"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "way",
+     "id": 277257776,
+     "lngLat": [
+      4.9043433,
+      52.3548897
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Arrahman",
+      "ref:bag": "0363100012072078",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1915",
+      "website": "https://arrahman.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 277257776,
+     "lngLat": [
+      4.9043433,
+      52.3548897
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Arrahman",
+      "ref:bag": "0363100012072078",
+      "religion": "muslim",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1915",
+      "website": "https://arrahman.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

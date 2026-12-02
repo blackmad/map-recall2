@@ -1,0 +1,288 @@
+{
+ "street": "Willem de Zwijgerlaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012121165",
+   "addresses": [
+    "Willem de Zwijgerlaan 47",
+    "Willem de Zwijgerlaan 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000731189"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 47-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000871026"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 49-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000871034"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812160353,
+     "lngLat": [
+      4.863145,
+      52.3719296
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1056JE",
+      "addr:street": "Willem de Zwijgerlaan",
+      "name": "Bicicare",
+      "opening_hours": "Tu-Fr 09:00-18:00",
+      "phone": "+31 6 45249072",
+      "service:bicycle:rental": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.bicicare.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012079050",
+   "addresses": [
+    "Willem de Zwijgerlaan 51",
+    "Willem de Zwijgerlaan 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 51-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000871042"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 53-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005491"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 53-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 306,
+     "bagId": "0363010012064962"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 53-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012105877"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812161237,
+     "lngLat": [
+      4.8631438,
+      52.3720285
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-H",
+      "addr:postcode": "1056JE",
+      "addr:street": "Willem de Zwijgerlaan",
+      "brand": "Fysiotherapie de Baarsjes",
+      "healthcare": "physiotherapist",
+      "name": "Fysiotherapie de Baarsjes",
+      "office": "therapist",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.fysiotherapiedebaarsjes.nl/locaties/willem-de-zwijgerlaan/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012123745",
+   "addresses": [
+    "Willem de Zwijgerlaan 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 55-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000871057"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130280",
+   "addresses": [
+    "Willem de Zwijgerlaan 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 57-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000871065"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120567",
+   "addresses": [
+    "Willem de Zwijgerlaan 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 59-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000871073"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062770",
+   "addresses": [
+    "Willem de Zwijgerlaan 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 61-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000871081"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101178",
+   "addresses": [
+    "Willem de Zwijgerlaan 63",
+    "Willem de Zwijgerlaan 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 63-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000871089"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000871097"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095663",
+   "addresses": [
+    "Willem de Zwijgerlaan 67",
+    "Willem de Zwijgerlaan 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 69-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000871110"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 67-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001007612"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114304",
+   "addresses": [
+    "Willem de Zwijgerlaan 71",
+    "Willem de Zwijgerlaan 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 71-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000871114"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 73-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000871122"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 71-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012102759"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106299",
+   "addresses": [
+    "Willem de Zwijgerlaan 75",
+    "Willem de Zwijgerlaan 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willem de Zwijgerlaan 75-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000994345"
+    },
+    {
+     "address": "Willem de Zwijgerlaan 77-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001988135"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

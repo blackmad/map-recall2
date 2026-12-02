@@ -1,0 +1,141 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083456",
+   "addresses": [
+    "Admiraal De Ruijterweg 3",
+    "Admiraal De Ruijterweg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 3",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000558982"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151960",
+   "addresses": [
+    "Admiraal De Ruijterweg 7",
+    "Admiraal De Ruijterweg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 9",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000558989"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5804924777,
+     "lngLat": [
+      4.864246,
+      52.3702146
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "Art Gallery Salon West",
+      "website": "https://www.salon-west.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012107963",
+   "addresses": [
+    "Admiraal De Ruijterweg 11",
+    "Admiraal De Ruijterweg 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 11",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000558990"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8988153461,
+     "lngLat": [
+      4.8641735,
+      52.3702509
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1057JT",
+      "addr:street": "Admiraal De Ruijterweg",
+      "description": "Vintage & second hand clothing and accessories",
+      "email": "info@KarmaKarma.nl",
+      "name": "Karma Karma",
+      "phone": "+31 20 683 1694",
+      "second_hand": "only",
+      "shop": "second_hand",
+      "website": "http://www.karmakarma.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110524",
+   "addresses": [
+    "Admiraal De Ruijterweg 15",
+    "Admiraal De Ruijterweg 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 17",
+     "use": "kantoorfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000558997"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9044227388,
+     "lngLat": [
+      4.8640098,
+      52.3702956
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1057JT",
+      "addr:street": "Admiraal De Ruijterweg",
+      "name": "Drogisterij Armino",
+      "shop": "chemist",
+      "website": "https://drogisterijarmino.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

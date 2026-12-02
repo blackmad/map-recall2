@@ -1,0 +1,146 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074818",
+   "addresses": [
+    "Admiraal De Ruijterweg 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 54-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000559099"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812161256,
+     "lngLat": [
+      4.8624533,
+      52.3711584
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54-H",
+      "addr:postcode": "1056GL",
+      "addr:street": "Admiraal De Ruijterweg",
+      "email": "info@healthcorner.nl",
+      "name": "Health Corner",
+      "phone": "+31 20 770 8177",
+      "shop": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "http://healthcorner.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152913",
+   "addresses": [
+    "Admiraal De Ruijterweg 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 52-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000559092"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081728",
+   "addresses": [
+    "Admiraal De Ruijterweg 48",
+    "Admiraal De Ruijterweg 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000559076"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 50-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000559084"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001664827,
+     "lngLat": [
+      4.8627071,
+      52.3711021
+     ],
+     "tags": {
+      "name": "Davoud Perzische Tapijten",
+      "opening_hours": "Tu-Sa 10:30-18:30",
+      "shop": "carpet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012103717",
+   "addresses": [
+    "Admiraal De Ruijterweg 44",
+    "Admiraal De Ruijterweg 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000559061"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000559068"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001919207,
+     "lngLat": [
+      4.8629398,
+      52.3710614
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "pizza;pasta;falafel;burger",
+      "name": "Steakhouse Gely"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

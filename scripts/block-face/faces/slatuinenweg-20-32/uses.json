@@ -1,0 +1,121 @@
+{
+ "street": "Slatuinenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160829",
+   "addresses": [
+    "Slatuinenweg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 32",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000810872"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157685",
+   "addresses": [
+    "Slatuinenweg 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 30",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000810870"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160103",
+   "addresses": [
+    "Slatuinenweg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 28",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000810868"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162840",
+   "addresses": [
+    "Slatuinenweg 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 26",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000810866"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157880",
+   "addresses": [
+    "Slatuinenweg 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 24",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000810864"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167350",
+   "addresses": [
+    "Slatuinenweg 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 22",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000810862"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159382",
+   "addresses": [
+    "Slatuinenweg 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 20",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000810860"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

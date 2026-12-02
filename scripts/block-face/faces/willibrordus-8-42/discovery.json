@@ -1,0 +1,2356 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "seed": "0363100012162159",
+ "members": [
+  "0363100012150186",
+  "0363100012139435",
+  "0363100012158401",
+  "0363100012164909",
+  "0363100012158762",
+  "0363100012157815",
+  "0363100012163326",
+  "0363100012152971",
+  "0363100012158727",
+  "0363100012120127",
+  "0363100012161023",
+  "0363100012161676",
+  "0363100012162159"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012150186 (face continues: 158769)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012162159 (face continues: 162060)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012072757",
+   "reason": "frontage 232.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012081662",
+   "reason": "frontage 83.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012095860",
+   "reason": "frontage 157.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012066801",
+   "reason": "frontage 89.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012063235",
+   "reason": "frontage 155.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012064030",
+   "reason": "frontage 33.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012064948",
+   "reason": "frontage 57.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012070515",
+   "reason": "frontage 132.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012071600",
+   "reason": "frontage 108.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012073899",
+   "reason": "frontage 57.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012074480",
+   "reason": "frontage 88.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012082483",
+   "reason": "frontage 88.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012090759",
+   "reason": "frontage 86.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012091074",
+   "reason": "frontage 83.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012091445",
+   "reason": "frontage 173.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012091803",
+   "reason": "frontage 86.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012095094",
+   "reason": "frontage 155.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012096177",
+   "reason": "frontage 107.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012096771",
+   "reason": "frontage 132.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012061415",
+   "reason": "frontage 131.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012062438",
+   "reason": "frontage 164.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012062723",
+   "reason": "frontage 30.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012064835",
+   "reason": "frontage 110.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012066832",
+   "reason": "frontage 81.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012067528",
+   "reason": "frontage 80.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012067755",
+   "reason": "frontage 111.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012067798",
+   "reason": "frontage 109.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012068000",
+   "reason": "frontage 102.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012073493",
+   "reason": "frontage 133.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012073719",
+   "reason": "frontage 34.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012074499",
+   "reason": "frontage 50.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012076133",
+   "reason": "frontage 110.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012077688",
+   "reason": "frontage 79.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012080657",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012236933"
+  },
+  {
+   "pandId": "0363100012081470",
+   "reason": "frontage 90.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012082996",
+   "reason": "frontage 71.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012085399",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159754"
+  },
+  {
+   "pandId": "0363100012088211",
+   "reason": "frontage 75.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012089092",
+   "reason": "frontage 87.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012089717",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012237125"
+  },
+  {
+   "pandId": "0363100012090363",
+   "reason": "frontage 49.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012092426",
+   "reason": "frontage 58.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012094739",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012162434"
+  },
+  {
+   "pandId": "0363100012095877",
+   "reason": "frontage 51.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012095938",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159556"
+  },
+  {
+   "pandId": "0363100012127978",
+   "reason": "frontage 186.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012097210",
+   "reason": "frontage 88.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012100258",
+   "reason": "frontage 105.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012102247",
+   "reason": "frontage 32.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012102413",
+   "reason": "frontage 134.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012102575",
+   "reason": "frontage 172.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012107188",
+   "reason": "frontage 58.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012108232",
+   "reason": "frontage 105.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012111887",
+   "reason": "frontage 86.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012117052",
+   "reason": "frontage 105.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012117429",
+   "reason": "frontage 87.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012118900",
+   "reason": "frontage 153.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012121211",
+   "reason": "frontage 62.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012124134",
+   "reason": "frontage 57.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012124270",
+   "reason": "frontage 32.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012124796",
+   "reason": "frontage 106.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012127158",
+   "reason": "frontage 134.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012130193",
+   "reason": "frontage 155.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012097413",
+   "reason": "frontage 58.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012097597",
+   "reason": "frontage 111.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012099708",
+   "reason": "frontage 153.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012100383",
+   "reason": "frontage 51.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012101738",
+   "reason": "frontage 58.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012103310",
+   "reason": "frontage 51.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012106900",
+   "reason": "frontage 58.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012107795",
+   "reason": "frontage 34.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012107967",
+   "reason": "frontage 58.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012109552",
+   "reason": "frontage 119.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012110422",
+   "reason": "frontage 79.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012110735",
+   "reason": "frontage 86.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012111196",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155623"
+  },
+  {
+   "pandId": "0363100012111469",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012157006"
+  },
+  {
+   "pandId": "0363100012111871",
+   "reason": "frontage 58.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012113594",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012240937"
+  },
+  {
+   "pandId": "0363100012116609",
+   "reason": "frontage 58.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012116942",
+   "reason": "frontage 78.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012119695",
+   "reason": "frontage 102.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012125306",
+   "reason": "frontage 80.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012126969",
+   "reason": "frontage 86.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012127122",
+   "reason": "frontage 70.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012127869",
+   "reason": "frontage 58.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012128118",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012140016"
+  },
+  {
+   "pandId": "0363100012128636",
+   "reason": "frontage 34.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012129217",
+   "reason": "frontage 58.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012129250",
+   "reason": "frontage 58.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012129453",
+   "reason": "frontage 52.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152300",
+   "reason": "frontage 202.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152301",
+   "reason": "frontage 183.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152306",
+   "reason": "frontage 128.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152311",
+   "reason": "frontage 129.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152357",
+   "reason": "frontage 85.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152374",
+   "reason": "frontage 86.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152494",
+   "reason": "frontage 160.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012130532",
+   "reason": "frontage 135.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012131738",
+   "reason": "frontage 72.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012133482",
+   "reason": "frontage 132.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012134787",
+   "reason": "frontage 57.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012134889",
+   "reason": "frontage 58.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012135562",
+   "reason": "frontage 87.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012136191",
+   "reason": "frontage 85.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012136622",
+   "reason": "frontage 57.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012139340",
+   "reason": "frontage 125.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012141011",
+   "reason": "frontage 132.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012145540",
+   "reason": "frontage 85.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012145728",
+   "reason": "frontage 132.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012146784",
+   "reason": "frontage 58.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012146898",
+   "reason": "frontage 88.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012148235",
+   "reason": "frontage 86.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012149900",
+   "reason": "frontage 156.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012150194",
+   "reason": "frontage 58.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152296",
+   "reason": "frontage 31.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152508",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012160934"
+  },
+  {
+   "pandId": "0363100012130896",
+   "reason": "frontage 50.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012131359",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012145884"
+  },
+  {
+   "pandId": "0363100012134535",
+   "reason": "frontage 50.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012134906",
+   "reason": "frontage 89.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012135568",
+   "reason": "frontage 77.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012136012",
+   "reason": "frontage 58.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012137703",
+   "reason": "frontage 80.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012143582",
+   "reason": "frontage 129.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012143669",
+   "reason": "frontage 81.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012145496",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012093583"
+  },
+  {
+   "pandId": "0363100012147139",
+   "reason": "frontage 52.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012147165",
+   "reason": "frontage 110.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012149127",
+   "reason": "frontage 35.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012149755",
+   "reason": "frontage 132.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152313",
+   "reason": "frontage 58.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153248",
+   "reason": "frontage 110.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153368",
+   "reason": "frontage 129.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153495",
+   "reason": "frontage 129.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153500",
+   "reason": "frontage 203.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153532",
+   "reason": "frontage 205.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153682",
+   "reason": "frontage 104.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153683",
+   "reason": "frontage 98.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154160",
+   "reason": "frontage 158.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154175",
+   "reason": "frontage 127.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154388",
+   "reason": "frontage 166.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155571",
+   "reason": "frontage 127.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155579",
+   "reason": "frontage 157.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155590",
+   "reason": "frontage 187.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155833",
+   "reason": "frontage 123.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155887",
+   "reason": "frontage 128.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156067",
+   "reason": "frontage 165.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156125",
+   "reason": "frontage 212.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156231",
+   "reason": "frontage 159.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156300",
+   "reason": "frontage 232.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156323",
+   "reason": "frontage 131.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153340",
+   "reason": "frontage 177.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153393",
+   "reason": "frontage 109.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154280",
+   "reason": "frontage 154.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152704",
+   "reason": "frontage 41.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152802",
+   "reason": "frontage 58.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152953",
+   "reason": "frontage 151.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012152969",
+   "reason": "frontage 152.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153036",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161510"
+  },
+  {
+   "pandId": "0363100012153137",
+   "reason": "frontage 110.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153343",
+   "reason": "frontage 121.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153372",
+   "reason": "frontage 100.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153615",
+   "reason": "frontage 55.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012153743",
+   "reason": "frontage 133.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154162",
+   "reason": "frontage 110.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012154300",
+   "reason": "frontage 152.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155372",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012157267"
+  },
+  {
+   "pandId": "0363100012155380",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012157339"
+  },
+  {
+   "pandId": "0363100012155420",
+   "reason": "frontage 115.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155460",
+   "reason": "frontage 102.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155861",
+   "reason": "frontage 32.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012155955",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012158769"
+  },
+  {
+   "pandId": "0363100012156196",
+   "reason": "frontage 132.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156225",
+   "reason": "frontage 136.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156233",
+   "reason": "frontage 64.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156306",
+   "reason": "frontage 39.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156327",
+   "reason": "frontage 157.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156340",
+   "reason": "frontage 203.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156495",
+   "reason": "frontage 128.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156886",
+   "reason": "frontage 129.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156925",
+   "reason": "frontage 157.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157058",
+   "reason": "frontage 117.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157233",
+   "reason": "frontage 124.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157459",
+   "reason": "frontage 128.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157899",
+   "reason": "frontage 158.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158041",
+   "reason": "frontage 232.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158082",
+   "reason": "frontage 201.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158156",
+   "reason": "frontage 160.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158193",
+   "reason": "frontage 158.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158491",
+   "reason": "frontage 203.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157306",
+   "reason": "frontage 113.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157684",
+   "reason": "frontage 89.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157307",
+   "reason": "frontage 31.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157420",
+   "reason": "frontage 109.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158021",
+   "reason": "frontage 109.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158341",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012166724"
+  },
+  {
+   "pandId": "0363100012156671",
+   "reason": "frontage 110.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156783",
+   "reason": "frontage 101.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156842",
+   "reason": "frontage 55.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156922",
+   "reason": "frontage 83.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012156944",
+   "reason": "frontage 152.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157087",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161023"
+  },
+  {
+   "pandId": "0363100012157116",
+   "reason": "frontage 38.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157127",
+   "reason": "frontage 37.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157339",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012162060"
+  },
+  {
+   "pandId": "0363100012157457",
+   "reason": "frontage 84.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157694",
+   "reason": "frontage 109.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012157725",
+   "reason": "frontage 130.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158171",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012157339"
+  },
+  {
+   "pandId": "0363100012158177",
+   "reason": "frontage 81.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158195",
+   "reason": "frontage 83.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158306",
+   "reason": "frontage 110.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158362",
+   "reason": "frontage 58.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158382",
+   "reason": "frontage 115.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158407",
+   "reason": "frontage 95.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158559",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155380"
+  },
+  {
+   "pandId": "0363100012158687",
+   "reason": "frontage 130.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158705",
+   "reason": "frontage 110.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158734",
+   "reason": "frontage 30.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159163",
+   "reason": "frontage 127.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159166",
+   "reason": "frontage 84.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159306",
+   "reason": "frontage 129.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159320",
+   "reason": "frontage 104.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159422",
+   "reason": "frontage 172.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159734",
+   "reason": "frontage 202.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159777",
+   "reason": "frontage 231.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159819",
+   "reason": "frontage 157.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159982",
+   "reason": "frontage 157.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160001",
+   "reason": "frontage 160.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160158",
+   "reason": "frontage 157.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160241",
+   "reason": "frontage 84.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160339",
+   "reason": "frontage 199.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160373",
+   "reason": "frontage 84.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160895",
+   "reason": "frontage 85.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160918",
+   "reason": "frontage 116.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160595",
+   "reason": "frontage 106.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159661",
+   "reason": "frontage 172.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159976",
+   "reason": "frontage 187.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159995",
+   "reason": "frontage 154.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160248",
+   "reason": "frontage 109.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012158904",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161896"
+  },
+  {
+   "pandId": "0363100012158945",
+   "reason": "frontage 30.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159149",
+   "reason": "frontage 37.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159167",
+   "reason": "frontage 39.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159264",
+   "reason": "frontage 83.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159489",
+   "reason": "frontage 152.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159609",
+   "reason": "frontage 132.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159686",
+   "reason": "frontage 30.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159723",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012158769"
+  },
+  {
+   "pandId": "0363100012159851",
+   "reason": "frontage 32.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159861",
+   "reason": "frontage 38.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012159926",
+   "reason": "frontage 53.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160208",
+   "reason": "frontage 30.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160296",
+   "reason": "frontage 132.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160318",
+   "reason": "frontage 30.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160481",
+   "reason": "frontage 70.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160515",
+   "reason": "frontage 31.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160574",
+   "reason": "frontage 86.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160765",
+   "reason": "frontage 30.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160842",
+   "reason": "frontage 79.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012160929",
+   "reason": "frontage 108.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161264",
+   "reason": "frontage 184.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161327",
+   "reason": "frontage 128.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161519",
+   "reason": "frontage 85.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161634",
+   "reason": "frontage 232.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161691",
+   "reason": "frontage 158.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162008",
+   "reason": "frontage 158.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162163",
+   "reason": "frontage 232.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162557",
+   "reason": "frontage 128.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161918",
+   "reason": "frontage 137.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161322",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012236625"
+  },
+  {
+   "pandId": "0363100012161821",
+   "reason": "frontage 133.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162057",
+   "reason": "frontage 120.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162361",
+   "reason": "frontage 182.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162881",
+   "reason": "frontage 165.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161107",
+   "reason": "frontage 130.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161176",
+   "reason": "frontage 110.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161271",
+   "reason": "frontage 110.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161278",
+   "reason": "frontage 84.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161354",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012160466"
+  },
+  {
+   "pandId": "0363100012161360",
+   "reason": "frontage 127.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161577",
+   "reason": "frontage 38.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161585",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161510"
+  },
+  {
+   "pandId": "0363100012161714",
+   "reason": "frontage 119.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161853",
+   "reason": "frontage 83.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161900",
+   "reason": "frontage 110.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012161967",
+   "reason": "frontage 130.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162104",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012153036"
+  },
+  {
+   "pandId": "0363100012162167",
+   "reason": "frontage 82.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162343",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012160466"
+  },
+  {
+   "pandId": "0363100012162345",
+   "reason": "frontage 37.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162439",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161023"
+  },
+  {
+   "pandId": "0363100012162456",
+   "reason": "frontage 81.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162478",
+   "reason": "frontage 32.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162507",
+   "reason": "frontage 124.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162524",
+   "reason": "frontage 126.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162704",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012158769"
+  },
+  {
+   "pandId": "0363100012162790",
+   "reason": "frontage 30.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162825",
+   "reason": "frontage 34.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162856",
+   "reason": "frontage 83.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162880",
+   "reason": "frontage 110.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162975",
+   "reason": "frontage 131.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163131",
+   "reason": "frontage 200.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163381",
+   "reason": "frontage 131.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163725",
+   "reason": "frontage 190.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163780",
+   "reason": "frontage 88.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163785",
+   "reason": "frontage 232.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164189",
+   "reason": "frontage 158.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164221",
+   "reason": "frontage 203.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164287",
+   "reason": "frontage 204.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164295",
+   "reason": "frontage 86.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164311",
+   "reason": "frontage 232.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164465",
+   "reason": "frontage 87.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164467",
+   "reason": "frontage 127.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164503",
+   "reason": "frontage 84.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164572",
+   "reason": "frontage 158.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164578",
+   "reason": "frontage 158.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164585",
+   "reason": "frontage 158.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164598",
+   "reason": "frontage 160.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164714",
+   "reason": "frontage 159.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163111",
+   "reason": "frontage 99.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163969",
+   "reason": "frontage 90.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163119",
+   "reason": "frontage 109.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163833",
+   "reason": "frontage 109.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012162986",
+   "reason": "frontage 39.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163043",
+   "reason": "frontage 32.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163044",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012153036"
+  },
+  {
+   "pandId": "0363100012163054",
+   "reason": "frontage 83.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163210",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155623"
+  },
+  {
+   "pandId": "0363100012163317",
+   "reason": "frontage 102.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163332",
+   "reason": "frontage 152.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163368",
+   "reason": "frontage 93.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163386",
+   "reason": "frontage 152.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163602",
+   "reason": "frontage 110.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163696",
+   "reason": "frontage 80.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163781",
+   "reason": "frontage 57.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163798",
+   "reason": "frontage 152.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012163861",
+   "reason": "frontage 81.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164025",
+   "reason": "frontage 82.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164078",
+   "reason": "frontage 83.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164099",
+   "reason": "frontage 55.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164133",
+   "reason": "frontage 35.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164235",
+   "reason": "frontage 83.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164535",
+   "reason": "frontage 81.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164657",
+   "reason": "frontage 41.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164778",
+   "reason": "frontage 84.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012164899",
+   "reason": "frontage 178.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165329",
+   "reason": "frontage 157.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165516",
+   "reason": "frontage 232.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165518",
+   "reason": "frontage 204.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165589",
+   "reason": "frontage 186.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165597",
+   "reason": "frontage 187.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165794",
+   "reason": "frontage 160.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166095",
+   "reason": "frontage 87.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166117",
+   "reason": "frontage 129.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166301",
+   "reason": "frontage 85.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166523",
+   "reason": "frontage 206.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166641",
+   "reason": "frontage 157.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166745",
+   "reason": "frontage 129.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166788",
+   "reason": "frontage 122.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167011",
+   "reason": "frontage 157.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167221",
+   "reason": "frontage 86.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167262",
+   "reason": "frontage 110.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167396",
+   "reason": "frontage 129.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166386",
+   "reason": "frontage 127.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166387",
+   "reason": "frontage 120.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167153",
+   "reason": "frontage 89.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165903",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161322"
+  },
+  {
+   "pandId": "0363100012165915",
+   "reason": "frontage 58.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167084",
+   "reason": "frontage 31.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165217",
+   "reason": "frontage 38.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165243",
+   "reason": "frontage 130.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165256",
+   "reason": "frontage 54.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165778",
+   "reason": "frontage 54.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165829",
+   "reason": "frontage 114.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012165981",
+   "reason": "frontage 53.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166118",
+   "reason": "frontage 128.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166150",
+   "reason": "frontage 58.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166343",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159100"
+  },
+  {
+   "pandId": "0363100012166363",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159100"
+  },
+  {
+   "pandId": "0363100012166377",
+   "reason": "frontage 58.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166400",
+   "reason": "frontage 30.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166407",
+   "reason": "frontage 120.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166527",
+   "reason": "frontage 75.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166687",
+   "reason": "frontage 38.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012166828",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155623"
+  },
+  {
+   "pandId": "0363100012166869",
+   "reason": "frontage 35.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167143",
+   "reason": "frontage 110.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167315",
+   "reason": "frontage 37.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012194026",
+   "reason": "frontage 114.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012196480",
+   "reason": "frontage 112.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012196749",
+   "reason": "frontage 110.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012199495",
+   "reason": "frontage 114.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012206662",
+   "reason": "frontage 111.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012208535",
+   "reason": "frontage 104.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012214297",
+   "reason": "frontage 113.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012195094",
+   "reason": "frontage 117.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012221450",
+   "reason": "frontage 37.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167413",
+   "reason": "frontage 154.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012183405",
+   "reason": "frontage 79.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012187644",
+   "reason": "frontage 123.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012188361",
+   "reason": "frontage 77.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012188861",
+   "reason": "frontage 77.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012211320",
+   "reason": "frontage 77.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012213021",
+   "reason": "frontage 80.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012213465",
+   "reason": "frontage 79.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012214847",
+   "reason": "frontage 77.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012214943",
+   "reason": "frontage 78.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012216380",
+   "reason": "frontage 77.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012221815",
+   "reason": "frontage 77.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012221997",
+   "reason": "frontage 80.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167411",
+   "reason": "frontage 127.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012167432",
+   "reason": "frontage 98.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012186129",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012158727"
+  },
+  {
+   "pandId": "0363100012187574",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012163002"
+  },
+  {
+   "pandId": "0363100012187700",
+   "reason": "frontage 79.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012188019",
+   "reason": "frontage 68.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012191904",
+   "reason": "frontage 81.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012192993",
+   "reason": "frontage 107.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012194095",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159556"
+  },
+  {
+   "pandId": "0363100012196826",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012133755"
+  },
+  {
+   "pandId": "0363100012198724",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012161510"
+  },
+  {
+   "pandId": "0363100012199195",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012165592"
+  },
+  {
+   "pandId": "0363100012202113",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012164909"
+  },
+  {
+   "pandId": "0363100012202284",
+   "reason": "frontage 71.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012202285",
+   "reason": "frontage 75.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012202286",
+   "reason": "frontage 71.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012204379",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012162434"
+  },
+  {
+   "pandId": "0363100012204470",
+   "reason": "frontage 78.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012207253",
+   "reason": "frontage 107.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012207468",
+   "reason": "frontage 74.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012211964",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012159754"
+  },
+  {
+   "pandId": "0363100012215461",
+   "reason": "frontage 110.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012215539",
+   "reason": "frontage 106.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012218221",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012165592"
+  },
+  {
+   "pandId": "0363100012218616",
+   "reason": "frontage 78.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012218620",
+   "reason": "frontage 70.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012221804",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012164909"
+  },
+  {
+   "pandId": "0363100012224865",
+   "reason": "frontage 113.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012234154",
+   "reason": "frontage 106.9 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012235973",
+   "reason": "frontage 86.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236228",
+   "reason": "frontage 196.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236403",
+   "reason": "frontage 232.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236517",
+   "reason": "frontage 127.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236546",
+   "reason": "frontage 164.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236845",
+   "reason": "frontage 92.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236895",
+   "reason": "frontage 187.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233516",
+   "reason": "frontage 87.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236309",
+   "reason": "frontage 88.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012222474",
+   "reason": "frontage 77.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012225255",
+   "reason": "frontage 77.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012226881",
+   "reason": "frontage 80.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012229160",
+   "reason": "frontage 79.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233411",
+   "reason": "frontage 106.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233493",
+   "reason": "frontage 84.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233533",
+   "reason": "frontage 56.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233539",
+   "reason": "frontage 81.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012235439",
+   "reason": "frontage 78.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236684",
+   "reason": "frontage 37.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236851",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012236625"
+  },
+  {
+   "pandId": "0363100012222111",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012158401"
+  },
+  {
+   "pandId": "0363100012225406",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012233515"
+  },
+  {
+   "pandId": "0363100012227408",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012163002"
+  },
+  {
+   "pandId": "0363100012228838",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012162899"
+  },
+  {
+   "pandId": "0363100012232971",
+   "reason": "frontage 70.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233414",
+   "reason": "frontage 86.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233579",
+   "reason": "frontage 37.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012233700",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012154491"
+  },
+  {
+   "pandId": "0363100012234746",
+   "reason": "frontage 164.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012235932",
+   "reason": "frontage 82.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012235935",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155372"
+  },
+  {
+   "pandId": "0363100012236135",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012155372"
+  },
+  {
+   "pandId": "0363100012236168",
+   "reason": "frontage 103.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236237",
+   "reason": "frontage 82.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236251",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012150186"
+  },
+  {
+   "pandId": "0363100012236254",
+   "reason": "frontage 38.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236290",
+   "reason": "frontage 89.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236350",
+   "reason": "frontage 118.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236392",
+   "reason": "frontage 83.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236395",
+   "reason": "frontage 101.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236643",
+   "reason": "frontage 36.2 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236830",
+   "reason": "frontage 106.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236920",
+   "reason": "frontage 40.0 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237061",
+   "reason": "frontage 129.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237367",
+   "reason": "frontage 195.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237255",
+   "reason": "sightline to Sint Willibrordusstraat crosses 0363100012164461"
+  },
+  {
+   "pandId": "0363100012237334",
+   "reason": "frontage 76.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237378",
+   "reason": "frontage 82.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012239269",
+   "reason": "frontage 163.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012242966",
+   "reason": "frontage 182.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012243677",
+   "reason": "frontage 179.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012243678",
+   "reason": "frontage 188.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012243679",
+   "reason": "frontage 191.6 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012243680",
+   "reason": "frontage 201.7 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012243681",
+   "reason": "frontage 204.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012246190",
+   "reason": "frontage 195.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236974",
+   "reason": "frontage 89.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012236986",
+   "reason": "frontage 58.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237009",
+   "reason": "frontage 89.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237019",
+   "reason": "frontage 33.1 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237048",
+   "reason": "frontage 151.5 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237173",
+   "reason": "frontage 86.4 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012237208",
+   "reason": "frontage 58.8 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012238680",
+   "reason": "frontage 55.3 m from Sint Willibrordusstraat"
+  },
+  {
+   "pandId": "0363100012072078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093583",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152414",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155919",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155623",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161192",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161896",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162335",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163362",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164461",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162959",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165592",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165788",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012189679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253959",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012150186",
+   "alongM": -88.7,
+   "widthM": 12.34,
+   "eavesM": 11.72,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139435",
+   "alongM": -76.36,
+   "widthM": 12.34,
+   "eavesM": 11.77,
+   "roofMaxM": 14.44,
+   "storeys3dbag": 4,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158401",
+   "alongM": -68.12,
+   "widthM": 4.15,
+   "eavesM": 14.84,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164909",
+   "alongM": -63.96,
+   "widthM": 4.15,
+   "eavesM": 14.82,
+   "roofMaxM": 15.21,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158762",
+   "alongM": -57.74,
+   "widthM": 8.3,
+   "eavesM": 14.93,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157815",
+   "alongM": -51.65,
+   "widthM": 3.87,
+   "eavesM": 14.86,
+   "roofMaxM": 15.21,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163326",
+   "alongM": -47.22,
+   "widthM": 4.98,
+   "eavesM": 14.9,
+   "roofMaxM": 15.19,
+   "storeys3dbag": 0,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152971",
+   "alongM": -42.25,
+   "widthM": 4.98,
+   "eavesM": 14.95,
+   "roofMaxM": 15.24,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158727",
+   "alongM": -37.84,
+   "widthM": 3.85,
+   "eavesM": 14.97,
+   "roofMaxM": 15.33,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012120127",
+   "alongM": -31.74,
+   "widthM": 8.36,
+   "eavesM": 14.63,
+   "roofMaxM": 19.19,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161023",
+   "alongM": -17.22,
+   "widthM": 20.67,
+   "eavesM": 14.71,
+   "roofMaxM": 19.72,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161676",
+   "alongM": -4.76,
+   "widthM": 4.26,
+   "eavesM": 15.9,
+   "roofMaxM": 19.27,
+   "storeys3dbag": 0,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162159",
+   "alongM": 0,
+   "widthM": 5.27,
+   "eavesM": 3.79,
+   "roofMaxM": 10.39,
+   "storeys3dbag": 2,
+   "builtYear": 1903,
+   "uncertainty": []
+  }
+ ]
+}

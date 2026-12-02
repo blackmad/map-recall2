@@ -1,0 +1,41 @@
+{
+ "street": "Mauritskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157945",
+   "addresses": [
+    "Mauritskade 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauritskade 42A-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000739092"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163873",
+   "addresses": [
+    "Mauritskade 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Mauritskade 42-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000739089"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

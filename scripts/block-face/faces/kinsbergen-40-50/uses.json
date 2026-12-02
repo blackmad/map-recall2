@@ -1,0 +1,188 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133932",
+   "addresses": [
+    "Van Kinsbergenstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 50-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000841483"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076348",
+   "addresses": [
+    "Van Kinsbergenstraat 48A",
+    "Van Kinsbergenstraat 48B",
+    "Van Kinsbergenstraat 48C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000942727"
+    },
+    {
+     "address": "Van Kinsbergenstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000942728"
+    },
+    {
+     "address": "Van Kinsbergenstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000841479"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101099",
+   "addresses": [
+    "Van Kinsbergenstraat 46A",
+    "Van Kinsbergenstraat 46C",
+    "Van Kinsbergenstraat 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841472"
+    },
+    {
+     "address": "Van Kinsbergenstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000942733"
+    },
+    {
+     "address": "Van Kinsbergenstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000841473"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099186",
+   "addresses": [
+    "Van Kinsbergenstraat 44A",
+    "Van Kinsbergenstraat 44B",
+    "Van Kinsbergenstraat 44C",
+    "Van Kinsbergenstraat 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841466"
+    },
+    {
+     "address": "Van Kinsbergenstraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000841467"
+    },
+    {
+     "address": "Van Kinsbergenstraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000841468"
+    },
+    {
+     "address": "Van Kinsbergenstraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000841469"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089450",
+   "addresses": [
+    "Van Kinsbergenstraat 42A",
+    "Van Kinsbergenstraat 42B",
+    "Van Kinsbergenstraat 42C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841458"
+    },
+    {
+     "address": "Van Kinsbergenstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000942731"
+    },
+    {
+     "address": "Van Kinsbergenstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000942732"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145272",
+   "addresses": [
+    "Van Kinsbergenstraat 40A",
+    "Van Kinsbergenstraat 40C",
+    "Van Kinsbergenstraat 40B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 91A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000841453"
+    },
+    {
+     "address": "Van Kinsbergenstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000841454"
+    },
+    {
+     "address": "Van Kinsbergenstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000841456"
+    },
+    {
+     "address": "Van Kinsbergenstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000841455"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

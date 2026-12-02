@@ -1,0 +1,123 @@
+{
+ "street": "Mauritskade",
+ "seed": "0363100012157945",
+ "members": [
+  "0363100012157945",
+  "0363100012163873"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012163873 (face continues: 163667 161351 166063 159109 159461 153160 160845 165986 157604 152921 163723 160035 164005)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012119609",
+   "reason": "sightline to Mauritskade crosses 0363100012166308"
+  },
+  {
+   "pandId": "0363100012156540",
+   "reason": "frontage 99.8 m from Mauritskade"
+  },
+  {
+   "pandId": "0363100012192463",
+   "reason": "frontage 112.7 m from Mauritskade"
+  },
+  {
+   "pandId": "0363100012236363",
+   "reason": "frontage 41.7 m from Mauritskade"
+  },
+  {
+   "pandId": "0363100012136272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153341",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156447",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157302",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160561",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162511",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163901",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012220835",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236788",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012157945",
+   "alongM": 0,
+   "widthM": 4.43,
+   "eavesM": 7.61,
+   "roofMaxM": 10.18,
+   "storeys3dbag": 3,
+   "builtYear": 1887,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163873",
+   "alongM": 4.43,
+   "widthM": 4.43,
+   "eavesM": 7.35,
+   "roofMaxM": 9.98,
+   "storeys3dbag": 3,
+   "builtYear": 1887,
+   "uncertainty": []
+  }
+ ]
+}

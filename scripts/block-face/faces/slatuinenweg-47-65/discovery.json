@@ -1,0 +1,425 @@
+{
+ "street": "Slatuinenweg",
+ "seed": "0363100012162546",
+ "members": [
+  "0363100012162546",
+  "0363100012154141",
+  "0363100012162534",
+  "0363100012152979",
+  "0363100012157390",
+  "0363100012163505",
+  "0363100012164641",
+  "0363100012157861",
+  "0363100012166313",
+  "0363100012166346"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012161955 7.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012233424 12.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065524",
+   "reason": "frontage 34.1 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012071431",
+   "reason": "frontage 64.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012074389",
+   "reason": "frontage 81.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012075737",
+   "reason": "frontage 65.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012077154",
+   "reason": "frontage 53.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012077197",
+   "reason": "frontage 72.9 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012077983",
+   "reason": "frontage 79.7 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012078402",
+   "reason": "frontage 42.3 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012083456",
+   "reason": "frontage 62.7 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012085661",
+   "reason": "frontage 40.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012088805",
+   "reason": "frontage 35.0 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012095572",
+   "reason": "frontage 55.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012096307",
+   "reason": "sightline to Slatuinenweg crosses 0363100012080906"
+  },
+  {
+   "pandId": "0363100012099093",
+   "reason": "frontage 46.8 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012101478",
+   "reason": "frontage 31.2 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012102538",
+   "reason": "sightline to Slatuinenweg crosses 0363100012112821"
+  },
+  {
+   "pandId": "0363100012102543",
+   "reason": "frontage 38.8 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012106913",
+   "reason": "frontage 66.3 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012107963",
+   "reason": "frontage 48.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012108956",
+   "reason": "frontage 85.1 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012109036",
+   "reason": "frontage 93.3 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012110524",
+   "reason": "frontage 40.3 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012113163",
+   "reason": "frontage 33.9 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012116855",
+   "reason": "frontage 59.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012117919",
+   "reason": "frontage 80.7 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012119810",
+   "reason": "frontage 67.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012123326",
+   "reason": "frontage 41.9 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012125556",
+   "reason": "frontage 49.1 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012138123",
+   "reason": "frontage 67.8 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012143413",
+   "reason": "frontage 46.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012146028",
+   "reason": "frontage 42.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012149902",
+   "reason": "frontage 86.8 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012151960",
+   "reason": "frontage 55.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012159575",
+   "reason": "frontage 37.7 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012159937",
+   "reason": "frontage 97.7 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012160600",
+   "reason": "frontage 49.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012160747",
+   "reason": "sightline to Slatuinenweg crosses 0363100012233424"
+  },
+  {
+   "pandId": "0363100012160883",
+   "reason": "frontage 73.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012161574",
+   "reason": "frontage 89.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012161765",
+   "reason": "frontage 43.6 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012162275",
+   "reason": "frontage 61.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012166473",
+   "reason": "sightline to Slatuinenweg crosses 0363100012160747"
+  },
+  {
+   "pandId": "0363100012201501",
+   "reason": "sightline to Slatuinenweg crosses 0363100012108960"
+  },
+  {
+   "pandId": "0363100012201595",
+   "reason": "frontage 49.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012201907",
+   "reason": "sightline to Slatuinenweg crosses 0363100012162546"
+  },
+  {
+   "pandId": "0363100012201913",
+   "reason": "sightline to Slatuinenweg crosses 0363100012062405"
+  },
+  {
+   "pandId": "0363100012201915",
+   "reason": "sightline to Slatuinenweg crosses 0363100012080906"
+  },
+  {
+   "pandId": "0363100012202901",
+   "reason": "sightline to Slatuinenweg crosses 0363100012092405"
+  },
+  {
+   "pandId": "0363100012209557",
+   "reason": "sightline to Slatuinenweg crosses 0363100012096634"
+  },
+  {
+   "pandId": "0363100012210465",
+   "reason": "frontage 70.5 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012211014",
+   "reason": "sightline to Slatuinenweg crosses 0363100012126005"
+  },
+  {
+   "pandId": "0363100012215194",
+   "reason": "sightline to Slatuinenweg crosses 0363100012152040"
+  },
+  {
+   "pandId": "0363100012230243",
+   "reason": "sightline to Slatuinenweg crosses 0363100012147610"
+  },
+  {
+   "pandId": "0363100012233252",
+   "reason": "frontage 37.4 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012243802",
+   "reason": "frontage 82.2 m from Slatuinenweg"
+  },
+  {
+   "pandId": "0363100012072079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092405",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112821",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127715",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157880",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162840",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167350",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012218927",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012162546",
+   "alongM": 0,
+   "widthM": 4.73,
+   "eavesM": 6.25,
+   "roofMaxM": 6.3,
+   "storeys3dbag": 2,
+   "builtYear": 1929,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012154141",
+   "alongM": 4.55,
+   "widthM": 4.36,
+   "eavesM": 3.8,
+   "roofMaxM": 6.25,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162534",
+   "alongM": 9,
+   "widthM": 4.55,
+   "eavesM": 6.08,
+   "roofMaxM": 6.23,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152979",
+   "alongM": 13.6,
+   "widthM": 4.65,
+   "eavesM": 3.91,
+   "roofMaxM": 6.23,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157390",
+   "alongM": 18.25,
+   "widthM": 4.64,
+   "eavesM": 6.32,
+   "roofMaxM": 6.35,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163505",
+   "alongM": 22.84,
+   "widthM": 4.55,
+   "eavesM": 3.68,
+   "roofMaxM": 5.88,
+   "storeys3dbag": 0,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164641",
+   "alongM": 27.44,
+   "widthM": 4.65,
+   "eavesM": 6.02,
+   "roofMaxM": 6.06,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157861",
+   "alongM": 31.99,
+   "widthM": 4.45,
+   "eavesM": 5.36,
+   "roofMaxM": 5.37,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166313",
+   "alongM": 36.49,
+   "widthM": 4.55,
+   "eavesM": 5.55,
+   "roofMaxM": 5.68,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166346",
+   "alongM": 41.06,
+   "widthM": 4.59,
+   "eavesM": 5.92,
+   "roofMaxM": 5.93,
+   "storeys3dbag": 2,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "street": "Bestevâerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158399",
+   "addresses": [
+    "Bestevâerstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000582293"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113176",
+   "addresses": [
+    "Bestevâerstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000582301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106907",
+   "addresses": [
+    "Bestevâerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000582309"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142454",
+   "addresses": [
+    "Bestevâerstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000582317"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137750",
+   "addresses": [
+    "Bestevâerstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000582325"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083434",
+   "addresses": [
+    "Bestevâerstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000582333"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149236",
+   "addresses": [
+    "Bestevâerstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000582342"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100085",
+   "addresses": [
+    "Bestevâerstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000582350"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090899",
+   "addresses": [
+    "Bestevâerstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000582359"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136225",
+   "addresses": [
+    "Bestevâerstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000582367"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081021",
+   "addresses": [
+    "Bestevâerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000942879"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082411",
+   "addresses": [
+    "Bestevâerstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bestevâerstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000582383"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

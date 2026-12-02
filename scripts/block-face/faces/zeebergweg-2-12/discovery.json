@@ -1,0 +1,234 @@
+{
+ "street": "Zeebergweg",
+ "seed": "0363100012133820",
+ "members": [
+  "0363100012066058",
+  "0363100012146656",
+  "0363100012075461",
+  "0363100012139410",
+  "0363100012123075",
+  "0363100012133820"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012141689 26.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012133820 (face continues: 091932)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062214",
+   "reason": "frontage 31.7 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012063141",
+   "reason": "sightline to Zeebergweg crosses 0363100012139410"
+  },
+  {
+   "pandId": "0363100012066133",
+   "reason": "frontage 86.6 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012076600",
+   "reason": "frontage 60.8 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012077195",
+   "reason": "frontage 70.0 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012082705",
+   "reason": "frontage 83.4 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012091283",
+   "reason": "frontage 73.1 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012098339",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012098845",
+   "reason": "sightline to Zeebergweg crosses 0363100012066058"
+  },
+  {
+   "pandId": "0363100012098858",
+   "reason": "sightline to Zeebergweg crosses 0363100012133820"
+  },
+  {
+   "pandId": "0363100012102753",
+   "reason": "frontage 39.4 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012112532",
+   "reason": "sightline to Zeebergweg crosses 0363100012091932"
+  },
+  {
+   "pandId": "0363100012117105",
+   "reason": "frontage 103.0 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012117298",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012120325",
+   "reason": "frontage 56.9 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012128310",
+   "reason": "sightline to Zeebergweg crosses 0363100012123075"
+  },
+  {
+   "pandId": "0363100012128671",
+   "reason": "frontage 88.5 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012129229",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012134365",
+   "reason": "sightline to Zeebergweg crosses 0363100012075461"
+  },
+  {
+   "pandId": "0363100012138472",
+   "reason": "frontage 103.5 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012146220",
+   "reason": "sightline to Zeebergweg crosses 0363100012146656"
+  },
+  {
+   "pandId": "0363100012147454",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012148823",
+   "reason": "frontage 77.2 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012155075",
+   "reason": "sightline to Zeebergweg crosses 0363100012141689"
+  },
+  {
+   "pandId": "0363100012156977",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012166640",
+   "reason": "no frontage on Zeebergweg: No footprint edge faces Zeebergweg"
+  },
+  {
+   "pandId": "0363100012188764",
+   "reason": "frontage 54.5 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012241624",
+   "reason": "frontage 70.9 m from Zeebergweg"
+  },
+  {
+   "pandId": "0363100012066929",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083416",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012205120",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012066058",
+   "alongM": -55.74,
+   "widthM": 10.88,
+   "eavesM": 6.42,
+   "roofMaxM": 6.48,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012146656",
+   "alongM": -44.71,
+   "widthM": 11.18,
+   "eavesM": 6.42,
+   "roofMaxM": 6.48,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012075461",
+   "alongM": -37.09,
+   "widthM": 4.07,
+   "eavesM": 6.44,
+   "roofMaxM": 6.45,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012139410",
+   "alongM": -22.36,
+   "widthM": 11.18,
+   "eavesM": 6.42,
+   "roofMaxM": 6.42,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012123075",
+   "alongM": -11.18,
+   "widthM": 11.18,
+   "eavesM": 6.42,
+   "roofMaxM": 6.42,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012133820",
+   "alongM": 0,
+   "widthM": 11.18,
+   "eavesM": 6.46,
+   "roofMaxM": 6.47,
+   "storeys3dbag": 0,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

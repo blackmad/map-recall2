@@ -1,0 +1,57 @@
+{
+ "street": "Slatuinenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072079",
+   "addresses": [
+    "Slatuinenweg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 18",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000810858"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096252",
+   "addresses": [
+    "Slatuinenweg 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 16",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000810856"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112821",
+   "addresses": [
+    "Slatuinenweg 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 14",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000810854"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

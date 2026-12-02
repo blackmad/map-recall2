@@ -1,0 +1,144 @@
+{
+ "street": "Servaes Noutsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162060",
+   "addresses": [
+    "Servaes Noutsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011122781"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 917945771,
+     "lngLat": [
+      4.9033106,
+      52.3548668
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14-H",
+      "addr:postcode": "1074ED",
+      "addr:street": "Servaes Noutsstraat",
+      "check_date": "2025-06-12",
+      "check_date:opening_hours": "2025-06-12",
+      "name": "Munk Rijwielhandel",
+      "opening_hours": "Mo,Th,Su off; Tu-We,Fr 09:00-13:00,14:00-17:00; Sa 10:00-13:00,14:00-17:00",
+      "phone": "+31 6 55531123",
+      "service:bicycle:repair": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157339",
+   "addresses": [
+    "Servaes Noutsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000808812"
+    },
+    {
+     "address": "Servaes Noutsstraat 12-O",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000808813"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158171",
+   "addresses": [
+    "Servaes Noutsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000808807"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155380",
+   "addresses": [
+    "Servaes Noutsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000808802"
+    },
+    {
+     "address": "Servaes Noutsstraat 8-O",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000808803"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158559",
+   "addresses": [
+    "Servaes Noutsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000808798"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162478",
+   "addresses": [
+    "Servaes Noutsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Servaes Noutsstraat 4-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000808794"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

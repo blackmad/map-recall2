@@ -1,0 +1,217 @@
+{
+ "street": "Van Speijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012094873",
+   "addresses": [
+    "Van Speijkstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 114-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000846543"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071246",
+   "addresses": [
+    "Van Speijkstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012067146"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139448",
+   "addresses": [
+    "Van Speijkstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000846530"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136702",
+   "addresses": [
+    "Van Speijkstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000846522"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152202",
+   "addresses": [
+    "Van Speijkstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000846513"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065617",
+   "addresses": [
+    "Van Speijkstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 104-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000846505"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104200",
+   "addresses": [
+    "Van Speijkstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000846498"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066773",
+   "addresses": [
+    "Van Speijkstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000846490"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084934",
+   "addresses": [
+    "Van Speijkstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000846480"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139804",
+   "addresses": [
+    "Van Speijkstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001000976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135672",
+   "addresses": [
+    "Van Speijkstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000846465"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099044",
+   "addresses": [
+    "Van Speijkstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000846457"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120342",
+   "addresses": [
+    "Van Speijkstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000846446"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163781",
+   "addresses": [
+    "Van Woustraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 111-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012092241"
+    },
+    {
+     "address": "Van Woustraat 111-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012101778"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10140106475,
+     "lngLat": [
+      4.9022394,
+      52.3538434
+     ],
+     "tags": {
+      "addr:housenumber": "111-H",
+      "addr:street": "Van Woustraat",
+      "check_date": "2025-08-09",
+      "contact:instagram": "https://www.instagram.com/glazemade",
+      "name": "Glazemade",
+      "shop": "pottery",
+      "source": "survey",
+      "website": "https://www.glazemade.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156233",
+   "addresses": [
+    "Van Woustraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 113-H",
+     "use": "winkelfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000849005"
+    },
+    {
+     "address": "Van Woustraat 113-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012101136"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817833967,
+     "lngLat": [
+      4.902287,
+      52.3537868
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "113-1",
+      "addr:postcode": "1074AH",
+      "addr:street": "Van Woustraat",
+      "amenity": "cafe",
+      "check_date": "2025-08-09",
+      "contact:instagram": "https://www.instagram.com/coffeebrucoffee",
+      "cuisine": "coffee_shop",
+      "name": "Coffee Bru",
+      "opening_hours": "Mo-Fr 08:00-16:00; Sa-Su 09:00-17:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "http://coffeebru.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160481",
+   "addresses": [
+    "Van Woustraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 115-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000849013"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817833988,
+     "lngLat": [
+      4.9023268,
+      52.3537391
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115-H",
+      "addr:postcode": "1074AH",
+      "addr:street": "Van Woustraat",
+      "check_date": "2025-08-09",
+      "name": "Healthy massage Fang",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166527",
+   "addresses": [
+    "Van Woustraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 117-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000849021"
+    },
+    {
+     "address": "Van Woustraat 117-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 176,
+     "bagId": "0363010012078299"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507159711,
+     "lngLat": [
+      4.9023728,
+      52.3536801
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "117-119",
+      "addr:postcode": "1074AH",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "check_date": "2025-08-09",
+      "cuisine": "indian",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Annavilaas",
+      "phone": "+31 20 786 4739",
+      "website": "https://www.annavilaas.com/nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162456",
+   "addresses": [
+    "Van Woustraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 119-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000849029"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160574",
+   "addresses": [
+    "Van Woustraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 121-H",
+     "use": "winkelfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000945340"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817834141,
+     "lngLat": [
+      4.9024225,
+      52.3536109
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121-H",
+      "addr:postcode": "1074AH",
+      "addr:street": "Van Woustraat",
+      "branch": "Van Woustraat, Amsterdam",
+      "brand": "The Color",
+      "brand:website": "https://www.thecolor.nl",
+      "email": "vanwou@thecolor.nl",
+      "name": "The Color",
+      "phone": "+31 20 7728140",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thecolor.nl/salon/van-woustraat-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012081470",
+   "addresses": [
+    "Van Woustraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000716120"
+    },
+    {
+     "address": "Van Woustraat 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000849039"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

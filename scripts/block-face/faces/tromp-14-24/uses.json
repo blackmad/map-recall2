@@ -1,0 +1,105 @@
+{
+ "street": "Maarten Harpertszoon Trompstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236763",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000731066"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236160",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000731074"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236494",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000731082"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237220",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000731090"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237351",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000731098"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167083",
+   "addresses": [
+    "Maarten Harpertszoon Trompstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Maarten Harpertszoon Trompstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000731106"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

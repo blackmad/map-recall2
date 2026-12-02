@@ -1,0 +1,168 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117919",
+   "addresses": [
+    "Chasséstraat 62B",
+    "Chasséstraat 62C",
+    "Chasséstraat 62D",
+    "Chasséstraat 62E",
+    "Chasséstraat 62A",
+    "Chasséstraat 62F",
+    "Chasséstraat 64",
+    "Chasséstraat 64A",
+    "Chasséstraat 66",
+    "Chasséstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 64",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1860,
+     "bagId": "0363010000604357"
+    },
+    {
+     "address": "Chasséstraat 66",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012084893"
+    },
+    {
+     "address": "Chasséstraat 68",
+     "use": "onderwijsfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012084894"
+    },
+    {
+     "address": "Chasséstraat 64",
+     "use": "sportfunctie",
+     "areaM2": 2175,
+     "bagId": "0363010012084895"
+    },
+    {
+     "address": "Chasséstraat 64A",
+     "use": "sportfunctie",
+     "areaM2": 760,
+     "bagId": "0363010012084896"
+    },
+    {
+     "address": "Chasséstraat 62B",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012135737"
+    },
+    {
+     "address": "Chasséstraat 62A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012135544"
+    },
+    {
+     "address": "Chasséstraat 62F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012135741"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039148431,
+     "lngLat": [
+      4.8615876,
+      52.3700271
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1057JJ",
+      "addr:street": "Chasséstraat",
+      "name": "Chassé Hotel",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "tourism": "hotel",
+      "website": "https://chassehotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11228599538,
+     "lngLat": [
+      4.861535,
+      52.3699828
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1057JJ",
+      "addr:street": "Chasséstraat",
+      "amenity": "music_school",
+      "leisure": "dance",
+      "name": "Chasse Dance Studios",
+      "name:en": "Chasse Dance Studios",
+      "website": "https://www.chasse-dancestudios.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012146537",
+   "addresses": [
+    "Chasséstraat 62",
+    "Chasséstraat 62A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 62A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 430,
+     "bagId": "0363010012084891"
+    },
+    {
+     "address": "Chasséstraat 62",
+     "use": "logiesfunctie",
+     "areaM2": 2575,
+     "bagId": "0363010012084892"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2814133578,
+     "lngLat": [
+      4.8616597,
+      52.3696764
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62",
+      "addr:postcode": "1057JJ",
+      "addr:street": "Chasséstraat",
+      "amenity": "restaurant",
+      "name": "Sjas",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://sjasamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "street": "Van Slingelandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156977",
+   "addresses": [
+    "Van Slingelandtstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 24",
+     "use": "winkelfunctie",
+     "areaM2": 744,
+     "bagId": "0363010000846200"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166640",
+   "addresses": [
+    "Van Slingelandtstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 22",
+     "use": "industriefunctie",
+     "areaM2": 428,
+     "bagId": "0363010001022653"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150649",
+   "addresses": [
+    "Van Slingelandtstraat 20D",
+    "Van Slingelandtstraat 20C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 20D",
+     "use": "industriefunctie",
+     "areaM2": 382,
+     "bagId": "0363010000612785"
+    },
+    {
+     "address": "Van Slingelandtstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000791179"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104068152,
+     "lngLat": [
+      4.8657796,
+      52.3834069
+     ],
+     "tags": {
+      "name": "R&R",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012098339",
+   "addresses": [
+    "Van Slingelandtstraat 20A",
+    "Van Slingelandtstraat 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 20A",
+     "use": "industriefunctie",
+     "areaM2": 250,
+     "bagId": "0363010000612753"
+    },
+    {
+     "address": "Van Slingelandtstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000790065"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062214",
+   "addresses": [
+    "Van Slingelandtstraat 16",
+    "Van Slingelandtstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000846194"
+    },
+    {
+     "address": "Van Slingelandtstraat 18",
+     "use": "industriefunctie",
+     "areaM2": 1200,
+     "bagId": "0363010000846195"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12104084859,
+     "lngLat": [
+      4.8659374,
+      52.3830551
+     ],
+     "tags": {
+      "name": "ABS",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

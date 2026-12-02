@@ -1,0 +1,476 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "seed": "0363100012087888",
+ "members": [
+  "0363100012071695",
+  "0363100012075639",
+  "0363100012087888"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012112293 30.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012223713 9.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064647",
+   "reason": "frontage 49.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012065617",
+   "reason": "frontage 67.5 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012066228",
+   "reason": "frontage 36.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012066773",
+   "reason": "frontage 52.5 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012067582",
+   "reason": "frontage 89.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012069026",
+   "reason": "frontage 56.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012071246",
+   "reason": "frontage 99.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012073600",
+   "reason": "frontage 55.6 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012075360",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012141917"
+  },
+  {
+   "pandId": "0363100012075737",
+   "reason": "frontage 78.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012082038",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012112293"
+  },
+  {
+   "pandId": "0363100012084050",
+   "reason": "frontage 69.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012084934",
+   "reason": "frontage 45.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012086332",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012082038"
+  },
+  {
+   "pandId": "0363100012087939",
+   "reason": "frontage 97.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012088988",
+   "reason": "frontage 89.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012094685",
+   "reason": "frontage 82.7 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012095300",
+   "reason": "frontage 36.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012095368",
+   "reason": "frontage 54.3 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012098042",
+   "reason": "frontage 51.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012099044",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012071695"
+  },
+  {
+   "pandId": "0363100012073689",
+   "reason": "frontage 44.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012076049",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012132706"
+  },
+  {
+   "pandId": "0363100012080099",
+   "reason": "frontage 45.7 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012084183",
+   "reason": "frontage 30.3 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012086338",
+   "reason": "frontage 59.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012086772",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012076049"
+  },
+  {
+   "pandId": "0363100012088315",
+   "reason": "frontage 31.5 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012094504",
+   "reason": "frontage 75.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012094668",
+   "reason": "no frontage on Van Kinsbergenstraat: No footprint edge faces Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012104200",
+   "reason": "frontage 60.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012105125",
+   "reason": "frontage 51.9 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012105523",
+   "reason": "frontage 96.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012111522",
+   "reason": "frontage 62.7 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012113821",
+   "reason": "frontage 55.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012115380",
+   "reason": "frontage 86.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012117919",
+   "reason": "frontage 80.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012120342",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012071695"
+  },
+  {
+   "pandId": "0363100012120610",
+   "reason": "no frontage on Van Kinsbergenstraat: No footprint edge faces Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012121136",
+   "reason": "frontage 42.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012123475",
+   "reason": "frontage 52.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012126117",
+   "reason": "frontage 68.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012127409",
+   "reason": "frontage 102.7 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012128679",
+   "reason": "frontage 73.3 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012128948",
+   "reason": "frontage 76.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012134192",
+   "reason": "frontage 81.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012135672",
+   "reason": "frontage 30.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012136569",
+   "reason": "frontage 52.6 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012136702",
+   "reason": "frontage 83.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012137079",
+   "reason": "frontage 43.6 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012137798",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012082038"
+  },
+  {
+   "pandId": "0363100012139448",
+   "reason": "frontage 91.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012139804",
+   "reason": "frontage 37.5 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012141917",
+   "reason": "no frontage on Van Kinsbergenstraat: No footprint edge faces Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012142843",
+   "reason": "frontage 77.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012108130",
+   "reason": "frontage 60.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012115293",
+   "reason": "frontage 73.5 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012116280",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012091355"
+  },
+  {
+   "pandId": "0363100012116316",
+   "reason": "frontage 39.2 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012122636",
+   "reason": "frontage 70.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012128689",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012067540"
+  },
+  {
+   "pandId": "0363100012129282",
+   "reason": "frontage 56.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012133638",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012067540"
+  },
+  {
+   "pandId": "0363100012134283",
+   "reason": "frontage 34.2 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012134368",
+   "reason": "frontage 35.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012135260",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012067540"
+  },
+  {
+   "pandId": "0363100012145053",
+   "reason": "no frontage on Van Kinsbergenstraat: No footprint edge faces Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012146537",
+   "reason": "frontage 87.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012146800",
+   "reason": "frontage 60.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012149568",
+   "reason": "frontage 94.4 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012150191",
+   "reason": "frontage 57.9 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012152202",
+   "reason": "frontage 75.0 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012194061",
+   "reason": "frontage 103.3 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012195501",
+   "reason": "frontage 31.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012144697",
+   "reason": "frontage 67.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012146548",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012114420"
+  },
+  {
+   "pandId": "0363100012146591",
+   "reason": "frontage 51.1 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012150475",
+   "reason": "frontage 47.3 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012154970",
+   "reason": "frontage 56.8 m from Van Kinsbergenstraat"
+  },
+  {
+   "pandId": "0363100012203094",
+   "reason": "sightline to Van Kinsbergenstraat crosses 0363100012069857"
+  },
+  {
+   "pandId": "0363100012073330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076325",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090120",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067277",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095872",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078620",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114420",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108037",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124224",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126296",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132706",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107220",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142259",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012071695",
+   "alongM": -16.75,
+   "widthM": 10.79,
+   "eavesM": 12.75,
+   "roofMaxM": 12.83,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012075639",
+   "alongM": -7.6,
+   "widthM": 7.5,
+   "eavesM": 13.07,
+   "roofMaxM": 13.12,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087888",
+   "alongM": 0,
+   "widthM": 7.71,
+   "eavesM": 12.95,
+   "roofMaxM": 12.97,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  }
+ ]
+}

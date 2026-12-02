@@ -1,0 +1,122 @@
+{
+ "street": "Zeebergweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066058",
+   "addresses": [
+    "Zeebergweg 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 12",
+     "use": "industriefunctie",
+     "areaM2": 295,
+     "bagId": "0363010001000674"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9021458911,
+     "lngLat": [
+      4.8643358,
+      52.3834041
+     ],
+     "tags": {
+      "fixme": "office=logistics was de beste keuze die ik kon vinden. Is hier een betere tag voor?",
+      "name": "Thuisbezorgd Hub Amsterdam",
+      "office": "logistics"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012146656",
+   "addresses": [
+    "Zeebergweg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 10",
+     "use": "industriefunctie",
+     "areaM2": 260,
+     "bagId": "0363010001000672"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075461",
+   "addresses": [
+    "Zeebergweg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 8",
+     "use": "industriefunctie",
+     "areaM2": 252,
+     "bagId": "0363010001000671"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139410",
+   "addresses": [
+    "Zeebergweg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 6",
+     "use": "industriefunctie",
+     "areaM2": 275,
+     "bagId": "0363010001000670"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123075",
+   "addresses": [
+    "Zeebergweg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 4",
+     "use": "industriefunctie",
+     "areaM2": 457,
+     "bagId": "0363010001000669"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133820",
+   "addresses": [
+    "Zeebergweg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeebergweg 2",
+     "use": "industriefunctie",
+     "areaM2": 457,
+     "bagId": "0363010001000668"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

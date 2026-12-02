@@ -1,0 +1,102 @@
+{
+ "street": "Reinier Claeszenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118188",
+   "addresses": [
+    "Reinier Claeszenstraat 6",
+    "Reinier Claeszenstraat 8",
+    "Reinier Claeszenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000790151"
+    },
+    {
+     "address": "Reinier Claeszenstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000981708"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812148483,
+     "lngLat": [
+      4.8625465,
+      52.3716666
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1056WJ",
+      "addr:street": "Reinier Claeszenstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza;italian;regional",
+      "delivery": "no",
+      "name": "FAAM",
+      "opening_hours": "Tu-Su 17:00-22:00",
+      "outdoor_seating": "yes",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110477",
+   "addresses": [
+    "Reinier Claeszenstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reinier Claeszenstraat 4B-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000790135"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812160358,
+     "lngLat": [
+      4.8625548,
+      52.3714807
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4B-H",
+      "addr:postcode": "1056WJ",
+      "addr:street": "Reinier Claeszenstraat",
+      "amenity": "cafe",
+      "cuisine": "lebanese",
+      "name": "Kauffmann - Falafel & Drinks",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://barkauffmann.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

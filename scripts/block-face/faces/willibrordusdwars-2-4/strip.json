@@ -1,0 +1,98 @@
+{
+ "face": "willibrordusdwars-2-4",
+ "image": "staging/block-face/willibrordusdwars-2-4/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 410,
+ "height": 762,
+ "groundNAP": -0.014,
+ "heightM": 19.06,
+ "frame": {
+  "midRD": [
+   122089.06065625,
+   485318.44574999996
+  ],
+  "uRD": [
+   -0.40948659043903507,
+   0.9123161361340782
+  ],
+  "nRD": [
+   0.9123161361340782,
+   0.40948659043903507
+  ]
+ },
+ "x0M": -5.25,
+ "x1M": 5,
+ "date": "2025-07-14",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012163210",
+   "x0M": -5.25,
+   "x1M": 0.12,
+   "px": [
+    0,
+    215
+   ],
+   "date": "2025-07-14",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "recording_2025-07-14_08-27-06_00576",
+     "timestamp": "2025-07-14T08:44:13Z",
+     "distanceM": 5.2,
+     "obliquityDeg": 33.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166828",
+   "x0M": 0.12,
+   "x1M": 5,
+   "px": [
+    215,
+    410
+   ],
+   "date": "2025-07-14",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "recording_2025-07-14_08-27-06_00577",
+     "timestamp": "2025-07-14T08:44:14Z",
+     "distanceM": 5.3,
+     "obliquityDeg": 31.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-07-07": 0,
+  "2022-03-23": 0,
+  "2018-06-11": 0,
+  "2025-07-14": 2,
+  "2019-01-09": 0,
+  "2024-09-04": 2,
+  "2021-04-21": 0,
+  "2017-04-07": 0,
+  "2019-05-08": 0,
+  "2016-08-02": 0,
+  "2020-01-06": 0,
+  "2023-01-03": 0,
+  "2020-02-17": 0,
+  "2019-01-04": 0,
+  "2023-01-23": 0,
+  "2021-07-09": 0,
+  "2022-01-11": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

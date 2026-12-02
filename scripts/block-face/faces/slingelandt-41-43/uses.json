@@ -1,0 +1,103 @@
+{
+ "street": "Van Slingelandtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091932",
+   "addresses": [
+    "Van Slingelandtstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 41",
+     "use": "kantoorfunctie",
+     "areaM2": 365,
+     "bagId": "0363010001000665"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112532",
+   "addresses": [
+    "Van Slingelandtstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtstraat 43",
+     "use": "industriefunctie",
+     "areaM2": 641,
+     "bagId": "0363010001000666"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808946556,
+     "lngLat": [
+      4.8652385,
+      52.38374
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1051CG",
+      "addr:street": "Van Slingelandtstraat",
+      "branch": "Amsterdam West",
+      "brand": "Warmteservice",
+      "brand:website": "https://www.warmteservice.nl",
+      "brand:wikidata": "Q137828880",
+      "email": "amsterdam-w@warmteservice.nl",
+      "name": "Warmteservice",
+      "opening_hours": "Mo-Fr 07:00-17:00; Sa 08:00-13:00",
+      "phone": "+31 20 584 9797",
+      "shop": "trade",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "trade": "heating",
+      "website": "https://www.warmteservice.nl/vestiging/Amsterdam%20West"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12104084931,
+     "lngLat": [
+      4.8653588,
+      52.3838389
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 12104089411,
+     "lngLat": [
+      4.8653277,
+      52.3838813
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  }
+ ]
+}

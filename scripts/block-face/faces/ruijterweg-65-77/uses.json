@@ -1,0 +1,217 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165965",
+   "addresses": [
+    "Admiraal De Ruijterweg 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 65-H",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000559140"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 65-H",
+     "use": "winkelfunctie",
+     "areaM2": 310,
+     "bagId": "0363010012083286"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8986379171,
+     "lngLat": [
+      4.8608166,
+      52.3711755
+     ],
+     "tags": {
+      "description": "IJzerwaren & Gereedschappen",
+      "name": "De Vijl",
+      "shop": "hardware"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153045",
+   "addresses": [
+    "Admiraal De Ruijterweg 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000559148"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001656029,
+     "lngLat": [
+      4.8606867,
+      52.3712049
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67",
+      "addr:postcode": "1057JX",
+      "addr:street": "Admiraal De Ruijterweg",
+      "name": "UHMAH",
+      "phone": "+31 20 370 3181",
+      "shop": "clothes",
+      "website": "https://uhmah.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160841",
+   "addresses": [
+    "Admiraal De Ruijterweg 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 69-H",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000559156"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8986404394,
+     "lngLat": [
+      4.8605752,
+      52.3712279
+     ],
+     "tags": {
+      "addr:housenumber": "69-H",
+      "addr:street": "Admiraal De Ruijterweg",
+      "check_date": "2025-05-17",
+      "description": "Turkish",
+      "name": "Bakkerij Nazar",
+      "opening_hours": "Mo-Sa 06:00-20:00; Su off",
+      "shop": "bakery",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160579",
+   "addresses": [
+    "Admiraal De Ruijterweg 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 71-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001005362"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156376",
+   "addresses": [
+    "Admiraal De Ruijterweg 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 73-H",
+     "use": "winkelfunctie",
+     "areaM2": 180,
+     "bagId": "0363010001004777"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164543",
+   "addresses": [
+    "Admiraal De Ruijterweg 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 75-H",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000985168"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157209",
+   "addresses": [
+    "Admiraal De Ruijterweg 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 77-H",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000559186"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2814134736,
+     "lngLat": [
+      4.8600951,
+      52.371341
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77-H",
+      "addr:postcode": "1057JZ",
+      "addr:street": "Admiraal De Ruijterweg",
+      "brand": "STACH",
+      "brand:wikidata": "Q124807442",
+      "check_date": "2025-05-17",
+      "name": "STACH",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+      "phone": "+31 20 7372627",
+      "shop": "deli",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://stach-food.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

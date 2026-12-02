@@ -1,0 +1,110 @@
+{
+ "face": "rustenburgerdwars-16-18",
+ "image": "staging/block-face/rustenburgerdwars-16-18/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 659,
+ "height": 801,
+ "groundNAP": 0.422,
+ "heightM": 20.03,
+ "frame": {
+  "midRD": [
+   122135.4881875,
+   485096.473
+  ],
+  "uRD": [
+   -0.404087039390847,
+   0.9147205390699062
+  ],
+  "nRD": [
+   0.9147205390699062,
+   0.404087039390847
+  ]
+ },
+ "x0M": -8.35,
+ "x1M": 8.12,
+ "date": "2023-01-03",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012071314",
+   "x0M": -8.35,
+   "x1M": 0.12,
+   "px": [
+    0,
+    339
+   ],
+   "date": "2023-01-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000037",
+     "timestamp": "2023-01-03T09:18:52.287280Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 15.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000036",
+     "timestamp": "2023-01-03T09:18:51.402300Z",
+     "distanceM": 6.7,
+     "obliquityDeg": 31.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012150525",
+   "x0M": 0.12,
+   "x1M": 8.12,
+   "px": [
+    339,
+    659
+   ],
+   "date": "2023-01-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000038",
+     "timestamp": "2023-01-03T09:18:53.217270Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 15.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000039",
+     "timestamp": "2023-01-03T09:18:54.202250Z",
+     "distanceM": 6.8,
+     "obliquityDeg": 31.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2016-08-02": 1,
+  "2020-07-07": 2,
+  "2024-09-04": 2,
+  "2017-04-07": 2,
+  "2023-01-03": 2,
+  "2025-07-14": 2,
+  "2019-05-08": 2,
+  "2020-01-06": 2,
+  "2022-03-23": 2,
+  "2019-01-09": 2,
+  "2021-04-21": 2,
+  "2018-06-08": 0,
+  "2018-06-11": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

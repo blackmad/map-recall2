@@ -1,0 +1,166 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157267",
+   "addresses": [
+    "Van Woustraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 97-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000818068"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817837739,
+     "lngLat": [
+      4.9019143,
+      52.3542455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97-1",
+      "addr:postcode": "1074AG",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "name": "Rayleigh & Ramsay",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155372",
+   "addresses": [
+    "Van Woustraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000848949"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236135",
+   "addresses": [
+    "Van Woustraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 101-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000848957"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235935",
+   "addresses": [
+    "Van Woustraat 103",
+    "Van Woustraat 105",
+    "Van Woustraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 360,
+     "bagId": "0363010001037037"
+    },
+    {
+     "address": "Van Ostadestraat 309C",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010011291174"
+    },
+    {
+     "address": "Van Ostadestraat 309D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010011291175"
+    },
+    {
+     "address": "Van Ostadestraat 309G",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010011291176"
+    },
+    {
+     "address": "Van Ostadestraat 309A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010011291177"
+    },
+    {
+     "address": "Van Ostadestraat 309B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011291178"
+    },
+    {
+     "address": "Van Ostadestraat 309E",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010011291179"
+    },
+    {
+     "address": "Van Ostadestraat 309F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011291180"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817833490,
+     "lngLat": [
+      4.9020095,
+      52.3541051
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103-H",
+      "addr:postcode": "1074AG",
+      "addr:street": "Van Woustraat",
+      "check_date": "2025-08-09",
+      "name": "Stadsmarkt De Pijp",
+      "opening_hours": "Mo-Sa 09:00 - 20:00; Su 10:00 - 20:00",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://stadsmarktdepijp.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

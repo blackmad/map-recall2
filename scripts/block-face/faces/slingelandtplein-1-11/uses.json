@@ -1,0 +1,158 @@
+{
+ "street": "Van Slingelandtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098858",
+   "addresses": [
+    "Van Slingelandtplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 1",
+     "use": "industriefunctie",
+     "areaM2": 460,
+     "bagId": "0363010001000653"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808938621,
+     "lngLat": [
+      4.8650471,
+      52.3837751
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1051DD",
+      "addr:street": "Van Slingelandtplein",
+      "brand:wikidata": "Q137828880",
+      "description": "hoofdkantoor",
+      "name": "Warmteservice",
+      "note": "kantoor, geen winkel",
+      "office": "company",
+      "official_name": "Warmteservice Groep B.V.",
+      "phone": "+31 88 5600560",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.warmteservice.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128310",
+   "addresses": [
+    "Van Slingelandtplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 3",
+     "use": "industriefunctie",
+     "areaM2": 294,
+     "bagId": "0363010001000656"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063141",
+   "addresses": [
+    "Van Slingelandtplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 5",
+     "use": "industriefunctie",
+     "areaM2": 430,
+     "bagId": "0363010001000658"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134365",
+   "addresses": [
+    "Van Slingelandtplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 7",
+     "use": "industriefunctie",
+     "areaM2": 272,
+     "bagId": "0363010001000659"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146220",
+   "addresses": [
+    "Van Slingelandtplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 9",
+     "use": "industriefunctie",
+     "areaM2": 779,
+     "bagId": "0363010001002341"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2808950077,
+     "lngLat": [
+      4.8644019,
+      52.3836824
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1051DD",
+      "addr:street": "Van Slingelandtplein",
+      "name": "Eco-Logisch",
+      "opening_hours": "Tu-Sa 10:00-17:00",
+      "operator": "Building Materials",
+      "payment:debit_cards": "yes",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012098845",
+   "addresses": [
+    "Van Slingelandtplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Slingelandtplein 11",
+     "use": "kantoorfunctie",
+     "areaM2": 280,
+     "bagId": "0363010001000664"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128679",
+   "addresses": [
+    "Chasséstraat 63",
+    "Chasséstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000604356"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134192",
+   "addresses": [
+    "Chasséstraat 67",
+    "Chasséstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000604364"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067582",
+   "addresses": [
+    "Chasséstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000604365"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087939",
+   "addresses": [
+    "Chasséstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000604369"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138329",
+   "addresses": [
+    "Chasséstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000604373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122515",
+   "addresses": [
+    "Chasséstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000604377"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117512",
+   "addresses": [
+    "Chasséstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000604381"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148250",
+   "addresses": [
+    "Chasséstraat 81",
+    "Chasséstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000604385"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112422",
+   "addresses": [
+    "Chasséstraat 85",
+    "Chasséstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 87",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000604397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115402",
+   "addresses": [
+    "Chasséstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 91",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 507,
+     "bagId": "0363010000604406"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154193",
+   "addresses": [
+    "Chasséstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000604411"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061546",
+   "addresses": [
+    "Van Woustraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 141-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000849079"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061806",
+   "addresses": [
+    "Van Woustraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 143-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000849086"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061700",
+   "addresses": [
+    "Van Woustraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 145-H",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000849094"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121023",
+   "addresses": [
+    "Van Woustraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 147-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001167726"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817834221,
+     "lngLat": [
+      4.9029709,
+      52.3529197
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147-H",
+      "addr:postcode": "1074AJ",
+      "addr:street": "Van Woustraat",
+      "cuisine": "cannabis_coffee_shop",
+      "name": "Coffeeshop Warda",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

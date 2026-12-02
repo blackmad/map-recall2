@@ -1,0 +1,217 @@
+{
+ "street": "Slatuinenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077318",
+   "addresses": [
+    "Slatuinenweg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 7",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991876"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154016",
+   "addresses": [
+    "Slatuinenweg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 9",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991877"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151380",
+   "addresses": [
+    "Slatuinenweg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 11",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991878"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068738",
+   "addresses": [
+    "Slatuinenweg 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 13",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991879"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062405",
+   "addresses": [
+    "Slatuinenweg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 15",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991880"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131322",
+   "addresses": [
+    "Slatuinenweg 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 17",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000991881"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161581",
+   "addresses": [
+    "Slatuinenweg 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 19",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000810859"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152449",
+   "addresses": [
+    "Slatuinenweg 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 21",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000810861"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161031",
+   "addresses": [
+    "Slatuinenweg 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 23",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000810863"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152337",
+   "addresses": [
+    "Slatuinenweg 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 25",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000810865"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110163",
+   "addresses": [
+    "Slatuinenweg 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 27A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000991437"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080906",
+   "addresses": [
+    "Slatuinenweg 27B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 27B",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000991438"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096634",
+   "addresses": [
+    "Slatuinenweg 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Slatuinenweg 27C",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000991439"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

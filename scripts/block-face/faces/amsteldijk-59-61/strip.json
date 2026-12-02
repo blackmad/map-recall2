@@ -1,0 +1,171 @@
+{
+ "face": "amsteldijk-59-61",
+ "image": "staging/block-face/amsteldijk-59-61/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 737,
+ "height": 934,
+ "groundNAP": 0.204,
+ "heightM": 23.34,
+ "frame": {
+  "midRD": [
+   122259.18810416666,
+   485215.55491666665
+  ],
+  "uRD": [
+   -0.4030294030975302,
+   0.9151870301959312
+  ],
+  "nRD": [
+   0.9151870301959312,
+   0.4030294030975302
+  ]
+ },
+ "x0M": -9.29,
+ "x1M": 9.13,
+ "date": "2023-01-03",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012164743",
+   "x0M": -9.29,
+   "x1M": -3.34,
+   "px": [
+    0,
+    238
+   ],
+   "date": "2023-01-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000135",
+     "timestamp": "2023-01-03T09:20:30.661350Z",
+     "distanceM": 17.6,
+     "obliquityDeg": 3.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000097",
+     "timestamp": "2023-01-03T09:19:58.551610Z",
+     "distanceM": 14.6,
+     "obliquityDeg": 8.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000096",
+     "timestamp": "2023-01-03T09:19:58.026820Z",
+     "distanceM": 13.9,
+     "obliquityDeg": 11.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236838",
+   "x0M": -3.35,
+   "x1M": 3.12,
+   "px": [
+    237,
+    496
+   ],
+   "date": "2023-01-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000136",
+     "timestamp": "2023-01-03T09:20:31.216380Z",
+     "distanceM": 17.4,
+     "obliquityDeg": 7.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000095",
+     "timestamp": "2023-01-03T09:19:57.491650Z",
+     "distanceM": 13.4,
+     "obliquityDeg": 7.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000137",
+     "timestamp": "2023-01-03T09:20:31.776330Z",
+     "distanceM": 16.6,
+     "obliquityDeg": 9.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157957",
+   "x0M": 3.73,
+   "x1M": 9.13,
+   "px": [
+    521,
+    737
+   ],
+   "date": "2023-01-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000094",
+     "timestamp": "2023-01-03T09:19:56.936700Z",
+     "distanceM": 13.3,
+     "obliquityDeg": 0.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000138",
+     "timestamp": "2023-01-03T09:20:32.341320Z",
+     "distanceM": 16.6,
+     "obliquityDeg": 3.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002912_pano_0005_000137",
+     "timestamp": "2023-01-03T09:20:31.776330Z",
+     "distanceM": 17.7,
+     "obliquityDeg": 12.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-02-17": 3,
+  "2021-04-21": 2,
+  "2020-07-07": 3,
+  "2024-09-04": 3,
+  "2023-01-03": 3,
+  "2022-01-10": 3,
+  "2020-05-13": 3,
+  "2019-01-04": 3,
+  "2019-01-09": 3,
+  "2021-04-23": 3,
+  "2018-06-08": 3,
+  "2022-03-23": 3,
+  "2025-07-14": 3,
+  "2018-05-15": 3,
+  "2017-04-07": 3,
+  "2022-01-26": 3,
+  "2016-08-02": 3,
+  "2018-06-01": 3,
+  "2020-07-06": 1,
+  "2019-05-08": 0,
+  "2022-09-06": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

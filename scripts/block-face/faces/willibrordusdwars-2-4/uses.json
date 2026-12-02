@@ -1,0 +1,41 @@
+{
+ "street": "Sint Willibrordusdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163210",
+   "addresses": [
+    "Sint Willibrordusdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusdwarsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000817875"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166828",
+   "addresses": [
+    "Sint Willibrordusdwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusdwarsstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000817871"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

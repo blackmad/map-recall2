@@ -1,0 +1,127 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098042",
+   "addresses": [
+    "Chasséstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000981718"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137079",
+   "addresses": [
+    "Chasséstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000604345"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095300",
+   "addresses": [
+    "Chasséstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000604341"
+    },
+    {
+     "address": "Chasséstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012143156"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075360",
+   "addresses": [
+    "Chasséstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000604337"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141917",
+   "addresses": [
+    "Chasséstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000604333"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145053",
+   "addresses": [
+    "Chasséstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000604328"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120610",
+   "addresses": [
+    "Chasséstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000604320"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150186",
+   "addresses": [
+    "Sint Willibrordusstraat 40B",
+    "Sint Willibrordusstraat 40A",
+    "Sint Willibrordusstraat 40C",
+    "Sint Willibrordusstraat 42A",
+    "Sint Willibrordusstraat 42B",
+    "Sint Willibrordusstraat 42C",
+    "Sint Willibrordusstraat 42D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817995"
+    },
+    {
+     "address": "Sint Willibrordusstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000817998"
+    },
+    {
+     "address": "Sint Willibrordusstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000817999"
+    },
+    {
+     "address": "Sint Willibrordusstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000818000"
+    },
+    {
+     "address": "Sint Willibrordusstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000818001"
+    },
+    {
+     "address": "Sint Willibrordusstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000817994"
+    },
+    {
+     "address": "Sint Willibrordusstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817996"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139435",
+   "addresses": [
+    "Sint Willibrordusstraat 36A",
+    "Sint Willibrordusstraat 36D",
+    "Sint Willibrordusstraat 36B",
+    "Sint Willibrordusstraat 36C",
+    "Sint Willibrordusstraat 38C",
+    "Sint Willibrordusstraat 38B",
+    "Sint Willibrordusstraat 38A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000817978"
+    },
+    {
+     "address": "Sint Willibrordusstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000817981"
+    },
+    {
+     "address": "Sint Willibrordusstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000817989"
+    },
+    {
+     "address": "Sint Willibrordusstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000817979"
+    },
+    {
+     "address": "Sint Willibrordusstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000817988"
+    },
+    {
+     "address": "Sint Willibrordusstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000817980"
+    },
+    {
+     "address": "Sint Willibrordusstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000817987"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158401",
+   "addresses": [
+    "Sint Willibrordusstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 32-H",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000817963"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164909",
+   "addresses": [
+    "Sint Willibrordusstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000817955"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158762",
+   "addresses": [
+    "Sint Willibrordusstraat 26",
+    "Sint Willibrordusstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000817939"
+    },
+    {
+     "address": "Sint Willibrordusstraat 28-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817947"
+    },
+    {
+     "address": "Sint Willibrordusstraat 28-H",
+     "use": "industriefunctie",
+     "areaM2": 108,
+     "bagId": "0363010012064219"
+    },
+    {
+     "address": "Sint Willibrordusstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012073248"
+    },
+    {
+     "address": "Sint Willibrordusstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012073249"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157815",
+   "addresses": [
+    "Sint Willibrordusstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000817931"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163326",
+   "addresses": [
+    "Sint Willibrordusstraat 22A",
+    "Sint Willibrordusstraat 22B",
+    "Sint Willibrordusstraat 22C",
+    "Sint Willibrordusstraat 22D",
+    "Sint Willibrordusstraat 22E",
+    "Sint Willibrordusstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000817923"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152971",
+   "addresses": [
+    "Sint Willibrordusstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000817919"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158727",
+   "addresses": [
+    "Sint Willibrordusstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000817915"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120127",
+   "addresses": [
+    "Sint Willibrordusstraat 14",
+    "Sint Willibrordusstraat 16A",
+    "Sint Willibrordusstraat 16B",
+    "Sint Willibrordusstraat 16C",
+    "Sint Willibrordusstraat 16D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000767103"
+    },
+    {
+     "address": "Sint Willibrordusstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000991420"
+    },
+    {
+     "address": "Sint Willibrordusstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000991421"
+    },
+    {
+     "address": "Sint Willibrordusstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991422"
+    },
+    {
+     "address": "Sint Willibrordusstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000991423"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161023",
+   "addresses": [
+    "Sint Willibrordusstraat 12A",
+    "Sint Willibrordusstraat 12B",
+    "Sint Willibrordusstraat 12C",
+    "Sint Willibrordusstraat 12D",
+    "Sint Willibrordusstraat 12E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000986008"
+    },
+    {
+     "address": "Sint Willibrordusstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000986009"
+    },
+    {
+     "address": "Sint Willibrordusstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000986010"
+    },
+    {
+     "address": "Sint Willibrordusstraat 12D",
+     "use": "industriefunctie",
+     "areaM2": 376,
+     "bagId": "0363010011122780"
+    },
+    {
+     "address": "Sint Willibrordusstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010012094579"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161676",
+   "addresses": [
+    "Sint Willibrordusstraat 10",
+    "Sint Willibrordusstraat 10A",
+    "Sint Willibrordusstraat 10B",
+    "Sint Willibrordusstraat 10C",
+    "Sint Willibrordusstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 257,
+     "bagId": "0363010001019034"
+    },
+    {
+     "address": "Sint Willibrordusstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012114722"
+    },
+    {
+     "address": "Sint Willibrordusstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012114723"
+    },
+    {
+     "address": "Sint Willibrordusstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012114724"
+    },
+    {
+     "address": "Sint Willibrordusstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012114725"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162159",
+   "addresses": [
+    "Sint Willibrordusstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000817894"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

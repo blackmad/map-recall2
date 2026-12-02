@@ -1,0 +1,105 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146800",
+   "addresses": [
+    "Witte de Withstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 114-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000874793"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071703",
+   "addresses": [
+    "Witte de Withstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 112-H",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000874785"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121433",
+   "addresses": [
+    "Witte de Withstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 110-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000874777"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109892",
+   "addresses": [
+    "Witte de Withstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 108-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000874769"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115059",
+   "addresses": [
+    "Witte de Withstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 106-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000874761"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9023838211,
+     "lngLat": [
+      4.8593135,
+      52.3689894
+     ],
+     "tags": {
+      "name": "El Marssa Coffeeshop",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

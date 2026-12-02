@@ -1,0 +1,96 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098959",
+   "addresses": [
+    "Admiraal De Ruijterweg 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 96-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000559251"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9007304228,
+     "lngLat": [
+      4.8595766,
+      52.372154
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96",
+      "addr:postcode": "1056GP",
+      "addr:street": "Admiraal De Ruijterweg",
+      "amenity": "restaurant",
+      "cuisine": "turkish",
+      "name": "Pamukkale",
+      "phone": "+31 20 689 7530",
+      "website": "https://www.pamukkale-amsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157149",
+   "addresses": [
+    "Admiraal De Ruijterweg 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 94-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001029500"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161067",
+   "addresses": [
+    "Admiraal De Ruijterweg 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 92-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001007645"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5782829378,
+     "lngLat": [
+      4.8596383,
+      52.3720253
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Cafe Kontakt"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

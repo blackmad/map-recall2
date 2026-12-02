@@ -1,0 +1,267 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163598",
+   "addresses": [
+    "Admiraal De Ruijterweg 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 126-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000559366"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163115",
+   "addresses": [
+    "Admiraal De Ruijterweg 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 124-H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000559358"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160493",
+   "addresses": [
+    "Admiraal De Ruijterweg 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 122-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000559350"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153738",
+   "addresses": [
+    "Admiraal De Ruijterweg 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 120-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000559342"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164801",
+   "addresses": [
+    "Admiraal De Ruijterweg 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 118-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000559334"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155846",
+   "addresses": [
+    "Admiraal De Ruijterweg 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 116-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000559326"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 116-H",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012114918"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 116-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012154331"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164154",
+   "addresses": [
+    "Admiraal De Ruijterweg 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 114-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000559318"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 114-H",
+     "use": "woonfunctie",
+     "areaM2": 253,
+     "bagId": "0363010011872065"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152459",
+   "addresses": [
+    "Admiraal De Ruijterweg 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 112-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000559310"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5774803478,
+     "lngLat": [
+      4.8593843,
+      52.3727978
+     ],
+     "tags": {
+      "name": "Rijwielhandel P. aan De Wiel",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157379",
+   "addresses": [
+    "Admiraal De Ruijterweg 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 110-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000559301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153312",
+   "addresses": [
+    "Admiraal De Ruijterweg 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 108-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000980054"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160851",
+   "addresses": [
+    "Admiraal De Ruijterweg 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 106-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000559287"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158510",
+   "addresses": [
+    "Admiraal De Ruijterweg 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 104-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000995104"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161059",
+   "addresses": [
+    "Admiraal De Ruijterweg 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 102-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000559272"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153629",
+   "addresses": [
+    "Admiraal De Ruijterweg 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 100-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000559264"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

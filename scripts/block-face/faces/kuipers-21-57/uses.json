@@ -1,0 +1,256 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124796",
+   "addresses": [
+    "Kuipersstraat 21",
+    "Kuipersstraat 23A",
+    "Kuipersstraat 23B",
+    "Kuipersstraat 23C",
+    "Kuipersstraat 25",
+    "Kuipersstraat 27A",
+    "Kuipersstraat 27B",
+    "Kuipersstraat 27C",
+    "Kuipersstraat 29A",
+    "Kuipersstraat 29B",
+    "Kuipersstraat 29C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000715900"
+    },
+    {
+     "address": "Kuipersstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000715904"
+    },
+    {
+     "address": "Kuipersstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000715905"
+    },
+    {
+     "address": "Kuipersstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000715906"
+    },
+    {
+     "address": "Kuipersstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000715910"
+    },
+    {
+     "address": "Kuipersstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000715914"
+    },
+    {
+     "address": "Kuipersstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000715915"
+    },
+    {
+     "address": "Kuipersstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000715920"
+    },
+    {
+     "address": "Kuipersstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000715921"
+    },
+    {
+     "address": "Kuipersstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000715922"
+    },
+    {
+     "address": "Kuipersstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000715916"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096177",
+   "addresses": [
+    "Kuipersstraat 35",
+    "Kuipersstraat 37",
+    "Kuipersstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 35-H",
+     "use": "industriefunctie",
+     "areaM2": 186,
+     "bagId": "0363010000715932"
+    },
+    {
+     "address": "Kuipersstraat 35-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010012121671"
+    },
+    {
+     "address": "Kuipersstraat 37-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010012121672"
+    },
+    {
+     "address": "Kuipersstraat 39-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010012121673"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071600",
+   "addresses": [
+    "Kuipersstraat 43",
+    "Kuipersstraat 45",
+    "Kuipersstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001013008"
+    },
+    {
+     "address": "Kuipersstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001013010"
+    },
+    {
+     "address": "Kuipersstraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000987800"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157420",
+   "addresses": [
+    "Kuipersstraat 49",
+    "Kuipersstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000961181"
+    },
+    {
+     "address": "Kuipersstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012162170"
+    },
+    {
+     "address": "Kuipersstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012162171"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163119",
+   "addresses": [
+    "Kuipersstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000715985"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153393",
+   "addresses": [
+    "Kuipersstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000715988"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158021",
+   "addresses": [
+    "Kuipersstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000715991"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10979476424,
+     "lngLat": [
+      4.9043602,
+      52.3539821
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "90",
+      "noname": "yes",
+      "panoramax": "7b3b6f98-780a-4c1a-8939-e64678e2db9f"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158945",
+   "addresses": [
+    "Van Woustraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 87-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000848913"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4544744786,
+     "lngLat": [
+      4.9016009,
+      52.3545914
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:postcode": "1072AE",
+      "addr:street": "Van Woustraat",
+      "cuisine": "cannabis_coffee_shop",
+      "name": "Coffeeshop Blue Sea",
+      "shop": "cannabis",
+      "source": "https://www.coffeeshop.tours/",
+      "website": "https://www.coffeeshop.tours/coffeeshops/blue-sea/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155955",
+   "addresses": [
+    "Van Woustraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 89-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000848921"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507157037,
+     "lngLat": [
+      4.9016793,
+      52.354565
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "89",
+      "addr:postcode": "1074AE",
+      "addr:street": "Van Woustraat",
+      "amenity": "restaurant",
+      "name": "Mozo",
+      "website": "https://www.restaurantmozo.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162704",
+   "addresses": [
+    "Van Woustraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001167727"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159723",
+   "addresses": [
+    "Van Woustraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 93-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000848936"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507148634,
+     "lngLat": [
+      4.9017626,
+      52.3544749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93-hs",
+      "addr:postcode": "1074AE",
+      "addr:street": "Van Woustraat",
+      "amenity": "fast_food",
+      "name": "Babo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6903158852,
+     "lngLat": [
+      4.9017203,
+      52.3544488
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Euronet",
+      "brand:wikidata": "Q5412010",
+      "brand:wikipedia": "en:Euronet Worldwide",
+      "description": "inside the snackbar",
+      "name": "Euronet",
+      "operator": "Euronet",
+      "operator:wikidata": "Q5412010",
+      "operator:wikipedia": "en:Euronet Worldwide"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158769",
+   "addresses": [
+    "Van Woustraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 95-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000848942"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2518809864,
+     "lngLat": [
+      4.9017574,
+      52.3544084
+     ],
+     "tags": {
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
