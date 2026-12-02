@@ -1,6 +1,6 @@
 {
  "face": "maes-113-121",
- "startedAt": "2026-12-02T00:37:51.357Z",
+ "startedAt": "2026-12-02T07:46:31.788Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -151,11 +151,11 @@
      "n": 3,
      "eaves": [
       14.53,
-      14.9
+      14.7
      ],
      "wall": [
       "#625744",
-      "#705042"
+      "#6f5042"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -188,17 +188,17 @@
     }
    ],
    "notes": [
-    "1: Gutter/cornice on left half at ~15.0; right half has a balustrade parapet at about 15.0. No gable.",
-    "2: Gutter at ~15.0; small pointed gable over the right half only, apex ~17.0, so not over the full width.",
-    "3: Gutter on left at ~14.8, parapet on right at ~14.9. No gable.",
-    "4: Overhanging gutter cornice at ~15.0, dormers above ignored.",
-    "5: Gutter cornice at ~15.0; neighbouring building at right edge ignored."
+    "1: Gutter on bracketed cornice at ~14.9 m on left half; right half has a low balustrade parapet at ~15.0 m.",
+    "2: Gutter cornice ~15.0 m; small triangular gable over the right half only, top ~17.0 m.",
+    "3: Gutter cornice ~14.7 m on left; right half parapet with balustrade ~14.8 m.",
+    "4: Continuous bracketed gutter cornice at ~15.0 m.",
+    "5: Bracketed gutter cornice at ~15.0 m; neighbouring building rises at right edge."
    ]
   },
   "corniceBands": [
    "#898578",
    "#abad98",
-   "#858678",
+   "#7d796c",
    "#7d7e6d",
    "#706c59"
   ],
@@ -231,41 +231,41 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 19827,
+     "cacheCreation": 21423,
      "cacheRead": 2028,
-     "output": 3264,
-     "total": 25121
+     "output": 3099,
+     "total": 26552
     },
-    "ms": 1,
+    "ms": 30282,
     "repair": false
    },
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 14554,
+     "cacheCreation": 16371,
      "cacheRead": 2028,
-     "output": 1781,
-     "total": 18365
+     "output": 1873,
+     "total": 20274
     },
-    "ms": 0,
+    "ms": 16365,
     "repair": true
    },
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 14840,
+     "cacheCreation": 16654,
      "cacheRead": 2028,
-     "output": 1557,
-     "total": 18427
+     "output": 1775,
+     "total": 20459
     },
-    "ms": 0,
+    "ms": 13745,
     "repair": true
    }
   ],
@@ -368,14 +368,14 @@
     "firstErrors": [
      "Invalid block face maes-113-121-d1:",
      "Invalid intent maes-101217:",
-     "front front0.balconies: stone-console already projects; drop projecting",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.doorLeaf: {span 0.8..2.6 m, leaves 1|2, panels bool, glazedUpper 0.2..0.6, fanlightPanes 1..8, arch bool}",
+     "front front0.balconies: iron-bracketed already projects; drop projecting"
     ],
     "errors": [],
     "settled": [
      {
       "component": "balconies.projecting",
-      "what": "the platform balcony already projects: projecting dropped (stone-console already projects; drop projecting)"
+      "what": "the platform balcony already projects: projecting dropped (iron-bracketed already projects; drop projecting)"
      }
     ]
    }
@@ -388,21 +388,45 @@
     "changes": {
      "windowHeights": [
       0.62,
-      0.58,
-      0.56,
+      0.62,
+      0.6,
       0.85
      ],
      "headLines": [
-      0.82,
-      0.8,
-      0.78,
+      0.86,
+      0.86,
+      0.86,
       0.9
      ]
     },
-    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1.1 m vs drawn 1.02 m (median over 2 plot(s): 149750, 097793), within 12 % or no consensus; kept; storey 1: strip window 0.53 of the storey (head 0.82) vs drawn 0.53 (3 plot(s): 101217, 101863, 097793); kept; storey 2: strip window 0.54 of the storey (head 0.7) vs drawn 0.52 (4 plot(s): 101217, 149750, 097793, 107170); kept; storey 3: strip window 0.88 of the storey (head 0.97) vs drawn 0.52 (1 plot(s): 149750)",
+    "receipt": "lean window size (strip openings, windowSize.ts): width: strip window 1.1 m vs drawn 1.02 m (median over 3 plot(s): 101863, 149750, 097793), within 12 % or no consensus; kept; storey 1: strip window 0.65 of the storey (head 0.84) vs drawn 0.6 (3 plot(s): 101217, 101863, 097793); kept; storey 2: strip window 0.54 of the storey (head 0.72) vs drawn 0.57 (5 plot(s): 101217, 101863, 149750, 097793, 107170); kept; storey 3: strip window 0.86 of the storey (head 0.97) vs drawn 0.5 (1 plot(s): 149750)",
     "unsettled": []
    }
   ],
+  "dormerTop": [
+   {
+    "pand": "0363100012101217",
+    "unread": true,
+    "receipt": "dormer top 16.5 m over the photo's 15.82 m, but something stands at 16.4 m in the strip (a pale dormer against a white sky reads as sky): not capped"
+   },
+   {
+    "pand": "0363100012149750",
+    "unread": true,
+    "receipt": "dormer top 16.5 m over the photo's 15.72 m, but something stands at 16.4 m in the strip (a pale dormer against a white sky reads as sky): not capped"
+   },
+   {
+    "pand": "0363100012097793",
+    "receipt": "dormer top 16.5 m drawn over the photo's 16.23 m roof top (+0.27): capped at strip row 204"
+   },
+   {
+    "pand": "0363100012107170",
+    "receipt": "dormer top 16.5 m drawn over the photo's 16.32 m roof top (+0.18): capped at strip row 200"
+   }
+  ],
+  "doorRead": {
+   "tokens": 6982,
+   "settled": []
+  },
   "skyOverCornice": [
    1,
    2,
@@ -413,102 +437,44 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 20471,
-    "note": "This pass shortens the top-floor windows, adds a second door to every ground floor, lowers plot 2's gable, makes the dormers white stone and lowers the roof pitch so the dormers stand against the sky, and gives plot 2 its yellow stone bands. Two things are left alone: the low raised brick parapets over axes 2-3 on plots 1 and 3 are too small to draw (smaller than the kit's 0.5 minimum rise), and plot 2's bands still need their bandLines and bandHeights set, which this pass did not include.",
+    "tokens": 21722,
+    "note": "The house count, gable and balconies already match the photo, so I made three fixes: shorter top-floor windows, their heads set lower, and darker brick on the window arches; two features I couldn't draw are left as limits: the five ground-floor openings per plot (door, window, door, window, window) under four window bays above, and the thin yellow stone bands on plot 2.",
     "applied": [
      {
       "op": "set",
       "plot": null,
       "design": "d1",
+      "front": null,
       "scope": "front",
       "field": "windowHeights",
-      "valueJson": "[0.62,0.58,0.56,0.64]",
-      "why": "In the photo the top-floor windows are as short as the ones on the floors below, about 0.64 of the storey. The render draws them much taller, almost up to the cornice."
+      "valueJson": "[0.62,0.62,0.6,0.52]",
+      "why": "In the photo the top-floor windows are no taller than the ones below (about 90 px), with a wide band of brick between their heads and the cornice. The render draws them much taller, running right up to the cornice."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
+      "front": null,
       "scope": "front",
       "field": "headLines",
-      "valueJson": "[0.82,0.8,0.78,0.82]",
-      "why": "The photo shows brick wall and a brick arch between the top window heads and the cornice. Lowering the head line to match the floors below gives that gap."
+      "valueJson": "[0.86,0.86,0.86,0.68]",
+      "why": "On every plot the top-storey window heads sit well below the cornice, at about two-thirds of the storey height, with brick frieze and wall above them. The render puts them at 0.9, right under the cornice."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
-      "scope": "front",
-      "field": "grounds.main.groundFront",
-      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"door\",\"window\",\"door\",\"window\"],\"evidence\":\"every house shows two red-brown doors on the ground floor (street door at the left and a second door at the third axis) with windows between and beside them\"}",
-      "why": "Every plot in the photo has two red-brown entrance doors on the ground floor, at axes 0 and 2. The render draws only one door."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.gable.crownRise",
-      "valueJson": "0.6",
-      "why": "On plot 2 the pointed gable's apex stands about 0.6 of the top-storey height above the cornice. The render draws it taller."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.main.dormerBody",
-      "valueJson": "\"stone\"",
-      "why": "The dormers in the photo are white ornate aedicules that stand against the sky, not dark timber boxes."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.gable.dormerBody",
-      "valueJson": "\"stone\"",
-      "why": "The dormer on plot 2 is also a white ornamented aedicule."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bands",
-      "valueJson": "\"painted\"",
-      "why": "Plot 2 alone has yellow stone stripes across the piers at transom height on storeys 1 to 3, plus yellow blocks at the window heads and the ground-floor arches."
-     },
-     {
-      "op": "set",
-      "plot": 2,
-      "design": null,
-      "front": 0,
+      "front": null,
       "scope": "palette",
-      "field": "palette.stone",
-      "valueJson": "\"#c9b25a\"",
-      "why": "The stone stripes, blocks and ground-floor arch dressings on plot 2 read clearly yellow-ochre in the photo, not white."
+      "field": "band",
+      "valueJson": "\"#5e4238\"",
+      "why": "The relieving arches over the windows in the photo are dark brown brick, only a little darker than the wall. The render draws them in a bright orange-red that stands out much more."
      }
     ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d1",
-       "scope": "roof",
-       "field": "roof.pitchDeg",
-       "valueJson": "25",
-       "why": "On all five plots the photo shows sky directly above the cornice, with no slate face. Only the white dormers stand up against the sky, so the roof should be low and out of sight."
-      },
-      "why": "Invalid block face maes-113-121: |  - Invalid intent maes-101217: |  - roof: unknown field roof"
-     }
-    ],
+    "refused": [],
     "guard": {
      "kept": [
-      "d1",
-      "own-101863"
+      "d1"
      ],
      "worse": []
     }
@@ -524,6 +490,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": true,
       "detail": "upper window storeys: strip unread or no consensus ([2,1,3,2,3]); not gated",
@@ -538,13 +509,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: none read (2 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 1.472 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.493 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -554,7 +525,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (101217, 101863, 149750, 097793, 107170)"
+      "detail": "5 dormered pands, every dormer under its roof's top; 4 proud over a stated low roof, within the 3DBAG max (101217, 149750, 097793, 107170)"
      },
      {
       "id": "plots-drawn",
@@ -577,18 +548,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (3 plot(s)), height share strip-drawn -0.03 (9 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -15 deg, too saturated (+0.11); 101863 hue -16 deg, too saturated (+0.10); 149750 hue -19 deg, too saturated (+0.12); 097793 too saturated (+0.11); 107170 hue -14 deg, too saturated (+0.11)"
+      "detail": "101217 hue -14 deg, too saturated (+0.12); 101863 hue -18 deg, too saturated (+0.10); 149750 hue -19 deg, too saturated (+0.12); 097793 hue -13 deg, too saturated (+0.11); 107170 hue -14 deg, too saturated (+0.11)"
      }
     ],
-    "triangles": 14193,
+    "triangles": 14663,
     "instancing": {
      "groups": [
       [
@@ -598,7 +579,7 @@
        5
       ]
      ],
-     "savedPercent": 60.8
+     "savedPercent": 60.6
     }
    },
    {
@@ -610,6 +591,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": true,
       "detail": "upper window storeys: strip unread or no consensus ([2,1,3,2,3]); not gated",
@@ -624,13 +610,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: none read (2 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 1.395 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.397 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -640,7 +626,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (101217, 101863, 149750, 097793, 107170)"
+      "detail": "5 dormered pands, every dormer under its roof's top; 2 proud over a stated low roof, within the 3DBAG max (101217, 149750)"
      },
      {
       "id": "plots-drawn",
@@ -663,18 +649,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (3 plot(s)), height share strip-drawn -0.03 (9 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -15 deg, too saturated (+0.11); 101863 hue -16 deg, too saturated (+0.09); 149750 hue -18 deg, too saturated (+0.11); 097793 hue -13 deg, too saturated (+0.10); 107170 hue -15 deg, too saturated (+0.11)"
+      "detail": "101217 hue -15 deg, too saturated (+0.11); 101863 hue -16 deg, too saturated (+0.09); 149750 hue -17 deg, too saturated (+0.12); 097793 hue -13 deg, too saturated (+0.10); 107170 hue -16 deg, too saturated (+0.11)"
      }
     ],
-    "triangles": 14193,
+    "triangles": 14663,
     "instancing": {
      "groups": [
       [
@@ -684,7 +680,7 @@
        5
       ]
      ],
-     "savedPercent": 60.8
+     "savedPercent": 60.6
     }
    },
    {
@@ -696,6 +692,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": true,
       "detail": "upper window storeys: strip unread or no consensus ([2,1,3,2,3]); not gated",
@@ -710,13 +711,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: none read (2 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.980 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.066 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -726,7 +727,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (101217, 101863, 149750, 097793, 107170)"
+      "detail": "5 dormered pands, every dormer under its roof's top; 2 proud over a stated low roof, within the 3DBAG max (101217, 149750)"
      },
      {
       "id": "plots-drawn",
@@ -749,18 +750,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (3 plot(s)), height share strip-drawn -0.03 (9 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -14 deg; 101863 hue -16 deg; 149750 hue -17 deg; 097793 hue -12 deg; 107170 hue -14 deg"
+      "detail": "101217 hue -16 deg; 101863 hue -17 deg; 149750 hue -17 deg; 097793 hue -13 deg; 107170 hue -12 deg"
      }
     ],
-    "triangles": 14193,
+    "triangles": 14663,
     "instancing": {
      "groups": [
       [
@@ -770,7 +781,7 @@
        5
       ]
      ],
-     "savedPercent": 60.8
+     "savedPercent": 60.6
     }
    },
    {
@@ -782,6 +793,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": true,
       "detail": "upper window storeys: strip unread or no consensus ([2,1,3,2,3]); not gated",
@@ -796,13 +812,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: none read (2 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.012 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.006 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -812,7 +828,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (101217, 101863, 149750, 097793, 107170)"
+      "detail": "5 dormered pands, every dormer under its roof's top; 2 proud over a stated low roof, within the 3DBAG max (101217, 149750)"
      },
      {
       "id": "plots-drawn",
@@ -835,18 +851,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (3 plot(s)), height share strip-drawn -0.03 (9 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -14 deg; 101863 hue -17 deg; 149750 hue -19 deg; 097793 hue -13 deg; 107170 hue -14 deg"
+      "detail": "101217 hue -15 deg; 101863 hue -16 deg; 149750 hue -21 deg; 097793 ok; 107170 hue -16 deg"
      }
     ],
-    "triangles": 14193,
+    "triangles": 14663,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -861,6 +887,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": true,
       "detail": "upper window storeys: strip unread or no consensus ([2,1,3,2,3]); not gated",
@@ -875,13 +906,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: none read (1 voting plots); not gated",
+      "detail": "souterrain: none read (2 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.032 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.010 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -891,7 +922,7 @@
      {
       "id": "dormers-on-roof",
       "pass": true,
-      "detail": "5 dormered pands, every dormer under its roof's top; 5 proud over a stated low roof, within the 3DBAG max (101217, 101863, 149750, 097793, 107170)"
+      "detail": "5 dormered pands, every dormer under its roof's top; 2 proud over a stated low roof, within the 3DBAG max (101217, 149750)"
      },
      {
       "id": "plots-drawn",
@@ -914,18 +945,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn 1.08 (2 plot(s)), height share strip-drawn 0.02 (8 storey reading(s))",
+      "detail": "d1: width strip/drawn 1.08 (3 plot(s)), height share strip-drawn -0.03 (9 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "101217 hue -14 deg; 101863 hue -15 deg; 149750 hue -18 deg; 097793 hue -13 deg; 107170 hue -14 deg"
+      "detail": "101217 hue -13 deg; 101863 hue -16 deg; 149750 hue -20 deg; 097793 hue -16 deg; 107170 hue -13 deg"
      }
     ],
-    "triangles": 14521,
+    "triangles": 14663,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -939,43 +980,37 @@
    "kind": "shared",
    "plots": [
     1,
+    2,
     3,
     4,
     5
-   ]
-  },
-  {
-   "id": "own-101863",
-   "kind": "own",
-   "plots": [
-    2
    ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "doorBay",
-   "what": "ground has five openings (door, window, door, window, window) with two front doors; only one door drawn, all plots (plots 1, 2, 3, 4, 5)"
-  },
-  {
-   "component": "windowHead",
-   "what": "ground-floor doors and left window under round/segmental brick arches with red rings, right ground windows square, all plots (plots 1, 2, 3, 4, 5)"
-  },
-  {
    "component": "bands",
-   "what": "yellow/cream painted accent lines at head and sill levels and painted ground arches on plot 2 only (plots 1, 2, 3, 4, 5)"
+   "what": "plot 2 only: yellow glazed-brick accent courses at sill and transom lines and yellow blocks at the window jambs on storeys 0-3 (plots 1, 2, 3, 4, 5)"
   },
   {
    "component": "parapet",
-   "what": "brick dentil parapet over the right half of the cornice on plots 1 and 3, gutter on the left half (plots 1, 2, 3, 4, 5)"
+   "what": "plots 1 and 3: a raised brick parapet with corbelled dentil frieze over the right half of the front, above the eaves line (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "dormers",
-   "what": "left dormer has an ornate crested lid, right dormer plain flat, all plots (plots 1, 2, 3, 4, 5)"
+   "component": "doorBay",
+   "what": "plain house ground on plots 1-5 shows five openings (door, window, door, window, window) under four upper axes, two house doors per plot; the plain ground draws one door at doorBay 0 and windows on the other axes (plots 1, 2, 3, 4, 5)"
+  },
+  {
+   "component": "dormerStyle",
+   "what": "left dormer on each plot has an ornate curved crested lid with finial, the right one a plain flat lid (plots 1, 2, 3, 4, 5)"
   },
   {
    "component": "balconies.projecting",
-   "what": "stone-console balconies already project; projecting flag dropped, all plots (plots 1, 2, 3, 4, 5)"
+   "what": "the platform balcony already projects: projecting dropped (iron-bracketed already projects; drop projecting) (plots 1, 2, 3, 4, 5)"
+  },
+  {
+   "component": "doorLeaf.panels",
+   "what": "house doors on all plots show four raised panels; the kit takes only panelled yes/no, not a panel count (plots 1, 2, 3, 4, 5)"
   }
  ],
  "staged": {
@@ -984,10 +1019,15 @@
   "sheet": "artifacts/lean-faces/maes-113-121/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "revise-p2": 20471
+  "front-read": 9698,
+  "author": 26552,
+  "author-repair": 20274,
+  "author-reconcile": 20459,
+  "door-read": 6982,
+  "revise-p2": 21722
  },
  "status": "staged",
  "why": "self-check and judge pass; manifest entry staged, not installed",
- "tokens": 20471,
- "seconds": 75
+ "tokens": 105687,
+ "seconds": 241
 }

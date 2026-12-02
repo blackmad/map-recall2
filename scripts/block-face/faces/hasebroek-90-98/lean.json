@@ -1,6 +1,6 @@
 {
  "face": "hasebroek-90-98",
- "startedAt": "2026-12-02T00:26:19.452Z",
+ "startedAt": "2026-12-02T07:42:55.374Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -125,7 +125,7 @@
      "n": 1,
      "eaves": [
       14.03,
-      12.9
+      13.1
      ],
      "wall": [
       "#695239",
@@ -138,7 +138,7 @@
      "n": 2,
      "eaves": [
       14.45,
-      12.9
+      13
      ],
      "wall": [
       "#56442b",
@@ -151,11 +151,11 @@
      "n": 3,
      "eaves": [
       14.2,
-      13.9
+      13
      ],
      "wall": [
       "#604c33",
-      "#634537"
+      "#624436"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -164,46 +164,46 @@
      "n": 4,
      "eaves": [
       13.97,
-      13
+      13.1
      ],
      "wall": [
       "#ab8963",
-      "#b07c5f"
+      "#785748"
      ],
-     "family": "red-orange",
+     "family": "red-brown",
      "how": "clamped"
     },
     {
      "n": 5,
      "eaves": [
       13.95,
-      13.8
+      13
      ],
      "wall": [
       "#bf956c",
-      "#b07c5e"
+      "#84523b"
      ],
-     "family": "red-orange",
+     "family": "red-brown",
      "how": "clamped"
     }
    ],
    "notes": [
-    "1: Projecting brick/stucco cornice with tiled roof and two dormers above; no gable.",
-    "2: Cornice on right part at ~12.9; triangular gable over left two-thirds with shoulders near 13.9; trees obscure.",
-    "3: Plain triangular gable over most of the width, shoulders at ~13.9; small cornice on left edge at 12.9.",
-    "4: Gable over left two-thirds with shoulders ~13.9; cornice on right at ~13.0; bright washed-out photo.",
-    "5: Triangular gable over most of width, shoulders ~13.8; cornice at left edge ~13.0."
+    "1: Stucco cornice under a tiled roof with two dormers; no gable.",
+    "2: Cornice read on the right-hand part; a point gable stands over the left part. Branches cover some of the top.",
+    "3: Cornice on the left part; a point gable stands over the right part.",
+    "4: Cornice on the right part, seen against bright sky; a point gable stands over the left part. Bare branches cross the front.",
+    "5: Cornice on the left part; a point gable stands over the right part."
    ]
   },
   "corniceBands": [
-   "#53442f",
-   "#60573f",
-   "#75705b",
-   "#bdb190",
-   "#cdb998"
+   "#8f7f5e",
+   "#6b5e47",
+   "#69634f",
+   "#cabc9c",
+   "#bba580"
   ],
   "partition": {
-   "method": "code+model",
+   "method": "code",
    "designs": [
     {
      "id": "d1",
@@ -217,13 +217,18 @@
      "crowns": [
       [
        "0363100012117742",
+       "0363100012069093"
+      ],
+      [
        "0363100012117879",
        "0363100012091668",
-       "0363100012121449",
-       "0363100012069093"
+       "0363100012121449"
       ]
      ],
-     "mirrored": []
+     "mirrored": [
+      "0363100012117879",
+      "0363100012121449"
+     ]
     }
    ],
    "unclear": []
@@ -231,98 +236,41 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 18535,
+     "cacheCreation": 20076,
      "cacheRead": 2028,
-     "output": 3878,
-     "total": 24443
+     "output": 3285,
+     "total": 25391
     },
-    "ms": 0,
+    "ms": 31658,
     "repair": false
    },
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 15003,
+     "cacheCreation": 16199,
      "cacheRead": 2028,
-     "output": 1997,
-     "total": 19030
+     "output": 1521,
+     "total": 19750
     },
-    "ms": 0,
+    "ms": 11555,
     "repair": true
    }
   ],
   "reconcile": {
-   "mismatches": [
-    {
-     "design": "d1",
-     "n": 1,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "fix": "plot 1's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
-    },
-    {
-     "design": "d1",
-     "n": 3,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
-    },
-    {
-     "design": "d1",
-     "n": 4,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
-    }
-   ],
+   "mismatches": [],
    "receipts": [
     {
      "design": "d1",
      "n": 1,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 2,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 3,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "how": "repair"
-    },
-    {
-     "design": "d1",
-     "n": 4,
-     "field": "ground",
-     "read": "house",
-     "drawn": "pui",
-     "how": "repair"
+     "field": "roof",
+     "read": "dormers stand 1.95 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 2.57 m (median roof max - eaves): roof.rise 0.86 (2.58 m) and dormerFloor",
+     "drawn": "roof.rise 0.4 (1.20 m)",
+     "how": "code"
     }
    ]
   },
@@ -336,7 +284,11 @@
      4,
      5
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face hasebroek-90-98-d1:",
+     "Invalid intent hasebroek-117742:",
+     "front front0.doorLeaf: {span 0.8..2.6 m, leaves 1|2, panels bool, glazedUpper 0.2..0.6, fanlightPanes 1..8, arch bool}"
+    ],
     "errors": [],
     "settled": []
    }
@@ -349,21 +301,25 @@
     "changes": {
      "windowHeights": [
       0.62,
-      0.69,
-      0.6,
-      0.58
+      0.58,
+      0.74,
+      0.71
      ],
      "headLines": [
-      0.86,
-      0.74,
-      0.86,
-      0.86
+      0.82,
+      0.8,
+      0.82,
+      0.79
      ]
     },
-    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.72 of the storey (head 0.74) vs drawn 0.6 (1 plot(s): 069093); storey 2: strip window 0.57 of the storey (head 0.69) vs drawn 0.6 (4 plot(s): 117742, 117879, 091668, 069093); kept; storey 3: strip window 0.64 of the storey (head 0.71) vs drawn 0.56 (4 plot(s): 117742, 117879, 091668, 069093); kept",
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.61 of the storey (head 0.63) vs drawn 0.55 (1 plot(s): 069093); kept; storey 2: strip window 0.74 of the storey (head 0.65) vs drawn 0.55 (1 plot(s): 069093); storey 3: strip window 0.71 of the storey (head 0.66) vs drawn 0.51 (1 plot(s): 069093)",
     "unsettled": []
    }
   ],
+  "doorRead": {
+   "tokens": 5653,
+   "settled": []
+  },
   "skyOverCornice": [
    1,
    2,
@@ -374,54 +330,136 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 18904,
-    "note": "I fixed the bay order on plots 2 and 4, which have their narrow window column over the door on the right, and removed the shop-style front on plot 5's ground floor so it shows plain brick with a door and windows. In the photo the narrow windows are short, but I couldn't make them shorter with the fields available, so they are still drawn too tall.",
+    "tokens": 20928,
+    "note": "On plots 2–5 the photo shows sky right above the cornice with the dormers standing clear, so I lowered the roof there (low pitch, no tiled roof face, dormers keep their timber bodies). Plot 1 keeps its visible red tile roof face; the gables, bays, windows and doors already match.",
     "applied": [
      {
       "op": "set",
       "plot": 2,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1.1,1.1,0.8]",
-      "why": "Photo plot 2 has two wide windows on the left and the narrow window axis over the door on the right; the render puts the narrow bay on the left."
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "rise",
+      "valueJson": "0.3",
+      "why": "Plot 2 photo: sky sits right above the cornice beside the gable, and the right dormer stands clear against it. No red tile face shows, but the render draws a tall tiled roof."
      },
      {
       "op": "set",
       "plot": 2,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"2\":\"casement-small-panes\"}",
-      "why": "The small narrow window sits on the right axis above the door in plot 2's photo. The left axis has a wide gridded-toplight window, not the narrow gridded one."
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "pitchDeg",
+      "valueJson": "30",
+      "why": "Plot 2: the roof behind the cornice is low and can't be seen from the street."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "dormerFloor",
+      "valueJson": "null",
+      "why": "Plot 2: the dormer stands clear against the sky, not on a roof face (it keeps its timber body)."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "rise",
+      "valueJson": "0.3",
+      "why": "Plot 3 photo: the left dormer stands against the sky right above the cornice. No tile roof face shows."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "pitchDeg",
+      "valueJson": "30",
+      "why": "Plot 3: the roof is low and out of sight behind the cornice."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "dormerFloor",
+      "valueJson": "null",
+      "why": "Plot 3: the dormer stands clear against the sky."
      },
      {
       "op": "set",
       "plot": 4,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1.1,1.1,0.8]",
-      "why": "Photo plot 4 has the wide pair under the gable on the left and the narrow axis on the right over the door; the render has the narrow bay on the left."
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "rise",
+      "valueJson": "0.3",
+      "why": "Plot 4 photo: the right dormer stands against the sky right above the cornice. No red tile face shows."
      },
      {
       "op": "set",
       "plot": 4,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"2\":\"casement-small-panes\"}",
-      "why": "Plot 4's narrow window column is the right axis above the door in the photo, not the left one."
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "pitchDeg",
+      "valueJson": "30",
+      "why": "Plot 4: the roof is low and out of sight behind the cornice."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "dormerFloor",
+      "valueJson": "null",
+      "why": "Plot 4: the dormer stands clear against the sky."
      },
      {
       "op": "set",
       "plot": 5,
-      "scope": "front",
-      "field": "groundFront",
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "rise",
+      "valueJson": "0.3",
+      "why": "Plot 5 in the strip photo: the white dormer left of the gable stands against the sky right above the cornice. No tile face shows."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "pitchDeg",
+      "valueJson": "30",
+      "why": "Plot 5: the roof is low and out of sight behind the cornice."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "front": null,
+      "scope": "roof",
+      "field": "dormerFloor",
       "valueJson": "null",
-      "why": "Photo plot 5's ground storey is plain brick with a double door on the left and two ordinary windows, like its neighbours. There is no white panelled pui with big glazing."
+      "why": "Plot 5: the dormer stands clear against the sky."
      }
     ],
     "refused": [],
     "guard": {
      "kept": [
-      "d1",
+      "own-117879",
+      "own-091668",
+      "own-121449",
       "own-069093"
      ],
      "worse": []
@@ -438,6 +476,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
@@ -452,13 +495,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "detail": "souterrain: none read (1 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.829 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.824 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -491,21 +534,36 @@
       "detail": "no parapet front"
      },
      {
-      "id": "window-size",
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 1 (117742) roof 15.33 m, photo 14.40 m (+0.93)"
+     },
+     {
+      "id": "roof-over-sky-near",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (9 storey reading(s))",
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.19 (3 storey reading(s)); drawn windows shorter than the photo's",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "117742 hue -14 deg; 117879 hue -14 deg, too light (+0.13); 091668 hue -15 deg; 121449 too saturated (+0.20); 069093 too saturated (+0.16)"
+      "detail": "117742 ok; 117879 hue -13 deg, too light (+0.13); 091668 hue -13 deg; 121449 too dark (-0.15); 069093 too dark (-0.18)"
      }
     ],
-    "triangles": 9108,
+    "triangles": 10830,
     "instancing": {
-     "groups": [],
-     "savedPercent": 0
+     "groups": [
+      [
+       2,
+       4
+      ]
+     ],
+     "savedPercent": 20
     }
    },
    {
@@ -517,6 +575,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
@@ -531,13 +594,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "detail": "souterrain: none read (1 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.816 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.804 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -570,21 +633,36 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 1 (117742) roof 15.33 m, photo 14.40 m (+0.93)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (9 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "117742 hue -13 deg; 117879 hue -16 deg, too light (+0.13); 091668 hue -15 deg; 121449 too saturated (+0.20); 069093 too saturated (+0.15)"
+      "detail": "117742 ok; 117879 hue -13 deg, too light (+0.13); 091668 hue -13 deg; 121449 too dark (-0.14); 069093 too dark (-0.18)"
      }
     ],
-    "triangles": 9108,
+    "triangles": 10830,
     "instancing": {
-     "groups": [],
-     "savedPercent": 0
+     "groups": [
+      [
+       2,
+       4
+      ]
+     ],
+     "savedPercent": 20
     }
    },
    {
@@ -596,6 +674,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
@@ -610,13 +693,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "detail": "souterrain: none read (1 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.017 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.984 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -649,18 +732,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 1 (117742) roof 15.33 m, photo 14.40 m (+0.93)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (9 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "117742 hue -13 deg; 117879 hue -16 deg; 091668 hue -14 deg; 121449 too saturated (+0.13); 069093 too saturated (+0.12)"
+      "detail": "117742 ok; 117879 ok; 091668 hue -14 deg; 121449 hue -12 deg; 069093 ok"
      }
     ],
-    "triangles": 9108,
+    "triangles": 10830,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -675,6 +768,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
@@ -689,13 +787,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "detail": "souterrain: none read (1 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.022 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.015 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -728,18 +826,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 1 (117742) roof 15.33 m, photo 14.40 m (+0.93)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (9 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "117742 hue -12 deg; 117879 hue -16 deg; 091668 hue -15 deg; 121449 too saturated (+0.13); 069093 too saturated (+0.12)"
+      "detail": "117742 ok; 117879 ok; 091668 hue -14 deg; 121449 hue -13 deg; 069093 ok"
      }
     ],
-    "triangles": 9108,
+    "triangles": 10830,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -754,6 +862,11 @@
       "detail": "all compile gates and interference pass"
      },
      {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
       "id": "opening-rows",
       "pass": false,
       "detail": "upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
@@ -768,13 +881,13 @@
      {
       "id": "souterrain",
       "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "detail": "souterrain: none read (1 voting plots); not gated",
       "design": "d1"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.021 (5 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.015 (5 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -807,18 +920,28 @@
       "detail": "no parapet front"
      },
      {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "1 roof top(s) read, none over the photo's by more than 0.6 m"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (9 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (3 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "117742 hue -12 deg; 117879 hue -14 deg; 091668 hue -15 deg; 121449 too saturated (+0.13); 069093 too saturated (+0.12)"
+      "detail": "117742 ok; 117879 ok; 091668 hue -14 deg; 121449 hue -13 deg; 069093 ok"
      }
     ],
-    "triangles": 9048,
+    "triangles": 10831,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -831,9 +954,27 @@
    "id": "d1",
    "kind": "shared",
    "plots": [
-    1,
-    2,
-    3,
+    1
+   ]
+  },
+  {
+   "id": "own-117879",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  },
+  {
+   "id": "own-091668",
+   "kind": "own",
+   "plots": [
+    3
+   ]
+  },
+  {
+   "id": "own-121449",
+   "kind": "own",
+   "plots": [
     4
    ]
   },
@@ -847,20 +988,16 @@
  ],
  "schemaLimits": [
   {
-   "component": "bayWidths / axisWindows per plot",
-   "what": "plots 2 and 4 are mirrored: wide pair left and narrow small-pane axis right; the kit takes one bay order for the design (plots 1, 2, 3, 4, 5)"
+   "component": "bands",
+   "what": "small green glazed tile accents (dots and squares) set in the brick between storeys under the windows, all plots (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "per-axis windowHeights",
-   "what": "the narrow-axis windows are shorter, squarer than the tall wide windows on every upper storey, all plots (plots 1, 2, 3, 4, 5)"
+   "component": "balconies",
+   "what": "low iron rails across the lower sash of the tall upper windows (not French balconies), plots 2-5 (plots 1, 2, 3, 4, 5)"
   },
   {
-   "component": "wall tile insets",
-   "what": "small green/cream ceramic tile inlays in the brick between storeys, under each window, all plots (plots 1, 2, 3, 4, 5)"
-  },
-  {
-   "component": "window guard rails",
-   "what": "low iron rails across the lower part of the wide upper windows (not balconies), plots 2-5 (plots 1, 2, 3, 4, 5)"
+   "component": "axisWindows",
+   "what": "the narrow axis has shorter, smaller windows than the two tall axes on every upper storey, all plots (plots 1, 2, 3, 4, 5)"
   }
  ],
  "staged": {
@@ -869,14 +1006,14 @@
   "sheet": "artifacts/lean-faces/hasebroek-90-98/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 7403,
-  "partition": 11353,
-  "author": 24443,
-  "author-reconcile": 19030,
-  "revise-p2": 18904
+  "front-read": 8361,
+  "author": 25391,
+  "author-repair": 19750,
+  "door-read": 5653,
+  "revise-p2": 20928
  },
  "status": "held:self-check",
  "why": "opening-rows/d1: upper window storeys: strip 2 (80 % of 5 plots) vs model 3",
- "tokens": 81133,
- "seconds": 46
+ "tokens": 80083,
+ "seconds": 153
 }

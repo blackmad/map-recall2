@@ -36,6 +36,8 @@ import {CURVED_GABLES, type FrontRoofHint} from './frontRoofSpecs.ts';
 import {pandRoofFacts} from '../buildingRecipe/houseFrontRoof.ts';
 import {fillIntentSlots, type KitRetailInput, type SlotDecision} from '../kitRetail/kitRetail.ts';
 import {addCornerShop, type CornerShopReport} from '../kitRetail/cornerShop.ts';
+/** A trim-bodied dormer standing this far over its drawn roof top has nothing behind it (`dormers-hosted`). */
+export const DORMER_HOST_OVER_M = 0.3;
 export {SADDLE_FULL_FRONT_DROP_M, crossGablesOf, frontRoofSpecs, type FrontRoofHint} from './frontRoofSpecs.ts';
 export {pandRoofFacts, type PandRoofOptions} from '../buildingRecipe/houseFrontRoof.ts';
 
@@ -796,6 +798,20 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // dormers (lennepkade-1-17) from a roof drawn too low; absent fields are left out, so other reports are unchanged.
     const said = intent.roof && (intent.roof.pitchDeg !== undefined || intent.roof.rise !== undefined) ? {statedRoof: {...(intent.roof.pitchDeg !== undefined ? {pitchDeg: intent.roof.pitchDeg} : {}), ...(intent.roof.rise !== undefined ? {rise: intent.roof.rise} : {}), ...(intent.roof.dormerFloor ? {dormerFloor: true} : {})}, factsMaxM: cm(factsMax)} : {};
     const dormers = dormerTops.length ? {topM: cm(Math.max(...dormerTops)), riseM: cm(highest.heightM), roofTopM: cm(recipe?.kind === 'front' ? recipe.crownTopM ?? factsMax : factsMax), ...said} : undefined;
+    // Round 20 (hooch-8-22): a trim-bodied dormer (a white roof box: `dormerStyle` flat or plain without `dormerBody`) is
+    // hosted by the roof behind it; standing more than DORMER_HOST_OVER_M over the drawn roof top its body is trim (frame)
+    // with neither wall nor roof behind it, which the install audit refuses as glazing in the air (opening-outside, 16.5 m2
+    // on 1.8 m flat dormers over a 1.07 m roof). The kit refuses the compile instead of guessing a roof the photo does
+    // not show; the repair is the author's: a lower dormer (dormerSize.rise), a body (dormerBody), or roof.dormerFloor.
+    // Only on a stated low roof (`roof.rise`, no `dormerFloor`): the case the revise's "dormers proud against the sky" ask
+    // makes, and the only one where the roof top is the author's; installed faces with proud trim dormers over a 3DBAG or
+    // crown-line top (bilder-166802-235892, java-93-149-r1) pass the install audit and are left alone. Only written when such
+    // a dormer exists, so other reports are unchanged.
+    if (dormers && intent.roof.rise !== undefined && !intent.roof.dormerFloor) {
+      const unhosted = streetDormers.filter(d => d.wallSurface === 'trim' && d.bottomM + d.heightM + (d.roofRiseM ?? 0) > dormers.roofTopM + DORMER_HOST_OVER_M);
+      if (unhosted.length) g(pand, 'dormers-hosted', false, {dormerTopM: dormers.topM, roofTopM: dormers.roofTopM},
+        `trim-bodied dormers stand ${cm(dormers.topM - dormers.roofTopM)} m over the roof top (over ${DORMER_HOST_OVER_M} m): lower them under the roof (dormerSize.rise), give them a body (dormerBody brick/stone/zinc/timber) or state roof.dormerFloor`);
+    }
     perPand.push({pand: intent.pandId, slug: intent.id, triangles: t.length, eavesM: f0.eavesM, roofMaxM: cm(roofMax), roofMaxFactsM: cm(factsMax), storeyHeightsM: f0.storeyHeightsM, fronts: fit.report.fronts.map(f => ({id: f.id, widthM: f.widthM, eavesM: f.eavesM, storeyHeightsM: f.storeyHeightsM})), ...(dormers ? {dormers} : {})});
   }
   // Interference along each party line.

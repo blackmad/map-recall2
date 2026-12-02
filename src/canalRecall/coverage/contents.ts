@@ -53,7 +53,7 @@ export type ContentItems = {
 /** Body keys that are measurements, not kit components. */
 const MEASURES = new Set([
   'storeys', 'bays', 'bayWidths', 'storeyHeights', 'windowHeights', 'headLines', 'windowShare', 'bandLines', 'bandHeights',
-  'bandTransomAt', 'axisGrid', 'storeyBayWidths', 'bandStoreys', 'bandPiers', 'courseStoreys',
+  'bandTransomAt', 'axisGrid', 'storeyBayWidths', 'bandStoreys', 'bandPiers', 'glassTone', 'courseStoreys',
 ]);
 const word = (v: unknown): string | null => typeof v === 'string' && v.length <= 40 ? v : null;
 

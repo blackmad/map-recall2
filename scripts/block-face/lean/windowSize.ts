@@ -195,7 +195,9 @@ if (process.argv[1]?.endsWith('lean/windowSize.ts')) {
   const raw = await readRaw(arg('strip') ?? path.join('staging/block-face', face, 'strip.jpg'));
   const fc = JSON.parse(fs.readFileSync(path.join(dir, 'review', 'facade-compare.json'), 'utf8'));
   const intent = JSON.parse(fs.readFileSync(path.join(dir, 'intent.json'), 'utf8')) as BlockFaceIntent;
-  const rs = frontReadings(raw, {spans: strip.spans, ppm: strip.pixelsPerMetre, heightM: strip.heightM, fc, intent, designOf: designOfIntent(intent)});
+  // --split-all: read every multi-front plot as a measured split (FRONT_SPLIT.groupM), as the run does after measureSplits.
+  const measured = process.argv.includes('--split-all') ? new Map<string, number>(fc.map((x: any, i: number) => (x?.fronts?.length ?? 0) > 1 ? [strip.spans[i].pandId, FRONT_SPLIT.groupM] as [string, number] : null).filter((x: any) => x)) : undefined;
+  const rs = frontReadings(raw, {spans: strip.spans, ppm: strip.pixelsPerMetre, heightM: strip.heightM, fc, intent, designOf: designOfIntent(intent), ...(measured ? {measured} : {})});
   const f = (w: WindowsReading | null) => w ? `w${w.windowM} n${w.count} h ${w.storeys.map(s => s ? `${s.storey}:${s.heightShare}/${s.headShare}` : '-').join(' ')}` : '-';
   if (!process.argv.includes('--quiet')) for (const r of rs) console.log(`${r.pandId.slice(-6)} ${r.design}#${r.front} ${r.widthM} m\n   strip ${f(r.strip)}\n   drawn ${f(r.drawn)}`);
   for (const c of windowSizeCheck(rs)) console.log(`${c.pass ? 'ok  ' : 'FAIL'} ${c.detail}`);

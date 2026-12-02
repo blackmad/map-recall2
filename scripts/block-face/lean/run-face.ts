@@ -31,6 +31,7 @@ import {foldThinTopStoreys, settleCrownSeries} from '../../../src/canalRecall/bl
 import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
 import {keepInFamily, screenedHold, seriesFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
+import {kitRepairs} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {capDesignCrowns} from '../../../src/canalRecall/blockFace/lean/author.ts';
@@ -50,9 +51,16 @@ import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerd
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
-import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {poolPlotStoreys, settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRails.ts';
-import {measureSplits, readRaw} from './windowSize.ts';
+import {frontReadings, measureSplits, readRaw} from './windowSize.ts';
+import {archToneReads} from './archTone.ts';
+import {groundReads} from './groundRun.ts';
+import {settleGroundRuns} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {settleCrownHalves} from '../../../src/canalRecall/blockFace/lean/crownHalves.ts';
+import {doorRead} from './door-read.ts';
+import {settleDoorLeaves} from '../../../src/canalRecall/blockFace/lean/doorRead.ts';
+import {settleArchTones} from '../../../src/canalRecall/blockFace/lean/archTone.ts';
 import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
 import {frontageRefusal, probeIntent} from '../../../src/canalRecall/blockFace/lean/frontageProbe.ts';
 import {compileFace} from '../compile.ts';
@@ -66,7 +74,7 @@ export {leanContinuity};
 
 export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
 
-export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
+export interface RunOptions { /** Round 20: the door read (doorRead.ts); false skips it. */ doorRead?: boolean; authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
   /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
   frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string;
   /** Recalibration (2026-11-30): `recal` (default) stages by stageVerdict.ts (named defects hold, the rest a repair list,
@@ -304,6 +312,30 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
       const cornices = whiteCornices(fd, frNotes);
       if (cornices.length) state.stages.whiteCornice = cornices;
+      // Round 20 (archTone.ts, David on bast-18-30): a wall-coloured relieving ring the strip shows darker or lighter is
+      // drawn in the band brick or stone, so the arches survive at sheet size and in the game.
+      const archTones = settleArchTones(fd, archToneReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd, resolved: houseIntents(intent)}));
+      if (archTones.length) state.stages.archTone = archTones;
+      for (const x of archTones.filter(y => y.mode === 'read-not-drawn')) schemaLimits.push({component: 'windowHead', what: `${x.design}: ${x.receipt}`});
+      // Round 20 (doorRead.ts, David on mieris-14-22): the house door read off the strip (span, leaves, panels, glazing,
+      // fanlight, arch) and settled per design as `doorLeaf`.
+      let doors: ReturnType<typeof settleDoorLeaves> = [];
+      if (o.doorRead !== false) {
+        const dr = await doorRead(ff, {ledgerFace});
+        const kitSpanOf = (design: string) => { const i = fd.plots.findIndex(p => p.design === design); const w = ff.plots[i]?.widthM ?? 6; return Math.min(1.4, Math.max(0.95, 0.2 * w)); };
+        doors = dr.error ? [] : settleDoorLeaves(fd, dr.plots, kitSpanOf);
+        state.stages.doorRead = {error: dr.error, tokens: dr.usage.total, settled: doors};
+      }
+      // Round 20 (groundRun.ts, David on hals-5-19): neighbouring ground fronts that read one finish on the strip keep one
+      // ground storey top (the strip's band line) and one ground colour.
+      const gr = groundReads(await readRaw(ff.strip.image), {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
+      const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads);
+      if (groundRuns.length) state.stages.groundRun = groundRuns;
+      // Round 20 (crownHalves.ts, David on mieris-32-50): two gables standing on one party wall are one gable over it.
+      const halves = settleCrownHalves(fd);
+      if (halves.length) state.stages.crownHalves = halves;
+      for (const x of halves.filter(y => !y.drawn)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
       let entrances: ReturnType<typeof settleEntrances> = [];
       if (hasSouterrain(fd)) {
         const foot = await footRead(ff, {ledgerFace});
@@ -313,7 +345,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
@@ -404,7 +436,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const prev = rounds.at(-1)!;
     const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
     if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
-    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
+    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots, repairs: kitRepairs(prev.checks, p6 => { const i = ff.plots.findIndex(p => p.pandId.endsWith(p6)); return i < 0 ? null : i + 1; })}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
       {model: o.authorModel, ledgerFace});
     const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
     revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
@@ -468,6 +500,27 @@ export async function runFace(face: string, o: RunOptions = {}) {
         try { rounds.push(await selfCheck(ff, intent, designOf, `p${pass}s`, rowEaves, splits)); }
         catch (e) { revise.push({pass, compileError: `after the measured split: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsplit); intent = expandToIntent(fd); }
       }
+    }
+  }
+  // Round 20 (bilder-52-58, David "windows are off here"): a plot the revise split into fronts was settled at r0 as part
+  // of a shared design, whose reading cut its windows by the design's shares (unread storeys kept the kit's 0.5 default).
+  // Its fronts are read once the split is measured: their windows settle on the last round (width, per-cell rhythm,
+  // heights), and the face is recompiled once.
+  if (revise.length && splits.size) {
+    // The last round was read before its split was measured (a confirmed split does not recompile): read it again.
+    const lastRun = rounds.at(-1)!, raw = await readRaw(ff.strip.image);
+    const reread = frontReadings(raw, {spans: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre, heightM: raw.height / ff.pixelsPerMetre,
+      fc: JSON.parse(fs.readFileSync(path.join(lastRun.dir, 'review', 'facade-compare.json'), 'utf8')), intent, designOf: p => fd.plots[ff.plots.findIndex(x => x.pandId === p)]?.design ?? '?', measured: splits});
+    const sa = settleFaceWindows(fd, houseIntents(intent), poolPlotStoreys(reread.filter(r => splits.has(r.pandId))));
+    const moved = sa.filter(a => Object.keys(a.changes).length);
+    if (moved.length) {
+      const unsettledDesigns = JSON.stringify(fd.designs);
+      state.stages.windows = [...(state.stages.windows ?? []), ...moved.map(a => ({design: a.design, front: a.front, where: `${a.where} (after the revise)`, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
+      keepFamilies();
+      intent = expandToIntent(fd);
+      console.log(`${face}: window size settled on the revised front splits (${moved.map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
+      try { rounds.push(await selfCheck(ff, intent, designOf, 'pw', rowEaves, splits)); }
+      catch (e) { revise.push({pass: 'pw', compileError: `after the window settle: ${(e as Error).message.split('\n')[0]}`}); fd.designs = JSON.parse(unsettledDesigns); intent = expandToIntent(fd); }
     }
   }
   if (revise.length) state.stages.revise = revise;

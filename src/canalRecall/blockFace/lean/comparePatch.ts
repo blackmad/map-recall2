@@ -87,10 +87,32 @@ export const REVISE = {passes: 3} as const;
  * dormers 1.2-2.2 m over the 3DBAG max). A low roof is asked for only on the plots where the strip shows sky directly
  * above the cornice (skyRoof.ts skyOverCornice); `undefined` = not measured (the old wording, kept for the compare loop).
  */
+/** Round 20 (hooch-8-22: four 1.8 m white flat dormers over a 1.07 m roof, install audit opening-outside 16.5 m2). */
+export const DORMER_HOSTED = " A proud dormer over that low roof needs a body (dormerBody brick, stone, zinc or timber) or must rise no more than 0.3 m over the roof: a white trim box standing in the air is refused by the kit (dormers-hosted).";
+
+/**
+ * Round 20: the kit's refusals the revise must repair, as prompt lines, from the failing self-checks (compile-gates
+ * detail `<pand6>/<gate>`). Only gates with a known author repair are listed; none = empty.
+ */
+export function kitRepairs(checks: readonly {id: string; pass: boolean; detail?: string; design?: string}[], plotOf: (pand6: string) => number | null): string[] {
+  const out: string[] = [];
+  // Round 20 (lairesse-7-19 round 19, held on opening-cols after two revise passes that never saw the count): the strip's
+  // window columns against the model's, per design, as the self-check measured them.
+  for (const c of checks) if (c.id === 'opening-cols' && !c.pass && c.detail) {
+    const plots = [...c.detail.matchAll(/(\d{6}) (?:strip(?:-wide)?|read) ([\d-]+) vs model (\d+)/g)].map(m => `plot ${plotOf(m[1]) ?? m[1]} photo ${m[2]}, drawn ${m[3]}`);
+    if (plots.length) out.push(`design ${c.design ?? '?'}: window columns per storey do not match the photo (${plots.join('; ')}): count the windows across one upper storey on the photo and set bays (or bayWidths/storeyAxes) to that count.`);
+  }
+  for (const c of checks) if (c.id === 'compile-gates' && !c.pass) for (const m of (c.detail ?? '').matchAll(/(\d{6})\/dormers-hosted/g)) {
+    const n = plotOf(m[1]);
+    out.push(`plot ${n ?? m[1]}: the kit refused its dormers (dormers-hosted): white trim boxes standing more than 0.3 m over the roof top, with nothing behind them. Lower them to the photo's height (dormerSize.rise), give them a body (dormerBody), or, only if the photo shows the roof that high, roof.dormerFloor true.`);
+  }
+  return out;
+}
+
 export function roofline(skyPlots?: readonly number[]): string {
-  if (!skyPlots) return '- the roofline: dormers standing proud against the sky where the photo shows sky beside them (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null); a grey slate face only where the photo shows one;';
+  if (!skyPlots) return `- the roofline: dormers standing proud against the sky where the photo shows sky beside them (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null);${DORMER_HOSTED} A grey slate face only where the photo shows one;`;
   if (!skyPlots.length) return '- the roofline: the strip shows roof, not sky, directly above the cornice on every plot: keep the roof mass as drawn (do not lower it so dormers stand proud); dormers no taller than the photo shows;';
-  return `- the roofline: only on plot(s) ${skyPlots.join(', ')} does the strip show sky directly above the cornice: there dormers may stand proud against the sky (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null), no taller than the photo shows; on the other plots keep the roof mass as drawn, a grey slate face where the photo shows one;`;
+  return `- the roofline: only on plot(s) ${skyPlots.join(', ')} does the strip show sky directly above the cornice: there dormers may stand proud against the sky (roof.pitchDeg 25-35, roof.rise 0.3, roof.dormerFloor null), no taller than the photo shows;${DORMER_HOSTED} on the other plots keep the roof mass as drawn, a grey slate face where the photo shows one;`;
 }
 export function reviseFocus(pass: number, of: number, skyPlots?: readonly number[]): string {
   return `This is the author's own revision pass ${pass} of ${of}: the description was rendered and is shown beside the photo. Fix structure first, then the FEEL a passer-by sees at this scale, most visible first.
@@ -99,6 +121,7 @@ STRUCTURE (face-r4: the misses unaided authors left that the kit already draws),
 - the bay rhythm: unequal axes (wide-narrow-narrow-wide, a wide window beside a pair of narrow ones) = bayWidths weights per bay, counted by the brick piers between windows;
 - a dark base storey (stone, tile or dark brick under a lighter wall) = paintedStoreys {storeys: [0], colour}; a light painted ground = groundFront wall colour;
 - an arched entrance or gateway on the ground storey up to 2.6 m wide = doorArch {span, apex} on its doorBay; a wider carriage arch the kit cannot draw: name it in the note, and never draw a gable or tower for it;
+- the window heads, storey by storey: a brick relieving arch or hood over the windows (darker red or light voussoirs) = windowHead {kind relieving, storeys, archRing {colour band|stone}} with palette.band the arch brick; an arched window = segmental or round. A ring in colour wall cannot be seen; never leave flat heads under arches the photo shows;
 - the share of cream/white against brick on each front: deep cream cornices (entablature with its rise), cream stone stripes across the piers (bands painted + bandLines + bandHeights, pierBlocks), painted ground storeys (groundFront colour or paintedStoreys);
 ${roofline(skyPlots)}
 - dormers: their body material and window size (dormerBody, dormerWindow, dormerSize);
@@ -107,10 +130,10 @@ ${roofline(skyPlots)}
 If the render already reads like the photo, return an empty patch list.`;
 }
 
-export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number; skyPlots?: readonly number[]}}): string {
+export function patchPrompt(a: {street: string; plots: number; images: string[]; designs: string; digest: string; judge?: string; round: number; revise?: {pass: number; of: number; skyPlots?: readonly number[]; repairs?: readonly string[]}}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right. ${a.revise ? `Revision pass ${a.revise.pass}.` : `Compare round ${a.round}.`}
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-${a.revise ? reviseFocus(a.revise.pass, a.revise.of, a.revise.skyPlots) + '\n' : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
+${a.revise ? reviseFocus(a.revise.pass, a.revise.of, a.revise.skyPlots) + '\n' : ''}${a.revise?.repairs?.length ? `THE KIT AND THE SELF-CHECK FOUND (repair these first):\n${a.revise.repairs.map(r => `- ${r}`).join('\n')}\n` : ''}${a.judge ? `A structure judge held this face: ${a.judge}\n` : ''}
 CURRENT DESCRIPTION (designs, and per plot its design, crown/ground variant and placement):
 ${a.designs}
 
