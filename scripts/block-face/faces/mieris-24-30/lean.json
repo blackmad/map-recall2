@@ -459,6 +459,26 @@
      "receipt": "lean door read (doorRead.ts): the author's doorLeaf kept; unstated arch from the read (1 door(s) read; span 1.85 m (kit 0.95), two leaves (the kit default), panelled, glazed above (0.25), fanlight of 2 panes, arch over the door)"
     }
    ]
+  },
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "a8d289295f",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/mieris-24-30",
+   "anchor": "artifacts/face-r4/roundA/mieris-24-30",
+   "out": "artifacts/face-r4/roundD/mieris-24-30",
+   "intentSha256": "7b9b527d26dd6d1454d3a7544d52e7e179425876d1001a00f2863db15331f492",
+   "receipts": [
+    "lean ridge cap (ridgeCap.ts): mieris-24-30-d2 roof stands 105580 2.51 m over the eaves beside its gables, the strip -0.19 m (apex 3.33 m): roof.rise unstated (3DBAG attic) -> 0.3 (1.01 m), the gables on 105580 stand clear of it",
+    "lean glass read (glassRead.ts): own-121101 glassTone #f2f2e9 (strip: median of 280 samples in 3 window cells, luminance 241 against the wall's 177)",
+    "lean glass read (glassRead.ts): own-109538 glassTone #fdfdf9 (strip: median of 380 samples in 6 window cells, luminance 253 against the wall's 152)",
+    "lean arch tone (archTone.ts): ring #aa9781 vs wall #ccd2b8 over 3 window(s) on the strip, 3 differ by 22+; read, not drawn: a band brick would recolour the lintel courses",
+    "lean arch tone (archTone.ts): ring #7c765e vs wall #bfb39d over 9 window(s) on the strip, 9 differ by 22+; read, not drawn: a band brick would recolour the lintel courses",
+    "lean arch tone (archTone.ts): ring #b39e81 vs wall #f8f9f1 over 11 window(s) on the strip, 11 differ by 22+; read, not drawn: a band brick would recolour the lintel courses",
+    "lean crown halves (crownHalves.ts): 105580 | 075211 each drew a neck gable standing on their party wall (crownAt 0.54-1 | 0-0.38): one gable over the wall? no: the strip's wall top over the party wall (16.83 m) lies under both apexes (17.57 | 17.40 m), two gables; kept"
+   ],
+   "sheet": "artifacts/face-r4/roundD/mieris-24-30/sheet.png",
+   "verdict": "better than Round A: the twin neck gables stand clear against the sky as in the photo (the 2.5 m slate face beside them is down to 1 m), and the two left plots take the pale glass the photo shows; walls, windows, doors unchanged"
   }
  },
  "status": "failed",
