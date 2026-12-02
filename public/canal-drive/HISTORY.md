@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Lighter window glass, city-wide (2026-12-02)
+
+- **David asked for it ("measure then lighten").** The city look drew every unmeasured pane in one navy gradient, darker than the wall.
+- **Measured on 1,921 ordinary fronts across 357 ring-survey faces** (canal belt, Jordaan, De Pijp, Oud-West, West; pre-1900, 1900–44 and post-war). The glass is lighter than its wall on 81 % of fronts, with a median luminance ratio of 1.26.
+  - The ratio falls as walls get lighter, so the fit is glass L = 43.7 + 0.80 × wall L (r 0.74).
+  - Raw RGB is used on purpose: the rig's cyan correction turns grey glass brown, and walls are measured on unbalanced strips too.
+- **Rule (`look/cityGlass.ts`):**
+  - Analytic desktop windows (`windowSdf`) scale their glass gradient to a mean luma of clamp(0.171 + 0.80 × drawn-wall luma, 0.25, 0.62).
+  - The 0.62 cap is judged from frames: game walls draw lighter than the photos, and without the cap glass on light walls washed out.
+  - Painted bay cells, which can't see their wall, use a cool grey gradient with a mean of L 114.
+  - About 6 ALU per facade fragment, no fetches. `?cityGlass=0` restores the old navy.
+- **Unchanged:**
+  - faces with a measured `glassTone`: Helmers 79–97 shows 0 % change;
+  - crown attic glass baked into world-v1;
+  - garden rooms;
+  - kit glass `#2a3a42` (Round A's fit.ts);
+  - stock GLB slot glass and the hard-coded builder glass.
+- **Seen, left alone:** several game walls are far off their photos. Keizersgracht 464–508 draws light grey over dark brick, and walls generally draw lighter (L 0.56–0.65 against 0.39–0.43). Glass now follows the drawn wall, so a wrong wall carries its glass along.
+
 ## Faces round 20b: doors, glass tone, arch tones, one ground run (2026-12-02)
 
 - **`glassTone` per front** (David approved): the author reads it and must give evidence. The material is tagged glass. Fronts without it compile byte-identical.

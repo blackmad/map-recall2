@@ -307,6 +307,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
+## Glass leftovers (P2, after city glass 2026-12-02)
+
+- Still dark: crown attic glass `#35464f` (baked, needs a recompile), garden rooms, kit glass `#2a3a42` (fold into Round A), stock GLB slot glass and the builders' hard-coded glass.
+- Game walls read lighter than their photos city-wide (L 0.56–0.65 against 0.39–0.43 on ten sampled fronts). This is a deliberate brighter palette, but worth a look with David.
+- `contemporaryFamilyOn.test.ts` fails 1 of 8 ("restrained shop kinds sharing a cell paint the same pixels"), also on base 3ccdfb7013. It is not in the check:canal gate.
+
 ## Flaky tests (P2)
 
 - **`facadeTiles.test.ts`**, "facade tiles planned in the worker … equal the main-thread cut (real Jordaan chunks)".
