@@ -177,8 +177,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const familyOfPlot = (pandId: string) => ff.plots.find(p => p.pandId === pandId)?.family as WallFamily | undefined;
   const familyOfDesign = (id: string) => { const c = new Map<string, number>(); for (const p of fd.plots.filter(x => x.design === id)) { const f = familyOfPlot(p.pandId); if (f) c.set(f, (c.get(f) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] as WallFamily | undefined; };
   // After a measured colour patch the family keeps hue and chroma only; the lightness is the strip's (colourPatch.ts).
-  let colourPatched = false, patchChroma = new Map<string, number>();
-  const keep = (hex: string, fam: WallFamily | undefined, design: string) => colourPatched ? keepHueInFamily(hex, fam, patchChroma.get(design)) : keepInFamily(hex, fam);
+  // Only the designs a patch moved (round 11: a design whose ratio was beyond the clamp stays as authored).
+  const patchedDesigns = new Set<string>();
+  let patchChroma = new Map<string, number>();
+  const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design)) : keepInFamily(hex, fam);
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
@@ -335,14 +337,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
     // Colour patch (round 9, colourPatch.ts): each design scaled by its own plots' strip-over-drawn ratio (a strip that
     // joins a sunlit and a shaded panorama no longer darkens the sunlit plots), then kept in family by hue only.
     const expOf = (pand: string) => run.exposure[ff.plots.findIndex(p => p.pandId === pand)];
-    const ratios = designRatios(col.ratios, fd.plots.map(p => ({pandId: p.pandId, design: p.design})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, STAGE_RULES.colourReadShare);
+    const ratios = designRatios(col.ratios, fd.plots.map(p => ({pandId: p.pandId, design: p.design})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, STAGE_RULES.colourReadShare, undefined, (d, v) => console.log(`${face}: colour patch: ${d} strip reads x${v}, beyond the clamp; left as authored`));
     if ([...ratios.values()].every(v => v === 1)) { console.log(`${face}: colour patch skipped: no design reads on a well-exposed strip`); break; }
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette;
       if (pal?.brick) pal.brick = scaleLightness(pal.brick, ratios.get(d.id)!);
     }
     for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleLightness(p.placement.paletteOverrides.brick, ratios.get(p.design)!);
-    colourPatched = true;
+    for (const [d, v] of ratios) if (v !== 1) patchedDesigns.add(d);
     gains ??= whiteGains(await readRaw(ff.strip.image), ff.pixelsPerMetre);
     patchChroma = designChroma(run.walls, ff.plots.map(p => ({pandId: p.pandId, design: fd.plots.find(x => x.pandId === p.pandId)?.design ?? ''})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, gains);
     keepFamilies();

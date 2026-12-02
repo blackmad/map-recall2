@@ -30,16 +30,21 @@ const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return
  * verdict's own exposure rule), when at least `readShare` of its measured plots are; otherwise 1 (left as authored: a
  * clipped or crushed strip reads exposure, not brick; mieris-14-22, 4 of 5 plots clipped 13-18 %, was lightened x2 to
  * salmon; bellamy-127-141 plots 3-5 at luma 36-62 were darkened x0.5 to near-black). A design with no measured plot
- * takes the median of the face's well-exposed plots, when the face itself reads; else 1. Clamped.
+ * takes the median of the face's well-exposed plots, when the face itself reads; else 1.
+ * A ratio beyond the clamp (round 11) is 1 too, reported through `onClamped`: a strip that reads a wall twice or half as
+ * light as a plausible authored brick is reading the panorama, not the brick (vermeer-16-28 d2/d3 x2.0 on a washed-out
+ * strip drew pink; obrecht-12-20 d1/d2 0.5 twice left the face held on colour and the brick no closer).
  */
-export function designRatios(ratios: Record<string, number>, plots: readonly {pandId: string; design: string}[], wellExposed: (pandId: string) => boolean, readShare = 0.5, r = COLOUR_PATCH): Map<string, number> {
-  const out = new Map<string, number>(), clamp = (x: number) => Math.max(r.ratio[0], Math.min(r.ratio[1], x));
+export function designRatios(ratios: Record<string, number>, plots: readonly {pandId: string; design: string}[], wellExposed: (pandId: string) => boolean, readShare = 0.5, r = COLOUR_PATCH, onClamped?: (design: string, ratio: number) => void): Map<string, number> {
+  const out = new Map<string, number>(), clamp = (x: number) => { if (x < r.ratio[0] || x > r.ratio[1]) return NaN; return x; };
   const measured = plots.filter(p => Number.isFinite(ratios[p.pandId])), read = measured.filter(p => wellExposed(p.pandId));
   const face = measured.length && read.length / measured.length >= readShare ? median(read.map(p => ratios[p.pandId])) : NaN;
   for (const d of new Set(plots.map(p => p.design))) {
     const own = measured.filter(p => p.design === d), ok = own.filter(p => wellExposed(p.pandId));
     const v = own.length ? (ok.length / own.length >= readShare ? median(ok.map(p => ratios[p.pandId])) : NaN) : face;
-    out.set(d, Number.isFinite(v) ? +clamp(v).toFixed(3) : 1);
+    const c = Number.isFinite(v) ? clamp(v) : NaN;
+    if (Number.isFinite(v) && !Number.isFinite(c)) onClamped?.(d, +v.toFixed(3));
+    out.set(d, Number.isFinite(c) ? +c.toFixed(3) : 1);
   }
   return out;
 }
