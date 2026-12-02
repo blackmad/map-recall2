@@ -148,6 +148,15 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'sexmuseum-venustempel': {
     brick: {slot: 'brick', measured: '#766a65', why: 'the grey-brown brick of Damrak 18 (artifacts/landmark-r6/fronts2/sexmuseum-venustempel-w0, BAG 0363100012170952 facing 128°). White: the white stucco attic cornice, 92nd percentile; the white window frames of the next house in the same frame read the same white (within 5 %). Piers between the second-floor windows and the spandrel below them: 2021-03-08 TMX…002031_pano_0001_002348 #746461 / #716665 / #776965 (0.45-0.46 of the cornice, 0.47 of the neighbour frames), 2022-06-27 TMX…002629_pano_0001_000124 #796c65 / #746b67 / #7d706c (0.47-0.49). Mean #766a65 at 0.47. Was the default #995342'},
   },
+  'christ-church-groenburgwal': {
+    brick: {slot: 'brick', measured: '#9c7260', why: 'the red brick of the Episcopal church front on the Groenburgwal (artifacts/landmark-r6/fronts2/christ-church-groenburgwal-w0, BAG 0363100012171165 facing 117°). White: the white frames of the big gable window, 95th percentile, same frame. Wall either side of that window: 2023-02-13 TMX…002962_pano_0001_000103 #a47665 / #96725e (0.55 / 0.52 of the white), 2023-03-13 TMX…002992_pano_0001_000102 #a37564 / #8e6654 (0.54 / 0.47), 2023-03-20 TMX…002999_pano_0003_000077 #a97d6a / #976b5c (0.57 / 0.50). Mean #9c7260 at 0.53. The 2025 frames are behind leaves or sunlit. Was #a65a3c'},
+  },
+  'kleine-komedie': {
+    brick: {slot: 'brick', measured: '#867265', why: 'the brown brick of Amstel 56 (artifacts/landmark-r6/fronts2/kleine-komedie-w0, BAG 0363100012171100 facing 355°). White: the thick white window surrounds, 90th percentile of one second-floor surround. Piers and the spandrel under the second-floor windows: 2023-02-27 TMX…002981_pano_0000_000007 #8e776d / #8b776d (0.53 of the white), 2025-01-08 b_20250108_1041_Track19_Sphere_00011 #806d5a / #806e61 (0.48 / 0.49). Mean #867265 at 0.51. 2024-12-11 b_20241211_0954_Track19_Sphere_00218 reads darker (#6d5a48, 0.40) and the 2025-06-19 frame clips the white; both left out. Was the default #995342'},
+  },
+  'pianola-museum': {
+    brick: {slot: 'brick', measured: '#685b52', why: 'the dark brown brick between the red bands of Westerstraat 106 (artifacts/landmark-r6/fronts2/pianola-museum-w0, BAG 0363100012173588 facing 164°). White: the cream-white window frames, 92nd percentile of one first-floor window. Piers between the first-floor windows, rows clear of the red bands: 2021-03-17 TMX…002043_pano_0000_002438 #685a51 / #6b5b53 (0.40 of the white), 2022-01-27 TMX…002445_pano_0014_000016 #65594f / #695d53 (0.39 / 0.41). Mean #685b52 at 0.40. 2024-11-21 b_20241121_1354_Track02_Sphere_00311 reads 0.33 and is left out. The red bands keep their own slot. Was the default #995342'},
+  },
   westerkerk: {
     // Lane landmark-r6-20261202: the Prinsengracht (west) front of the tower, rectified data.amsterdam.nl crops at 36 px/m
     // (artifacts/landmark-r6/fronts/westerkerk3/, front.ts --pand=0363100012174220 --facing=274; tools/lref.cjs). The tower was
@@ -304,6 +313,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'paint', why: 'black painted sign board behind the neon'},
   },
   condomerie: {
+    brick: {slot: 'brick', measured: '#84706d', why: 'the purple-brown brick of Warmoesstraat 141 (artifacts/landmark-r6/fronts2/condomerie-w0, BAG 0363100012171794 facing 314°). White: the white window jamb beside the pier, 60th percentile of a 3-5 px strip (the glass beside it is brighter than the frames in these frames, so a whole-window percentile is not used). Piers between the second-floor windows and the wall left of them: 2021-12-27 TMX…002357_pano_0004_000064 #7c6f6a / #7c6f68 (0.49 of the white), 2021-03-08 TMX…002031_pano_0003_000156 #8b7570 / #8b736d (0.52-0.54). Mean #84706d at 0.51. The 2025 frames clip the white. Was the builder colour #9a6553'},
     sandstone: {slot: 'stucco', why: 'cream painted timber shopfront'},
     bronze: {slot: 'paint', why: 'black painted iron railings'},
     gold: {slot: 'paint', why: 'painted fascia letter'}, blue: {slot: 'paint', why: 'painted fascia letter'},
