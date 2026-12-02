@@ -150,6 +150,16 @@ export function shoulderedProfile(width: number, eaves: number, s: NonNullable<F
     const right = left.map(([x, y]) => [width - x, y] as CanalhousePoint).reverse();
     return [[0, eaves], [0, sy], ...left, ...(tw > 0.01 ? right : right.slice(1)), [width, sy], [width, eaves]];
   }
+  if (s.kneeler !== undefined && s.kneeler > 0) {
+    // A kneeler ledge (Van der Heijdenstraat 40-56): the rakes start `kneeler` in from each plumb side.
+    const k = Math.min(s.kneeler, mid * 0.6), x1 = tw > 0.01 ? mid - tw / 2 : mid, left: CanalhousePoint[] = [[round(k, 4), sy]];
+    if (s.steps !== undefined) {
+      const run = (x1 - k) / (s.steps + 1), step = s.rise / (s.steps + 1);
+      for (let i = 1; i <= s.steps; i++) left.push([round(k + run * i, 4), round(sy + step * (i - 1), 4)], [round(k + run * i, 4), round(sy + step * i, 4)]);
+    }
+    const right = left.map(([x, y]) => [round(width - x, 4), y] as CanalhousePoint).reverse();
+    return [[0, eaves], [0, sy], ...left, ...(tw > 0.01 ? [[round(x1, 4), top], [round(width - x1, 4), top]] as CanalhousePoint[] : [[mid, top]] as CanalhousePoint[]), ...right, [width, sy], [width, eaves]];
+  }
   if (s.steps !== undefined) {
     // Stepped rakes (Frans van Mierisstraat 24-26, 1911: twin brick gables standing plumb 2.4 m over the cornice, their
     // rakes climbing in small treads to a pointed top): `steps` treads per side on the straight rake's line, each tread

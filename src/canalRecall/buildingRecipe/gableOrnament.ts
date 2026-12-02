@@ -53,6 +53,19 @@ export function finial(kind: NonNullable<GableOrnamentIntent['finial']>, cx: num
     .map(([x, y]) => pt(cx + x * w, baseY + y * h));
 }
 
+/** A small plain apex piece standing on (cx, baseY), about `size` tall: a pointed tip, a knob on a stem, a ball on a stem. */
+export function apexPiece(kind: NonNullable<GableOrnamentIntent['apexPiece']>, cx: number, baseY: number, size: number): CanalhousePoint[] {
+  const h = size, w = size * 0.5;
+  // A thin rod twice the piece's height, a short point on top.
+  if (kind === 'spike') { const r = Math.max(0.025, size * 0.08); return [pt(cx - r, baseY), pt(cx + r, baseY), pt(cx + r, baseY + 1.85 * h), pt(cx, baseY + 2 * h), pt(cx - r, baseY + 1.85 * h)]; }
+  if (kind === 'tip') return [[-.5, 0], [.5, 0], [.5, .22], [.3, .3], [0, 1], [-.3, .3], [-.5, .22]].map(([x, y]) => pt(cx + x * w, baseY + y * h));
+  // A stem a fifth of the width, then a knob (a flattened oval) or a ball whose arc starts and ends on the stem sides.
+  const s = w * 0.2, r = kind === 'ball' ? w * 0.5 : w * 0.55, ry = kind === 'ball' ? r : r * 0.6, cy = baseY + h - ry;
+  const start = -Math.acos(s / r), end = Math.PI + Math.acos(s / r);
+  const arc = Array.from({length: 11}, (_, k) => { const a = start + (end - start) * k / 10; return pt(cx + r * Math.cos(a), cy + ry * Math.sin(a)); });
+  return [pt(cx - s, baseY), pt(cx + s, baseY), ...arc];
+}
+
 export interface GableOrnamentInput { ornament: GableOrnamentIntent; profile: CanalhousePoint[]; eavesM: number; widthM: number; idPrefix: string; corniceDepthM?: number }
 
 /**
@@ -107,6 +120,11 @@ export function gableOrnaments({ornament: o, profile, eavesM, widthM, idPrefix}:
     const topY = Math.max(...profile.map(p => p[1])), tops = profile.filter(p => p[1] >= topY - 1e-6), cx = (tops[0][0] + tops.at(-1)![0]) / 2;
     const size = Math.min(0.75, Math.max(0.4, (lm ? lm.neckRight - lm.neckLeft : widthM) * 0.22));
     add('finial', finial(o.finial, cx, topY - 0.03, size), 0.12, o.crestFill);
+  }
+  if (o.apexPiece) {
+    // A small plain piece on the apex (Van der Heijdenstraat 40-56): sized to the crown, about 6 % of its width.
+    const topY = Math.max(...profile.map(p => p[1])), tops = profile.filter(p => p[1] >= topY - 1e-6), cx = (tops[0][0] + tops.at(-1)![0]) / 2;
+    add('apex', apexPiece(o.apexPiece, cx, topY - 0.03, Math.min(0.4, Math.max(0.18, (x1 - x0) * 0.06))), 0.1, o.crestFill);
   }
   if (o.stepPinnacles) {
     // A pointed pinnacle on the outer corner of each tread and shoulder: on the left rake a corner is a rise followed by a

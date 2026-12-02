@@ -5,14 +5,19 @@
  * sheet against Round A. No author, no re-author; model calls are the roofline read only (`claude -p`, subscription).
  *
  *   node --import tsx scripts/block-face/lean/roofline-e2.ts --face=<id> --from=<Round A dir: intent.json> [--out=artifacts/face-e2/<face>]
+ *     [--two-call] [--read=<roofline.json of an earlier run: its read and crest, no model call>]
+ *
+ * Round E 3 (default): one call (rooflineRead1: inventory and crest pieces together, close-ups only over narrowing
+ * peaks, effort medium: low read the attic windows short on mieris-14-22), and each smooth gable's outline measured on the strip (measureGableShape: base, rake slope,
+ * kneeler plateau) for the width rule and the pitch. `--two-call` keeps E 2's inventory + crest calls.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
-import {mapRoofline, measureGableOutline, snapElements, type RooflinePlot} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
+import {mapRoofline, measureGableOutline, measureGableShape, mergeCrests, snapElements, type RooflinePlot} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
 import {readRaw} from './windowSize.ts';
-import {rooflineClaim, rooflineRead, stripSkylines} from './roofline-read.ts';
+import {rooflineClaim, rooflineRead, rooflineRead1, stripSkylines, type RooflineReadResult} from './roofline-read.ts';
 import {ROOFLINE_CLAIM, skylineBumps} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
 import {SKYLINE, stripCameras} from './skyline.ts';
 import {resettle} from './resettle.ts';
@@ -33,7 +38,16 @@ compile(path.join(out, 'roundA-intent.json'), base);
 const report = JSON.parse(fs.readFileSync(path.join(base, 'report.json'), 'utf8'));
 const eaves = new Map<string, number>((report.perPand as {pand: string; eavesM: number}[]).map(p => [p.pand, p.eavesM]));
 // 2. The read.
-const r = await rooflineRead(face, strip.street ?? face, strip, eaves, {outDir: path.join(out, 'roofline-read'), raw});
+const reuse = arg('read');
+let r: RooflineReadResult;
+if (reuse) {
+  // An earlier run's read (its crest merged as that run merged it): the map and the measures only, no model call.
+  const old = JSON.parse(fs.readFileSync(reuse, 'utf8'));
+  const read = old.crest?.length ? mergeCrests(old.read, old.crest).read : old.read;
+  // The read's own tokens (spent once, by the run that made it).
+  const usage = (old.calls ?? []).reduce((a: any, c: any) => ({input: a.input + c.usage.input, cacheCreation: a.cacheCreation + c.usage.cacheCreation, cacheRead: a.cacheRead + c.usage.cacheRead, output: a.output + c.usage.output, total: a.total + c.usage.total}), {input: 0, cacheCreation: 0, cacheRead: 0, output: 0, total: 0});
+  r = {read, usage, cached: true, images: [], calls: (old.calls ?? []).map((c: any) => ({...c, cached: true})), crest: old.crest ?? [], merged: old.crestMerged ?? []};
+} else r = await (process.argv.includes('--two-call') ? rooflineRead : rooflineRead1)(face, strip.street ?? face, strip, eaves, {outDir: path.join(out, 'roofline-read'), raw, ...(arg('effort') ? {effort: arg('effort') as 'low' | 'medium' | 'high'} : {})});
 if (!r.read) throw Error(`roofline read: ${r.error}`);
 // 3. The map, edges snapped to the strip's skyline bumps, and the claim.
 const bumps = stripSkylines(raw, strip, eaves).flatMap(p => skylineBumps(p, ppm, SKYLINE.stepM));
@@ -44,7 +58,12 @@ const snap = snapElements(r.read.elements, bumps, tall);
 const sk = stripSkylines(raw, strip, eaves), cols = sk.flatMap(p => p.tops.map((t, k) => ({xM: p.px[0] / ppm + (k + 0.5) * SKYLINE.stepM, top: t, abstain: p.abstain[k]})));
 const eavesAt = (x: number) => sk.find(p => x * ppm >= p.px[0] && x * ppm < p.px[1])?.eavesM ?? 0;
 const outlines: string[] = [];
-const read = {...r.read, elements: snap.elements.map(e => { const m = measureGableOutline(e, cols, eavesAt((e.x0M + e.x1M) / 2)); if (m) outlines.push(m.receipt); return m ? m.element : e; })};
+const read = {...r.read, elements: snap.elements.map(e => {
+  const m = measureGableOutline(e, cols, eavesAt((e.x0M + e.x1M) / 2)); if (m) outlines.push(m.receipt);
+  const n = m ? m.element : e, shape = measureGableShape(n, cols, eavesAt((n.x0M + n.x1M) / 2));
+  if (shape) outlines.push(shape.receipt);
+  return shape ? {...n, shape} : n;
+})};
 for (const o of outlines) console.log(`  outline ${o}`);
 const intent = JSON.parse(fs.readFileSync(path.join(from, 'intent.json'), 'utf8')) as BlockFaceIntent;
 const cams = stripCameras(strip);
@@ -55,7 +74,7 @@ const held = claim.unclaimed.map(b => `roofline claim: plot ${b.pandId.slice(-6)
 const mdir = path.join(out, 'mapped');
 fs.mkdirSync(mdir, {recursive: true});
 fs.writeFileSync(path.join(out, 'mapped-intent.json'), JSON.stringify(intent, null, 1) + '\n');
-fs.writeFileSync(path.join(out, 'roofline.json'), JSON.stringify({face, read: r.read, crest: r.crest, crestMerged: r.merged, snapped: snap.moved, outlines, mapped, bumps: claim.bumps, unclaimed: claim.unclaimed, abstainShare: claim.abstainShare, held, calls: r.calls, tokens: r.usage.total}, null, 1) + '\n');
+fs.writeFileSync(path.join(out, 'roofline.json'), JSON.stringify({face, round: reuse ? (JSON.parse(fs.readFileSync(reuse, 'utf8')).round ?? 'E 2 two calls') : process.argv.includes('--two-call') ? 'E 2 two calls' : 'E 3 one call', read: r.read, measured: read.elements, crest: r.crest, crestMerged: r.merged, snapped: snap.moved, outlines, mapped, bumps: claim.bumps, unclaimed: claim.unclaimed, abstainShare: claim.abstainShare, held, calls: r.calls, tokens: r.usage.total}, null, 1) + '\n');
 console.log(`${face}: ${read.elements.length} elements, ${mapped.edits.length} edits, ${mapped.limits.length} limits, ${claim.bumps.length} bumps (${claim.unclaimed.length} unclaimed), tokens ${r.usage.total}`);
 for (const e of mapped.edits) console.log(`  edit ${e.at}: ${JSON.stringify(e.value).slice(0, 200)}`);
 for (const l of mapped.limits) console.log(`  limit ${l.component}: ${l.what.slice(0, 200)}`);
@@ -70,5 +89,5 @@ fs.writeFileSync(path.join(out, 'resettle.txt'), s.receipts.join('\n') + '\n');
 for (const x of s.receipts) console.log(`  settle ${x.slice(0, 220)}`);
 compile(path.join(out, 'settled-intent.json'), fdir, true);
 // 7. The sheet: photo, after, before (Round A), overlay; all as the strip sees them.
-const sheet = path.join(out, `${face}-e2.png`);
-console.log(node('scripts/block-face/lean/pano-view.ts', `--face=${face}`, `--dir=${fdir}`, `--sheet=${sheet}`, `--label=Round E 2: roofline read + series window cell (no hand edits)`, `--before=${base}`, '--before-label=Round A'));
+const sheet = path.join(out, `${face}-e3.png`);
+console.log(node('scripts/block-face/lean/pano-view.ts', `--face=${face}`, `--dir=${fdir}`, `--sheet=${sheet}`, `--label=Round E 3: roofline read (${reuse ? `reused: ${JSON.parse(fs.readFileSync(reuse, 'utf8')).round ?? 'E 2 two calls'}` : process.argv.includes('--two-call') ? 'two calls' : 'one call'}) + strip gable outline + series window cell (no hand edits)`, `--before=${base}`, '--before-label=Round A'));

@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {axesUnder, gableCrown, mapRoofline, measureGableOutline, mergeCrests, rankLimits, skylineBumps, snapElements, unclaimedBumps, type RooflineElement, type RooflinePlot, type RooflineRead} from './rooflineRead.ts';
+import {axesUnder, gableCrown, mapRoofline, measureGableOutline, measureGableShape, mergeCrests, normaliseRead1, rankLimits, ROOFLINE_READ1_SCHEMA, ROOFLINE_READ1_SYSTEM, skylineBumps, snapElements, unclaimedBumps, type RooflineElement, type RooflinePlot, type RooflineRead} from './rooflineRead.ts';
 import type {BlockFaceIntent} from '../intent.ts';
 
 const PPM = 40;
@@ -51,16 +51,20 @@ test('a plumb gable with a stepped crest: the shouldered crown with its pieces, 
   assert.equal(f.gable, 'shouldered');
   assert.deepEqual(f.shouldered, {shoulder: 2.3, rise: 0.85, steps: 3});
   assert.deepEqual(f.gableOrnament, {stepPinnacles: 'shoulders', finial: 'crab', crestFill: 'shade'});
-  assert.deepEqual(f.crownAt, {from: 0.58, to: 1});
+  assert.deepEqual(f.crownAt, {from: 0.58, to: 1}, 'unmeasured, the stated 0.62 widens to the read within 0.5 m');
   assert.equal(f.crownEdge, 'none');
-  assert.equal(f.cornice, 'simple');
+  assert.equal(f.cornice, undefined, 'a brick gable keeps the plot cornice (it runs on beside the gable)');
   assert.deepEqual(f.atticSize, {span: 1.1, rise: 1.6, sill: 0.0});
   for (const k of ['crownNeckWidth', 'crownCap', 'crownFinial', 'crownRise']) assert.equal(f[k], undefined, k);
 });
 
 test('pale tips on every tread are stepPinnacles; a neck with scrolls takes wings; a crown across a wall is two halves', () => {
-  const a = gableCrown(el({kind: 'gable', outline: 'plumb', shoulderM: 16.6, topM: 17.5, steps: 4, pinnacles: true, finial: true, crestColour: 'stone'}), 14.3, {from: 0, to: 1});
+  const a = gableCrown(el({kind: 'gable', outline: 'plumb', shoulderM: 16.6, topM: 17.5, steps: 4, pinnacles: true, tipsEqual: true, finial: true, crestColour: 'stone'}), 14.3, {from: 0, to: 1});
   assert.ok('crown' in a && a.crown.gableOrnament.stepPinnacles === true && a.crown.gableOrnament.crestFill === undefined);
+  // mieris-14-22 (Round E 3): pieces read on the treads but not clearly equal are the approved claws and crab (E 1).
+  const c = gableCrown(el({kind: 'gable', outline: 'plumb', shoulderM: 16.6, topM: 17.5, steps: 3, pinnacles: true, finial: true, crestColour: 'dark-brick'}), 14.3, {from: 0, to: 1});
+  assert.ok('crown' in c);
+  assert.deepEqual(c.crown.gableOrnament, {stepPinnacles: 'shoulders', finial: 'crab', crestFill: 'shade'});
   const b = gableCrown(el({kind: 'gable', outline: 'neck', shoulders: 'scrolled', topM: 17.5}), 14.3, {from: 0.2, to: 0.8});
   assert.ok('crown' in b && b.crown.gable === 'neck' && b.crown.gableOrnament.wings === 'scrolls');
   const {intent, resolved, plots} = face();
@@ -135,7 +139,7 @@ test('two gables of one kind on one front: crownGroups over their axes', () => {
   assert.equal(m.limits.length, 0);
 });
 
-test('gable outline from the strip: plumb sides on a steep wall gable read as a point; a spike is a limit; stated crownGroups kept', () => {
+test('gable outline from the strip: plumb sides on a steep wall gable read as a point; a spike is an apex piece; stated crownGroups kept', () => {
   const cols = Array.from({length: 40}, (_, k) => { const x = 10 + k * 0.1, d = Math.min(x - 10, 14 - x); return {xM: x + 0.05, top: 13.0 + 1.0 + Math.max(0, Math.min(d, 2) - 0.2) * 1.2}; });
   const m = measureGableOutline(el({kind: 'gable', outline: 'point', x0M: 10, x1M: 14, topM: 15.8}), cols, 13.0)!;
   assert.equal(m.element.outline, 'plumb');
@@ -143,11 +147,13 @@ test('gable outline from the strip: plumb sides on a steep wall gable read as a 
   const {intent, resolved, plots} = face();
   resolved[2].fronts[0].crownGroups = [{from: 0, to: 0}, {from: 2, to: 2}];
   const r = mapRoofline(intent, resolved, plots, PPM, {roof: {kind: 'flat', cover: 'unseen'}, elements: [el({kind: 'gable', outline: 'point', x0M: 12.5, x1M: 14.2, topM: 16, spike: true})]});
-  assert.ok(r.limits.some(l => l.component === 'spike finial'));
   assert.equal(r.claims[0].how, 'stated');
+  const sp = gableCrown(el({kind: 'gable', outline: 'point', topM: 16, spike: true, apex: 'spike'}), 13.0, {from: 0.2, to: 0.8});
+  assert.ok('crown' in sp);
+  assert.deepEqual(sp.crown.gableOrnament, {apexPiece: 'spike', crestFill: 'shade'});
 });
 
-test('heije-40-56: a kneeler plateau the read stopped short of widens the gable; a crab finial only on a stepped or clawed crest', () => {
+test('heije-40-56: a kneeler plateau the read stopped short of widens the gable; a plain apex is a tip, a crab only on a stepped crest', () => {
   // A 45-degree gable from a 0.7 m kneeler plateau, base 11.3-15.2; the read's span 11.6-14.9 sits inside it (measured strip profile).
   const cols = Array.from({length: 60}, (_, k) => { const x = 10.5 + k * 0.1 + 0.05, d = Math.min(x - 11.3, 15.2 - x);
     return {xM: x, top: d < 0 ? 13.0 + 1.2 : 13.0 + 0.7 + Math.max(0, d - 0.3)}; });
@@ -156,7 +162,51 @@ test('heije-40-56: a kneeler plateau the read stopped short of widens the gable;
   assert.ok(Math.abs(m.element.shoulderM - 13.7) <= 0.1, `shoulder ${m.element.shoulderM}`);
   assert.ok(m.element.x0M <= 11.45 && m.element.x1M >= 15.05, `${m.element.x0M}-${m.element.x1M}`);
   const plain = gableCrown(el({kind: 'gable', outline: 'plumb', shoulderM: 13.7, topM: 15.3, finial: true, crestColour: 'stone'}), 13.0, {from: 0, to: 1});
-  assert.ok(!('limit' in plain) && !plain.crown.gableOrnament && plain.limits.length === 1);
+  assert.ok(!('limit' in plain) && plain.limits.length === 0);
+  assert.deepEqual(plain.crown.gableOrnament, {apexPiece: 'tip'});
   const stepped = gableCrown(el({kind: 'gable', outline: 'plumb', shoulderM: 13.7, topM: 15.3, steps: 3, finial: true}), 13.0, {from: 0, to: 1});
   assert.ok(!('limit' in stepped) && stepped.crown.gableOrnament.finial === 'crab');
+});
+
+/** A symmetric 45-degree gable from 0.5 m kneeler plateaus over a 5 m plot, eaves 13 m: base 10.2-14.8, apex 12.5 at 15.6. */
+const kneelerCols = () => Array.from({length: 70}, (_, k) => { const x = 9.5 + k * 0.1 + 0.05, d = Math.min(x - 10.2, 14.8 - x);
+  return {xM: x, top: d < 0 ? 13.0 : Math.min(13.0 + 0.5 + Math.max(0, d - 0.3), 15.6)}; });
+
+test('Round E 3 measured gable shape: the strip gives apex, slope and the full base with its kneelers', () => {
+  const s = measureGableShape(el({kind: 'gable', outline: 'point', x0M: 10.6, x1M: 14.4, topM: 15.4}), kneelerCols(), 13.0)!;
+  assert.ok(s, 'measured');
+  assert.ok(Math.abs(s.apexM - 15.6) <= 0.2, `apex ${s.apexM}`);
+  assert.ok(Math.abs(s.slope - 1) <= 0.15, `slope ${s.slope}`);
+  assert.ok(s.base[0] <= 10.4 && s.base[1] >= 14.6, `base ${s.base}`);
+  assert.equal(measureGableShape(el({kind: 'gable', outline: 'plumb', steps: 3, x0M: 10.6, x1M: 14.4}), kneelerCols(), 13.0), null, 'a stepped crest is not a rake');
+  assert.equal(measureGableShape(el({kind: 'gable', outline: 'point', x0M: 10.6, x1M: 14.4}), kneelerCols().map(c => ({...c, abstain: true})), 13.0), null, 'leaves measure nothing');
+});
+
+test('Round E 3 width rule: a stated span holding the read is kept; unmeasured, a read far past it keeps the stated side', () => {
+  const kept = face();
+  // p18 is 12.4-18.18 m; stated 0.62-1 is 15.98-18.18: a read inside it keeps it.
+  mapRoofline(kept.intent, kept.resolved, kept.plots, PPM, {roof: {kind: 'flat', cover: 'unseen'}, elements: [el({kind: 'gable', outline: 'point', x0M: 16.1, x1M: 18.1, topM: 16})]});
+  assert.deepEqual((kept.intent as any).houses[2].design.fronts[0].crownAt, {from: 0.62, to: 1});
+  const far = face();
+  // Unmeasured, a read running 2 m past the stated side is a tree or a dormer: the stated side stays.
+  mapRoofline(far.intent, far.resolved, far.plots, PPM, {roof: {kind: 'flat', cover: 'unseen'}, elements: [el({kind: 'gable', outline: 'point', x0M: 14.0, x1M: 18.1, topM: 16})]});
+  assert.deepEqual((far.intent as any).houses[2].design.fronts[0].crownAt, {from: 0.62, to: 1});
+});
+
+test('Round E 3 kneeler: a plumb crown wider than its measured rakes keeps the strip slope with a ledge at each shoulder', () => {
+  const shape = {apexXM: 12.5, apexM: 15.6, slope: 1, foot: [10.5, 14.5] as [number, number], base: [10.2, 14.8] as [number, number], footM: 13.5, fit: 0.9, receipt: ''};
+  const m = gableCrown(el({kind: 'gable', outline: 'plumb', x0M: 10.2, x1M: 14.8, shoulderM: 13.5, topM: 15.6, shape}), 13.0, {from: 0, to: 1}, undefined, undefined, {spanM: 4.6, upperM: 3});
+  assert.ok('crown' in m);
+  assert.equal(m.crown.gable, 'shouldered');
+  assert.ok(m.crown.shouldered.kneeler > 0.1 && m.crown.shouldered.kneeler < 0.5, `kneeler ${m.crown.shouldered.kneeler}`);
+});
+
+test('Round E 3 one-call read: apexPiece and tipsEqual in the schema and prompt; normalised to finial, spike and apex', () => {
+  const props = (ROOFLINE_READ1_SCHEMA as any).properties.elements.items.properties;
+  assert.ok(props.apexPiece && props.tipsEqual && !props.finial);
+  assert.match(ROOFLINE_READ1_SYSTEM, /apexPiece: /);
+  assert.match(ROOFLINE_READ1_SYSTEM, /tipsEqual: /);
+  const {finial: _f, ...base} = el({kind: 'gable'});
+  const r = normaliseRead1({roof: {kind: 'flat', cover: 'unseen'}, elements: [{...base, apexPiece: 'spike'}, {...base, apexPiece: 'crab'}, {...base, apexPiece: 'none'}]});
+  assert.deepEqual(r.elements.map(e => [e.finial, e.spike, e.apex]), [[false, true, 'spike'], [true, false, 'crab'], [false, false, 'none']]);
 });

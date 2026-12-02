@@ -222,6 +222,8 @@ export const DORMER_CAP = {rise: 1.2, flare: 0.25, depthM: 0.9, colour: '#adad9d
 /** Historic (17th/18th-c.) canal-house vocabulary, see `HistoricFrontIntent`. */
 export const GABLE_WINGS = ['volutes', 'scrolls'] as const;
 export const GABLE_FINIALS = ['crab', 'vase', 'ball'] as const;
+/** A small plain piece on a gable's apex (`GableOrnamentIntent.apexPiece`): a pointed tip, a knob, a ball on a stem, a thin iron spike. */
+export const APEX_PIECES = ['tip', 'knob', 'ball', 'spike'] as const;
 /** `louis` (Keizersgracht 244-246): a Louis XIV attic crest, C-scrolls at both feet sweeping in to a raised central arch, a crab on top. */
 export const ROOF_GABLETS = ['crest', 'pediment', 'louis'] as const;
 /** A dark light in a crest/louis gablet's face: a round `oculus` or an `arched` lucarne (round head). */
@@ -315,7 +317,14 @@ export interface FrontIntent {
      * top (Frans van Mierisstraat 24-26, 1911: twin brick gables plumb 2.4 m over the cornice, a stepped crest to a point).
      * Not with `curve`. Absent = straight rakes, byte-identical.
      */
-    steps?: number};
+    steps?: number;
+    /**
+     * A kneeler ledge (m, 0.05..1.5): the plumb sides stop at the shoulder and the rake starts this far in from each side,
+     * so the gable's base is wider than its rakes (Van der Heijdenstraat 40-56, Hasebroekstraat 90-115, strip 2023: a
+     * 0.2-0.4 m plateau at each shoulder under a 45-degree rake). Not with `curve`. Absent = rakes from the sides,
+     * byte-identical.
+     */
+    kneeler?: number};
   /**
    * One crown over two pands (a pair module, blockFace/houseType.ts `pair`): this front carries the `left` or `right`
    * half of a symmetric crown whose centre line is the party wall at the crown span's end (`crownAt.to = 1` for the left
@@ -1069,6 +1078,14 @@ export interface GableOrnamentIntent {
    * dark brick-toned crest pieces. Absent = stone, byte-identical.
    */
   crestFill?: 'wall' | 'shade';
+  /**
+   * A small plain piece on the apex of a plain gable (no carved crab): `tip` a pointed stone, `knob` a short stem with a
+   * flattened knob, `ball` a ball on a stem, sized to the gable (about 6 % of its width, 0.18-0.4 m); `spike` a thin iron
+   * rod twice that tall (Hasebroekstraat 105-115, Bellamystraat 127-141: a dark rod on the point). Van der
+   * Heijdenstraat 40-56, Hasebroekstraat 105-115, Bellamystraat 127-141 (strip 2023: a small pale or dark piece on the
+   * point of each brick gable). Stone, or `crestFill`. Not with `finial`. Absent = byte-identical.
+   */
+  apexPiece?: typeof APEX_PIECES[number];
 }
 export interface GroundFrontIntent {
   kind: typeof GROUND_FRONT_KINDS[number];
@@ -2289,7 +2306,8 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         if (sh.flatTop !== undefined && !(sh.flatTop >= 0 && sh.flatTop <= 4)) problems.push(`${at}.shouldered.flatTop: 0..4 m`);
         if (sh.curve !== undefined && sh.curve !== 'convex') problems.push(`${at}.shouldered.curve: convex (absent = straight rakes)`);
         if (sh.steps !== undefined && (!Number.isInteger(sh.steps) || sh.steps < 1 || sh.steps > 6 || sh.curve !== undefined)) problems.push(`${at}.shouldered.steps: 1..6 treads per rake, not with curve`);
-        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop', 'curve', 'steps'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop, curve, steps)`);
+        if (sh.kneeler !== undefined && (!(sh.kneeler >= 0.05 && sh.kneeler <= 1.5) || sh.curve !== undefined)) problems.push(`${at}.shouldered.kneeler: 0.05..1.5 m, not with curve`);
+        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop', 'curve', 'steps', 'kneeler'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop, curve, steps, kneeler)`);
       }
       if (f.crownRise !== undefined) problems.push(`${at}.crownRise: a shouldered gable's top is shoulder + rise`);
     }
@@ -2661,7 +2679,7 @@ function windowProblems(f: FrontIntent, at: string, oneOf: (v: unknown, allowed:
   return p;
 }
 
-const GABLE_ORNAMENT_KEYS = ['wings', 'finial', 'cartouche', 'ears', 'gablet', 'wingDepth', 'gabletSize', 'gabletLight', 'stepPinnacles', 'crestFill'];
+const GABLE_ORNAMENT_KEYS = ['wings', 'finial', 'cartouche', 'ears', 'gablet', 'wingDepth', 'gabletSize', 'gabletLight', 'stepPinnacles', 'crestFill', 'apexPiece'];
 const GROUND_FRONT_KEYS = ['kind', 'bays', 'bayWeights', 'transom', 'lights', 'colour', 'shutterColour', 'evidence'];
 /** Problems with the historic-front fields of one front (all optional; absent fields are never checked). */
 function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where: string) => void, oneOf: (v: unknown, allowed: readonly string[], where: string) => void): string[] {
@@ -2680,7 +2698,8 @@ function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where
       if (o.cartouche && !shoulders) problems.push(`${at}.gableOrnament.cartouche: a cartouche sits on the cap of a neck or bell gable (gable ${f.gable})`);
       if (o.finial !== undefined) { oneOf(o.finial, GABLE_FINIALS, `${at}.gableOrnament.finial`); if (!shoulders && f.gable !== 'step' && f.gable !== 'point' && f.gable !== 'spout' && f.gable !== 'shouldered') problems.push(`${at}.gableOrnament.finial: needs a gable top to stand on (gable ${f.gable})`); }
       if (o.stepPinnacles !== undefined && !(o.stepPinnacles === true ? f.gable === 'step' || (f.gable === 'shouldered' && f.shouldered?.steps !== undefined) : o.stepPinnacles === 'shoulders' && (f.gable === 'step' || f.gable === 'shouldered'))) problems.push(`${at}.gableOrnament.stepPinnacles: true on a stepped crown (gable step, or shouldered with steps), or "shoulders" on a step or shouldered gable`);
-      if (o.crestFill !== undefined && (!['wall', 'shade'].includes(o.crestFill) || (!o.stepPinnacles && !o.finial))) problems.push(`${at}.gableOrnament.crestFill: wall | shade, with stepPinnacles or a finial`);
+      if (o.apexPiece !== undefined) { oneOf(o.apexPiece, APEX_PIECES, `${at}.gableOrnament.apexPiece`); if (o.finial !== undefined) problems.push(`${at}.gableOrnament.apexPiece: not with a finial (one piece on the apex)`); if (!shoulders && f.gable !== 'step' && f.gable !== 'point' && f.gable !== 'spout' && f.gable !== 'shouldered') problems.push(`${at}.gableOrnament.apexPiece: needs a gable top to stand on (gable ${f.gable})`); }
+      if (o.crestFill !== undefined && (!['wall', 'shade'].includes(o.crestFill) || (!o.stepPinnacles && !o.finial && !o.apexPiece))) problems.push(`${at}.gableOrnament.crestFill: wall | shade, with stepPinnacles, a finial or an apexPiece`);
       if (o.gablet !== undefined) { oneOf(o.gablet, ROOF_GABLETS, `${at}.gableOrnament.gablet`); if (f.gable !== 'cornice' && f.gable !== 'flat') problems.push(`${at}.gableOrnament.gablet: a rooftop gablet stands on a cornice/flat front (gable ${f.gable})`); }
       if (o.gabletSize !== undefined) {
         const z = o.gabletSize as any;

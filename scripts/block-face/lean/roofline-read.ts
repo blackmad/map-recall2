@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import {CREST_READ_SCHEMA, CREST_READ_SYSTEM, mergeCrests, type CrestReadCrown, ROOFLINE_CLAIM, ROOFLINE_READ_SCHEMA, ROOFLINE_READ_SYSTEM, rooflineReadPrompt, skylineBumps, unclaimedBumps, type RooflineRead, type SkylineBump} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
+import {CREST_READ_SCHEMA, CREST_READ_SYSTEM, mergeCrests, normaliseRead1, type CrestReadCrown, ROOFLINE_CLAIM, ROOFLINE_READ_SCHEMA, ROOFLINE_READ_SYSTEM, ROOFLINE_READ1_SCHEMA, ROOFLINE_READ1_SYSTEM, rooflineReadPrompt, skylineBumps, unclaimedBumps, type RooflineRead, type SkylineBump} from '../../../src/canalRecall/blockFace/lean/rooflineRead.ts';
 import {modelCall, type Usage} from '../../lib/modelCall.ts';
 import {readRaw, type Raw} from './windowSize.ts';
 import {skyline, SKYLINE} from './skyline.ts';
@@ -69,23 +69,51 @@ export async function rooflineImages(strip: RooflineStrip, eaves: Map<string, nu
 }
 
 /** Close-ups of the tallest crowns for the crest read. */
-export async function crestImages(strip: RooflineStrip, eaves: Map<string, number>, outDir: string, raw: Raw, near?: {x0M: number; x1M: number}[]): Promise<{path: string; what: string}[]> {
+export async function crestImages(strip: RooflineStrip, eaves: Map<string, number>, outDir: string, raw: Raw, near?: {x0M: number; x1M: number}[], z: {maxZooms: number; maxW: number; maxH: number; k: number} = ROOFLINE_ZOOM, narrowOnly = false): Promise<{path: string; what: string}[]> {
   fs.mkdirSync(outDir, {recursive: true});
   const {width: W, pixelsPerMetre: ppm} = strip, HM = strip.height / ppm;
   const out: {path: string; what: string}[] = [];
     // Zooms over the tallest skyline peaks (crests, steps, claws and finials are a few pixels at the strip's scale).
-    const peaks = stripSkylines(raw, strip, eaves).flatMap(p => skylineBumps(p, ppm, SKYLINE.stepM, {...ROOFLINE_CLAIM, bumpRiseM: ROOFLINE_ZOOM.riseM})).sort((x, y) => x.x0M - y.x0M);
+    const sk = stripSkylines(raw, strip, eaves);
+    const peaks = sk.flatMap(p => skylineBumps(p, ppm, SKYLINE.stepM, {...ROOFLINE_CLAIM, bumpRiseM: ROOFLINE_ZOOM.riseM})).filter(b => !narrowOnly || narrowing(sk, b, ppm)).sort((x, y) => x.x0M - y.x0M);
     const runs: {x0: number; x1: number; top: number; e: number}[] = [];
     for (const b of peaks) { const e = eaves.get(b.pandId) ?? 0, last = runs.at(-1); if (last && b.x0M - last.x1 < 0.5) { last.x1 = b.x1M; last.top = Math.max(last.top, b.topM); last.e = Math.min(last.e, e); } else runs.push({x0: b.x0M, x1: b.x1M, top: b.topM, e}); }
     const keep = near ? runs.filter(z => near.some(n => Math.min(n.x1M, z.x1) - Math.max(n.x0M, z.x0) > 0.3)) : runs;
-    for (const [j, z] of keep.sort((x, y) => (y.top - y.e) - (x.top - x.e)).slice(0, ROOFLINE_ZOOM.maxZooms).sort((x, y) => x.x0 - y.x0).entries()) {
-      const a = Math.max(0, Math.round((z.x0 - ROOFLINE_ZOOM.padM) * ppm)), b = Math.min(W, Math.round((z.x1 + ROOFLINE_ZOOM.padM) * ppm));
-      const lo = Math.max(0, z.e + 0.3, z.top - 2.8), hi = Math.min(HM, z.top + 1), kz = Math.min(ROOFLINE_ZOOM.k, ROOFLINE_ZOOM.maxW / (b - a), ROOFLINE_ZOOM.maxH / ((hi - lo) * ppm));
+    for (const [j, q] of keep.sort((x, y) => (y.top - y.e) - (x.top - x.e)).slice(0, z.maxZooms).sort((x, y) => x.x0 - y.x0).entries()) {
+      const a = Math.max(0, Math.round((q.x0 - ROOFLINE_ZOOM.padM) * ppm)), b = Math.min(W, Math.round((q.x1 + ROOFLINE_ZOOM.padM) * ppm));
+      const lo = Math.max(0, q.e + 0.3, q.top - 2.8), hi = Math.min(HM, q.top + 1), kz = Math.min(z.k, z.maxW / (b - a), z.maxH / ((hi - lo) * ppm));
       const file = path.join(outDir, `roofline-zoom-${j + 1}.png`);
       await rulerCrop(strip, a, b, lo, hi, kz, file);
       out.push({path: file, what: `close-up of x ${(a / ppm).toFixed(1)}-${(b / ppm).toFixed(1)} m, ${lo.toFixed(1)}-${hi.toFixed(1)} m high `});
     }
   return out;
+}
+
+/** A skyline bump that narrows to its top (a gable or crest): its top 0.4 m is under 45 % of its width (a raised block's is not). */
+export function narrowing(sk: ReturnType<typeof stripSkylines>, b: SkylineBump, ppm: number): boolean {
+  const p = sk.find(q => q.pandId === b.pandId);
+  if (!p) return false;
+  const cols = p.tops.map((t, k) => ({x: p.px[0] / ppm + (k + 0.5) * SKYLINE.stepM, t})).filter(c => c.x >= b.x0M && c.x <= b.x1M && c.t !== null);
+  return cols.filter(c => c.t! >= b.topM - 0.4).length * SKYLINE.stepM <= 0.45 * (b.x1M - b.x0M);
+}
+
+/** Round E 3 close-ups: at most two, smaller (the one call carries them beside the row crops). */
+export const ROOFLINE_ZOOM1 = {maxZooms: 2, maxW: 640, maxH: 380, k: 4} as const;
+
+/**
+ * Round E 3: the inventory and the crest pieces in one call (E 2 made two: 12-28k tokens a face). The row crops, plus
+ * close-ups of the tall narrowing peaks only when the strip has one (no gable, no close-up); effort medium (low read the attic windows 0.3-0.6 m short on mieris-14-22).
+ */
+export async function rooflineRead1(face: string, street: string, strip: RooflineStrip, eaves: Map<string, number>, o: {outDir: string; model?: string; ledgerFace?: string; raw: Raw; effort?: 'low' | 'medium' | 'high'}): Promise<RooflineReadResult> {
+  const images = await rooflineImages(strip, eaves, o.outDir), ppm = strip.pixelsPerMetre;
+  const zooms = await crestImages(strip, eaves, o.outDir, o.raw, undefined, ROOFLINE_ZOOM1, true);
+  const bumps = stripSkylines(o.raw, strip, eaves).flatMap(p => skylineBumps(p, ppm, SKYLINE.stepM));
+  const all = [...images, ...zooms];
+  const r = await modelCall<Parameters<typeof normaliseRead1>[0]>({backend: 'claude', model: o.model ?? 'claude-sonnet-5-5', system: ROOFLINE_READ1_SYSTEM, schema: ROOFLINE_READ1_SCHEMA as object, effort: o.effort ?? 'medium',
+    prompt: rooflineReadPrompt({street, plots: strip.spans.map((s, i) => ({n: i + 1, x0M: s.px[0] / ppm, x1M: s.px[1] / ppm, eavesM: eaves.get(s.pandId) ?? 0})), images: all.map(i => i.what), bumps}),
+    images: all.map(i => i.path), stage: 'roofline-read1', face: o.ledgerFace ?? face, timeoutMs: 600_000});
+  const read = r.ok && Array.isArray(r.value?.elements) ? normaliseRead1(r.value) : null;
+  return {read, ...(r.ok ? {} : {error: r.error ?? 'no answer'}), usage: r.usage, cached: r.cached, images: all.map(i => i.path), calls: [{stage: 'roofline-read1', usage: r.usage, cached: r.cached}], crest: [], merged: []};
 }
 
 export interface RooflineReadResult { read: RooflineRead | null; error?: string; usage: Usage; cached: boolean; images: string[]; calls: {stage: string; usage: Usage; cached: boolean}[]; crest: CrestReadCrown[]; merged: string[] }

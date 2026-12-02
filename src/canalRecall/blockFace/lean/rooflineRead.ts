@@ -24,6 +24,7 @@ export const ROOFLINE_BODIES = ['brick', 'stone', 'render', 'slate', 'zinc', 'ti
 export const ROOFLINE_CREST_COLOURS = ['stone', 'white', 'brick', 'dark-brick', 'none'] as const;
 export const ROOF_KINDS = ['mansard', 'pitched', 'flat', 'hidden'] as const;
 export const ROOF_COVERS = ['slate', 'tile', 'zinc', 'bitumen', 'unseen'] as const;
+export const APEX_READS = ['none', 'crab', 'tip', 'knob', 'ball', 'spike'] as const;
 
 export interface RooflineElement {
   kind: typeof ROOFLINE_KINDS[number];
@@ -39,6 +40,12 @@ export interface RooflineElement {
   crestColour: typeof ROOFLINE_CREST_COLOURS[number];
   finial: boolean;
   /** A thin spike or pole on the apex (crest read only): no kit finial says it. */ spike?: boolean;
+  /** Round E 3: what stands on the apex (the one-call read's `apexPiece`): a carved crab, a plain tip, knob or ball, a spike. */
+  apex?: typeof APEX_READS[number];
+  /** Round E 3: the tips on every tread are separate pieces of one size, clearly seen (else the claws-and-finial crest). */
+  tipsEqual?: boolean;
+  /** Round E 3: the gable's outline measured on the strip skyline (measureGableShape). */
+  shape?: GableShape;
   /** Its wall starts below the cornice line (the cornice stops at its sides). */ belowCornice: boolean;
   windows: number; windowWM: number; windowHM: number; /** m over the pavement. */ windowSillM: number;
   evidence: string;
@@ -86,6 +93,34 @@ Measured on the photo, the skyline rises 0.8 m or more over the cornice at: ${a.
 Plots (x along the strip, m; cornice height over the pavement, m): ${a.plots.map(p => `plot ${p.n} x ${p.x0M.toFixed(1)}-${p.x1M.toFixed(1)}, cornice ${p.eavesM.toFixed(1)}`).join('; ')}.
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
 List every element above the cornice, left to right, with all its fields, then the roof and a short note.`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Round E 3: one call. The inventory and the crest pieces in one answer, over the row crops plus close-ups of the tall
+// narrowing peaks (only when the strip has one): E 2's second call cost 3.5-12k tokens a face for the same fields.
+
+const E3_ELEMENT_KEYS = ['kind', 'x0M', 'x1M', 'topM', 'shoulderM', 'body', 'outline', 'shoulders', 'steps', 'crest', 'pinnacles', 'tipsEqual', 'crestColour', 'apexPiece', 'belowCornice', 'windows', 'windowWM', 'windowHM', 'windowSillM', 'evidence'] as const;
+export const ROOFLINE_READ1_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['roof', 'elements', 'note'],
+  properties: {
+    roof: ROOFLINE_READ_SCHEMA.properties.roof,
+    elements: {type: 'array', items: {type: 'object', additionalProperties: false, required: [...E3_ELEMENT_KEYS],
+      properties: {...Object.fromEntries(Object.entries(ROOFLINE_READ_SCHEMA.properties.elements.items.properties).filter(([k]) => k !== 'finial')), tipsEqual: {type: 'boolean'}, apexPiece: S(APEX_READS)}}},
+    note: {type: 'string'},
+  },
+} as const;
+
+export const ROOFLINE_READ1_SYSTEM = ROOFLINE_READ_SYSTEM
+  .replace('  finial: true when a piece (a tip, crab, ball or spike) stands on the apex, above the rakes.\n',
+    '  apexPiece: what stands on the very top above the rakes: crab (a carved leafy crest piece with some body), tip (a small plain pointed stone or iron tip), knob (a small rounded knob), ball (a ball on a stem), spike (a thin pole, rod or lightning spike), none.\n')
+  .replace('  pinnacles: true only when separate pale stone tips or pinnacles stand proud on every tread (not the treads\' own brick corners).\n',
+    '  pinnacles: true when separate small pieces (tips, tufts, hooks or claws, pale or dark, often only a few pixels on the close-up) stand on the corners of the treads of a stepped crest; false for bare treads (only the brick corners).\n  tipsEqual: true only when the close-up clearly shows a separate piece of the same size on every tread; false when the pieces are a claw or tip on each shoulder and a taller piece on top, or when unsure.\n')
+  .replace('  evidence: what in the photo shows it (at most eight words).', '  evidence: what in the photo shows it (at most six words).')
+  + '\nThe close-ups after the row crops enlarge the tallest crowns (a crest piece is a few pixels on the row crops): read steps, shoulders, pinnacles, tipsEqual, apexPiece and crestColour from them.';
+
+/** The one-call answer as the map reads it: `apexPiece` gives finial (a crab, tip, knob or ball), spike and apex. */
+export function normaliseRead1(v: {roof: RooflineRead['roof']; elements: (Omit<RooflineElement, 'finial'> & {apexPiece: typeof APEX_READS[number]})[]; note?: string}): RooflineRead {
+  return {roof: v.roof, note: v.note, elements: v.elements.map(({apexPiece, ...e}) => ({...e, finial: apexPiece !== 'none' && apexPiece !== 'spike', spike: apexPiece === 'spike', apex: apexPiece}))};
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -144,6 +179,14 @@ export const ROOFLINE_MAP = {
   minTowerRiseM: 1.2,
   /** Tolerances of an element already stated on the front (claimed, not rewritten). */
   stated: {rise: 0.15, at: 0.1},
+  /** The same for a gable measured on the strip (measureGableShape): its span and pitch are the strip's. */
+  statedShaped: {rise: 0.05, at: 0.03},
+  /** Round E 3: a stated crownAt is kept when the read's span sits inside it within `statedInM` (m) and it is at most `statedSlackShapeM` wider than the strip's measured base (`statedSlackM` than the read's span when unmeasured). */
+  statedInM: 0.15, statedSlackM: 1.3, statedSlackShapeM: 0.5,
+  /** Unmeasured, a stated crownAt widens to the read's span by at most this a side (m). */
+  statedWidenM: 0.5,
+  /** A kneeler ledge narrower than this (m) is not drawn. */
+  kneelerMinM: 0.08,
 } as const;
 
 type Obj = Record<string, any>;
@@ -185,17 +228,32 @@ const capOf = (e: RooflineElement): 'flat' | 'pyramid' | 'stepped' => e.crest ==
 const CROWN_CLEAR = ['crownNeckWidth', 'crownShoulderRise', 'crownCap', 'crownFinial', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'shouldered', 'crownBays', 'crownGroups', 'crownHalf'];
 
 /** The crown fields an element of kind gable maps to (the plot's eaves and the crownAt span given), or a limit. */
-export function gableCrown(e: RooflineElement, eavesM: number, crownAt: {from: number; to: number}, half?: 'left' | 'right', r = ROOFLINE_MAP): {crown: Obj; said: string[]; limits: string[]} | {limit: string} {
+export function gableCrown(e: RooflineElement, eavesM: number, crownAt: {from: number; to: number}, half?: 'left' | 'right', r = ROOFLINE_MAP, o: {spanM?: number; upperM?: number} = {}): {crown: Obj; said: string[]; limits: string[]} | {limit: string} {
   const said: string[] = [], crown: Obj = {}, limits: string[] = [];
+  // Round E 3: a measured strip outline (smooth rakes) gives the plumb top and the apex.
+  const sh = e.shape && e.steps === 0 ? e.shape : undefined;
+  if (sh && e.outline === 'plumb') e = {...e, shoulderM: Math.max(sh.footM, eavesM + 0.1), topM: sh.apexM};
   const plumbM = e.shoulderM - eavesM, riseM = e.topM - Math.max(e.shoulderM, eavesM);
   if (e.outline === 'plumb' || (e.outline === 'flat-top' && plumbM >= r.minShoulderM)) {
     if (plumbM < 0.1) return {limit: `a plumb gable whose shoulders stand ${r2(plumbM)} m over the eaves`};
     crown.gable = 'shouldered';
     crown.shouldered = {shoulder: r2(clamp(plumbM, 0.1, 3)), rise: r2(clamp(riseM, 0.3, 5)), ...(e.outline === 'flat-top' ? {flatTop: 1.5} : {}), ...(e.steps >= 1 ? {steps: clamp(Math.round(e.steps), 1, 6)} : {})};
+    // The pitch from the strip (gables are flush, so the strip's rake is plumb-true): where the crown span is wider than
+    // the measured rakes, a kneeler ledge at each shoulder keeps the strip's slope instead of a shallower rake.
+    if (sh && o.spanM && !half && e.outline === 'plumb' && crown.shouldered.flatTop === undefined) {
+      const k = o.spanM / 2 - crown.shouldered.rise / sh.slope;
+      if (k >= r.kneelerMinM) { crown.shouldered.kneeler = r2(Math.min(k, 0.25 * o.spanM, 1.5)); said.push(`kneeler ${crown.shouldered.kneeler} m (the strip's rake ${r2(sh.slope)} over a ${r2(o.spanM)} m span)`); }
+    }
     said.push(`shouldered: plumb ${crown.shouldered.shoulder} m, crest ${crown.shouldered.rise} m${e.steps ? `, ${crown.shouldered.steps} treads a side` : ''}`);
-    if (e.body === 'brick') { crown.crownEdge = 'none'; crown.cornice = 'simple'; said.push('a plain brick block (no coping edge, simple cornice)'); }
+    // A raised brick block carries the wall up and the cornice reads simple; a gable keeps the plot's cornice, which
+    // runs on beside it (bellamy-127-141, heije-41-53: bracketed timber eaves either side of the plain brick gables).
+    if (e.body === 'brick') { crown.crownEdge = 'none'; if (e.kind === 'gable') said.push('a plain brick gable (no coping edge)'); else { crown.cornice = 'simple'; said.push('a plain brick block (no coping edge, simple cornice)'); } }
   } else if (e.outline === 'stepped') { crown.gable = 'step'; if (e.steps >= 1) crown.crownSteps = clamp(Math.round(e.steps), 1, 8); if (e.crest === 'point') crown.crownStepCap = 'point'; said.push(`step gable${e.steps ? ` of ${e.steps} steps` : ''}${e.crest === 'point' ? ' to a point' : ''}`); }
-  else if (e.outline === 'neck' || e.outline === 'bell' || e.outline === 'point') { crown.gable = e.outline; crown.crownRise = r2(clamp((e.topM - eavesM) / 3, 0.2, 3)); said.push(`${e.outline} gable`); }
+  else if (e.outline === 'neck' || e.outline === 'bell' || e.outline === 'point') {
+    // Round E 3: the measured apex over the fitted upper storey (E 2 divided by a nominal 3 m).
+    const top = sh && e.outline === 'point' ? sh.apexM : e.topM;
+    crown.gable = e.outline; crown.crownRise = r2(clamp((top - eavesM) / (o.upperM ?? 3), o.upperM ? 0.3 : 0.2, 3)); said.push(`${e.outline} gable`);
+  }
   else if (e.outline === 'flat-top') { crown.gable = 'shouldered'; crown.shouldered = {shoulder: r2(clamp(Math.max(plumbM, 0.1), 0.1, 3)), rise: r2(clamp(riseM, 0.3, 5)), flatTop: 1.5}; said.push('broken-pitch shouldered crown'); }
   else return {limit: `a ${e.outline} gable outline`};
   crown.crownAt = crownAt;
@@ -205,11 +263,22 @@ export function gableCrown(e: RooflineElement, eavesM: number, crownAt: {from: n
     if (crown.gable === 'shouldered' || crown.gable === 'step') { orn.stepPinnacles = 'shoulders'; said.push('a claw on each shoulder'); }
     else if (crown.gable === 'neck' || crown.gable === 'bell') { orn.wings = 'scrolls'; said.push('scroll wing pieces'); }
   }
-  if (e.pinnacles && !orn.stepPinnacles && (crown.gable === 'step' || crown.shouldered?.steps)) { orn.stepPinnacles = true; said.push('a tip on every tread'); }
-  // The kit's crab is a carved crest piece: drawn on stepped or clawed crests; a plain gable's apex stone is a limit.
-  if (e.finial && (crown.gable === 'step' || crown.shouldered?.steps || e.shoulders === 'scrolled')) { orn.finial = 'crab'; said.push('a finial'); }
-  else if (e.finial) limits.push('an apex piece on a plain crest (stone tip or knob); the kit\'s crab finial is a carved crest piece');
-  if ((orn.stepPinnacles || orn.finial) && (e.crestColour === 'dark-brick' || e.crestColour === 'brick')) { orn.crestFill = e.crestColour === 'dark-brick' ? 'shade' : 'wall'; said.push(`crest pieces in ${e.crestColour === 'dark-brick' ? 'the darker' : 'the wall'} brick`); }
+  const stepped = crown.gable === 'step' || !!crown.shouldered?.steps;
+  // Tips read on every tread: the approved mieris-24-30 crest (a claw on each shoulder and a crab on top) unless the
+  // close-up clearly shows pieces of one size on every tread (E 2 drew a tip on each tread: a sawtooth on mieris-14-22).
+  if (e.pinnacles && !orn.stepPinnacles && stepped) {
+    if (e.tipsEqual) { orn.stepPinnacles = true; said.push('a tip of one size on every tread'); }
+    else { orn.stepPinnacles = 'shoulders'; orn.finial = 'crab'; said.push('tips read on the treads: a claw on each shoulder and a crab on top'); }
+  }
+  // The kit's crab is a carved crest piece: drawn on stepped or clawed crests; a plain crest takes a plain apex piece.
+  if (e.finial && !orn.finial && (stepped || e.shoulders === 'scrolled')) { orn.finial = 'crab'; said.push('a finial'); }
+  else if (e.finial && !orn.finial) { orn.apexPiece = e.apex === 'knob' || e.apex === 'ball' ? e.apex : 'tip'; said.push(`a ${orn.apexPiece} on the apex`); }
+  else if (e.spike && !orn.finial) { orn.apexPiece = 'spike'; said.push('a thin spike on the apex'); }
+  // A spike is iron: drawn dark (the shade brick) unless read pale.
+  if (orn.apexPiece === 'spike' && !['stone', 'white', 'brick'].includes(e.crestColour)) { orn.crestFill = 'shade'; said.push('the spike dark'); }
+  else if ((orn.stepPinnacles || orn.finial || orn.apexPiece) && (e.crestColour === 'dark-brick' || e.crestColour === 'brick')) { orn.crestFill = e.crestColour === 'dark-brick' ? 'shade' : 'wall'; said.push(`crest pieces in ${e.crestColour === 'dark-brick' ? 'the darker' : 'the wall'} brick`); }
+  // Pale stone tips on a brick crest: the pieces are drawn in stone by default (crestFill absent).
+  if ((orn.stepPinnacles || orn.finial) && (e.crestColour === 'stone' || e.crestColour === 'white') && e.body === 'brick') said.push('crest pieces in pale stone (the default)');
   if (Object.keys(orn).length) crown.gableOrnament = orn;
   if (e.windows >= 1) {
     crown.atticWindows = Math.min(3, e.windows);
@@ -291,16 +360,39 @@ export function mapRoofline(intent: BlockFaceIntent, resolved: Obj[], plots: Roo
       for (const [j, {p}] of parts.entries()) {
         const w = p.px[1] - p.px[0];
         let a = clamp((ex[0] - p.px[0]) / w, 0, 1), b = clamp((ex[1] - p.px[0]) / w, 0, 1);
-        if (a < r.snap) a = 0; if (b > 1 - r.snap) b = 1;
+        // Round E 3, the width rule: a stated crownAt holding the read's span is kept (the read sees the rakes, not the
+        // base); otherwise the gable's full base measured on the strip (kneelers included; the strip is the facade plane
+        // and the gable is flush, so its x needs no projection).
+        const front0 = resolved[houseOf(p.pandId)].fronts[0];
+        let width = '';
+        if (!halves) {
+          const st = front0.crownAt && !['flat', 'cornice'].includes(front0.gable) && !front0.crownGroups && !front0.crownHalf ? front0.crownAt as {from: number; to: number} : null;
+          const tol = r.statedInM * ppm / w, baseM = e.shape ? e.shape.base[1] - e.shape.base[0] : e.x1M - e.x0M;
+          if (st && a >= st.from - tol && b <= st.to + tol && (st.to - st.from) * w / ppm <= baseM + (e.shape ? r.statedSlackShapeM : r.statedSlackM)) { a = st.from; b = st.to; width = `stated crownAt ${st.from}-${st.to} kept (the read's span sits inside it)`; }
+          // Unmeasured (a tree, a blown sky or a stepped crest over the rakes), the read's ruler estimate never narrows a
+          // stated crown; where it runs up to `statedWidenM` wider on a side, the crown widens to hold both (mieris-14-22:
+          // read 0.58, stated 0.62); further out it is a tree or a dormer, and the stated side stays (heije-41-53 117355).
+          else if (st && !e.shape && Math.min(b, st.to) - Math.max(a, st.from) > 0.5 * (st.to - st.from)) {
+            const wM = r.statedWidenM * ppm / w;
+            a = st.from - a <= wM ? Math.min(a, st.from) : st.from; b = b - st.to <= wM ? Math.max(b, st.to) : st.to; width = a === st.from && b === st.to ? `stated crownAt ${st.from}-${st.to} kept (the strip does not measure this gable)` : `stated crownAt ${st.from}-${st.to} widened to the read's span`; }
+          else if (e.shape) { a = clamp((e.shape.base[0] * ppm - p.px[0]) / w, 0, 1); b = clamp((e.shape.base[1] * ppm - p.px[0]) / w, 0, 1); width = `the strip's base ${e.shape.base[0]}-${e.shape.base[1]} m`; }
+        }
+        // A measured base snaps to a party wall only within 0.2 m (the share rule would move a kneeler half a metre).
+        const snap = width.startsWith('stated') && width.includes('kept') ? 0 : width.startsWith('the strip') ? Math.min(r.snap, 0.2 * ppm / w) : r.snap;
+        if (a < snap) a = 0; if (b > 1 - snap) b = 1;
         if (b - a < 0.2) { const c = (a + b) / 2; a = clamp(c - 0.1, 0, 0.8); b = a + 0.2; }
-        const m = gableCrown(e, p.eavesM, {from: r2(a), to: r2(b)}, halves ? (j === 0 ? 'left' : 'right') : undefined);
+        const m = gableCrown(e, p.eavesM, {from: r2(a), to: r2(b)}, halves ? (j === 0 ? 'left' : 'right') : undefined, r, {spanM: (r2(b) - r2(a)) * w / ppm, upperM: upperStoreyM(front0, p.eavesM)});
+        if (width && !('limit' in m)) m.said.unshift(width);
         if ('limit' in m) { out.limits.push({component: 'gable outline', what: `${where} on ${p.pandId.slice(-6)}: ${m.limit}`}); said.push(`${p.pandId.slice(-6)} limit`); continue; }
         const hk = houseOf(p.pandId), cur = resolved[hk].fronts[0];
         for (const l of m.limits) out.limits.push({component: 'apex piece', what: `${where} on ${p.pandId.slice(-6)}: ${l}`});
-        if (e.spike) out.limits.push({component: 'spike finial', what: `${where} on ${p.pandId.slice(-6)}: a thin spike on the apex; the kit's finials are crab, vase and ball`});
+        if (e.spike && m.crown.gableOrnament?.apexPiece !== 'spike') out.limits.push({component: 'spike finial', what: `${where} on ${p.pandId.slice(-6)}: a thin spike on the apex; the kit's finials are crab, vase and ball`});
         // A front stating several crowns keeps them (a crown the read does not see is behind a tree, not gone).
         if (cur.crownGroups && !crowned.has(p.pandId)) { said.push(`${p.pandId.slice(-6)} stated (crownGroups ${cur.crownGroups.length})`); continue; }
-        if (cur.gable === m.crown.gable && cur.gable !== 'shouldered' && cur.crownAt && Math.abs(cur.crownAt.from - m.crown.crownAt.from) <= r.stated.at && Math.abs(cur.crownAt.to - m.crown.crownAt.to) <= r.stated.at && !m.crown.gableOrnament) { said.push(`${p.pandId.slice(-6)} stated (${cur.gable})`); continue; }
+        // A strip-measured gable is stated only when the front already draws it (span and rise within the shaped tolerances).
+        const tol = e.shape ? r.statedShaped : r.stated;
+        if (cur.gable === m.crown.gable && cur.gable !== 'shouldered' && cur.crownAt && Math.abs(cur.crownAt.from - m.crown.crownAt.from) <= tol.at && Math.abs(cur.crownAt.to - m.crown.crownAt.to) <= tol.at && !m.crown.gableOrnament
+          && !(e.shape && cur.crownRise !== undefined && m.crown.crownRise !== undefined && Math.abs(cur.crownRise - m.crown.crownRise) > tol.rise)) { said.push(`${p.pandId.slice(-6)} stated (${cur.gable})`); continue; }
         const prev = crowned.get(p.pandId);
         if (prev) {
           // A second gable on one front: the front's crown repeated over axis groups (crownGroups), when it is the same kind.
@@ -434,7 +526,7 @@ export function snapElements(elements: readonly RooflineElement[], low: readonly
  * the shoulder is the lower edge's median top and the top the middle's 90th percentile. The read's outline is a guess at
  * the strip's 40 px/m (heije-40-56: steep wall gables read as points from the cornice); this is the strip's own line.
  */
-export const GABLE_OUTLINE = {edge: 0.12, minEdgeM: 0.2, plumbM: 0.6, riseM: 0.3, pointM: 0.3, minCols: 3, plateauM: 0.15, reachM: 0.5} as const;
+export const GABLE_OUTLINE = {edge: 0.12, minEdgeM: 0.2, plumbM: 0.6, riseM: 0.3, pointM: 0.3, minCols: 3, plateauM: 0.15, reachM: 0.5, overTopM: 0.5} as const;
 export function measureGableOutline(e: RooflineElement, cols: readonly {xM: number; top: number | null; abstain?: boolean}[], eavesM: number, r = GABLE_OUTLINE): {element: RooflineElement; receipt: string} | null {
   if (e.kind !== 'gable') return null;
   const w = e.x1M - e.x0M, band = Math.max(r.minEdgeM, r.edge * w);
@@ -442,7 +534,10 @@ export function measureGableOutline(e: RooflineElement, cols: readonly {xM: numb
   const med = (v: number[]) => v[v.length >> 1], q2 = (v: number[]) => v[Math.floor(0.2 * v.length)], q9 = (v: number[]) => v[Math.min(v.length - 1, Math.floor(0.9 * v.length))];
   const L = tops(e.x0M + 0.05, e.x0M + band), R = tops(e.x1M - band, e.x1M - 0.05), M = tops(e.x0M + 0.35 * w, e.x1M - 0.35 * w);
   if (L.length < r.minCols || R.length < r.minCols || M.length < r.minCols) return null;
-  const shoulder = Math.min(med(L), med(R)), apex = q9(M);
+  // Round E 3: the strip's edges over the read's top, or a middle far over it, are a tree or a blown sky (heije-41-53 no. 53:
+  // branches read 6.4 m over the eaves), not the gable.
+  const shoulder = Math.min(med(L), med(R)), apex = Math.min(q9(M), e.topM + r.overTopM);
+  if (shoulder > e.topM + 0.3) return null;
   if (shoulder - eavesM >= r.plumbM && apex - shoulder >= r.riseM && e.outline !== 'plumb') {
     // The plumb top is the edges' plateau (their low quantile: the median of a band climbing the rake stands too high),
     // and the sides run out over that plateau where the read stopped short of it.
@@ -455,6 +550,78 @@ export function measureGableOutline(e: RooflineElement, cols: readonly {xM: numb
     return {element: {...e, outline: 'point', shoulderM: eavesM, topM: r2(apex)}, receipt: `gable x ${e.x0M}-${e.x1M}: read plumb; the strip's edges stand ${r2(shoulder - eavesM)} m over the eaves: a point from the cornice`};
   }
   return null;
+}
+
+/**
+ * Round E 3: a smooth-raked gable's outline on the strip skyline (`cols`: x along the strip, the solid top in m over the
+ * pavement, abstain). The apex is the highest 3-column running median in the middle of the read's span (a spike or a
+ * finial pole is thinner than that); the slope is the median fall per metre from the apex over the inner rakes, both
+ * sides (gables are symmetric); each rake runs out while the skyline keeps within `lineTolM` of that line (gaps up to
+ * `maxGapM`: a pole, a leaf); past its foot a plateau within `plateauTolM` for at most `reachM` is a kneeler and the base
+ * ends where it does (a plateau running on is a neighbour's roof: the base is the foot). A side lost to a tree or a blown
+ * sky mirrors the other. The integrator's E-2 review: heije-40-56, hasebroek-105-115 and bellamy-127-141 came out too
+ * narrow (the read gives the rakes, not the base); hasebroek-90-98 and heije-41-53 a little shallow.
+ */
+export interface GableShape { apexXM: number; apexM: number; slope: number; foot: [number, number]; base: [number, number]; footM: number; fit: number; receipt: string }
+export const GABLE_SHAPE = {lineTolM: 0.13, plateauTolM: 0.12, plateauDropM: 0.3, reachM: 0.6, maxGapM: 0.35, minSideM: 0.6, minFit: 0.7, minFitAgreed: 0.45, agreeShare: 0.2, lowFootM: 0.3, shoulderFootM: 0.5, minSlope: 0.5, maxSlope: 2.5, inner: [0.2, 0.85], minPairM: 0.3} as const;
+export function measureGableShape(e: RooflineElement, cols: readonly {xM: number; top: number | null; abstain?: boolean}[], eavesM: number, r = GABLE_SHAPE): GableShape | null {
+  if (e.kind !== 'gable' || e.steps > 0 || !['point', 'plumb', 'flat-top'].includes(e.outline)) return null;
+  const good = cols.filter(c => c.top !== null && !c.abstain).sort((a, b) => a.xM - b.xM) as {xM: number; top: number}[];
+  const w = e.x1M - e.x0M, half = w / 2, med = (v: number[]) => [...v].sort((a, b) => a - b)[v.length >> 1];
+  const mid = good.filter(c => c.xM >= e.x0M + 0.25 * w && c.xM <= e.x1M - 0.25 * w);
+  if (mid.length < 3) return null;
+  let top0 = -Infinity, x0 = 0;
+  for (let k = 1; k + 1 < mid.length; k++) { const m = med([mid[k - 1].top, mid[k].top, mid[k + 1].top]); if (m > top0) { top0 = m; x0 = mid[k].xM; } }
+  // The rake slope: the median of pairwise slopes along each inner rake (Theil-Sen; the rounded apex and a finial left out).
+  const inner = (dir: -1 | 1) => good.filter(c => { const d = dir * (c.xM - x0); return d >= r.inner[0] * half && d <= r.inner[1] * half; });
+  const Ls = inner(-1), Rs = inner(1), pairs: number[] = [], bySide: number[][] = [[], []];
+  for (const [side, dir, at] of [[Ls, -1, 0], [Rs, 1, 1]] as const) for (let i = 0; i < side.length; i++) for (let j = i + 1; j < side.length; j++) if (Math.abs(side[j].xM - side[i].xM) >= r.minPairM) { const v = -dir * (side[j].top - side[i].top) / (side[j].xM - side[i].xM); pairs.push(v); bySide[at].push(v); }
+  // Both rakes give the same slope on their own (a tree or a blown sky on one side does not).
+  const agreed = bySide.every(v => v.length >= 3) && Math.abs(med(bySide[0]) - med(bySide[1])) <= r.agreeShare * Math.max(med(bySide[0]), med(bySide[1]));
+  if (pairs.length < 6) return null;
+  const slope = med(pairs);
+  if (!(slope >= r.minSlope && slope <= r.maxSlope)) return null;
+  // Each rake's line (left: top = cL + s x, right: top = cR - s x); they meet at the sharp apex the kit draws.
+  const cL = Ls.length >= 3 ? med(Ls.map(c => c.top - slope * c.xM)) : null, cR = Rs.length >= 3 ? med(Rs.map(c => c.top + slope * c.xM)) : null;
+  const apexXM = cL !== null && cR !== null ? (cR - cL) / (2 * slope) : x0;
+  const apexM = Math.min(top0 + 0.15, cL !== null && cR !== null ? (cL + cR) / 2 : cL !== null ? cL + slope * x0 : cR! - slope * x0);
+  const line = (x: number) => apexM - slope * Math.abs(x - apexXM);
+  const side = (dir: -1 | 1) => {
+    const run = good.filter(c => dir * (c.xM - apexXM) > 0 && Math.abs(c.xM - apexXM) <= half + 2).sort((a, b) => dir * (a.xM - b.xM));
+    let foot: number | null = null, footTop = Infinity, gap = 0, flat = 0, on = 0, n = 0;
+    for (let k = 0; k < run.length; k++) {
+      const c = run[k];
+      if (line(c.xM) < eavesM + 0.1) break;
+      n++;
+      // On the rake: near its line and still falling (a kneeler plateau or a neighbour's ledge stops falling).
+      if (Math.abs(c.top - line(c.xM)) <= r.lineTolM && (foot === null || c.top <= footTop - 0.3 * slope * Math.abs(c.xM - foot))) { foot = c.xM; footTop = c.top; gap = 0; flat = 0; on++; }
+      else if (foot !== null && Math.abs(c.top - footTop) <= 0.06 && ++flat >= 2) { n -= flat; break; }
+      else if ((gap += Math.abs(c.xM - (run[k - 1]?.xM ?? apexXM))) > r.maxGapM) { n -= Math.round(gap / 0.1); break; }
+    }
+    if (foot === null || Math.abs(foot - apexXM) < r.minSideM) return null;
+    // Past the foot: a kneeler plateau (or nothing).
+    const rest = run.filter(c => dir * (c.xM - foot!) > 0.01), level = rest[0]?.top;
+    let base = foot + dir * 0.05, footM = line(foot);
+    if (level !== undefined && level <= footM + 0.05 && level >= footM - r.plateauDropM) {
+      let end: number | null = null;
+      for (const c of rest) { if (Math.abs(c.xM - foot) > r.reachM + 0.05) break; if (Math.abs(c.top - level) <= r.plateauTolM) end = c.xM; else break; }
+      const ranOn = end !== null && rest.some(c => Math.abs(c.xM - foot) > r.reachM && Math.abs(c.xM - foot) <= r.reachM + 0.15 && Math.abs(c.top - level) <= r.plateauTolM);
+      if (end !== null && !ranOn) { base = end + dir * 0.05; footM = level; }
+    }
+    return {foot, base, footM, fit: n ? on / Math.max(1, n) : 0};
+  };
+  let L = side(-1), R = side(1);
+  if (!L && !R) return null;
+  // A rake that ran down to the eaves while the other stopped at a shoulder ran on into a neighbour's lower roof: mirror.
+  if (L && R && L.footM < eavesM + r.lowFootM && R.footM >= eavesM + r.shoulderFootM) L = null;
+  else if (L && R && R.footM < eavesM + r.lowFootM && L.footM >= eavesM + r.shoulderFootM) R = null;
+  if (!L) L = {foot: 2 * apexXM - R!.foot, base: 2 * apexXM - R!.base, footM: R!.footM, fit: R!.fit};
+  if (!R) R = {foot: 2 * apexXM - L.foot, base: 2 * apexXM - L.base, footM: L.footM, fit: L.fit};
+  const fit = Math.min(1, L.fit, R.fit);
+  if (fit < (agreed ? r.minFitAgreed : r.minFit)) return null;
+  const footM = r2(Math.min(L.footM, R.footM));
+  return {apexXM: r2(apexXM), apexM: r2(apexM), slope: r2(slope), foot: [r2(L.foot), r2(R.foot)], base: [r2(L.base), r2(R.base)], footM, fit: r2(fit),
+    receipt: `gable x ${e.x0M}-${e.x1M}${agreed ? '' : ' (one rake read)'}: the strip's apex ${r2(apexM - eavesM)} m over the eaves at ${r2(apexXM)}, rakes ${r2(slope)} m/m to feet ${r2(L.foot)} / ${r2(R.foot)} (${r2(footM - eavesM)} m over the eaves), base ${r2(L.base)}-${r2(R.base)} m, fit ${r2(fit)}`};
 }
 
 /** Count schemaLimits across faces by component, most first. */

@@ -75,6 +75,6 @@ test('validator: steps 1..6 on a shouldered gable without curve; pinnacles only 
   assert.match(v({shouldered: {...sh, steps: 2, curve: 'convex'}}), /not with curve/);
   assert.match(v({shouldered: sh, gableOrnament: {stepPinnacles: true}}), /stepPinnacles: true on a stepped crown/);
   assert.equal(v({shouldered: sh, gableOrnament: {stepPinnacles: 'shoulders', crestFill: 'wall'}}), '');
-  assert.match(v({shouldered: sh, gableOrnament: {crestFill: 'shade'}}), /crestFill: wall \| shade, with stepPinnacles or a finial/);
+  assert.match(v({shouldered: sh, gableOrnament: {crestFill: 'shade'}}), /crestFill: wall \| shade, with stepPinnacles, a finial or an apexPiece/);
   assert.match(v({shouldered: sh, gableOrnament: {finial: 'crab', crestFill: 'stone' as never}}), /crestFill/);
 });
