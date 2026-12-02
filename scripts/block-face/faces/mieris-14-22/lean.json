@@ -824,7 +824,26 @@
     "id": "colour",
     "detail": "unread (4 of 5 plots flagged by exposure: 109324 luma 158 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 12 %): strip over drawn (linear) median 2.926 (5 plots), bar 0.8-1.25"
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/mieris-14-22",
+   "anchor": "artifacts/face-r4/roundA/mieris-14-22",
+   "out": "artifacts/face-r4/roundD/mieris-14-22",
+   "intentSha256": "030493a12b0e04cdcfa75971b1c242af4b2da4b0ba34d531f8147e2f6819f482",
+   "receipts": [
+    "lean gable apex (crownAnchor.ts): 0363100012092773 neck crownRise 0.87 -> 1.02: the strip's apex over the crown's middle stands 092773 17.65 m, drawn 17.15 m",
+    "lean gable apex (crownAnchor.ts): 0363100012132153 neck crownRise 0.87 -> 1.02: the strip's apex over the crown's middle stands 132153 17.65 m, drawn 17.15 m",
+    "lean ridge cap (ridgeCap.ts): own-092773 roof stands 092773 2.40 m over the eaves beside its gables, the strip 0.95 m (apex 3.35 m); read, not drawn: the roof carries its dormers (dormerFloor)",
+    "lean ridge cap (ridgeCap.ts): own-132153 roof stands 132153 2.40 m over the eaves beside its gables, the strip 1.00 m (apex 3.35 m); read, not drawn: the roof carries its dormers (dormerFloor)",
+    "lean crown halves (crownHalves.ts): 092773 | 132153 each drew a neck gable standing on their party wall (crownAt 0.62-1 | 0-0.38): one gable over the wall? no: the strip's wall top over the party wall (16.82 m) lies unde"
+   ],
+   "sheet": "artifacts/face-r4/roundD/mieris-14-22/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/mieris-14-22/roofline.png",
+   "verdict": "better than Round A: the twin neck gables rise 185 px over the cornice against the photo's 200 (Round A 160); their pair, position and outline unchanged (still plain pentagons: the photo's scrolled shoulders and crest are not drawn, as in Round A); the raised flat blocks either side stay missing, as in Round A"
+  }
  },
  "designs": [
   {

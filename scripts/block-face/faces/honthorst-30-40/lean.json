@@ -1501,7 +1501,23 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/honthorst-30-40",
+   "anchor": "artifacts/face-r4/roundA/honthorst-30-40",
+   "out": "artifacts/face-r4/roundD/honthorst-30-40",
+   "intentSha256": "c16284f9bbeada8f93e10f1578fb1a8f9c01ab757b014f3cce5f70187a5f02f9",
+   "receipts": [
+    "lean gable apex (crownAnchor.ts): main point crownRise 0.95 -> 0.7: the strip's apex over the crown's middle stands 118922 16.00 m, drawn 17.05 m; read, not drawn: its neighbour 236794 draws the same point gable at crown",
+    "lean ridge cap (ridgeCap.ts): own-138135 roof stands 138135 2.42 m over the eaves beside its gables, the strip 0.55 m (apex 3.97 m): roof.rise unstated (3DBAG attic) -> 0.3 (1.13 m), the gables on 138135 stand clear of i"
+   ],
+   "sheet": "artifacts/face-r4/roundD/honthorst-30-40/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/honthorst-30-40/roofline.png",
+   "verdict": "better than Round A: the slate roof mass beside 138135's dark point gable comes down from 2.4 m to 1.1 m, so the gable stands clear over the lower balustrade side as in the photo; gable apex, count and outline unchanged; the twin gables keep their shared apex line (that settle was refused)"
+  }
  },
  "designs": [
   {

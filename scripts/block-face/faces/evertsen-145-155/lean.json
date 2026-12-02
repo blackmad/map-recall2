@@ -1090,7 +1090,23 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/evertsen-145-155",
+   "anchor": "artifacts/face-r4/roundA/evertsen-145-155",
+   "out": "artifacts/face-r4/roundD/evertsen-145-155",
+   "intentSha256": "add8e01684d563926af152dc65fba1bcd067b76e1846231de8447ad5d31351dc",
+   "receipts": [
+    "lean glass read (glassRead.ts): evertsen-145-155-d2 glassTone #858c86 (strip: median of 4684 samples in 14 window cells, luminance 138 against the wall's 122)",
+    "lean glass read (glassRead.ts): own-131504 glassTone #52594e (strip: median of 5355 samples in 9 window cells, luminance 87 against the wall's 60)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/evertsen-145-155/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/evertsen-145-155/roofline.png",
+   "verdict": "better than Round A, colour only: the middle and left houses' glass reads pale as in the photo (white curtains, light reflections), the corner block's glass darker grey-green; roofline unchanged plot by plot (heights, crowns, outlines as Round A)"
+  }
  },
  "designs": [
   {

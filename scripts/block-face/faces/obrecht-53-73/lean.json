@@ -1072,7 +1072,22 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/obrecht-53-73",
+   "anchor": "artifacts/face-r4/roundA/obrecht-53-73",
+   "out": "artifacts/face-r4/roundD/obrecht-53-73",
+   "intentSha256": "5b2da8cf53b706fa7ee3a2406b9fd33289a3299d52119bbfa32f9c6907fd8cff",
+   "receipts": [
+    "lean glass read (glassRead.ts): own-254672 glassTone #8f9484 (strip: median of 7100 samples in 6 window cells, luminance 146 against the wall's 78)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/obrecht-53-73/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/obrecht-53-73/roofline.png",
+   "verdict": "better than Round A, colour only: the second house's glass reads pale as in the photo; roofline unchanged plot by plot"
+  }
  },
  "designs": [
   {

@@ -1416,7 +1416,25 @@
     "id": "colour",
     "detail": "unread (5 of 6 plots flagged by exposure: 114773 luma 181 clip 21 %, 085631 luma 182 clip 20 %, 111932 luma 169 clip 15 %, 084204 luma 164 clip 15 %, 113999 luma 161 clip 16 %): strip over drawn (linear) median 2.274 (6 plots), bar 0.8-1.25"
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/maes-32-42",
+   "anchor": "artifacts/face-r4/roundA/maes-32-42",
+   "out": "artifacts/face-r4/roundD/maes-32-42",
+   "intentSha256": "27c321f32b49cacf6c5d2ea0183827aa4aedc3673c2a6d2f66ab9be27e850887",
+   "receipts": [
+    "lean gable count (gableCount.ts): 111932 | 084204 drew one step gable over their party wall (crownHalf); the strip shows two, apex 17.63 | 17.75 m with a 2.43 m notch between: one gable each, crownAt 0.09-1 | 0-0.79",
+    "lean glass read (glassRead.ts): own-113999 glassTone #f8f8e8 (strip: median of 5390 samples in 6 window cells, luminance 247 against the wall's 176)",
+    "lean glass read (glassRead.ts): own-109321 glassTone #f1f4e9 (strip: median of 4399 samples in 6 window cells, luminance 243 against the wall's 146)",
+    "lean crown halves (crownHalves.ts): 111932 | 084204 each drew a step gable standing on their party wall (crownAt 0.09-1 | 0-0.79): one gable over the wall; crownHalf left | right, rise 1.2"
+   ],
+   "sheet": "artifacts/face-r4/roundD/maes-32-42/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/maes-32-42/roofline.png",
+   "verdict": "better than Round A: the middle stepped gable spans both houses as one broad gable (feet 665-1100 against the photo's 700-1040, crest 200 px wide against 210) instead of a narrow gable over the party wall; height unchanged; the photo's balustrade crest and second step are still not drawn; the right houses' glass reads pale as in the photo"
+  }
  },
  "designs": [
   {

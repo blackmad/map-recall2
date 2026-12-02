@@ -1601,7 +1601,22 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/reij-8-24",
+   "anchor": "artifacts/face-r4/roundA/reij-8-24",
+   "out": "artifacts/face-r4/roundD/reij-8-24",
+   "intentSha256": "6dd1720afebb5c86d67d976207ca0b03d718a307f731b8f919a1dde039faf50b",
+   "receipts": [
+    "lean glass read (glassRead.ts): own-079506 glassTone #747775 (strip: median of 7743 samples in 15 window cells, luminance 118 against the wall's 104)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/reij-8-24/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/reij-8-24/roofline.png",
+   "verdict": "better than Round A, colour only: the right block's blue glass becomes the grey of the rest of the block, as in the photo; roofline unchanged plot by plot"
+  }
  },
  "designs": [
   {

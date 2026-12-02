@@ -1074,7 +1074,23 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/obrecht-75-81",
+   "anchor": "artifacts/face-r4/roundA/obrecht-75-81",
+   "out": "artifacts/face-r4/roundD/obrecht-75-81",
+   "intentSha256": "a23657e54bfd219e9de39c7dcc008664c8387c9c0468575a4a183ea9ca70ece1",
+   "receipts": [
+    "lean glass read (glassRead.ts): own-128736 glassTone #80968c (strip: median of 800 samples in 4 window cells, luminance 145 against the wall's 102)",
+    "lean glass read (glassRead.ts): own-155248 glassTone #a0a795 (strip: median of 1353 samples in 3 window cells, luminance 164 against the wall's 115)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/obrecht-75-81/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/obrecht-75-81/roofline.png",
+   "verdict": "better than Round A, colour only: the right block's flat windows read pale (white curtains) as in the photo; roofline unchanged plot by plot"
+  }
  },
  "designs": [
   {

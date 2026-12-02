@@ -1456,7 +1456,22 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/obrecht-19-27",
+   "anchor": "artifacts/face-r4/roundA/obrecht-19-27",
+   "out": "artifacts/face-r4/roundD/obrecht-19-27",
+   "intentSha256": "886925ce435f574e346daaaa336780fe0aa32d65fdb1d2f6a826e211942ca675",
+   "receipts": [
+    "lean gable apex (crownAnchor.ts): 0363100012160416 neck crownRise 0.87 -> 1.22: the strip's apex over the crown's middle stands 160416 20.50 m, drawn 19.22 m"
+   ],
+   "sheet": "artifacts/face-r4/roundD/obrecht-19-27/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/obrecht-19-27/roofline.png",
+   "verdict": "better than Round A: the centre gable now stands over its two neck neighbours as in the photo (Round A drew it under them); the side necks, count and positions unchanged; the centre house's wide raised front is still drawn as slate, as in Round A"
+  }
  },
  "designs": [
   {

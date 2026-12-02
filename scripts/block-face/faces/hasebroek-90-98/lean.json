@@ -947,7 +947,24 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/hasebroek-90-98",
+   "anchor": "artifacts/face-r4/roundA/hasebroek-90-98",
+   "out": "artifacts/face-r4/roundD/hasebroek-90-98",
+   "intentSha256": "e6536186cda9e89b5ab064c6304f87ff91ab5f349d68f66e02039d8f302d5988",
+   "receipts": [
+    "lean glass read (glassRead.ts): hasebroek-90-98-d1 glassTone #989b8b (strip: median of 2000 samples in 6 window cells, luminance 153 against the wall's 89)",
+    "lean glass read (glassRead.ts): own-091668 glassTone #aeab99 (strip: median of 1672 samples in 6 window cells, luminance 170 against the wall's 80)",
+    "lean crown halves (crownHalves.ts): 091668 | 121449 each drew a point gable standing on their party wall (crownAt 0.35-1 | 0-0.65): one gable over the wall? no: the strip's wall top over the party wall (13.93 m) lies und"
+   ],
+   "sheet": "artifacts/face-r4/roundD/hasebroek-90-98/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/hasebroek-90-98/roofline.png",
+   "verdict": "better than Round A, colour only: the left house and the middle pair take the pale glass the photo shows; roofline unchanged plot by plot"
+  }
  },
  "designs": [
   {

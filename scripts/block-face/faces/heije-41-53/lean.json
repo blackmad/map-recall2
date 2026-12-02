@@ -1216,7 +1216,23 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/heije-41-53",
+   "anchor": "artifacts/face-r4/roundA/heije-41-53",
+   "out": "artifacts/face-r4/roundD/heije-41-53",
+   "intentSha256": "8d5508196f48d5f822f0e6e9dfdcb49ceba9064a955d541a3f6eb5500449ff6b",
+   "receipts": [
+    "lean gable apex (crownAnchor.ts): main point crownRise 1 -> 0.86: the strip's apex over the crown's middle stands 109543 15.53 m, drawn 15.95 m; read, not drawn: its neighbour 128983 draws the same point gable at crownRi",
+    "lean glass read (glassRead.ts): own-145336 glassTone #d8d8c9 (strip: median of 710 samples in 3 window cells, luminance 215 against the wall's 84)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/heije-41-53/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/heije-41-53/roofline.png",
+   "verdict": "better than Round A, colour only: the corner house's glass reads pale as in the photo; roofline unchanged (the gable apex settle was refused: its twin keeps the same rise, one apex line as in the photo)"
+  }
  },
  "designs": [
   {

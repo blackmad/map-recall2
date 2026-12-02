@@ -1312,7 +1312,24 @@
     "id": "colour",
     "detail": "unread (6 of 7 plots flagged by exposure: 099485 luma 187 clip 10 %, 134185 luma 183 clip 14 %, 093632 luma 179 clip 11 %, 160067 luma 201 clip 28 %, 158115 luma 187 clip 15 %, 153370 luma 185 clip 20 %): strip over drawn (linear) median 4.115 (7 plots), bar 0.8-1.25"
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/hondecoeter-18-30",
+   "anchor": "artifacts/face-r4/roundA/hondecoeter-18-30",
+   "out": "artifacts/face-r4/roundD/hondecoeter-18-30",
+   "intentSha256": "fdc02ec65217b402fa8344515d350ce577a8ca2354dbd3a83a5a48430fe7765d",
+   "receipts": [
+    "lean frame read (frameRead.ts): own-153370 frames read light #f6fde3 on 3 of 4 window sides, stated #4b5a53: frame #ece9e0",
+    "lean ground run (groundRun.ts): plots 092203, 093632 read one ground finish on the strip; one ground storey top at 4.01 m (the median drawn top), all within 0.15 m",
+    "lean cornice shadow (white.ts): own-153370 cornice #4b5a53 is a dull or greenish shadow tone, drawn in the frame paint #ece9e0"
+   ],
+   "sheet": "artifacts/face-r4/roundD/hondecoeter-18-30/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/hondecoeter-18-30/roofline.png",
+   "verdict": "better than Round A: the corner house's frames and cornice read white as in the photo instead of dark green; its top height and crown unchanged, every other plot unchanged"
+  }
  },
  "designs": [
   {

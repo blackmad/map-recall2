@@ -1082,7 +1082,23 @@
      "savedPercent": 0
     }
    }
-  ]
+  ],
+  "roundD": {
+   "when": "2026-12-02",
+   "code": "fc98ad0eb3",
+   "mode": "anchored settle-only (no author, no model calls)",
+   "from": "artifacts/face-r4/roundA/hasebroek-105-115",
+   "anchor": "artifacts/face-r4/roundA/hasebroek-105-115",
+   "out": "artifacts/face-r4/roundD/hasebroek-105-115",
+   "intentSha256": "6a62347ba09a708ba099e6f7af56b30f4e01f1cbcf56760832f17f61862fde0e",
+   "receipts": [
+    "lean gable apex (crownAnchor.ts): main point crownRise 0.6 -> 0.81: the strip's apex over the crown's middle stands 133637 16.20 m, 082619 16.05 m, drawn 15.65, 15.65 m",
+    "lean glass read (glassRead.ts): own-233665 glassTone #7d818c (strip: median of 1170 samples in 4 window cells, luminance 129 against the wall's 88)"
+   ],
+   "sheet": "artifacts/face-r4/roundD/hasebroek-105-115/sheet.png",
+   "roofline": "artifacts/face-r4/roundD/hasebroek-105-115/roofline.png",
+   "verdict": "better than Round A: the two left point gables stand taller and steeper, nearer the photo's 125 px rise, and their apexes now meet the right block's apex line as in the photo; count, position and outline unchanged; the right block's glass reads pale lavender as in the photo"
+  }
  },
  "designs": [
   {
