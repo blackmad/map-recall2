@@ -14,6 +14,11 @@ export interface CanalhouseGlazedBay extends CanalhouseGlazedBayWindow {
  faces?:Partial<Record<'left'|'front'|'right',CanalhouseGlazedBayWindow>>;
  /** Horizontal closure thickness; omitted means no closure. */
  capM?:number;
+ /**
+  * A curved plan (`bayWindows.plan`, erkerPlan.ts): the polyline from [0,0] to [widthM,0], z outward, drawn as one facet
+  * per segment (the end facets take `faces.left`/`faces.right`, the rest `faces.front`). Omitted: the canted trapezoid.
+  */
+ plan?:[number,number][];
 }
 export interface CanalhouseGlazedBayMaterials {wall:T.Material;frame:T.Material;glass:T.Material}
 
@@ -35,11 +40,13 @@ export function canalhouseGlazedBay(input:CanalhouseGlazedBay,materials:Canalhou
  const clear=h-input.lowerPanelM-input.upperPanelM,inset=(w-input.frontWidthM)/2,cap=input.capM??0;
  if(cap>Math.min(h/2,d/2)||(cap>0&&(input.lowerPanelM<cap||input.upperPanelM<cap)))throw Error('Glazed bay cap must fit masonry panels');
  const group=new T.Group();group.name=input.id;group.position.set(input.leftM??0,input.bottomM??0,input.outwardM??0);
- const points:[number,number][]=[[0,0],[inset,d],[w-inset,d],[w,0]];
- for(let i=0;i<3;i++){
-  const name=(['left','front','right'] as const)[i],a=points[i],b=points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const plan=input.plan;
+ if(plan&&(plan.length<3||plan.some(p=>p.length!==2||!p.every(Number.isFinite)||p[1]<0||p[1]>d+1e-6)||plan[0][0]!==0||plan[0][1]!==0||Math.abs(plan.at(-1)![0]-w)>1e-6||plan.at(-1)![1]!==0))throw Error('Invalid glazed bay plan');
+ const points:[number,number][]=plan??[[0,0],[inset,d],[w-inset,d],[w,0]],last=points.length-2;
+ for(let i=0;i<points.length-1;i++){
+  const side=i===0?'left':i===last?'right':'front',name=plan?(i===0||i===last?side:'front-'+i):(['left','front','right'] as const)[i],a=points[i],b=points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
   const face=new T.Group();face.name=input.id+'/'+name;face.position.set(a[0],0,a[1]);face.rotation.y=Math.atan2(a[1]-b[1],b[0]-a[0]);group.add(face);
-  const spec={...input,...input.faces?.[name]},rect=spec.windowRect??[0,0,1,1];
+  const spec={...input,...input.faces?.[side]},rect=spec.windowRect??[0,0,1,1];
   const [u,v,uw,vh]=rect;
   if(rect.length!==4||rect.some(n=>!Number.isFinite(n))||u<0||v<0||uw<=0||vh<=0||u+uw>1||v+vh>1)throw Error('Invalid glazed bay window fractions');
   const l=u*length,r=(u+uw)*length,bottom=input.lowerPanelM+v*clear,top=bottom+vh*clear;

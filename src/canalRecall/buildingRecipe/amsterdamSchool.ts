@@ -238,6 +238,7 @@ export function addErkerCaps(group: T.Group, intent: CanalHouseIntent, recipe: C
     const e = f.erker, facade = group.getObjectByName(`elevation/${f.id}`);
     if (e?.hoods && facade) { added += addBoxHoods(facade, e as BoxErker, intent, recipe, f.id); continue; }
     if (!e || e.cap === 'none' || !facade) continue;
+    if (e.plan) { added += addCurvedErkerCap(facade, e as CurvedErker, intent, recipe, f.id); continue; }
     const out = 0.015, inset = (e.widthM - e.frontWidthM) / 2, o = 0.06, l = e.leftM, r = e.leftM + e.widthM, d = out + e.depthM;
     // Plan of the erker (x, z) from the wall, grown by the overhang on the front and sides.
     const plan = offsetConvex([[l, out], [l + inset, d], [r - inset, d], [r, out]], o).map(([x, z]) => [x, Math.max(0, z)] as [number, number]);
@@ -265,6 +266,37 @@ export function addErkerCaps(group: T.Group, intent: CanalHouseIntent, recipe: C
 }
 
 type BoxErker = NonNullable<FitReport['fronts'][number]['erker']> & {hoods: {topM: number}[]};
+type CurvedErker = NonNullable<FitReport['fronts'][number]['erker']> & {plan: [number, number][]};
+
+/**
+ * The cap of a curved erker (`bayWindows.plan`, erkerPlan.ts): the same flat slab over the arc grown by the overhang, or
+ * a hipped lid rising 0.45 m to the wall as a fan of facets from the arc's eaves to a ridge on the wall (the canted cap's
+ * ridge, inset by the depth), so the lid follows the bow.
+ */
+function addCurvedErkerCap(facade: T.Object3D, e: CurvedErker, intent: CanalHouseIntent, recipe: CanalHouseRecipe, id: string): number {
+  const out = 0.015, o = 0.06, l = e.leftM, values: number[] = [];
+  const plan = offsetConvex(e.plan.map(([x, z]) => [l + x, out + z] as [number, number]), o).map(([x, z]) => [x, Math.max(0, z)] as [number, number]);
+  plan[0][1] = 0; plan[plan.length - 1][1] = 0;
+  const trim = recipe.elevations.find(x => x.id === id)?.palette?.value.trim ?? recipe.palette.value.trim;
+  if (e.cap === 'flat') {
+    prism(values, plan, e.topM, e.topM + 0.12);
+    facade.add(meshOf(values, material(trim), `erker-cap/${id}`, 'erker', 'trim', intent.pandId));
+    return 1;
+  }
+  const rise = 0.45, y = e.topM, Y = e.topM + rise, depth = Math.max(...e.plan.map(p => p[1]));
+  const r0 = l + Math.min(depth, e.widthM / 2 - 0.01), r1 = l + e.widthM - Math.min(depth, e.widthM / 2 - 0.01);
+  const ridge = (x: number): V3 => [Math.min(r1, Math.max(r0, x)), Y, 0];
+  for (let k = 0; k + 1 < plan.length; k++) {
+    const a: V3 = [plan[k][0], y, plan[k][1]], b: V3 = [plan[k + 1][0], y, plan[k + 1][1]], ra = ridge(plan[k][0]), rb = ridge(plan[k + 1][0]);
+    const nx = b[2] - a[2], nz = -(b[0] - a[0]), n: V3 = [-nx, rise, -nz];
+    if (Math.abs(ra[0] - rb[0]) < 1e-6) tri(values, a, b, ra, n); else face(values, [a, b, rb, ra], n);
+  }
+  face(values, plan.map(([x, z]) => [x, y, z] as V3), [0, -1, 0]); // soffit
+  face(values, [[plan[0][0], y, 0], [r0, Y, 0], [r1, Y, 0], [plan[plan.length - 1][0], y, 0]], [0, 0, -1]); // against the wall
+  const painted = e.finish === 'painted';
+  facade.add(meshOf(values, material(painted ? trim : ROOF_COLOURS[intent.roof.material].steep), `erker-cap/${id}`, 'erker', painted ? 'trim' : 'roof', intent.pandId));
+  return 1;
+}
 /** Hood colour: the palette's band (the measured hood slab), else the wall. */
 const hoodColour = (recipe: CanalHouseRecipe, id: string) => recipe.elevations.find(x => x.id === id)?.palette?.value.accent ?? recipe.palette.value.accent ?? recipe.palette.value.wall;
 

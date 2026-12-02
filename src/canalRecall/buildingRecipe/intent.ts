@@ -8,6 +8,7 @@
  * terra/facade-component-contract: the model selects and classifies, a
  * compiler builds geometry.
  */
+import {ERKER_PLANS, type ErkerPlan} from './erkerPlan.ts';
 import type {RosetteIntent} from './rosettes.ts';
 import type {BoxBalconyIntent} from '../blockBuilding/boxBalcony.ts';
 import type {BalconyBandsIntent} from '../blockBuilding/balconyBands.ts';
@@ -639,6 +640,13 @@ export interface FrontIntent {
   bayWindows?: { bay?: number; bays?: {from: number; to: number}; storeys: number[]; cap?: typeof ERKER_CAPS[number];
     /** `painted` (a timber erker, Nassaukade 146): its panels, closures and cap in the trim colour instead of wall brick and roof. Multi-bay erkers only. */
     finish?: 'painted';
+    /**
+     * Plan of a multi-bay erker (erkerPlan.ts): `canted` (default: the 0.55 m front with angled returns), `segmental` (a
+     * bow: a circular arc rising 0.55 m at its middle, hooch-8-22) or `round` (a half ellipse leaving the wall square, as
+     * deep as half the span up to 0.9 m, lairesse-7-19, obrecht-75-81). The arc is drawn as flat facets, one light each;
+     * the cap follows the plan. Not with `hood` or `oriel`. Absent or `canted`: byte-identical.
+     */
+    plan?: ErkerPlan;
     /**
      * `hood: true` with `bays` (Jan Evertsenstraat hood-lisene rows): instead of the storey-high erker, a shallow box
      * frame round the window of the spanned axes on each listed storey (0.25 m deep, square returns, no stallriser,
@@ -2066,7 +2074,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       }
     }
     if (f.bayWindows) {
-      if (f.bayWindows.bays === undefined) count(f.bayWindows.bay, `${at}.bayWindows.bay`, 0, 15);
+      if (f.bayWindows.bays === undefined) { count(f.bayWindows.bay, `${at}.bayWindows.bay`, 0, 15); if (f.bayWindows.plan !== undefined) problems.push(`${at}.bayWindows.plan: with bays (the multi-bay erker) only`); }
       else problems.push(...erkerProblems(f, at));
       if (f.bayWindows.finish !== undefined && (f.bayWindows.finish !== 'painted' || f.bayWindows.bays === undefined)) problems.push(`${at}.bayWindows.finish: "painted", on a multi-bay erker (bays)`);
       // A timber oriel may start on the ground storey (Boterdiepstraat 9-33: the canted bay runs down to the pavement under
@@ -2365,6 +2373,8 @@ function erkerProblems(f: FrontIntent, at: string): string[] {
   if (bw.cap !== undefined && !ERKER_CAPS.includes(bw.cap)) p.push(`${at}.bayWindows.cap: ${JSON.stringify(bw.cap)} not in ${ERKER_CAPS.join('|')}`);
   if (f.repeat) p.push(`${at}.bayWindows.bays: not on a repeated front`);
   if (bw.oriel !== undefined) p.push(...orielProblems(f, at));
+  if (bw.plan !== undefined && !ERKER_PLANS.includes(bw.plan)) p.push(`${at}.bayWindows.plan: ${JSON.stringify(bw.plan)} not in ${ERKER_PLANS.join('|')}`);
+  else if (bw.plan !== undefined && bw.plan !== 'canted' && (bw.hood || bw.oriel)) p.push(`${at}.bayWindows.plan: a curved plan is for the storey-high erker, not with hood or oriel`);
   return p;
 }
 
