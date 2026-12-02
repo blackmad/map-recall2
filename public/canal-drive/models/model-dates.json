@@ -92,13 +92,13 @@
       "dateSource": "asset-update"
     },
     "agnietenkapel": {
-      "updatedAt": "2026-10-20T10:12:36.672Z",
-      "version": "0105a37aacfc4f0c",
+      "updatedAt": "2026-12-02T01:19:12.399Z",
+      "version": "b91414b0737ad21a",
       "dateSource": "asset-update"
     },
     "agnietenkapel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.129Z",
-      "version": "da679f8759944ff0",
+      "updatedAt": "2026-12-02T01:19:38.355Z",
+      "version": "617e6b5b098fdd26",
       "dateSource": "asset-update"
     },
     "akzonobel-center": {
@@ -367,13 +367,13 @@
       "dateSource": "asset-update"
     },
     "anne-frank-house": {
-      "updatedAt": "2026-10-20T10:11:50.561Z",
-      "version": "d626cc976cdc33bc",
+      "updatedAt": "2026-12-02T00:42:12.397Z",
+      "version": "21746e3d0215d3a1",
       "dateSource": "asset-update"
     },
     "anne-frank-house.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.132Z",
-      "version": "f058adc728901124",
+      "updatedAt": "2026-12-02T00:42:12.397Z",
+      "version": "50547d538fbf5077",
       "dateSource": "asset-update"
     },
     "anne-frank-merwedeplein": {
@@ -1192,18 +1192,18 @@
       "dateSource": "asset-update"
     },
     "canals-museum": {
-      "updatedAt": "2026-10-20T10:13:42.499Z",
-      "version": "a6eca24167c2892b",
+      "updatedAt": "2026-12-01T23:50:07.003Z",
+      "version": "8019075b6bc33a8d",
       "dateSource": "asset-update"
     },
     "canals-museum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.326Z",
-      "version": "436604de7723648f",
+      "updatedAt": "2026-12-01T23:50:19.567Z",
+      "version": "235882125f9fab10",
       "dateSource": "asset-update"
     },
     "canals-museum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.139Z",
-      "version": "a2b7749e8b8542d3",
+      "updatedAt": "2026-12-01T23:50:23.638Z",
+      "version": "7a87388ff7cb1de4",
       "dateSource": "asset-update"
     },
     "carlton-hotel": {
@@ -1977,13 +1977,13 @@
       "dateSource": "asset-update"
     },
     "de-papegaai": {
-      "updatedAt": "2026-10-20T10:12:23.636Z",
-      "version": "819db8b35d2d2ede",
+      "updatedAt": "2026-12-02T01:21:32.821Z",
+      "version": "e8bc3274432beae2",
       "dateSource": "asset-update"
     },
     "de-papegaai.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.145Z",
-      "version": "1e35b30ce4173623",
+      "updatedAt": "2026-12-02T01:19:40.449Z",
+      "version": "f15dc4a591865cc9",
       "dateSource": "asset-update"
     },
     "de-piramides": {
@@ -3682,33 +3682,33 @@
       "dateSource": "asset-update"
     },
     "huis-aan-drie-grachten": {
-      "updatedAt": "2026-10-20T10:12:58.154Z",
-      "version": "dc4023c9be22b568",
+      "updatedAt": "2026-12-02T01:19:12.394Z",
+      "version": "1f3684a8b12e200f",
       "dateSource": "asset-update"
     },
     "huis-aan-drie-grachten.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.383Z",
-      "version": "daf47d57ded41374",
+      "updatedAt": "2026-12-02T01:19:35.694Z",
+      "version": "f6ce4999b7c80d20",
       "dateSource": "asset-update"
     },
     "huis-aan-drie-grachten.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.160Z",
-      "version": "613bb03a05d01e91",
+      "updatedAt": "2026-12-02T01:19:35.919Z",
+      "version": "dac6fa5f20050bda",
       "dateSource": "asset-update"
     },
     "huis-bartolotti": {
-      "updatedAt": "2026-10-20T10:12:23.675Z",
-      "version": "22e4977c97d55677",
+      "updatedAt": "2026-12-02T00:51:27.282Z",
+      "version": "63e1ae82f7433fe0",
       "dateSource": "asset-update"
     },
     "huis-bartolotti.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.383Z",
-      "version": "33331f82bd5b4acc",
+      "updatedAt": "2026-12-02T00:51:27.282Z",
+      "version": "722665cbd459e5f8",
       "dateSource": "asset-update"
     },
     "huis-bartolotti.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.160Z",
-      "version": "fe2557a80a1ab6c3",
+      "updatedAt": "2026-12-02T00:51:27.283Z",
+      "version": "43bdacaecd753548",
       "dateSource": "asset-update"
     },
     "huis-de-pinto": {
@@ -3742,18 +3742,18 @@
       "dateSource": "asset-update"
     },
     "huis-marseille": {
-      "updatedAt": "2026-10-20T10:12:36.658Z",
-      "version": "597d0a5418466dd6",
+      "updatedAt": "2026-12-02T01:19:12.399Z",
+      "version": "e80eec90708d168d",
       "dateSource": "asset-update"
     },
     "huis-marseille.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.384Z",
-      "version": "ec5f0a071245ff62",
+      "updatedAt": "2026-12-02T01:19:39.208Z",
+      "version": "d56b73d5c78e36fe",
       "dateSource": "asset-update"
     },
     "huis-marseille.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.160Z",
-      "version": "dec2ef804a3fef84",
+      "updatedAt": "2026-12-02T01:19:39.513Z",
+      "version": "437473c79d186151",
       "dateSource": "asset-update"
     },
     "huis-met-de-hoofden": {
@@ -4067,18 +4067,18 @@
       "dateSource": "asset-update"
     },
     "kattenkabinet": {
-      "updatedAt": "2026-10-20T10:13:08.533Z",
-      "version": "869e1a54afec4ce1",
+      "updatedAt": "2026-12-02T01:04:02.967Z",
+      "version": "b7bbf9910863e3d7",
       "dateSource": "asset-update"
     },
     "kattenkabinet.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.392Z",
-      "version": "55734225cbf1a700",
+      "updatedAt": "2026-12-02T01:04:02.968Z",
+      "version": "6896d54440163c60",
       "dateSource": "asset-update"
     },
     "kattenkabinet.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.162Z",
-      "version": "d6e79fb4992045e9",
+      "updatedAt": "2026-12-02T01:04:02.968Z",
+      "version": "8f38b13c4bcc67e8",
       "dateSource": "asset-update"
     },
     "keith-haring-mural": {
@@ -5322,13 +5322,13 @@
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam.lod1": {
-      "updatedAt": "2026-12-01T23:32:53.754Z",
-      "version": "ee00ee668f8b8945",
+      "updatedAt": "2026-12-01T23:50:19.515Z",
+      "version": "f56a0ec2440d7ab1",
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam.lod2": {
-      "updatedAt": "2026-12-01T23:32:56.876Z",
-      "version": "52add35cc47a46a8",
+      "updatedAt": "2026-12-01T23:50:22.106Z",
+      "version": "f4dcd15a524c0485",
       "dateSource": "asset-update"
     },
     "museum-amsterdam-noord": {
@@ -5567,13 +5567,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod1": {
-      "updatedAt": "2026-12-01T23:32:53.777Z",
-      "version": "fe3e2ee7185db1d4",
+      "updatedAt": "2026-12-02T00:42:12.402Z",
+      "version": "fa0fe58dfb27dece",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod2": {
-      "updatedAt": "2026-12-01T23:32:57.524Z",
-      "version": "fddd8cf58a7caa04",
+      "updatedAt": "2026-12-02T00:42:12.402Z",
+      "version": "6803b2379fc58b07",
       "dateSource": "asset-update"
     },
     "nieuwendammerkerk": {
@@ -6682,18 +6682,18 @@
       "dateSource": "asset-update"
     },
     "rembrandt-house": {
-      "updatedAt": "2026-10-20T10:11:50.569Z",
-      "version": "9d89f4040576047a",
+      "updatedAt": "2026-12-02T01:08:44.184Z",
+      "version": "078293ec037206ad",
       "dateSource": "asset-update"
     },
     "rembrandt-house.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.697Z",
-      "version": "0b67ffbfef8e45e5",
+      "updatedAt": "2026-12-02T01:08:44.185Z",
+      "version": "71267d860334f715",
       "dateSource": "asset-update"
     },
     "rembrandt-house.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.180Z",
-      "version": "58ecc1afb1248a63",
+      "updatedAt": "2026-12-02T01:08:44.185Z",
+      "version": "d988b3aa2af4de26",
       "dateSource": "asset-update"
     },
     "rembrandt-tower": {
@@ -6827,18 +6827,18 @@
       "dateSource": "asset-update"
     },
     "rode-hoed": {
-      "updatedAt": "2026-10-20T10:12:58.179Z",
-      "version": "22db86629558b27c",
+      "updatedAt": "2026-12-02T01:08:44.186Z",
+      "version": "af667c23a4434dc4",
       "dateSource": "asset-update"
     },
     "rode-hoed.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.700Z",
-      "version": "5874942726dc109b",
+      "updatedAt": "2026-12-02T01:08:44.187Z",
+      "version": "e1a05b4a462bc6e5",
       "dateSource": "asset-update"
     },
     "rode-hoed.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.181Z",
-      "version": "eb7ea21c35374b70",
+      "updatedAt": "2026-12-02T01:08:44.187Z",
+      "version": "b1dfdc65e758c16c",
       "dateSource": "asset-update"
     },
     "roeterseiland-rec-a": {
@@ -8407,18 +8407,18 @@
       "dateSource": "asset-update"
     },
     "waag": {
-      "updatedAt": "2026-10-13T14:30:58.145Z",
-      "version": "f8af0a673b7fee2e",
+      "updatedAt": "2026-12-02T01:19:12.396Z",
+      "version": "e2523bb1bff043e7",
       "dateSource": "asset-update"
     },
     "waag.lod1": {
-      "updatedAt": "2026-10-13T14:31:00.136Z",
-      "version": "b2b06e539545f012",
+      "updatedAt": "2026-12-02T01:19:36.668Z",
+      "version": "8a012f5457280f16",
       "dateSource": "asset-update"
     },
     "waag.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.198Z",
-      "version": "7836c3aefcbd1781",
+      "updatedAt": "2026-12-02T01:19:37.071Z",
+      "version": "33e697b9583691e4",
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht": {
@@ -8802,18 +8802,18 @@
       "dateSource": "asset-update"
     },
     "willet-holthuysen": {
-      "updatedAt": "2026-10-20T10:12:57.955Z",
-      "version": "54cc9ca43ef6acef",
+      "updatedAt": "2026-12-02T01:04:02.971Z",
+      "version": "9bbb734dbb542df9",
       "dateSource": "asset-update"
     },
     "willet-holthuysen.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.754Z",
-      "version": "f73c9bbf624692df",
+      "updatedAt": "2026-12-02T01:04:02.971Z",
+      "version": "8031be1e98f1bfad",
       "dateSource": "asset-update"
     },
     "willet-holthuysen.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.200Z",
-      "version": "45c9f841bda17fd1",
+      "updatedAt": "2026-12-02T01:04:02.972Z",
+      "version": "773c0e437f865440",
       "dateSource": "asset-update"
     },
     "wine-guildhall": {
