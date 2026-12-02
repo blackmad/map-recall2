@@ -1,0 +1,908 @@
+{
+ "face": "beets-42-48",
+ "startedAt": "2026-12-02T04:19:54.196Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012158839",
+     "address": "Nicolaas Beetsstraat 48",
+     "year": 1915,
+     "widthM": 6.49,
+     "eaves": {
+      "bagM": 13.28,
+      "skylineM": 17.05,
+      "useM": 13.28,
+      "why": "3DBAG (skyline 17.05 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#483f35",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155451",
+     "address": "Nicolaas Beetsstraat 46",
+     "year": 1915,
+     "widthM": 6,
+     "eaves": {
+      "bagM": 13.71,
+      "skylineM": 14.35,
+      "useM": 14.35,
+      "why": "strip skyline 14.35 m (3DBAG 13.71)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#4d3d36",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161362",
+     "address": "Nicolaas Beetsstraat 44",
+     "year": 1984,
+     "widthM": 5.53,
+     "eaves": {
+      "bagM": 13.64,
+      "skylineM": 14.32,
+      "useM": 14.32,
+      "why": "strip skyline 14.32 m (3DBAG 13.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#52453c",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159872",
+     "address": "Nicolaas Beetsstraat 42",
+     "year": 1984,
+     "widthM": 5.46,
+     "eaves": {
+      "bagM": 13.55,
+      "skylineM": 14.28,
+      "useM": 14.28,
+      "why": "strip skyline 14.28 m (3DBAG 13.55)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5c4942",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      13.28,
+      13.1
+     ],
+     "wall": [
+      "#483f35",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.35,
+      13
+     ],
+     "wall": [
+      "#4d3d36",
+      "#5a3b2f"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.32,
+      13
+     ],
+     "wall": [
+      "#52453c",
+      "#5e4032"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      14.28,
+      13.1
+     ],
+     "wall": [
+      "#5c4942",
+      "#65433b"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Stucco cornice/gutter at ~13.1 m; trees obscure; chimney above ignored",
+    "2: Stucco cornice with gutter at ~13.0 m; central dormer above ignored",
+    "3: Stucco cornice at ~13.0 m; dormer above ignored",
+    "4: Stucco cornice at ~13.1 m; dormer above ignored"
+   ]
+  },
+  "corniceBands": [
+   "#4b4836",
+   "#50443d",
+   "#574c41",
+   "#5d5048"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012158839",
+      "0363100012155451",
+      "0363100012161362",
+      "0363100012159872"
+     ],
+     "crowns": [
+      [
+       "0363100012158839",
+       "0363100012155451",
+       "0363100012161362",
+       "0363100012159872"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 18597,
+     "cacheRead": 2028,
+     "output": 3017,
+     "total": 23644
+    },
+    "ms": 29195,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 14969,
+     "cacheRead": 2028,
+     "output": 1765,
+     "total": 18764
+    },
+    "ms": 17260,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 15198,
+     "cacheRead": 2028,
+     "output": 1406,
+     "total": 18634
+    },
+    "ms": 10841,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d1",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d1",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "firstErrors": [
+     "Invalid block face beets-42-48-d1:",
+     "Invalid intent beets-158839:",
+     "front front0.shopfront.bays: [first, last] bay axes with 0 <= first <= last < 3"
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "shopfront.bays",
+      "what": "read but refused by the kit, not drawn: not together with residentialDoor/shopShare (the bays say where the shop is)"
+     },
+     {
+      "component": "dormerSize",
+      "what": "read but refused by the kit, not drawn: not on a mansard (its dormers stand on the roof face)"
+     }
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowShare": 0.65,
+     "windowHeights": [
+      0.62,
+      0.56,
+      0.68,
+      0.66
+     ],
+     "headLines": [
+      0.86,
+      0.7,
+      0.86,
+      0.86
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): windowShare 0.65 (each plot's windows of 1.2 m over its front): strip window 1.2 m vs drawn 0.82 m (median over 1 plot(s): 161362); storey 1: strip window 0.56 of the storey (head 0.7) vs drawn 0.66 (2 plot(s): 158839, 161362); storey 2: strip window 0.61 of the storey (head 0.75) vs drawn 0.65 (4 plot(s): 158839, 155451, 161362, 159872); kept; storey 3: strip window 0.6 of the storey (head 0.86) vs drawn 0.61 (4 plot(s): 158839, 155451, 161362, 159872); kept",
+    "unsettled": []
+   }
+  ],
+  "skyOverCornice": [],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 19339,
+    "note": "Plots 2–4 already match the photo in their structure, so I made three fixes: taller dormers with a smaller window on plots 2–4, and no balconies on plot 1, where the tree may hide them (worth checking).",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 1,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[]",
+      "why": "Plot 1's middle windows show no iron balconies on any upper storey, while plots 2–4 clearly show them. The render adds three balconies there."
+     }
+    ],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "crowns.main.dormerSize",
+       "valueJson": "{\"rise\":2.2}",
+       "why": "The dormers on plots 2–4 rise about 2.5 m above the cornice to a peaked top. The rendered dormers are squat."
+      },
+      "why": "Invalid block face beets-42-48: |  - Invalid intent beets-155451: |  - front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "crowns.main.dormerWindow",
+       "valueJson": "{\"light\":0.7,\"apron\":0.4,\"tall\":1.2}",
+       "why": "Each photo dormer has a small, narrow window inside a wide brick body. The render fills the whole dormer with a wide two-light window."
+      },
+      "why": "Invalid block face beets-42-48: |  - Invalid intent beets-155451: |  - front front0.dormerWindow: not on a mansard"
+     }
+    ],
+    "guard": {
+     "kept": [
+      "own-158839"
+     ],
+     "worse": []
+    }
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/beets-42-48/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (75 % of 4 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158839 strip-wide 2-5 vs model 3; 155451 read 3 vs model 3; 161362 read 3 vs model 3; 159872 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.353 (4 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": false,
+      "detail": "dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": false,
+      "detail": "d1: width strip/drawn 1.46 (1 plot(s)), height share strip-drawn -0.04 (10 storey reading(s)); drawn windows narrower than the photo's",
+      "design": "d1"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158839 too saturated (+0.15); 155451 too saturated (+0.15); 161362 too saturated (+0.16); 159872 too saturated (+0.17)"
+     }
+    ],
+    "triangles": 8393,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 24.8
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/beets-42-48/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (75 % of 4 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158839 strip-wide 2-5 vs model 3; 155451 read 3 vs model 3; 161362 read 3 vs model 3; 159872 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.892 (4 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": false,
+      "detail": "dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 1.07 (1 plot(s)), height share strip-drawn -0.01 (10 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158839 hue +169 deg; 155451 hue -179 deg; 161362 hue +178 deg; 159872 hue -176 deg"
+     }
+    ],
+    "triangles": 8585,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 24.7
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/beets-42-48/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (75 % of 4 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158839 strip-wide 2-5 vs model 3; 155451 read 3 vs model 3; 161362 read 3 vs model 3; 159872 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.864 (4 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": false,
+      "detail": "dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 1.07 (1 plot(s)), height share strip-drawn -0.01 (10 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158839 hue +164 deg; 155451 hue -179 deg; 161362 hue +177 deg; 159872 too grey (-0.12)"
+     }
+    ],
+    "triangles": 8585,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/beets-42-48/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (75 % of 4 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158839 strip-wide 2-5 vs model 3; 155451 read 3 vs model 3; 161362 read 3 vs model 3; 159872 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.983 (4 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": false,
+      "detail": "dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 1.07 (1 plot(s)), height share strip-drawn -0.01 (10 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158839 hue +162 deg; 155451 hue -179 deg; 161362 ok; 159872 hue -175 deg"
+     }
+    ],
+    "triangles": 8585,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/beets-42-48/p2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (75 % of 4 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158839 strip-wide 2-5 vs model 3; 155451 read 3 vs model 3; 161362 read 3 vs model 3; 159872 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (2 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.983 (4 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": false,
+      "detail": "dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "no parapet front"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": false,
+      "detail": "roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn 1.07 (1 plot(s)), height share strip-drawn -0.01 (10 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158839 hue -16 deg, too saturated (+0.26); 155451 hue -179 deg; 161362 ok; 159872 hue -175 deg"
+     }
+    ],
+    "triangles": 7991,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   }
+  ]
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "own-158839",
+   "kind": "own",
+   "plots": [
+    1
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "balconies per plot",
+   "what": "plot 1 has no centre balconies (three plain windows on each storey, the left one wider); plots 2-4 have them (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "roof skylights",
+   "what": "two small skylights in the mansard beside the dormer on plot 2 (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "chimney",
+   "what": "a large brick chimney stack on the mansard of plot 1 (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "shopfront.bays",
+   "what": "read but refused by the kit, not drawn: not together with residentialDoor/shopShare (the bays say where the shop is) (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "dormerSize",
+   "what": "read but refused by the kit, not drawn: not on a mansard (its dormers stand on the roof face) (plots 1, 2, 3, 4)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/beets-42-48/intent.json",
+  "manifestEntry": "artifacts/lean-faces/beets-42-48/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/beets-42-48/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 6905,
+  "partition": 3879,
+  "author": 23644,
+  "author-repair": 18764,
+  "author-reconcile": 18634,
+  "revise-p2": 19339
+ },
+ "status": "held:self-check",
+ "why": "dormers-on-roof: dormers over their roof: 155451 dormer top 15.17 m, roof 14.92 m; 161362 dormer top 15.17 m, roof 14.94 m; 159872 dormer top 15.17 m, roof 14.92 m; roof-over-sky: roof drawn over the photo's roof top by more than 0.6 m: plot 2 (155451) roof 15.17 m, photo 14.45 m (+0.72)",
+ "tokens": 91165,
+ "seconds": 124
+}
