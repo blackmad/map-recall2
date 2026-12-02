@@ -25,3 +25,17 @@ test('5 glass guard: a glassTone equal to the wall is refused (miereveld-1-13 ow
   const fp = {designs: [{id: 't', type: {body: {glassTone: {colour: '#593b2e', evidence: 'x'}}, palettes: {m: {brick: '#a0a0a0'}}}}], plots: [{pandId: '1', design: 't', placement: {paletteOverrides: {brick: '#593b2d'}}}]} as any;
   assert.equal(dropWallGlass(fp).length, 1, 'a plot override is the wall too');
 });
+
+test('2 door kind: two house doors side by side settle doorPairs (+ pairTransom); an author doorLeaf takes the read arch it left out', async () => {
+  const {settleDoorLeaves} = await import('./doorRead.ts');
+  const rd = (n: number, o: Record<string, unknown>) => ({n, door: 'house-door' as const, spanM: 1.9, leaves: 2, panels: true, glazedUpper: 0.4, fanlightPanes: 6, arch: true, note: '', ...o});
+  const fd = {designs: [{id: 'p', design: {fronts: [{doorBay: 0}], notes: []}}, {id: 'a', design: {fronts: [{doorBay: 1, doorLeaf: {span: 1.8, leaves: 2}}], notes: []}}],
+    plots: [{pandId: '1', design: 'p'}, {pandId: '2', design: 'p'}, {pandId: '3', design: 'a'}]} as any;
+  const reads = new Map([['1', rd(1, {pair: true, sharedFanlight: true, evidence: 'two doors under one fanlight'})], ['2', rd(2, {pair: true, sharedFanlight: true})], ['3', rd(3, {pair: false})]]);
+  const out = settleDoorLeaves(fd, reads as any, () => 1.2);
+  assert.equal(fd.designs[0].design.fronts[0].doorPairs, true);
+  assert.equal(fd.designs[0].design.fronts[0].pairTransom, true);
+  assert.equal(fd.designs[0].design.fronts[0].doorLeaf, undefined);
+  assert.deepEqual(fd.designs[1].design.fronts[0].doorLeaf, {span: 1.8, leaves: 2, panels: true, glazedUpper: 0.4, fanlightPanes: 6, arch: true});
+  assert.match(out[1].receipt, /author's doorLeaf kept; unstated panels, glazedUpper, fanlightPanes, arch/);
+});

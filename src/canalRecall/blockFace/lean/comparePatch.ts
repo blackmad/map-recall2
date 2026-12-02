@@ -313,7 +313,7 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
     const part = clone(f0) as unknown as Record<string, unknown>;
     if (typeof part.bays === 'number') part.bays = Math.max(1, Math.round(part.bays / k));
     else if (Array.isArray(part.bays)) part.bays = (part.bays as number[]).map(b => Math.max(1, Math.round(b / k)));
-    for (const key of ['bayWidths', 'axisGrid', 'storeyAxes', 'axisWindows', 'gridAt']) delete part[key];
+    for (const key of ['bayWidths', 'axisGrid', 'storeyAxes', 'axisWindows', 'axisSizes', 'gridAt']) delete part[key];
     d.fronts = Array.from({length: k}, (_, j) => ({...clone(part), id: `h${j}`, share: +(1 / k).toFixed(4)})) as unknown as HouseDesign['fronts'];
     return;
   }

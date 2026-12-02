@@ -14,9 +14,10 @@ import type {FaceDesigns} from './designs.ts';
 export const DOOR_READ_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['plots'],
   properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false,
-    required: ['n', 'door', 'spanM', 'leaves', 'panels', 'glazedUpper', 'fanlightPanes', 'arch', 'note'],
+    required: ['n', 'door', 'spanM', 'leaves', 'panels', 'glazedUpper', 'fanlightPanes', 'arch', 'pair', 'sharedFanlight', 'evidence', 'note'],
     properties: {n: {type: 'integer'}, door: {type: 'string', enum: ['house-door', 'none', 'unsure']}, spanM: {type: 'number'}, leaves: {type: 'integer'},
-      panels: {type: 'boolean'}, glazedUpper: {type: 'number'}, fanlightPanes: {type: 'integer'}, arch: {type: 'boolean'}, note: {type: 'string'}}}}},
+      panels: {type: 'boolean'}, glazedUpper: {type: 'number'}, fanlightPanes: {type: 'integer'}, arch: {type: 'boolean'},
+      pair: {type: 'boolean'}, sharedFanlight: {type: 'boolean'}, evidence: {type: 'string'}, note: {type: 'string'}}}}},
 } as const;
 
 export const DOOR_READ_SYSTEM = `You read the house door of each house front off a rectified Amsterdam street photo with a height ruler drawn on it (metres above the pavement; the photo is to scale, so a horizontal metre is as long as a vertical one). Only the house door: not shop glass, not a garage or carriage door.
@@ -27,16 +28,21 @@ Per plot (numbered on the labels):
   panels: true when the leaves show raised or sunk panels.
   glazedUpper: the share of the leaf height that is glass (0 for a solid leaf; 0.3-0.5 for a leaf glazed above).
   fanlightPanes: the panes of the fanlight (transom light) over the door, 0 when none.
-  arch: true when a brick or stone arch spans over the door and its fanlight.
+  arch: true when a brick or stone arch spans over the door and its fanlight (look for it: a segmental arch of darker or lighter brick, or stone voussoirs, over the fanlight).
+  pair: true when two separate house doors stand side by side (each in its own frame, a post or pier between them: two front doors for the upper and lower flats), false for one door, single or double-leafed.
+  sharedFanlight: with pair, true when one fanlight spans both doors.
+  evidence: what in the photo shows the door kind (e.g. "two narrow doors under one six-pane fanlight in a segmental arch", "double leaf, raised panels below, glass above").
 Answer only from what is visible; on unsure give 0 and false.`;
 
 export function doorReadPrompt(a: {street: string; plots: number; images: string[]}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right on the labels over the photo.
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-The cyan ruler lines are every 0.25 m. For every plot give door, spanM, leaves, panels, glazedUpper, fanlightPanes, arch and a short note.`;
+The cyan ruler lines are every 0.25 m. For every plot give door, spanM, leaves, panels, glazedUpper, fanlightPanes, arch, pair, sharedFanlight, evidence and a short note.`;
 }
 
-export interface DoorReadPlot { n: number; door: 'house-door' | 'none' | 'unsure'; spanM: number; leaves: number; panels: boolean; glazedUpper: number; fanlightPanes: number; arch: boolean; note: string }
+export interface DoorReadPlot { n: number; door: 'house-door' | 'none' | 'unsure'; spanM: number; leaves: number; panels: boolean; glazedUpper: number; fanlightPanes: number; arch: boolean; note: string;
+  /** Round B: two house doors side by side, one fanlight over both, and what shows it (absent on reads cached before). */
+  pair?: boolean; sharedFanlight?: boolean; evidence?: string }
 export interface DoorLeafFields { span?: number; leaves?: 1 | 2; panels?: boolean; glazedUpper?: number; fanlightPanes?: number; arch?: boolean }
 
 export const DOOR_SETTLE = {
@@ -72,7 +78,7 @@ export function settleDoor(reads: DoorReadPlot[], kitSpan: number, r = DOOR_SETT
   return {fields, receipt: `lean door read (doorRead.ts): ${doors.length} door(s) read; ${said.length ? said.join(', ') : 'nothing past the kit door'}`};
 }
 
-export interface DoorSettled { design: string; fields: DoorLeafFields; receipt: string }
+export interface DoorSettled { design: string; fields: DoorLeafFields | {doorPairs: true; pairTransom?: true}; receipt: string }
 
 /**
  * Write the settled door into each design with a plain door (mutates `fd`): an own design's front 0, a type's body.
@@ -82,15 +88,41 @@ export function settleDoorLeaves(fd: FaceDesigns, reads: ReadonlyMap<string, Doo
   const out: DoorSettled[] = [];
   for (const d of fd.designs) {
     const fr = (d.design ? d.design.fronts[0] : d.type?.body) as Record<string, any> | undefined;
-    if (!fr || fr.doorBay === null || fr.doorBay === undefined || fr.doorArch || fr.doorRow || fr.doorPairs || fr.doorLeaf || fr.groundFront || fr.shopfront?.residentialDoor) continue;
+    if (!fr || fr.doorBay === null || fr.doorBay === undefined || fr.doorArch || fr.doorRow || fr.doorPairs || fr.groundFront || fr.shopfront?.residentialDoor) continue;
     const rs = fd.plots.filter(p => p.design === d.id).map(p => reads.get(p.pandId)).filter((x): x is DoorReadPlot => !!x);
+    const notes = d.design ? (d.design.notes ??= []) : (d.type!.notes ??= []);
+    const doors = rs.filter(p => p.door === 'house-door');
+    const need = Math.max(1, Math.ceil(DOOR_SETTLE.agree * doors.length));
+    // Round B: two house doors side by side (doorPairs; the Frederik Hendrikbuurt and Bellamybuurt rows), when the design
+    // states no door of its own; one fanlight over both is pairTransom.
+    if (!fr.doorLeaf && !fr.doorReveal && doors.length && doors.filter(p => p.pair).length >= need) {
+      const shared = doors.filter(p => p.pair && p.sharedFanlight).length >= need;
+      fr.doorPairs = true;
+      if (shared) fr.pairTransom = true;
+      const ev = doors.find(p => p.pair && p.evidence)?.evidence;
+      const receipt = `lean door read (doorRead.ts): ${doors.filter(p => p.pair).length} of ${doors.length} door(s) read as two house doors side by side${shared ? ' under one fanlight' : ''}: doorPairs${shared ? ', pairTransom' : ''}${ev ? ` ("${ev}")` : ''}`;
+      notes.splice(0, notes.length, ...notes.filter(n => !n.startsWith('lean door read')), receipt);
+      out.push({design: d.id, fields: {doorPairs: true, ...(shared ? {pairTransom: true as const} : {})}, receipt});
+      continue;
+    }
+    if (fr.doorLeaf) {
+      // Round B (authors never set doorLeaf.arch): an author's doorLeaf keeps what it states; fields it leaves out take the read.
+      const s = settleDoor(rs, kitSpanOf(d.id));
+      if (!s) continue;
+      const add = Object.fromEntries(Object.entries(s.fields).filter(([k]) => k !== 'span' && fr.doorLeaf[k] === undefined && (!fr.doorReveal || k === 'fanlightPanes')));
+      if (!Object.keys(add).length) continue;
+      Object.assign(fr.doorLeaf, add);
+      const receipt = `lean door read (doorRead.ts): the author's doorLeaf kept; unstated ${Object.keys(add).join(', ')} from the read (${s.receipt.replace(/^lean door read \(doorRead.ts\): /, '')})`;
+      notes.splice(0, notes.length, ...notes.filter(n => !n.startsWith('lean door read')), receipt);
+      out.push({design: d.id, fields: add as DoorLeafFields, receipt});
+      continue;
+    }
     const s = settleDoor(rs, kitSpanOf(d.id));
     if (!s || !Object.keys(s.fields).length) continue;
     // A door reveal takes only the span and the fanlight (the reveal builds its own leaf).
     const fields: DoorLeafFields = fr.doorReveal ? Object.fromEntries(Object.entries(s.fields).filter(([k]) => k === 'span' || k === 'fanlightPanes')) : s.fields;
     if (!Object.keys(fields).length) continue;
     fr.doorLeaf = fields;
-    const notes = d.design ? (d.design.notes ??= []) : (d.type!.notes ??= []);
     notes.splice(0, notes.length, ...notes.filter(n => !n.startsWith('lean door read')), s.receipt);
     out.push({design: d.id, fields, receipt: s.receipt});
   }
