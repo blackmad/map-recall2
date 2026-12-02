@@ -69,6 +69,16 @@ export function barsThatFit(bars: WindowBars, widthM: number, heightM: number, t
   const {verticalBars: _v, horizontalBars: _h, horizontalBarWidthsM: _w, ...rest} = bars;
   return {...rest, ...(v.length ? {verticalBars: v} : {}), ...(hk.length ? {horizontalBars: hk.map(x => x.f), ...(bars.horizontalBarWidthsM ? {horizontalBarWidthsM: hk.map(x => x.w)} : {})} : {})};
 }
+/** `barsThatFit` on a whole opening (its own width, height and trim); the same object when every bar fits. */
+export function fitOpeningBars<O extends WindowBars & {widthM: number; heightM: number; trimWidthM?: number}>(o: O): O {
+  if (!o.verticalBars?.length && !o.horizontalBars?.length) return o;
+  const {verticalBars, horizontalBars, horizontalBarWidthsM, mullionWidthM, diagonalBars} = o;
+  const bars = {verticalBars, horizontalBars, horizontalBarWidthsM, mullionWidthM, diagonalBars};
+  const fit = barsThatFit(bars, o.widthM, o.heightM, o.trimWidthM ?? 0.07);
+  if (fit === bars) return o;
+  const {verticalBars: _v, horizontalBars: _h, horizontalBarWidthsM: _w, ...rest} = o;
+  return {...rest, ...(fit.verticalBars ? {verticalBars: fit.verticalBars} : {}), ...(fit.horizontalBars ? {horizontalBars: fit.horizontalBars} : {}), ...(fit.horizontalBarWidthsM ? {horizontalBarWidthsM: fit.horizontalBarWidthsM} : {})} as O;
+}
 /**
  * Multi-light casements whose lights stand apart (face round 9, honthorst-42-50 2026-12-02: three white-framed lights
  * between stone piers 0.15-0.2 m wide, drawn with 0.05 m mullions that vanish at street distance). With `windowFrames`
@@ -1379,6 +1389,9 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (dressings.length) elevation.dressings = seen(dressings);
     // Glazing-bar segments (t-window, small-over-one, cross-transom) are fractions of the opening: keep their ends inside the pane.
     for (const o of elevation.openings.value) if (o.diagonalBars) o.diagonalBars = o.diagonalBars.map(seg => seg.map(p => clampToPane(o, p)) as [CanalhousePoint, CanalhousePoint]);
+    // Straight bars too (face round 10, evertsen-145-155 plot 1): an opening squeezed by a low plot leaves out the bars
+    // that would leave its pane instead of refusing the face; an opening whose bars all fit is untouched.
+    elevation.openings.value = elevation.openings.value.map(fitOpeningBars);
     mainEaves = Math.min(mainEaves, bodyEaves);
     elevation.bodyEavesM = surveyed(round(bodyEaves));
     elevations.push(elevation);

@@ -1,0 +1,156 @@
+{
+ "face": "florisz-2-10",
+ "startedAt": "2026-12-02T00:26:25.168Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012158122",
+     "address": "Balthasar Floriszstraat 10",
+     "year": 1905,
+     "widthM": 5.39,
+     "eaves": {
+      "bagM": 12.84,
+      "skylineM": 13,
+      "useM": 13,
+      "why": "strip skyline 13 m (3DBAG 12.84)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#755c54",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012159183",
+     "address": "Balthasar Floriszstraat 8",
+     "year": 1900,
+     "widthM": 5.2,
+     "eaves": {
+      "bagM": 15.16,
+      "skylineM": 14.15,
+      "useM": 14.15,
+      "why": "strip skyline 14.15 m (3DBAG 15.16)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#775c50",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012152551",
+     "address": "Balthasar Floriszstraat 6",
+     "year": 1900,
+     "widthM": 5.33,
+     "eaves": {
+      "bagM": 15.19,
+      "skylineM": 14.18,
+      "useM": 14.18,
+      "why": "strip skyline 14.18 m (3DBAG 15.19)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#785c50",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012152951",
+     "address": "Balthasar Floriszstraat 4",
+     "year": 1900,
+     "widthM": 5.09,
+     "eaves": {
+      "bagM": 15.23,
+      "skylineM": 13.8,
+      "useM": 13.8,
+      "why": "strip skyline 13.8 m (3DBAG 15.23)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#806355",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162188",
+     "address": "Balthasar Floriszstraat 2A",
+     "year": 1900,
+     "widthM": 5.35,
+     "eaves": {
+      "bagM": 15.21,
+      "skylineM": 13.9,
+      "useM": 13.9,
+      "why": "strip skyline 13.9 m (3DBAG 15.21)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#826355",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012064913",
+     "address": "Balthasar Floriszstraat 2",
+     "year": 1900,
+     "widthM": 8.72,
+     "eaves": {
+      "bagM": 10.16,
+      "skylineM": 8.28,
+      "useM": 8.28,
+      "why": "strip skyline 8.28 m (3DBAG 10.16)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#5e4e41",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "corniceBands": [
+   "#aaa89f",
+   "#a4a69c",
+   "#b0b0a6",
+   "#707979",
+   "#777e7f",
+   "#585f5e"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 158122",
+ "tokens": 0,
+ "seconds": 4
+}

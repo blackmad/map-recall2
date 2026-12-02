@@ -1,0 +1,178 @@
+{
+ "face": "hals-55-67",
+ "startedAt": "2026-12-02T00:23:28.692Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012163595",
+     "address": "Frans Halsstraat 55",
+     "year": 1876,
+     "widthM": 4.78,
+     "eaves": {
+      "bagM": 11.98,
+      "skylineM": 13.45,
+      "useM": 13.45,
+      "why": "strip skyline 13.45 m (3DBAG 11.98)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#785f52",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012167242",
+     "address": "Frans Halsstraat 57B",
+     "year": 1876,
+     "widthM": 5.2,
+     "eaves": {
+      "bagM": 13.71,
+      "skylineM": 13.85,
+      "useM": 13.85,
+      "why": "strip skyline 13.85 m (3DBAG 13.71)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#816654",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012090495",
+     "address": "Frans Halsstraat 59",
+     "year": 1876,
+     "widthM": 5.74,
+     "eaves": {
+      "bagM": 12.76,
+      "skylineM": 13.8,
+      "useM": 13.8,
+      "why": "strip skyline 13.8 m (3DBAG 12.76)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#715c4d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012062070",
+     "address": "Frans Halsstraat 61",
+     "year": 1876,
+     "widthM": 5.49,
+     "eaves": {
+      "bagM": 13.4,
+      "skylineM": 13.88,
+      "useM": 13.88,
+      "why": "strip skyline 13.88 m (3DBAG 13.40)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#765d4e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153672",
+     "address": "Frans Halsstraat 63",
+     "year": 1876,
+     "widthM": 6.02,
+     "eaves": {
+      "bagM": 13.27,
+      "skylineM": 13.8,
+      "useM": 13.8,
+      "why": "strip skyline 13.8 m (3DBAG 13.27)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#6f5a4f",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012162709",
+     "address": "Frans Halsstraat 65",
+     "year": 1876,
+     "widthM": 5.83,
+     "eaves": {
+      "bagM": 12.8,
+      "skylineM": 14.45,
+      "useM": 14.45,
+      "why": "strip skyline 14.45 m (3DBAG 12.80)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#715c51",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155510",
+     "address": "Frans Halsstraat 67",
+     "year": 1876,
+     "widthM": 6.16,
+     "eaves": {
+      "bagM": 13.37,
+      "skylineM": 14.4,
+      "useM": 14.4,
+      "why": "strip skyline 14.4 m (3DBAG 13.37)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#756053",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "corniceBands": [
+   "#bcaa90",
+   "#a5957c",
+   "#ae9779",
+   "#b09a7f",
+   "#c0b29c",
+   "#b5a994",
+   "#9e927c"
+  ]
+ },
+ "status": "held:retail-conflict",
+ "why": "2 plot(s) carry a retail-template shopfront the chunk would replace: 153672, 155510",
+ "tokens": 0,
+ "seconds": 4
+}

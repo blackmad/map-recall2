@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {designRatios, keepHueInFamily} from './colourPatch.ts';
+import {balance, designChroma, designRatios, keepHueInFamily, scaleLightness, whiteGains} from './colourPatch.ts';
 import {keepInFamily, labOfHex} from './frontRead.ts';
 import {scaleWall} from './selfCheck.ts';
 
@@ -37,4 +37,48 @@ test('family after a patch: honthorst-42-50 keeps the patched lightness, the hue
   assert.ok(Math.abs(labOfHex(keepHueInFamily(scaleWall('#593b2e', 0.5), 'red-brown'))[0] - 28) < 0.6);
   assert.ok(labOfHex(keepHueInFamily(scaleWall('#c1956d', 2), 'red-brown'))[0] <= 56.5);
   assert.equal(keepHueInFamily('#82533d', 'painted'), '#82533d');
+});
+
+test('the colour patch moves lightness, not chroma (honthorst-42-50 d3 read salmon at x1.77)', () => {
+  const lch = (hex: string) => { const l = labOfHex(hex); return {L: l[0], C: Math.hypot(l[1], l[2]), h: (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360}; };
+  const pre = lch('#765343'), old = lch(scaleWall('#765343', 1.773)), now = lch(scaleLightness('#765343', 1.773));
+  assert.ok(old.C - pre.C > 3.5, `linear scale raised chroma ${pre.C.toFixed(1)} -> ${old.C.toFixed(1)}`);
+  assert.ok(Math.abs(now.C - pre.C) < 0.6, `chroma kept: ${now.C.toFixed(1)}`);
+  assert.ok(Math.abs(now.h - pre.h) < 1, 'hue kept');
+  assert.ok(Math.abs(now.L - old.L) < 1.5, `same lightness as the luminance scale: ${now.L.toFixed(1)} vs ${old.L.toFixed(1)}`);
+  // through the family keep: still red-brown, C within its box
+  const kept = lch(keepHueInFamily(scaleLightness('#765343', 1.773), 'red-brown'));
+  assert.ok(kept.C < 21 && kept.L > 50, `kept ${kept.L.toFixed(1)}/${kept.C.toFixed(1)}`);
+  assert.equal(scaleLightness('#765343', 1), '#765343');
+});
+
+test('white balance on the strip\'s white paint: a warm cast is taken off the photo wall, luminance kept', () => {
+  // 100 x 400 strip at 20 px/m: facade rows 3-12 m hold warm white paint (b* ~ +12, as honthorst) and brick
+  const W = 100, H = 400, rgb = new Uint8Array(W * H * 3), warmWhite = [236, 226, 196], brick = [169, 130, 94];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) rgb.set(x < 50 ? warmWhite : brick, (y * W + x) * 3);
+  const g = whiteGains({rgb, width: W, height: H}, 20);
+  assert.ok(g[2] > 1.1 && g[0] < 1, `gains ${g.map(v => v.toFixed(3))}`);
+  const white = labOfHex('#' + balance(warmWhite, g).map(v => v.toString(16).padStart(2, '0')).join(''));
+  assert.ok(Math.hypot(white[1], white[2]) < 2, 'the paint reads neutral');
+  const before = labOfHex('#a9825e'), after = labOfHex('#' + balance([169, 130, 94], g).map(v => v.toString(16).padStart(2, '0')).join(''));
+  const hue = (l: number[]) => (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360;
+  assert.ok(hue(after) < hue(before) - 7, `the wall hue moves off the cast: ${hue(before).toFixed(0)} -> ${hue(after).toFixed(0)}`);
+  assert.ok(Math.abs(after[0] - before[0]) < 3, 'lightness about kept');
+  // too few white pixels: no correction
+  assert.deepEqual(whiteGains({rgb: new Uint8Array(W * H * 3).fill(90), width: W, height: H}, 20), [1, 1, 1]);
+});
+
+test('a patched design takes its balanced photo chroma (honthorst-42-50 d3 plots 3-4: C 27 drawn, 19 balanced)', () => {
+  const g = [0.929, 1, 1.294];
+  // facade-compare photo walls of plots 3 and 4 (raw C 26) and an unread plot
+  const walls = [{photo: [165, 130, 95]}, {photo: [166, 129, 94]}, null];
+  const plots = [{pandId: 'a', design: 'd3'}, {pandId: 'b', design: 'd3'}, {pandId: 'c', design: 'd4'}];
+  const m = designChroma(walls, plots, () => true, g);
+  assert.ok(m.get('d3')! > 15 && m.get('d3')! < 22, `d3 C ${m.get('d3')}`);
+  assert.equal(m.has('d4'), false);
+  const patched = scaleLightness('#82533d', 1.773), kept = labOfHex(keepHueInFamily(patched, 'red-brown', m.get('d3')));
+  assert.ok(Math.abs(Math.hypot(kept[1], kept[2]) - m.get('d3')!) < 0.8, 'chroma the measured one');
+  assert.ok(kept[0] > 50, 'lightness the patch\'s');
+  // below the family's floor: the floor
+  assert.ok(Math.hypot(...labOfHex(keepHueInFamily(patched, 'red-brown', 4)).slice(1) as [number, number]) > 11.4);
 });
