@@ -68,14 +68,15 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - David's call on the Ruysch cornice reversal;
     - a guard against glassTone equal to the wall (miereveld);
     - lennepkade-19-43 segmental heads have no ring.
-  - **Round C code merged 2026-12-02 (HISTORY); its re-authored pilot did not beat Round A and was not kept.** Re-authoring at the 130k cap loses settled properties, so the next pass keeps the Round A intents and applies the photo settles with `resettle.ts --anchor` (no re-author). Gaps to close first:
-    - ridge-height cap (heije-40-56: a 2.1 m ridge over the eaves hides the gables);
-    - gable-count settle (mieris-24-30: twin neck gables merged into one);
-    - tower detection over rooftop canopies (ruysdael-59-99);
-    - pale dormers against a blown sky (hooch-8-22);
-    - ground-run guard: honthorst-42-50 got a white shopfront plinth the photo lacks;
-    - strip measurement for axisSizes and mullionWidth (authors still don't use them);
-    - without an anchor, the crown settles change about 20 other faces unverified, so run them anchored only.
+  - **Round D merged 2026-12-02 (HISTORY): settle-only on the Round A intents, no re-author.** Of 8 pilots none came out better: 7 equal (5 byte-identical). I first called mieris-24-30 better; David rejected it (the two left plots share one parapet line in the photo but draw as a tower beside a lower block; the twin neck gables lose their scrolled shoulders and ornamented crest; the roof is a mansard with flat brick gables rising through it, not a low slate band), and its record was reverted. A mieris lane is fixing both with the existing gable-ornament vocabulary. The earlier staged Round C mieris stays held. Next:
+    - run the anchored settle over the remaining faces with Round A intents and keep only those judged better, roofline plot by plot (relative heights, gable count, gable character);
+    - lean authors leave gable ornament (wings/scrolls, crest, finial) unstated even though the kit draws it: check how many faces lose gable character this way;
+    - per-plot roof rise (`placement.roof` has no `rise`, so the cap applies to the whole type);
+    - rooftop terraces/pergolas (mieris 109538, ruysdael): read, not drawn;
+    - twin peaks off the axis grid stay read, not drawn (crownGroups needs an even grid);
+    - step-neck apex read unreliable where the neck window is pale (bellamy); an apex-spread guard holds it at Round A for now;
+    - strip measurement for axisSizes and mullionWidth;
+    - honthorst's shopfront came from the author, not a settle; the new guard covers only the settle path.
   - Round B as briefed: It pilots on heije-40-56, bast-18-30, mieris-24-30, maes-106-114, ruysdael-59-99, honthorst-42-50, bellamy-113-121 and hooch-8-22. Scope: show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first).
   - **The next tile/world recompile carries Round A to every recipe house** (frames, door reveals, cornice shadow band; the pilot golden moved by +12 triangles per Bilderdijkstraat face house). Before that recompile, ride or frame a sample of ordinary recipe houses outside the faces. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
   - **Round 20b leftovers (lane face-r4):**
