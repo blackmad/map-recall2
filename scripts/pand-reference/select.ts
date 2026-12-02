@@ -20,7 +20,8 @@ export type Selection = {
 export const options: { preferBearingDeg?: number } = {};
 const ccw = (ring: Rd[]) => { let a = 0; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) a += ring[j].x * ring[i].y - ring[i].x * ring[j].y; return a > 0 ? ring : [...ring].reverse(); };
 
-export function exposedWalls(fp: Footprint, others: Footprint[]): Wall[] {
+/** `minLenM` (default 3) drops shorter walls; a landmark front can be narrower (Kleine Trippenhuis, 2.4 m). */
+export function exposedWalls(fp: Footprint, others: Footprint[], minLenM = 3): Wall[] {
   const ring = ccw(fp.ring);
   // Merge consecutive near-collinear edges (a front drawn with tiny jogs) into one wall.
   type E = { a: Rd; b: Rd };
@@ -45,7 +46,7 @@ export function exposedWalls(fp: Footprint, others: Footprint[]): Wall[] {
   const obstacles = others.filter(o => o.id !== fp.id);
   return merged.flatMap(e => {
     const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, len = Math.hypot(dx, dy);
-    if (len < 3) return [];
+    if (len < minLenM) return [];
     const nx = dy / len, ny = -dx / len;
     const free = [0.2, 0.5, 0.8].filter(t => {
       const p = { x: e.a.x + dx * t + nx * 0.6, y: e.a.y + dy * t + ny * 0.6 };

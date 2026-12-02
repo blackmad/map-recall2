@@ -122,6 +122,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'oude-lutherse-kerk': {
     brick: {slot: 'brick', measured: '#6b5c5a', why: 'the dark purple-brown brick of the Oude Lutherse Kerk, Spui (fronts/ol-324, BAG 0363100012165085 facing 324°). White: the frame of the right arched window, 70th percentile of 735,400-800,620 (the 95th clips green and blue in the June frames). Wall under the arched windows 400,560-480,640 and 650,560-720,640: 2025-06-16 recording_2025-06-16_04-42-37_01351 / 01352 #6b605c / #6b6361 and #695a57 / #6a5e5c (0.40-0.43); 2025-06-30 recording_2025-06-30_05-16-46_00744 / 00745 #6c5657 / #6a585c and #6f5955 / #6c5857 (0.39-0.40). The low-sun 2025-01-09 frames read darker and warmer (#524635-#5d5342, 0.31-0.36) and were not used. Drawn #b5614d (orange) before.'},
   },
+  'amsterdam-museum': {
+    brick: {slot: 'brick', measured: '#6d5d50', why: 'the dark brown brick of the Burgerweeshuis front on the Nieuwezijds Voorburgwal (artifacts/landmark-r6/fronts2/amsterdam-museum-w0, BAG 0363100012168198 facing 296°, picked by landmark-front.ts). White: the white window frames, 95th percentile of one first-floor window per frame. Piers between the windows, first floor and between storeys: 2022-04-22 TMX…002538_pano_0000_001570 #6f655a / #665e55 (0.44 / 0.41 of the white), 2023-01-13 TMX…002931_pano_0003_000035 #6f5d52 / #6b5b50 / #766154 (0.40-0.43), 2025-01-09 b_20250109_1300_Track10_Sphere_00084 #6c5b49 / #65594b (luminance-referenced, the frames read blue in shade; 0.39-0.40). Mean #6d5d50 at 0.41. 2025-06-30 has clipped white frames and is not used. Was the default brick #b5614d, orange against the photo'},
+  },
   westerkerk: {
     // Lane landmark-r6-20261202: the Prinsengracht (west) front of the tower, rectified data.amsterdam.nl crops at 36 px/m
     // (artifacts/landmark-r6/fronts/westerkerk3/, front.ts --pand=0363100012174220 --facing=274; tools/lref.cjs). The tower was

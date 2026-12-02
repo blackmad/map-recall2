@@ -1089,14 +1089,14 @@
   }
  },
  "amsterdam-museum": {
-  "sourceHash": "f69b3ebc3dd33061",
+  "sourceHash": "7fc58e2e3332dc72",
   "buildVersion": 2,
-  "bytes": 88524,
+  "bytes": 88576,
   "triangles": 5225,
   "lod2": {
-   "sourceHash": "f69b3ebc3dd33061",
+   "sourceHash": "7fc58e2e3332dc72",
    "buildVersion": 6,
-   "bytes": 16068,
+   "bytes": 16120,
    "triangles": 1050
   }
  },
