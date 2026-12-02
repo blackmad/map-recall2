@@ -3,6 +3,59 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "De Kleine Komedie, the Pianola Museum and Christ Church get their real brick",
+      "text": "Four more landmarks drop the stock orange brick. De Kleine Komedie on the Amstel, the Pianola Museum on the Westerstraat, Christ Church on the Groenburgwal and the Condomerie now have the brown and red-brown brick measured from street photos, against white frames in the same frame.",
+      "where": "Amstel 56; Westerstraat 106; Groenburgwal; Warmoesstraat 141",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-kleine-komedie.jpg",
+          "alt": "De Kleine Komedie, before and after",
+          "caption": "Before | after: red becomes grey-brown.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.3,
+              0.0,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-pianola-museum.jpg",
+          "alt": "The Pianola Museum, before and after",
+          "caption": "Before | after: orange-red becomes brown, with the red bands kept.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.4,
+              0.2,
+              0.4,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-christ-church-groenburgwal.jpg",
+          "alt": "Christ Church on the Groenburgwal, before and after",
+          "caption": "Before | after: orange becomes a muted red-brown.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.4,
+              0.1,
+              0.3,
+              0.3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Ons' Lieve Heer op Solder, the Oost-Indisch Huis and the Sexmuseum get their real brick",
       "text": "Three more old-town landmarks lose the stock orange brick. Ons' Lieve Heer op Solder, the Oost-Indisch Huis and the Sexmuseum on the Damrak now have the brown and red-brown brick measured from street photos, against white frames or cornices in the same frame. The Hemp Gallery's ground floor is now grey stone instead of navy.",
       "where": "Oudezijds Voorburgwal 40; Kloveniersburgwal; Damrak 18; Oudezijds Achterburgwal",

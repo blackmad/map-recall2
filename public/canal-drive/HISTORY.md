@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Four more landmark bricks, and a duplicate-key guard (2026-12-02)
+
+Bricks measured against an in-frame white:
+- **Condomerie:** `#84706d`, measured against a white jamb strip.
+- **Christ Church, Groenburgwal:** `#9c7260`, measured against the gable window frames on three dates.
+- **De Kleine Komedie:** `#867265`.
+- **Pianola Museum:** `#685b52`, sampled clear of the red bands.
+
+Skipped:
+- **Scheltema:** the dates disagree, 0.39–0.59.
+- **Beurs van Berlage, Sint Nicolaas:** no white member.
+- **Wine guildhall, Tobacco Theater:** no wall a panorama can see.
+- **Hotel de l'Europe:** two brick families.
+- **Huis De Pinto:** white plaster.
+
+The new Condomerie tag was silently shadowed by an existing `condomerie` entry later in `material-slot-tags.ts`. Neither tsc nor `apply-material-slot-tags --check` catches a shadowed key. `material-slot-tags.test.ts` now parses the file and fails on any repeated key at any level. A scan found no other duplicates.
+
 ## Faces round 17: the install audit becomes a face gate (2026-12-02)
 
 When the round 16 install batch was staged, four of the eight faces failed the install's own GLB audit. The lean self-check only read party-wall holes from that audit. Changes:
