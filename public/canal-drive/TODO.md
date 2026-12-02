@@ -61,7 +61,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
   - **Landmark tone picks left:**
-    - **Orange sweep:** about 204 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane, ranked by distance from the Dam). Huis Marseille and De Papegaai need a builder stone split before they can be tagged. Schreierstoren and Frascati need a second clean date. Continue down the tsv after those. The Rembrandt House pair still needs a pose clear of the tram wires.
+    - **Orange sweep:** about 198 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane, ranked by distance from the Dam). Blocked: Frascati, Schreierstoren and Wijnkopersgildehuis (one clean date each), Scheepvaarthuis and Sint-Nicolaas (no white reference), Montelbaanstoren (the panorama tool failed), Kleine Trippenhuis (needs a stone split and the right panorama). Continue down the tsv after those.
     - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
     - **Krasnapolsky:** held; model its brick bays, then tag.
     - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.

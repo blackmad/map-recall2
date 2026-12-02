@@ -31,6 +31,18 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Six more landmarks off the default orange (2026-12-02)
+
+Each was measured against an in-frame white and drawn about 1.12× the measured value:
+- **Waag:** brick `#8f7d77`, was `#a85a45`. Two dates.
+- **Huis aan de Drie Grachten:** brick `#86685a`. Two dates.
+- **Agnietenkapel:** brick `#948274`. Three dates.
+- **De Brakke Grond:** brick about `#887670`. Two dates.
+- **Huis Marseille:** the front was already a stone plate, so it needed no builder split. Stone `#857764`, from one date (2025-06-16), marked medium trust in `why`.
+- **De Papegaai:** the Kalverstraat front plane and the inner gable triangles now use their own `sandstone` name in `secondary-church-builders.ts`; the triangles sit at depth .53 to avoid a z-fight. No date has a clean white reference, so it keeps the default sandstone (`#bcb3a2`), which replaces the orange brick.
+
+Rejected with reasons: Huis de Pinto (the front is already stucco), Scheepvaarthuis and Sint-Nicolaas (no white reference), Kleine Trippenhuis (wrong building in the panorama, and the front is stone), Frascati and Wijnkopersgildehuis (one frame), Oost-Indisch Huis (2016 frames only), Montelbaanstoren (the panorama tool failed), Schreierstoren (one clean date). No pose of the Rembrandt House is clear of the tram wires.
+
 ## Faces round 11: the colour patch trusts less, and gables stop being spikes (2026-12-02)
 
 - **Colour patch trust band:** the patch still runs from 0.5 to 2, but a strip reading outside 0.55–1.8, or within about 10 % of the clamp, now leaves the design's authored colour, and the run logs it. Only designs the patch actually moved get the hue-only family clamp. vermeer-16-28's middle plots read x2.0–2.6 and had come out pink; they now stay the authored red-brown, as in the photo.

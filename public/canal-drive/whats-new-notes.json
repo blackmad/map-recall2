@@ -3,6 +3,62 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The Waag, Huis aan de Drie Grachten, Brakke Grond and three more lose the default orange",
+      "text": "Six more landmarks lose the default orange brick. The Waag on Nieuwmarkt, the Huis aan de Drie Grachten, the Agnietenkapel and De Brakke Grond now take brick colours measured from street panoramas, which are darker and browner. Huis Marseille’s stone front is the shaded grey-brown of the photo, and De Papegaai’s Kalverstraat front is now stone instead of brick.",
+      "where": [
+        4.9002,
+        52.3727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-waag.jpg",
+          "alt": "The Waag on Nieuwmarkt, before and after",
+          "caption": "The Waag, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.36,
+              0.05,
+              0.12,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-drie-grachten.jpg",
+          "alt": "Huis aan de Drie Grachten, before and after",
+          "caption": "Huis aan de Drie Grachten, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.4,
+              0.18,
+              0.26,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-02-brakke-grond.jpg",
+          "alt": "De Brakke Grond, before and after",
+          "caption": "De Brakke Grond, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.3,
+              0.05,
+              0.1,
+              0.4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Rode Hoed, Kattenkabinet, Willet-Holthuysen and the Rembrandt House lose the default orange",
       "text": "Four more Amsterdam landmarks now show their real brick, measured from dated street photos, instead of the game’s default orange-red. De Rode Hoed on the Keizersgracht and the Kattenkabinet on the Herengracht are now dark brown. Museum Willet-Holthuysen is a muted brown-grey. The Rembrandt House is weathered grey-brown brick, with near-white sandstone bands and window dressings that stand out against it as they do in the street.",
       "where": [
