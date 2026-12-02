@@ -31,13 +31,15 @@ test('clamped ratios leave the authored colour (round 11): vermeer-16-28 d2/d3 l
   const p = (design: string, ...ids: string[]) => ids.map(pandId => ({pandId, design}));
   const plots = [...p('d1', 'a'), ...p('d2', 'b', 'c'), ...p('d3', 'd', 'e'), ...p('d4', 'f')];
   const seen: string[] = [];
-  const r = designRatios({a: 1.18, b: 2.3, c: 2.6, d: 2.1, e: 2.4, f: 1.33}, plots, () => true, 0.5, undefined, d => seen.push(d));
+  const r = designRatios({a: 1.18, b: 2.3, c: 2.6, d: 1.95, e: 2.05, f: 1.33}, plots, () => true, 0.5, undefined, d => seen.push(d));
   assert.deepEqual([...r], [['d1', 1.18], ['d2', 1], ['d3', 1], ['d4', 1.33]]);
   assert.deepEqual(seen, ['d2', 'd3']);
   const o = designRatios({a: 0.42, b: 0.45, c: 0.47, d: 0.8}, [...p('d1', 'a'), ...p('d2', 'b', 'c'), ...p('d3', 'd')], () => true);
   assert.deepEqual([...o], [['d1', 1], ['d2', 1], ['d3', 0.8]]);
-  // exactly at the bar is a reading, not a clamp
-  assert.equal(designRatios({a: 2}, p('d1', 'a'), () => true).get('d1'), 2);
+  // near the clamp counts as the clamp (vermeer d3 read x1.998); inside the trust band is a reading
+  assert.equal(designRatios({a: 1.998}, p('d1', 'a'), () => true).get('d1'), 1);
+  assert.equal(designRatios({a: 1.75}, p('d1', 'a'), () => true).get('d1'), 1.75);
+  assert.equal(designRatios({a: 0.56}, p('d1', 'a'), () => true).get('d1'), 0.56);
 });
 
 test('family after a patch: honthorst-42-50 keeps the patched lightness, the hue stays red-brown', () => {
