@@ -10,6 +10,7 @@
 import type {CanalHouseRecipe, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
 import type {CanalhouseGlazedBay} from '../canalhouseGlazedBay.ts';
 import {brickStripeBlocks} from './brickStripes.ts';
+import {curvedErkerDepth, curvedErkerPlan} from './erkerPlan.ts';
 import {parapetBandBlocks} from './parapetBand.ts';
 import {corbelTableBlocks} from './corbelTable.ts';
 import {stairLightOpenings} from './stairLight.ts';
@@ -204,7 +205,9 @@ export interface FitReport {
         /** `oriel.twin`: the second stack's left edge (facade x), same width, plan and storeys. */
         twinLeftM?: number};
       /** Box frames (`bayWindows.hood`): one hood slab over each box, at the box tops (elevation metres). */
-      hoods?: {topM: number}[]};
+      hoods?: {topM: number}[];
+      /** A curved plan (`bayWindows.plan`): the polyline from the erker's left edge, x along the facade, z outward (symmetric). */
+      plan?: [number, number][]};
     /** Hood slabs over the top `slab-hood` balconettes (facade x). */
     balconyHoods?: {leftM: number; widthM: number; bottomM: number; heightM: number; projectM: number}[];
     /** `balconyRun`: the front-wide balcony, facade x 0..width, its floor (slab top) at `floorM`. */
@@ -280,7 +283,7 @@ export function insertFootprintVertex(facts: BuildingFacts, a: number[], b: numb
 
 interface Layout { openings: CanalhouseOpening[]; glazedBays: CanalhouseGlazedBay[]; balconies: {storey: number; bay: number}[]; storeyHeights: number[]; groundBase: number; doorLeft: number | null; doorWidth: number; shopSpans: [number, number][]; shopGlass: [number, number] | null; warnings: string[]; /** Shop zone and riser top in viewer-left-to-right metres. */ shopZone: [number, number] | null; riserTopM: number; entrance: {leftM: number; widthM: number} | null; /** Bay boundaries of the shared grid, viewer-left to right. */ bayEdges: number[]; axisCentres: number[]; shopStoreys: 1 | 2; /** `groundFront` piers, beam and panels (viewer-left metres). */ groundBlocks?: CanalhouseFacadeBlock[];
   /** Amsterdam School set only (absent otherwise): storey bottoms and window heads (index = storey from the ground), and the multi-bay erker span (viewer-left metres). */
-  school?: {bottoms: number[]; heads: (number | null)[]; erker?: {leftM: number; widthM: number; storeys: number[]; topM: number; hoods?: {topM: number}[];
+  school?: {bottoms: number[]; heads: (number | null)[]; erker?: {leftM: number; widthM: number; storeys: number[]; topM: number; hoods?: {topM: number}[]; plan?: [number, number][];
     /** A timber oriel (`bayWindows.oriel`): its plan, the painted storeys, a console under its foot (elevation metres). */
     oriel?: {depthM: number; frontWidthM: number; footM: number; paintedStoreys: number[]; paintFrom?: number; console: boolean; twinLeftM?: number; consoleCorbel?: OrielConsoleCorbel}}} }
 
@@ -549,15 +552,19 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number): Layout {
       oriel: {depthM: depth, frontWidthM: round(w - 2 * ret), footM: round(school.bottoms[storeys[0] === 0 ? storeys.find(v => v > 0) ?? 0 : storeys[0]]), paintedStoreys: oriel.paintedStoreys ?? [], ...(oriel.paintFrom !== undefined ? {paintFrom: oriel.paintFrom} : {}), console: !!oriel.console, ...(oriel.consoleCorbel ? {consoleCorbel: oriel.consoleCorbel} : {}), ...(twinSpan ? {twinLeftM: round(twinSpan[0])} : {})}};
   } else if (school && erkerSpan && erkerBays) {
     const storeys = f.bayWindows!.storeys, w = round(erkerSpan[1] - erkerSpan[0]), lights = 2 * (erkerBays.to - erkerBays.from + 1);
+    // `plan: segmental | round` (erkerPlan.ts): the stack bows over the span, one light per facet.
+    const curved = f.bayWindows!.plan === 'segmental' || f.bayWindows!.plan === 'round' ? f.bayWindows!.plan : null;
+    const arc = curved ? curvedErkerPlan(curved, w) : null, depth = curved ? curvedErkerDepth(curved, w) : ERKER.depthM;
     for (const s of storeys) {
       const h = heights[s], clear = h - ERKER.stallriserM - ERKER.headM;
       const bars = ladder ? ladderBars(clear) : [0.75];
-      glazedBays.push({id: `erker-s${s}`, leftM: round(erkerSpan[0]), bottomM: round(school.bottoms[s]), widthM: w, heightM: round(h), depthM: ERKER.depthM, frontWidthM: round(w - 2 * ERKER.returnM),
+      glazedBays.push({id: `erker-s${s}`, leftM: round(erkerSpan[0]), bottomM: round(school.bottoms[s]), widthM: w, heightM: round(h), depthM: depth, frontWidthM: arc ? w : round(w - 2 * ERKER.returnM),
         lowerPanelM: ERKER.stallriserM, upperPanelM: ERKER.headM, frameWidthM: 0.05, frameDepthM: 0.06, glassDepthM: 0.02, capM: ERKER.closureM,
-        faces: {front: {verticalBars: Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), horizontalBars: bars}, left: {verticalBars: [], horizontalBars: bars}, right: {verticalBars: [], horizontalBars: bars}}});
+        faces: {front: {verticalBars: arc ? [] : Array.from({length: lights - 1}, (_, k) => round((k + 1) / lights, 4)), horizontalBars: bars}, left: {verticalBars: [], horizontalBars: bars}, right: {verticalBars: [], horizontalBars: bars}},
+        ...(arc ? {plan: arc} : {})});
     }
     const top = storeys.at(-1)!;
-    school.erker = {leftM: round(erkerSpan[0]), widthM: w, storeys, topM: round(school.bottoms[top] + heights[top])};
+    school.erker = {leftM: round(erkerSpan[0]), widthM: w, storeys, topM: round(school.bottoms[top] + heights[top]), ...(arc ? {plan: arc} : {})};
   }
   // Shopfront: piers at both ends, a stall riser, framed glazing with a transom and
   // mullions, and (with a fascia) a sign band above, all in the shopfront paint.
@@ -1446,7 +1453,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       ...(erker?.oriel ? {erker: {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.oriel.frontWidthM, depthM: erker.oriel.depthM, topM: erker.topM, cap: 'none' as const,
         oriel: {paintedStoreys: erker.oriel.paintedStoreys, ...(erker.oriel.paintFrom !== undefined ? {paintFrom: erker.oriel.paintFrom} : {}), console: erker.oriel.console, footM: erker.oriel.footM, storeys: erker.storeys, ...(erker.oriel.consoleCorbel ? {consoleCorbel: erker.oriel.consoleCorbel} : {}), ...(erker.oriel.twinLeftM !== undefined ? {twinLeftM: round(flipX(erker.oriel.twinLeftM, erker.widthM))} : {})}}}
       : erker ? {erker: erker.hoods ? {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.widthM, depthM: DE_BAARSJES.boxDepthM, topM: erker.topM, cap: 'none' as const, finish: 'painted' as const, hoods: erker.hoods}
-        : {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: round(erker.widthM - 2 * ERKER.returnM), depthM: ERKER.depthM, topM: erker.topM, cap: front.bayWindows!.cap ?? 'none', ...(front.bayWindows!.finish ? {finish: front.bayWindows!.finish} : {})}} : {}),
+        : {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.plan ? erker.widthM : round(erker.widthM - 2 * ERKER.returnM), depthM: erker.plan ? Math.max(...erker.plan.map(p => p[1])) : ERKER.depthM, topM: erker.topM, cap: front.bayWindows!.cap ?? 'none', ...(front.bayWindows!.finish ? {finish: front.bayWindows!.finish} : {}), ...(erker.plan ? {plan: erker.plan} : {})}} : {}),
       ...(timberBalconies ? {timberBalconies} : {}), ...(stoops ? {stoops} : {}), ...(balconyHoods.length ? {balconyHoods} : {}), ...(front.balconyRun ? {balconyRun: balconyRunFor(front.balconyRun, layout, width)} : {})});
   }
   // The corner tower's body stands on the lower of the two fronts' eaves, to the shared top.
