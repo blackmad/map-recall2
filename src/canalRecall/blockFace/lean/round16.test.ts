@@ -52,16 +52,16 @@ test('keepBetterJudged keeps a re-scored previous draw that is still better, res
   assert.ok(fs.existsSync(path.join(out, 'rejected-draw', 'judged', 'verdict.json')));
 });
 
-test('balancedFamily grey-buff: cronj-1-17 plots 1-4 read red-brown, balanced L* 56-63 C* 4-10, go to brown/yellow', async () => {
+test('balancedFamily grey-buff: cronj-1-17 plots 1-4 read red-brown, balanced L* 56-63 C* 4-10, go to grey-buff (round 17; round 16 drew brown/yellow)', async () => {
   const {balancedFamily, balancedFamilies} = await import('../../../../src/canalRecall/blockFace/lean/frontRead.ts');
   const lab = (L: number, C: number, h: number) => [L, C * Math.cos(h * Math.PI / 180), C * Math.sin(h * Math.PI / 180)];
   const got = [[61, 6, 74], [61, 5, 78], [56, 4, 97], [63, 10, 98]].map(([L, C, h]) => balancedFamily(lab(L, C, h), 'red-brown', undefined, {clippedShare: 0}));
-  assert.deepEqual(got.map(x => x.family), ['brown', 'brown', 'brown', 'yellow']);
+  assert.deepEqual(got.map(x => x.family), ['grey-buff', 'grey-buff', 'grey-buff', 'grey-buff']);
   assert.ok(got.every(x => x.rule === 'grey-buff'));
   // Per plot (a lone plot flips too, unlike the light rule).
-  assert.equal(balancedFamilies([got[0]], ['red-brown'])[0].family, 'brown');
+  assert.equal(balancedFamilies([got[0]], ['red-brown'])[0].family, 'grey-buff');
   // A clipped grey-buff wall flips too (cronj plots 2-3 are 6-12 % clipped by white frames).
-  assert.equal(balancedFamily(lab(61, 5, 78), 'red-brown', undefined, {clippedShare: 0.12}).family, 'brown');
+  assert.equal(balancedFamily(lab(61, 5, 78), 'red-brown', undefined, {clippedShare: 0.12}).family, 'grey-buff');
   // Kept: red-brown brick that is merely light or merely grey (maes-113-121 plot 4 L* 51 C* 11; mieris-14-22 plot 5 L* 52
   // C* 11; mieris-24-30 plot 3 L* 59 C* 11; mieris-32-50 plot 1 L* 36 C* 10).
   for (const [L, C, h] of [[51, 11, 56], [52, 11, 80], [59, 11, 78], [36, 10, 95]]) assert.equal(balancedFamily(lab(L, C, h), 'red-brown').family, 'red-brown', `L*${L} C*${C}`);
