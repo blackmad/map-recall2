@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
 import test from 'node:test';
 import {inferredSlotExtras} from '../../src/canalRecall/look/materialSlotInference';
 import {slotTintBytes} from '../../src/canalRecall/look/cityLook';
@@ -45,4 +47,41 @@ test('a spec-stated wall override is drawn as stated; no override leaves the ext
   assert.equal(statedOverrideExtras(tagged, '#6f7173', '#6f7173'), tagged, 'a tag keeps its own measured tint');
   // the stated colour reaches the game: the measured path no longer lifts it into the period brick range
   assert.notDeepEqual(slotTintBytes('brick', '#5f4b41', 'measured'), slotTintBytes('brick', '#5f4b41'));
+});
+
+// A repeated key in an object literal silently shadows the earlier entry (tsc does not flag it on a Record type,
+// and apply-material-slot-tags --check only compares GLBs against the winner). Parse the source and refuse any.
+function duplicateKeys(source: string): string[] {
+  const sf = ts.createSourceFile('material-slot-tags.ts', source, ts.ScriptTarget.Latest, true);
+  const out: string[] = [];
+  const keyOf = (name: ts.PropertyName) => ts.isStringLiteral(name) || ts.isNumericLiteral(name) || ts.isIdentifier(name) ? name.text : name.getText(sf);
+  const walk = (n: ts.Node): void => {
+    if (ts.isObjectLiteralExpression(n)) {
+      const seen = new Map<string, number>();
+      for (const p of n.properties) {
+        if (!p.name) continue;
+        const k = keyOf(p.name), line = sf.getLineAndCharacterOfPosition(p.getStart(sf)).line + 1;
+        if (seen.has(k)) out.push(`"${k}" at line ${line} shadows line ${seen.get(k)}`); else seen.set(k, line);
+      }
+    }
+    ts.forEachChild(n, walk);
+  };
+  walk(sf);
+  return out;
+}
+
+test('material-slot-tags.ts has no repeated key at any level (a later entry would shadow an earlier one)', () => {
+  const source = fs.readFileSync(new URL('./material-slot-tags.ts', import.meta.url), 'utf8');
+  assert.deepEqual(duplicateKeys(source), []);
+});
+
+test('the duplicate-key guard catches repeated ids and repeated material names, quoted or not', () => {
+  const fixture = `export const T = {
+  condomerie: {brick: {slot: 'brick', why: 'a'}},
+  'hemp-gallery': {brick: {slot: 'brick', why: 'b'}, brick: {slot: 'stone', why: 'c'}},
+  'condomerie': {sandstone: {slot: 'stucco', why: 'd'}},
+  westerkerk: {brick: {slot: 'brick', why: 'e'}},
+};`;
+  assert.deepEqual(duplicateKeys(fixture), ['"condomerie" at line 4 shadows line 2', '"brick" at line 3 shadows line 3']);
+  assert.deepEqual(duplicateKeys(`export const T = {a: {x: 1}, b: {x: 2}};`), []);
 });
