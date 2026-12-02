@@ -26,7 +26,9 @@ import {houseIntents, validateBlockFace} from './intent.ts';
 import {planFaceGround} from './compile.ts';
 
 const DIR = 'scripts/block-face/faces/nassau-145-152';
-const face = validateBlockFace(JSON.parse(fs.readFileSync(`${DIR}/intent.json`, 'utf8')), JSON.parse(fs.readFileSync(`${DIR}/discovery.json`, 'utf8')).members);
+// The October 2026 intent, kept as a fixture: the face itself was re-authored on the lean line and installed 2026-12-02.
+// These tests guard the Oud-West kit features that intent exercises, not the installed face.
+const face = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/nassau-145-152-oct2026-intent.json', 'utf8')), JSON.parse(fs.readFileSync(`${DIR}/discovery.json`, 'utf8')).members);
 const facts: BuildingFacts[] = face.houses.map(h => JSON.parse(fs.readFileSync(`${DIR}/pands/${h.pandId}/facts.json`, 'utf8')));
 const s = JSON.parse(fs.readFileSync(`${DIR}/strip.json`, 'utf8'));
 const plan = planFaceGround(face, facts, 0.8, {heightPx: s.height, pixelsPerMetre: s.pixelsPerMetre, groundNAP: s.groundNAP});

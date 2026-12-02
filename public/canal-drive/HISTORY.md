@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## First batch: three faces installed (2026-12-02)
+
+David approved nine first-batch faces in chat on 2026-12-02 (the restage of 3772e37511 and ac4c465909 on the new kit, plus lennepkade-1-17). Each face's staged lean intent (`lean.json` `staged.intent`, from the face-restage and face-r4 lanes) was compiled under current code without installing, and its GLB was compared with the judged draw. A face installed only when every gate and the install GLB audit passed with no `--force-install`.
+- **Installed:**
+  - helmers-79-97 (Tweede Helmersstraat 79–97, 10 pands), blasius-74-110 (17 pands) and ruysdaelkade-3-13 (6 pands) are new. Each GLB is byte-identical to its judged draw.
+  - Its October intent pinned ten Oud-West kit tests (relieving arches, timber balconies, eared heads, the designs grouping). Those tests now read a fixture copy (`src/canalRecall/blockFace/fixtures/nassau-145-152-oct2026-intent.json`), so the kit features stay guarded while the street draws the approved lean row.
+  - The intent is now `faces/<face>/intent.json`. Each face got a lod2, a roof-golden record, covers, wall exposure from its strip, and the world was recompiled with shells.
+- **Left out (not forced, not edited):**
+  - nassau-145-152 passed every install gate. Its GLB differed from the judged draw only in the bay glass, 5 mm deeper (round 17). It was installed, then backed out: replacing its October hand intent failed 10 tests in test:block-face and test:lean-faces that pin that intent (blind arches, timber balconies, keystones, painted bands, measured eaves, the designs grouping). The October chunk stays.
+  - hals-69-79 and ruysch-307-393 fail `footprint-vs-bag` on one plot each (IoU just under 0.90). The lean self-check had already held them on it.
+  - schuyt-18-34, helmers-2-10 and lennepkade-1-17 fail the install audit's `opening-outside`. Lennepkade also fails `zfight` and differs from its judged draw.
+  - schuyt-18-34 keeps its installed chunk and its kitRetail variant.
+- **Seen:** helmers-79-97's strip reads 6.2x lighter (linear) than the wall it draws. Its sunny-look gain caps at 2.5, so the row may still read darker than the photo.
+
 ## Faces round 19: curved erkers, the install batch restaged (2026-12-02)
 
 - **New intent value `bayWindows.plan: canted | segmental | round`.** This is the second field under David's standing rule. Faces with photo evidence: hooch-8-22 plots 3/6/7, lairesse-7-19 plot 2, obrecht-75-81 plot 1, honthorst-30-40 plot 2.

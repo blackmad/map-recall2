@@ -19,8 +19,9 @@ for (const id of ['nassau-145-152', 'hooft-13-27', 'schuyt-18-34']) {
   });
 }
 
-test('nassau-145-152 groups: two shared types and one own design', () => {
-  const groups = authoredGroups(designsFromIntent(face('nassau-145-152'))).map(g => g.length).sort();
+test('nassau-145-152 groups (October 2026 intent fixture): two shared types and one own design', () => {
+  const oct: BlockFaceIntent = JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/nassau-145-152-oct2026-intent.json', 'utf8'));
+  const groups = authoredGroups(designsFromIntent(oct)).map(g => g.length).sort();
   assert.deepEqual(groups, [1, 2, 3]);
 });
 

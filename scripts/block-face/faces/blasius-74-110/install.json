@@ -1,0 +1,2213 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "blasius-74-110",
+ "chunks": [
+  {
+   "seq": 215,
+   "entry": {
+    "id": "chunk-face-blasius-74-110",
+    "category": "street-survey",
+    "name": "face-blasius-74-110",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-blasius-74-110.glb?asset=bfd2cd74f02fb171",
+    "sha256": "bfd2cd74f02fb17142eee20c4f4cd871cde808a13fd3b7a283fc09ffa3a6d6ff",
+    "bytes": 757404,
+    "triangles": 32876,
+    "primitives": 54,
+    "instance": {
+     "anchor": [
+      4.91174017494963,
+      52.35717117866124
+     ],
+     "northOffsetDegrees": 157.7179,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -41.193,
+      0,
+      -25.088
+     ],
+     "max": [
+      61.493,
+      17.612,
+      0.837
+     ]
+    },
+    "height": 17.612,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012159767",
+     "NL.IMBAG.Pand.0363100012155712",
+     "NL.IMBAG.Pand.0363100012165397",
+     "NL.IMBAG.Pand.0363100012155620",
+     "NL.IMBAG.Pand.0363100012163439",
+     "NL.IMBAG.Pand.0363100012158619",
+     "NL.IMBAG.Pand.0363100012159877",
+     "NL.IMBAG.Pand.0363100012251301",
+     "NL.IMBAG.Pand.0363100012166289",
+     "NL.IMBAG.Pand.0363100012101460",
+     "NL.IMBAG.Pand.0363100012235931",
+     "NL.IMBAG.Pand.0363100012165732",
+     "NL.IMBAG.Pand.0363100012106512",
+     "NL.IMBAG.Pand.0363100012113169",
+     "NL.IMBAG.Pand.0363100012065804",
+     "NL.IMBAG.Pand.0363100012095110",
+     "NL.IMBAG.Pand.0363100012143521"
+    ],
+    "replaces": [
+     "ordinary-0363100012159767",
+     "ordinary-0363100012155712",
+     "ordinary-0363100012165397",
+     "ordinary-0363100012155620",
+     "ordinary-0363100012163439",
+     "ordinary-0363100012158619",
+     "ordinary-0363100012159877",
+     "ordinary-0363100012251301",
+     "ordinary-0363100012166289",
+     "ordinary-0363100012101460",
+     "ordinary-0363100012235931",
+     "ordinary-0363100012165732",
+     "ordinary-0363100012106512",
+     "ordinary-0363100012113169",
+     "ordinary-0363100012065804",
+     "ordinary-0363100012095110",
+     "ordinary-0363100012143521"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9123012,
+         52.3573093
+        ],
+        [
+         4.912264,
+         52.3573001
+        ],
+        [
+         4.9122648,
+         52.357299
+        ],
+        [
+         4.9122514,
+         52.3572958
+        ],
+        [
+         4.9122507,
+         52.3572968
+        ],
+        [
+         4.9122463,
+         52.3572958
+        ],
+        [
+         4.9123278,
+         52.3571728
+        ],
+        [
+         4.912355,
+         52.3571796
+        ],
+        [
+         4.9123396,
+         52.3572029
+        ],
+        [
+         4.9123671,
+         52.3572098
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9122463,
+         52.3572958
+        ],
+        [
+         4.9122419,
+         52.3572947
+        ],
+        [
+         4.9122427,
+         52.3572936
+        ],
+        [
+         4.912229,
+         52.3572903
+        ],
+        [
+         4.9122282,
+         52.3572914
+        ],
+        [
+         4.9121875,
+         52.3572816
+        ],
+        [
+         4.9122538,
+         52.3571816
+        ],
+        [
+         4.9122851,
+         52.3571894
+        ],
+        [
+         4.9123006,
+         52.3571661
+        ],
+        [
+         4.9123278,
+         52.3571728
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9121875,
+         52.3572816
+        ],
+        [
+         4.9121492,
+         52.3572724
+        ],
+        [
+         4.9121499,
+         52.3572713
+        ],
+        [
+         4.9121363,
+         52.357268
+        ],
+        [
+         4.9121356,
+         52.357269
+        ],
+        [
+         4.9121313,
+         52.3572679
+        ],
+        [
+         4.9122132,
+         52.3571444
+        ],
+        [
+         4.9122404,
+         52.3571511
+        ],
+        [
+         4.9122249,
+         52.3571744
+        ],
+        [
+         4.9122538,
+         52.3571816
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9121313,
+         52.3572679
+        ],
+        [
+         4.9121269,
+         52.3572668
+        ],
+        [
+         4.9121275,
+         52.3572659
+        ],
+        [
+         4.912114,
+         52.3572626
+        ],
+        [
+         4.9121134,
+         52.3572636
+        ],
+        [
+         4.9120729,
+         52.3572538
+        ],
+        [
+         4.9121395,
+         52.3571532
+        ],
+        [
+         4.9121705,
+         52.3571609
+        ],
+        [
+         4.912186,
+         52.3571376
+        ],
+        [
+         4.9122132,
+         52.3571444
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9120729,
+         52.3572538
+        ],
+        [
+         4.9120678,
+         52.3572526
+        ],
+        [
+         4.9120702,
+         52.3572491
+        ],
+        [
+         4.912041,
+         52.3572419
+        ],
+        [
+         4.9120386,
+         52.3572454
+        ],
+        [
+         4.9120345,
+         52.3572444
+        ],
+        [
+         4.9120351,
+         52.3572435
+        ],
+        [
+         4.9120214,
+         52.3572401
+        ],
+        [
+         4.9120209,
+         52.357241
+        ],
+        [
+         4.9120165,
+         52.3572399
+        ],
+        [
+         4.9120987,
+         52.3571159
+        ],
+        [
+         4.9121259,
+         52.3571227
+        ],
+        [
+         4.9121105,
+         52.357146
+        ],
+        [
+         4.9121395,
+         52.3571532
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9120165,
+         52.3572399
+        ],
+        [
+         4.9120122,
+         52.3572389
+        ],
+        [
+         4.9120128,
+         52.357238
+        ],
+        [
+         4.912,
+         52.3572348
+        ],
+        [
+         4.9119994,
+         52.3572357
+        ],
+        [
+         4.9119583,
+         52.3572258
+        ],
+        [
+         4.9120252,
+         52.3571248
+        ],
+        [
+         4.912056,
+         52.3571325
+        ],
+        [
+         4.9120715,
+         52.3571092
+        ],
+        [
+         4.9120987,
+         52.3571159
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9119583,
+         52.3572258
+        ],
+        [
+         4.9119542,
+         52.3572248
+        ],
+        [
+         4.9119552,
+         52.3572234
+        ],
+        [
+         4.9119433,
+         52.3572205
+        ],
+        [
+         4.9119424,
+         52.3572219
+        ],
+        [
+         4.9119351,
+         52.3572201
+        ],
+        [
+         4.911936,
+         52.3572188
+        ],
+        [
+         4.9119083,
+         52.3572119
+        ],
+        [
+         4.9119074,
+         52.3572133
+        ],
+        [
+         4.9119004,
+         52.3572116
+        ],
+        [
+         4.9119014,
+         52.3572101
+        ],
+        [
+         4.9118891,
+         52.3572071
+        ],
+        [
+         4.9119833,
+         52.3570396
+        ],
+        [
+         4.9120116,
+         52.3569858
+        ],
+        [
+         4.9121025,
+         52.3570083
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9118891,
+         52.3572071
+        ],
+        [
+         4.9118881,
+         52.3572086
+        ],
+        [
+         4.9118765,
+         52.3572058
+        ],
+        [
+         4.9118789,
+         52.3572023
+        ],
+        [
+         4.9118481,
+         52.3571947
+        ],
+        [
+         4.9118456,
+         52.3571983
+        ],
+        [
+         4.9118245,
+         52.357193
+        ],
+        [
+         4.9119233,
+         52.3570251
+        ],
+        [
+         4.9119833,
+         52.3570396
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9118245,
+         52.357193
+        ],
+        [
+         4.9118034,
+         52.3571878
+        ],
+        [
+         4.9118054,
+         52.3571847
+        ],
+        [
+         4.9117746,
+         52.3571774
+        ],
+        [
+         4.9117728,
+         52.3571805
+        ],
+        [
+         4.9117661,
+         52.3571789
+        ],
+        [
+         4.9118633,
+         52.3570105
+        ],
+        [
+         4.9119233,
+         52.3570251
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9117661,
+         52.3571789
+        ],
+        [
+         4.9117434,
+         52.3571735
+        ],
+        [
+         4.9117449,
+         52.3571712
+        ],
+        [
+         4.9116928,
+         52.3571586
+        ],
+        [
+         4.9116914,
+         52.3571608
+        ],
+        [
+         4.9116851,
+         52.3571593
+        ],
+        [
+         4.9117565,
+         52.357048
+        ],
+        [
+         4.9118186,
+         52.3569417
+        ],
+        [
+         4.9118935,
+         52.3569581
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9116851,
+         52.3571593
+        ],
+        [
+         4.9116817,
+         52.3571584
+        ],
+        [
+         4.9116829,
+         52.3571567
+        ],
+        [
+         4.9116715,
+         52.3571539
+        ],
+        [
+         4.9116704,
+         52.3571556
+        ],
+        [
+         4.9116656,
+         52.3571544
+        ],
+        [
+         4.9116667,
+         52.3571527
+        ],
+        [
+         4.9116476,
+         52.357148
+        ],
+        [
+         4.9116466,
+         52.3571496
+        ],
+        [
+         4.9116377,
+         52.3571474
+        ],
+        [
+         4.9116388,
+         52.3571458
+        ],
+        [
+         4.9115988,
+         52.3571358
+        ],
+        [
+         4.9115977,
+         52.3571375
+        ],
+        [
+         4.9115961,
+         52.3571371
+        ],
+        [
+         4.9115934,
+         52.3571364
+        ],
+        [
+         4.9115945,
+         52.3571347
+        ],
+        [
+         4.9115832,
+         52.3571319
+        ],
+        [
+         4.911582,
+         52.3571336
+        ],
+        [
+         4.9115777,
+         52.3571325
+        ],
+        [
+         4.9116453,
+         52.3570236
+        ],
+        [
+         4.9116736,
+         52.3570298
+        ],
+        [
+         4.9116884,
+         52.3570044
+        ],
+        [
+         4.9117465,
+         52.3570171
+        ],
+        [
+         4.9117316,
+         52.3570425
+        ],
+        [
+         4.9117565,
+         52.357048
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9115777,
+         52.3571325
+        ],
+        [
+         4.9115733,
+         52.3571314
+        ],
+        [
+         4.9115744,
+         52.3571297
+        ],
+        [
+         4.9115514,
+         52.357124
+        ],
+        [
+         4.9115504,
+         52.3571257
+        ],
+        [
+         4.9115458,
+         52.3571245
+        ],
+        [
+         4.9115469,
+         52.3571229
+        ],
+        [
+         4.9115102,
+         52.3571137
+        ],
+        [
+         4.9115091,
+         52.3571154
+        ],
+        [
+         4.911504,
+         52.3571141
+        ],
+        [
+         4.911567,
+         52.3570147
+        ],
+        [
+         4.9116401,
+         52.357032
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.911504,
+         52.3571142
+        ],
+        [
+         4.9113832,
+         52.3570836
+        ],
+        [
+         4.9115123,
+         52.3568746
+        ],
+        [
+         4.9116364,
+         52.3569019
+        ],
+        [
+         4.9116121,
+         52.3569435
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9113832,
+         52.3570836
+        ],
+        [
+         4.9113766,
+         52.3570819
+        ],
+        [
+         4.9113777,
+         52.3570803
+        ],
+        [
+         4.9113479,
+         52.3570726
+        ],
+        [
+         4.9113468,
+         52.3570743
+        ],
+        [
+         4.9113406,
+         52.3570727
+        ],
+        [
+         4.9113417,
+         52.357071
+        ],
+        [
+         4.9113176,
+         52.3570649
+        ],
+        [
+         4.9113165,
+         52.3570665
+        ],
+        [
+         4.9113136,
+         52.3570658
+        ],
+        [
+         4.9113942,
+         52.356937
+        ],
+        [
+         4.9114238,
+         52.3569444
+        ],
+        [
+         4.911398,
+         52.3569831
+        ],
+        [
+         4.911439,
+         52.3569934
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9113136,
+         52.3570658
+        ],
+        [
+         4.9113107,
+         52.3570651
+        ],
+        [
+         4.9113119,
+         52.3570634
+        ],
+        [
+         4.9112874,
+         52.3570572
+        ],
+        [
+         4.9112863,
+         52.3570588
+        ],
+        [
+         4.9112447,
+         52.3570482
+        ],
+        [
+         4.9113035,
+         52.3569594
+        ],
+        [
+         4.9113331,
+         52.3569668
+        ],
+        [
+         4.911359,
+         52.3569282
+        ],
+        [
+         4.9113942,
+         52.356937
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9112447,
+         52.3570482
+        ],
+        [
+         4.9112031,
+         52.3570375
+        ],
+        [
+         4.9112042,
+         52.3570359
+        ],
+        [
+         4.9111796,
+         52.3570296
+        ],
+        [
+         4.9111785,
+         52.3570312
+        ],
+        [
+         4.9111754,
+         52.3570304
+        ],
+        [
+         4.911234,
+         52.356942
+        ],
+        [
+         4.9113035,
+         52.3569594
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9111046,
+         52.3570125
+        ],
+        [
+         4.9110641,
+         52.3570021
+        ],
+        [
+         4.9110687,
+         52.3569943
+        ],
+        [
+         4.9109124,
+         52.3569552
+        ],
+        [
+         4.9109921,
+         52.3568373
+        ],
+        [
+         4.9109885,
+         52.3568364
+        ],
+        [
+         4.910991,
+         52.3568327
+        ],
+        [
+         4.9111382,
+         52.3568706
+        ],
+        [
+         4.911116,
+         52.3569057
+        ],
+        [
+         4.911175,
+         52.3569209
+        ],
+        [
+         4.9111776,
+         52.3569201
+        ],
+        [
+         4.9111829,
+         52.3569189
+        ],
+        [
+         4.9111885,
+         52.3569182
+        ],
+        [
+         4.9111943,
+         52.3569181
+        ],
+        [
+         4.9111971,
+         52.3569183
+        ],
+        [
+         4.9112027,
+         52.3569191
+        ],
+        [
+         4.9112054,
+         52.3569198
+        ],
+        [
+         4.9112108,
+         52.3569216
+        ],
+        [
+         4.9112133,
+         52.3569227
+        ],
+        [
+         4.9112177,
+         52.3569253
+        ],
+        [
+         4.9112196,
+         52.3569268
+        ],
+        [
+         4.9112213,
+         52.3569284
+        ],
+        [
+         4.9112239,
+         52.3569318
+        ],
+        [
+         4.9112248,
+         52.3569336
+        ],
+        [
+         4.9112315,
+         52.3569354
+        ],
+        [
+         4.9112281,
+         52.3569405
+        ],
+        [
+         4.911234,
+         52.356942
+        ],
+        [
+         4.9111754,
+         52.3570304
+        ],
+        [
+         4.9111711,
+         52.3570291
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "blasius-159767",
+      "pandId": "0363100012159767",
+      "buildingId": "NL.IMBAG.Pand.0363100012159767",
+      "address": "Blasiusstraat 110",
+      "frontage": {
+       "x0": -41.192,
+       "x1": -37.164,
+       "widthM": 4.028
+      },
+      "bounds": {
+       "min": [
+        -41.193,
+        0,
+        -14.981
+       ],
+       "max": [
+        -37.125,
+        15.46,
+        -0.039
+       ]
+      },
+      "triangles": 1754,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 32
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 0,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-155712",
+      "pandId": "0363100012155712",
+      "buildingId": "NL.IMBAG.Pand.0363100012155712",
+      "address": "Blasiusstraat 108",
+      "frontage": {
+       "x0": -37.164,
+       "x1": -32.856,
+       "widthM": 4.308
+      },
+      "bounds": {
+       "min": [
+        -37.165,
+        0,
+        -14.976
+       ],
+       "max": [
+        -32.826,
+        15.46,
+        0.029
+       ]
+      },
+      "triangles": 1722,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 388,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 228,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 776,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 156,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 32,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 17,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-165397",
+      "pandId": "0363100012165397",
+      "buildingId": "NL.IMBAG.Pand.0363100012165397",
+      "address": "Blasiusstraat 106E",
+      "frontage": {
+       "x0": -32.856,
+       "x1": -28.735,
+       "widthM": 4.121
+      },
+      "bounds": {
+       "min": [
+        -32.857,
+        0,
+        -14.958
+       ],
+       "max": [
+        -28.698,
+        15.46,
+        0.074
+       ]
+      },
+      "triangles": 1705,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 349
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 456,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 1552,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 312,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 62,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 5,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 29,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-155620",
+      "pandId": "0363100012155620",
+      "buildingId": "NL.IMBAG.Pand.0363100012155620",
+      "address": "Blasiusstraat 104E",
+      "frontage": {
+       "x0": -28.735,
+       "x1": -24.459,
+       "widthM": 4.276
+      },
+      "bounds": {
+       "min": [
+        -28.736,
+        0,
+        -14.952
+       ],
+       "max": [
+        -24.426,
+        15.46,
+        0.11
+       ]
+      },
+      "triangles": 1800,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 684,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 2328,
+        "triangleCount": 808
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 468,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 89,
+        "triangleCount": 35
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 7,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 40,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-163439",
+      "pandId": "0363100012163439",
+      "buildingId": "NL.IMBAG.Pand.0363100012163439",
+      "address": "Blasiusstraat 102E",
+      "frontage": {
+       "x0": -24.459,
+       "x1": -20.323,
+       "widthM": 4.137
+      },
+      "bounds": {
+       "min": [
+        -24.46,
+        0,
+        -14.935
+       ],
+       "max": [
+        -20.284,
+        15.46,
+        0.135
+       ]
+      },
+      "triangles": 1807,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 433
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 912,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 3136,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 632,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 124,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 10,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 58,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-158619",
+      "pandId": "0363100012158619",
+      "buildingId": "NL.IMBAG.Pand.0363100012158619",
+      "address": "Blasiusstraat 100E",
+      "frontage": {
+       "x0": -20.323,
+       "x1": -16.055,
+       "widthM": 4.268
+      },
+      "bounds": {
+       "min": [
+        -20.323,
+        0,
+        -14.93
+       ],
+       "max": [
+        -16.027,
+        15.46,
+        0.176
+       ]
+      },
+      "triangles": 1777,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 373
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 1140,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 3912,
+        "triangleCount": 808
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 788,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 164,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 11,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 75,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-159877",
+      "pandId": "0363100012159877",
+      "buildingId": "NL.IMBAG.Pand.0363100012159877",
+      "address": "Blasiusstraat 98A",
+      "frontage": {
+       "x0": -16.055,
+       "x1": -10.905,
+       "widthM": 5.15
+      },
+      "bounds": {
+       "min": [
+        -16.055,
+        0,
+        -13.865
+       ],
+       "max": [
+        -10.132,
+        16.721,
+        0.258
+       ]
+      },
+      "triangles": 2097,
+      "ranges": [
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 415
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 4720,
+        "triangleCount": 680
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 952,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 190,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 92,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-251301",
+      "pandId": "0363100012251301",
+      "buildingId": "NL.IMBAG.Pand.0363100012251301",
+      "address": "Blasiusstraat 96",
+      "frontage": {
+       "x0": -10.903,
+       "x1": -6.24,
+       "widthM": 4.663
+      },
+      "bounds": {
+       "min": [
+        -10.905,
+        0,
+        -15.827
+       ],
+       "max": [
+        -5.566,
+        15.19,
+        0.272
+       ]
+      },
+      "triangles": 2569,
+      "ranges": [
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 99
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 1236
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 5400,
+        "triangleCount": 592
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 324,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1144,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 204,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 96,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-166289",
+      "pandId": "0363100012166289",
+      "buildingId": "NL.IMBAG.Pand.0363100012166289",
+      "address": "Blasiusstraat 94A",
+      "frontage": {
+       "x0": -6.24,
+       "x1": -1.961,
+       "widthM": 4.279
+      },
+      "bounds": {
+       "min": [
+        -6.242,
+        0,
+        -15.958
+       ],
+       "max": [
+        -1.236,
+        15.17,
+        0.308
+       ]
+      },
+      "triangles": 2558,
+      "ranges": [
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 1236,
+        "triangleCount": 1236
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 5992,
+        "triangleCount": 592
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 648,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1328,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 212,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 24,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 106,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-101460",
+      "pandId": "0363100012101460",
+      "buildingId": "NL.IMBAG.Pand.0363100012101460",
+      "address": "Blasiusstraat 92A",
+      "frontage": {
+       "x0": -1.96,
+       "x1": 3.974,
+       "widthM": 5.934
+      },
+      "bounds": {
+       "min": [
+        -1.963,
+        0,
+        -13.123
+       ],
+       "max": [
+        4.158,
+        13.04,
+        0.386
+       ]
+      },
+      "triangles": 975,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 71
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 6584,
+        "triangleCount": 424
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 972,
+        "triangleCount": 272
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1512,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-235931",
+      "pandId": "0363100012235931",
+      "buildingId": "NL.IMBAG.Pand.0363100012235931",
+      "address": "Blasiusstraat 88",
+      "frontage": {
+       "x0": 3.974,
+       "x1": 11.877,
+       "widthM": 7.903
+      },
+      "bounds": {
+       "min": [
+        3.974,
+        0,
+        -16.051
+       ],
+       "max": [
+        12.195,
+        17.612,
+        0.542
+       ]
+      },
+      "triangles": 2702,
+      "ranges": [
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 274
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 800
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 7008,
+        "triangleCount": 736
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 536
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1636,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 221,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 27,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 110,
+        "triangleCount": 33
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-165732",
+      "pandId": "0363100012165732",
+      "buildingId": "NL.IMBAG.Pand.0363100012165732",
+      "address": "Blasiusstraat 86",
+      "frontage": {
+       "x0": 11.877,
+       "x1": 17.293,
+       "widthM": 5.416
+      },
+      "bounds": {
+       "min": [
+        11.877,
+        0,
+        -11.786
+       ],
+       "max": [
+        17.506,
+        17.14,
+        0.837
+       ]
+      },
+      "triangles": 2969,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 2472,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 7744,
+        "triangleCount": 908
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 320
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1856,
+        "triangleCount": 288
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 269,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 143,
+        "triangleCount": 3
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-106512",
+      "pandId": "0363100012106512",
+      "buildingId": "NL.IMBAG.Pand.0363100012106512",
+      "address": "Blasiusstraat 82",
+      "frontage": {
+       "x0": 17.296,
+       "x1": 26.198,
+       "widthM": 8.902
+      },
+      "bounds": {
+       "min": [
+        17.29,
+        0,
+        -25.088
+       ],
+       "max": [
+        26.854,
+        16.24,
+        0.54
+       ]
+      },
+      "triangles": 1427,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 60,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 8652,
+        "triangleCount": 504
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 1244,
+        "triangleCount": 520
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2144,
+        "triangleCount": 176
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 6,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 6,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-113169",
+      "pandId": "0363100012113169",
+      "buildingId": "NL.IMBAG.Pand.0363100012113169",
+      "address": "Blasiusstraat 80",
+      "frontage": {
+       "x0": 26.197,
+       "x1": 31.338,
+       "widthM": 5.141
+      },
+      "bounds": {
+       "min": [
+        26.197,
+        0,
+        -15.202
+       ],
+       "max": [
+        31.677,
+        16.47,
+        0.46
+       ]
+      },
+      "triangles": 1642,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 318
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 9156,
+        "triangleCount": 488
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 1764,
+        "triangleCount": 272
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2320,
+        "triangleCount": 128
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 283,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 34,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 146,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-065804",
+      "pandId": "0363100012065804",
+      "buildingId": "NL.IMBAG.Pand.0363100012065804",
+      "address": "Blasiusstraat 78",
+      "frontage": {
+       "x0": 31.338,
+       "x1": 36.424,
+       "widthM": 5.086
+      },
+      "bounds": {
+       "min": [
+        31.338,
+        0,
+        -15.244
+       ],
+       "max": [
+        36.452,
+        16.46,
+        0.419
+       ]
+      },
+      "triangles": 1363,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 76,
+        "triangleCount": 267
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 84,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 240,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 9644,
+        "triangleCount": 620
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2448,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 299,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 163,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-095110",
+      "pandId": "0363100012095110",
+      "buildingId": "NL.IMBAG.Pand.0363100012095110",
+      "address": "Blasiusstraat 76",
+      "frontage": {
+       "x0": 36.424,
+       "x1": 41.543,
+       "widthM": 5.119
+      },
+      "bounds": {
+       "min": [
+        36.424,
+        0,
+        -10.598
+       ],
+       "max": [
+        41.571,
+        16.46,
+        0.382
+       ]
+      },
+      "triangles": 1399,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 265
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 120,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 456,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 10264,
+        "triangleCount": 652
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 96,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2564,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 318,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 37,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 176,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "blasius-143521",
+      "pandId": "0363100012143521",
+      "buildingId": "NL.IMBAG.Pand.0363100012143521",
+      "address": "Blasiusstraat 74A",
+      "frontage": {
+       "x0": 41.543,
+       "x1": 61.291,
+       "widthM": 19.749
+      },
+      "bounds": {
+       "min": [
+        41.543,
+        0,
+        -15.589
+       ],
+       "max": [
+        61.493,
+        14.64,
+        0.528
+       ]
+      },
+      "triangles": 2610,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 211
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 168,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 10916,
+        "triangleCount": 1712
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2688,
+        "triangleCount": 370
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 15,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 16,
+        "triangleCount": 31
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "bfd2cd74f02fb171",
+     "buildVersion": 4,
+     "bytes": 45176,
+     "triangles": 1471
+    }
+   }
+  }
+ ]
+}

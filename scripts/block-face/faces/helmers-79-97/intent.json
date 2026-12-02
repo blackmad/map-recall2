@@ -1,0 +1,806 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "helmers-79-97",
+ "street": "Tweede Helmersstraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/helmers-79-97/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T18:55:16.285Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 2 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE); face-restage lane 2026-12-02, targeted edits, no model call: d2 round-arched doorways (doorArch 1.2/3.0, portiek reveal), arched ground windows with cream block voussoirs on storeys 0-2, taller upper windows (photo 0.7 of the storey), cream painted stone"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "helmers-79-97-d2",
+   "description": "Five-storey 1889 red-brick row with stained-glass arched first-storey windows, segmental second storey, flat upper storeys, centre console balconies and round-arched doorways; continuous cornice",
+   "body": {
+    "storeys": 4,
+    "storeyHeights": [
+     4.3,
+     3.9,
+     3.7,
+     3.5
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "segmental",
+     "storeys": [
+      0,
+      1,
+      2
+     ],
+     "archRing": {
+      "colour": "stone",
+      "style": "solid",
+      "keystone": false
+     }
+    },
+    "windowSurround": "stone-lintel",
+    "bands": "painted",
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "partyClip": true,
+    "bandLines": [
+     "sill",
+     "transom"
+    ],
+    "bandHeights": {
+     "sill": 0.2,
+     "transom": 0.15
+    },
+    "bandTransomAt": 0.75,
+    "windowHeights": [
+     0.6,
+     0.7,
+     0.7,
+     0.66
+    ],
+    "headLines": [
+     0.86,
+     0.9,
+     0.88,
+     0.85
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "simple"
+    },
+    "centreGable": {
+     "gable": "neck",
+     "cornice": "simple",
+     "crownAt": {
+      "from": 0.36,
+      "to": 0.64
+     },
+     "crownRise": 1,
+     "crownCap": "flat",
+     "crownNeckWidth": 0.8,
+     "atticWindows": 1,
+     "renderedGable": {
+      "bargeboard": 0.15,
+      "colour": "#e8dfc4"
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 0,
+     "doorArch": {
+      "span": 1.2,
+      "apex": 3
+     },
+     "doorReveal": {
+      "form": "portiek",
+      "deep": 0.6,
+      "jamb": "stone"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#efe8d4",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#84523c",
+     "wallTint": "measured",
+     "whitePoint": "#c7c4b0",
+     "stoneMaterial": "painted"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "source": "front",
+    "form": "flat"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 + door | first: 3 arched stained-glass | second: 3 segmental | third: 3 | fourth: 3",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "plain house ground: two house windows and a round-arched doorway, door side alternating",
+    "signage": "none",
+    "roofline": "continuous cornice",
+    "citation": "strip.jpg 2024-11-29 plot 3 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "helmers-79-97",
+     "pands": [
+      "158584",
+      "153134",
+      "152281",
+      "159566",
+      "166425",
+      "162865"
+     ],
+     "citation": "strip.jpg 2024-11-29, plots 2, 3, 4, 5, 6, 7"
+    }
+   ],
+   "notes": [
+    "lean sky roof (skyRoof.ts): the strip 0.6-2.2 m over the eaves shows no roof on every plot (158584 sky 1 leaf 0 roof 0; 153134 sky 1 leaf 0 roof 0; 152281 sky 0.94 leaf 0.06 roof 0; 159566 sky 1 leaf 0 roof 0; 166425 sky 1 leaf 0 roof 0; 162865 sky 1 leaf 0 roof 0); the sky band alone (asked for on this face); roof.form flat on a plain cornice front"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "helmers-79-97-d3",
+   "description": "Four-storey 1889 brick fronts with flat heads, white keystone blocks, centre console balconies on three storeys, a bracketed white cornice broken by a centre neck gable",
+   "body": {
+    "storeys": 4,
+    "storeyHeights": [
+     3.8,
+     3.5,
+     3.3,
+     3.3
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "flat"
+    },
+    "windowSurround": "keystone",
+    "balconies": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "partyClip": true,
+    "windowHeights": [
+     0.6,
+     0.56,
+     0.6,
+     0.6
+    ],
+    "headLines": [
+     0.82,
+     0.8,
+     0.8,
+     0.77
+    ],
+    "bands": "both"
+   },
+   "crowns": {
+    "main": {
+     "gable": "neck",
+     "hoist": false,
+     "crownAt": {
+      "from": 0.33,
+      "to": 0.67
+     },
+     "crownRise": 0.8,
+     "crownCap": "flat",
+     "crownNeckWidth": 0.8,
+     "atticWindows": 1,
+     "cornice": "bracketed"
+    },
+    "dormer": {
+     "gable": "cornice",
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 1.6,
+      "setback": 0.3
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 2
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#bb7750",
+     "wallTint": "measured",
+     "whitePoint": "#c2c2b1"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 0.3,
+    "source": "front",
+    "evidence": "crowns from the strip: main: crownRise 0.75 -> measured 0.25 (top 0.82 m over the cornice line)",
+    "pitchDeg": 30
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 + door | first: 3 | second: 3 | third: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "plain house ground: two house windows, arched door right",
+    "signage": "none",
+    "roofline": "white bracketed cornice broken by a brick neck gable over the centre axis",
+    "citation": "strip.jpg 2024-11-29 plot 9 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   },
+   "evidence": [
+    {
+     "face": "helmers-79-97",
+     "pands": [
+      "156928",
+      "158996",
+      "165956"
+     ],
+     "citation": "strip.jpg 2024-11-29, plots 8, 9, 10"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 1.1 m vs drawn 1.02 m (median over 2 plot(s): 158996, 165956), within 12 % or no consensus; kept; storey 2: strip window 0.75 of the storey (head 0.8) vs drawn 0.56 (1 plot(s): 165956); storey 3: strip window 0.75 of the storey (head 0.77) vs drawn 0.53 (1 plot(s): 165956)"
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012166780",
+   "slug": "helmers-166780",
+   "address": "Tweede Helmersstraat 79",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Tweede Helmersstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.3,
+       3.1,
+       3.1
+      ],
+      "bays": 3,
+      "doorBay": 2,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "springers",
+        "keystone": true
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "painted",
+      "bandLines": [
+       "sill",
+       "transom"
+      ],
+      "bandTransomAt": 0.75,
+      "bandHeights": {
+       "sill": 0.15,
+       "transom": 0.12
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ]
+      },
+      "gable": "neck",
+      "crownAt": {
+       "from": 0.33,
+       "to": 0.67
+      },
+      "crownRise": 0.7,
+      "crownCap": "flat",
+      "crownNeckWidth": 0.6,
+      "atticWindows": 1,
+      "atticShape": "arched",
+      "cornice": "simple",
+      "partyClip": true
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "rise": 0.3,
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#84523b",
+     "wallTint": "measured",
+     "whitePoint": "#c8beaa"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 + door | first: 3 | second: 3 | third: 3 round-headed | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "plain house ground: two house windows with latticed fanlights, double door right",
+    "signage": "none",
+    "roofline": "small brick gable over the centre axis with a round-arched light",
+    "citation": "strip.jpg 2024-11-29 plot 1 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012158584",
+   "slug": "helmers-158584",
+   "address": "Tweede Helmersstraat 81",
+   "type": {
+    "type": "helmers-79-97-d2",
+    "doorBay": 2
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012153134",
+   "slug": "helmers-153134",
+   "address": "Tweede Helmersstraat 83",
+   "type": {
+    "type": "helmers-79-97-d2",
+    "overrides": {
+     "balconies": {
+      "storeys": [
+       1,
+       2
+      ],
+      "bays": [
+       1
+      ]
+     }
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012152281",
+   "slug": "helmers-152281",
+   "address": "Tweede Helmersstraat 85",
+   "type": {
+    "type": "helmers-79-97-d2",
+    "crown": "centreGable",
+    "doorBay": 2,
+    "overrides": {
+     "balconies": {
+      "storeys": [
+       1,
+       2
+      ],
+      "bays": [
+       1
+      ]
+     }
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012159566",
+   "slug": "helmers-159566",
+   "address": "Tweede Helmersstraat 87",
+   "type": {
+    "type": "helmers-79-97-d2"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 5 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012166425",
+   "slug": "helmers-166425",
+   "address": "Tweede Helmersstraat 89",
+   "type": {
+    "type": "helmers-79-97-d2",
+    "doorBay": 2
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 6 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012162865",
+   "slug": "helmers-162865",
+   "address": "Tweede Helmersstraat 91",
+   "type": {
+    "type": "helmers-79-97-d2"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 7 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012156928",
+   "slug": "helmers-156928",
+   "address": "Tweede Helmersstraat 93",
+   "type": {
+    "type": "helmers-79-97-d3"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 8 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012158996",
+   "slug": "helmers-158996",
+   "address": "Tweede Helmersstraat 95",
+   "type": {
+    "type": "helmers-79-97-d3"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 9 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012165956",
+   "slug": "helmers-165956",
+   "address": "Tweede Helmersstraat 97",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Tweede Helmersstraat",
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.5,
+       3.3,
+       3.3
+      ],
+      "bays": 3,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "flat"
+      },
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "windowHeights": [
+       0.6,
+       0.56,
+       0.75,
+       0.72
+      ],
+      "headLines": [
+       0.82,
+       0.8,
+       0.8,
+       0.77
+      ],
+      "bands": "painted",
+      "gable": "cornice",
+      "cornice": "heavy",
+      "dormers": 1,
+      "dormerStyle": "flat",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.6,
+       "setback": 0.3
+      },
+      "basement": "none",
+      "doorBay": 2,
+      "hoist": false,
+      "bandLines": [
+       "sill",
+       "transom"
+      ],
+      "bandHeights": {
+       "sill": 0.15,
+       "transom": 0.12
+      },
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1.1
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.3,
+     "source": "front",
+     "evidence": "crowns from the strip: main: crownRise 0.75 -> measured 0.25 (top 0.82 m over the cornice line)",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#333c39",
+     "wallTint": "measured",
+     "whitePoint": "#c2c2b1"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): width: strip window 1 m vs drawn 0.92 m (median over 1 plot(s): 165956), within 12 % or no consensus; kept; storey 2: strip window 0.75 of the storey (head 0.8) vs drawn 0.59 (1 plot(s): 165956); storey 3: strip window 0.75 of the storey (head 0.77) vs drawn 0.59 (1 plot(s): 165956)"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 + door | first: 3 | second: 3 | third: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "plain house ground: two house windows, arched door right",
+    "signage": "none",
+    "roofline": "white bracketed cornice broken by a brick neck gable over the centre axis",
+    "citation": "strip.jpg 2024-11-29 plot 10 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "windowHead.storeys kinds",
+   "what": "plot 1: top storey has round-arched heads while the lower storeys have segmental relieving arches with white keystone blocks (plots 1)"
+  },
+  {
+   "component": "windowHead tympanum",
+   "what": "plots 2-7: first-storey arches filled with coloured stained-glass fanlights (plots 2, 3, 4, 5, 6, 7)"
+  },
+  {
+   "component": "per-plot wall finish",
+   "what": "plot 10 is painted black/dark with white trims while plots 8-9 are bare red brick (plots 8, 9, 10)"
+  },
+  {
+   "component": "cornice consoles",
+   "what": "plots 8-9: white consoles at the party walls under the cornice (plots 8, 9, 10)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": [
+     "0363100012158584",
+     "0363100012153134",
+     "0363100012159566",
+     "0363100012166425"
+    ],
+    "evidence": "lean pipeline: one design, one cornice line on strip.jpg 2024-11-29"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012166780",
+    "stripRow": 393,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.1 m (median of 1 plots of this run; 3DBAG 15.78 m)"
+   },
+   {
+    "pand": "0363100012152281",
+    "stripRow": 301,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15.4 m (median of the face; skyline 15.55 m and 3DBAG 15.72 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012162865",
+    "stripRow": 301,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15.4 m (median of 6 plots of this run; 3DBAG 15.77 m)"
+   },
+   {
+    "pand": "0363100012156928",
+    "stripRow": 301,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15.4 m (median of the face; skyline 13.82 m and 3DBAG 13.76 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012158996",
+    "stripRow": 301,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15.4 m (median of the face; skyline 13.8 m and 3DBAG 16.14 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012165956",
+    "stripRow": 361,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.9 m (median of 3 plots of this run; 3DBAG 15.66 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012158584",
+     "0363100012153134",
+     "0363100012152281",
+     "0363100012159566",
+     "0363100012166425",
+     "0363100012162865"
+    ],
+    "evidence": "lean pipeline: design d2, one row; its roof behind the cornice is one line on strip.jpg 2024-11-29"
+   },
+   {
+    "pands": [
+     "0363100012156928",
+     "0363100012158996",
+     "0363100012165956"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2024-11-29"
+   }
+  ]
+ }
+}

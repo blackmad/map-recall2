@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "Three streets get their real house rows",
+      "text": "Tweede Helmersstraat 79–97, Blasiusstraat 74–110 and Ruysdaelkade 3–13 are now drawn as whole rows read from street photos, not as stock houses one by one. Each row has one cornice line, its white stone bands, arched doors and iron balconies where the photos show them.",
+      "where": "Tweede Helmersstraat 79-97; Blasiusstraat 74-110; Ruysdaelkade 3-13",
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-first-faces.jpg",
+          "alt": "Tweede Helmersstraat 87, before and after",
+          "caption": "Before | after: mismatched stock houses become one row with white bands and balconies.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "De Kleine Komedie, the Pianola Museum and Christ Church get their real brick",
       "text": "Four more landmarks drop the stock orange brick. De Kleine Komedie on the Amstel, the Pianola Museum on the Westerstraat, Christ Church on the Groenburgwal and the Condomerie now have the brown and red-brown brick measured from street photos, against white frames in the same frame.",
       "where": "Amstel 56; Westerstraat 106; Groenburgwal; Warmoesstraat 141",

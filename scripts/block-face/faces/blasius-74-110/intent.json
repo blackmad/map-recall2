@@ -1,0 +1,1386 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "blasius-74-110",
+ "street": "Blasiusstraat",
+ "sources": [
+  {
+   "id": "strip-2025-06-20",
+   "kind": "street-panorama",
+   "capturedAt": "2025-06-20",
+   "image": "staging/block-face/blasius-74-110/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T18:57:52.633Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 2 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE); face-restage lane 2026-12-02, targeted edit, no model call: plot 3 (165397) back on the row's 13 m eaves line (its 10.28 m strip read was the lens flare); plot 7 (159877) band courses #7faacd -> #a27a62 (the strip shows faint tan brick courses; the blue was sky glare in the glass read as band)"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "blasius-74-110-d1",
+   "description": "Late-19th c. brick row houses: 4 storeys, square windows under brick relieving arches, white timber cornice on a brick dentil frieze, tall white flat dormer, plain residential door ground.",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 4,
+    "storeyHeights": [
+     3.6,
+     3.1,
+     3.1,
+     3.2
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "tympanum": "dark",
+     "archRing": {
+      "style": "solid",
+      "colour": "wall"
+     }
+    },
+    "windowSurround": "sill",
+    "bands": "none",
+    "partyClip": true,
+    "windowShare": 0.63,
+    "windowHeights": [
+     0.62,
+     0.58,
+     0.56,
+     0.6
+    ],
+    "headLines": [
+     0.82,
+     0.8,
+     0.78,
+     0.9
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "simple",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "timber",
+     "dormerSize": {
+      "sill": 0.4,
+      "rise": 2,
+      "setback": 0.5
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 0
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffe8e1",
+     "band": "#a56957",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#6a493e",
+     "wallTint": "measured",
+     "whitePoint": "#98a69d"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "pitchDeg": 30,
+    "rise": 0.3,
+    "evidence": "sky beside the dormers just over the cornice",
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 equal axes (2 on plots 1 and 5)",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | dormer: 1 two-light",
+    "symmetry": "pairs mirrored on the party wall (doors alternate left/right)",
+    "groundFloor": "plain house ground: door with toplight and two windows",
+    "signage": "none",
+    "roofline": "white moulded cornice over brick dentil frieze, tall white flat-lidded dormer",
+    "citation": "strip.jpg 2025-06-20 plot 2 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "blasius-74-110",
+     "pands": [
+      "159767",
+      "155712",
+      "165397",
+      "155620",
+      "163439",
+      "158619"
+     ],
+     "citation": "strip.jpg 2025-06-20, plots 1, 2, 3, 4, 5, 6"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): windowShare 0.63 (each plot's windows of 0.9 m over its front): strip window 0.9 m vs drawn 0.72 m (median over 2 plot(s): 155620, 158619); storey 1: strip window 0.64 of the storey (head 0.72) vs drawn 0.58 (1 plot(s): 158619); kept; storey 2: strip window 0.6 of the storey (head 0.69) vs drawn 0.54 (2 plot(s): 155620, 158619); kept; storey 3: strip window 0.94 of the storey (head 0.97) vs drawn 0.53 (1 plot(s): 155620)"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "blasius-74-110-d3",
+   "description": "Brick pair with white stone voussoir blocks over relieving arches, white sill bands, white cornice on brick frieze and a brick-and-stone chimney dormer; wide blue carriage doors at ground.",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 4,
+    "storeyHeights": [
+     3.5,
+     3.3,
+     3.3,
+     3.2
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "storeys": [
+      1,
+      2
+     ],
+     "tympanum": "dark",
+     "archRing": {
+      "style": "blocks",
+      "colour": "stone",
+      "keystone": true
+     }
+    },
+    "windowSurround": "jack-blocks",
+    "bands": "both",
+    "partyClip": true
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "simple",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "brick",
+     "dormerSize": {
+      "sill": 0.4,
+      "rise": 2.2,
+      "setback": 0.3
+     }
+    },
+    "main-no-dormers": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "simple"
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 1,
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "glazed-door",
+       "glazed-door",
+       "door"
+      ],
+      "evidence": "wide blue glazed double doors and a blue house door with toplight"
+     }
+    },
+    "mirror": {
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "door",
+       "glazed-door",
+       "glazed-door"
+      ],
+      "evidence": "house door left of wide blue glazed double doors"
+     },
+     "doorBay": 0
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#1f2a3a",
+     "stone": "#d8d6cc",
+     "wallMaterial": "brick",
+     "brick": "#68493b",
+     "wallTint": "measured"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 0.3,
+    "source": "front",
+    "pitchDeg": 30
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: double door + door | first: 3 | second: 3 | third: 3 | dormer: 1",
+    "symmetry": "pair mirrored at the ground",
+    "groundFloor": "blue carriage double doors and house door",
+    "signage": "none",
+    "roofline": "white cornice over brick frieze; brick dormer banded in white stone",
+    "citation": "strip.jpg 2025-06-20 plot 8 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "blasius-74-110",
+     "pands": [
+      "251301",
+      "166289"
+     ],
+     "citation": "strip.jpg 2025-06-20, plots 8, 9"
+    }
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "blasius-74-110-d8",
+   "description": "1911 brick houses: wide two-light and narrow window per storey, cream stone courses, brick arches with keystones, white bracketed cornice and flat white dormer.",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 2,
+    "bayWidths": [
+     0.6,
+     0.4
+    ],
+    "storeys": 4,
+    "storeyHeights": [
+     3.5,
+     3.3,
+     3.2,
+     3.2
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "storeys": [
+      1,
+      2
+     ],
+     "tympanum": "dark",
+     "archRing": {
+      "style": "solid",
+      "colour": "wall",
+      "keystone": true
+     }
+    },
+    "windowSurround": "keystone",
+    "bands": "both",
+    "partyClip": true,
+    "bayFill": [
+     0.72,
+     0.45
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "bracketed",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "timber",
+     "dormerSize": {
+      "sill": 0.4,
+      "rise": 1.6,
+      "setback": 0.5
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 1,
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "glazed-door",
+       "door"
+      ],
+      "evidence": "white glazed double doors and a house door with toplight under a brick arch"
+     }
+    },
+    "read-house": {
+     "doorBay": 1,
+     "basement": "none"
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#a5a59e",
+     "band": "#b8ae98",
+     "wallMaterial": "brick",
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "pitchDeg": 30,
+    "rise": 0.3,
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "wide left axis, narrow right axis",
+    "windowsPerStorey": "ground: double door + door | first: 2 | second: 2 | third: 2 | dormer: 1",
+    "symmetry": "asymmetric, repeated",
+    "groundFloor": "white glazed double doors and house door",
+    "signage": "none",
+    "roofline": "white cornice on brackets over brick frieze, flat white dormer",
+    "citation": "strip.jpg 2025-06-20 plot 16 (lean pipeline)",
+    "photoRows": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "blasius-74-110",
+     "pands": [
+      "113169",
+      "065804",
+      "095110"
+     ],
+     "citation": "strip.jpg 2025-06-20, plots 14, 15, 16"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): bayFill 0.74/0.74 (was 0.58/0.58): strip window 2.2 m vs drawn 1.72 m (median over 2 plot(s): 113169, 065804), x1.28; storey 1: strip window 0.58 of the storey (head 0.75) vs drawn 0.56 (2 plot(s): 113169, 065804); kept; storey 2: strip window 0.63 of the storey (head 0.71) vs drawn 0.55 (2 plot(s): 113169, 065804); kept"
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012159767",
+   "slug": "blasius-159767",
+   "address": "Blasiusstraat 110",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#66433c",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 1 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012155712",
+   "slug": "blasius-155712",
+   "address": "Blasiusstraat 108",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "paletteOverrides": {
+     "brick": "#66433c",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012165397",
+   "slug": "blasius-165397",
+   "address": "Blasiusstraat 106E",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#603d37",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012155620",
+   "slug": "blasius-155620",
+   "address": "Blasiusstraat 104E",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "paletteOverrides": {
+     "brick": "#69453f",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012163439",
+   "slug": "blasius-163439",
+   "address": "Blasiusstraat 102E",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#5f3d36",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 5 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012158619",
+   "slug": "blasius-158619",
+   "address": "Blasiusstraat 100E",
+   "type": {
+    "type": "blasius-74-110-d1",
+    "paletteOverrides": {
+     "brick": "#603e37",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 6 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012159877",
+   "slug": "blasius-159877",
+   "address": "Blasiusstraat 98A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "none",
+      "crownRise": 1,
+      "atticWindows": 1,
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.1,
+       3.1,
+       3.1
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "tympanum": "dark",
+       "archRing": {
+        "style": "solid",
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "courses",
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "glazed-door",
+        "door"
+       ],
+       "evidence": "two house doors with toplights flank a wide glazed double door under a white lintel"
+      },
+      "partyClip": true
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "evidence": "crowns from the strip: main: crownRise 1.3 -> measured 0.51 (top 1.57 m over the cornice line)"
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#1f2324",
+     "stone": "#c9b89a",
+     "band": "#a27a62",
+     "wallMaterial": "brick",
+     "brick": "#975d4c",
+     "wallTint": "measured"
+    },
+    "notes": [
+     "lean course storeys: the photo wall is nearer the brick #975d4c than the band #c9b89a on 1/1 plots (#645b5b); storeys no longer laid whole in band brick, the thin courses kept (courseWall.ts)"
+    ]
+   },
+   "groundFloor": {
+    "use": "office",
+    "bag": [
+     "kantoorfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door, double door, door | first: 3 | second: 3 | third: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "office: wide glazed double door between two doors",
+    "signage": "none",
+    "roofline": "pointed full-width gable with deep white timber bargeboards and a boxed eave",
+    "citation": "strip.jpg 2025-06-20 plot 7 (lean pipeline)",
+    "photoRows": [
+     3,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012251301",
+   "slug": "blasius-251301",
+   "address": "Blasiusstraat 96",
+   "type": {
+    "type": "blasius-74-110-d3",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#6f4f41",
+     "wallTint": "measured"
+    },
+    "crown": "main-no-dormers"
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": [
+     "industriefunctie",
+     "kantoorfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 8 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012166289",
+   "slug": "blasius-166289",
+   "address": "Blasiusstraat 94A",
+   "type": {
+    "type": "blasius-74-110-d3",
+    "ground": "mirror",
+    "paletteOverrides": {
+     "brick": "#694a3c",
+     "wallTint": "measured"
+    },
+    "crown": "main-no-dormers"
+   },
+   "groundFloor": {
+    "use": "office",
+    "bag": [
+     "kantoorfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 9 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012101460",
+   "slug": "blasius-101460",
+   "address": "Blasiusstraat 92A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 2,
+      "bayWidths": [
+       0.35,
+       0.65
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.4,
+       3.1,
+       3.1,
+       3.1
+      ],
+      "windowHead": {
+       "kind": "flat"
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "glazed-door"
+       ],
+       "evidence": "green house door with toplight and wide green glazed folding doors"
+      },
+      "partyClip": true
+     }
+    ],
+    "roof": {
+     "material": "bitumen",
+     "form": "flat",
+     "source": "front"
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#2f5a3a",
+     "wallMaterial": "brick",
+     "brick": "#574638",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "office",
+    "bag": [
+     "kantoorfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "one wide window band per storey, split narrow + wide",
+    "windowsPerStorey": "ground: door + wide doors | first: 1 wide | second: 1 wide | third: 1 wide",
+    "symmetry": "asymmetric",
+    "groundFloor": "green door and green glazed garage doors",
+    "signage": "none",
+    "roofline": "concrete slab with iron balcony rail, set-back top storey",
+    "citation": "strip.jpg 2025-06-20 plot 10 (lean pipeline)",
+    "photoRows": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012235931",
+   "slug": "blasius-235931",
+   "address": "Blasiusstraat 88",
+   "design": {
+    "fronts": [
+     {
+      "id": "h0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 1,
+      "storeys": 4,
+      "storeyHeights": [
+       4.3,
+       3,
+       2.9,
+       3
+      ],
+      "windowHead": {
+       "kind": "flat"
+      },
+      "windowSurround": "none",
+      "bands": "none",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.4,
+       "rise": 2.2,
+       "setback": 0.5
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "window",
+        "door"
+       ],
+       "colour": "#1c1d1f",
+       "evidence": "dark painted glazed panel between black pilasters with doors at the sides; residential ground"
+      },
+      "partyClip": true,
+      "share": 0.5
+     },
+     {
+      "id": "h1",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-toplight",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [
+       4.3,
+       3,
+       2.9,
+       3
+      ],
+      "windowHead": {
+       "kind": "flat"
+      },
+      "windowSurround": "jack-blocks",
+      "bands": "both",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.4,
+       "rise": 2.2,
+       "setback": 0.5
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "window",
+        "door"
+       ],
+       "colour": "#1c1d1f",
+       "evidence": "dark painted glazed panel between black pilasters with doors at the sides; residential ground"
+      },
+      "partyClip": true,
+      "share": 0.5
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#1e1e1c",
+     "stone": "#e0ded4",
+     "wallMaterial": "brick",
+     "brick": "#5d3f32",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 axes, the left one wide",
+    "windowsPerStorey": "ground: pui | first: 3 | second: 3 | third: 3 | dormer: 1",
+    "symmetry": "asymmetric",
+    "groundFloor": "black residential pui with pilasters",
+    "signage": "small plaque",
+    "roofline": "white cornice on brick dentils, white pediment dormer",
+    "citation": "strip.jpg 2025-06-20 plot 11 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012165732",
+   "slug": "blasius-165732",
+   "address": "Blasiusstraat 86",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 0.3,
+       "rise": 2.6,
+       "flatTop": 2.4
+      },
+      "atticWindows": 1,
+      "cornice": "none",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.9,
+       3.3,
+       3.2,
+       3.2
+      ],
+      "windowHead": {
+       "kind": "round",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "style": "blocks",
+        "colour": "stone",
+        "keystone": true
+       }
+      },
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "window",
+        "window"
+       ],
+       "colour": "#1d2820",
+       "evidence": "dark green timber pui: double door left, large glazing right; residential ground"
+      },
+      "partyClip": true,
+      "windowShare": 0.66
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front"
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#1d2820",
+     "stone": "#d8d6cc",
+     "wallMaterial": "brick",
+     "brick": "#5c3e31",
+     "wallTint": "measured"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): windowShare 0.66 (each plot's windows of 1.2 m over its front): strip window 1.2 m vs drawn 0.92 m (median over 1 plot(s): 165732); storey 1: strip window 0.53 of the storey (head 0.79) vs drawn 0.57 (1 plot(s): 165732); kept; storey 2: strip window 0.52 of the storey (head 0.69) vs drawn 0.55 (1 plot(s): 165732); kept"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 axes, centre balcony axis",
+    "windowsPerStorey": "ground: pui | first: 3 | second: 3 | third: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "dark green residential pui",
+    "signage": "house number only",
+    "roofline": "broad brick shouldered gable with white bands and an arched window",
+    "citation": "strip.jpg 2025-06-20 plot 12 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012106512",
+   "slug": "blasius-106512",
+   "address": "Blasiusstraat 82",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "casement-triple",
+      "bays": 2,
+      "storeys": 5,
+      "storeyHeights": [
+       3.4,
+       3.1,
+       3.1,
+       3.1,
+       3
+      ],
+      "windowHead": {
+       "kind": "flat"
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "glazed-door",
+        "glazed-door",
+        "door"
+       ],
+       "evidence": "two brown doors with toplights flank two pairs of dark glazed garage doors"
+      },
+      "partyClip": true,
+      "windowShare": 0.72
+     }
+    ],
+    "roof": {
+     "material": "bitumen",
+     "form": "flat",
+     "source": "front"
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#6b2e1e",
+     "wallMaterial": "brick",
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": [
+     "industriefunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "2 wide axes",
+    "windowsPerStorey": "ground: 2 doors + 2 garage doors | 1-4: 2 three-light windows",
+    "symmetry": "symmetric",
+    "groundFloor": "dark glazed garage doors and red-brown house doors",
+    "signage": "none",
+    "roofline": "flat roof with a thin coping",
+    "citation": "strip.jpg 2025-06-20 plot 13 (lean pipeline)",
+    "photoRows": [
+     4,
+     2,
+     2,
+     2,
+     2
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012113169",
+   "slug": "blasius-113169",
+   "address": "Blasiusstraat 80",
+   "type": {
+    "type": "blasius-74-110-d8",
+    "paletteOverrides": {
+     "brick": "#66342c",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": [
+     "industriefunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 14 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012065804",
+   "slug": "blasius-065804",
+   "address": "Blasiusstraat 78",
+   "type": {
+    "type": "blasius-74-110-d8",
+    "ground": "read-house",
+    "paletteOverrides": {
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 15 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012095110",
+   "slug": "blasius-095110",
+   "address": "Blasiusstraat 76",
+   "type": {
+    "type": "blasius-74-110-d8",
+    "ground": "read-house",
+    "paletteOverrides": {
+     "brick": "#5d3932",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2025-06-20 plot 16 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012143521",
+   "slug": "blasius-143521",
+   "address": "Blasiusstraat 74A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Blasiusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "doorBay": 1,
+      "windows": "two-light",
+      "bays": 6,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       2.8,
+       2.8,
+       2.7,
+       2.7
+      ],
+      "windowHead": {
+       "kind": "flat"
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": false,
+       "display": "#3a3a36",
+       "entrance": "none",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "none",
+       "evidence": "large dark-framed glazing at the right of the ground storey"
+      },
+      "partyClip": true
+     }
+    ],
+    "roof": {
+     "material": "bitumen",
+     "form": "flat",
+     "source": "front"
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#1c1c1a",
+     "wallMaterial": "brick",
+     "brick": "#584539",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "woonfunctie",
+     "winkelfunctie"
+    ],
+    "photoDate": "2025-06-20",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "6 irregular axes in two volumes",
+    "windowsPerStorey": "ground: windows, entrance, glazing | 1-4: 6",
+    "symmetry": "asymmetric",
+    "groundFloor": "recessed entrance under a canopy on a column, glazed commercial bays",
+    "signage": "none",
+    "roofline": "flat roof, right volume taller",
+    "citation": "strip.jpg 2025-06-20 plot 17 (lean pipeline)",
+    "photoRows": [
+     3,
+     6,
+     6,
+     6,
+     6
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "bays per plot",
+   "what": "plots 1 and 5 have 2 wider window axes, plots 2,3,4,6 have 3; one design holds one bay count (plots 1, 2, 3, 4, 5, 6)"
+  },
+  {
+   "component": "gable bargeboard overhang",
+   "what": "plot 7: deep projecting white timber bargeboards and soffit framing the pointed gable (plots 7)"
+  },
+  {
+   "component": "set-back roof storey",
+   "what": "plot 10: recessed top floor behind a full-width concrete balcony slab with iron rail (plots 10)"
+  },
+  {
+   "component": "two fronts in one plot",
+   "what": "plot 11 includes a plain 1950s-style brick front on its left (No. 88) with wide 3-light windows and a plain cornice beside the ornate front (No. 90) (plots 11)"
+  },
+  {
+   "component": "split volume",
+   "what": "plot 17: left volume lower with 2 axes, right volume taller with offset window rows (plots 17)"
+  },
+  {
+   "component": "entrance canopy",
+   "what": "plot 17: entrance under a concrete canopy on a round column (plots 17)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012165397",
+    "stripRow": 298,
+    "evidence": "face-restage lane 2026-12-02: the row's line 13 m (row 298); the plot's own 10.28 m read sits in the strip's lens flare, and 3DBAG (12.17 m) puts it level with its neighbours (12.13-12.34 m)"
+   },
+   {
+    "pand": "0363100012159767",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 3 plots of this run; 3DBAG 12.34 m)"
+   },
+   {
+    "pand": "0363100012155712",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 3 plots of this run; 3DBAG 12.34 m)"
+   },
+   {
+    "pand": "0363100012155620",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 3 plots of this run; 3DBAG 12.24 m)"
+   },
+   {
+    "pand": "0363100012163439",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 3 plots of this run; 3DBAG 12.13 m)"
+   },
+   {
+    "pand": "0363100012158619",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 3 plots of this run; 3DBAG 12.15 m)"
+   },
+   {
+    "pand": "0363100012159877",
+    "stripRow": 278,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.5 m (median of 1 plots of this run; 3DBAG 14.27 m)"
+   },
+   {
+    "pand": "0363100012251301",
+    "stripRow": 250,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.2 m (median of 2 plots of this run; 3DBAG 15.78 m)"
+   },
+   {
+    "pand": "0363100012166289",
+    "stripRow": 250,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.2 m (median of 2 plots of this run; 3DBAG 15.64 m)"
+   },
+   {
+    "pand": "0363100012101460",
+    "stripRow": 298,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13 m (median of 1 plots of this run; 3DBAG 15.63 m)"
+   },
+   {
+    "pand": "0363100012235931",
+    "stripRow": 238,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.5 m (median of 1 plots of this run; 3DBAG 15.64 m)"
+   },
+   {
+    "pand": "0363100012165732",
+    "stripRow": 250,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 14.2 m (median of the face; skyline 15.07 m and 3DBAG 15.63 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012106512",
+    "stripRow": 170,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 16.2 m (median of 1 plots of this run; 3DBAG 15.64 m)"
+   },
+   {
+    "pand": "0363100012113169",
+    "stripRow": 242,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.4 m (median of 3 plots of this run; 3DBAG 12.81 m)"
+   },
+   {
+    "pand": "0363100012065804",
+    "stripRow": 242,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.4 m (median of 3 plots of this run; 3DBAG 12.72 m)"
+   },
+   {
+    "pand": "0363100012095110",
+    "stripRow": 242,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.4 m (median of 3 plots of this run; 3DBAG 12.89 m)"
+   },
+   {
+    "pand": "0363100012143521",
+    "stripRow": 234,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.6 m (median of 1 plots of this run; 3DBAG 12.91 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012159767",
+     "0363100012155712",
+     "0363100012165397",
+     "0363100012155620",
+     "0363100012163439",
+     "0363100012158619"
+    ],
+    "evidence": "lean pipeline: design d1, one row; its roof behind the cornice is one line on strip.jpg 2025-06-20"
+   },
+   {
+    "pands": [
+     "0363100012251301",
+     "0363100012166289"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2025-06-20"
+   },
+   {
+    "pands": [
+     "0363100012113169",
+     "0363100012065804",
+     "0363100012095110"
+    ],
+    "evidence": "lean pipeline: design d8, one row; its roof behind the cornice is one line on strip.jpg 2025-06-20"
+   }
+  ]
+ }
+}

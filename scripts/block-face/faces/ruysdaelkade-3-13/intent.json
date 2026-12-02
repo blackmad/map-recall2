@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "ruysdaelkade-3-13",
+ "street": "Ruysdaelkade",
+ "sources": [
+  {
+   "id": "strip-2022-03-21",
+   "kind": "street-panorama",
+   "capturedAt": "2022-03-21",
+   "image": "staging/block-face/ruysdaelkade-3-13/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T19:31:38.559Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 2 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE)"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "ruysdaelkade-3-13-d1",
+   "description": "Ruysdaelkade 3-5: brick neo-Renaissance pair, three axes of arched windows in cream crested frames, deep cream entablature, rusticated stucco ground, stone dormer aedicule",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 4,
+    "storeyHeights": [
+     3.3,
+     3.6,
+     3.6,
+     3.5
+    ],
+    "windowHeights": [
+     0.55,
+     0.72,
+     0.82,
+     0.74
+    ],
+    "windowShare": 0.58,
+    "windowHead": {
+     "kind": "segmental",
+     "storeys": [
+      1,
+      2,
+      3
+     ]
+    },
+    "windowSurround": "full-frame",
+    "surroundStoreys": [
+     1,
+     2,
+     3
+    ],
+    "entablature": {
+     "rise": 2.2,
+     "cap": 0.35,
+     "frieze": "trim",
+     "architrave": 0.12,
+     "consoles": 4
+    },
+    "balconies": {
+     "storeys": [
+      1
+     ],
+     "bays": [
+      0,
+      1,
+      2
+     ],
+     "style": "guard"
+    },
+    "partyClip": true,
+    "headLines": [
+     0.86,
+     0.85,
+     0.9,
+     0.9
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "arched",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 2.2,
+      "setback": 0.3
+     },
+     "dormerWindow": {
+      "light": 0.7,
+      "apron": 0.35,
+      "tall": 0.9
+     }
+    },
+    "pediment": {
+     "gable": "cornice",
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 2,
+      "setback": 0.3
+     },
+     "dormerWindow": {
+      "light": 0.7,
+      "apron": 0.35,
+      "tall": 0.9
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 2,
+     "groundFront": {
+      "kind": "wall",
+      "colour": "cream-painted",
+      "bays": [
+       "window",
+       "window",
+       "door"
+      ],
+      "evidence": "rusticated cream stucco ground with two tall windows and a door on the right"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#fffffa",
+     "cornice": "#ece9e0",
+     "wallMaterial": "brick",
+     "brick": "#78554b",
+     "wallTint": "measured",
+     "whitePoint": "#b1aea1"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 1.05,
+    "dormerFloor": true,
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 windows + door | 1st: 3 | 2nd: 3 | 3rd: 3 | roof: stone dormer",
+    "symmetry": "symmetric above ground",
+    "groundFloor": "rusticated cream stucco, door right",
+    "signage": "none",
+    "roofline": "deep cream entablature with heavy cornice; central stone dormer aedicule (round top on 3, pediment on 5)",
+    "citation": "strip.jpg 2022-03-21 plot 2 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "ruysdaelkade-3-13",
+     "pands": [
+      "161167",
+      "160885"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 1, 2"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 1.6 m vs drawn 1.32 m (median over 2 plot(s): 161167, 160885), within 12 % or no consensus; kept; storey 1: strip window 0.72 of the storey (head 0.85) vs drawn 0.87 (2 plot(s): 161167, 160885); storey 2: strip window 0.83 of the storey (head 1) vs drawn 0.81 (2 plot(s): 161167, 160885); kept; storey 3: strip window 0.74 of the storey (head 0.97) vs drawn 0.86 (2 plot(s): 161167, 160885)"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "ruysdaelkade-3-13-d4",
+   "description": "Ruysdaelkade 11-13: brick fronts with cream stucco ground and 1st-storey frames, central aedicule with stacked console balconies, consoled cream entablature, small pediment dormer",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 4,
+    "storeyHeights": [
+     3.4,
+     3.4,
+     3.1,
+     3.1
+    ],
+    "windowHeights": [
+     0.55,
+     0.62,
+     0.65,
+     0.6
+    ],
+    "windowShare": 0.6,
+    "windowHead": {
+     "kind": "flat"
+    },
+    "windowSurround": "full-frame",
+    "surroundStoreys": [
+     1
+    ],
+    "bands": "storey",
+    "entablature": {
+     "rise": 2.2,
+     "cap": 0.35,
+     "frieze": "trim",
+     "architrave": 0.12,
+     "consoles": 6
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "partyClip": true
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 1.6,
+      "setback": 0.5
+     },
+     "dormerWindow": {
+      "light": 0.6,
+      "apron": 0.3,
+      "tall": 0.8
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 2,
+     "groundFront": {
+      "kind": "wall",
+      "colour": "cream-painted",
+      "bays": [
+       "window",
+       "window",
+       "door"
+      ],
+      "evidence": "cream rusticated stucco ground with two windows and an arched door on the right"
+     }
+    },
+    "doorLeft": {
+     "doorBay": 0,
+     "groundFront": {
+      "kind": "wall",
+      "colour": "cream-painted",
+      "bays": [
+       "door",
+       "window",
+       "window"
+      ],
+      "evidence": "cream stucco ground with an arched door on the left and two windows"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#5a3a24",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "wallMaterial": "brick",
+     "brick": "#775749",
+     "wallTint": "measured",
+     "whitePoint": "#b1a89a"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 0.88,
+    "dormerFloor": true,
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 axes, centre aedicule",
+    "windowsPerStorey": "ground: 2 windows + door | 1st: 3 in cream frames | 2nd: 3 | 3rd: 3 | roof: small dormer",
+    "symmetry": "symmetric above ground",
+    "groundFloor": "cream rusticated stucco",
+    "signage": "none",
+    "roofline": "cream entablature on scrolled consoles with frieze lights; small pediment dormer",
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "ruysdaelkade-3-13",
+     "pands": [
+      "155606",
+      "159837"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 5, 6"
+    }
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012161167",
+   "slug": "ruysdaelkade-161167",
+   "address": "Ruysdaelkade 3",
+   "type": {
+    "type": "ruysdaelkade-3-13-d1"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 1 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012160885",
+   "slug": "ruysdaelkade-160885",
+   "address": "Ruysdaelkade 5",
+   "type": {
+    "type": "ruysdaelkade-3-13-d1",
+    "crown": "pediment",
+    "paletteOverrides": {
+     "brick": "#5e483e",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012162312",
+   "slug": "ruysdaelkade-162312",
+   "address": "Ruysdaelkade 7",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruysdaelkade",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.6,
+       3.3,
+       3.6
+      ],
+      "windowHeights": [
+       0.6,
+       0.6,
+       0.55
+      ],
+      "windowShare": 0.7,
+      "windowHead": {
+       "kind": "flat"
+      },
+      "windowSurround": "full-frame",
+      "surroundStoreys": [
+       1,
+       2
+      ],
+      "entablature": {
+       "rise": 1.7,
+       "cap": 0.3,
+       "frieze": "trim",
+       "architrave": 0.12,
+       "consoles": 4
+      },
+      "groundFront": {
+       "kind": "pui",
+       "colour": "#604b32",
+       "bays": [
+        "door",
+        "window",
+        "door"
+       ],
+       "evidence": "varnished timber office front with two doors and a central window under a red-brown slatted canopy"
+      },
+      "dormers": 1,
+      "dormerStyle": "flat",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.8,
+       "setback": 0.4
+      },
+      "partyClip": true,
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 0.9
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "rise": 0.65
+    },
+    "palette": {
+     "frame": "white",
+     "door": "#5a3a24",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "wallMaterial": "brick",
+     "brick": "#775749",
+     "wallTint": "measured",
+     "whitePoint": "#aea995"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): windowShare 0.7 (each plot's windows of 1.7 m over its front): strip window 1.7 m vs drawn 1.22 m (median over 1 plot(s): 162312)"
+    ]
+   },
+   "groundFloor": {
+    "use": "office",
+    "bag": [
+     "kantoorfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: door, window, door | 1st: 3 | 2nd: 3 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "timber office front under slatted canopy",
+    "signage": "none",
+    "roofline": "cream consoled entablature, lower than neighbours; small stone flat dormer",
+    "citation": "strip.jpg 2022-03-21 plot 3 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012159161",
+   "slug": "ruysdaelkade-159161",
+   "address": "Ruysdaelkade 9",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruysdaelkade",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.5,
+       3.5,
+       3.8
+      ],
+      "windowHeights": [
+       0.6,
+       0.75,
+       0.79,
+       0.6
+      ],
+      "windowShare": 0.66,
+      "windowHead": {
+       "kind": "segmental",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "band",
+        "style": "solid"
+       }
+      },
+      "bands": "speklagen",
+      "speklagen": {
+       "courses": 2,
+       "spacing": 14
+      },
+      "entablature": {
+       "rise": 1.6,
+       "cap": 0.4,
+       "frieze": "trim",
+       "architrave": 0.12,
+       "consoles": 2
+      },
+      "balconies": {
+       "storeys": [
+        1
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "groundFront": {
+       "kind": "wall",
+       "colour": "#8a8880",
+       "bays": [
+        "window",
+        "window",
+        "door"
+       ],
+       "evidence": "grey stone ground storey with three round-arched openings, door on the right"
+      },
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 2.2,
+       "setback": 0.3
+      },
+      "partyClip": true,
+      "headLines": [
+       0.86,
+       0.8,
+       0.84,
+       0.86
+      ],
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.35,
+       "tall": 0.9
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.97,
+     "dormerFloor": true,
+     "source": "front"
+    },
+    "palette": {
+     "frame": "#353942",
+     "door": "#5b2a20",
+     "stone": "#ffffff",
+     "cornice": "#232325",
+     "wallMaterial": "brick",
+     "brick": "#61483b",
+     "wallTint": "measured",
+     "whitePoint": "#bbab8e"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): windowShare 0.66 (each plot's windows of 1.3 m over its front): strip window 1.3 m vs drawn 1.12 m (median over 1 plot(s): 159161); storey 1: strip window 0.78 of the storey (head 0.8) vs drawn 0.69 (1 plot(s): 159161); storey 2: strip window 0.82 of the storey (head 0.84) vs drawn 0.69 (1 plot(s): 159161); storey 3: strip window 0.57 of the storey (head 0.67) vs drawn 0.58 (1 plot(s): 159161); kept"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 3 arched openings | 1st: 3 | 2nd: 3 | 3rd: 3 | roof: stone dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "grey stone with round-arched openings",
+    "signage": "none",
+    "roofline": "cream entablature with heavy cornice; round-topped stone dormer aedicule",
+    "citation": "strip.jpg 2022-03-21 plot 4 (lean pipeline)",
+    "photoRows": [
+     3,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012155606",
+   "slug": "ruysdaelkade-155606",
+   "address": "Ruysdaelkade 11",
+   "type": {
+    "type": "ruysdaelkade-3-13-d4",
+    "paletteOverrides": {
+     "brick": "#725244",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012159837",
+   "slug": "ruysdaelkade-159837",
+   "address": "Ruysdaelkade 13",
+   "type": {
+    "type": "ruysdaelkade-3-13-d4",
+    "ground": "doorLeft"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2022-03-21 plot 6 (lean pipeline)"
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "balconies per plot",
+   "what": "plot 2 has an extra projecting iron balcony on brackets at the 2nd storey centre bay; plot 1 has none (plots 1, 2)"
+  },
+  {
+   "component": "windowSurround ornament",
+   "what": "carved crests over each window frame on both plots (plots 1, 2)"
+  },
+  {
+   "component": "groundCanopy",
+   "what": "red-brown timber slatted canopy box over the whole ground storey, stepping forward at the centre (plot 3) (plots 3)"
+  },
+  {
+   "component": "window aprons",
+   "what": "cream garland panels between 1st and 2nd storey windows and a pedimented hood over the centre 1st-storey window (plot 3) (plots 3)"
+  },
+  {
+   "component": "groundFront arched openings",
+   "what": "round-arched heads on the ground storey openings (plot 4) (plots 4)"
+  },
+  {
+   "component": "brick stripes",
+   "what": "short yellow brick bands on the piers only, not running through the windows (plot 4) (plots 4)"
+  },
+  {
+   "component": "centre aedicule",
+   "what": "cream pilastered aedicule round the centre window of the 2nd storey (plots 5, 6) (plots 5, 6)"
+  },
+  {
+   "component": "balconies per plot",
+   "what": "plot 6 has an extra iron balconette at the 3rd storey centre bay (plots 5, 6)"
+  },
+  {
+   "component": "cream panel 1st storey",
+   "what": "the 1st storey windows sit in one continuous cream stucco frame spanning the front (plots 5, 6) (plots 5, 6)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012161167",
+    "stripRow": 221,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15.9 m (median of 2 plots of this run; 3DBAG 14.7 m)"
+   },
+   {
+    "pand": "0363100012160885",
+    "stripRow": 221,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15.9 m (median of 2 plots of this run; 3DBAG 14.93 m)"
+   },
+   {
+    "pand": "0363100012159161",
+    "stripRow": 297,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14 m (median of 1 plots of this run; 3DBAG 15.97 m)"
+   },
+   {
+    "pand": "0363100012155606",
+    "stripRow": 257,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 2 plots of this run; 3DBAG 15.46 m)"
+   },
+   {
+    "pand": "0363100012159837",
+    "stripRow": 257,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 2 plots of this run; 3DBAG 16.61 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012161167",
+     "0363100012160885"
+    ],
+    "evidence": "lean pipeline: design d1, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   },
+   {
+    "pands": [
+     "0363100012155606",
+     "0363100012159837"
+    ],
+    "evidence": "lean pipeline: design d4, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   }
+  ]
+ }
+}
