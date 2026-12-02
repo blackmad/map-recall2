@@ -1,0 +1,184 @@
+{
+ "street": "Lootsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236721",
+   "addresses": [
+    "Lootsstraat 42A",
+    "Lootsstraat 42B",
+    "Lootsstraat 42C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029742"
+    },
+    {
+     "address": "Lootsstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029743"
+    },
+    {
+     "address": "Lootsstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029744"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236932",
+   "addresses": [
+    "Lootsstraat 40A",
+    "Lootsstraat 40B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029738"
+    },
+    {
+     "address": "Lootsstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029740"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233576",
+   "addresses": [
+    "Lootsstraat 38A",
+    "Lootsstraat 38B",
+    "Lootsstraat 38C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029735"
+    },
+    {
+     "address": "Lootsstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029736"
+    },
+    {
+     "address": "Lootsstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029737"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237193",
+   "addresses": [
+    "Lootsstraat 36A",
+    "Lootsstraat 36B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029733"
+    },
+    {
+     "address": "Lootsstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001029734"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233565",
+   "addresses": [
+    "Lootsstraat 34A",
+    "Lootsstraat 34B",
+    "Lootsstraat 34C",
+    "Lootsstraat 34D",
+    "Lootsstraat 34E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001029727"
+    },
+    {
+     "address": "Lootsstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001029728"
+    },
+    {
+     "address": "Lootsstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001029729"
+    },
+    {
+     "address": "Lootsstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001029730"
+    },
+    {
+     "address": "Lootsstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001029731"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13659790326,
+     "lngLat": [
+      4.8614674,
+      52.3631969
+     ],
+     "tags": {
+      "alt_name": "De Boekenkast",
+      "artist_name": "Sanja Medic",
+      "artwork_type": "installation",
+      "image": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jmivwxcye2ox5ehawzbrv2cc/bafkreigxzrfbz73x6kyfs7wfxz5m2o4ta5e5ji3dxmvfkuahgjexvqosby",
+      "material": "ceramic",
+      "name": "De Batavier",
+      "name:en": "the bookcase",
+      "name:fr": "la bibliothèque",
+      "tourism": "artwork",
+      "url": "https://sanjamedic.com/portfolio_page/de-batavier/",
+      "year_of_construction": "2006"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.2
+    }
+   ]
+  }
+ ]
+}

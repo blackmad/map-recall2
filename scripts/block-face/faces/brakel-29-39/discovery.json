@@ -1,0 +1,351 @@
+{
+ "street": "Van Brakelstraat",
+ "seed": "0363100012063062",
+ "members": [
+  "0363100012063062",
+  "0363100012101074",
+  "0363100012093832",
+  "0363100012146840",
+  "0363100012148519",
+  "0363100012107987"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012063062 (face continues: 113066)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062365",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012238346"
+  },
+  {
+   "pandId": "0363100012065453",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012107987"
+  },
+  {
+   "pandId": "0363100012065641",
+   "reason": "frontage 67.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012067075",
+   "reason": "frontage 81.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012068210",
+   "reason": "no frontage on Van Brakelstraat: No footprint edge faces Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012068976",
+   "reason": "no frontage on Van Brakelstraat: No footprint edge faces Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012069438",
+   "reason": "frontage 70.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012073539",
+   "reason": "frontage 101.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012078580",
+   "reason": "frontage 44.8 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012079677",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012113066"
+  },
+  {
+   "pandId": "0363100012080642",
+   "reason": "frontage 37.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012082644",
+   "reason": "frontage 93.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012085330",
+   "reason": "frontage 53.9 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012086055",
+   "reason": "frontage 61.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012089247",
+   "reason": "no frontage on Van Brakelstraat: No footprint edge faces Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012089759",
+   "reason": "frontage 81.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012091775",
+   "reason": "frontage 39.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012091939",
+   "reason": "frontage 35.8 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012094100",
+   "reason": "frontage 52.6 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012095534",
+   "reason": "frontage 48.3 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012095589",
+   "reason": "frontage 61.6 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012098127",
+   "reason": "frontage 69.3 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012099821",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012068210"
+  },
+  {
+   "pandId": "0363100012109385",
+   "reason": "frontage 40.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012111491",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012095996"
+  },
+  {
+   "pandId": "0363100012117047",
+   "reason": "frontage 61.1 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012117409",
+   "reason": "frontage 51.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012117750",
+   "reason": "frontage 69.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012118037",
+   "reason": "frontage 35.9 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012118232",
+   "reason": "frontage 69.6 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012119155",
+   "reason": "frontage 33.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012123237",
+   "reason": "frontage 45.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012123630",
+   "reason": "frontage 86.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012130317",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012065453"
+  },
+  {
+   "pandId": "0363100012131214",
+   "reason": "frontage 70.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012131572",
+   "reason": "frontage 78.1 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012131963",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012095996"
+  },
+  {
+   "pandId": "0363100012131998",
+   "reason": "frontage 44.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012238347",
+   "reason": "frontage 40.6 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012132297",
+   "reason": "frontage 57.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012132915",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012065453"
+  },
+  {
+   "pandId": "0363100012133062",
+   "reason": "frontage 53.1 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012133642",
+   "reason": "frontage 119.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012133902",
+   "reason": "frontage 44.2 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012135092",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012089247"
+  },
+  {
+   "pandId": "0363100012137671",
+   "reason": "frontage 61.1 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012139265",
+   "reason": "frontage 73.6 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012140213",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012113066"
+  },
+  {
+   "pandId": "0363100012146407",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012113066"
+  },
+  {
+   "pandId": "0363100012147711",
+   "reason": "frontage 87.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012148608",
+   "reason": "frontage 53.0 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012148612",
+   "reason": "frontage 63.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012149537",
+   "reason": "frontage 75.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012149885",
+   "reason": "frontage 36.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012186454",
+   "reason": "frontage 57.7 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012195718",
+   "reason": "frontage 67.4 m from Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012218068",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012093832"
+  },
+  {
+   "pandId": "0363100012238346",
+   "reason": "sightline to Van Brakelstraat crosses 0363100012067541"
+  },
+  {
+   "pandId": "0363100012572319",
+   "reason": "no frontage on Van Brakelstraat: No footprint edge faces Van Brakelstraat"
+  },
+  {
+   "pandId": "0363100012061256",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078097",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108583",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121110",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012063062",
+   "alongM": 0,
+   "widthM": 8.45,
+   "eavesM": 14.07,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012101074",
+   "alongM": 8.45,
+   "widthM": 8.45,
+   "eavesM": 12.37,
+   "roofMaxM": 12.45,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012093832",
+   "alongM": 15.9,
+   "widthM": 6.45,
+   "eavesM": 12.96,
+   "roofMaxM": 12.96,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146840",
+   "alongM": 22.35,
+   "widthM": 6.45,
+   "eavesM": 12.96,
+   "roofMaxM": 13,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148519",
+   "alongM": 29.96,
+   "widthM": 8.78,
+   "eavesM": 12.88,
+   "roofMaxM": 12.95,
+   "storeys3dbag": 4,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107987",
+   "alongM": 36.91,
+   "widthM": 5.11,
+   "eavesM": 15.07,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096256",
+   "addresses": [
+    "Dusartstraat 13A",
+    "Dusartstraat 13B",
+    "Dusartstraat 13C",
+    "Dusartstraat 13D",
+    "Dusartstraat 13E",
+    "Dusartstraat 13F",
+    "Dusartstraat 15A",
+    "Dusartstraat 15B",
+    "Dusartstraat 15C",
+    "Dusartstraat 15D",
+    "Dusartstraat 15F",
+    "Dusartstraat 15E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 240",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001008225"
+    },
+    {
+     "address": "Ceintuurbaan 244",
+     "use": "winkelfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001008226"
+    },
+    {
+     "address": "Dusartstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001008227"
+    },
+    {
+     "address": "Dusartstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001008228"
+    },
+    {
+     "address": "Dusartstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001008229"
+    },
+    {
+     "address": "Dusartstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001008230"
+    },
+    {
+     "address": "Dusartstraat 13E",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001008231"
+    },
+    {
+     "address": "Dusartstraat 13F",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001008232"
+    },
+    {
+     "address": "Dusartstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001008234"
+    },
+    {
+     "address": "Dusartstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001008235"
+    },
+    {
+     "address": "Dusartstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001008237"
+    },
+    {
+     "address": "Dusartstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001008240"
+    },
+    {
+     "address": "Dusartstraat 15F",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010001008241"
+    },
+    {
+     "address": "Dusartstraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001008236"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 257441219,
+     "lngLat": [
+      4.8893967,
+      52.3523992
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "240",
+      "addr:postcode": "1072GG",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2026-05-29",
+      "name": "IJzerhandel Zuid",
+      "opening_hours": "Mo-Fr 08:00-17:30; Sa 09:00-17:00",
+      "shop": "hardware",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140787",
+   "addresses": [
+    "Dusartstraat 17A",
+    "Dusartstraat 17B",
+    "Dusartstraat 17C",
+    "Dusartstraat 17D",
+    "Dusartstraat 17E",
+    "Dusartstraat 17F",
+    "Dusartstraat 17G",
+    "Dusartstraat 17H",
+    "Dusartstraat 17K",
+    "Dusartstraat 17L",
+    "Dusartstraat 17M",
+    "Dusartstraat 17N",
+    "Dusartstraat 17P",
+    "Dusartstraat 17R",
+    "Dusartstraat 17S",
+    "Dusartstraat 17T"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001024899"
+    },
+    {
+     "address": "Dusartstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 13,
+     "bagId": "0363010001024900"
+    },
+    {
+     "address": "Dusartstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001024901"
+    },
+    {
+     "address": "Dusartstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001024902"
+    },
+    {
+     "address": "Dusartstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001024903"
+    },
+    {
+     "address": "Dusartstraat 17F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001024904"
+    },
+    {
+     "address": "Dusartstraat 17G",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001024905"
+    },
+    {
+     "address": "Dusartstraat 17H",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001024906"
+    },
+    {
+     "address": "Dusartstraat 17K",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001024907"
+    },
+    {
+     "address": "Dusartstraat 17L",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001024908"
+    },
+    {
+     "address": "Dusartstraat 17M",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001024909"
+    },
+    {
+     "address": "Dusartstraat 17N",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001024910"
+    },
+    {
+     "address": "Dusartstraat 17P",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001024911"
+    },
+    {
+     "address": "Dusartstraat 17R",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010001024912"
+    },
+    {
+     "address": "Dusartstraat 17S",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001024913"
+    },
+    {
+     "address": "Dusartstraat 17T",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001024914"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235914",
+   "addresses": [
+    "Dusartstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000627885"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236208",
+   "addresses": [
+    "Dusartstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000627893"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236067",
+   "addresses": [
+    "Dusartstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000627901"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159498",
+   "addresses": [
+    "Dusartstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000627909"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

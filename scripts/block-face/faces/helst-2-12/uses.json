@@ -1,0 +1,180 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161341",
+   "addresses": [
+    "Tweede Van der Helststraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001989461"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817708872,
+     "lngLat": [
+      4.8946928,
+      52.3526912
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1072PC",
+      "addr:street": "Tweede Van der Helststraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-23",
+      "cuisine": "turkish",
+      "delivery": "yes",
+      "name": "Hayran",
+      "opening_hours": "Mo 16:00-24:00; Tu-Fr 00:00-00:45,16:00-24:00; Sa 00:00-01:45,16:00-24:00; Su 00:00-00:45",
+      "phone": "+31 20 671 2907",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://hayran.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012122814",
+   "addresses": [
+    "Tweede Van der Helststraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553988"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817705361,
+     "lngLat": [
+      4.8946858,
+      52.3527353
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-H",
+      "addr:postcode": "1072PC",
+      "addr:street": "Tweede Van der Helststraat",
+      "check_date": "2024-07-23",
+      "contact:facebook": "Newlookhairstyling",
+      "contact:instagram": "newlookhairstylingamsterdam",
+      "name": "New Look",
+      "opening_hours": "Tu-Fr 09:30-17:30; Sa 09:00-16:30",
+      "phone": "+31 20 675 2710",
+      "reservation": "yes",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "unisex": "yes",
+      "website": "https://www.newlook-hairstyling.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155416",
+   "addresses": [
+    "Tweede Van der Helststraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000553980"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153386",
+   "addresses": [
+    "Tweede Van der Helststraat 6"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236398",
+   "addresses": [
+    "Tweede Van der Helststraat 4"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154751613,
+     "lngLat": [
+      4.8947036,
+      52.3528559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.3
+    },
+    {
+     "type": "way",
+     "id": 1154751613,
+     "lngLat": [
+      4.8947036,
+      52.3528559
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236446",
+   "addresses": [
+    "Tweede Van der Helststraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 744,
+     "bagId": "0363010000553955"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

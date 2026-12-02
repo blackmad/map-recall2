@@ -1,0 +1,261 @@
+{
+ "street": "Borgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122095",
+   "addresses": [
+    "Borgerstraat 226"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 226-H",
+     "use": "kantoorfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000592025"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071842",
+   "addresses": [
+    "Borgerstraat 224"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 224-H",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000592017"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100847",
+   "addresses": [
+    "Borgerstraat 222"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 222-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000592009"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085660",
+   "addresses": [
+    "Borgerstraat 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 220-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000592000"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117811",
+   "addresses": [
+    "Borgerstraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 218-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000591992"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118235",
+   "addresses": [
+    "Borgerstraat 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 216-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591984"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083703",
+   "addresses": [
+    "Borgerstraat 214",
+    "Borgerstraat 214A",
+    "Borgerstraat 214C",
+    "Borgerstraat 214D",
+    "Borgerstraat 214B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 214-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000591976"
+    },
+    {
+     "address": "Borgerstraat 214A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010011290889"
+    },
+    {
+     "address": "Borgerstraat 214C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010011290890"
+    },
+    {
+     "address": "Borgerstraat 214D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010011290891"
+    },
+    {
+     "address": "Borgerstraat 214B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010011290892"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063227",
+   "addresses": [
+    "Borgerstraat 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 212-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000591968"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127888",
+   "addresses": [
+    "Borgerstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 210-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000591960"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143310",
+   "addresses": [
+    "Borgerstraat 208"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 208-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109647",
+   "addresses": [
+    "Borgerstraat 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 206-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000591944"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091303",
+   "addresses": [
+    "Borgerstraat 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 204-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000591936"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118695",
+   "addresses": [
+    "Borgerstraat 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 202-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591928"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143519",
+   "addresses": [
+    "Borgerstraat 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 200-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591920"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

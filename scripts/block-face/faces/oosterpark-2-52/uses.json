@@ -1,0 +1,459 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089493",
+   "addresses": [
+    "Tweede Oosterparkstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001000460"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157016",
+   "addresses": [
+    "Tweede Oosterparkstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000553015"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162644",
+   "addresses": [
+    "Tweede Oosterparkstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000553007"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064394",
+   "addresses": [
+    "Tweede Oosterparkstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001002108"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151829",
+   "addresses": [
+    "Tweede Oosterparkstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001002107"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157449",
+   "addresses": [
+    "Tweede Oosterparkstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000552981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159773",
+   "addresses": [
+    "Tweede Oosterparkstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000552976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147144",
+   "addresses": [
+    "Tweede Oosterparkstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001002106"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077856",
+   "addresses": [
+    "Tweede Oosterparkstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001002105"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163816",
+   "addresses": [
+    "Tweede Oosterparkstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000552964"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158524",
+   "addresses": [
+    "Tweede Oosterparkstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 24-H",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000552960"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164104",
+   "addresses": [
+    "Tweede Oosterparkstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000552956"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164527",
+   "addresses": [
+    "Tweede Oosterparkstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000552952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160342",
+   "addresses": [
+    "Tweede Oosterparkstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000552948"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12889180339,
+     "lngLat": [
+      4.9129057,
+      52.3559721
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162672",
+   "addresses": [
+    "Tweede Oosterparkstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000552944"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166996",
+   "addresses": [
+    "Tweede Oosterparkstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000552940"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162612",
+   "addresses": [
+    "Tweede Oosterparkstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000552936"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152294",
+   "addresses": [
+    "Tweede Oosterparkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000552932"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092072",
+   "addresses": [
+    "Tweede Oosterparkstraat 6A",
+    "Tweede Oosterparkstraat 6B",
+    "Tweede Oosterparkstraat 6C",
+    "Tweede Oosterparkstraat 6D",
+    "Tweede Oosterparkstraat 8A",
+    "Tweede Oosterparkstraat 8B",
+    "Tweede Oosterparkstraat 8C",
+    "Tweede Oosterparkstraat 8D",
+    "Tweede Oosterparkstraat 8E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000552917"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000552918"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000552919"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000552920"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552927"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552928"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552929"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000552930"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000552931"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061522",
+   "addresses": [
+    "Tweede Oosterparkstraat 2",
+    "Tweede Oosterparkstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000552895"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2825254435,
+     "lngLat": [
+      4.9123483,
+      52.3557525
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1091JC",
+      "addr:street": "Tweede Oosterparkstraat",
+      "amenity": "restaurant",
+      "cuisine": "surinamese",
+      "name": "New Draver",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.newdraver.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12889161225,
+     "lngLat": [
+      4.9122304,
+      52.3557559
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "node",
+     "id": 12889167362,
+     "lngLat": [
+      4.9123285,
+      52.3558232
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "18",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

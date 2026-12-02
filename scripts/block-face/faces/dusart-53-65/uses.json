@@ -1,0 +1,150 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236484",
+   "addresses": [
+    "Dusartstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000628013"
+    },
+    {
+     "address": "Dusartstraat 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 214,
+     "bagId": "0363010012113265"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249327899,
+     "lngLat": [
+      4.8895103,
+      52.3511266
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "En Japanese kitchen & Sake bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161380",
+   "addresses": [
+    "Dusartstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000628020"
+    },
+    {
+     "address": "Dusartstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012605106"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155364",
+   "addresses": [
+    "Dusartstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000628028"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166970",
+   "addresses": [
+    "Dusartstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000628037"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157743",
+   "addresses": [
+    "Dusartstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000628045"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165665",
+   "addresses": [
+    "Dusartstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000628053"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157245",
+   "addresses": [
+    "Dusartstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000628061"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Beukenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115036",
+   "addresses": [
+    "Beukenweg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 28",
+     "use": "winkelfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000583552"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363285250,
+     "lngLat": [
+      4.9186966,
+      52.3559515
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1091KE",
+      "addr:street": "Beukenweg",
+      "check_date": "2025-03-04",
+      "name": "Ekmek Teknesi",
+      "opening_hours": "Mo-Sa 07:00-20:00",
+      "shop": "bakery",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068855",
+   "addresses": [
+    "Beukenweg 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 26A",
+     "use": "winkelfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000583550"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363285238,
+     "lngLat": [
+      4.9185931,
+      52.3560402
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-A",
+      "addr:postcode": "1091KE",
+      "addr:street": "Beukenweg",
+      "amenity": "post_office",
+      "brand": "DHL",
+      "brand:wikidata": "Q489815",
+      "check_date": "2025-03-04",
+      "name": "Pakkettendienst EG",
+      "opening_hours": "Mo-Fr 10:30-18:30; Sa 10:30-17:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

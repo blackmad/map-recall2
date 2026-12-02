@@ -1,0 +1,568 @@
+{
+ "street": "Ruysdaelkade",
+ "seed": "0363100012141943",
+ "members": [
+  "0363100012141943",
+  "0363100012114591",
+  "0363100012133844",
+  "0363100012063324",
+  "0363100012080667",
+  "0363100012088350",
+  "0363100012134954",
+  "0363100012130099"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012141943 (face continues: 086211)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012107972 15.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064284",
+   "reason": "frontage 57.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012065675",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012072216"
+  },
+  {
+   "pandId": "0363100012068756",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012086211"
+  },
+  {
+   "pandId": "0363100012071316",
+   "reason": "frontage 47.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012072042",
+   "reason": "frontage 70.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012072203",
+   "reason": "frontage 68.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012072796",
+   "reason": "frontage 96.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012073888",
+   "reason": "frontage 45.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012074787",
+   "reason": "frontage 92.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012074851",
+   "reason": "frontage 66.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012075577",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012072216"
+  },
+  {
+   "pandId": "0363100012077088",
+   "reason": "frontage 94.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012077297",
+   "reason": "frontage 97.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012078791",
+   "reason": "frontage 39.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012079681",
+   "reason": "frontage 81.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012081100",
+   "reason": "frontage 64.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012081334",
+   "reason": "frontage 33.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012081378",
+   "reason": "frontage 41.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012088901",
+   "reason": "frontage 87.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012089038",
+   "reason": "frontage 66.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012092012",
+   "reason": "frontage 34.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012094005",
+   "reason": "frontage 80.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012094118",
+   "reason": "frontage 75.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012094733",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012123189"
+  },
+  {
+   "pandId": "0363100012096387",
+   "reason": "frontage 59.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012096485",
+   "reason": "frontage 74.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012102011",
+   "reason": "frontage 40.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012103019",
+   "reason": "frontage 44.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012104817",
+   "reason": "frontage 67.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012107271",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012068756"
+  },
+  {
+   "pandId": "0363100012108298",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012146557"
+  },
+  {
+   "pandId": "0363100012109002",
+   "reason": "frontage 34.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012109261",
+   "reason": "frontage 77.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012111222",
+   "reason": "frontage 32.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012111308",
+   "reason": "frontage 98.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012112177",
+   "reason": "frontage 38.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012114217",
+   "reason": "frontage 34.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012118255",
+   "reason": "frontage 39.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012118537",
+   "reason": "frontage 93.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012123189",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012140424"
+  },
+  {
+   "pandId": "0363100012126006",
+   "reason": "frontage 71.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012126400",
+   "reason": "frontage 61.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012128974",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012065675"
+  },
+  {
+   "pandId": "0363100012129987",
+   "reason": "frontage 33.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012130497",
+   "reason": "frontage 96.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012132064",
+   "reason": "frontage 84.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012134354",
+   "reason": "frontage 34.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012135001",
+   "reason": "frontage 91.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012136871",
+   "reason": "frontage 34.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012136996",
+   "reason": "frontage 61.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012137213",
+   "reason": "frontage 31.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012137845",
+   "reason": "frontage 82.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012140424",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012145805",
+   "reason": "frontage 74.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012151919",
+   "reason": "frontage 89.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012154633",
+   "reason": "frontage 62.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012184920",
+   "reason": "frontage 41.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012184984",
+   "reason": "frontage 33.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012100197"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012100197"
+  },
+  {
+   "pandId": "0363100012199332",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199333",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012114591"
+  },
+  {
+   "pandId": "0363100012199334",
+   "reason": "frontage 31.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199335",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199336",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199337",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199338",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012133844"
+  },
+  {
+   "pandId": "0363100012199339",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012114591"
+  },
+  {
+   "pandId": "0363100012199341",
+   "reason": "frontage 41.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199342",
+   "reason": "frontage 41.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199343",
+   "reason": "frontage 39.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199344",
+   "reason": "frontage 39.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199345",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012139061"
+  },
+  {
+   "pandId": "0363100012199346",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012139061"
+  },
+  {
+   "pandId": "0363100012199347",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012107972"
+  },
+  {
+   "pandId": "0363100012199348",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199349",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199350",
+   "reason": "no frontage on Ruysdaelkade: No footprint edge faces Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199351",
+   "reason": "frontage 97.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199418",
+   "reason": "frontage 99.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199421",
+   "reason": "frontage 82.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199423",
+   "reason": "frontage 82.9 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199424",
+   "reason": "frontage 72.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199427",
+   "reason": "frontage 99.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199428",
+   "reason": "frontage 97.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199431",
+   "reason": "frontage 84.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199435",
+   "reason": "frontage 73.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199436",
+   "reason": "frontage 75.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199439",
+   "reason": "frontage 75.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199441",
+   "reason": "frontage 87.5 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199448",
+   "reason": "frontage 73.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199449",
+   "reason": "frontage 62.0 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199515",
+   "reason": "frontage 60.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199518",
+   "reason": "frontage 62.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199519",
+   "reason": "frontage 55.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199520",
+   "reason": "frontage 55.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199521",
+   "reason": "frontage 57.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199522",
+   "reason": "frontage 57.6 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012199524",
+   "reason": "frontage 70.4 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012092941"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012100197"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012092941"
+  },
+  {
+   "pandId": "0363100012217252",
+   "reason": "frontage 46.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012217253",
+   "reason": "frontage 37.1 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012219099",
+   "reason": "frontage 35.2 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "frontage 31.3 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012231593",
+   "reason": "frontage 60.7 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "sightline to Ruysdaelkade crosses 0363100012092941"
+  },
+  {
+   "pandId": "0363100012239636",
+   "reason": "frontage 82.8 m from Ruysdaelkade"
+  },
+  {
+   "pandId": "0363100012139061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148438",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012141943",
+   "alongM": 0,
+   "widthM": 7.09,
+   "eavesM": 12.95,
+   "roofMaxM": 16.33,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012114591",
+   "alongM": 7.01,
+   "widthM": 6.94,
+   "eavesM": 13.17,
+   "roofMaxM": 16.31,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012133844",
+   "alongM": 13.96,
+   "widthM": 6.98,
+   "eavesM": 12.94,
+   "roofMaxM": 16.17,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012063324",
+   "alongM": 21.02,
+   "widthM": 7.38,
+   "eavesM": 12.41,
+   "roofMaxM": 17.51,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012080667",
+   "alongM": 28.03,
+   "widthM": 6.88,
+   "eavesM": 12.42,
+   "roofMaxM": 16.02,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012088350",
+   "alongM": 34.99,
+   "widthM": 6.94,
+   "eavesM": 12.41,
+   "roofMaxM": 15.97,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012134954",
+   "alongM": 41.92,
+   "widthM": 6.93,
+   "eavesM": 11.96,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012130099",
+   "alongM": 48.79,
+   "widthM": 6.77,
+   "eavesM": 13.62,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

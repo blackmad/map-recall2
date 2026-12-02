@@ -1,0 +1,769 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135164",
+   "addresses": [
+    "Eerste Oosterparkstraat 178",
+    "Eerste Oosterparkstraat 180A",
+    "Eerste Oosterparkstraat 180B",
+    "Eerste Oosterparkstraat 180C",
+    "Eerste Oosterparkstraat 180F",
+    "Eerste Oosterparkstraat 180G",
+    "Eerste Oosterparkstraat 180K",
+    "Eerste Oosterparkstraat 180H",
+    "Eerste Oosterparkstraat 180E",
+    "Eerste Oosterparkstraat 180D",
+    "Eerste Oosterparkstraat 182",
+    "Eerste Oosterparkstraat 186A",
+    "Eerste Oosterparkstraat 186B",
+    "Eerste Oosterparkstraat 186D",
+    "Eerste Oosterparkstraat 186G",
+    "Eerste Oosterparkstraat 186H",
+    "Eerste Oosterparkstraat 186K",
+    "Eerste Oosterparkstraat 186E",
+    "Eerste Oosterparkstraat 186C",
+    "Eerste Oosterparkstraat 186F",
+    "Eerste Oosterparkstraat 190",
+    "Eerste Oosterparkstraat 192B",
+    "Eerste Oosterparkstraat 192C",
+    "Eerste Oosterparkstraat 192D",
+    "Eerste Oosterparkstraat 192E",
+    "Eerste Oosterparkstraat 192H",
+    "Eerste Oosterparkstraat 192L",
+    "Eerste Oosterparkstraat 192M",
+    "Eerste Oosterparkstraat 192N",
+    "Eerste Oosterparkstraat 192K",
+    "Eerste Oosterparkstraat 192F",
+    "Eerste Oosterparkstraat 192G",
+    "Eerste Oosterparkstraat 192A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 178",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000548133"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548135"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548136"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548137"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548140"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548141"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548143"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 182",
+     "use": "winkelfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000548144"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548145"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548146"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548148"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548154"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000548155"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548156"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 190",
+     "use": "winkelfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000548157"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000548159"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000548160"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000548161"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000548162"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000548165"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192L",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000548167"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192M",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548168"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192N",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000548169"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 190",
+     "use": "winkelfunctie",
+     "areaM2": 435,
+     "bagId": "0363010012165312"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000548142"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548139"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192K",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000548166"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548149"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548147"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192F",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000548163"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 186F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548150"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192G",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000548164"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 180D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548138"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 192A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548158"
+    }
+   ],
+   "units": 34,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138146,
+     "lngLat": [
+      4.9154678,
+      52.3574008
+     ],
+     "tags": {
+      "name": "Decormax",
+      "shop": "furniture",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2366138149,
+     "lngLat": [
+      4.9151039,
+      52.3573111
+     ],
+     "tags": {
+      "laundry_service": "yes",
+      "name": "Nida",
+      "self_service": "no",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012109895",
+   "addresses": [
+    "Eerste Oosterparkstraat 172",
+    "Eerste Oosterparkstraat 174A",
+    "Eerste Oosterparkstraat 174B",
+    "Eerste Oosterparkstraat 174G",
+    "Eerste Oosterparkstraat 174H",
+    "Eerste Oosterparkstraat 174K",
+    "Eerste Oosterparkstraat 174E",
+    "Eerste Oosterparkstraat 174D",
+    "Eerste Oosterparkstraat 174C",
+    "Eerste Oosterparkstraat 174F",
+    "Eerste Oosterparkstraat 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 172",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000548103"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548123"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548124"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548129"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000548130"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548131"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 176",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000548132"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548127"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548126"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548125"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 174F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548128"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138086,
+     "lngLat": [
+      4.9148944,
+      52.357265
+     ],
+     "tags": {
+      "check_date:opening_hours": "2025-04-04",
+      "name": "Bangla store",
+      "opening_hours:signed": "no",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2366138172,
+     "lngLat": [
+      4.9149998,
+      52.3572876
+     ],
+     "tags": {
+      "check_date": "2024-06-02",
+      "diet:halal": "yes",
+      "diet:kosher": "yes",
+      "name": "Avondverkoop",
+      "opening_hours": "Mo-Sa 15:00-03:00",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "yes",
+      "shop": "convenience",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012116204",
+   "addresses": [
+    "Eerste Oosterparkstraat 166",
+    "Eerste Oosterparkstraat 168A",
+    "Eerste Oosterparkstraat 168B",
+    "Eerste Oosterparkstraat 168C",
+    "Eerste Oosterparkstraat 168E",
+    "Eerste Oosterparkstraat 168F",
+    "Eerste Oosterparkstraat 168G",
+    "Eerste Oosterparkstraat 168H",
+    "Eerste Oosterparkstraat 168K",
+    "Eerste Oosterparkstraat 168D",
+    "Eerste Oosterparkstraat 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 166",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000548092"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548093"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548094"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548095"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548097"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548098"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548099"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000548100"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548101"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 170",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000548102"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 168D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548096"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138093,
+     "lngLat": [
+      4.9146826,
+      52.3572089
+     ],
+     "tags": {
+      "name": "Bkry",
+      "shop": "bakery",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12729230544,
+     "lngLat": [
+      4.9147904,
+      52.3572349
+     ],
+     "tags": {
+      "check_date:opening_hours": "2025-04-04",
+      "name": "Beauty by Zehra",
+      "opening_hours:signed": "no",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012127864",
+   "addresses": [
+    "Eerste Oosterparkstraat 154",
+    "Eerste Oosterparkstraat 156B",
+    "Eerste Oosterparkstraat 156C",
+    "Eerste Oosterparkstraat 156E",
+    "Eerste Oosterparkstraat 156F",
+    "Eerste Oosterparkstraat 156G",
+    "Eerste Oosterparkstraat 156H",
+    "Eerste Oosterparkstraat 156K",
+    "Eerste Oosterparkstraat 156L",
+    "Eerste Oosterparkstraat 156M",
+    "Eerste Oosterparkstraat 156N",
+    "Eerste Oosterparkstraat 156D",
+    "Eerste Oosterparkstraat 156A",
+    "Eerste Oosterparkstraat 158",
+    "Eerste Oosterparkstraat 162A",
+    "Eerste Oosterparkstraat 162E",
+    "Eerste Oosterparkstraat 162F",
+    "Eerste Oosterparkstraat 162G",
+    "Eerste Oosterparkstraat 162K",
+    "Eerste Oosterparkstraat 162C",
+    "Eerste Oosterparkstraat 162D",
+    "Eerste Oosterparkstraat 162B",
+    "Eerste Oosterparkstraat 162H",
+    "Eerste Oosterparkstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 154",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000548033"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000548035"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548036"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000548038"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156F",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548039"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000548040"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000548041"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156K",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000548042"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156L",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000548061"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156M",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548062"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156N",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000548063"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 158",
+     "use": "winkelfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000548064"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548065"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548069"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000548070"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548071"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000548073"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 164",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000548074"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548067"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000548037"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548068"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000548066"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 156A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000548034"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 162H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000548072"
+    }
+   ],
+   "units": 24,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138100,
+     "lngLat": [
+      4.9144284,
+      52.3571477
+     ],
+     "tags": {
+      "beauty": "nails",
+      "name": "Nhi Nails",
+      "opening_hours": "Mo-Sa 10:00-20:00; Su 12:00-18:00+",
+      "shop": "beauty",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2825253244,
+     "lngLat": [
+      4.9142478,
+      52.3570966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "154",
+      "addr:postcode": "1091HH",
+      "addr:street": "Eerste Oosterparkstraat",
+      "diet:halal": "yes",
+      "name": "Sara supermarket slagerij",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12688433392,
+     "lngLat": [
+      4.9145676,
+      52.3571821
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Snackbar Sphinx"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

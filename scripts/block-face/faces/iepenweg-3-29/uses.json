@@ -1,0 +1,230 @@
+{
+ "street": "Iepenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151906",
+   "addresses": [
+    "Iepenweg 3",
+    "Iepenweg 5",
+    "Iepenweg 7",
+    "Iepenweg 9",
+    "Iepenweg 11",
+    "Iepenweg 13",
+    "Iepenweg 15",
+    "Iepenweg 17",
+    "Iepenweg 19",
+    "Iepenweg 23A",
+    "Iepenweg 23C",
+    "Iepenweg 23E",
+    "Iepenweg 23F",
+    "Iepenweg 23D",
+    "Iepenweg 23G",
+    "Iepenweg 23B",
+    "Iepenweg 23H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 9",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000676029"
+    },
+    {
+     "address": "Iepenweg 15",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000676052"
+    },
+    {
+     "address": "Iepenweg 17",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000676058"
+    },
+    {
+     "address": "Iepenweg 23A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000676081"
+    },
+    {
+     "address": "Iepenweg 23C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000676083"
+    },
+    {
+     "address": "Iepenweg 23E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000676085"
+    },
+    {
+     "address": "Iepenweg 19",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000879454"
+    },
+    {
+     "address": "Iepenweg 11",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000676035"
+    },
+    {
+     "address": "Iepenweg 5",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000676017"
+    },
+    {
+     "address": "Iepenweg 3",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000676016"
+    },
+    {
+     "address": "Iepenweg 13",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000676047"
+    },
+    {
+     "address": "Iepenweg 7",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000676023"
+    },
+    {
+     "address": "Iepenweg 23F",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000676086"
+    },
+    {
+     "address": "Iepenweg 23D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000676084"
+    },
+    {
+     "address": "Iepenweg 23G",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000676087"
+    },
+    {
+     "address": "Iepenweg 23B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000676082"
+    },
+    {
+     "address": "Iepenweg 23H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000676088"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123341",
+   "addresses": [
+    "Iepenweg 25A",
+    "Iepenweg 25B",
+    "Iepenweg 25C",
+    "Iepenweg 27A",
+    "Iepenweg 27B",
+    "Iepenweg 27C",
+    "Iepenweg 29A",
+    "Iepenweg 29B",
+    "Iepenweg 29C",
+    "Iepenweg 29D",
+    "Iepenweg 29E",
+    "Iepenweg 29F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 25A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000676093"
+    },
+    {
+     "address": "Iepenweg 25B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000676094"
+    },
+    {
+     "address": "Iepenweg 25C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000676095"
+    },
+    {
+     "address": "Iepenweg 27A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000676096"
+    },
+    {
+     "address": "Iepenweg 27B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000676097"
+    },
+    {
+     "address": "Iepenweg 27C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000676098"
+    },
+    {
+     "address": "Iepenweg 29A",
+     "use": "woonfunctie",
+     "areaM2": 287,
+     "bagId": "0363010000676099"
+    },
+    {
+     "address": "Iepenweg 29B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000988613"
+    },
+    {
+     "address": "Iepenweg 29C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000988614"
+    },
+    {
+     "address": "Iepenweg 29D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000988615"
+    },
+    {
+     "address": "Iepenweg 29E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000988616"
+    },
+    {
+     "address": "Iepenweg 29F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000988617"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

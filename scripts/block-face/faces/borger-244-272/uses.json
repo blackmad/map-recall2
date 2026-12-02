@@ -1,0 +1,347 @@
+{
+ "street": "Borgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012063474",
+   "addresses": [
+    "Borgerstraat 272"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 272-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000592151"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129450",
+   "addresses": [
+    "Borgerstraat 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 270-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000592147"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136853",
+   "addresses": [
+    "Borgerstraat 268"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 268-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000592143"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129490",
+   "addresses": [
+    "Borgerstraat 266"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 266-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000592139"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064197",
+   "addresses": [
+    "Borgerstraat 264"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 264-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000592135"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095025",
+   "addresses": [
+    "Borgerstraat 262"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 262-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000592127"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139620",
+   "addresses": [
+    "Borgerstraat 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 260-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000592119"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063022",
+   "addresses": [
+    "Borgerstraat 258"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 258-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000592111"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125772",
+   "addresses": [
+    "Borgerstraat 256"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 256-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000592103"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125173",
+   "addresses": [
+    "Borgerstraat 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 254-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000592095"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079064",
+   "addresses": [
+    "Borgerstraat 252"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 252-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000592087"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115321",
+   "addresses": [
+    "Borgerstraat 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 250-H",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000592075"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064632",
+   "addresses": [
+    "Borgerstraat 244A",
+    "Borgerstraat 244B",
+    "Borgerstraat 244C",
+    "Borgerstraat 244D",
+    "Borgerstraat 244E",
+    "Borgerstraat 246A",
+    "Borgerstraat 246B",
+    "Borgerstraat 246C",
+    "Borgerstraat 246D",
+    "Borgerstraat 246E",
+    "Borgerstraat 246F",
+    "Borgerstraat 248A",
+    "Borgerstraat 248B",
+    "Borgerstraat 248C",
+    "Borgerstraat 248D",
+    "Borgerstraat 248E",
+    "Borgerstraat 248F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 244A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000553829"
+    },
+    {
+     "address": "Borgerstraat 244B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000553830"
+    },
+    {
+     "address": "Borgerstraat 244C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000553831"
+    },
+    {
+     "address": "Borgerstraat 244D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000553832"
+    },
+    {
+     "address": "Borgerstraat 244E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000553833"
+    },
+    {
+     "address": "Borgerstraat 246A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000553834"
+    },
+    {
+     "address": "Borgerstraat 246B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000553835"
+    },
+    {
+     "address": "Borgerstraat 246C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000553836"
+    },
+    {
+     "address": "Borgerstraat 246D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000553837"
+    },
+    {
+     "address": "Borgerstraat 248A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000576746"
+    },
+    {
+     "address": "Borgerstraat 248B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000576747"
+    },
+    {
+     "address": "Borgerstraat 248C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000576777"
+    },
+    {
+     "address": "Borgerstraat 248D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000576778"
+    },
+    {
+     "address": "Borgerstraat 248E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000576808"
+    },
+    {
+     "address": "Borgerstraat 246E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000576809"
+    },
+    {
+     "address": "Borgerstraat 246F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000987281"
+    },
+    {
+     "address": "Borgerstraat 248F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000987282"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9420507111,
+     "lngLat": [
+      4.8610324,
+      52.3639111
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Vattenfall"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

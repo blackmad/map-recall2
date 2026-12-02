@@ -1,0 +1,167 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163399",
+   "addresses": [
+    "Ferdinand Bolstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 186-H",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000635780"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630288,
+     "lngLat": [
+      4.8912582,
+      52.3511723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "186-H",
+      "addr:postcode": "1072LV",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2024-05-14",
+      "name": "Massage Ying Ying",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166258",
+   "addresses": [
+    "Ferdinand Bolstraat 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 184-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000635775"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11945057948,
+     "lngLat": [
+      4.891318,
+      52.3512023
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165901",
+   "addresses": [
+    "Ferdinand Bolstraat 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 182-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000635770"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630271,
+     "lngLat": [
+      4.8912246,
+      52.3512633
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "182-H",
+      "addr:postcode": "1072LV",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2024-05-14",
+      "name": "Anook Bakehouse",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.anookbakehouse.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157620",
+   "addresses": [
+    "Ferdinand Bolstraat 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 180-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000635765"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249327301,
+     "lngLat": [
+      4.8912113,
+      52.3513256
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "180-H",
+      "addr:postcode": "1072LV",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "pub",
+      "brewery": "various",
+      "check_date": "2025-11-23",
+      "check_date:opening_hours": "2025-06-19",
+      "food": "yes",
+      "name": "Gambrinus",
+      "opening_hours": "Su-Tu 11:00-24:00, We,Th 11:00-01:00, Fr,Sa 11:00-02:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

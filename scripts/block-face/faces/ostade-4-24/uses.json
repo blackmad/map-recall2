@@ -1,0 +1,225 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166674",
+   "addresses": [
+    "Van Ostadestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000844316"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164584",
+   "addresses": [
+    "Van Ostadestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000844308"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157850",
+   "addresses": [
+    "Van Ostadestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000844296"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166719",
+   "addresses": [
+    "Van Ostadestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000844284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152666",
+   "addresses": [
+    "Van Ostadestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000844272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166508",
+   "addresses": [
+    "Van Ostadestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001038272"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153707",
+   "addresses": [
+    "Van Ostadestraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000844248"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162131",
+   "addresses": [
+    "Van Ostadestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000844235"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160872",
+   "addresses": [
+    "Van Ostadestraat 8",
+    "Van Ostadestraat 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000844225"
+    },
+    {
+     "address": "Van Ostadestraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012085150"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156832",
+   "addresses": [
+    "Van Ostadestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000844216"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925694498,
+     "lngLat": [
+      4.8870429,
+      52.3515112
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157920",
+   "addresses": [
+    "Van Ostadestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000844209"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925720763,
+     "lngLat": [
+      4.8869419,
+      52.3514954
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  }
+ ]
+}

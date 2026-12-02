@@ -1,0 +1,472 @@
+{
+ "street": "Iepenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012065583",
+   "addresses": [
+    "Iepenweg 22A",
+    "Iepenweg 22B",
+    "Iepenweg 22C",
+    "Iepenweg 22D",
+    "Iepenweg 22E",
+    "Iepenweg 24A",
+    "Iepenweg 24B",
+    "Iepenweg 24C",
+    "Iepenweg 24D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 22A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676076"
+    },
+    {
+     "address": "Iepenweg 22B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676077"
+    },
+    {
+     "address": "Iepenweg 22C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676078"
+    },
+    {
+     "address": "Iepenweg 22D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676079"
+    },
+    {
+     "address": "Iepenweg 22E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676080"
+    },
+    {
+     "address": "Iepenweg 24A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676089"
+    },
+    {
+     "address": "Iepenweg 24B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676090"
+    },
+    {
+     "address": "Iepenweg 24C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676091"
+    },
+    {
+     "address": "Iepenweg 24D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676092"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075560",
+   "addresses": [
+    "Iepenweg 18A",
+    "Iepenweg 18B",
+    "Iepenweg 18C",
+    "Iepenweg 18D",
+    "Iepenweg 18E",
+    "Iepenweg 20A",
+    "Iepenweg 20B",
+    "Iepenweg 20C",
+    "Iepenweg 20D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 18A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676059"
+    },
+    {
+     "address": "Iepenweg 18B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676060"
+    },
+    {
+     "address": "Iepenweg 18C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676061"
+    },
+    {
+     "address": "Iepenweg 18D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676062"
+    },
+    {
+     "address": "Iepenweg 18E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676063"
+    },
+    {
+     "address": "Iepenweg 20A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676064"
+    },
+    {
+     "address": "Iepenweg 20B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676065"
+    },
+    {
+     "address": "Iepenweg 20C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676066"
+    },
+    {
+     "address": "Iepenweg 20D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676067"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118445",
+   "addresses": [
+    "Iepenweg 14A",
+    "Iepenweg 14B",
+    "Iepenweg 14C",
+    "Iepenweg 14D",
+    "Iepenweg 16A",
+    "Iepenweg 16B",
+    "Iepenweg 16C",
+    "Iepenweg 16D",
+    "Iepenweg 16E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 14A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000676048"
+    },
+    {
+     "address": "Iepenweg 14B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676049"
+    },
+    {
+     "address": "Iepenweg 14C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676050"
+    },
+    {
+     "address": "Iepenweg 14D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000676051"
+    },
+    {
+     "address": "Iepenweg 16A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676053"
+    },
+    {
+     "address": "Iepenweg 16B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676054"
+    },
+    {
+     "address": "Iepenweg 16C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676055"
+    },
+    {
+     "address": "Iepenweg 16D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000676056"
+    },
+    {
+     "address": "Iepenweg 16E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000676057"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118444",
+   "addresses": [
+    "Iepenweg 6A",
+    "Iepenweg 6B",
+    "Iepenweg 6C",
+    "Iepenweg 6D",
+    "Iepenweg 6E",
+    "Iepenweg 8A",
+    "Iepenweg 8B",
+    "Iepenweg 8C",
+    "Iepenweg 8D",
+    "Iepenweg 8E",
+    "Iepenweg 10A",
+    "Iepenweg 10B",
+    "Iepenweg 10C",
+    "Iepenweg 10D",
+    "Iepenweg 10E",
+    "Iepenweg 12A",
+    "Iepenweg 12B",
+    "Iepenweg 12C",
+    "Iepenweg 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 152",
+     "use": "winkelfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000548032"
+    },
+    {
+     "address": "Iepenweg 6A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676018"
+    },
+    {
+     "address": "Iepenweg 6B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676019"
+    },
+    {
+     "address": "Iepenweg 6C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676020"
+    },
+    {
+     "address": "Iepenweg 6D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676021"
+    },
+    {
+     "address": "Iepenweg 6E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676022"
+    },
+    {
+     "address": "Iepenweg 8A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676024"
+    },
+    {
+     "address": "Iepenweg 8B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676025"
+    },
+    {
+     "address": "Iepenweg 8C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676026"
+    },
+    {
+     "address": "Iepenweg 8D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676027"
+    },
+    {
+     "address": "Iepenweg 8E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676028"
+    },
+    {
+     "address": "Iepenweg 10A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676030"
+    },
+    {
+     "address": "Iepenweg 10B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676031"
+    },
+    {
+     "address": "Iepenweg 10C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000676032"
+    },
+    {
+     "address": "Iepenweg 10D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676033"
+    },
+    {
+     "address": "Iepenweg 10E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000676034"
+    },
+    {
+     "address": "Iepenweg 12A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000676036"
+    },
+    {
+     "address": "Iepenweg 12B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000676037"
+    },
+    {
+     "address": "Iepenweg 12C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000676045"
+    },
+    {
+     "address": "Iepenweg 12D",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000676046"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 146",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001001497"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 148",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001001498"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 150",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001001499"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366113352,
+     "lngLat": [
+      4.9135846,
+      52.3569238
+     ],
+     "tags": {
+      "name": "All World Toko",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2366113354,
+     "lngLat": [
+      4.9139115,
+      52.356999
+     ],
+     "tags": {
+      "name": "De Tol Tabakshop",
+      "opening_hours": "Mo-Fr 08:30-19:00; Sa 10:00-19:00; Su 12:00-18:00",
+      "shop": "tobacco",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2825253227,
+     "lngLat": [
+      4.9137613,
+      52.3569655
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "150",
+      "addr:postcode": "1091HH",
+      "addr:street": "Eerste Oosterparkstraat",
+      "check_date:service:bicycle:retail": "2024-06-02",
+      "name": "De Stadsfiets",
+      "phone": "+31 20 468 2682",
+      "service:bicycle:Bicycle_Sales_and_Service": "yes",
+      "service:bicycle:parts": "yes",
+      "service:bicycle:pump": "yes",
+      "service:bicycle:repair": "yes",
+      "service:bicycle:retail": "yes",
+      "service:bicycle:sales": "yes",
+      "service:bicycle:second_hand": "yes",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12734146227,
+     "lngLat": [
+      4.9136665,
+      52.3569411
+     ],
+     "tags": {
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Kapsalon Emre",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

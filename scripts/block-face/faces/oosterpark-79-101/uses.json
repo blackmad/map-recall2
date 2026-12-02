@@ -1,0 +1,290 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120932",
+   "addresses": [
+    "Derde Oosterparkstraat 79B",
+    "Derde Oosterparkstraat 79C",
+    "Derde Oosterparkstraat 79D",
+    "Derde Oosterparkstraat 79A",
+    "Derde Oosterparkstraat 79E",
+    "Derde Oosterparkstraat 81C",
+    "Derde Oosterparkstraat 81A",
+    "Derde Oosterparkstraat 81D",
+    "Derde Oosterparkstraat 81E",
+    "Derde Oosterparkstraat 81B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000555883"
+    },
+    {
+     "address": "Derde Oosterparkstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000555884"
+    },
+    {
+     "address": "Derde Oosterparkstraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000555885"
+    },
+    {
+     "address": "Derde Oosterparkstraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555893"
+    },
+    {
+     "address": "Derde Oosterparkstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000555882"
+    },
+    {
+     "address": "Derde Oosterparkstraat 81A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000555891"
+    },
+    {
+     "address": "Derde Oosterparkstraat 81D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555894"
+    },
+    {
+     "address": "Derde Oosterparkstraat 79E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000555886"
+    },
+    {
+     "address": "Derde Oosterparkstraat 81E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000555895"
+    },
+    {
+     "address": "Derde Oosterparkstraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555892"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123212",
+   "addresses": [
+    "Derde Oosterparkstraat 83A",
+    "Derde Oosterparkstraat 83D",
+    "Derde Oosterparkstraat 83C",
+    "Derde Oosterparkstraat 83B",
+    "Derde Oosterparkstraat 85A",
+    "Derde Oosterparkstraat 85B",
+    "Derde Oosterparkstraat 85C",
+    "Derde Oosterparkstraat 85D",
+    "Derde Oosterparkstraat 87D",
+    "Derde Oosterparkstraat 87A",
+    "Derde Oosterparkstraat 87C",
+    "Derde Oosterparkstraat 87B",
+    "Derde Oosterparkstraat 89D",
+    "Derde Oosterparkstraat 89C",
+    "Derde Oosterparkstraat 89A",
+    "Derde Oosterparkstraat 89B",
+    "Derde Oosterparkstraat 91",
+    "Derde Oosterparkstraat 93",
+    "Derde Oosterparkstraat 95",
+    "Derde Oosterparkstraat 97",
+    "Derde Oosterparkstraat 99",
+    "Derde Oosterparkstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000555947"
+    },
+    {
+     "address": "Beukenplein 22",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000583425"
+    },
+    {
+     "address": "Beukenplein 24",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583427"
+    },
+    {
+     "address": "Beukenplein 22",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012118336"
+    },
+    {
+     "address": "Derde Oosterparkstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000555932"
+    },
+    {
+     "address": "Derde Oosterparkstraat 89D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555929"
+    },
+    {
+     "address": "Derde Oosterparkstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000555909"
+    },
+    {
+     "address": "Derde Oosterparkstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555901"
+    },
+    {
+     "address": "Derde Oosterparkstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555928"
+    },
+    {
+     "address": "Derde Oosterparkstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000555930"
+    },
+    {
+     "address": "Derde Oosterparkstraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555904"
+    },
+    {
+     "address": "Derde Oosterparkstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000555942"
+    },
+    {
+     "address": "Derde Oosterparkstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000555910"
+    },
+    {
+     "address": "Derde Oosterparkstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000555931"
+    },
+    {
+     "address": "Derde Oosterparkstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000555911"
+    },
+    {
+     "address": "Derde Oosterparkstraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555903"
+    },
+    {
+     "address": "Derde Oosterparkstraat 87D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000555921"
+    },
+    {
+     "address": "Derde Oosterparkstraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000555912"
+    },
+    {
+     "address": "Derde Oosterparkstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555902"
+    },
+    {
+     "address": "Derde Oosterparkstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555926"
+    },
+    {
+     "address": "Derde Oosterparkstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000555918"
+    },
+    {
+     "address": "Derde Oosterparkstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000555927"
+    },
+    {
+     "address": "Derde Oosterparkstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000555937"
+    },
+    {
+     "address": "Derde Oosterparkstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000555920"
+    },
+    {
+     "address": "Derde Oosterparkstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000555919"
+    }
+   ],
+   "units": 25,
+   "osm": [
+    {
+     "type": "node",
+     "id": 947905920,
+     "lngLat": [
+      4.9178355,
+      52.3568871
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1091KH",
+      "addr:street": "Beukenplein",
+      "amenity": "pub",
+      "name": "Leo",
+      "note": "Horecagroep 3WO"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

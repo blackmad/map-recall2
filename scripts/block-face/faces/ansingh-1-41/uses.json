@@ -1,0 +1,174 @@
+{
+ "street": "Lizzy Ansinghstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012064721",
+   "addresses": [
+    "Lizzy Ansinghstraat 1",
+    "Lizzy Ansinghstraat 3",
+    "Lizzy Ansinghstraat 5",
+    "Lizzy Ansinghstraat 7",
+    "Lizzy Ansinghstraat 9",
+    "Lizzy Ansinghstraat 11",
+    "Lizzy Ansinghstraat 13",
+    "Lizzy Ansinghstraat 15",
+    "Lizzy Ansinghstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000915413"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000915414"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000915415"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000915416"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000915418"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000915420"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000915422"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000915424"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000945451"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112661",
+   "addresses": [
+    "Lizzy Ansinghstraat 19",
+    "Lizzy Ansinghstraat 21",
+    "Lizzy Ansinghstraat 23",
+    "Lizzy Ansinghstraat 25",
+    "Lizzy Ansinghstraat 27",
+    "Lizzy Ansinghstraat 29",
+    "Lizzy Ansinghstraat 31",
+    "Lizzy Ansinghstraat 33",
+    "Lizzy Ansinghstraat 35",
+    "Lizzy Ansinghstraat 37",
+    "Lizzy Ansinghstraat 39",
+    "Lizzy Ansinghstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000915427"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000915429"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000915431"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000915433"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000915435"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000915437"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000915439"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000915441"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000915444"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000915446"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000915448"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000915450"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

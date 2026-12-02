@@ -1,0 +1,716 @@
+{
+ "street": "Van der Helstplein",
+ "seed": "0363100012142164",
+ "members": [
+  "0363100012096749",
+  "0363100012155156",
+  "0363100012128470",
+  "0363100012067000",
+  "0363100012142164"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012096749 (face continues: 116513)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012142164 (face continues: 094145)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064652",
+   "reason": "frontage 111.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012064737",
+   "reason": "sightline to Van der Helstplein crosses 0363100012095350"
+  },
+  {
+   "pandId": "0363100012068876",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012070807",
+   "reason": "sightline to Van der Helstplein crosses 0363100012071010"
+  },
+  {
+   "pandId": "0363100012071523",
+   "reason": "sightline to Van der Helstplein crosses 0363100012094145"
+  },
+  {
+   "pandId": "0363100012073549",
+   "reason": "frontage 40.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012076522",
+   "reason": "sightline to Van der Helstplein crosses 0363100012071010"
+  },
+  {
+   "pandId": "0363100012078019",
+   "reason": "frontage 64.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012079481",
+   "reason": "frontage 80.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012080793",
+   "reason": "frontage 92.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012081511",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012083215",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012083742",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012085018",
+   "reason": "frontage 96.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012088615",
+   "reason": "frontage 40.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012090755",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012091624",
+   "reason": "frontage 33.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012092126",
+   "reason": "frontage 35.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012092625",
+   "reason": "sightline to Van der Helstplein crosses 0363100012071523"
+  },
+  {
+   "pandId": "0363100012095350",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012098533",
+   "reason": "frontage 47.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012099192",
+   "reason": "sightline to Van der Helstplein crosses 0363100012116513"
+  },
+  {
+   "pandId": "0363100012099199",
+   "reason": "frontage 105.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012099534",
+   "reason": "frontage 105.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012100487",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012101327",
+   "reason": "frontage 80.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012102106",
+   "reason": "sightline to Van der Helstplein crosses 0363100012099192"
+  },
+  {
+   "pandId": "0363100012102325",
+   "reason": "frontage 74.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012102846",
+   "reason": "frontage 43.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012104419",
+   "reason": "frontage 47.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012104990",
+   "reason": "frontage 48.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012109875",
+   "reason": "frontage 35.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012111422",
+   "reason": "sightline to Van der Helstplein crosses 0363100012082569"
+  },
+  {
+   "pandId": "0363100012112663",
+   "reason": "frontage 41.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012118277",
+   "reason": "frontage 41.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012119961",
+   "reason": "frontage 35.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012122305",
+   "reason": "sightline to Van der Helstplein crosses 0363100012065100"
+  },
+  {
+   "pandId": "0363100012125912",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012061554",
+   "reason": "frontage 47.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012128091",
+   "reason": "frontage 47.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012128529",
+   "reason": "sightline to Van der Helstplein crosses 0363100012082569"
+  },
+  {
+   "pandId": "0363100012130670",
+   "reason": "frontage 52.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012131324",
+   "reason": "frontage 52.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012131569",
+   "reason": "frontage 34.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012132916",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012135094",
+   "reason": "frontage 35.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012136203",
+   "reason": "frontage 68.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012141682",
+   "reason": "frontage 47.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012143104",
+   "reason": "frontage 34.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012152286",
+   "reason": "sightline to Van der Helstplein crosses 0363100012160764"
+  },
+  {
+   "pandId": "0363100012152319",
+   "reason": "frontage 61.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012152514",
+   "reason": "frontage 41.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012152935",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012153527",
+   "reason": "frontage 49.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012153578",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012153687",
+   "reason": "frontage 40.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012154306",
+   "reason": "frontage 81.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012155324",
+   "reason": "frontage 30.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012155822",
+   "reason": "frontage 50.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156182",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156349",
+   "reason": "frontage 38.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156607",
+   "reason": "frontage 42.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156700",
+   "reason": "frontage 86.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156769",
+   "reason": "frontage 48.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012156932",
+   "reason": "frontage 48.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157367",
+   "reason": "frontage 56.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157490",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157867",
+   "reason": "frontage 62.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157896",
+   "reason": "frontage 58.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157940",
+   "reason": "frontage 37.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012157942",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012158258",
+   "reason": "frontage 101.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012158357",
+   "reason": "frontage 64.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012158359",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012158908",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159046",
+   "reason": "frontage 51.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159064",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159118",
+   "reason": "frontage 55.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159247",
+   "reason": "frontage 67.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159719",
+   "reason": "frontage 45.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012159855",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012160197",
+   "reason": "frontage 61.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012160435",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012160449",
+   "reason": "frontage 109.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012133031",
+   "reason": "frontage 53.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012160693",
+   "reason": "frontage 101.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012160767",
+   "reason": "sightline to Van der Helstplein crosses 0363100012065100"
+  },
+  {
+   "pandId": "0363100012160816",
+   "reason": "frontage 92.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012161118",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012161131",
+   "reason": "frontage 103.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012161520",
+   "reason": "frontage 53.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012161999",
+   "reason": "frontage 34.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162107",
+   "reason": "frontage 89.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162114",
+   "reason": "frontage 73.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162132",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162150",
+   "reason": "frontage 30.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162184",
+   "reason": "sightline to Van der Helstplein crosses 0363100012162132"
+  },
+  {
+   "pandId": "0363100012162243",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162479",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012162785",
+   "reason": "frontage 36.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012163229",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012163266",
+   "reason": "frontage 31.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012163463",
+   "reason": "frontage 58.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012163751",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012163755",
+   "reason": "frontage 92.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012164015",
+   "reason": "frontage 56.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012164147",
+   "reason": "frontage 48.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012164330",
+   "reason": "frontage 45.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012164375",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012164434",
+   "reason": "sightline to Van der Helstplein crosses 0363100012160764"
+  },
+  {
+   "pandId": "0363100012165144",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012165394",
+   "reason": "sightline to Van der Helstplein crosses 0363100012152286"
+  },
+  {
+   "pandId": "0363100012165779",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012165878",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012165940",
+   "reason": "sightline to Van der Helstplein crosses 0363100012065100"
+  },
+  {
+   "pandId": "0363100012166030",
+   "reason": "frontage 34.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012166366",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012166660",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012166726",
+   "reason": "sightline to Van der Helstplein crosses 0363100012237374"
+  },
+  {
+   "pandId": "0363100012166849",
+   "reason": "frontage 50.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012166966",
+   "reason": "frontage 97.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012167098",
+   "reason": "frontage 48.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012167308",
+   "reason": "frontage 108.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012167316",
+   "reason": "frontage 32.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012167364",
+   "reason": "frontage 41.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012187072",
+   "reason": "frontage 44.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012188974",
+   "reason": "frontage 47.4 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012194425",
+   "reason": "frontage 37.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012195753",
+   "reason": "frontage 31.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012208006",
+   "reason": "frontage 32.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012208468",
+   "reason": "sightline to Van der Helstplein crosses 0363100012155156"
+  },
+  {
+   "pandId": "0363100012211202",
+   "reason": "frontage 84.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012213001",
+   "reason": "frontage 33.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012213004",
+   "reason": "frontage 37.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012219529",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012224279",
+   "reason": "frontage 62.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012225055",
+   "reason": "frontage 68.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012225538",
+   "reason": "sightline to Van der Helstplein crosses 0363100012067000"
+  },
+  {
+   "pandId": "0363100012229538",
+   "reason": "frontage 31.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012235913",
+   "reason": "frontage 106.8 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012235926",
+   "reason": "frontage 35.2 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012235933",
+   "reason": "frontage 80.5 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012235980",
+   "reason": "frontage 70.0 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012236104",
+   "reason": "frontage 85.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012236105",
+   "reason": "frontage 91.6 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012236283",
+   "reason": "no frontage on Van der Helstplein: No footprint edge faces Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012236365",
+   "reason": "frontage 42.1 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012236726",
+   "reason": "frontage 83.9 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012237035",
+   "reason": "frontage 96.3 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012237227",
+   "reason": "frontage 51.7 m from Van der Helstplein"
+  },
+  {
+   "pandId": "0363100012065100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152472",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237374",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012096749",
+   "alongM": -27.66,
+   "widthM": 6.95,
+   "eavesM": 13.61,
+   "roofMaxM": 16.58,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155156",
+   "alongM": -20.68,
+   "widthM": 7.01,
+   "eavesM": 13.64,
+   "roofMaxM": 17.83,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128470",
+   "alongM": -13.77,
+   "widthM": 6.8,
+   "eavesM": 13.66,
+   "roofMaxM": 17.64,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067000",
+   "alongM": -6.91,
+   "widthM": 6.91,
+   "eavesM": 13.61,
+   "roofMaxM": 17.76,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142164",
+   "alongM": 0,
+   "widthM": 6.91,
+   "eavesM": 13.6,
+   "roofMaxM": 16.54,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  }
+ ]
+}

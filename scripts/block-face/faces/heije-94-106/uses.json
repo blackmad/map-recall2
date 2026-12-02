@@ -1,0 +1,302 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237320",
+   "addresses": [
+    "Jan Pieter Heijestraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 106",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000941931"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237175",
+   "addresses": [
+    "Jan Pieter Heijestraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 104",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000941930"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121222",
+   "addresses": [
+    "Jan Pieter Heijestraat 100",
+    "Jan Pieter Heijestraat 102A",
+    "Jan Pieter Heijestraat 102B",
+    "Jan Pieter Heijestraat 102C",
+    "Jan Pieter Heijestraat 102D",
+    "Jan Pieter Heijestraat 102G",
+    "Jan Pieter Heijestraat 102E",
+    "Jan Pieter Heijestraat 102H",
+    "Jan Pieter Heijestraat 102F",
+    "Jan Pieter Heijestraat 102K",
+    "Jan Pieter Heijestraat 102L",
+    "Jan Pieter Heijestraat 102M",
+    "Jan Pieter Heijestraat 102N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 102A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000791110"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000791111"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000791112"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000791113"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000791114"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000791115"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000791116"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000791117"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000791118"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102L",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000791119"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102M",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000795793"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 100",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000941929"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 102N",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001993806"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899458722,
+     "lngLat": [
+      4.863341,
+      52.3634626
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100",
+      "addr:postcode": "1053GT",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-16",
+      "name": "Objet",
+      "name:nl": "Objet",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:30; Su 13:00-17:00",
+      "payment:cash": "yes",
+      "shop": "clothes",
+      "website": "https://www.objet-amsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236700",
+   "addresses": [
+    "Jan Pieter Heijestraat 96",
+    "Jan Pieter Heijestraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 96-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000686136"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 98-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012085258"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899469921,
+     "lngLat": [
+      4.8632982,
+      52.3635301
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "98",
+      "addr:postcode": "1053GT",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "changing_table": "no",
+      "check_date": "2025-01-16",
+      "cuisine": "sandwich;lunch; surinamese",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "@my Surinaamse broodjes",
+      "name:nl": "@my Surinaamse broodjes",
+      "opening_hours": "Mo-Sa 09:00-19:30; Su 12:00-19:30",
+      "outdoor_seating": "no",
+      "phone": "+31 20 845 1554",
+      "takeaway": "yes",
+      "website": "https://www.facebook.com/pg/AtMyBroodje"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8932661546,
+     "lngLat": [
+      4.8632801,
+      52.3635636
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "cafe",
+      "check_date": "2025-01-16",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "no",
+      "indoor_seating": "no",
+      "name": "Coffieshop",
+      "opening_hours": "PH,Mo-Su 08:00-01:00",
+      "outdoor_seating": "no",
+      "takeaway": "only",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012116622",
+   "addresses": [
+    "Jan Pieter Heijestraat 94A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 94A-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000946488"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4712589799,
+     "lngLat": [
+      4.8632346,
+      52.3636288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jacob van Lennepstraat",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "vita Lente",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13028325064,
+     "lngLat": [
+      4.8633081,
+      52.3636853
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "operator": "Gemeente Amsterdam",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  }
+ ]
+}

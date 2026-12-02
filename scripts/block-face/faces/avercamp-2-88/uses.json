@@ -1,0 +1,339 @@
+{
+ "street": "Avercampstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012079535",
+   "addresses": [
+    "Avercampstraat 68",
+    "Avercampstraat 70",
+    "Avercampstraat 72",
+    "Avercampstraat 74",
+    "Avercampstraat 76",
+    "Avercampstraat 78",
+    "Avercampstraat 80",
+    "Avercampstraat 82",
+    "Avercampstraat 84",
+    "Avercampstraat 86",
+    "Avercampstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Avercampstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000915602"
+    },
+    {
+     "address": "Avercampstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000915604"
+    },
+    {
+     "address": "Avercampstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000915606"
+    },
+    {
+     "address": "Avercampstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000915608"
+    },
+    {
+     "address": "Avercampstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000945455"
+    },
+    {
+     "address": "Avercampstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000945456"
+    },
+    {
+     "address": "Avercampstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000945457"
+    },
+    {
+     "address": "Avercampstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000945461"
+    },
+    {
+     "address": "Avercampstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000945462"
+    },
+    {
+     "address": "Avercampstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000945463"
+    },
+    {
+     "address": "Avercampstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000945464"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072356",
+   "addresses": [
+    "Avercampstraat 46",
+    "Avercampstraat 48",
+    "Avercampstraat 50",
+    "Avercampstraat 52",
+    "Avercampstraat 54",
+    "Avercampstraat 56",
+    "Avercampstraat 58",
+    "Avercampstraat 60",
+    "Avercampstraat 62",
+    "Avercampstraat 64",
+    "Avercampstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Avercampstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915578"
+    },
+    {
+     "address": "Avercampstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915580"
+    },
+    {
+     "address": "Avercampstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915582"
+    },
+    {
+     "address": "Avercampstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915584"
+    },
+    {
+     "address": "Avercampstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000915586"
+    },
+    {
+     "address": "Avercampstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915588"
+    },
+    {
+     "address": "Avercampstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915590"
+    },
+    {
+     "address": "Avercampstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915592"
+    },
+    {
+     "address": "Avercampstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000915594"
+    },
+    {
+     "address": "Avercampstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000915600"
+    },
+    {
+     "address": "Avercampstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000945454"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145027",
+   "addresses": [
+    "Avercampstraat 24",
+    "Avercampstraat 26",
+    "Avercampstraat 28",
+    "Avercampstraat 30",
+    "Avercampstraat 32",
+    "Avercampstraat 34",
+    "Avercampstraat 36",
+    "Avercampstraat 38",
+    "Avercampstraat 40",
+    "Avercampstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Avercampstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000915555"
+    },
+    {
+     "address": "Avercampstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915557"
+    },
+    {
+     "address": "Avercampstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915559"
+    },
+    {
+     "address": "Avercampstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915561"
+    },
+    {
+     "address": "Avercampstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000915563"
+    },
+    {
+     "address": "Avercampstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915567"
+    },
+    {
+     "address": "Avercampstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915569"
+    },
+    {
+     "address": "Avercampstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915571"
+    },
+    {
+     "address": "Avercampstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000915576"
+    },
+    {
+     "address": "Avercampstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011915094"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130758",
+   "addresses": [
+    "Avercampstraat 2",
+    "Avercampstraat 4",
+    "Avercampstraat 6",
+    "Avercampstraat 8",
+    "Avercampstraat 10",
+    "Avercampstraat 12",
+    "Avercampstraat 14",
+    "Avercampstraat 16",
+    "Avercampstraat 18",
+    "Avercampstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Avercampstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915533"
+    },
+    {
+     "address": "Avercampstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915536"
+    },
+    {
+     "address": "Avercampstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915538"
+    },
+    {
+     "address": "Avercampstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915540"
+    },
+    {
+     "address": "Avercampstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000915542"
+    },
+    {
+     "address": "Avercampstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915544"
+    },
+    {
+     "address": "Avercampstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000915546"
+    },
+    {
+     "address": "Avercampstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000915548"
+    },
+    {
+     "address": "Avercampstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000915553"
+    },
+    {
+     "address": "Avercampstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001031653"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

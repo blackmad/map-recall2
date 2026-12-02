@@ -1,0 +1,2131 @@
+{
+ "street": "Karel du Jardinstraat",
+ "seed": "0363100012072761",
+ "members": [
+  "0363100012072761",
+  "0363100012099534",
+  "0363100012080793",
+  "0363100012079481",
+  "0363100012102325",
+  "0363100012136203",
+  "0363100012141682",
+  "0363100012088615",
+  "0363100012131569",
+  "0363100012102106"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012102106 (face continues: 099192 116513)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064737",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012095350"
+  },
+  {
+   "pandId": "0363100012065100",
+   "reason": "frontage 44.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012067000",
+   "reason": "frontage 35.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012068876",
+   "reason": "frontage 39.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012071523",
+   "reason": "frontage 47.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012073549",
+   "reason": "frontage 30.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012076522",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012071010"
+  },
+  {
+   "pandId": "0363100012081511",
+   "reason": "frontage 47.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012082408",
+   "reason": "frontage 193.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012083215",
+   "reason": "frontage 31.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012083742",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012132916"
+  },
+  {
+   "pandId": "0363100012086323",
+   "reason": "frontage 173.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012061393",
+   "reason": "frontage 96.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012061554",
+   "reason": "frontage 47.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012064515",
+   "reason": "frontage 70.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012064721",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012064803",
+   "reason": "frontage 76.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012065877",
+   "reason": "frontage 143.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012067677",
+   "reason": "frontage 75.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012069253",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012070530",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012072356",
+   "reason": "frontage 55.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012072362",
+   "reason": "frontage 100.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012077174",
+   "reason": "frontage 40.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012077964",
+   "reason": "frontage 117.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012078883",
+   "reason": "frontage 70.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012079535",
+   "reason": "frontage 68.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012080593",
+   "reason": "frontage 60.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012082032",
+   "reason": "frontage 128.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012083021",
+   "reason": "frontage 156.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012084117",
+   "reason": "frontage 51.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012084805",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012085023",
+   "reason": "frontage 114.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012085798",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012086295",
+   "reason": "frontage 75.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012086751",
+   "reason": "frontage 124.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012087259",
+   "reason": "frontage 70.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012090755",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012083742"
+  },
+  {
+   "pandId": "0363100012092126",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012070807"
+  },
+  {
+   "pandId": "0363100012092625",
+   "reason": "frontage 44.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012093572",
+   "reason": "frontage 142.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012093925",
+   "reason": "frontage 78.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012094145",
+   "reason": "frontage 49.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012095350",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012122049"
+  },
+  {
+   "pandId": "0363100012096749",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012116513"
+  },
+  {
+   "pandId": "0363100012098533",
+   "reason": "frontage 44.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012101987",
+   "reason": "frontage 127.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012104419",
+   "reason": "frontage 36.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012104990",
+   "reason": "frontage 37.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012109025",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012109875",
+   "reason": "frontage 44.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012088879",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012088887",
+   "reason": "frontage 59.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012090490",
+   "reason": "frontage 42.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012091937",
+   "reason": "frontage 53.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012093626",
+   "reason": "frontage 184.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012093867",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012070110"
+  },
+  {
+   "pandId": "0363100012094168",
+   "reason": "frontage 63.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012094984",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012086275"
+  },
+  {
+   "pandId": "0363100012095794",
+   "reason": "frontage 31.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012096025",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012096534",
+   "reason": "frontage 39.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012097222",
+   "reason": "frontage 70.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012097464",
+   "reason": "frontage 71.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012097566",
+   "reason": "frontage 152.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012098092",
+   "reason": "frontage 30.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012098138",
+   "reason": "frontage 58.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012098285",
+   "reason": "frontage 98.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012100120",
+   "reason": "frontage 53.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012101190",
+   "reason": "frontage 67.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012101514",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012103179",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012070110"
+  },
+  {
+   "pandId": "0363100012103498",
+   "reason": "frontage 96.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012106093",
+   "reason": "frontage 107.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012106253",
+   "reason": "frontage 47.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "frontage 190.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012112131",
+   "reason": "frontage 177.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012112663",
+   "reason": "frontage 41.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012115181",
+   "reason": "frontage 159.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012116744",
+   "reason": "frontage 141.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012118277",
+   "reason": "frontage 44.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012119961",
+   "reason": "frontage 35.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012122305",
+   "reason": "frontage 42.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012122814",
+   "reason": "frontage 150.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012128470",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012096749"
+  },
+  {
+   "pandId": "0363100012130670",
+   "reason": "frontage 115.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012130876",
+   "reason": "frontage 176.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012134118",
+   "reason": "frontage 196.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012112661",
+   "reason": "frontage 74.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012113387",
+   "reason": "frontage 144.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012113954",
+   "reason": "frontage 64.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012114378",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012115102",
+   "reason": "frontage 109.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012115643",
+   "reason": "frontage 130.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012116076",
+   "reason": "frontage 81.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012116413",
+   "reason": "frontage 65.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012116974",
+   "reason": "frontage 86.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012118272",
+   "reason": "frontage 63.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012121258",
+   "reason": "frontage 111.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012124464",
+   "reason": "frontage 90.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012124494",
+   "reason": "frontage 67.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012125491",
+   "reason": "frontage 94.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012126009",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012126831",
+   "reason": "frontage 113.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012128167",
+   "reason": "frontage 48.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012130142",
+   "reason": "frontage 39.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012130758",
+   "reason": "frontage 31.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012131706",
+   "reason": "frontage 35.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012132009",
+   "reason": "frontage 96.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012132532",
+   "reason": "frontage 138.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012133031",
+   "reason": "frontage 40.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012134704",
+   "reason": "frontage 59.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012135128",
+   "reason": "frontage 97.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012135158",
+   "reason": "frontage 96.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012135225",
+   "reason": "frontage 95.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012138144",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012142164",
+   "reason": "frontage 42.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012142668",
+   "reason": "frontage 143.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012143104",
+   "reason": "frontage 31.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012149211",
+   "reason": "frontage 140.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152286",
+   "reason": "frontage 77.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152319",
+   "reason": "frontage 111.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152407",
+   "reason": "frontage 140.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152472",
+   "reason": "frontage 70.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152514",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152810",
+   "reason": "frontage 182.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152817",
+   "reason": "frontage 109.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152910",
+   "reason": "frontage 75.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152935",
+   "reason": "frontage 142.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012152997",
+   "reason": "frontage 121.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153105",
+   "reason": "frontage 173.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153110",
+   "reason": "frontage 97.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153323",
+   "reason": "frontage 208.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153345",
+   "reason": "frontage 85.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153386",
+   "reason": "frontage 158.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153474",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153527",
+   "reason": "frontage 111.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153567",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153578",
+   "reason": "frontage 142.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153728",
+   "reason": "frontage 179.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153797",
+   "reason": "frontage 215.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153833",
+   "reason": "frontage 159.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012153843",
+   "reason": "frontage 79.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012154260",
+   "reason": "frontage 269.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012136498",
+   "reason": "frontage 160.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012138303",
+   "reason": "frontage 71.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012138408",
+   "reason": "frontage 172.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012138616",
+   "reason": "frontage 68.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012138949",
+   "reason": "frontage 54.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012140430",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012143201",
+   "reason": "frontage 44.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012143313",
+   "reason": "frontage 95.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012143937",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012144552",
+   "reason": "frontage 56.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012145027",
+   "reason": "frontage 42.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012146637",
+   "reason": "frontage 53.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012146765",
+   "reason": "frontage 48.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012146786",
+   "reason": "frontage 55.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012147675",
+   "reason": "frontage 37.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012147769",
+   "reason": "frontage 33.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012148038",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012151809",
+   "reason": "frontage 65.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012154306",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012154351",
+   "reason": "frontage 115.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155156",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012096749"
+  },
+  {
+   "pandId": "0363100012155322",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155324",
+   "reason": "frontage 88.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155325",
+   "reason": "frontage 47.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155410",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155416",
+   "reason": "frontage 154.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155508",
+   "reason": "frontage 174.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155626",
+   "reason": "frontage 175.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155706",
+   "reason": "frontage 178.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155775",
+   "reason": "frontage 173.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155792",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155822",
+   "reason": "frontage 108.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155862",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155914",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012155935",
+   "reason": "frontage 48.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156000",
+   "reason": "frontage 92.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156085",
+   "reason": "frontage 71.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156133",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156182",
+   "reason": "frontage 115.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156245",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156299",
+   "reason": "frontage 42.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156349",
+   "reason": "frontage 70.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156364",
+   "reason": "frontage 119.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156607",
+   "reason": "frontage 105.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156673",
+   "reason": "frontage 185.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156675",
+   "reason": "frontage 180.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156700",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156769",
+   "reason": "frontage 110.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156825",
+   "reason": "frontage 116.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156839",
+   "reason": "frontage 172.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156868",
+   "reason": "frontage 115.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156932",
+   "reason": "frontage 106.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012156987",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157009",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157258",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157367",
+   "reason": "frontage 111.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157490",
+   "reason": "frontage 115.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157534",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157620",
+   "reason": "frontage 127.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157662",
+   "reason": "frontage 141.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157867",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157877",
+   "reason": "frontage 162.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157886",
+   "reason": "frontage 113.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157896",
+   "reason": "frontage 109.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157940",
+   "reason": "frontage 99.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157941",
+   "reason": "frontage 142.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012157942",
+   "reason": "frontage 110.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012154441",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012086275"
+  },
+  {
+   "pandId": "0363100012158037",
+   "reason": "frontage 184.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158053",
+   "reason": "frontage 157.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158146",
+   "reason": "frontage 43.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158258",
+   "reason": "frontage 108.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158271",
+   "reason": "frontage 93.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158357",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158359",
+   "reason": "frontage 142.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158380",
+   "reason": "frontage 140.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158381",
+   "reason": "frontage 82.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158455",
+   "reason": "frontage 70.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158458",
+   "reason": "frontage 88.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158501",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158722",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158751",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158767",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158875",
+   "reason": "frontage 124.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158908",
+   "reason": "frontage 111.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159046",
+   "reason": "frontage 113.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159064",
+   "reason": "frontage 107.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159107",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159118",
+   "reason": "frontage 114.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159208",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159212",
+   "reason": "frontage 125.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159247",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159298",
+   "reason": "frontage 138.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159424",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159526",
+   "reason": "frontage 188.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159826",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159833",
+   "reason": "frontage 72.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159855",
+   "reason": "frontage 113.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159918",
+   "reason": "frontage 174.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159935",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160161",
+   "reason": "frontage 80.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160197",
+   "reason": "frontage 119.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160199",
+   "reason": "frontage 186.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160279",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160364",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160435",
+   "reason": "frontage 115.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160449",
+   "reason": "frontage 97.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160551",
+   "reason": "frontage 183.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160693",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160764",
+   "reason": "frontage 70.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160767",
+   "reason": "frontage 42.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160816",
+   "reason": "frontage 141.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160935",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160949",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012160994",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161041",
+   "reason": "frontage 183.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012158448",
+   "reason": "frontage 174.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012159834",
+   "reason": "frontage 180.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161075",
+   "reason": "frontage 43.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161118",
+   "reason": "frontage 103.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161131",
+   "reason": "frontage 41.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161178",
+   "reason": "frontage 188.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161341",
+   "reason": "frontage 145.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161366",
+   "reason": "frontage 121.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161387",
+   "reason": "frontage 130.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161520",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161644",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161709",
+   "reason": "frontage 51.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161803",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161883",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161929",
+   "reason": "frontage 177.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161931",
+   "reason": "frontage 139.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012161999",
+   "reason": "frontage 42.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162107",
+   "reason": "frontage 141.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162114",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162132",
+   "reason": "frontage 70.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162150",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162184",
+   "reason": "frontage 70.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162205",
+   "reason": "frontage 184.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162243",
+   "reason": "frontage 109.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162413",
+   "reason": "frontage 85.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162447",
+   "reason": "frontage 152.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162479",
+   "reason": "frontage 142.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162785",
+   "reason": "frontage 94.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162814",
+   "reason": "frontage 180.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162846",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162850",
+   "reason": "frontage 173.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162866",
+   "reason": "frontage 180.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162909",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162913",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162949",
+   "reason": "frontage 172.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162998",
+   "reason": "frontage 154.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163014",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163133",
+   "reason": "frontage 164.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163229",
+   "reason": "frontage 113.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163266",
+   "reason": "frontage 70.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163399",
+   "reason": "frontage 122.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163463",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163643",
+   "reason": "frontage 222.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163682",
+   "reason": "frontage 169.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163751",
+   "reason": "frontage 115.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163752",
+   "reason": "frontage 41.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012163755",
+   "reason": "frontage 41.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164015",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164111",
+   "reason": "frontage 139.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164143",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164147",
+   "reason": "frontage 70.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012162394",
+   "reason": "frontage 170.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164297",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164304",
+   "reason": "frontage 188.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164330",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164375",
+   "reason": "frontage 114.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164434",
+   "reason": "frontage 70.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164664",
+   "reason": "frontage 136.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164816",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164835",
+   "reason": "frontage 70.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164859",
+   "reason": "frontage 139.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012164872",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165144",
+   "reason": "frontage 142.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165165",
+   "reason": "frontage 183.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165394",
+   "reason": "frontage 83.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165395",
+   "reason": "frontage 71.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165417",
+   "reason": "frontage 183.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165519",
+   "reason": "frontage 146.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165567",
+   "reason": "frontage 149.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165611",
+   "reason": "frontage 74.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165779",
+   "reason": "frontage 142.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165804",
+   "reason": "frontage 142.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165866",
+   "reason": "frontage 145.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165878",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165885",
+   "reason": "frontage 111.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165901",
+   "reason": "frontage 125.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012165940",
+   "reason": "frontage 42.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166030",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166085",
+   "reason": "frontage 218.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166168",
+   "reason": "frontage 184.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166178",
+   "reason": "frontage 122.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166258",
+   "reason": "frontage 124.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166366",
+   "reason": "frontage 115.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166457",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166484",
+   "reason": "frontage 218.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166653",
+   "reason": "frontage 148.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166660",
+   "reason": "frontage 142.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166673",
+   "reason": "frontage 181.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166683",
+   "reason": "frontage 182.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166706",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166717",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166726",
+   "reason": "frontage 88.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166849",
+   "reason": "frontage 111.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166932",
+   "reason": "frontage 167.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012166966",
+   "reason": "frontage 41.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167004",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167098",
+   "reason": "frontage 110.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167148",
+   "reason": "frontage 116.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167275",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167308",
+   "reason": "frontage 41.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167316",
+   "reason": "frontage 94.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012167364",
+   "reason": "frontage 70.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012186482",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012187010",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012187072",
+   "reason": "frontage 32.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012187240",
+   "reason": "frontage 169.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012188974",
+   "reason": "frontage 32.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012190577",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012192791",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194425",
+   "reason": "frontage 100.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012195753",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012111494"
+  },
+  {
+   "pandId": "0363100012196111",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012198216",
+   "reason": "frontage 115.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012200021",
+   "reason": "frontage 92.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012201571",
+   "reason": "frontage 190.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012203290",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012206423",
+   "reason": "frontage 105.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012207373",
+   "reason": "frontage 169.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012184235",
+   "reason": "frontage 154.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012184859",
+   "reason": "frontage 58.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012185224",
+   "reason": "frontage 184.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012189266",
+   "reason": "frontage 48.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194286",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194287",
+   "reason": "frontage 130.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194288",
+   "reason": "frontage 128.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194289",
+   "reason": "frontage 117.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194290",
+   "reason": "frontage 115.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194291",
+   "reason": "frontage 110.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194294",
+   "reason": "frontage 160.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194295",
+   "reason": "frontage 158.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194296",
+   "reason": "frontage 150.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194297",
+   "reason": "frontage 143.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194298",
+   "reason": "frontage 138.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194299",
+   "reason": "frontage 141.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194300",
+   "reason": "frontage 136.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194301",
+   "reason": "frontage 171.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194302",
+   "reason": "frontage 172.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194303",
+   "reason": "frontage 170.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194304",
+   "reason": "frontage 159.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194305",
+   "reason": "frontage 157.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194306",
+   "reason": "frontage 124.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194307",
+   "reason": "frontage 122.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194404",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194405",
+   "reason": "frontage 110.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194406",
+   "reason": "frontage 110.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194407",
+   "reason": "frontage 115.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194408",
+   "reason": "frontage 184.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194409",
+   "reason": "frontage 182.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012194412",
+   "reason": "frontage 121.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012195302",
+   "reason": "frontage 56.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012196022",
+   "reason": "frontage 47.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012203219",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012149039"
+  },
+  {
+   "pandId": "0363100012208006",
+   "reason": "frontage 32.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012208468",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012099192"
+  },
+  {
+   "pandId": "0363100012209227",
+   "reason": "frontage 158.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012209229",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012210134",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012211202",
+   "reason": "frontage 32.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012213001",
+   "reason": "frontage 31.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012213004",
+   "reason": "frontage 35.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012213054",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012217224",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012219241",
+   "reason": "frontage 185.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012219529",
+   "reason": "frontage 92.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012219743",
+   "reason": "frontage 94.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012224279",
+   "reason": "frontage 96.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012225055",
+   "reason": "frontage 96.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012225538",
+   "reason": "frontage 35.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012225587",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012227910",
+   "reason": "frontage 160.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012229538",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012126289"
+  },
+  {
+   "pandId": "0363100012233225",
+   "reason": "frontage 53.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012233689",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012234243",
+   "reason": "frontage 104.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235913",
+   "reason": "frontage 108.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235926",
+   "reason": "frontage 95.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235933",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235937",
+   "reason": "frontage 174.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235962",
+   "reason": "frontage 147.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012235980",
+   "reason": "frontage 41.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236013",
+   "reason": "frontage 176.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236034",
+   "reason": "frontage 118.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236043",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236087",
+   "reason": "frontage 154.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236104",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236105",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236247",
+   "reason": "frontage 174.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236283",
+   "reason": "frontage 96.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236365",
+   "reason": "frontage 100.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236398",
+   "reason": "frontage 140.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236446",
+   "reason": "frontage 169.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236447",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236575",
+   "reason": "frontage 274.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012208903",
+   "reason": "frontage 55.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012213002",
+   "reason": "frontage 62.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012214965",
+   "reason": "frontage 77.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012218625",
+   "reason": "sightline to Karel du Jardinstraat crosses 0363100012149039"
+  },
+  {
+   "pandId": "0363100012219732",
+   "reason": "frontage 79.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012221192",
+   "reason": "frontage 50.2 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012227823",
+   "reason": "frontage 153.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012227824",
+   "reason": "frontage 155.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012229700",
+   "reason": "frontage 55.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236593",
+   "reason": "frontage 181.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236609",
+   "reason": "frontage 266.4 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236691",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236726",
+   "reason": "frontage 141.5 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236769",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236840",
+   "reason": "frontage 143.9 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012236909",
+   "reason": "frontage 262.1 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012237035",
+   "reason": "frontage 70.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012237071",
+   "reason": "frontage 141.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012237174",
+   "reason": "no frontage on Karel du Jardinstraat: No footprint edge faces Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012237227",
+   "reason": "frontage 70.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012237374",
+   "reason": "frontage 69.8 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012240426",
+   "reason": "frontage 176.3 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012240435",
+   "reason": "frontage 252.6 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012246036",
+   "reason": "frontage 254.7 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012572322",
+   "reason": "frontage 103.0 m from Karel du Jardinstraat"
+  },
+  {
+   "pandId": "0363100012064652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078019",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086275",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099199",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102873",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125275",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125912",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126289",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134773",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149039",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012072761",
+   "alongM": 0,
+   "widthM": 7.13,
+   "eavesM": 15.1,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012099534",
+   "alongM": 9.73,
+   "widthM": 12.32,
+   "eavesM": 14.85,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080793",
+   "alongM": 22.25,
+   "widthM": 12.73,
+   "eavesM": 14.98,
+   "roofMaxM": 14.98,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079481",
+   "alongM": 34.82,
+   "widthM": 12.4,
+   "eavesM": 14.97,
+   "roofMaxM": 14.99,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102325",
+   "alongM": 44.3,
+   "widthM": 6.54,
+   "eavesM": 12.65,
+   "roofMaxM": 16.91,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012136203",
+   "alongM": 50.92,
+   "widthM": 6.7,
+   "eavesM": 15.07,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012141682",
+   "alongM": 64.59,
+   "widthM": 20.64,
+   "eavesM": 15.79,
+   "roofMaxM": 21.4,
+   "storeys3dbag": 0,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012088615",
+   "alongM": 78.46,
+   "widthM": 7.1,
+   "eavesM": 13.51,
+   "roofMaxM": 16.43,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131569",
+   "alongM": 85.31,
+   "widthM": 6.62,
+   "eavesM": 13.51,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102106",
+   "alongM": 92.31,
+   "widthM": 7.37,
+   "eavesM": 13.51,
+   "roofMaxM": 16.54,
+   "storeys3dbag": 5,
+   "builtYear": 1917,
+   "uncertainty": []
+  }
+ ]
+}

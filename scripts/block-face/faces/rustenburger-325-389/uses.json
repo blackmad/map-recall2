@@ -1,0 +1,388 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012094145",
+   "addresses": [
+    "Rustenburgerstraat 325"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 2",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000837421"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817711287,
+     "lngLat": [
+      4.8944426,
+      52.3517664
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1072PH",
+      "addr:street": "Van der Helstplein",
+      "amenity": "restaurant",
+      "check_date": "2026-05-04",
+      "contact:instagram": "kitchenimpossibleams",
+      "cuisine": "ramen",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Kitchen Impossible",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.menimpossible.com/ki"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12925741754,
+     "lngLat": [
+      4.8944165,
+      52.351835
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012071523",
+   "addresses": [
+    "Rustenburgerstraat 325A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 325A-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000799765"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925738641,
+     "lngLat": [
+      4.8942568,
+      52.3518145
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092625",
+   "addresses": [
+    "Rustenburgerstraat 327"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 327-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000799773"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109875",
+   "addresses": [
+    "Rustenburgerstraat 329"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 329-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000799781"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118277",
+   "addresses": [
+    "Rustenburgerstraat 331"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 331-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000799789"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098533",
+   "addresses": [
+    "Rustenburgerstraat 333"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 333-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000799797"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161520",
+   "addresses": [
+    "Rustenburgerstraat 335"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 335-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000799805"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163463",
+   "addresses": [
+    "Rustenburgerstraat 337"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 337-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000799813"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158357",
+   "addresses": [
+    "Rustenburgerstraat 339"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 339-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000799821"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235980",
+   "addresses": [
+    "Rustenburgerstraat 341",
+    "Rustenburgerstraat 343"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 341-H",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001020111"
+    },
+    {
+     "address": "Rustenburgerstraat 341-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012080529"
+    },
+    {
+     "address": "Rustenburgerstraat 343-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012080530"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925717153,
+     "lngLat": [
+      4.8934617,
+      52.3516993
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154306",
+   "addresses": [
+    "Rustenburgerstraat 345"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 345-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000799844"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156700",
+   "addresses": [
+    "Rustenburgerstraat 347"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 347-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000799852"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163755",
+   "addresses": [
+    "Rustenburgerstraat 349"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 349-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001001564"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166966",
+   "addresses": [
+    "Rustenburgerstraat 351"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 351-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000799866"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161131",
+   "addresses": [
+    "Rustenburgerstraat 353"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 353-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000799874"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167308",
+   "addresses": [
+    "Rustenburgerstraat 355"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 355-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000799882"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163752",
+   "addresses": [
+    "Rustenburgerstraat 357"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 357-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000799890"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156299",
+   "addresses": [
+    "Rustenburgerstraat 359"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 359-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000799898"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164664",
+   "addresses": [
+    "Ferdinand Bolstraat 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 178-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 151,
+     "bagId": "0363010003713986"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249327304,
+     "lngLat": [
+      4.8911767,
+      52.3514961
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "178-H",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-23",
+      "cuisine": "french",
+      "name": "Bar Buuf",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 471 5544",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.barbuuf.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105649607,
+     "lngLat": [
+      4.8911646,
+      52.3514354
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159298",
+   "addresses": [
+    "Ferdinand Bolstraat 176"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152407",
+   "addresses": [
+    "Ferdinand Bolstraat 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 174-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000635753"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11907040108,
+     "lngLat": [
+      4.8912049,
+      52.351612
+     ],
+     "tags": {
+      "check_date": "2025-11-23",
+      "craft": "electronics_repair",
+      "name": "GSM 020",
+      "website": "https://gsm020.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157941",
+   "addresses": [
+    "Ferdinand Bolstraat 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 172-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000635749"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332598830,
+     "lngLat": [
+      4.8912014,
+      52.3516637
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "172-H",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-23",
+      "cuisine": "indian",
+      "name": "Indian Spices & Vibes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://indianspicesandvibes.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13105637392,
+     "lngLat": [
+      4.8913021,
+      52.3516718
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165866",
+   "addresses": [
+    "Ferdinand Bolstraat 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 170-H",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000635745"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630093,
+     "lngLat": [
+      4.8912043,
+      52.3517157
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "170-H",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-23",
+      "cuisine": "pizza",
+      "name": "Mangiancora",
+      "opening_hours": "Tu-Su 16:30-22:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.mangiancoraamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165567",
+   "addresses": [
+    "Ferdinand Bolstraat 166",
+    "Ferdinand Bolstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 168-H",
+     "use": "winkelfunctie",
+     "areaM2": 170,
+     "bagId": "0363010001039176"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630058,
+     "lngLat": [
+      4.8912093,
+      52.351774
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "168-H",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2024-05-16",
+      "contact:instagram": "brittonsbakery",
+      "name": "Britton's",
+      "opening_hours": "Mo-We off; Th 08:30-16:00; Fr 08:30-17:00; Sa-Su 09:00-17:00",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://brittons.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236087",
+   "addresses": [
+    "Ferdinand Bolstraat 162",
+    "Ferdinand Bolstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 162-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000960182"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11775220969,
+     "lngLat": [
+      4.8911924,
+      52.3518702
+     ],
+     "tags": {
+      "check_date": "2024-05-16",
+      "name": "Ameo",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236447",
+   "addresses": [
+    "Ferdinand Bolstraat 158A",
+    "Ferdinand Bolstraat 158B",
+    "Ferdinand Bolstraat 158D",
+    "Ferdinand Bolstraat 158F",
+    "Ferdinand Bolstraat 158C",
+    "Ferdinand Bolstraat 158E",
+    "Ferdinand Bolstraat 158G",
+    "Ferdinand Bolstraat 158H",
+    "Ferdinand Bolstraat 158K",
+    "Ferdinand Bolstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 158A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000635721"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000635722"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000635723"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000635724"
+    },
+    {
+     "address": "Ferdinand Bolstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635725"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000635726"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000635727"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000635728"
+    },
+    {
+     "address": "Van Ostadestraat 114A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000844654"
+    },
+    {
+     "address": "Van Ostadestraat 114B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000844655"
+    },
+    {
+     "address": "Van Ostadestraat 114C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000844656"
+    },
+    {
+     "address": "Van Ostadestraat 114D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001029732"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001029739"
+    },
+    {
+     "address": "Ferdinand Bolstraat 158K",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001029741"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506636566,
+     "lngLat": [
+      4.8912007,
+      52.3520124
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "158",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-10-06",
+      "cuisine": "tapas",
+      "name": "Sol El Luna",
+      "website": "https://solelluna.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817630030,
+     "lngLat": [
+      4.8911956,
+      52.3519362
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "160",
+      "addr:postcode": "1072LT",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2024-05-16",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Djam Barber",
+      "opening_hours": "Mo-Sa 10:00-20:00; Su 12:00-18:00",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.treatwell.nl/salon/djam-barber/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

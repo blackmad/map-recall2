@@ -1,0 +1,357 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012154391",
+   "addresses": [
+    "Jan Pieter Heijestraat 82",
+    "Jan Pieter Heijestraat 84",
+    "Jan Pieter Heijestraat 86",
+    "Jan Pieter Heijestraat 88",
+    "Jan Pieter Heijestraat 90",
+    "Jan Pieter Heijestraat 92",
+    "Jan Pieter Heijestraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 82-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000686089"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000946003"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000979870"
+    },
+    {
+     "address": "Jacob van Lennepstraat 282",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000985181"
+    },
+    {
+     "address": "Jacob van Lennepstraat 286A",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000985182"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001012597"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001012598"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001012599"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001012600"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001012601"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001012602"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284G",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001012603"
+    },
+    {
+     "address": "Jacob van Lennepstraat 284K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001012604"
+    },
+    {
+     "address": "Jacob van Lennepstraat 286B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001012605"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 84-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001020238"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001027686"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 86-H",
+     "use": "winkelfunctie",
+     "areaM2": 131,
+     "bagId": "0363010001027688"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012078977"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012078978"
+    },
+    {
+     "address": "Jacob van Lennepstraat 288-H",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012078979"
+    }
+   ],
+   "units": 49,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1687467622,
+     "lngLat": [
+      4.8630274,
+      52.3639751
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "check_date:diet:vegetarian": "2025-12-13",
+      "cuisine": "fish",
+      "diet:vegetarian": "no",
+      "indoor_seating": "yes",
+      "name": "Zee Duivel",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 774 0126",
+      "website": "https://zee-duivel.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4714011113,
+     "lngLat": [
+      4.8630874,
+      52.3638392
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90-94",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-12-13",
+      "check_date:opening_hours": "2025-12-13",
+      "name": "Johnny at the spot",
+      "opening_hours": "Tu,We,Sa 11:00-18:00; Th,Fr 11:00-19:00; Su 13:00-17:00",
+      "phone": "+31 20 489 3868",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4899469722,
+     "lngLat": [
+      4.8630524,
+      52.3639387
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "female": "yes",
+      "name": "Haar in de wind",
+      "name:nl": "Haar in de wind",
+      "opening_hours": "Tu 10:00-20:00; We 09:00-19:00; Th 11:00-21:00; Fr 09:00-18:00; Sa 08:00-17:00",
+      "phone": "+31 20 737 1906",
+      "shop": "hairdresser",
+      "website": "https://www.haarindewind.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4899469723,
+     "lngLat": [
+      4.8630697,
+      52.3639085
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "cafe",
+      "check_date:opening_hours": "2023-11-04",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Rosti",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8932661547,
+     "lngLat": [
+      4.8629998,
+      52.3640238
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "82",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "diet:vegetarian": "no",
+      "indoor_seating": "yes",
+      "name": "Kashmir Lounge",
+      "outdoor_seating": "yes",
+      "shop": "cannabis",
+      "website": "https://kashmirlounge.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157641",
+   "addresses": [
+    "Jan Pieter Heijestraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686081"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1687467627,
+     "lngLat": [
+      4.8629621,
+      52.3640729
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date:opening_hours": "2023-11-04",
+      "name": "Super market Afoulki",
+      "name:nl": "Super market Afoulki",
+      "opening_hours:signed": "no",
+      "phone": "+31 20 683 5293",
+      "shop": "greengrocer",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233558",
+   "addresses": [
+    "Jan Pieter Heijestraat 76",
+    "Jan Pieter Heijestraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000944258"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1687467619,
+     "lngLat": [
+      4.8629024,
+      52.3641559
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76-78",
+      "addr:postcode": "1053GS",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "cafe",
+      "check_date": "2025-01-16",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Wakuli",
+      "opening_hours": "Mo-Fr 07:00-17:00; Sa,Su 08:00-18:00",
+      "outdoor_seating": "yes",
+      "panoramax": "92488484-2dc4-40ca-ba50-ca4fc744f9d0",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

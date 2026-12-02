@@ -1,0 +1,209 @@
+{
+ "street": "Cornelis Trooststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012093966",
+   "addresses": [
+    "Cornelis Trooststraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010001026207"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139182",
+   "addresses": [
+    "Cornelis Trooststraat 17",
+    "Cornelis Trooststraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 19-H",
+     "use": "industriefunctie",
+     "areaM2": 226,
+     "bagId": "0363010000610446"
+    },
+    {
+     "address": "Cornelis Trooststraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001026208"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154889",
+   "addresses": [
+    "Cornelis Trooststraat 21",
+    "Cornelis Trooststraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000610454"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092950",
+   "addresses": [
+    "Cornelis Trooststraat 25",
+    "Cornelis Trooststraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000610468"
+    },
+    {
+     "address": "Cornelis Trooststraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000610475"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110999",
+   "addresses": [
+    "Cornelis Trooststraat 29",
+    "Cornelis Trooststraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000610482"
+    },
+    {
+     "address": "Cornelis Trooststraat 31-H",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012098964"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130802",
+   "addresses": [
+    "Cornelis Trooststraat 33",
+    "Cornelis Trooststraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010011872101"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127517",
+   "addresses": [
+    "Cornelis Trooststraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000610516"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233574",
+   "addresses": [
+    "Cornelis Trooststraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 39-H",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000610521"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237079",
+   "addresses": [
+    "Cornelis Trooststraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 84,
+     "bagId": "0363010000610529"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130389",
+   "addresses": [
+    "Cornelis Trooststraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000610538"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103830",
+   "addresses": [
+    "Cornelis Trooststraat 45",
+    "Cornelis Trooststraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 47",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000610553"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

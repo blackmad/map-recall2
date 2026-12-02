@@ -1,0 +1,71 @@
+{
+ "street": "Van Hilligaertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126006",
+   "addresses": [
+    "Van Hilligaertstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 865,
+     "bagId": "0363010000840099"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118537",
+   "addresses": [
+    "Van Hilligaertstraat 23",
+    "Van Hilligaertstraat 25",
+    "Van Hilligaertstraat 27",
+    "Van Hilligaertstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 23-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000840104"
+    },
+    {
+     "address": "Van Hilligaertstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000840119"
+    },
+    {
+     "address": "Pijnackerstraat 46",
+     "use": "kantoorfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001004326"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3899082230,
+     "lngLat": [
+      4.8884065,
+      52.3498065
+     ],
+     "tags": {
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

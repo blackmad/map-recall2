@@ -1,0 +1,134 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012240345",
+   "addresses": [
+    "Rustenburgerstraat 438"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 438",
+     "use": "onderwijsfunctie",
+     "areaM2": 1000,
+     "bagId": "0363010012068273"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1491563739,
+     "lngLat": [
+      4.8877224,
+      52.3511941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "438",
+      "addr:postcode": "1072HK",
+      "addr:street": "Rustenburgerstraat",
+      "amenity": "school",
+      "description": "bovenbouw",
+      "education": "school",
+      "isced:level": "2;3",
+      "landuse": "education",
+      "name": "College ZUYD",
+      "operator": "ZAAM",
+      "operator:website": "https://www.zaam.nl",
+      "operator:wikidata": "Q2066194",
+      "phone": "+31 20 662 4883",
+      "school": "secondary",
+      "website": "https://collegezuyd.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 15.6
+    },
+    {
+     "type": "way",
+     "id": 1491563739,
+     "lngLat": [
+      4.8877224,
+      52.3511941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "438",
+      "addr:postcode": "1072HK",
+      "addr:street": "Rustenburgerstraat",
+      "amenity": "school",
+      "description": "bovenbouw",
+      "education": "school",
+      "isced:level": "2;3",
+      "landuse": "education",
+      "name": "College ZUYD",
+      "operator": "ZAAM",
+      "operator:website": "https://www.zaam.nl",
+      "operator:wikidata": "Q2066194",
+      "phone": "+31 20 662 4883",
+      "school": "secondary",
+      "website": "https://collegezuyd.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 15.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236320",
+   "addresses": [
+    "Rustenburgerstraat 436"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 436",
+     "use": "onderwijsfunctie",
+     "areaM2": 2372,
+     "bagId": "0363010000800201"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1767428567,
+     "lngLat": [
+      4.8884428,
+      52.3511885
+     ],
+     "tags": {
+      "amenity": "school",
+      "name": "Rustenburger"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4681601840,
+     "lngLat": [
+      4.8881929,
+      52.3511887
+     ],
+     "tags": {
+      "amenity": "dancing_school",
+      "check_date": "2025-06-19",
+      "education": "dancing_school",
+      "name": "Dansacademie Lucia Marthas",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

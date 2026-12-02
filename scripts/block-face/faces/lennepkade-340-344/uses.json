@@ -1,0 +1,57 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236514",
+   "addresses": [
+    "Jacob van Lennepkade 344"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 344-H",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000681172"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167338",
+   "addresses": [
+    "Jacob van Lennepkade 342"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 342-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000681167"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236654",
+   "addresses": [
+    "Jacob van Lennepkade 340"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 340-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000681163"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

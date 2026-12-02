@@ -1,0 +1,186 @@
+{
+ "street": "Jozef Israëlskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012099252",
+   "addresses": [
+    "Jozef Israëlskade 29",
+    "Jozef Israëlskade 30A",
+    "Jozef Israëlskade 30B",
+    "Jozef Israëlskade 30C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 29",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695639"
+    },
+    {
+     "address": "Jozef Israëlskade 30A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695640"
+    },
+    {
+     "address": "Jozef Israëlskade 30B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000695641"
+    },
+    {
+     "address": "Jozef Israëlskade 30C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000695642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087484",
+   "addresses": [
+    "Jozef Israëlskade 31B",
+    "Jozef Israëlskade 31D",
+    "Jozef Israëlskade 31C",
+    "Jozef Israëlskade 31E",
+    "Jozef Israëlskade 31A",
+    "Jozef Israëlskade 32C",
+    "Jozef Israëlskade 32D",
+    "Jozef Israëlskade 32A",
+    "Jozef Israëlskade 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 31B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000695644"
+    },
+    {
+     "address": "Jozef Israëlskade 31D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000695646"
+    },
+    {
+     "address": "Jozef Israëlskade 32C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000695649"
+    },
+    {
+     "address": "Jozef Israëlskade 32D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000695650"
+    },
+    {
+     "address": "Jozef Israëlskade 32A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000695647"
+    },
+    {
+     "address": "Jozef Israëlskade 31E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012589193"
+    },
+    {
+     "address": "Jozef Israëlskade 31A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000695643"
+    },
+    {
+     "address": "Jozef Israëlskade 32B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695648"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146088",
+   "addresses": [
+    "Jozef Israëlskade 33B",
+    "Jozef Israëlskade 33C",
+    "Jozef Israëlskade 33A",
+    "Jozef Israëlskade 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 33B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000695652"
+    },
+    {
+     "address": "Jozef Israëlskade 33C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000695653"
+    },
+    {
+     "address": "Jozef Israëlskade 34",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000695654"
+    },
+    {
+     "address": "Jozef Israëlskade 33A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000695651"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139438",
+   "addresses": [
+    "Jozef Israëlskade 35B",
+    "Jozef Israëlskade 35D",
+    "Jozef Israëlskade 35C",
+    "Jozef Israëlskade 35A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 35B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000695656"
+    },
+    {
+     "address": "Jozef Israëlskade 35D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695658"
+    },
+    {
+     "address": "Jozef Israëlskade 35C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000695657"
+    },
+    {
+     "address": "Jozef Israëlskade 35A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000695655"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

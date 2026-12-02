@@ -1,0 +1,255 @@
+{
+ "street": "Jacob van Lennepstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080474",
+   "addresses": [
+    "Jacob van Lennepstraat 360"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 360-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682405"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100697",
+   "addresses": [
+    "Jacob van Lennepstraat 358"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 358-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081126",
+   "addresses": [
+    "Jacob van Lennepstraat 354",
+    "Jacob van Lennepstraat 356"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 356-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000682389"
+    },
+    {
+     "address": "Jacob van Lennepstraat 354-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000682381"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084780",
+   "addresses": [
+    "Jacob van Lennepstraat 352"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 352-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000682373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142759",
+   "addresses": [
+    "Jacob van Lennepstraat 350"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 350-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682365"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130701",
+   "addresses": [
+    "Jacob van Lennepstraat 346",
+    "Jacob van Lennepstraat 348"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 346-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000682349"
+    },
+    {
+     "address": "Jacob van Lennepstraat 348-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000682357"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137906",
+   "addresses": [
+    "Jacob van Lennepstraat 344"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 344-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682341"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096111",
+   "addresses": [
+    "Jacob van Lennepstraat 342"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 342-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682333"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078716",
+   "addresses": [
+    "Jacob van Lennepstraat 340"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 340-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682325"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087556",
+   "addresses": [
+    "Jacob van Lennepstraat 338"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 338-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682317"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120227",
+   "addresses": [
+    "Jacob van Lennepstraat 336"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 336-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682309"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088454",
+   "addresses": [
+    "Jacob van Lennepstraat 334"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 334-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000682301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093751",
+   "addresses": [
+    "Jacob van Lennepstraat 328",
+    "Jacob van Lennepstraat 330",
+    "Jacob van Lennepstraat 332"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000682281"
+    },
+    {
+     "address": "Jacob van Lennepstraat 332",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000682292"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116536",
+   "addresses": [
+    "Jacob van Lennepstraat 326"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepstraat 326-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000682273"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

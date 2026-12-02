@@ -1,0 +1,436 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163320",
+   "addresses": [
+    "Ceintuurbaan 218",
+    "Ceintuurbaan 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 218-H",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000602700"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630523,
+     "lngLat": [
+      4.8882131,
+      52.3522379
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "218-H",
+      "addr:postcode": "1072GD",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Amsterdam Ceintuurbaan",
+      "brand": "Odin",
+      "brand:website": "https://www.odin.nl/",
+      "brand:wikidata": "Q114839627",
+      "description": "coöperatieve supermarkt",
+      "name": "Odin",
+      "opening_hours": "Mo-Sa 08:30-18:00; Su 10:00-18:00",
+      "operator": "Odin",
+      "operator:wikidata": "Q114839627",
+      "organic": "only",
+      "phone": "+31 20 47 06 077",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.odin.nl/over-odin/winkels/-27323-odin-amsterdam-ceintuurbaan/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164303",
+   "addresses": [
+    "Ceintuurbaan 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 216-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000602694"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159221",
+   "addresses": [
+    "Ceintuurbaan 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 214-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000602687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155318",
+   "addresses": [
+    "Ceintuurbaan 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 212-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000602679"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332994758,
+     "lngLat": [
+      4.8879755,
+      52.3522156
+     ],
+     "tags": {
+      "name": "B. van Erve installateur",
+      "shop": "fireplace",
+      "website": "https://www.bvanerve.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159992",
+   "addresses": [
+    "Ceintuurbaan 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 210-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000602671"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332994756,
+     "lngLat": [
+      4.8878941,
+      52.3522054
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Thai Deum",
+      "website": "https://www.thaideum.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153581",
+   "addresses": [
+    "Ceintuurbaan 208"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 208-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000602663"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153242",
+   "addresses": [
+    "Ceintuurbaan 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 206-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001030071"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630451,
+     "lngLat": [
+      4.8877293,
+      52.3521728
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "206-H",
+      "addr:postcode": "1072GC",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "theatre",
+      "name": "Vice Versa",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://vice-comedy.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156477",
+   "addresses": [
+    "Ceintuurbaan 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 204-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001002642"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166487",
+   "addresses": [
+    "Ceintuurbaan 202"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 202-H",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000602642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166222",
+   "addresses": [
+    "Ceintuurbaan 200"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 200-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000602635"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332994749,
+     "lngLat": [
+      4.8874879,
+      52.3521482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "200",
+      "addr:postcode": "1072GC",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2023-05-12",
+      "name": "Quick lijsten",
+      "old_name": "Cor Niekel Kunstschildersmaterialen",
+      "shop": "frame",
+      "website": "https://www.quicklijsten.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162915",
+   "addresses": [
+    "Ceintuurbaan 198"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 198-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000602627"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167303",
+   "addresses": [
+    "Ceintuurbaan 196"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 196-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000602618"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7649774576,
+     "lngLat": [
+      4.8873192,
+      52.3521047
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2023-05-12",
+      "name": "Jaspers",
+      "website": "https://restaurantjaspers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237188",
+   "addresses": [
+    "Ceintuurbaan 192",
+    "Ceintuurbaan 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 193-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000801360"
+    },
+    {
+     "address": "Ceintuurbaan 194-H",
+     "use": "winkelfunctie",
+     "areaM2": 223,
+     "bagId": "0363010001001952"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332994743,
+     "lngLat": [
+      4.88718,
+      52.3521096
+     ],
+     "tags": {
+      "name": "Harman Tapijt & Vinyl",
+      "shop": "furniture",
+      "website": "https://harmanvloeren.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163864",
+   "addresses": [
+    "Ceintuurbaan 190"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 190-H",
+     "use": "winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000602592"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156712",
+   "addresses": [
+    "Ceintuurbaan 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 188-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000602584"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630297,
+     "lngLat": [
+      4.8870059,
+      52.3520834
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "188-H",
+      "addr:postcode": "1072GC",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Amsterdam Ceintuurbaan",
+      "brand": "BrainWash",
+      "brand:website": "https://www.brainwash-kappers.nl",
+      "brand:wikidata": "Q114905133",
+      "name": "BrainWash",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "phone": "+31 20 8208935",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.brainwash-kappers.nl/salons/brainwash-amsterdam-ceintuurbaan"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

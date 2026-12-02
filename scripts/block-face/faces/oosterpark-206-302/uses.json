@@ -1,0 +1,478 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091343",
+   "addresses": [
+    "Eerste Oosterparkstraat 236",
+    "Eerste Oosterparkstraat 240",
+    "Eerste Oosterparkstraat 242",
+    "Eerste Oosterparkstraat 244",
+    "Eerste Oosterparkstraat 246",
+    "Eerste Oosterparkstraat 248",
+    "Eerste Oosterparkstraat 250",
+    "Eerste Oosterparkstraat 252",
+    "Eerste Oosterparkstraat 254",
+    "Eerste Oosterparkstraat 256",
+    "Eerste Oosterparkstraat 258",
+    "Eerste Oosterparkstraat 260",
+    "Eerste Oosterparkstraat 262",
+    "Eerste Oosterparkstraat 264",
+    "Eerste Oosterparkstraat 266",
+    "Eerste Oosterparkstraat 268",
+    "Eerste Oosterparkstraat 270",
+    "Eerste Oosterparkstraat 272",
+    "Eerste Oosterparkstraat 274",
+    "Eerste Oosterparkstraat 276",
+    "Eerste Oosterparkstraat 278",
+    "Eerste Oosterparkstraat 280",
+    "Eerste Oosterparkstraat 282",
+    "Eerste Oosterparkstraat 284",
+    "Eerste Oosterparkstraat 286",
+    "Eerste Oosterparkstraat 288",
+    "Eerste Oosterparkstraat 290",
+    "Eerste Oosterparkstraat 292",
+    "Eerste Oosterparkstraat 294",
+    "Eerste Oosterparkstraat 296",
+    "Eerste Oosterparkstraat 298",
+    "Eerste Oosterparkstraat 300",
+    "Eerste Oosterparkstraat 302"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 258",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000553940"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 248",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000551343"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 256",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000553883"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 274",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000560418"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 260",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000559237"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 262",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000559238"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 270",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000559239"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 272",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000559302"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 276",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000588766"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 284",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000588800"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 286",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000588952"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 288",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000588954"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 290",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000588955"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 292",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591245"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 250",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591246"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 264",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591371"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 294",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000591401"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 236",
+     "use": "winkelfunctie",
+     "areaM2": 426,
+     "bagId": "0363010000752016"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 296",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000758894"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 252",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000763570"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 266",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000763571"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 280",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000763601"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 302",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000763602"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 282",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000766639"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 240",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000777547"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 244",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000784581"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 242",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000783991"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 246",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000866227"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 298",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000944253"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 300",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000944257"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 254",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000945806"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 268",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000945807"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 278",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000945808"
+    },
+    {
+     "address": "Beukenweg 2A",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001001653"
+    },
+    {
+     "address": "Beukenweg 2B",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001001654"
+    }
+   ],
+   "units": 35,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2095611814,
+     "lngLat": [
+      4.9173471,
+      52.3578588
+     ],
+     "tags": {
+      "name": "Bloemenboetiek Patrick",
+      "shop": "florist",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2363281645,
+     "lngLat": [
+      4.9173863,
+      52.3577977
+     ],
+     "tags": {
+      "female": "yes",
+      "male": "yes",
+      "name": "Hair Point",
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2825255221,
+     "lngLat": [
+      4.916839,
+      52.3577641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "236",
+      "addr:postcode": "1091HM",
+      "addr:street": "Eerste Oosterparkstraat",
+      "email": "info@delokatie.org",
+      "name": "Kringloopbedrijf de Lokatie",
+      "opening_hours": "Mo-Fr 10:00-17:00; Sa 10:00-17:00",
+      "phone": "+31 20 463 1115",
+      "second_hand": "yes",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.delokatie.org/winkels/oost-1e-oosterparkstraat-236",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5387471515,
+     "lngLat": [
+      4.9171463,
+      52.3579127
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012094544",
+   "addresses": [
+    "Eerste Oosterparkstraat 206",
+    "Eerste Oosterparkstraat 208",
+    "Eerste Oosterparkstraat 210",
+    "Eerste Oosterparkstraat 212",
+    "Eerste Oosterparkstraat 214",
+    "Eerste Oosterparkstraat 216",
+    "Eerste Oosterparkstraat 218",
+    "Eerste Oosterparkstraat 220",
+    "Eerste Oosterparkstraat 222",
+    "Eerste Oosterparkstraat 224",
+    "Eerste Oosterparkstraat 226",
+    "Eerste Oosterparkstraat 228",
+    "Eerste Oosterparkstraat 230",
+    "Eerste Oosterparkstraat 234"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 234",
+     "use": "winkelfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000752224"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 230",
+     "use": "winkelfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000752225"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 226",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000751706"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000751737"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000751738"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000751797"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000751798"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 220",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000751799"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000751800"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 228",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000751890"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 222",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000751891"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000944255"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 224",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000944256"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000945805"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138120,
+     "lngLat": [
+      4.9166001,
+      52.3576932
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "234",
+      "addr:postcode": "1091HM",
+      "addr:street": "Eerste Oosterparkstraat",
+      "branch": "Amsterdam Oosterpark",
+      "brand": "Run2Day",
+      "brand:website": "https://www.run2day.nl",
+      "brand:wikidata": "Q124628974",
+      "email": "oosterpark@run2day.nl",
+      "name": "Run2Day",
+      "phone": "+31 20 665 4262",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "sport": "running",
+      "website": "https://www.run2day.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

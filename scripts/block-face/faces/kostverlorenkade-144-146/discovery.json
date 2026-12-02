@@ -1,0 +1,406 @@
+{
+ "street": "Tweede Kostverlorenkade",
+ "seed": "0363100012233430",
+ "members": [
+  "0363100012233430",
+  "0363100012103795"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012233430 (face continues: 132754 072302)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012103795 (face continues: 105095 129314 085419)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061544",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012063022",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012064197",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012074770",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012078297",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012078361",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012078716",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012079064",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012081126",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012084780",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012085257",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012088187",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012095025",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012096111",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012096690",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012097906",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012098236",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012104012",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012109140",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012061459",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012063474",
+   "reason": "sightline to Tweede Kostverlorenkade crosses 0363100012063475"
+  },
+  {
+   "pandId": "0363100012069628",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012074472",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012076591",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012078851",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012079195",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012080474",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012080900",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012082005",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012087829",
+   "reason": "sightline to Tweede Kostverlorenkade crosses 0363100012105095"
+  },
+  {
+   "pandId": "0363100012089075",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012094073",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012097663",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012098512",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012100697",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012102290",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012105667",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012109112",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012109203",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012110713",
+   "reason": "frontage 49.9 m from Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012114233",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012115321",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012123120",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012125173",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012125772",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012129490",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012130701",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012133021",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012137906",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012139620",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012142421",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012142759",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012142904",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012143661",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012154556",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012114556",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012116078",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012121504",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012123199",
+   "reason": "sightline to Tweede Kostverlorenkade crosses 0363100012132754"
+  },
+  {
+   "pandId": "0363100012124128",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012126020",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012129450",
+   "reason": "sightline to Tweede Kostverlorenkade crosses 0363100012094030"
+  },
+  {
+   "pandId": "0363100012134564",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012134630",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012136164",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012136853",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012137121",
+   "reason": "frontage 51.0 m from Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012138974",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012142281",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012143111",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012158887",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012158912",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012159757",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012160497",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012160529",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012162398",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012164072",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012164642",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012166172",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012166646",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012184361",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012192723",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012202288",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012235981",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012236964",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012203862",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012216241",
+   "reason": "sightline to Tweede Kostverlorenkade crosses 0363100012141920"
+  },
+  {
+   "pandId": "0363100012218083",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012218420",
+   "reason": "no frontage on Tweede Kostverlorenkade: No footprint edge faces Tweede Kostverlorenkade"
+  },
+  {
+   "pandId": "0363100012194193",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012233430",
+   "alongM": 0,
+   "widthM": 9.74,
+   "eavesM": 12.81,
+   "roofMaxM": 18.29,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012103795",
+   "alongM": 7.9,
+   "widthM": 6.07,
+   "eavesM": 12.81,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "street": "Beukenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163251",
+   "addresses": [
+    "Beukenweg 10",
+    "Beukenweg 10A",
+    "Beukenweg 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 10-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000583484"
+    },
+    {
+     "address": "Beukenweg 10A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012148153"
+    },
+    {
+     "address": "Beukenweg 10B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012148154"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153828",
+   "addresses": [
+    "Beukenweg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001009787"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281647,
+     "lngLat": [
+      4.917503,
+      52.3576461
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-06-19",
+      "name": "Piramide 1",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166113",
+   "addresses": [
+    "Beukenweg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000583468"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166482",
+   "addresses": [
+    "Beukenweg 4"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281644,
+     "lngLat": [
+      4.9174467,
+      52.3577223
+     ],
+     "tags": {
+      "check_date": "2024-06-02",
+      "name": "Anna's Optiek",
+      "shop": "optician",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

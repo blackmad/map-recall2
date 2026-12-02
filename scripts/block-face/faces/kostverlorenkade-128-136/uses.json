@@ -1,0 +1,117 @@
+{
+ "street": "Tweede Kostverlorenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155097",
+   "addresses": [
+    "Tweede Kostverlorenkade 128",
+    "Tweede Kostverlorenkade 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 128-H",
+     "use": "industriefunctie",
+     "areaM2": 233,
+     "bagId": "0363010000552365"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138156",
+   "addresses": [
+    "Tweede Kostverlorenkade 130",
+    "Tweede Kostverlorenkade 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 130-H",
+     "use": "winkelfunctie",
+     "areaM2": 280,
+     "bagId": "0363010000552372"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233519",
+   "addresses": [
+    "Tweede Kostverlorenkade 132",
+    "Tweede Kostverlorenkade 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 132-H",
+     "use": "sportfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000552379"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 132-H",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012566197"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 133-H",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012566198"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237391",
+   "addresses": [
+    "Tweede Kostverlorenkade 134",
+    "Tweede Kostverlorenkade 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 135-H",
+     "use": "kantoorfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012566203"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 134-H",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012566202"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 134-H",
+     "use": "sportfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000552386"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132074",
+   "addresses": [
+    "Tweede Kostverlorenkade 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 136-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000552393"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

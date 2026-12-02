@@ -1,0 +1,357 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236900",
+   "addresses": [
+    "Rustenburgerstraat 426"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162726",
+   "addresses": [
+    "Rustenburgerstraat 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 424-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000800154"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153724",
+   "addresses": [
+    "Rustenburgerstraat 422"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 422-H",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010000800146"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160060",
+   "addresses": [
+    "Rustenburgerstraat 420"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 420-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000800138"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153756",
+   "addresses": [
+    "Rustenburgerstraat 418"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 418-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800130"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162177",
+   "addresses": [
+    "Rustenburgerstraat 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 416-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800122"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154121",
+   "addresses": [
+    "Rustenburgerstraat 414B",
+    "Rustenburgerstraat 414A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 414B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000800117"
+    },
+    {
+     "address": "Rustenburgerstraat 414A",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000979724"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158040",
+   "addresses": [
+    "Rustenburgerstraat 412"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 412-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800106"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161021",
+   "addresses": [
+    "Rustenburgerstraat 410B",
+    "Rustenburgerstraat 410C",
+    "Rustenburgerstraat 410A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 410B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000800100"
+    },
+    {
+     "address": "Rustenburgerstraat 410C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000800101"
+    },
+    {
+     "address": "Rustenburgerstraat 410A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000979607"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161178",
+   "addresses": [
+    "Rustenburgerstraat 408"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 408-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001001428"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158037",
+   "addresses": [
+    "Rustenburgerstraat 406"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 406-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000800083"
+    },
+    {
+     "address": "Rustenburgerstraat 406-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010011211302"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153728",
+   "addresses": [
+    "Rustenburgerstraat 404"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 404-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000800075"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155508",
+   "addresses": [
+    "Rustenburgerstraat 402"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 402-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800067"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163682",
+   "addresses": [
+    "Rustenburgerstraat 400"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 400-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000800059"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163133",
+   "addresses": [
+    "Rustenburgerstraat 398"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 398-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000800051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153833",
+   "addresses": [
+    "Rustenburgerstraat 396"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 396-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000800043"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817633856,
+     "lngLat": [
+      4.8908043,
+      52.3514587
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "396-H",
+      "addr:postcode": "1072HH",
+      "addr:street": "Rustenburgerstraat",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/bohemian-loft-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162998",
+   "addresses": [
+    "Rustenburgerstraat 394"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 394-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000800035"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925692415,
+     "lngLat": [
+      4.8908947,
+      52.3513939
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166653",
+   "addresses": [
+    "Rustenburgerstraat 392"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 392-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000800027"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

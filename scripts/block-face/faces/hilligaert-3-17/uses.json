@@ -1,0 +1,250 @@
+{
+ "street": "Van Hilligaertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012075577",
+   "addresses": [
+    "Van Hilligaertstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001005516"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065675",
+   "addresses": [
+    "Van Hilligaertstraat 5",
+    "Van Hilligaertstraat 5A",
+    "Van Hilligaertstraat 5B",
+    "Van Hilligaertstraat 5C",
+    "Van Hilligaertstraat 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000957548"
+    },
+    {
+     "address": "Van Hilligaertstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012106934"
+    },
+    {
+     "address": "Van Hilligaertstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012106935"
+    },
+    {
+     "address": "Van Hilligaertstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012106936"
+    },
+    {
+     "address": "Van Hilligaertstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012106937"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128974",
+   "addresses": [
+    "Van Hilligaertstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000840044"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092012",
+   "addresses": [
+    "Van Hilligaertstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000840051"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2647744802,
+     "lngLat": [
+      4.8872736,
+      52.3498815
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "Hare Krishna Nederland",
+      "religion": "hindu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012102011",
+   "addresses": [
+    "Van Hilligaertstraat 11E",
+    "Van Hilligaertstraat 11A",
+    "Van Hilligaertstraat 11C",
+    "Van Hilligaertstraat 11D",
+    "Van Hilligaertstraat 11",
+    "Van Hilligaertstraat 11B",
+    "Van Hilligaertstraat 11F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012582936"
+    },
+    {
+     "address": "Van Hilligaertstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012582932"
+    },
+    {
+     "address": "Van Hilligaertstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012582934"
+    },
+    {
+     "address": "Van Hilligaertstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012582935"
+    },
+    {
+     "address": "Van Hilligaertstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012582933"
+    },
+    {
+     "address": "Van Hilligaertstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000840059"
+    },
+    {
+     "address": "Van Hilligaertstraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012582931"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071316",
+   "addresses": [
+    "Van Hilligaertstraat 13",
+    "Van Hilligaertstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 13-H",
+     "use": "kantoorfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001026328"
+    },
+    {
+     "address": "Van Hilligaertstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010012073251"
+    },
+    {
+     "address": "Van Hilligaertstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012073252"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 427990181,
+     "lngLat": [
+      4.8876144,
+      52.3498725
+     ],
+     "tags": {
+      "shop": "butcher"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012096387",
+   "addresses": [
+    "Van Hilligaertstraat 17",
+    "Van Hilligaertstraat 17A",
+    "Van Hilligaertstraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 17-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000840083"
+    },
+    {
+     "address": "Van Hilligaertstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012118349"
+    },
+    {
+     "address": "Van Hilligaertstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118350"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

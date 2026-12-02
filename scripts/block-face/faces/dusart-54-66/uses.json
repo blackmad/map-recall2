@@ -1,0 +1,121 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236890",
+   "addresses": [
+    "Dusartstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 66-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001982011"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065305",
+   "addresses": [
+    "Dusartstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000628057"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112032",
+   "addresses": [
+    "Dusartstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000628049"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080434",
+   "addresses": [
+    "Dusartstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000628041"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138888",
+   "addresses": [
+    "Dusartstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000628032"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090302",
+   "addresses": [
+    "Dusartstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000628024"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132022",
+   "addresses": [
+    "Dusartstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 427",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000795769"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

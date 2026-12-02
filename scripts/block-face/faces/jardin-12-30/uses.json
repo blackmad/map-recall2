@@ -1,0 +1,139 @@
+{
+ "street": "Karel du Jardinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012070807",
+   "addresses": [
+    "Karel du Jardinstraat 28",
+    "Karel du Jardinstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 28-H",
+     "use": "kantoorfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000698349"
+    },
+    {
+     "address": "Karel du Jardinstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012076512"
+    },
+    {
+     "address": "Karel du Jardinstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012076513"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102846",
+   "addresses": [
+    "Karel du Jardinstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 541,
+     "bagId": "0363010000698341"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128091",
+   "addresses": [
+    "Karel du Jardinstraat 22",
+    "Karel du Jardinstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698325"
+    },
+    {
+     "address": "Karel du Jardinstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698333"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078019",
+   "addresses": [
+    "Karel du Jardinstraat 18",
+    "Karel du Jardinstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698309"
+    },
+    {
+     "address": "Karel du Jardinstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698317"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101327",
+   "addresses": [
+    "Karel du Jardinstraat 14",
+    "Karel du Jardinstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698301"
+    },
+    {
+     "address": "Karel du Jardinstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000698293"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085018",
+   "addresses": [
+    "Karel du Jardinstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000698285"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

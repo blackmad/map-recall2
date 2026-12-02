@@ -1,0 +1,57 @@
+{
+ "street": "Cornelis Trooststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159834",
+   "addresses": [
+    "Cornelis Trooststraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 79-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000610654"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158448",
+   "addresses": [
+    "Cornelis Trooststraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000610658"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162394",
+   "addresses": [
+    "Cornelis Trooststraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001165454"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

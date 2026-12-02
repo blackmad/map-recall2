@@ -1,0 +1,97 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161931",
+   "addresses": [
+    "Van Ostadestraat 143",
+    "Van Ostadestraat 143A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 143A",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010012566403"
+    },
+    {
+     "address": "Van Ostadestraat 143-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000844767"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164111",
+   "addresses": [
+    "Van Ostadestraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 145-H",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010012095431"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164859",
+   "addresses": [
+    "Van Ostadestraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 147-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001170610"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709969,
+     "lngLat": [
+      4.894689,
+      52.3526288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147-H",
+      "addr:postcode": "1072SW",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "ice_cream",
+      "branch": "De Pijp",
+      "check_date": "2024-07-23",
+      "indoor_seating": "yes",
+      "name": "Massimo Gelato",
+      "opening_hours": "Mo-Su 10:00-23:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 737 2131",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.massimogelato.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "street": "Pijnackerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103766",
+   "addresses": [
+    "Pijnackerstraat 32",
+    "Pijnackerstraat 34",
+    "Pijnackerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 2087,
+     "bagId": "0363010000776799"
+    },
+    {
+     "address": "Pijnackerstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 632,
+     "bagId": "0363010012128254"
+    },
+    {
+     "address": "Pijnackerstraat 36",
+     "use": "winkelfunctie",
+     "areaM2": 1102,
+     "bagId": "0363010012128255"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151815",
+   "addresses": [
+    "Pijnackerstraat 28",
+    "Pijnackerstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000776791"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126682",
+   "addresses": [
+    "Pijnackerstraat 24",
+    "Pijnackerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000776783"
+    },
+    {
+     "address": "Pijnackerstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000776787"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104109",
+   "addresses": [
+    "Pijnackerstraat 20",
+    "Pijnackerstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 20-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000776775"
+    },
+    {
+     "address": "Pijnackerstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000776779"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107260",
+   "addresses": [
+    "Pijnackerstraat 16",
+    "Pijnackerstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000776765"
+    },
+    {
+     "address": "Pijnackerstraat 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000776770"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104375",
+   "addresses": [
+    "Pijnackerstraat 12",
+    "Pijnackerstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000776757"
+    },
+    {
+     "address": "Pijnackerstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001002647"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507076861,
+     "lngLat": [
+      4.8896157,
+      52.3502968
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1072JT",
+      "addr:street": "Pijnackerstraat",
+      "amenity": "fast_food",
+      "name": "Johan"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012072090",
+   "addresses": [
+    "Pijnackerstraat 8",
+    "Pijnackerstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000776747"
+    },
+    {
+     "address": "Pijnackerstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000776752"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115968",
+   "addresses": [
+    "Pijnackerstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pijnackerstraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011118465"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3899082229,
+     "lngLat": [
+      4.8898522,
+      52.3504094
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1072JT",
+      "addr:street": "Pijnackerstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-10-15",
+      "contact:instagram": "@trevisamsterdam",
+      "cuisine": "italian",
+      "delivery": "yes",
+      "diet:vegan": "only",
+      "indoor_seating": "yes",
+      "name": "Trevi's",
+      "opening_hours": "Mo 17:00-22:00; We-Su 17:00-22:00",
+      "phone": "+31 6 11204115",
+      "reservation": "recommended",
+      "takeaway": "yes",
+      "website": "https://www.trevisamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012112459",
+   "addresses": [
+    "Pijnackerstraat 2",
+    "Pijnackerstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 68",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000610633"
+    },
+    {
+     "address": "Pijnackerstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000776735"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507078020,
+     "lngLat": [
+      4.8898445,
+      52.3505507
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Cafe Plakhoek"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

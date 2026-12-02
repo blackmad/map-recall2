@@ -1,0 +1,164 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142042",
+   "addresses": [
+    "Van Kinsbergenstraat 57A",
+    "Van Kinsbergenstraat 57C",
+    "Van Kinsbergenstraat 57D",
+    "Van Kinsbergenstraat 57B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000841514"
+    },
+    {
+     "address": "Van Kinsbergenstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841516"
+    },
+    {
+     "address": "Van Kinsbergenstraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000841517"
+    },
+    {
+     "address": "Van Kinsbergenstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000841515"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126616",
+   "addresses": [
+    "Van Kinsbergenstraat 59A",
+    "Van Kinsbergenstraat 59C",
+    "Van Kinsbergenstraat 59B",
+    "Van Kinsbergenstraat 59D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841522"
+    },
+    {
+     "address": "Van Kinsbergenstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000841524"
+    },
+    {
+     "address": "Van Kinsbergenstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000841523"
+    },
+    {
+     "address": "Van Kinsbergenstraat 59D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000841525"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072765",
+   "addresses": [
+    "Van Kinsbergenstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000841530"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130098",
+   "addresses": [
+    "Van Kinsbergenstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 63-H",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841538"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093032",
+   "addresses": [
+    "Van Kinsbergenstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000841546"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124380",
+   "addresses": [
+    "Van Kinsbergenstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841554"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152200",
+   "addresses": [
+    "Van Kinsbergenstraat 69",
+    "Van Kinsbergenstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 71",
+     "use": "kantoorfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000841562"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

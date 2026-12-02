@@ -1,0 +1,307 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157662",
+   "addresses": [
+    "Rustenburgerstraat 391"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 391-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001963350"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165519",
+   "addresses": [
+    "Rustenburgerstraat 393"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 393-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000800031"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162447",
+   "addresses": [
+    "Rustenburgerstraat 395"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 395-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000800039"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158053",
+   "addresses": [
+    "Rustenburgerstraat 397"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 397-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800047"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157877",
+   "addresses": [
+    "Rustenburgerstraat 399"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 399-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800055"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166932",
+   "addresses": [
+    "Rustenburgerstraat 401"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 401-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000800063"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162949",
+   "addresses": [
+    "Rustenburgerstraat 403"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 403-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800071"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161929",
+   "addresses": [
+    "Rustenburgerstraat 405"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 405-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800079"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925663799,
+     "lngLat": [
+      4.8904129,
+      52.3512829
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160551",
+   "addresses": [
+    "Rustenburgerstraat 407"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 407-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000800087"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164304",
+   "addresses": [
+    "Rustenburgerstraat 409"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 409-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000800094"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166402",
+   "addresses": [
+    "Rustenburgerstraat 411"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 411-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000800102"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164844",
+   "addresses": [
+    "Rustenburgerstraat 413"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 413-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000800110"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155922",
+   "addresses": [
+    "Rustenburgerstraat 415"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 415-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000800118"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161506",
+   "addresses": [
+    "Rustenburgerstraat 417"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 417-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000800126"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156259",
+   "addresses": [
+    "Rustenburgerstraat 419"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 419-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800134"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161479",
+   "addresses": [
+    "Rustenburgerstraat 421"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 421-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000800142"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126205",
+   "addresses": [
+    "Rustenburgerstraat 423"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 423-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800150"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161205",
+   "addresses": [
+    "Rustenburgerstraat 425"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

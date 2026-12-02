@@ -1,0 +1,125 @@
+{
+ "street": "Populierenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012131980",
+   "addresses": [
+    "Populierenweg 11A",
+    "Populierenweg 11B",
+    "Populierenweg 11C",
+    "Populierenweg 11D",
+    "Populierenweg 12A",
+    "Populierenweg 12B",
+    "Populierenweg 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Populierenweg 11A",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000779650"
+    },
+    {
+     "address": "Populierenweg 11B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779651"
+    },
+    {
+     "address": "Populierenweg 11C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779652"
+    },
+    {
+     "address": "Populierenweg 11D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779653"
+    },
+    {
+     "address": "Populierenweg 12A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779654"
+    },
+    {
+     "address": "Populierenweg 12B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779655"
+    },
+    {
+     "address": "Populierenweg 12C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779656"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097025",
+   "addresses": [
+    "Populierenweg 13A",
+    "Populierenweg 13B",
+    "Populierenweg 13C",
+    "Populierenweg 14A",
+    "Populierenweg 14B",
+    "Populierenweg 14C",
+    "Populierenweg 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Populierenweg 13A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779657"
+    },
+    {
+     "address": "Populierenweg 13B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779658"
+    },
+    {
+     "address": "Populierenweg 13C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000779659"
+    },
+    {
+     "address": "Populierenweg 14A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779660"
+    },
+    {
+     "address": "Populierenweg 14B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779661"
+    },
+    {
+     "address": "Populierenweg 14C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000779662"
+    },
+    {
+     "address": "Populierenweg 14D",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000779663"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

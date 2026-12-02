@@ -1,0 +1,176 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089455",
+   "addresses": [
+    "Tweede Oosterparkstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 115",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000868093"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12889165279,
+     "lngLat": [
+      4.9120744,
+      52.355828
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "node",
+     "id": 12889180202,
+     "lngLat": [
+      4.9119944,
+      52.3558339
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012062369",
+   "addresses": [
+    "Tweede Oosterparkstraat 3",
+    "Tweede Oosterparkstraat 5",
+    "Tweede Oosterparkstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000552896"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000552910"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116876",
+   "addresses": [
+    "Tweede Oosterparkstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000552923"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077177",
+   "addresses": [
+    "Tweede Oosterparkstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 33",
+     "use": "onderwijsfunctie",
+     "areaM2": 2151,
+     "bagId": "0363010001009914"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1452334824,
+     "lngLat": [
+      4.9126759,
+      52.356301
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1091HV",
+      "addr:street": "Tweede Oosterparkstraat",
+      "amenity": "school",
+      "description": "deelschool van Metis Montessori Lyceum",
+      "education": "school",
+      "email": "kiemm@msa.nl",
+      "isced:level": "2;3",
+      "landuse": "education",
+      "name": "Kiem Montessori",
+      "operator": "Montessori Scholengemeenschap Amsterdam",
+      "operator:website": "https://msa.nl",
+      "operator:wikidata": "Q52220519",
+      "pedagogy": "montessori",
+      "phone": "+31 20 5979340",
+      "school": "secondary",
+      "website": "https://www.kiemmontessori.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 30.8
+    },
+    {
+     "type": "way",
+     "id": 1452334824,
+     "lngLat": [
+      4.9126759,
+      52.356301
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1091HV",
+      "addr:street": "Tweede Oosterparkstraat",
+      "amenity": "school",
+      "description": "deelschool van Metis Montessori Lyceum",
+      "education": "school",
+      "email": "kiemm@msa.nl",
+      "isced:level": "2;3",
+      "landuse": "education",
+      "name": "Kiem Montessori",
+      "operator": "Montessori Scholengemeenschap Amsterdam",
+      "operator:website": "https://msa.nl",
+      "operator:wikidata": "Q52220519",
+      "pedagogy": "montessori",
+      "phone": "+31 20 5979340",
+      "school": "secondary",
+      "website": "https://www.kiemmontessori.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 30.8
+    }
+   ]
+  }
+ ]
+}

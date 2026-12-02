@@ -1,0 +1,110 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100120",
+   "addresses": [
+    "Lutmastraat 1",
+    "Lutmastraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000730172"
+    },
+    {
+     "address": "Lutmastraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000730181"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147675",
+   "addresses": [
+    "Lutmastraat 5",
+    "Lutmastraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730199"
+    },
+    {
+     "address": "Lutmastraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000730189"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093867",
+   "addresses": [
+    "Lutmastraat 9",
+    "Lutmastraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 11-H",
+     "use": "onderwijsfunctie,woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000730217"
+    },
+    {
+     "address": "Lutmastraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000730208"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103179",
+   "addresses": [
+    "Lutmastraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000730226"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070110",
+   "addresses": [
+    "Lutmastraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 15-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000730235"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

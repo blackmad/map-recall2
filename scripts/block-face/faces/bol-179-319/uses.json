@@ -1,0 +1,605 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151809",
+   "addresses": [
+    "Ferdinand Bolstraat 179",
+    "Ferdinand Bolstraat 181",
+    "Ferdinand Bolstraat 183",
+    "Ferdinand Bolstraat 185",
+    "Ferdinand Bolstraat 187",
+    "Ferdinand Bolstraat 189",
+    "Ferdinand Bolstraat 191",
+    "Ferdinand Bolstraat 193",
+    "Ferdinand Bolstraat 195A",
+    "Ferdinand Bolstraat 195B",
+    "Ferdinand Bolstraat 195C",
+    "Ferdinand Bolstraat 195D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635764"
+    },
+    {
+     "address": "Ferdinand Bolstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635769"
+    },
+    {
+     "address": "Ferdinand Bolstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000635774"
+    },
+    {
+     "address": "Ferdinand Bolstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635779"
+    },
+    {
+     "address": "Ferdinand Bolstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635784"
+    },
+    {
+     "address": "Ferdinand Bolstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635786"
+    },
+    {
+     "address": "Ferdinand Bolstraat 191",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635788"
+    },
+    {
+     "address": "Ferdinand Bolstraat 193",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000635790"
+    },
+    {
+     "address": "Ferdinand Bolstraat 195A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000954954"
+    },
+    {
+     "address": "Ferdinand Bolstraat 195B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000954955"
+    },
+    {
+     "address": "Ferdinand Bolstraat 195C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000954956"
+    },
+    {
+     "address": "Ferdinand Bolstraat 195D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000954957"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086295",
+   "addresses": [
+    "Ferdinand Bolstraat 203",
+    "Ferdinand Bolstraat 205",
+    "Ferdinand Bolstraat 207",
+    "Ferdinand Bolstraat 209",
+    "Ferdinand Bolstraat 211",
+    "Ferdinand Bolstraat 213"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 203",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000635792"
+    },
+    {
+     "address": "Ferdinand Bolstraat 205",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635793"
+    },
+    {
+     "address": "Ferdinand Bolstraat 207",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000635794"
+    },
+    {
+     "address": "Ferdinand Bolstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635795"
+    },
+    {
+     "address": "Ferdinand Bolstraat 211",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000635796"
+    },
+    {
+     "address": "Ferdinand Bolstraat 213",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635797"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7093384881,
+     "lngLat": [
+      4.8917522,
+      52.3503011
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012116076",
+   "addresses": [
+    "Ferdinand Bolstraat 215",
+    "Ferdinand Bolstraat 217",
+    "Ferdinand Bolstraat 219",
+    "Ferdinand Bolstraat 221",
+    "Ferdinand Bolstraat 223",
+    "Ferdinand Bolstraat 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 215",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000635798"
+    },
+    {
+     "address": "Ferdinand Bolstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635799"
+    },
+    {
+     "address": "Ferdinand Bolstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000635800"
+    },
+    {
+     "address": "Ferdinand Bolstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000635801"
+    },
+    {
+     "address": "Ferdinand Bolstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000635802"
+    },
+    {
+     "address": "Ferdinand Bolstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635803"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7093384880,
+     "lngLat": [
+      4.8917293,
+      52.3501502
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084805",
+   "addresses": [
+    "Ferdinand Bolstraat 227",
+    "Ferdinand Bolstraat 229",
+    "Ferdinand Bolstraat 231",
+    "Ferdinand Bolstraat 233",
+    "Ferdinand Bolstraat 235",
+    "Ferdinand Bolstraat 237",
+    "Ferdinand Bolstraat 239",
+    "Ferdinand Bolstraat 241",
+    "Ferdinand Bolstraat 243",
+    "Ferdinand Bolstraat 245",
+    "Ferdinand Bolstraat 247",
+    "Ferdinand Bolstraat 249",
+    "Ferdinand Bolstraat 251",
+    "Ferdinand Bolstraat 253",
+    "Ferdinand Bolstraat 255",
+    "Ferdinand Bolstraat 257",
+    "Ferdinand Bolstraat 259",
+    "Ferdinand Bolstraat 261",
+    "Ferdinand Bolstraat 263",
+    "Ferdinand Bolstraat 265",
+    "Ferdinand Bolstraat 267",
+    "Ferdinand Bolstraat 269",
+    "Ferdinand Bolstraat 271",
+    "Ferdinand Bolstraat 273",
+    "Ferdinand Bolstraat 275",
+    "Ferdinand Bolstraat 277",
+    "Ferdinand Bolstraat 279",
+    "Ferdinand Bolstraat 281",
+    "Ferdinand Bolstraat 283",
+    "Ferdinand Bolstraat 285",
+    "Ferdinand Bolstraat 287",
+    "Ferdinand Bolstraat 289",
+    "Ferdinand Bolstraat 291",
+    "Ferdinand Bolstraat 293",
+    "Ferdinand Bolstraat 295",
+    "Ferdinand Bolstraat 297"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 227",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000635804"
+    },
+    {
+     "address": "Ferdinand Bolstraat 229",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000635805"
+    },
+    {
+     "address": "Ferdinand Bolstraat 231",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635806"
+    },
+    {
+     "address": "Ferdinand Bolstraat 233",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000635807"
+    },
+    {
+     "address": "Ferdinand Bolstraat 235",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635808"
+    },
+    {
+     "address": "Ferdinand Bolstraat 237",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000635809"
+    },
+    {
+     "address": "Ferdinand Bolstraat 239",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635810"
+    },
+    {
+     "address": "Ferdinand Bolstraat 241",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635811"
+    },
+    {
+     "address": "Ferdinand Bolstraat 243",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635814"
+    },
+    {
+     "address": "Ferdinand Bolstraat 245",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000635815"
+    },
+    {
+     "address": "Ferdinand Bolstraat 247",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635816"
+    },
+    {
+     "address": "Ferdinand Bolstraat 249",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635817"
+    },
+    {
+     "address": "Ferdinand Bolstraat 251",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635818"
+    },
+    {
+     "address": "Ferdinand Bolstraat 253",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000635819"
+    },
+    {
+     "address": "Ferdinand Bolstraat 255",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635820"
+    },
+    {
+     "address": "Ferdinand Bolstraat 257",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000635821"
+    },
+    {
+     "address": "Ferdinand Bolstraat 259",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635822"
+    },
+    {
+     "address": "Ferdinand Bolstraat 261",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635823"
+    },
+    {
+     "address": "Ferdinand Bolstraat 263",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635824"
+    },
+    {
+     "address": "Ferdinand Bolstraat 265",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000635825"
+    },
+    {
+     "address": "Ferdinand Bolstraat 267",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635826"
+    },
+    {
+     "address": "Ferdinand Bolstraat 269",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635827"
+    },
+    {
+     "address": "Ferdinand Bolstraat 271",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635828"
+    },
+    {
+     "address": "Ferdinand Bolstraat 273",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000635829"
+    },
+    {
+     "address": "Ferdinand Bolstraat 275",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635830"
+    },
+    {
+     "address": "Ferdinand Bolstraat 277",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000635831"
+    },
+    {
+     "address": "Ferdinand Bolstraat 279",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000635832"
+    },
+    {
+     "address": "Ferdinand Bolstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635833"
+    },
+    {
+     "address": "Ferdinand Bolstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000635834"
+    },
+    {
+     "address": "Ferdinand Bolstraat 285",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635835"
+    },
+    {
+     "address": "Ferdinand Bolstraat 287",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000635836"
+    },
+    {
+     "address": "Ferdinand Bolstraat 289",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000635837"
+    },
+    {
+     "address": "Ferdinand Bolstraat 291",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000635838"
+    },
+    {
+     "address": "Ferdinand Bolstraat 293",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635839"
+    },
+    {
+     "address": "Ferdinand Bolstraat 295",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000635840"
+    },
+    {
+     "address": "Ferdinand Bolstraat 297",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000635841"
+    }
+   ],
+   "units": 36,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7093384879,
+     "lngLat": [
+      4.8917016,
+      52.3499815
+     ],
+     "tags": {
+      "amenity": "bench"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012126009",
+   "addresses": [
+    "Ferdinand Bolstraat 299",
+    "Ferdinand Bolstraat 301",
+    "Ferdinand Bolstraat 303",
+    "Ferdinand Bolstraat 305",
+    "Ferdinand Bolstraat 307",
+    "Ferdinand Bolstraat 309"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 299",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000635842"
+    },
+    {
+     "address": "Ferdinand Bolstraat 301",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635843"
+    },
+    {
+     "address": "Ferdinand Bolstraat 303",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000635844"
+    },
+    {
+     "address": "Ferdinand Bolstraat 305",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635845"
+    },
+    {
+     "address": "Ferdinand Bolstraat 307",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000635846"
+    },
+    {
+     "address": "Ferdinand Bolstraat 309",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000635847"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140430",
+   "addresses": [
+    "Ferdinand Bolstraat 311",
+    "Ferdinand Bolstraat 313",
+    "Ferdinand Bolstraat 315",
+    "Ferdinand Bolstraat 317",
+    "Ferdinand Bolstraat 319"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 311",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000635848"
+    },
+    {
+     "address": "Ferdinand Bolstraat 313",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635849"
+    },
+    {
+     "address": "Ferdinand Bolstraat 315",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000635850"
+    },
+    {
+     "address": "Ferdinand Bolstraat 317",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000635851"
+    },
+    {
+     "address": "Ferdinand Bolstraat 319",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000635852"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "street": "Cornelis Trooststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077297",
+   "addresses": [
+    "Cornelis Trooststraat 38",
+    "Cornelis Trooststraat 40",
+    "Cornelis Trooststraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 38",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000610520"
+    },
+    {
+     "address": "Cornelis Trooststraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000984140"
+    },
+    {
+     "address": "Pijnackerstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001004323"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34045186,
+     "lngLat": [
+      4.8886114,
+      52.3500811
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1072JV",
+      "addr:street": "Pijnackerstraat",
+      "brand": "ALDI",
+      "brand:website": "https://www.aldi.nl",
+      "brand:wikidata": "Q41171373",
+      "brand:wikipedia": "nl:Aldi",
+      "name": "ALDI",
+      "opening_hours": "Mo-Sa 08:00-20:00; Su 10:00-19:00",
+      "phone": "+31 79 344 0440",
+      "shop": "supermarket",
+      "website": "https://www.aldi.nl/supermarkt/amsterdam/pijnackerstraat-36/3187572.html"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012144030",
+   "addresses": [
+    "Cornelis Trooststraat 34",
+    "Cornelis Trooststraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000610511"
+    },
+    {
+     "address": "Cornelis Trooststraat 36-O",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010000610512"
+    },
+    {
+     "address": "Cornelis Trooststraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000610503"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133283",
+   "addresses": [
+    "Cornelis Trooststraat 30",
+    "Cornelis Trooststraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000610486"
+    },
+    {
+     "address": "Cornelis Trooststraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000610495"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239636",
+   "addresses": [
+    "Cornelis Trooststraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010012064217"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089038",
+   "addresses": [
+    "Cornelis Trooststraat 22",
+    "Cornelis Trooststraat 24",
+    "Cornelis Trooststraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 139,
+     "bagId": "0363010000610458"
+    },
+    {
+     "address": "Cornelis Trooststraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 373,
+     "bagId": "0363010012064218"
+    },
+    {
+     "address": "Cornelis Trooststraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012173628"
+    },
+    {
+     "address": "Cornelis Trooststraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012173629"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067572",
+   "addresses": [
+    "Cornelis Trooststraat 18",
+    "Cornelis Trooststraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000610450"
+    },
+    {
+     "address": "Ruysdaelkade 243-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010001002786"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109002",
+   "addresses": [
+    "Cornelis Trooststraat 10",
+    "Cornelis Trooststraat 12",
+    "Cornelis Trooststraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000610423"
+    },
+    {
+     "address": "Cornelis Trooststraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000610432"
+    },
+    {
+     "address": "Cornelis Trooststraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012095908"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108298",
+   "addresses": [
+    "Cornelis Trooststraat 6",
+    "Cornelis Trooststraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000610415"
+    },
+    {
+     "address": "Cornelis Trooststraat 8-H",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010000610419"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146557",
+   "addresses": [
+    "Cornelis Trooststraat 2",
+    "Cornelis Trooststraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000610411"
+    },
+    {
+     "address": "Ruysdaelkade 235",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000789197"
+    },
+    {
+     "address": "Ruysdaelkade 237",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000801408"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

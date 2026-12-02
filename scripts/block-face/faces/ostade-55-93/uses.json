@@ -1,0 +1,494 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083942",
+   "addresses": [
+    "Van Ostadestraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000792669"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2765957705,
+     "lngLat": [
+      4.8895188,
+      52.3519638
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1072SN",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "cafe",
+      "diet:vegan": "only",
+      "internet_access": "no",
+      "name": "Molli Chaoot",
+      "opening_hours": "\"https://radar.squat.net/en/amsterdam/molli-chaoot/events?language=en\"",
+      "website": "https://molli.squat.net/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162515",
+   "addresses": [
+    "Van Ostadestraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000984262"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162455",
+   "addresses": [
+    "Van Ostadestraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001009985"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237174",
+   "addresses": [
+    "Van Ostadestraat 61",
+    "Van Ostadestraat 63",
+    "Van Ostadestraat 65",
+    "Van Ostadestraat 67",
+    "Van Ostadestraat 69A",
+    "Van Ostadestraat 69B",
+    "Van Ostadestraat 69C",
+    "Van Ostadestraat 69D",
+    "Van Ostadestraat 69E",
+    "Van Ostadestraat 71C",
+    "Van Ostadestraat 71D",
+    "Van Ostadestraat 71E",
+    "Van Ostadestraat 71A",
+    "Van Ostadestraat 71B",
+    "Van Ostadestraat 73E",
+    "Van Ostadestraat 73A",
+    "Van Ostadestraat 73B",
+    "Van Ostadestraat 73C",
+    "Van Ostadestraat 73D",
+    "Van Ostadestraat 75A",
+    "Van Ostadestraat 75B",
+    "Van Ostadestraat 75C",
+    "Van Ostadestraat 75D",
+    "Van Ostadestraat 75E",
+    "Van Ostadestraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 61",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001982806"
+    },
+    {
+     "address": "Van Ostadestraat 63",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001982807"
+    },
+    {
+     "address": "Van Ostadestraat 65",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001982808"
+    },
+    {
+     "address": "Van Ostadestraat 67",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001982809"
+    },
+    {
+     "address": "Van Ostadestraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982810"
+    },
+    {
+     "address": "Van Ostadestraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982811"
+    },
+    {
+     "address": "Van Ostadestraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982812"
+    },
+    {
+     "address": "Van Ostadestraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982813"
+    },
+    {
+     "address": "Van Ostadestraat 69E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001982814"
+    },
+    {
+     "address": "Van Ostadestraat 71C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982815"
+    },
+    {
+     "address": "Van Ostadestraat 71D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982816"
+    },
+    {
+     "address": "Van Ostadestraat 71E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001982817"
+    },
+    {
+     "address": "Van Ostadestraat 71A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001982818"
+    },
+    {
+     "address": "Van Ostadestraat 71B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982819"
+    },
+    {
+     "address": "Van Ostadestraat 73E",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001982820"
+    },
+    {
+     "address": "Van Ostadestraat 73A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001982821"
+    },
+    {
+     "address": "Van Ostadestraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982822"
+    },
+    {
+     "address": "Van Ostadestraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982823"
+    },
+    {
+     "address": "Van Ostadestraat 73D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982824"
+    },
+    {
+     "address": "Van Ostadestraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001982825"
+    },
+    {
+     "address": "Van Ostadestraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982826"
+    },
+    {
+     "address": "Van Ostadestraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001982827"
+    },
+    {
+     "address": "Van Ostadestraat 75D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982828"
+    },
+    {
+     "address": "Van Ostadestraat 75E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001982829"
+    },
+    {
+     "address": "Van Ostadestraat 77",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001982830"
+    }
+   ],
+   "units": 25,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159935",
+   "addresses": [
+    "Van Ostadestraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000844523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159208",
+   "addresses": [
+    "Van Ostadestraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000844531"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166706",
+   "addresses": [
+    "Van Ostadestraat 85A",
+    "Van Ostadestraat 85B",
+    "Van Ostadestraat 85C",
+    "Van Ostadestraat 85D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001032846"
+    },
+    {
+     "address": "Van Ostadestraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001032847"
+    },
+    {
+     "address": "Van Ostadestraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001032849"
+    },
+    {
+     "address": "Van Ostadestraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001032850"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164297",
+   "addresses": [
+    "Van Ostadestraat 87A",
+    "Van Ostadestraat 87B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001032851"
+    },
+    {
+     "address": "Van Ostadestraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001032852"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109025",
+   "addresses": [
+    "Van Ostadestraat 89A",
+    "Van Ostadestraat 89B",
+    "Van Ostadestraat 89C",
+    "Van Ostadestraat 89D",
+    "Van Ostadestraat 89",
+    "Van Ostadestraat 89G",
+    "Van Ostadestraat 89E",
+    "Van Ostadestraat 89F",
+    "Van Ostadestraat 93F",
+    "Van Ostadestraat 93J",
+    "Van Ostadestraat 93G",
+    "Van Ostadestraat 93K",
+    "Van Ostadestraat 93L",
+    "Van Ostadestraat 93D",
+    "Van Ostadestraat 93H",
+    "Van Ostadestraat 93M",
+    "Van Ostadestraat 93A",
+    "Van Ostadestraat 93C",
+    "Van Ostadestraat 93B",
+    "Van Ostadestraat 93E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 93F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000772156"
+    },
+    {
+     "address": "Van Ostadestraat 93J",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000771660"
+    },
+    {
+     "address": "Van Ostadestraat 93G",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000772187"
+    },
+    {
+     "address": "Van Ostadestraat 93K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000772241"
+    },
+    {
+     "address": "Van Ostadestraat 93L",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000772242"
+    },
+    {
+     "address": "Van Ostadestraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000772243"
+    },
+    {
+     "address": "Van Ostadestraat 93H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000772244"
+    },
+    {
+     "address": "Van Ostadestraat 93M",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000772245"
+    },
+    {
+     "address": "Van Ostadestraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000770759"
+    },
+    {
+     "address": "Van Ostadestraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000770760"
+    },
+    {
+     "address": "Van Ostadestraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000770761"
+    },
+    {
+     "address": "Van Ostadestraat 93E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000784239"
+    },
+    {
+     "address": "Van Ostadestraat 89D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012574296"
+    },
+    {
+     "address": "Van Ostadestraat 89",
+     "use": "onderwijsfunctie",
+     "areaM2": 274,
+     "bagId": "0363010000844551"
+    },
+    {
+     "address": "Van Ostadestraat 89A",
+     "use": "kantoorfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012574291"
+    },
+    {
+     "address": "Van Ostadestraat 89G",
+     "use": "kantoorfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012574292"
+    },
+    {
+     "address": "Van Ostadestraat 89E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012574295"
+    },
+    {
+     "address": "Van Ostadestraat 89F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012574297"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  }
+ ]
+}

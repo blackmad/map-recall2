@@ -1,0 +1,639 @@
+{
+ "street": "Borgerstraat",
+ "seed": "0363100012143519",
+ "members": [
+  "0363100012122095",
+  "0363100012071842",
+  "0363100012100847",
+  "0363100012085660",
+  "0363100012117811",
+  "0363100012118235",
+  "0363100012083703",
+  "0363100012063227",
+  "0363100012127888",
+  "0363100012143310",
+  "0363100012109647",
+  "0363100012091303",
+  "0363100012118695",
+  "0363100012143519"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012122095 (face continues: 120060)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012093995 84.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012077941",
+   "reason": "sightline to Borgerstraat crosses 0363100012087400"
+  },
+  {
+   "pandId": "0363100012077942",
+   "reason": "sightline to Borgerstraat crosses 0363100012077941"
+  },
+  {
+   "pandId": "0363100012082825",
+   "reason": "sightline to Borgerstraat crosses 0363100012077941"
+  },
+  {
+   "pandId": "0363100012107096",
+   "reason": "sightline to Borgerstraat crosses 0363100012120060"
+  },
+  {
+   "pandId": "0363100012112752",
+   "reason": "frontage 68.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012116622",
+   "reason": "frontage 68.2 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012118512",
+   "reason": "frontage 41.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012119348",
+   "reason": "sightline to Borgerstraat crosses 0363100012077941"
+  },
+  {
+   "pandId": "0363100012121222",
+   "reason": "frontage 84.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012132600",
+   "reason": "sightline to Borgerstraat crosses 0363100012107096"
+  },
+  {
+   "pandId": "0363100012071304",
+   "reason": "no frontage on Borgerstraat: No footprint edge faces Borgerstraat"
+  },
+  {
+   "pandId": "0363100012072741",
+   "reason": "frontage 75.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012080487",
+   "reason": "frontage 36.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012089600",
+   "reason": "no frontage on Borgerstraat: No footprint edge faces Borgerstraat"
+  },
+  {
+   "pandId": "0363100012100409",
+   "reason": "frontage 101.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012121072",
+   "reason": "no frontage on Borgerstraat: No footprint edge faces Borgerstraat"
+  },
+  {
+   "pandId": "0363100012126730",
+   "reason": "sightline to Borgerstraat crosses 0363100012093995"
+  },
+  {
+   "pandId": "0363100012127322",
+   "reason": "frontage 94.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012145062",
+   "reason": "frontage 37.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012146070",
+   "reason": "sightline to Borgerstraat crosses 0363100012107096"
+  },
+  {
+   "pandId": "0363100012146339",
+   "reason": "frontage 32.6 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012152677",
+   "reason": "frontage 70.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012153240",
+   "reason": "frontage 40.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012154391",
+   "reason": "sightline to Borgerstraat crosses 0363100012157641"
+  },
+  {
+   "pandId": "0363100012155568",
+   "reason": "frontage 36.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012156691",
+   "reason": "frontage 40.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012157641",
+   "reason": "sightline to Borgerstraat crosses 0363100012233558"
+  },
+  {
+   "pandId": "0363100012160063",
+   "reason": "frontage 32.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012164065",
+   "reason": "frontage 40.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012147904",
+   "reason": "frontage 101.6 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012152535",
+   "reason": "frontage 43.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012153405",
+   "reason": "frontage 73.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012153447",
+   "reason": "frontage 40.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012153818",
+   "reason": "frontage 40.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012155496",
+   "reason": "frontage 40.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012155971",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012156317",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012156907",
+   "reason": "frontage 40.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012157584",
+   "reason": "frontage 71.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012157710",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012158118",
+   "reason": "frontage 42.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012158308",
+   "reason": "frontage 74.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012158310",
+   "reason": "frontage 74.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012158666",
+   "reason": "frontage 44.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012159164",
+   "reason": "frontage 74.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012159927",
+   "reason": "frontage 73.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012159990",
+   "reason": "frontage 40.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160018",
+   "reason": "frontage 38.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160024",
+   "reason": "frontage 43.1 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160054",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160344",
+   "reason": "frontage 75.2 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160347",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012160877",
+   "reason": "frontage 74.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012161284",
+   "reason": "frontage 74.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012162489",
+   "reason": "frontage 90.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012163986",
+   "reason": "frontage 74.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012164070",
+   "reason": "frontage 42.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012164085",
+   "reason": "frontage 74.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012164263",
+   "reason": "frontage 74.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012165323",
+   "reason": "frontage 74.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012165777",
+   "reason": "frontage 43.2 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012166359",
+   "reason": "frontage 74.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012166628",
+   "reason": "frontage 75.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012167064",
+   "reason": "frontage 74.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012186173",
+   "reason": "sightline to Borgerstraat crosses 0363100012132255"
+  },
+  {
+   "pandId": "0363100012201594",
+   "reason": "sightline to Borgerstraat crosses 0363100012162707"
+  },
+  {
+   "pandId": "0363100012203069",
+   "reason": "sightline to Borgerstraat crosses 0363100012092736"
+  },
+  {
+   "pandId": "0363100012233532",
+   "reason": "frontage 38.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236048",
+   "reason": "frontage 38.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236520",
+   "reason": "frontage 38.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236528",
+   "reason": "frontage 38.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236700",
+   "reason": "frontage 75.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012167305",
+   "reason": "frontage 75.1 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012167386",
+   "reason": "frontage 40.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012188721",
+   "reason": "frontage 91.1 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012193362",
+   "reason": "frontage 119.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012193363",
+   "reason": "frontage 93.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012200900",
+   "reason": "frontage 88.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012201593",
+   "reason": "frontage 92.4 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012206870",
+   "reason": "frontage 88.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012215185",
+   "reason": "frontage 30.5 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012230638",
+   "reason": "frontage 85.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012235902",
+   "reason": "frontage 71.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012235967",
+   "reason": "frontage 35.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236064",
+   "reason": "frontage 40.0 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236156",
+   "reason": "frontage 34.3 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236481",
+   "reason": "frontage 40.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236512",
+   "reason": "frontage 72.1 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236565",
+   "reason": "frontage 74.8 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012236616",
+   "reason": "frontage 73.6 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012237373",
+   "reason": "frontage 32.7 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012571479",
+   "reason": "frontage 85.9 m from Borgerstraat"
+  },
+  {
+   "pandId": "0363100012063967",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074350",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092757",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099415",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114030",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132527",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139798",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140162",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162707",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167166",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233558",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236655",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012250609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237388",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012122095",
+   "alongM": -67.52,
+   "widthM": 7.62,
+   "eavesM": 15.66,
+   "roofMaxM": 15.67,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012071842",
+   "alongM": -61.17,
+   "widthM": 5.08,
+   "eavesM": 13.09,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100847",
+   "alongM": -56,
+   "widthM": 5.26,
+   "eavesM": 13.05,
+   "roofMaxM": 15.37,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012085660",
+   "alongM": -50.83,
+   "widthM": 5.08,
+   "eavesM": 13.18,
+   "roofMaxM": 15.57,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117811",
+   "alongM": -45.74,
+   "widthM": 5.08,
+   "eavesM": 13.23,
+   "roofMaxM": 16.85,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118235",
+   "alongM": -40.66,
+   "widthM": 5.08,
+   "eavesM": 13.11,
+   "roofMaxM": 15.91,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012083703",
+   "alongM": -35.58,
+   "widthM": 5.08,
+   "eavesM": 13.23,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012063227",
+   "alongM": -30.5,
+   "widthM": 5.08,
+   "eavesM": 13.26,
+   "roofMaxM": 15.71,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127888",
+   "alongM": -25.41,
+   "widthM": 5.08,
+   "eavesM": 13.05,
+   "roofMaxM": 15.5,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012143310",
+   "alongM": -20.33,
+   "widthM": 5.08,
+   "eavesM": 13.1,
+   "roofMaxM": 15.46,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012109647",
+   "alongM": -15.25,
+   "widthM": 5.08,
+   "eavesM": 13.01,
+   "roofMaxM": 15.34,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012091303",
+   "alongM": -10.16,
+   "widthM": 5.08,
+   "eavesM": 13.06,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118695",
+   "alongM": -5.08,
+   "widthM": 5.08,
+   "eavesM": 13.01,
+   "roofMaxM": 15.21,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012143519",
+   "alongM": 0,
+   "widthM": 5.08,
+   "eavesM": 15.81,
+   "roofMaxM": 15.84,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

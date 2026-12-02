@@ -1,0 +1,149 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077936",
+   "addresses": [
+    "Eerste Oosterparkstraat 128",
+    "Eerste Oosterparkstraat 128A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 128-H",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000548000"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 128A-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001013890"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366113359,
+     "lngLat": [
+      4.913393,
+      52.3568732
+     ],
+     "tags": {
+      "name": "Deguelle patisserie",
+      "opening_hours": "Tu-Sa 07:30-17:00; Su 09:00-13:00",
+      "shop": "bakery",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2366113372,
+     "lngLat": [
+      4.9134685,
+      52.3568903
+     ],
+     "tags": {
+      "name": "Stormany Vintage",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012116525",
+   "addresses": [
+    "Eerste Oosterparkstraat 126C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 126C-H",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000948661"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117430",
+   "addresses": [
+    "Eerste Oosterparkstraat 126B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 126B-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000547992"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366113353,
+     "lngLat": [
+      4.9132746,
+      52.3568425
+     ],
+     "tags": {
+      "name": "Total Copy Service",
+      "opening_hours": "Mo-Sa 13:00-17:00",
+      "shop": "copyshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092390",
+   "addresses": [
+    "Eerste Oosterparkstraat 126A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 126A-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547988"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12734131894,
+     "lngLat": [
+      4.9131594,
+      52.3568151
+     ],
+     "tags": {
+      "female": "yes",
+      "male": "yes",
+      "name": "Aladdin",
+      "opening_hours": "Mo-Sa 10:00-19:00",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

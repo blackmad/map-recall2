@@ -1,0 +1,488 @@
+{
+ "street": "Van Hilligaertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072796",
+   "addresses": [
+    "Van Hilligaertstraat 30A",
+    "Van Hilligaertstraat 30B",
+    "Van Hilligaertstraat 30C",
+    "Van Hilligaertstraat 30D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000840131"
+    },
+    {
+     "address": "Van Hilligaertstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840132"
+    },
+    {
+     "address": "Van Hilligaertstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840133"
+    },
+    {
+     "address": "Van Hilligaertstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840134"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151919",
+   "addresses": [
+    "Van Hilligaertstraat 28A",
+    "Van Hilligaertstraat 28B",
+    "Van Hilligaertstraat 28C",
+    "Van Hilligaertstraat 28D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840123"
+    },
+    {
+     "address": "Van Hilligaertstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840124"
+    },
+    {
+     "address": "Van Hilligaertstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840125"
+    },
+    {
+     "address": "Van Hilligaertstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840126"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137845",
+   "addresses": [
+    "Van Hilligaertstraat 26A",
+    "Van Hilligaertstraat 26B",
+    "Van Hilligaertstraat 26D",
+    "Van Hilligaertstraat 26C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840115"
+    },
+    {
+     "address": "Van Hilligaertstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840116"
+    },
+    {
+     "address": "Van Hilligaertstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840118"
+    },
+    {
+     "address": "Van Hilligaertstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840117"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094118",
+   "addresses": [
+    "Van Hilligaertstraat 24A",
+    "Van Hilligaertstraat 24B",
+    "Van Hilligaertstraat 24C",
+    "Van Hilligaertstraat 24D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840108"
+    },
+    {
+     "address": "Van Hilligaertstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840109"
+    },
+    {
+     "address": "Van Hilligaertstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840110"
+    },
+    {
+     "address": "Van Hilligaertstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840111"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072203",
+   "addresses": [
+    "Van Hilligaertstraat 22A",
+    "Van Hilligaertstraat 22B",
+    "Van Hilligaertstraat 22C",
+    "Van Hilligaertstraat 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840100"
+    },
+    {
+     "address": "Van Hilligaertstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840101"
+    },
+    {
+     "address": "Van Hilligaertstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000840102"
+    },
+    {
+     "address": "Van Hilligaertstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840103"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126400",
+   "addresses": [
+    "Van Hilligaertstraat 20A",
+    "Van Hilligaertstraat 20B",
+    "Van Hilligaertstraat 20C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000840096"
+    },
+    {
+     "address": "Van Hilligaertstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000840097"
+    },
+    {
+     "address": "Van Hilligaertstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000840098"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103019",
+   "addresses": [
+    "Van Hilligaertstraat 16C",
+    "Van Hilligaertstraat 16D",
+    "Van Hilligaertstraat 16B",
+    "Van Hilligaertstraat 16A",
+    "Van Hilligaertstraat 18A",
+    "Van Hilligaertstraat 18C",
+    "Van Hilligaertstraat 18D",
+    "Van Hilligaertstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000840081"
+    },
+    {
+     "address": "Van Hilligaertstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000840082"
+    },
+    {
+     "address": "Van Hilligaertstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000840087"
+    },
+    {
+     "address": "Van Hilligaertstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000840089"
+    },
+    {
+     "address": "Van Hilligaertstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000840090"
+    },
+    {
+     "address": "Van Hilligaertstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000840088"
+    },
+    {
+     "address": "Van Hilligaertstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840080"
+    },
+    {
+     "address": "Van Hilligaertstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000840079"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112177",
+   "addresses": [
+    "Van Hilligaertstraat 14B",
+    "Van Hilligaertstraat 14C",
+    "Van Hilligaertstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000840072"
+    },
+    {
+     "address": "Van Hilligaertstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000840073"
+    },
+    {
+     "address": "Van Hilligaertstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000840071"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137213",
+   "addresses": [
+    "Van Hilligaertstraat 12A",
+    "Van Hilligaertstraat 12B",
+    "Van Hilligaertstraat 12C",
+    "Van Hilligaertstraat 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840063"
+    },
+    {
+     "address": "Van Hilligaertstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840064"
+    },
+    {
+     "address": "Van Hilligaertstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840065"
+    },
+    {
+     "address": "Van Hilligaertstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840066"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107271",
+   "addresses": [
+    "Van Hilligaertstraat 10A",
+    "Van Hilligaertstraat 10B",
+    "Van Hilligaertstraat 10C",
+    "Van Hilligaertstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000840055"
+    },
+    {
+     "address": "Van Hilligaertstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000840056"
+    },
+    {
+     "address": "Van Hilligaertstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000840057"
+    },
+    {
+     "address": "Van Hilligaertstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000840058"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068756",
+   "addresses": [
+    "Van Hilligaertstraat 8B",
+    "Van Hilligaertstraat 8C",
+    "Van Hilligaertstraat 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000840049"
+    },
+    {
+     "address": "Van Hilligaertstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000840050"
+    },
+    {
+     "address": "Van Hilligaertstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000840048"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086211",
+   "addresses": [
+    "Van Hilligaertstraat 4A",
+    "Van Hilligaertstraat 4B",
+    "Van Hilligaertstraat 4C",
+    "Van Hilligaertstraat 4D",
+    "Van Hilligaertstraat 6B",
+    "Van Hilligaertstraat 6D",
+    "Van Hilligaertstraat 6A",
+    "Van Hilligaertstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Hilligaertstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000840032"
+    },
+    {
+     "address": "Van Hilligaertstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000840033"
+    },
+    {
+     "address": "Van Hilligaertstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000840034"
+    },
+    {
+     "address": "Van Hilligaertstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000840035"
+    },
+    {
+     "address": "Van Hilligaertstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000840041"
+    },
+    {
+     "address": "Van Hilligaertstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000840043"
+    },
+    {
+     "address": "Van Hilligaertstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000840040"
+    },
+    {
+     "address": "Van Hilligaertstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000840042"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012121850",
+   "addresses": [
+    "Ruysdaelkade 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 207-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000962043"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925664235,
+     "lngLat": [
+      4.8868422,
+      52.3513506
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155332",
+   "addresses": [
+    "Ruysdaelkade 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 209-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000801386"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164606",
+   "addresses": [
+    "Ruysdaelkade 211"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 211-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000801390"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153772",
+   "addresses": [
+    "Ruysdaelkade 213"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 213-H",
+     "use": "industriefunctie",
+     "areaM2": 131,
+     "bagId": "0363010000801394"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140275",
+   "addresses": [
+    "Ruysdaelkade 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 215",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1213,
+     "bagId": "0363010000801398"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630513,
+     "lngLat": [
+      4.8869121,
+      52.3511354
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "215",
+      "addr:postcode": "1072AW",
+      "addr:street": "Ruysdaelkade",
+      "email": "info@ooada.nl",
+      "level": "1",
+      "name": "Openbaar Onderwijs aan de Amstel",
+      "office": "educational_institution",
+      "phone": "+31 20 5776040",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ooada.nl",
+      "wikidata": "Q138762720"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8878966014,
+     "lngLat": [
+      4.8869276,
+      52.3510821
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "215",
+      "addr:postcode": "1072AW",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "kindergarten",
+      "check_date": "2025-06-19",
+      "education": "kindergarten",
+      "isced:level": "0",
+      "max_age": "4",
+      "min_age": "2 month",
+      "name": "CompaNanny",
+      "operator": "CompaNanny",
+      "operator:type": "private",
+      "website": "https://www.compananny.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12925710608,
+     "lngLat": [
+      4.8868537,
+      52.3509948
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

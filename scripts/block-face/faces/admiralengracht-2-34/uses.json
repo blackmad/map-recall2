@@ -1,0 +1,258 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012130317",
+   "addresses": [
+    "Admiralengracht 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 32-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560849"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132915",
+   "addresses": [
+    "Admiralengracht 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 30-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560841"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119155",
+   "addresses": [
+    "Admiralengracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 28-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560833"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091775",
+   "addresses": [
+    "Admiralengracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 26-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560825"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123237",
+   "addresses": [
+    "Admiralengracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 24-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000560817"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117409",
+   "addresses": [
+    "Admiralengracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 22-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560809"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132297",
+   "addresses": [
+    "Admiralengracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 20-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560801"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148612",
+   "addresses": [
+    "Admiralengracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 18-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560793"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117750",
+   "addresses": [
+    "Admiralengracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 16-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000560785"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149537",
+   "addresses": [
+    "Admiralengracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 14-H",
+     "use": "industriefunctie",
+     "areaM2": 290,
+     "bagId": "0363010001004788"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089759",
+   "addresses": [
+    "Admiralengracht 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 12-H",
+     "use": "industriefunctie",
+     "areaM2": 929,
+     "bagId": "0363010000560770"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147711",
+   "addresses": [
+    "Admiralengracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 10-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000560762"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082644",
+   "addresses": [
+    "Admiralengracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 8-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000560754"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099607",
+   "addresses": [
+    "Admiralengracht 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 6-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000560746"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134650",
+   "addresses": [
+    "Admiralengracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 4-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000560741"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125509",
+   "addresses": [
+    "Admiralengracht 2"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

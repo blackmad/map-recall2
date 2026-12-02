@@ -1,0 +1,315 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "seed": "0363100012127457",
+ "members": [
+  "0363100012127457",
+  "0363100012103667"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012163225 9.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012103667 (face continues: 132778)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012101665",
+   "reason": "frontage 101.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012065583",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012132778"
+  },
+  {
+   "pandId": "0363100012067125",
+   "reason": "frontage 44.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012068978",
+   "reason": "frontage 46.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012075560",
+   "reason": "frontage 41.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012077887",
+   "reason": "frontage 70.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012077936",
+   "reason": "frontage 69.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012084997",
+   "reason": "frontage 49.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012090207",
+   "reason": "frontage 96.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012091109",
+   "reason": "frontage 45.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012092390",
+   "reason": "frontage 69.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012096510",
+   "reason": "frontage 44.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012100386",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012070074"
+  },
+  {
+   "pandId": "0363100012101441",
+   "reason": "frontage 71.7 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012109895",
+   "reason": "frontage 63.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012116204",
+   "reason": "frontage 64.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012116525",
+   "reason": "frontage 69.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012117430",
+   "reason": "frontage 69.7 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012118444",
+   "reason": "frontage 64.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012118445",
+   "reason": "frontage 54.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012123341",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012129876"
+  },
+  {
+   "pandId": "0363100012124301",
+   "reason": "frontage 45.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012126283",
+   "reason": "frontage 101.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012127864",
+   "reason": "frontage 60.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012136465",
+   "reason": "frontage 81.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012151906",
+   "reason": "frontage 36.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152641",
+   "reason": "frontage 31.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152827",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012156051",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012092072"
+  },
+  {
+   "pandId": "0363100012156121",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012061522"
+  },
+  {
+   "pandId": "0363100012156144",
+   "reason": "frontage 46.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012157947",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012159667",
+   "reason": "frontage 34.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160141",
+   "reason": "frontage 45.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160818",
+   "reason": "frontage 38.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012161566",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012092072"
+  },
+  {
+   "pandId": "0363100012162313",
+   "reason": "sightline to Tweede Oosterparkstraat crosses 0363100012061522"
+  },
+  {
+   "pandId": "0363100012162416",
+   "reason": "frontage 71.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163071",
+   "reason": "frontage 45.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163182",
+   "reason": "frontage 45.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012186382",
+   "reason": "frontage 44.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012200484",
+   "reason": "frontage 33.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012233478",
+   "reason": "frontage 34.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012241006",
+   "reason": "frontage 72.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012246848",
+   "reason": "frontage 53.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012061522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012064394",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070074",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089493",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147144",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151829",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157016",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157449",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158524",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159773",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162644",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162672",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163816",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164104",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164527",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166996",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012127457",
+   "alongM": 0,
+   "widthM": 13.9,
+   "eavesM": 11.75,
+   "roofMaxM": 14.58,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012103667",
+   "alongM": 13.9,
+   "widthM": 13.9,
+   "eavesM": 11.6,
+   "roofMaxM": 14.98,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

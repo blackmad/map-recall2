@@ -1,0 +1,475 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160449",
+   "addresses": [
+    "Van Ostadestraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000844802"
+    },
+    {
+     "address": "Van Ostadestraat 150-O",
+     "use": "industriefunctie",
+     "areaM2": 167,
+     "bagId": "0363010001006477"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153110",
+   "addresses": [
+    "Van Ostadestraat 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 148-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000844793"
+    },
+    {
+     "address": "Van Ostadestraat 148-O",
+     "use": "kantoorfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000844794"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152817",
+   "addresses": [
+    "Van Ostadestraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 146-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000844783"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165885",
+   "addresses": [
+    "Van Ostadestraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000844771"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157886",
+   "addresses": [
+    "Van Ostadestraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000844763"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154351",
+   "addresses": [
+    "Van Ostadestraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 140-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000844756"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156868",
+   "addresses": [
+    "Van Ostadestraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 138-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000844745"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167148",
+   "addresses": [
+    "Van Ostadestraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000844740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156825",
+   "addresses": [
+    "Van Ostadestraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000844731"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236034",
+   "addresses": [
+    "Van Ostadestraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000844723"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156364",
+   "addresses": [
+    "Van Ostadestraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001024583"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152997",
+   "addresses": [
+    "Van Ostadestraat 128"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166178",
+   "addresses": [
+    "Van Ostadestraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001023805"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158875",
+   "addresses": [
+    "Van Ostadestraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000844693"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159212",
+   "addresses": [
+    "Van Ostadestraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000844687"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161387",
+   "addresses": [
+    "Van Ostadestraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000844680"
+    },
+    {
+     "address": "Van Ostadestraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012116116"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101987",
+   "addresses": [
+    "Van Ostadestraat 116L",
+    "Van Ostadestraat 116N",
+    "Van Ostadestraat 116R",
+    "Van Ostadestraat 116A",
+    "Van Ostadestraat 116D",
+    "Van Ostadestraat 116E",
+    "Van Ostadestraat 116H",
+    "Van Ostadestraat 116G",
+    "Van Ostadestraat 116B",
+    "Van Ostadestraat 116C",
+    "Van Ostadestraat 116F",
+    "Van Ostadestraat 116J",
+    "Van Ostadestraat 116M",
+    "Van Ostadestraat 116K",
+    "Van Ostadestraat 116P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 135E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000844738"
+    },
+    {
+     "address": "Ferdinand Bolstraat 131",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000994979"
+    },
+    {
+     "address": "Ferdinand Bolstraat 133",
+     "use": "winkelfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000994980"
+    },
+    {
+     "address": "Van Ostadestraat 116L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989477"
+    },
+    {
+     "address": "Van Ostadestraat 116N",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000989478"
+    },
+    {
+     "address": "Van Ostadestraat 116R",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000989479"
+    },
+    {
+     "address": "Van Ostadestraat 116A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000769460"
+    },
+    {
+     "address": "Van Ostadestraat 116D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000770018"
+    },
+    {
+     "address": "Van Ostadestraat 116E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000770543"
+    },
+    {
+     "address": "Van Ostadestraat 116H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000770544"
+    },
+    {
+     "address": "Van Ostadestraat 116G",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000770110"
+    },
+    {
+     "address": "Van Ostadestraat 116B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000770111"
+    },
+    {
+     "address": "Van Ostadestraat 116C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000770756"
+    },
+    {
+     "address": "Van Ostadestraat 116F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000770757"
+    },
+    {
+     "address": "Van Ostadestraat 116J",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000770758"
+    },
+    {
+     "address": "Ferdinand Bolstraat 135D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000777330"
+    },
+    {
+     "address": "Van Ostadestraat 116M",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000777359"
+    },
+    {
+     "address": "Van Ostadestraat 116K",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000777361"
+    },
+    {
+     "address": "Ferdinand Bolstraat 135A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000759790"
+    },
+    {
+     "address": "Ferdinand Bolstraat 135B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000759818"
+    },
+    {
+     "address": "Ferdinand Bolstraat 135C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000761372"
+    },
+    {
+     "address": "Van Ostadestraat 116P",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000777358"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 257518629,
+     "lngLat": [
+      4.8915593,
+      52.3520527
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "131",
+      "addr:postcode": "1072LG",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2026-05-20",
+      "name": "Sessions",
+      "opening_hours": "Mo-Fr 09:30-18:30; Sa 08:30-17:00; Su off",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://sessions-hair.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11910236527,
+     "lngLat": [
+      4.8915641,
+      52.3519261
+     ],
+     "tags": {
+      "check_date": "2024-05-16",
+      "name": "Budget Home Decor",
+      "shop": "bed"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

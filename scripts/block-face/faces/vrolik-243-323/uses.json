@@ -1,0 +1,640 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012240280",
+   "addresses": [
+    "Vrolikstraat 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 243-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000859136"
+    },
+    {
+     "address": "Vrolikstraat 243-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012067470"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240317",
+   "addresses": [
+    "Vrolikstraat 245",
+    "Vrolikstraat 247",
+    "Vrolikstraat 247C",
+    "Vrolikstraat 247A",
+    "Vrolikstraat 247B",
+    "Vrolikstraat 247E",
+    "Vrolikstraat 247D",
+    "Vrolikstraat 249",
+    "Vrolikstraat 249C",
+    "Vrolikstraat 249A",
+    "Vrolikstraat 249B",
+    "Vrolikstraat 249E",
+    "Vrolikstraat 249D",
+    "Vrolikstraat 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 245-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010003691849"
+    },
+    {
+     "address": "Vrolikstraat 247-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010003691853"
+    },
+    {
+     "address": "Vrolikstraat 249-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010003691858"
+    },
+    {
+     "address": "Vrolikstraat 251-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003691862"
+    },
+    {
+     "address": "Vrolikstraat 247C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068224"
+    },
+    {
+     "address": "Vrolikstraat 247A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068225"
+    },
+    {
+     "address": "Vrolikstraat 247B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012068226"
+    },
+    {
+     "address": "Vrolikstraat 247E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068227"
+    },
+    {
+     "address": "Vrolikstraat 247D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068228"
+    },
+    {
+     "address": "Vrolikstraat 249C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068229"
+    },
+    {
+     "address": "Vrolikstraat 249A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068230"
+    },
+    {
+     "address": "Vrolikstraat 249B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012068231"
+    },
+    {
+     "address": "Vrolikstraat 249E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068232"
+    },
+    {
+     "address": "Vrolikstraat 249D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068233"
+    }
+   ],
+   "units": 28,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12750721896,
+     "lngLat": [
+      4.9159525,
+      52.3556367
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167055",
+   "addresses": [
+    "Vrolikstraat 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 253-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000859176"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165404",
+   "addresses": [
+    "Vrolikstraat 255"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 255-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000859184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087544",
+   "addresses": [
+    "Vrolikstraat 257A",
+    "Vrolikstraat 257B",
+    "Vrolikstraat 257C",
+    "Vrolikstraat 257D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 257A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859192"
+    },
+    {
+     "address": "Vrolikstraat 257B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859193"
+    },
+    {
+     "address": "Vrolikstraat 257C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859194"
+    },
+    {
+     "address": "Vrolikstraat 257D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000859195"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075837",
+   "addresses": [
+    "Vrolikstraat 259A",
+    "Vrolikstraat 259B",
+    "Vrolikstraat 259E",
+    "Vrolikstraat 259C",
+    "Vrolikstraat 259D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 259A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000859200"
+    },
+    {
+     "address": "Vrolikstraat 259B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859201"
+    },
+    {
+     "address": "Vrolikstraat 259E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000859204"
+    },
+    {
+     "address": "Vrolikstraat 259C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000859202"
+    },
+    {
+     "address": "Vrolikstraat 259D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000859203"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152321",
+   "addresses": [
+    "Vrolikstraat 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 261-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000859209"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158085",
+   "addresses": [
+    "Vrolikstraat 263"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 263-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000859217"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163448",
+   "addresses": [
+    "Vrolikstraat 269",
+    "Vrolikstraat 269C",
+    "Vrolikstraat 269A",
+    "Vrolikstraat 269B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 269-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000859233"
+    },
+    {
+     "address": "Vrolikstraat 269C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000859236"
+    },
+    {
+     "address": "Vrolikstraat 269A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012074386"
+    },
+    {
+     "address": "Vrolikstraat 269B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012074388"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163747",
+   "addresses": [
+    "Vrolikstraat 271",
+    "Vrolikstraat 271C",
+    "Vrolikstraat 271A",
+    "Vrolikstraat 271B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 271-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000859241"
+    },
+    {
+     "address": "Vrolikstraat 271C",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000859245"
+    },
+    {
+     "address": "Vrolikstraat 271A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012074387"
+    },
+    {
+     "address": "Vrolikstraat 271B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012074389"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156348",
+   "addresses": [
+    "Vrolikstraat 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 273-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000859250"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063291",
+   "addresses": [
+    "Vrolikstraat 275"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 275-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000859258"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093421",
+   "addresses": [
+    "Vrolikstraat 277"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 277-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000859267"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165725",
+   "addresses": [
+    "Vrolikstraat 279",
+    "Vrolikstraat 279A",
+    "Vrolikstraat 279C",
+    "Vrolikstraat 279B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 279-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000859276"
+    },
+    {
+     "address": "Vrolikstraat 279A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012074409"
+    },
+    {
+     "address": "Vrolikstraat 279C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000859279"
+    },
+    {
+     "address": "Vrolikstraat 279B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859278"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12750721886,
+     "lngLat": [
+      4.9168495,
+      52.3558904
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156518",
+   "addresses": [
+    "Vrolikstraat 281",
+    "Vrolikstraat 283F",
+    "Vrolikstraat 283H",
+    "Vrolikstraat 283B",
+    "Vrolikstraat 283D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 281",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000859284"
+    },
+    {
+     "address": "Vrolikstraat 283F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012074440"
+    },
+    {
+     "address": "Vrolikstraat 283H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012074441"
+    },
+    {
+     "address": "Vrolikstraat 283B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012074442"
+    },
+    {
+     "address": "Vrolikstraat 283D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012074443"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6550894798,
+     "lngLat": [
+      4.9168501,
+      52.3559972
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "name": "Buurthuiskamer Oosterparkbuurt De Oase",
+      "opening_hours": "\"Afhankelijk van programmering\"",
+      "operator": "Stichting De Oase",
+      "website": "https://www.oasestichting.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164897",
+   "addresses": [
+    "Vrolikstraat 283",
+    "Vrolikstraat 283A",
+    "Vrolikstraat 283G",
+    "Vrolikstraat 283K",
+    "Vrolikstraat 283C",
+    "Vrolikstraat 283E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 283-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859292"
+    },
+    {
+     "address": "Vrolikstraat 283A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012074458"
+    },
+    {
+     "address": "Vrolikstraat 283G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012074460"
+    },
+    {
+     "address": "Vrolikstraat 283K",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012074461"
+    },
+    {
+     "address": "Vrolikstraat 283C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012074462"
+    },
+    {
+     "address": "Vrolikstraat 283E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012074463"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163281",
+   "addresses": [
+    "Vrolikstraat 285"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 285-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859300"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12750721885,
+     "lngLat": [
+      4.9170524,
+      52.3559502
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 12750721895,
+     "lngLat": [
+      4.9170812,
+      52.3559559
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "street": "Beukenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153635",
+   "addresses": [
+    "Beukenweg 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000583541"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363285245,
+     "lngLat": [
+      4.9183598,
+      52.3564747
+     ],
+     "tags": {
+      "name": "Fly Best Travel",
+      "opening_hours": "Mo-Fr 10:00-17:00",
+      "shop": "travel_agency",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237317",
+   "addresses": [
+    "Beukenweg 18A",
+    "Beukenweg 20",
+    "Beukenweg 20A",
+    "Beukenweg 22",
+    "Beukenweg 22A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 18A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583517"
+    },
+    {
+     "address": "Beukenweg 22A",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000583535"
+    },
+    {
+     "address": "Beukenweg 20A",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012092394"
+    },
+    {
+     "address": "Beukenweg 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012105519"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363285242,
+     "lngLat": [
+      4.9182919,
+      52.3565496
+     ],
+     "tags": {
+      "check_date:opening_hours": "2025-04-04",
+      "diet:halal": "yes",
+      "name": "Aissam",
+      "opening_hours:signed": "no",
+      "shop": "convenience",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2825255056,
+     "lngLat": [
+      4.91832,
+      52.3565171
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22A",
+      "addr:postcode": "1091KE",
+      "addr:street": "Beukenweg",
+      "amenity": "restaurant",
+      "cuisine": "ethiopian",
+      "diet:vegetarian": "yes",
+      "email": "kilimanjarotakemeaway2@gmail.com",
+      "name": "Kilimanjaro",
+      "opening_hours": "Mo-Su 14:00-22:00",
+      "phone": "+31 20 663 5555",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://kilimanjaro-take-me-away-restaurant.business.site/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

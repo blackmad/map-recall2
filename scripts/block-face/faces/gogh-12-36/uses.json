@@ -1,0 +1,335 @@
+{
+ "street": "Vincent van Goghstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012068764",
+   "addresses": [
+    "Vincent van Goghstraat 36A",
+    "Vincent van Goghstraat 36B",
+    "Vincent van Goghstraat 36C",
+    "Vincent van Goghstraat 36D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000854923"
+    },
+    {
+     "address": "Vincent van Goghstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000854924"
+    },
+    {
+     "address": "Vincent van Goghstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000854925"
+    },
+    {
+     "address": "Vincent van Goghstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000854926"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155028",
+   "addresses": [
+    "Vincent van Goghstraat 34A",
+    "Vincent van Goghstraat 34B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000854921"
+    },
+    {
+     "address": "Vincent van Goghstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000854922"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089487",
+   "addresses": [
+    "Vincent van Goghstraat 32A",
+    "Vincent van Goghstraat 32B",
+    "Vincent van Goghstraat 32C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000854918"
+    },
+    {
+     "address": "Vincent van Goghstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000854919"
+    },
+    {
+     "address": "Vincent van Goghstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000854920"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074787",
+   "addresses": [
+    "Vincent van Goghstraat 26A",
+    "Vincent van Goghstraat 26C",
+    "Vincent van Goghstraat 26B",
+    "Vincent van Goghstraat 28",
+    "Vincent van Goghstraat 30C",
+    "Vincent van Goghstraat 30A",
+    "Vincent van Goghstraat 30B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000854906"
+    },
+    {
+     "address": "Vincent van Goghstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000854908"
+    },
+    {
+     "address": "Vincent van Goghstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000854913"
+    },
+    {
+     "address": "Vincent van Goghstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000854917"
+    },
+    {
+     "address": "Vincent van Goghstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000854915"
+    },
+    {
+     "address": "Vincent van Goghstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000854907"
+    },
+    {
+     "address": "Vincent van Goghstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000854916"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094005",
+   "addresses": [
+    "Vincent van Goghstraat 24B",
+    "Vincent van Goghstraat 24A",
+    "Vincent van Goghstraat 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000854902"
+    },
+    {
+     "address": "Vincent van Goghstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000854901"
+    },
+    {
+     "address": "Vincent van Goghstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000854903"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145805",
+   "addresses": [
+    "Vincent van Goghstraat 20C",
+    "Vincent van Goghstraat 20D",
+    "Vincent van Goghstraat 20A",
+    "Vincent van Goghstraat 20B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000854893"
+    },
+    {
+     "address": "Vincent van Goghstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000854894"
+    },
+    {
+     "address": "Vincent van Goghstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000854891"
+    },
+    {
+     "address": "Vincent van Goghstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000854892"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104817",
+   "addresses": [
+    "Vincent van Goghstraat 18A",
+    "Vincent van Goghstraat 18C",
+    "Vincent van Goghstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000854887"
+    },
+    {
+     "address": "Vincent van Goghstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000854889"
+    },
+    {
+     "address": "Vincent van Goghstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000854888"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136996",
+   "addresses": [
+    "Vincent van Goghstraat 16A",
+    "Vincent van Goghstraat 16B",
+    "Vincent van Goghstraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854881"
+    },
+    {
+     "address": "Vincent van Goghstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000854882"
+    },
+    {
+     "address": "Vincent van Goghstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000854883"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073888",
+   "addresses": [
+    "Vincent van Goghstraat 12A",
+    "Vincent van Goghstraat 12B",
+    "Vincent van Goghstraat 12C",
+    "Vincent van Goghstraat 14B",
+    "Vincent van Goghstraat 14A",
+    "Vincent van Goghstraat 14C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vincent van Goghstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000854872"
+    },
+    {
+     "address": "Vincent van Goghstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854873"
+    },
+    {
+     "address": "Vincent van Goghstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854876"
+    },
+    {
+     "address": "Vincent van Goghstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000854874"
+    },
+    {
+     "address": "Vincent van Goghstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000854875"
+    },
+    {
+     "address": "Vincent van Goghstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000854877"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

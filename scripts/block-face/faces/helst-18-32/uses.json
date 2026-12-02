@@ -1,0 +1,212 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237374",
+   "addresses": [
+    "Tweede Van der Helststraat 28",
+    "Tweede Van der Helststraat 30",
+    "Tweede Van der Helststraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 3-H",
+     "use": "kantoorfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000837422"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925748368,
+     "lngLat": [
+      4.8947078,
+      52.3519367
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "18",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166726",
+   "addresses": [
+    "Tweede Van der Helststraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 26-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000554051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167316",
+   "addresses": [
+    "Tweede Van der Helststraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 24-H",
+     "use": "kantoorfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000554043"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077335,
+     "lngLat": [
+      4.8948175,
+      52.3522363
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    },
+    {
+     "type": "way",
+     "id": 1155077335,
+     "lngLat": [
+      4.8948175,
+      52.3522363
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157940",
+   "addresses": [
+    "Tweede Van der Helststraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010000554034"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156607",
+   "addresses": [
+    "Tweede Van der Helststraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000554025"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817712202,
+     "lngLat": [
+      4.8947403,
+      52.3523266
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1072PD",
+      "addr:street": "Tweede Van der Helststraat",
+      "check_date": "2024-07-23",
+      "name": "Grice Circular Fashion",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156769",
+   "addresses": [
+    "Tweede Van der Helststraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000554016"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817711229,
+     "lngLat": [
+      4.8947345,
+      52.3523716
+     ],
+     "tags": {
+      "addr:housenumber": "18-H",
+      "addr:postcode": "1072PD",
+      "addr:street": "Tweede Van der Helststraat",
+      "amenity": "cafe",
+      "branch": "Badeta Koffiebranders De Pijp",
+      "check_date": "2026-01-01",
+      "contact:facebook": "badetakoffie",
+      "contact:instagram": "badetacoffee",
+      "contact:website": "https://badeta.nl",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "yes",
+      "email": "info@badeta.nl",
+      "name": "Badeta Koffiebranders",
+      "note": "closed for the time being for renovations",
+      "old:opening_hours": "Mo-Su 07:30-18:00",
+      "opening_hours": "closed",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

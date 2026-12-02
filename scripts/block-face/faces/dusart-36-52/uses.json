@@ -1,0 +1,162 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167005",
+   "addresses": [
+    "Dusartstraat 50",
+    "Dusartstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 52-H",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000628009"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10970824811,
+     "lngLat": [
+      4.8892025,
+      52.3512529
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-52",
+      "addr:postcode": "1072HT",
+      "addr:street": "Dusartstraat",
+      "contact:facebook": "https://www.facebook.com/StichtingRechtswinkelAmsterdam/",
+      "contact:linkedin": "https://www.linkedin.com/company/stichting-vrienden-rechtswinkel-amsterdam/",
+      "name": "Stichting Rechtswinkel Amsterdam",
+      "office": "foundation",
+      "phone": "+31 20 673 1311",
+      "website": "https://rechtswinkelamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152443",
+   "addresses": [
+    "Dusartstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000627994"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155832",
+   "addresses": [
+    "Dusartstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001014984"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153643",
+   "addresses": [
+    "Dusartstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000627978"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152940",
+   "addresses": [
+    "Dusartstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001030215"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165976",
+   "addresses": [
+    "Dusartstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000627960"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152708",
+   "addresses": [
+    "Dusartstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 38-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000627952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163508",
+   "addresses": [
+    "Dusartstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000981682"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

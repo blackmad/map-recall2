@@ -1,0 +1,113 @@
+{
+ "street": "Lootsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137458",
+   "addresses": [
+    "Lootsstraat 10A",
+    "Lootsstraat 10B",
+    "Lootsstraat 10C",
+    "Lootsstraat 12C",
+    "Lootsstraat 12D",
+    "Lootsstraat 12B",
+    "Lootsstraat 12A",
+    "Lootsstraat 14C",
+    "Lootsstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000744018"
+    },
+    {
+     "address": "Lootsstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000743771"
+    },
+    {
+     "address": "Lootsstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000743772"
+    },
+    {
+     "address": "Lootsstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000745166"
+    },
+    {
+     "address": "Lootsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000745167"
+    },
+    {
+     "address": "Lootsstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000743833"
+    },
+    {
+     "address": "Lootsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000743834"
+    },
+    {
+     "address": "Lootsstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000745287"
+    },
+    {
+     "address": "Lootsstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010011872244"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236940",
+   "addresses": [
+    "Lootsstraat 6",
+    "Lootsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000728147"
+    },
+    {
+     "address": "Lootsstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000946004"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115499",
+   "addresses": [
+    "Lootsstraat 4"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

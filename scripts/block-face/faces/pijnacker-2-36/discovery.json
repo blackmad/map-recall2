@@ -1,0 +1,552 @@
+{
+ "street": "Pijnackerstraat",
+ "seed": "0363100012112459",
+ "members": [
+  "0363100012103766",
+  "0363100012151815",
+  "0363100012126682",
+  "0363100012104109",
+  "0363100012107260",
+  "0363100012104375",
+  "0363100012072090",
+  "0363100012115968",
+  "0363100012112459"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012126205",
+   "reason": "frontage 76.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012155922",
+   "reason": "frontage 74.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012156259",
+   "reason": "frontage 74.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012156987",
+   "reason": "frontage 64.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012157620",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012062412",
+   "reason": "frontage 51.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012065305",
+   "reason": "frontage 90.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012065877",
+   "reason": "frontage 43.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012072103",
+   "reason": "frontage 46.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012077297",
+   "reason": "sightline to Pijnackerstraat crosses 0363100012103766"
+  },
+  {
+   "pandId": "0363100012080434",
+   "reason": "frontage 94.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012082032",
+   "reason": "frontage 58.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012084912",
+   "reason": "frontage 58.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012086651",
+   "reason": "frontage 32.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012089020",
+   "reason": "frontage 47.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012098841",
+   "reason": "frontage 57.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012103830",
+   "reason": "frontage 87.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012112032",
+   "reason": "frontage 92.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012113818",
+   "reason": "frontage 54.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012114378",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012130395",
+   "reason": "frontage 35.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012130497",
+   "reason": "frontage 31.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012131814",
+   "reason": "frontage 60.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012138920",
+   "reason": "sightline to Pijnackerstraat crosses 0363100012115968"
+  },
+  {
+   "pandId": "0363100012146050",
+   "reason": "frontage 52.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012148038",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012150997",
+   "reason": "frontage 44.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012155316",
+   "reason": "frontage 37.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012156210",
+   "reason": "frontage 67.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012157245",
+   "reason": "frontage 76.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012081087",
+   "reason": "frontage 111.2 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012087088",
+   "reason": "frontage 117.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012088908",
+   "reason": "frontage 106.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012090302",
+   "reason": "frontage 98.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012128193",
+   "reason": "frontage 114.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012132022",
+   "reason": "frontage 100.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012138888",
+   "reason": "frontage 96.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012155364",
+   "reason": "frontage 75.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012157662",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012157877",
+   "reason": "frontage 87.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012158053",
+   "reason": "frontage 90.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012158751",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012160551",
+   "reason": "frontage 78.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012160935",
+   "reason": "frontage 75.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012160994",
+   "reason": "frontage 69.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161205",
+   "reason": "frontage 78.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161366",
+   "reason": "frontage 96.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161479",
+   "reason": "frontage 75.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161506",
+   "reason": "frontage 74.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161929",
+   "reason": "frontage 78.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162447",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162726",
+   "reason": "frontage 103.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162909",
+   "reason": "frontage 86.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162949",
+   "reason": "frontage 82.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012163399",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012164304",
+   "reason": "frontage 77.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012164844",
+   "reason": "frontage 66.2 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012165519",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012165901",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012166258",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012166402",
+   "reason": "frontage 74.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012166932",
+   "reason": "frontage 85.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012167004",
+   "reason": "frontage 80.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012186482",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012193674",
+   "reason": "frontage 67.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012196111",
+   "reason": "frontage 98.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012208380",
+   "reason": "frontage 66.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012210134",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012158448",
+   "reason": "frontage 41.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012158785",
+   "reason": "frontage 63.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012159210",
+   "reason": "frontage 37.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012159834",
+   "reason": "frontage 38.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162037",
+   "reason": "frontage 36.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012162394",
+   "reason": "frontage 43.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012163579",
+   "reason": "frontage 36.6 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012165718",
+   "reason": "frontage 70.2 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012184235",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012187982",
+   "reason": "frontage 43.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012201029",
+   "reason": "frontage 32.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012157743",
+   "reason": "frontage 75.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012159041",
+   "reason": "frontage 123.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012159332",
+   "reason": "frontage 120.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012159883",
+   "reason": "frontage 117.5 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012161380",
+   "reason": "frontage 78.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012165665",
+   "reason": "frontage 74.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012166970",
+   "reason": "frontage 76.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012167005",
+   "reason": "frontage 114.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012231062",
+   "reason": "frontage 58.2 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012233689",
+   "reason": "frontage 91.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012236900",
+   "reason": "frontage 104.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012211951",
+   "reason": "frontage 31.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012226199",
+   "reason": "frontage 41.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012227823",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012227824",
+   "reason": "no frontage on Pijnackerstraat: No footprint edge faces Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012231583",
+   "reason": "frontage 31.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012231584",
+   "reason": "frontage 31.1 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012236291",
+   "reason": "frontage 41.7 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012236890",
+   "reason": "frontage 88.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012237060",
+   "reason": "frontage 39.3 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012235961",
+   "reason": "frontage 125.8 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012235979",
+   "reason": "frontage 106.4 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012236320",
+   "reason": "frontage 138.9 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012236484",
+   "reason": "frontage 83.0 m from Pijnackerstraat"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126831",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185224",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012103766",
+   "alongM": -84.74,
+   "widthM": 8.92,
+   "eavesM": 15.33,
+   "roofMaxM": 17.82,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012151815",
+   "alongM": -76.54,
+   "widthM": 7.49,
+   "eavesM": 15.33,
+   "roofMaxM": 15.34,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012126682",
+   "alongM": -66.54,
+   "widthM": 12.5,
+   "eavesM": 15.45,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104109",
+   "alongM": -54.04,
+   "widthM": 12.5,
+   "eavesM": 15.66,
+   "roofMaxM": 15.7,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107260",
+   "alongM": -41.54,
+   "widthM": 12.5,
+   "eavesM": 15.66,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104375",
+   "alongM": -29.04,
+   "widthM": 12.5,
+   "eavesM": 15.45,
+   "roofMaxM": 15.62,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012072090",
+   "alongM": -16.54,
+   "widthM": 12.5,
+   "eavesM": 15.45,
+   "roofMaxM": 15.49,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012115968",
+   "alongM": -6.45,
+   "widthM": 7.68,
+   "eavesM": 15.55,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112459",
+   "alongM": 0,
+   "widthM": 5.23,
+   "eavesM": 15.54,
+   "roofMaxM": 18.22,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

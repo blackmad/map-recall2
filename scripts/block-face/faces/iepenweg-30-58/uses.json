@@ -1,0 +1,139 @@
+{
+ "street": "Iepenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090207",
+   "addresses": [
+    "Iepenweg 46",
+    "Iepenweg 48",
+    "Iepenweg 50",
+    "Iepenweg 52",
+    "Iepenweg 54",
+    "Iepenweg 56",
+    "Iepenweg 58",
+    "Iepenweg 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 46",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000676117"
+    },
+    {
+     "address": "Iepenweg 48",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000676119"
+    },
+    {
+     "address": "Iepenweg 52",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000676123"
+    },
+    {
+     "address": "Iepenweg 54",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000676125"
+    },
+    {
+     "address": "Iepenweg 56",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000676127"
+    },
+    {
+     "address": "Iepenweg 60",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000676129"
+    },
+    {
+     "address": "Iepenweg 50",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010012078110"
+    },
+    {
+     "address": "Iepenweg 58",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012078111"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136465",
+   "addresses": [
+    "Iepenweg 30",
+    "Iepenweg 32",
+    "Iepenweg 34",
+    "Iepenweg 36",
+    "Iepenweg 38",
+    "Iepenweg 40",
+    "Iepenweg 42",
+    "Iepenweg 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenweg 30",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000676100"
+    },
+    {
+     "address": "Iepenweg 32",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000676102"
+    },
+    {
+     "address": "Iepenweg 34",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000676104"
+    },
+    {
+     "address": "Iepenweg 36",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000676107"
+    },
+    {
+     "address": "Iepenweg 38",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000676109"
+    },
+    {
+     "address": "Iepenweg 40",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000676111"
+    },
+    {
+     "address": "Iepenweg 42",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000676113"
+    },
+    {
+     "address": "Iepenweg 44",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000676115"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

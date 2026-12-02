@@ -1,0 +1,66 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012235961",
+   "addresses": [
+    "Rustenburgerstraat 434"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 434-H",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000800193"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159041",
+   "addresses": [
+    "Rustenburgerstraat 432"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159332",
+   "addresses": [
+    "Rustenburgerstraat 430"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 430-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000800172"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159883",
+   "addresses": [
+    "Rustenburgerstraat 428"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 428-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000800164"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

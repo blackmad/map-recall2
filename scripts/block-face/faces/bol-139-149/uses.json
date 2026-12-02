@@ -1,0 +1,255 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155410",
+   "addresses": [
+    "Ferdinand Bolstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 139-H",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000635673"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709497,
+     "lngLat": [
+      4.8915407,
+      52.3518076
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139-H",
+      "addr:postcode": "1072LG",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2025-11-23",
+      "email": "amsterdam@kellys-expat-shopping.nl",
+      "name": "Kellys Expat Shopping",
+      "opening_hours": "Mo-Sa 09:00-18:00; Su 10:00-17:00; PH 10:00-17:00",
+      "origin": "american, british",
+      "phone": "+31 6 15180296",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.kellys-expat-shopping.nl/en/shops-11361429/amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162913",
+   "addresses": [
+    "Ferdinand Bolstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 141-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000635679"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13306064675,
+     "lngLat": [
+      4.891567,
+      52.3517531
+     ],
+     "tags": {
+      "check_date": "2025-11-23",
+      "service:bicycle:pump": "no",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236769",
+   "addresses": [
+    "Ferdinand Bolstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 143-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000944585"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709931,
+     "lngLat": [
+      4.8915399,
+      52.3517
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143-H",
+      "addr:postcode": "1072LH",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "restaurant",
+      "breakfast": "yes",
+      "check_date": "2025-11-23",
+      "cuisine": "sandwich;breakfast",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Omelegg",
+      "opening_hours": "Mo,We-Fr 07:00-16:00; Tu off; Sa-Su 08:00-16:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 370 1134",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://omelegg.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162846",
+   "addresses": [
+    "Ferdinand Bolstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 145-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000635690"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709950,
+     "lngLat": [
+      4.8915331,
+      52.3516494
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145-H",
+      "addr:postcode": "1072LH",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2025-11-23",
+      "name": "Bubblekid",
+      "opening_hours": "Mo,Su off; Tu-We,Fr 10:00-19:00; Th 10:00-21:00; Sa 10:00-17:00",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bubblekid.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159424",
+   "addresses": [
+    "Ferdinand Bolstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 147-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000635695"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 867507880,
+     "lngLat": [
+      4.891534,
+      52.3515995
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147-H",
+      "addr:postcode": "1072LH",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2025-11-23",
+      "name": "Just Ride On",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://justrideon.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161883",
+   "addresses": [
+    "Ferdinand Bolstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 149-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000635700"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709982,
+     "lngLat": [
+      4.8915441,
+      52.3515354
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "149-H",
+      "addr:postcode": "1072LH",
+      "addr:street": "Ferdinand Bolstraat",
+      "amenity": "pub",
+      "check_date": "2025-11-23",
+      "name": "Barasti",
+      "opening_hours": "Mo off; Tu-Th,Su 11:00-01:00; Fr-Sa 11:00-03:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.barastiamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "street": "Tweede Kostverlorenkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233430",
+   "addresses": [
+    "Tweede Kostverlorenkade 144",
+    "Tweede Kostverlorenkade 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 145-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000552426"
+    },
+    {
+     "address": "Tweede Kostverlorenkade 144-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000552422"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103795",
+   "addresses": [
+    "Tweede Kostverlorenkade 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Kostverlorenkade 146-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000552430"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

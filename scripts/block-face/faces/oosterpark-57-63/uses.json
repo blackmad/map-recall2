@@ -1,0 +1,170 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127457",
+   "addresses": [
+    "Tweede Oosterparkstraat 57A",
+    "Tweede Oosterparkstraat 57B",
+    "Tweede Oosterparkstraat 57C",
+    "Tweede Oosterparkstraat 57D",
+    "Tweede Oosterparkstraat 57E",
+    "Tweede Oosterparkstraat 59A",
+    "Tweede Oosterparkstraat 59B",
+    "Tweede Oosterparkstraat 59C",
+    "Tweede Oosterparkstraat 59D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000553052"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553053"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553054"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553055"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 57E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000553056"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553061"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553062"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553063"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 59D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000553064"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12889167361,
+     "lngLat": [
+      4.9138593,
+      52.3562849
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012103667",
+   "addresses": [
+    "Tweede Oosterparkstraat 61A",
+    "Tweede Oosterparkstraat 61B",
+    "Tweede Oosterparkstraat 61C",
+    "Tweede Oosterparkstraat 61D",
+    "Tweede Oosterparkstraat 61E",
+    "Tweede Oosterparkstraat 63A",
+    "Tweede Oosterparkstraat 63B",
+    "Tweede Oosterparkstraat 63C",
+    "Tweede Oosterparkstraat 63D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000553070"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553071"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553072"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553073"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 61E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000553074"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553079"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553080"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553081"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000553082"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

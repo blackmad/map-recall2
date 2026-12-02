@@ -1,0 +1,330 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012143937",
+   "addresses": [
+    "Lutmastraat 14A",
+    "Lutmastraat 14B",
+    "Lutmastraat 14C",
+    "Lutmastraat 14D",
+    "Lutmastraat 14E",
+    "Lutmastraat 16A",
+    "Lutmastraat 16B",
+    "Lutmastraat 16C",
+    "Lutmastraat 16D",
+    "Lutmastraat 16E",
+    "Lutmastraat 16F",
+    "Lutmastraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730230"
+    },
+    {
+     "address": "Lutmastraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730231"
+    },
+    {
+     "address": "Lutmastraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730232"
+    },
+    {
+     "address": "Lutmastraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730233"
+    },
+    {
+     "address": "Lutmastraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000730234"
+    },
+    {
+     "address": "Lutmastraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000730239"
+    },
+    {
+     "address": "Lutmastraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000730240"
+    },
+    {
+     "address": "Lutmastraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000730241"
+    },
+    {
+     "address": "Lutmastraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000730242"
+    },
+    {
+     "address": "Lutmastraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000730243"
+    },
+    {
+     "address": "Lutmastraat 16F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000730244"
+    },
+    {
+     "address": "Lutmastraat 18",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000730245"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095794",
+   "addresses": [
+    "Lutmastraat 10B",
+    "Lutmastraat 10C",
+    "Lutmastraat 10D",
+    "Lutmastraat 10E",
+    "Lutmastraat 10A",
+    "Lutmastraat 12A",
+    "Lutmastraat 12B",
+    "Lutmastraat 12C",
+    "Lutmastraat 12D",
+    "Lutmastraat 12E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730213"
+    },
+    {
+     "address": "Lutmastraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730214"
+    },
+    {
+     "address": "Lutmastraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000730215"
+    },
+    {
+     "address": "Lutmastraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000730216"
+    },
+    {
+     "address": "Lutmastraat 12A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000730221"
+    },
+    {
+     "address": "Lutmastraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730222"
+    },
+    {
+     "address": "Lutmastraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730223"
+    },
+    {
+     "address": "Lutmastraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730224"
+    },
+    {
+     "address": "Lutmastraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000730225"
+    },
+    {
+     "address": "Lutmastraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000730212"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077174",
+   "addresses": [
+    "Lutmastraat 2A",
+    "Lutmastraat 2B",
+    "Lutmastraat 2C",
+    "Lutmastraat 2D",
+    "Lutmastraat 2E",
+    "Lutmastraat 4A",
+    "Lutmastraat 4B",
+    "Lutmastraat 4C",
+    "Lutmastraat 4D",
+    "Lutmastraat 6A",
+    "Lutmastraat 6B",
+    "Lutmastraat 6C",
+    "Lutmastraat 6D",
+    "Lutmastraat 6E",
+    "Lutmastraat 6F",
+    "Lutmastraat 8A",
+    "Lutmastraat 8B",
+    "Lutmastraat 8C",
+    "Lutmastraat 8D",
+    "Lutmastraat 8E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730176"
+    },
+    {
+     "address": "Lutmastraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730177"
+    },
+    {
+     "address": "Lutmastraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730178"
+    },
+    {
+     "address": "Lutmastraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730179"
+    },
+    {
+     "address": "Lutmastraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000730180"
+    },
+    {
+     "address": "Lutmastraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000730185"
+    },
+    {
+     "address": "Lutmastraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730186"
+    },
+    {
+     "address": "Lutmastraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730187"
+    },
+    {
+     "address": "Lutmastraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000730188"
+    },
+    {
+     "address": "Lutmastraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730193"
+    },
+    {
+     "address": "Lutmastraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730194"
+    },
+    {
+     "address": "Lutmastraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730195"
+    },
+    {
+     "address": "Lutmastraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000730196"
+    },
+    {
+     "address": "Lutmastraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000730197"
+    },
+    {
+     "address": "Lutmastraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000730198"
+    },
+    {
+     "address": "Lutmastraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000730203"
+    },
+    {
+     "address": "Lutmastraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000730204"
+    },
+    {
+     "address": "Lutmastraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000730205"
+    },
+    {
+     "address": "Lutmastraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000730206"
+    },
+    {
+     "address": "Lutmastraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000730207"
+    }
+   ],
+   "units": 20,
+   "osm": []
+  }
+ ]
+}

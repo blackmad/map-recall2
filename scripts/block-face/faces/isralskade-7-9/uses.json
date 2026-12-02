@@ -1,0 +1,104 @@
+{
+ "street": "Jozef Israëlskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012081378",
+   "addresses": [
+    "Jozef Israëlskade 7A",
+    "Jozef Israëlskade 7C",
+    "Jozef Israëlskade 7D",
+    "Jozef Israëlskade 7B",
+    "Jozef Israëlskade 8C",
+    "Jozef Israëlskade 8B",
+    "Jozef Israëlskade 8A",
+    "Jozef Israëlskade 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 7A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695560"
+    },
+    {
+     "address": "Jozef Israëlskade 7C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000695562"
+    },
+    {
+     "address": "Jozef Israëlskade 7D",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000695563"
+    },
+    {
+     "address": "Jozef Israëlskade 8C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000695566"
+    },
+    {
+     "address": "Jozef Israëlskade 8B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695565"
+    },
+    {
+     "address": "Jozef Israëlskade 7B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000695561"
+    },
+    {
+     "address": "Jozef Israëlskade 8A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695564"
+    },
+    {
+     "address": "Jozef Israëlskade 8D",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000695567"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064284",
+   "addresses": [
+    "Jozef Israëlskade 9A",
+    "Jozef Israëlskade 9B",
+    "Jozef Israëlskade 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jozef Israëlskade 9A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000695568"
+    },
+    {
+     "address": "Jozef Israëlskade 9B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000695569"
+    },
+    {
+     "address": "Jozef Israëlskade 9C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000695570"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

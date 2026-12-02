@@ -1,0 +1,249 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012088908",
+   "addresses": [
+    "Rustenburgerstraat 429"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 429-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800168"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081087",
+   "addresses": [
+    "Rustenburgerstraat 431"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 431-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000800176"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128193",
+   "addresses": [
+    "Rustenburgerstraat 433"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 433-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000800189"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087088",
+   "addresses": [
+    "Rustenburgerstraat 435"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 435-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800197"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118940",
+   "addresses": [
+    "Rustenburgerstraat 437"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 437-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000800202"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109395",
+   "addresses": [
+    "Rustenburgerstraat 439"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 439-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000800207"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095744",
+   "addresses": [
+    "Rustenburgerstraat 441"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 441-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000800212"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236992",
+   "addresses": [
+    "Rustenburgerstraat 443"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 443-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800216"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087701",
+   "addresses": [
+    "Rustenburgerstraat 445"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 445-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000800220"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114267",
+   "addresses": [
+    "Rustenburgerstraat 447"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 447-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800224"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105602",
+   "addresses": [
+    "Rustenburgerstraat 449"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 449-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800228"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128297",
+   "addresses": [
+    "Rustenburgerstraat 451"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 451-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000800232"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123053",
+   "addresses": [
+    "Rustenburgerstraat 453"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 453-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000800236"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233636",
+   "addresses": [
+    "Rustenburgerstraat 455"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 455-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800240"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237005",
+   "addresses": [
+    "Rustenburgerstraat 457"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 457-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000800244"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

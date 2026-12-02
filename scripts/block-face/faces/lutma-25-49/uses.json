@@ -1,0 +1,235 @@
+{
+ "street": "Lutmastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086275",
+   "addresses": [
+    "Lutmastraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730264"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094984",
+   "addresses": [
+    "Lutmastraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730273"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154441",
+   "addresses": [
+    "Lutmastraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000730282"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098092",
+   "addresses": [
+    "Lutmastraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000730291"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131706",
+   "addresses": [
+    "Lutmastraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090490",
+   "addresses": [
+    "Lutmastraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000730308"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146765",
+   "addresses": [
+    "Lutmastraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730316"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138949",
+   "addresses": [
+    "Lutmastraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000730325"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144552",
+   "addresses": [
+    "Lutmastraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730329"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098138",
+   "addresses": [
+    "Lutmastraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 43-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000730341"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080593",
+   "addresses": [
+    "Lutmastraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 45-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000730349"
+    },
+    {
+     "address": "Lutmastraat 45-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012572456"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113954",
+   "addresses": [
+    "Lutmastraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lutmastraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000730357"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506658548,
+     "lngLat": [
+      4.8943338,
+      52.3505839
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1072JP",
+      "addr:street": "Lutmastraat",
+      "amenity": "pub",
+      "check_date": "2026-01-01",
+      "contact:facebook": "https://www.facebook.com/dopeyselixeramsterdam/",
+      "email": "dopeyselixer@gmail.com",
+      "name": "Dopey's Elixer",
+      "opening_hours": "Mo,Su 13:00-23:00; Tu-Th 13:00-01:00; Fr-Sa 13:00-02:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 6716946",
+      "website": "https://www.dopeyselixer.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    }
+   ]
+  }
+ ]
+}

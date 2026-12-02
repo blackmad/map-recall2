@@ -1,0 +1,49 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077847",
+   "addresses": [
+    "Ruysdaelkade 219",
+    "Ruysdaelkade 221",
+    "Ruysdaelkade 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 219",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000801399"
+    },
+    {
+     "address": "Ruysdaelkade 223-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000801403"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144657",
+   "addresses": [
+    "Ruysdaelkade 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 225",
+     "use": "logiesfunctie",
+     "areaM2": 1682,
+     "bagId": "0363010001001301"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

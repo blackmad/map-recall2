@@ -1,0 +1,389 @@
+{
+ "street": "Populierenweg",
+ "seed": "0363100012093797",
+ "members": [
+  "0363100012093797",
+  "0363100012077797"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012066192 15.7 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012117371 15.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061582",
+   "reason": "frontage 38.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012063291",
+   "reason": "frontage 66.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012068855",
+   "reason": "sightline to Populierenweg crosses 0363100012115036"
+  },
+  {
+   "pandId": "0363100012075837",
+   "reason": "frontage 67.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012081213",
+   "reason": "frontage 91.8 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012087544",
+   "reason": "frontage 67.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012089241",
+   "reason": "frontage 61.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012089594",
+   "reason": "frontage 99.7 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012093421",
+   "reason": "frontage 66.2 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012098414",
+   "reason": "frontage 65.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012108401",
+   "reason": "frontage 62.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012113535",
+   "reason": "frontage 31.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012121988",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012136133",
+   "reason": "frontage 79.2 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012136692",
+   "reason": "frontage 40.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012145384",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012150582",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012152321",
+   "reason": "frontage 67.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012152930",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012153075",
+   "reason": "frontage 101.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012153281",
+   "reason": "frontage 38.7 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012155838",
+   "reason": "frontage 97.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156046",
+   "reason": "frontage 37.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156122",
+   "reason": "sightline to Populierenweg crosses 0363100012066192"
+  },
+  {
+   "pandId": "0363100012156348",
+   "reason": "frontage 66.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156518",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156573",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156711",
+   "reason": "frontage 37.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012156881",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157036",
+   "reason": "frontage 37.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157525",
+   "reason": "frontage 38.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157750",
+   "reason": "frontage 38.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157793",
+   "reason": "frontage 100.2 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157812",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012157932",
+   "reason": "frontage 38.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012158085",
+   "reason": "frontage 66.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012158352",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012158435",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012158509",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012158930",
+   "reason": "frontage 40.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012159024",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012159124",
+   "reason": "frontage 37.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012159260",
+   "reason": "frontage 37.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012159454",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012160047",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012160162",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012160581",
+   "reason": "frontage 38.3 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012160919",
+   "reason": "frontage 39.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012161239",
+   "reason": "frontage 66.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012161483",
+   "reason": "frontage 39.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012161512",
+   "reason": "frontage 37.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012161615",
+   "reason": "frontage 37.8 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012162819",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012162947",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163155",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163281",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163448",
+   "reason": "frontage 66.8 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163638",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163747",
+   "reason": "frontage 66.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012163951",
+   "reason": "frontage 65.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012164181",
+   "reason": "frontage 66.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012164656",
+   "reason": "frontage 66.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012164687",
+   "reason": "frontage 38.2 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012164885",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012164897",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012165404",
+   "reason": "frontage 67.8 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012165725",
+   "reason": "frontage 66.0 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012165743",
+   "reason": "frontage 100.6 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012166606",
+   "reason": "frontage 100.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012166774",
+   "reason": "frontage 39.7 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012167055",
+   "reason": "frontage 68.2 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012167188",
+   "reason": "frontage 36.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012193930",
+   "reason": "sightline to Populierenweg crosses 0363100012117371"
+  },
+  {
+   "pandId": "0363100012219523",
+   "reason": "frontage 86.9 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012233551",
+   "reason": "frontage 128.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012235997",
+   "reason": "frontage 100.3 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012236173",
+   "reason": "frontage 100.8 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012236516",
+   "reason": "frontage 100.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012240318",
+   "reason": "frontage 89.4 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252891",
+   "reason": "frontage 83.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252892",
+   "reason": "frontage 83.5 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252893",
+   "reason": "frontage 84.1 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252903",
+   "reason": "frontage 84.3 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252904",
+   "reason": "frontage 85.3 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252905",
+   "reason": "frontage 85.3 m from Populierenweg"
+  },
+  {
+   "pandId": "0363100012252906",
+   "reason": "frontage 85.3 m from Populierenweg"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012093797",
+   "alongM": 0,
+   "widthM": 16.96,
+   "eavesM": 10.86,
+   "roofMaxM": 10.86,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012077797",
+   "alongM": 16.96,
+   "widthM": 16.96,
+   "eavesM": 10.86,
+   "roofMaxM": 10.86,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

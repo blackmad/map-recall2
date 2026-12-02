@@ -1,0 +1,462 @@
+{
+ "street": "Van Hilligaertstraat",
+ "seed": "0363100012075577",
+ "members": [
+  "0363100012075577",
+  "0363100012065675",
+  "0363100012128974",
+  "0363100012092012",
+  "0363100012102011",
+  "0363100012071316",
+  "0363100012096387"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012075577 (face continues: 072216)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012096387 (face continues: 067572 126006 118537)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063324",
+   "reason": "frontage 40.3 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012074851",
+   "reason": "frontage 46.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012077088",
+   "reason": "frontage 44.8 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012077297",
+   "reason": "frontage 30.7 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 93.7 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012079681",
+   "reason": "frontage 43.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012080667",
+   "reason": "frontage 46.6 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012081334",
+   "reason": "frontage 62.8 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012088350",
+   "reason": "frontage 52.4 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012088901",
+   "reason": "frontage 43.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012089038",
+   "reason": "frontage 65.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012092941",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012072216"
+  },
+  {
+   "pandId": "0363100012092950",
+   "reason": "frontage 93.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012093966",
+   "reason": "no frontage on Van Hilligaertstraat: No footprint edge faces Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012096485",
+   "reason": "frontage 42.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012100197",
+   "reason": "no frontage on Van Hilligaertstraat: No footprint edge faces Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012108298",
+   "reason": "frontage 57.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012109002",
+   "reason": "frontage 63.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012110999",
+   "reason": "frontage 95.8 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012111222",
+   "reason": "frontage 69.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012114217",
+   "reason": "frontage 45.8 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012114591",
+   "reason": "frontage 30.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012127517",
+   "reason": "frontage 100.7 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012129987",
+   "reason": "frontage 56.4 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012130497",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012118537"
+  },
+  {
+   "pandId": "0363100012130802",
+   "reason": "frontage 98.6 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012133283",
+   "reason": "frontage 77.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012133844",
+   "reason": "frontage 41.3 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012134354",
+   "reason": "frontage 39.9 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012134954",
+   "reason": "frontage 58.7 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012139182",
+   "reason": "frontage 87.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012141943",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012086211"
+  },
+  {
+   "pandId": "0363100012144030",
+   "reason": "frontage 80.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012144657",
+   "reason": "frontage 70.9 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012146557",
+   "reason": "frontage 48.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012154633",
+   "reason": "frontage 40.4 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012154686",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012072216"
+  },
+  {
+   "pandId": "0363100012154889",
+   "reason": "frontage 90.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012184920",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012102011"
+  },
+  {
+   "pandId": "0363100012184984",
+   "reason": "frontage 50.3 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "frontage 46.3 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "frontage 48.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199332",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012068756"
+  },
+  {
+   "pandId": "0363100012199333",
+   "reason": "frontage 32.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199334",
+   "reason": "frontage 30.9 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199335",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012068756"
+  },
+  {
+   "pandId": "0363100012199336",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012068756"
+  },
+  {
+   "pandId": "0363100012199337",
+   "reason": "no frontage on Van Hilligaertstraat: No footprint edge faces Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199338",
+   "reason": "no frontage on Van Hilligaertstraat: No footprint edge faces Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199339",
+   "reason": "no frontage on Van Hilligaertstraat: No footprint edge faces Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199435",
+   "reason": "frontage 32.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199436",
+   "reason": "frontage 32.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199439",
+   "reason": "frontage 34.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199441",
+   "reason": "frontage 34.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199442",
+   "reason": "frontage 34.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199443",
+   "reason": "frontage 32.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199444",
+   "reason": "frontage 34.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199445",
+   "reason": "frontage 32.2 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199448",
+   "reason": "frontage 34.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199449",
+   "reason": "frontage 30.6 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199515",
+   "reason": "frontage 30.6 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012199518",
+   "reason": "frontage 32.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012075577"
+  },
+  {
+   "pandId": "0363100012204642",
+   "reason": "frontage 110.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012205400",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012118537"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "frontage 44.9 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012065675"
+  },
+  {
+   "pandId": "0363100012217252",
+   "reason": "frontage 54.9 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012217253",
+   "reason": "frontage 52.4 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012219099",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012092012"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012128974"
+  },
+  {
+   "pandId": "0363100012231593",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012096387"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "sightline to Van Hilligaertstraat crosses 0363100012065675"
+  },
+  {
+   "pandId": "0363100012233574",
+   "reason": "frontage 102.1 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012237079",
+   "reason": "frontage 103.5 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012239636",
+   "reason": "frontage 60.0 m from Van Hilligaertstraat"
+  },
+  {
+   "pandId": "0363100012068756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072203",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072796",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094118",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103019",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107271",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151919",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012075577",
+   "alongM": 0,
+   "widthM": 6.42,
+   "eavesM": 18.03,
+   "roofMaxM": 18.05,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012065675",
+   "alongM": 6.4,
+   "widthM": 6.37,
+   "eavesM": 17.98,
+   "roofMaxM": 18,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128974",
+   "alongM": 12.78,
+   "widthM": 6.39,
+   "eavesM": 18.03,
+   "roofMaxM": 18.04,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012092012",
+   "alongM": 19.15,
+   "widthM": 6.36,
+   "eavesM": 17.93,
+   "roofMaxM": 17.97,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102011",
+   "alongM": 25.51,
+   "widthM": 6.38,
+   "eavesM": 17.9,
+   "roofMaxM": 17.92,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012071316",
+   "alongM": 35.07,
+   "widthM": 12.75,
+   "eavesM": 17.94,
+   "roofMaxM": 18.02,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096387",
+   "alongM": 44.63,
+   "widthM": 6.35,
+   "eavesM": 18.03,
+   "roofMaxM": 19.52,
+   "storeys3dbag": 0,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

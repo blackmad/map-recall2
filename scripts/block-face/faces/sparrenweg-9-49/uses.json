@@ -1,0 +1,292 @@
+{
+ "street": "Sparrenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061690",
+   "addresses": [
+    "Sparrenweg 9",
+    "Sparrenweg 11",
+    "Sparrenweg 13",
+    "Sparrenweg 15",
+    "Sparrenweg 17",
+    "Sparrenweg 19",
+    "Sparrenweg 21",
+    "Sparrenweg 23",
+    "Sparrenweg 25",
+    "Sparrenweg 27",
+    "Sparrenweg 29",
+    "Sparrenweg 31",
+    "Sparrenweg 33",
+    "Sparrenweg 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sparrenweg 9",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000944259"
+    },
+    {
+     "address": "Sparrenweg 15",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000944265"
+    },
+    {
+     "address": "Sparrenweg 21",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000944266"
+    },
+    {
+     "address": "Sparrenweg 27",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000944267"
+    },
+    {
+     "address": "Sparrenweg 11",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000944268"
+    },
+    {
+     "address": "Sparrenweg 17",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000944269"
+    },
+    {
+     "address": "Sparrenweg 23",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000944270"
+    },
+    {
+     "address": "Sparrenweg 29",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000944271"
+    },
+    {
+     "address": "Sparrenweg 33",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000944272"
+    },
+    {
+     "address": "Sparrenweg 13",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945809"
+    },
+    {
+     "address": "Sparrenweg 19",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000945810"
+    },
+    {
+     "address": "Sparrenweg 25",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945811"
+    },
+    {
+     "address": "Sparrenweg 31",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000989410"
+    },
+    {
+     "address": "Sparrenweg 35",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000989411"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 202",
+     "use": "winkelfunctie",
+     "areaM2": 281,
+     "bagId": "0363010001001501"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 204",
+     "use": "winkelfunctie",
+     "areaM2": 256,
+     "bagId": "0363010001001502"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2366138103,
+     "lngLat": [
+      4.915937,
+      52.357518
+     ],
+     "tags": {
+      "name": "Sickmann",
+      "shop": "carpet",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2825254498,
+     "lngLat": [
+      4.9161756,
+      52.3575837
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "204",
+      "addr:postcode": "1091HL",
+      "addr:street": "Eerste Oosterparkstraat",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl/",
+      "brand:wikidata": "Q2609459",
+      "brand:wikipedia": "nl:Etos",
+      "name": "Etos",
+      "opening_hours": "Mo-Fr 09:00-18:00",
+      "phone": "+31 20 692 9417",
+      "ref": "6026",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.etos.nl/winkels/amsterdam/eerste-oosterparkstraat-204-6026/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012076042",
+   "addresses": [
+    "Sparrenweg 37",
+    "Sparrenweg 39C",
+    "Sparrenweg 39E",
+    "Sparrenweg 39G",
+    "Sparrenweg 39K",
+    "Sparrenweg 39A",
+    "Sparrenweg 39B",
+    "Sparrenweg 39D",
+    "Sparrenweg 39F",
+    "Sparrenweg 39H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sparrenweg 37",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000944273"
+    },
+    {
+     "address": "Sparrenweg 39C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000944274"
+    },
+    {
+     "address": "Sparrenweg 39E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000944275"
+    },
+    {
+     "address": "Sparrenweg 39G",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000944276"
+    },
+    {
+     "address": "Sparrenweg 39K",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000944277"
+    },
+    {
+     "address": "Sparrenweg 39A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000945812"
+    },
+    {
+     "address": "Sparrenweg 39B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000945813"
+    },
+    {
+     "address": "Sparrenweg 39D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000945814"
+    },
+    {
+     "address": "Sparrenweg 39F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000945815"
+    },
+    {
+     "address": "Sparrenweg 39H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000945816"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096194",
+   "addresses": [
+    "Sparrenweg 43",
+    "Sparrenweg 45",
+    "Sparrenweg 47",
+    "Sparrenweg 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sparrenweg 43",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000815759"
+    },
+    {
+     "address": "Sparrenweg 45",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000815761"
+    },
+    {
+     "address": "Sparrenweg 47",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000815763"
+    },
+    {
+     "address": "Sparrenweg 49",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000815765"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

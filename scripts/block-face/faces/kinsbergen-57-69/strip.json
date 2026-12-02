@@ -1,0 +1,179 @@
+{
+ "face": "kinsbergen-57-69",
+ "image": "staging/block-face/kinsbergen-57-69/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2262,
+ "height": 697,
+ "groundNAP": 0.406,
+ "heightM": 17.42,
+ "frame": {
+  "midRD": [
+   118976.54779464284,
+   486866.99507142854
+  ],
+  "uRD": [
+   -0.9819593211677953,
+   -0.18909228321558338
+  ],
+  "nRD": [
+   -0.18909228321558338,
+   0.9819593211677953
+  ]
+ },
+ "x0M": -27.11,
+ "x1M": 29.45,
+ "date": "2022-05-02",
+ "coverage": 0.14,
+ "spans": [
+  {
+   "pandId": "0363100012142042",
+   "x0M": -27.11,
+   "x1M": -18.62,
+   "px": [
+    0,
+    339
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012126616",
+   "x0M": -18.62,
+   "x1M": -10.3,
+   "px": [
+    340,
+    673
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012072765",
+   "x0M": -10.28,
+   "x1M": -3.37,
+   "px": [
+    673,
+    950
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012130098",
+   "x0M": -3.37,
+   "x1M": 3.48,
+   "px": [
+    950,
+    1224
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012093032",
+   "x0M": 3.48,
+   "x1M": 10.36,
+   "px": [
+    1224,
+    1499
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012124380",
+   "x0M": 10.36,
+   "x1M": 17.25,
+   "px": [
+    1499,
+    1775
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012152200",
+   "x0M": 17.25,
+   "x1M": 29.45,
+   "px": [
+    1774,
+    2262
+   ],
+   "date": "2022-05-02",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002554_pano_0000_001570",
+     "timestamp": "2022-05-02T08:20:34.169780Z",
+     "distanceM": 21.7,
+     "obliquityDeg": 42.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-002554_pano_0000_001571",
+     "timestamp": "2022-05-02T08:20:51.889660Z",
+     "distanceM": 26.6,
+     "obliquityDeg": 33.9,
+     "sightClear": 4,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-04-30": 0,
+  "2025-07-31": 0,
+  "2017-04-20": 0,
+  "2022-05-02": 1,
+  "2016-08-12": 0,
+  "2020-05-11": 0,
+  "2021-03-26": 0,
+  "2018-11-19": 0,
+  "2019-12-09": 0,
+  "2022-01-03": 0,
+  "2024-12-11": 0,
+  "2021-02-22": 0,
+  "2022-09-02": 0,
+  "2022-12-14": 0,
+  "2020-08-18": 0,
+  "2019-01-09": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012152200": [
+    "recording_2025-07-31_12-19-21_01210 2025-07-31 2/5",
+    "TMX7316060226-000017_pano_0001_001361 2016-08-12 2/5",
+    "TMX7316010203-002063_pano_0000_003526 2021-03-26 2/5",
+    "TMX7316010203-000994_pano_0000_002999 2018-11-19 3/5",
+    "TMX7316010203-002378_pano_0008_000387 2022-01-03 3/5",
+    "TMX7316010203-001149_pano_0000_001284 2019-04-30 3/5",
+    "TMX7316010203-001502_pano_0001_004548 2019-12-09 3/5",
+    "b_20241211_0838_Track68_Sphere_00056 2024-12-11 3/5",
+    "TMX7316010203-001701_pano_0000_005388 2020-05-11 3/5"
+   ]
+  },
+  "unseen": [
+   "0363100012142042",
+   "0363100012126616",
+   "0363100012072765",
+   "0363100012130098",
+   "0363100012093032",
+   "0363100012124380"
+  ],
+  "seen": 0.14285714285714285
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "6 plot(s) have no panorama with a clear sight line: 142042, 126616, 072765, 130098, 093032, 124380"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

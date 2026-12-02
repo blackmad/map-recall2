@@ -1,0 +1,667 @@
+{
+ "street": "Van Ostadestraat",
+ "seed": "0363100012099113",
+ "members": [
+  "0363100012099113",
+  "0363100012152768",
+  "0363100012162354",
+  "0363100012166392",
+  "0363100012165391"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012099113 (face continues: 236040 236488 163003 159011 158060 156972 162007 160395 160972 236241 158809 159296 152288 165720 165538 166092)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012165391 (face continues: 166674 164584 157850 166719 152666 166508 153707 162131 160872 156832 157920 121850)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012096256",
+   "reason": "frontage 40.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012140787",
+   "reason": "frontage 30.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012065305",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 73.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012080434",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012087887",
+   "reason": "frontage 73.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012093540",
+   "reason": "frontage 74.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012098841",
+   "reason": "frontage 114.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012103567",
+   "reason": "frontage 73.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 73.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "frontage 73.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012112032",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012120351",
+   "reason": "frontage 74.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012123053",
+   "reason": "frontage 75.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012127517",
+   "reason": "frontage 98.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012130802",
+   "reason": "frontage 98.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012131814",
+   "reason": "frontage 113.6 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012076258",
+   "reason": "frontage 45.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012081087",
+   "reason": "frontage 78.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012087088",
+   "reason": "frontage 77.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012087701",
+   "reason": "frontage 76.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012088908",
+   "reason": "frontage 78.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012090302",
+   "reason": "frontage 78.6 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012095744",
+   "reason": "frontage 76.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012097582",
+   "reason": "frontage 43.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012105602",
+   "reason": "frontage 75.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012109395",
+   "reason": "frontage 76.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012114267",
+   "reason": "frontage 75.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012118940",
+   "reason": "frontage 77.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012128193",
+   "reason": "frontage 77.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012128297",
+   "reason": "frontage 75.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012132022",
+   "reason": "frontage 79.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012138888",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012140275",
+   "reason": "frontage 36.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012152409",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012155929"
+  },
+  {
+   "pandId": "0363100012152443",
+   "reason": "frontage 44.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012152708",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012163508"
+  },
+  {
+   "pandId": "0363100012152908",
+   "reason": "frontage 45.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012152940",
+   "reason": "frontage 30.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012156210",
+   "reason": "frontage 111.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012157245",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012158785",
+   "reason": "frontage 112.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012153242",
+   "reason": "frontage 45.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012153581",
+   "reason": "frontage 46.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012153643",
+   "reason": "frontage 34.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012153772",
+   "reason": "frontage 31.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012155318",
+   "reason": "frontage 46.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012155332",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012121850"
+  },
+  {
+   "pandId": "0363100012155364",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012155660",
+   "reason": "frontage 89.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012155832",
+   "reason": "frontage 39.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012155929",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012161758"
+  },
+  {
+   "pandId": "0363100012156052",
+   "reason": "frontage 30.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012156477",
+   "reason": "frontage 45.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012156712",
+   "reason": "frontage 49.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012156915",
+   "reason": "frontage 35.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012157743",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012158354",
+   "reason": "frontage 44.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012158800",
+   "reason": "frontage 45.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159041",
+   "reason": "frontage 48.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159081",
+   "reason": "frontage 44.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159221",
+   "reason": "frontage 46.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159332",
+   "reason": "frontage 52.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159883",
+   "reason": "frontage 53.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012159992",
+   "reason": "frontage 46.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012160938",
+   "reason": "frontage 44.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012166070"
+  },
+  {
+   "pandId": "0363100012161758",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012162166"
+  },
+  {
+   "pandId": "0363100012161869",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012155929"
+  },
+  {
+   "pandId": "0363100012165718",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012204642",
+   "reason": "frontage 97.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012205037",
+   "reason": "frontage 96.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012162556",
+   "reason": "frontage 45.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012162591",
+   "reason": "frontage 40.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012162915",
+   "reason": "frontage 44.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012162989",
+   "reason": "frontage 45.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012163320",
+   "reason": "frontage 44.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012163508",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012236040"
+  },
+  {
+   "pandId": "0363100012163864",
+   "reason": "frontage 47.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012161193"
+  },
+  {
+   "pandId": "0363100012164303",
+   "reason": "frontage 46.1 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012164606",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012121850"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012161193"
+  },
+  {
+   "pandId": "0363100012164821",
+   "reason": "frontage 48.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012165665",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012165976",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012152708"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012161193"
+  },
+  {
+   "pandId": "0363100012166222",
+   "reason": "frontage 45.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012166487",
+   "reason": "frontage 45.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "frontage 38.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012166970",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012167005",
+   "reason": "frontage 49.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012167303",
+   "reason": "frontage 45.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012183705",
+   "reason": "frontage 38.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012185930",
+   "reason": "frontage 32.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012185969",
+   "reason": "frontage 31.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012187789",
+   "reason": "frontage 32.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012193664",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012158060"
+  },
+  {
+   "pandId": "0363100012195000",
+   "reason": "frontage 35.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012195283",
+   "reason": "frontage 31.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012196251",
+   "reason": "frontage 31.6 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012203371",
+   "reason": "frontage 31.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012206963",
+   "reason": "frontage 30.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012208870",
+   "reason": "frontage 97.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012220583",
+   "reason": "frontage 98.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012231722",
+   "reason": "frontage 96.9 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012233574",
+   "reason": "frontage 101.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012233636",
+   "reason": "frontage 74.8 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012236890",
+   "reason": "no frontage on Van Ostadestraat: No footprint edge faces Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012237005",
+   "reason": "frontage 74.6 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012237079",
+   "reason": "frontage 101.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012251346",
+   "reason": "frontage 98.6 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012213620",
+   "reason": "frontage 40.5 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012215166",
+   "reason": "frontage 33.4 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012220967",
+   "reason": "frontage 35.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012225044",
+   "reason": "frontage 30.7 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012225244",
+   "reason": "frontage 31.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012233270",
+   "reason": "frontage 35.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012234597",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012153103"
+  },
+  {
+   "pandId": "0363100012235961",
+   "reason": "frontage 39.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012236320",
+   "reason": "frontage 40.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012236411",
+   "reason": "frontage 40.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012236992",
+   "reason": "frontage 76.3 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012237188",
+   "reason": "frontage 33.0 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012240345",
+   "reason": "frontage 48.2 m from Van Ostadestraat"
+  },
+  {
+   "pandId": "0363100012570814",
+   "reason": "sightline to Van Ostadestraat crosses 0363100012237120"
+  },
+  {
+   "pandId": "0363100012070477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072820",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096331",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110128",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156658",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156774",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156780",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160667",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162166",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163030",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237120",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012099113",
+   "alongM": 0,
+   "widthM": 5.13,
+   "eavesM": 15.01,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012152768",
+   "alongM": 4.65,
+   "widthM": 4.55,
+   "eavesM": 15.02,
+   "roofMaxM": 17.85,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162354",
+   "alongM": 9.1,
+   "widthM": 4.5,
+   "eavesM": 15.16,
+   "roofMaxM": 15.56,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012166392",
+   "alongM": 13.76,
+   "widthM": 5.16,
+   "eavesM": 15.27,
+   "roofMaxM": 17.65,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165391",
+   "alongM": 18.72,
+   "widthM": 5.58,
+   "eavesM": 13.19,
+   "roofMaxM": 15.82,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": []
+  }
+ ]
+}

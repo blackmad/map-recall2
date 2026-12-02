@@ -1,0 +1,413 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112735",
+   "addresses": [
+    "Vrolikstraat 171A",
+    "Vrolikstraat 171B",
+    "Vrolikstraat 171C",
+    "Vrolikstraat 171D",
+    "Vrolikstraat 173A",
+    "Vrolikstraat 173B",
+    "Vrolikstraat 173C",
+    "Vrolikstraat 173D",
+    "Vrolikstraat 175A",
+    "Vrolikstraat 175B",
+    "Vrolikstraat 175C",
+    "Vrolikstraat 175D",
+    "Vrolikstraat 177A",
+    "Vrolikstraat 177B",
+    "Vrolikstraat 177C",
+    "Vrolikstraat 177D",
+    "Vrolikstraat 179A",
+    "Vrolikstraat 179B",
+    "Vrolikstraat 179C",
+    "Vrolikstraat 179D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 171A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000858895"
+    },
+    {
+     "address": "Vrolikstraat 171B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858896"
+    },
+    {
+     "address": "Vrolikstraat 171C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858897"
+    },
+    {
+     "address": "Vrolikstraat 171D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000858898"
+    },
+    {
+     "address": "Vrolikstraat 173A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000858903"
+    },
+    {
+     "address": "Vrolikstraat 173B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858904"
+    },
+    {
+     "address": "Vrolikstraat 173C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858905"
+    },
+    {
+     "address": "Vrolikstraat 173D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858906"
+    },
+    {
+     "address": "Vrolikstraat 175A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000858911"
+    },
+    {
+     "address": "Vrolikstraat 175B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858912"
+    },
+    {
+     "address": "Vrolikstraat 175C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858913"
+    },
+    {
+     "address": "Vrolikstraat 175D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858914"
+    },
+    {
+     "address": "Vrolikstraat 177A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000858919"
+    },
+    {
+     "address": "Vrolikstraat 177B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000858920"
+    },
+    {
+     "address": "Vrolikstraat 177C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000858921"
+    },
+    {
+     "address": "Vrolikstraat 177D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858922"
+    },
+    {
+     "address": "Vrolikstraat 179A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000858927"
+    },
+    {
+     "address": "Vrolikstraat 179B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000858928"
+    },
+    {
+     "address": "Vrolikstraat 179C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000858929"
+    },
+    {
+     "address": "Vrolikstraat 179D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000858930"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12889178907,
+     "lngLat": [
+      4.9133533,
+      52.3554165
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241005",
+   "addresses": [
+    "Vrolikstraat 181",
+    "Vrolikstraat 183",
+    "Vrolikstraat 183C",
+    "Vrolikstraat 183B",
+    "Vrolikstraat 183A",
+    "Vrolikstraat 183D",
+    "Vrolikstraat 185",
+    "Vrolikstraat 185D",
+    "Vrolikstraat 185C",
+    "Vrolikstraat 185B",
+    "Vrolikstraat 185A",
+    "Vrolikstraat 187",
+    "Vrolikstraat 187B",
+    "Vrolikstraat 187A",
+    "Vrolikstraat 187C",
+    "Vrolikstraat 187D",
+    "Vrolikstraat 189",
+    "Vrolikstraat 191",
+    "Vrolikstraat 191C",
+    "Vrolikstraat 191B",
+    "Vrolikstraat 191A",
+    "Vrolikstraat 191E",
+    "Vrolikstraat 191D",
+    "Vrolikstraat 193A",
+    "Vrolikstraat 193B",
+    "Vrolikstraat 193C",
+    "Vrolikstraat 193D",
+    "Vrolikstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 181-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000858934"
+    },
+    {
+     "address": "Vrolikstraat 183-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000858943"
+    },
+    {
+     "address": "Vrolikstraat 185-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000858951"
+    },
+    {
+     "address": "Vrolikstraat 187-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000858959"
+    },
+    {
+     "address": "Vrolikstraat 189-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000858966"
+    },
+    {
+     "address": "Vrolikstraat 191-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000858975"
+    },
+    {
+     "address": "Vrolikstraat 193A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000858983"
+    },
+    {
+     "address": "Vrolikstraat 193B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858984"
+    },
+    {
+     "address": "Vrolikstraat 193C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858985"
+    },
+    {
+     "address": "Vrolikstraat 193D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858986"
+    },
+    {
+     "address": "Vrolikstraat 187B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012073031"
+    },
+    {
+     "address": "Vrolikstraat 187A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012073032"
+    },
+    {
+     "address": "Vrolikstraat 185D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012073033"
+    },
+    {
+     "address": "Vrolikstraat 187C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012073034"
+    },
+    {
+     "address": "Vrolikstraat 193",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 846,
+     "bagId": "0363010012073035"
+    },
+    {
+     "address": "Vrolikstraat 193",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 500,
+     "bagId": "0363010012073036"
+    },
+    {
+     "address": "Vrolikstraat 187D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012073037"
+    },
+    {
+     "address": "Vrolikstraat 183C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012073038"
+    },
+    {
+     "address": "Vrolikstraat 183B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012073039"
+    },
+    {
+     "address": "Vrolikstraat 183A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012073040"
+    },
+    {
+     "address": "Vrolikstraat 183D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012073041"
+    },
+    {
+     "address": "Vrolikstraat 185C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012073042"
+    },
+    {
+     "address": "Vrolikstraat 185B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012073043"
+    },
+    {
+     "address": "Vrolikstraat 185A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012073044"
+    },
+    {
+     "address": "Vrolikstraat 191C",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012076215"
+    },
+    {
+     "address": "Vrolikstraat 191B",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012076216"
+    },
+    {
+     "address": "Vrolikstraat 191A",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012076217"
+    },
+    {
+     "address": "Vrolikstraat 191E",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 266,
+     "bagId": "0363010012076218"
+    },
+    {
+     "address": "Vrolikstraat 191D",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012076219"
+    }
+   ],
+   "units": 47,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3793370605,
+     "lngLat": [
+      4.9141345,
+      52.355268
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "191-E",
+      "addr:postcode": "1091TW",
+      "addr:street": "Vrolikstraat",
+      "amenity": "doctors",
+      "email": "assistente@huisartsenvrolikstraat.nl",
+      "healthcare": "doctor",
+      "name": "Huisartsen Vrolikstraat",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "phone": "+31 20 693 8577",
+      "website": "https://huisartsenvrolikstraat.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "street": "Cornelis Troostplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153345",
+   "addresses": [
+    "Cornelis Troostplein 3A",
+    "Cornelis Troostplein 3B",
+    "Cornelis Troostplein 3C",
+    "Cornelis Troostplein 3D",
+    "Cornelis Troostplein 3E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 3A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000610349"
+    },
+    {
+     "address": "Cornelis Troostplein 3B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000610350"
+    },
+    {
+     "address": "Cornelis Troostplein 3C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000610351"
+    },
+    {
+     "address": "Cornelis Troostplein 3D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000610352"
+    },
+    {
+     "address": "Cornelis Troostplein 3E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000982526"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817715174,
+     "lngLat": [
+      4.8917504,
+      52.3512348
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3A",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "amenity": "restaurant",
+      "check_date": "2024-05-14",
+      "contact:instagram": "thebab.nl",
+      "cuisine": "korean",
+      "name": "The Bab",
+      "opening_hours": "Tu,We,Th 17:00-21:00; Fr,Sa 12:00-16:00,17:00-21:00; Su 12:00-16:00,17:00-20:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thebab.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153843",
+   "addresses": [
+    "Cornelis Troostplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000610357"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817715781,
+     "lngLat": [
+      4.8918113,
+      52.3511997
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "amenity": "restaurant",
+      "check_date": "2024-05-14",
+      "cuisine": "sushi",
+      "name": "I Love Sushi",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://ilovesushi.nl/location/i-love-sushi-amsterdam-zuid-2/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155914",
+   "addresses": [
+    "Cornelis Troostplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001006553"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817716456,
+     "lngLat": [
+      4.8918573,
+      52.3511631
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7-H",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "amenity": "restaurant",
+      "check_date": "2024-11-16",
+      "description": "Surinaamse",
+      "name": "Perry's Eethuis",
+      "opening_hours": "Mo-Sa 11:00-22:00; Su off",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 670 9687",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "yes",
+      "website": "https://www.perrysamsterdam.nl",
+      "website:menu": "https://www.perrysamsterdam.nl/#menu",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159826",
+   "addresses": [
+    "Cornelis Troostplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001006554"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237168376,
+     "lngLat": [
+      4.8919048,
+      52.351067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "11",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "check_date": "2024-05-14",
+      "name": "Albert Heijn",
+      "opening_hours": "08:00-22:00",
+      "phone": "+31 20 664 6559",
+      "ref": "1562",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ah.nl/winkel/1562",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    },
+    {
+     "type": "node",
+     "id": 483553124,
+     "lngLat": [
+      4.8918866,
+      52.3510574
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "11",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "brand": "Gall & Gall",
+      "brand:wikidata": "Q13639185",
+      "brand:wikipedia": "nl:Gall & Gall",
+      "check_date": "2024-05-14",
+      "name": "Gall & Gall",
+      "ref": "6534",
+      "shop": "alcohol",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 2817717131,
+     "lngLat": [
+      4.8919111,
+      52.3511256
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9-H",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "check_date": "2024-05-14",
+      "name": "Zuid Stomerijen",
+      "name:en": "Zuid Dry Cleaning & Tayloring",
+      "name:nl": "Zuid Stomerijen",
+      "opening_hours": "Mo-Fr 10:00-18:30; Sa 10:00-17:00",
+      "phone": "+31 20 486 3407",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.zuidstomerijen.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13075417467,
+     "lngLat": [
+      4.8919099,
+      52.3510545
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1072JJ",
+      "addr:street": "Cornelis Troostplein",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "no",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Albert Heijn",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "ref": "1072002",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1072002"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "node",
+     "id": 13384452469,
+     "lngLat": [
+      4.8919271,
+      52.3510596
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "fee": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  }
+ ]
+}

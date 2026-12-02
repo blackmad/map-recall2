@@ -1,0 +1,272 @@
+{
+ "street": "Beukenplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162160",
+   "addresses": [
+    "Beukenplein 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000583416"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2825254463,
+     "lngLat": [
+      4.9177913,
+      52.3569516
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-1",
+      "addr:postcode": "1091KH",
+      "addr:street": "Beukenplein",
+      "male": "yes",
+      "name": "Friends 4ever",
+      "phone": "+31 6 43459895",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158113",
+   "addresses": [
+    "Beukenplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000583407"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281643,
+     "lngLat": [
+      4.9177671,
+      52.3569946
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1091KH",
+      "addr:street": "Beukenplein",
+      "amenity": "restaurant",
+      "email": "info@sterrenvandehemel.nl",
+      "name": "Sterren van de Hemel",
+      "phone": "+31 6 50954595",
+      "website": "https://www.sterrenvandehemel.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5856005704,
+     "lngLat": [
+      4.9178762,
+      52.3570556
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "drinking_water": "yes",
+      "drinking_water:legal": "yes",
+      "man_made": "water_tap"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158112",
+   "addresses": [
+    "Beukenplein 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000583397"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2095611816,
+     "lngLat": [
+      4.9177395,
+      52.3570335
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1091KH",
+      "addr:street": "Beukenplein",
+      "check_date": "2025-04-04",
+      "check_date:opening_hours": "2025-04-04",
+      "name": "Erik's Delicatessen",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "shop": "deli",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5856005704,
+     "lngLat": [
+      4.9178762,
+      52.3570556
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "drinking_water": "yes",
+      "drinking_water:legal": "yes",
+      "man_made": "water_tap"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161637",
+   "addresses": [
+    "Beukenplein 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 14-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000583389"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2095611808,
+     "lngLat": [
+      4.9177069,
+      52.3570734
+     ],
+     "tags": {
+      "addr:housenumber": "14",
+      "addr:postcode": "1091KC",
+      "addr:street": "Beukenplein",
+      "alt_name": "Eriks Delicatessen",
+      "amenity": "cafe",
+      "contact:facebook": "coffeebru",
+      "contact:instagram": "coffeebrucoffee",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "yes",
+      "email": "info@coffeebru.nl",
+      "name": "Coffee Bru",
+      "opening_hours": "Mo-Fr 08:00-16:00; Sa-Su 09:00-16:00",
+      "outdoor_seating": "yes",
+      "website": "http://coffeebru.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157334",
+   "addresses": [
+    "Beukenplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000583380"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162018",
+   "addresses": [
+    "Beukenplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583371"
+    },
+    {
+     "address": "Beukenplein 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 134,
+     "bagId": "0363010012100672"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 95288419,
+     "lngLat": [
+      4.9176581,
+      52.3571368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1091KG",
+      "addr:street": "Beukenplein",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "ThaiCoon",
+      "opening_hours": "Mo-Su 15:00-00:00",
+      "phone": "+31 20 362 3302",
+      "website": "https://thaicoon.nl/amsterdam.html",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

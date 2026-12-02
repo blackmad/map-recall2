@@ -1,0 +1,41 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158580",
+   "addresses": [
+    "Jacob van Lennepkade 338"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 338-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000681159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155890",
+   "addresses": [
+    "Jacob van Lennepkade 336"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 336-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000681155"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

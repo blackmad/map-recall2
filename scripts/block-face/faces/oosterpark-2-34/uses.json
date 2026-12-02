@@ -1,0 +1,363 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077887",
+   "addresses": [
+    "Derde Oosterparkstraat 30A",
+    "Derde Oosterparkstraat 30B",
+    "Derde Oosterparkstraat 30C",
+    "Derde Oosterparkstraat 32",
+    "Derde Oosterparkstraat 34A",
+    "Derde Oosterparkstraat 34B",
+    "Derde Oosterparkstraat 34C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Iepenplein 104",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000555714"
+    },
+    {
+     "address": "Derde Oosterparkstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000555719"
+    },
+    {
+     "address": "Derde Oosterparkstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000555720"
+    },
+    {
+     "address": "Derde Oosterparkstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000555721"
+    },
+    {
+     "address": "Derde Oosterparkstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555726"
+    },
+    {
+     "address": "Derde Oosterparkstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000555731"
+    },
+    {
+     "address": "Derde Oosterparkstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000555732"
+    },
+    {
+     "address": "Derde Oosterparkstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000555733"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162416",
+   "addresses": [
+    "Derde Oosterparkstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000555709"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101441",
+   "addresses": [
+    "Derde Oosterparkstraat 16",
+    "Derde Oosterparkstraat 18A",
+    "Derde Oosterparkstraat 18B",
+    "Derde Oosterparkstraat 18C",
+    "Derde Oosterparkstraat 18D",
+    "Derde Oosterparkstraat 18E",
+    "Derde Oosterparkstraat 18F",
+    "Derde Oosterparkstraat 18G",
+    "Derde Oosterparkstraat 18H",
+    "Derde Oosterparkstraat 20",
+    "Derde Oosterparkstraat 22A",
+    "Derde Oosterparkstraat 22B",
+    "Derde Oosterparkstraat 22C",
+    "Derde Oosterparkstraat 22D",
+    "Derde Oosterparkstraat 22E",
+    "Derde Oosterparkstraat 22F",
+    "Derde Oosterparkstraat 22G",
+    "Derde Oosterparkstraat 22H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000555678"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555687"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555688"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555689"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555690"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555691"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555692"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555693"
+    },
+    {
+     "address": "Derde Oosterparkstraat 18H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555694"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555701"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555702"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555703"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555704"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555705"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22F",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555706"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555707"
+    },
+    {
+     "address": "Derde Oosterparkstraat 22H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555708"
+    },
+    {
+     "address": "Derde Oosterparkstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000555700"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13336995802,
+     "lngLat": [
+      4.9143482,
+      52.3557311
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "waste_disposal",
+      "survey:date": "2025-11-27",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241006",
+   "addresses": [
+    "Derde Oosterparkstraat 2C",
+    "Derde Oosterparkstraat 2D",
+    "Derde Oosterparkstraat 2A",
+    "Derde Oosterparkstraat 2G",
+    "Derde Oosterparkstraat 2H",
+    "Derde Oosterparkstraat 2E",
+    "Derde Oosterparkstraat 2F",
+    "Derde Oosterparkstraat 2B",
+    "Derde Oosterparkstraat 4",
+    "Derde Oosterparkstraat 6",
+    "Derde Oosterparkstraat 8",
+    "Derde Oosterparkstraat 8A",
+    "Derde Oosterparkstraat 10",
+    "Derde Oosterparkstraat 10A",
+    "Derde Oosterparkstraat 12",
+    "Derde Oosterparkstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000555661"
+    },
+    {
+     "address": "Derde Oosterparkstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000555669"
+    },
+    {
+     "address": "Derde Oosterparkstraat 4-H",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010000555626"
+    },
+    {
+     "address": "Derde Oosterparkstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001022548"
+    },
+    {
+     "address": "Derde Oosterparkstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001022553"
+    },
+    {
+     "address": "Derde Oosterparkstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001022556"
+    },
+    {
+     "address": "Derde Oosterparkstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012073047"
+    },
+    {
+     "address": "Derde Oosterparkstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012073053"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012073054"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012073055"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012073056"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012073058"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012073059"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012073060"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2F",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012073061"
+    },
+    {
+     "address": "Derde Oosterparkstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012073057"
+    }
+   ],
+   "units": 40,
+   "osm": []
+  }
+ ]
+}

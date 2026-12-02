@@ -1,0 +1,1296 @@
+{
+ "street": "Witte de Withstraat",
+ "seed": "0363100012098127",
+ "members": [
+  "0363100012098127",
+  "0363100012117047",
+  "0363100012148608",
+  "0363100012078580",
+  "0363100012149885",
+  "0363100012079677",
+  "0363100012146407",
+  "0363100012140213",
+  "0363100012113066"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012154874 60.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012095996 24.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063022",
+   "reason": "frontage 113.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012063227",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012063967",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012064197",
+   "reason": "frontage 111.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012064632",
+   "reason": "frontage 122.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012071842",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012074350",
+   "reason": "frontage 149.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012077941",
+   "reason": "frontage 157.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012067190",
+   "reason": "frontage 142.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012067825",
+   "reason": "frontage 87.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012067939",
+   "reason": "frontage 136.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012071304",
+   "reason": "frontage 95.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012071767",
+   "reason": "frontage 71.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012073389",
+   "reason": "frontage 148.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012061256",
+   "reason": "frontage 46.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012063062",
+   "reason": "sightline to Witte de Withstraat crosses 0363100012113066"
+  },
+  {
+   "pandId": "0363100012063359",
+   "reason": "frontage 151.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012064248",
+   "reason": "frontage 128.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012065104",
+   "reason": "frontage 160.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012065445",
+   "reason": "frontage 128.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012065453",
+   "reason": "frontage 61.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012065641",
+   "reason": "frontage 45.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012067075",
+   "reason": "frontage 56.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012067777",
+   "reason": "frontage 153.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012068210",
+   "reason": "frontage 57.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012068603",
+   "reason": "frontage 185.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012068682",
+   "reason": "frontage 163.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012069170",
+   "reason": "frontage 128.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012069228",
+   "reason": "frontage 163.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012069669",
+   "reason": "frontage 160.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012070781",
+   "reason": "frontage 164.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012071559",
+   "reason": "frontage 160.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012072143",
+   "reason": "frontage 121.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012073161",
+   "reason": "frontage 164.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012073694",
+   "reason": "frontage 123.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012075005",
+   "reason": "frontage 184.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012075539",
+   "reason": "sightline to Witte de Withstraat crosses 0363100012095996"
+  },
+  {
+   "pandId": "0363100012077405",
+   "reason": "frontage 126.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012077877",
+   "reason": "frontage 159.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012063474",
+   "reason": "frontage 116.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012063475",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012068932",
+   "reason": "frontage 173.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012070022",
+   "reason": "frontage 219.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012071064",
+   "reason": "frontage 207.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012076897",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012077942",
+   "reason": "frontage 162.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012078297",
+   "reason": "frontage 142.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012079064",
+   "reason": "frontage 116.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012082825",
+   "reason": "frontage 167.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012083703",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012085660",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012087400",
+   "reason": "frontage 152.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012088187",
+   "reason": "frontage 141.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012080404",
+   "reason": "frontage 114.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012080765",
+   "reason": "frontage 143.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012081452",
+   "reason": "frontage 163.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012082619",
+   "reason": "frontage 147.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012083686",
+   "reason": "frontage 107.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089600",
+   "reason": "frontage 90.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089983",
+   "reason": "frontage 87.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089984",
+   "reason": "frontage 92.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012078097",
+   "reason": "frontage 53.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012079345",
+   "reason": "frontage 128.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012079505",
+   "reason": "frontage 130.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012079821",
+   "reason": "frontage 165.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012082576",
+   "reason": "frontage 138.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012082644",
+   "reason": "frontage 55.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012082837",
+   "reason": "frontage 190.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012083017",
+   "reason": "frontage 190.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012083483",
+   "reason": "frontage 190.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012085330",
+   "reason": "frontage 55.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012085731",
+   "reason": "frontage 128.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012086857",
+   "reason": "frontage 161.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012088602",
+   "reason": "frontage 163.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089417",
+   "reason": "frontage 127.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089759",
+   "reason": "frontage 56.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012089764",
+   "reason": "frontage 165.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012090172",
+   "reason": "frontage 162.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012090186",
+   "reason": "frontage 129.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012090285",
+   "reason": "frontage 163.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012091775",
+   "reason": "frontage 58.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012091915",
+   "reason": "frontage 165.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012092380",
+   "reason": "frontage 188.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012093832",
+   "reason": "frontage 39.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012094035",
+   "reason": "frontage 127.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012083591",
+   "reason": "frontage 204.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012087578",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012094030",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095025",
+   "reason": "frontage 111.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095179",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012097906",
+   "reason": "frontage 140.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012100847",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012102040",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107096",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012111229",
+   "reason": "frontage 144.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012115321",
+   "reason": "frontage 118.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012094981",
+   "reason": "frontage 144.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095723",
+   "reason": "frontage 120.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012096973",
+   "reason": "frontage 136.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012097386",
+   "reason": "frontage 93.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012100409",
+   "reason": "frontage 113.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012101517",
+   "reason": "frontage 69.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012108609",
+   "reason": "frontage 100.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012113075",
+   "reason": "frontage 126.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012113967",
+   "reason": "frontage 114.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012114520",
+   "reason": "frontage 113.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095377",
+   "reason": "frontage 134.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095379",
+   "reason": "frontage 157.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012097010",
+   "reason": "frontage 162.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012099558",
+   "reason": "frontage 147.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012099607",
+   "reason": "frontage 53.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012099821",
+   "reason": "frontage 54.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012101074",
+   "reason": "frontage 31.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012101205",
+   "reason": "frontage 130.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012106828",
+   "reason": "frontage 129.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107772",
+   "reason": "frontage 160.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107951",
+   "reason": "frontage 127.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107954",
+   "reason": "frontage 157.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107987",
+   "reason": "frontage 61.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012108583",
+   "reason": "frontage 31.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012109359",
+   "reason": "frontage 165.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012109385",
+   "reason": "frontage 55.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012112085",
+   "reason": "frontage 165.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012112962",
+   "reason": "frontage 188.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012095238",
+   "reason": "frontage 185.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012097266",
+   "reason": "frontage 196.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012097267",
+   "reason": "frontage 194.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012105517",
+   "reason": "frontage 207.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012107644",
+   "reason": "frontage 151.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012110713",
+   "reason": "frontage 131.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012112845",
+   "reason": "frontage 163.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012115499",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012117811",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012118235",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012118512",
+   "reason": "frontage 206.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012119348",
+   "reason": "frontage 172.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012120060",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012122095",
+   "reason": "frontage 149.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012125173",
+   "reason": "frontage 114.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012125772",
+   "reason": "frontage 115.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012127668",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012129490",
+   "reason": "frontage 115.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012121072",
+   "reason": "frontage 86.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012125116",
+   "reason": "frontage 70.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012126566",
+   "reason": "frontage 114.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012130085",
+   "reason": "frontage 76.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012117055",
+   "reason": "frontage 128.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012117409",
+   "reason": "frontage 58.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012117750",
+   "reason": "frontage 58.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012118416",
+   "reason": "frontage 194.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012119155",
+   "reason": "frontage 58.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012120092",
+   "reason": "frontage 189.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012121066",
+   "reason": "frontage 177.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012121110",
+   "reason": "frontage 40.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012121663",
+   "reason": "frontage 140.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012122524",
+   "reason": "frontage 186.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012123237",
+   "reason": "frontage 58.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012123506",
+   "reason": "frontage 163.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012124487",
+   "reason": "frontage 127.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012125205",
+   "reason": "frontage 163.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012125509",
+   "reason": "frontage 52.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012126314",
+   "reason": "frontage 127.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012126874",
+   "reason": "frontage 138.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012128380",
+   "reason": "frontage 190.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012130204",
+   "reason": "frontage 188.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012130317",
+   "reason": "frontage 57.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012130860",
+   "reason": "frontage 128.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012130924",
+   "reason": "frontage 43.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012131214",
+   "reason": "sightline to Witte de Withstraat crosses 0363100012123630"
+  },
+  {
+   "pandId": "0363100012131750",
+   "reason": "frontage 144.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012132297",
+   "reason": "frontage 58.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012119359",
+   "reason": "frontage 198.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012129450",
+   "reason": "frontage 115.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012132074",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012132600",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012133021",
+   "reason": "frontage 143.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012137458",
+   "reason": "frontage 111.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012138156",
+   "reason": "frontage 77.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012139620",
+   "reason": "frontage 112.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012142904",
+   "reason": "frontage 140.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012146070",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012133637",
+   "reason": "frontage 154.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012138294",
+   "reason": "frontage 74.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012138549",
+   "reason": "frontage 156.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012139693",
+   "reason": "frontage 82.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012143257",
+   "reason": "frontage 140.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012144553",
+   "reason": "frontage 138.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012149447",
+   "reason": "frontage 131.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012132915",
+   "reason": "frontage 57.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012133355",
+   "reason": "frontage 168.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012134650",
+   "reason": "frontage 55.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012134680",
+   "reason": "frontage 190.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012134766",
+   "reason": "frontage 157.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012139377",
+   "reason": "frontage 127.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012139384",
+   "reason": "frontage 127.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012139786",
+   "reason": "frontage 193.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012141081",
+   "reason": "frontage 183.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012141790",
+   "reason": "frontage 184.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012142284",
+   "reason": "frontage 160.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012142354",
+   "reason": "frontage 159.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012143267",
+   "reason": "frontage 165.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012144742",
+   "reason": "frontage 162.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012144996",
+   "reason": "frontage 190.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012146840",
+   "reason": "frontage 46.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012147711",
+   "reason": "frontage 58.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012148519",
+   "reason": "frontage 52.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012148612",
+   "reason": "frontage 58.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012149537",
+   "reason": "frontage 58.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012150687",
+   "reason": "frontage 158.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012151624",
+   "reason": "frontage 165.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012135286",
+   "reason": "frontage 201.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012136853",
+   "reason": "frontage 115.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012146195",
+   "reason": "frontage 213.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012146766",
+   "reason": "frontage 167.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012155097",
+   "reason": "frontage 72.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012155568",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012160063",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012233519",
+   "reason": "frontage 83.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012152535",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012153447",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012155496",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012158118",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012158308",
+   "reason": "frontage 100.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012158310",
+   "reason": "frontage 118.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012158666",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012159164",
+   "reason": "frontage 138.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012159990",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012160024",
+   "reason": "frontage 157.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012160054",
+   "reason": "frontage 152.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012160877",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012161284",
+   "reason": "frontage 114.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012163986",
+   "reason": "frontage 122.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012164070",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012164085",
+   "reason": "frontage 131.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012164263",
+   "reason": "frontage 144.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012165323",
+   "reason": "frontage 104.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012166359",
+   "reason": "frontage 108.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012166628",
+   "reason": "frontage 148.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012167064",
+   "reason": "frontage 134.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012167386",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012193362",
+   "reason": "frontage 119.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012193363",
+   "reason": "frontage 154.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012197936",
+   "reason": "frontage 51.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012200900",
+   "reason": "frontage 144.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012201593",
+   "reason": "frontage 101.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012206054",
+   "reason": "frontage 115.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012206870",
+   "reason": "frontage 139.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012217405",
+   "reason": "frontage 135.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012233446",
+   "reason": "frontage 159.1 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012233665",
+   "reason": "frontage 132.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012235967",
+   "reason": "frontage 156.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236064",
+   "reason": "frontage 162.8 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236156",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236316",
+   "reason": "frontage 149.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236481",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012186454",
+   "reason": "frontage 40.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012195718",
+   "reason": "frontage 35.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012218068",
+   "reason": "frontage 40.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012154018",
+   "reason": "frontage 209.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012154985",
+   "reason": "frontage 213.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012183188",
+   "reason": "frontage 135.3 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012192963",
+   "reason": "frontage 159.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012192964",
+   "reason": "frontage 160.0 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012216065",
+   "reason": "frontage 177.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236940",
+   "reason": "frontage 102.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012237206",
+   "reason": "frontage 146.4 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012237391",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012250609",
+   "reason": "frontage 167.6 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012236565",
+   "reason": "frontage 125.7 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012237269",
+   "reason": "frontage 79.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012237390",
+   "reason": "frontage 77.9 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012238347",
+   "reason": "frontage 34.2 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012241498",
+   "reason": "no frontage on Witte de Withstraat: No footprint edge faces Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012572319",
+   "reason": "frontage 34.5 m from Witte de Withstraat"
+  },
+  {
+   "pandId": "0363100012062365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080642",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086055",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089247",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095713",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118037",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123630",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131998",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133062",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133642",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135092",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139265",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238346",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012098127",
+   "alongM": 0,
+   "widthM": 48.71,
+   "eavesM": 15.21,
+   "roofMaxM": 19.28,
+   "storeys3dbag": 0,
+   "builtYear": 2007,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012117047",
+   "alongM": 28.43,
+   "widthM": 8.15,
+   "eavesM": 12.73,
+   "roofMaxM": 12.76,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148608",
+   "alongM": 36.58,
+   "widthM": 8.15,
+   "eavesM": 15.22,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012078580",
+   "alongM": 44.73,
+   "widthM": 8.15,
+   "eavesM": 14.77,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012149885",
+   "alongM": 52.88,
+   "widthM": 8.15,
+   "eavesM": 13.55,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079677",
+   "alongM": 61.03,
+   "widthM": 8.15,
+   "eavesM": 14.87,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146407",
+   "alongM": 69.18,
+   "widthM": 8.15,
+   "eavesM": 13.56,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140213",
+   "alongM": 77.33,
+   "widthM": 8.15,
+   "eavesM": 14.93,
+   "roofMaxM": 15.11,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012113066",
+   "alongM": 84.32,
+   "widthM": 5.83,
+   "eavesM": 12.12,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

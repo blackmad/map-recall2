@@ -1,0 +1,544 @@
+{
+ "street": "Lootsstraat",
+ "seed": "0363100012233565",
+ "members": [
+  "0363100012236721",
+  "0363100012236932",
+  "0363100012233576",
+  "0363100012237193",
+  "0363100012233565"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012236721 (face continues: 155890)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012103018 24.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061544",
+   "reason": "frontage 95.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012063022",
+   "reason": "frontage 50.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012063967",
+   "reason": "sightline to Lootsstraat crosses 0363100012250609"
+  },
+  {
+   "pandId": "0363100012064197",
+   "reason": "frontage 65.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012064962",
+   "reason": "frontage 98.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012068930",
+   "reason": "sightline to Lootsstraat crosses 0363100012233565"
+  },
+  {
+   "pandId": "0363100012074350",
+   "reason": "sightline to Lootsstraat crosses 0363100012087400"
+  },
+  {
+   "pandId": "0363100012074770",
+   "reason": "frontage 105.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012078297",
+   "reason": "frontage 48.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012078361",
+   "reason": "frontage 92.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012078716",
+   "reason": "frontage 54.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012079064",
+   "reason": "frontage 34.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012079704",
+   "reason": "frontage 31.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012081126",
+   "reason": "frontage 98.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012084780",
+   "reason": "frontage 92.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012085257",
+   "reason": "frontage 73.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012086543",
+   "reason": "frontage 38.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012087556",
+   "reason": "frontage 48.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012088187",
+   "reason": "frontage 54.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012088454",
+   "reason": "frontage 35.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012092736",
+   "reason": "frontage 57.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012092799",
+   "reason": "frontage 59.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012093751",
+   "reason": "sightline to Lootsstraat crosses 0363100012103018"
+  },
+  {
+   "pandId": "0363100012095025",
+   "reason": "frontage 60.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012095179",
+   "reason": "frontage 42.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012096111",
+   "reason": "frontage 60.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012096690",
+   "reason": "frontage 74.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012097906",
+   "reason": "frontage 61.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012098236",
+   "reason": "frontage 64.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012099415",
+   "reason": "frontage 78.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012102040",
+   "reason": "frontage 32.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012104012",
+   "reason": "frontage 100.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012104506",
+   "reason": "frontage 82.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012109140",
+   "reason": "frontage 79.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012111229",
+   "reason": "frontage 36.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012112752",
+   "reason": "frontage 52.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012115321",
+   "reason": "sightline to Lootsstraat crosses 0363100012064632"
+  },
+  {
+   "pandId": "0363100012116536",
+   "reason": "sightline to Lootsstraat crosses 0363100012103018"
+  },
+  {
+   "pandId": "0363100012118512",
+   "reason": "sightline to Lootsstraat crosses 0363100012250609"
+  },
+  {
+   "pandId": "0363100012119300",
+   "reason": "frontage 54.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012119329",
+   "reason": "frontage 88.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012120027",
+   "reason": "frontage 49.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012097663",
+   "reason": "frontage 85.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012120227",
+   "reason": "frontage 42.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012122095",
+   "reason": "sightline to Lootsstraat crosses 0363100012120060"
+  },
+  {
+   "pandId": "0363100012123120",
+   "reason": "frontage 69.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012125173",
+   "reason": "frontage 39.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012125772",
+   "reason": "frontage 44.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012127668",
+   "reason": "frontage 37.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012129157",
+   "reason": "frontage 38.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012129490",
+   "reason": "frontage 70.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012130701",
+   "reason": "frontage 73.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012132255",
+   "reason": "frontage 72.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012132527",
+   "reason": "frontage 52.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012133021",
+   "reason": "frontage 42.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012134078",
+   "reason": "frontage 63.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012137906",
+   "reason": "frontage 67.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012139620",
+   "reason": "frontage 55.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012139798",
+   "reason": "frontage 47.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012140142",
+   "reason": "frontage 72.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012140162",
+   "reason": "frontage 67.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012142421",
+   "reason": "frontage 90.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012142759",
+   "reason": "frontage 85.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012142904",
+   "reason": "frontage 67.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012143661",
+   "reason": "frontage 100.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012150899",
+   "reason": "frontage 43.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012152293",
+   "reason": "frontage 56.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012153171",
+   "reason": "frontage 68.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012153240",
+   "reason": "frontage 85.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012154556",
+   "reason": "frontage 84.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012156132",
+   "reason": "sightline to Lootsstraat crosses 0363100012236442"
+  },
+  {
+   "pandId": "0363100012156264",
+   "reason": "frontage 59.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012156575",
+   "reason": "frontage 47.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012156878",
+   "reason": "frontage 54.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012157489",
+   "reason": "frontage 52.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012157966",
+   "reason": "frontage 64.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012158181",
+   "reason": "frontage 60.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012158580",
+   "reason": "sightline to Lootsstraat crosses 0363100012155890"
+  },
+  {
+   "pandId": "0363100012159695",
+   "reason": "frontage 75.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012160275",
+   "reason": "frontage 39.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012161319",
+   "reason": "frontage 33.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012162369",
+   "reason": "frontage 48.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012162676",
+   "reason": "frontage 43.5 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012164065",
+   "reason": "frontage 72.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012164576",
+   "reason": "frontage 38.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012166158",
+   "reason": "frontage 69.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012167338",
+   "reason": "sightline to Lootsstraat crosses 0363100012155890"
+  },
+  {
+   "pandId": "0363100012136853",
+   "reason": "frontage 76.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012143111",
+   "reason": "frontage 110.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012186173",
+   "reason": "frontage 72.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012187329",
+   "reason": "frontage 68.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012197129",
+   "reason": "frontage 70.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012201908",
+   "reason": "frontage 63.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012201909",
+   "reason": "frontage 58.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012201910",
+   "reason": "frontage 53.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012202288",
+   "reason": "frontage 94.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012202787",
+   "reason": "frontage 44.3 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012203069",
+   "reason": "frontage 58.8 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012213656",
+   "reason": "frontage 44.1 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012221499",
+   "reason": "frontage 55.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012233519",
+   "reason": "no frontage on Lootsstraat: No footprint edge faces Lootsstraat"
+  },
+  {
+   "pandId": "0363100012233532",
+   "reason": "frontage 45.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012233557",
+   "reason": "no frontage on Lootsstraat: No footprint edge faces Lootsstraat"
+  },
+  {
+   "pandId": "0363100012233596",
+   "reason": "sightline to Lootsstraat crosses 0363100012233565"
+  },
+  {
+   "pandId": "0363100012235981",
+   "reason": "frontage 80.4 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012236048",
+   "reason": "frontage 90.2 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012236116",
+   "reason": "frontage 44.9 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012236514",
+   "reason": "sightline to Lootsstraat crosses 0363100012155890"
+  },
+  {
+   "pandId": "0363100012236520",
+   "reason": "frontage 76.7 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012236528",
+   "reason": "frontage 58.6 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012236654",
+   "reason": "sightline to Lootsstraat crosses 0363100012155890"
+  },
+  {
+   "pandId": "0363100012236964",
+   "reason": "frontage 86.0 m from Lootsstraat"
+  },
+  {
+   "pandId": "0363100012237206",
+   "reason": "sightline to Lootsstraat crosses 0363100012077941"
+  },
+  {
+   "pandId": "0363100012237391",
+   "reason": "no frontage on Lootsstraat: No footprint edge faces Lootsstraat"
+  },
+  {
+   "pandId": "0363100012120060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236442",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012250609",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012236721",
+   "alongM": -25.5,
+   "widthM": 5.7,
+   "eavesM": 16.22,
+   "roofMaxM": 16.23,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012236932",
+   "alongM": -19.96,
+   "widthM": 5.37,
+   "eavesM": 16.22,
+   "roofMaxM": 16.23,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233576",
+   "alongM": -14.6,
+   "widthM": 5.36,
+   "eavesM": 16.27,
+   "roofMaxM": 16.27,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012237193",
+   "alongM": -9.24,
+   "widthM": 5.35,
+   "eavesM": 16.24,
+   "roofMaxM": 16.3,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012233565",
+   "alongM": 0,
+   "widthM": 13.14,
+   "eavesM": 16.26,
+   "roofMaxM": 16.27,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

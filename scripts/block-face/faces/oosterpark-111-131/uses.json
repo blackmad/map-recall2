@@ -1,0 +1,385 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012131211",
+   "addresses": [
+    "Tweede Oosterparkstraat 111A",
+    "Tweede Oosterparkstraat 111B",
+    "Tweede Oosterparkstraat 111C",
+    "Tweede Oosterparkstraat 113A",
+    "Tweede Oosterparkstraat 113B",
+    "Tweede Oosterparkstraat 113C",
+    "Tweede Oosterparkstraat 113D",
+    "Tweede Oosterparkstraat 115A",
+    "Tweede Oosterparkstraat 115B",
+    "Tweede Oosterparkstraat 115C",
+    "Tweede Oosterparkstraat 115D",
+    "Tweede Oosterparkstraat 117B",
+    "Tweede Oosterparkstraat 117C",
+    "Tweede Oosterparkstraat 117D",
+    "Tweede Oosterparkstraat 117A",
+    "Tweede Oosterparkstraat 119B",
+    "Tweede Oosterparkstraat 119C",
+    "Tweede Oosterparkstraat 119D",
+    "Tweede Oosterparkstraat 119A",
+    "Tweede Oosterparkstraat 121A",
+    "Tweede Oosterparkstraat 121B",
+    "Tweede Oosterparkstraat 121C",
+    "Tweede Oosterparkstraat 121D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 111A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553240"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 111B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000553241"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 111C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000553242"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 113A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553243"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 113B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000553244"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553245"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 113D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553246"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 115A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553247"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 115B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000553248"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 115C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553249"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 115D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553250"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 117B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000553252"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 117C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553253"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 117D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553254"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 119B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553256"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 119C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553257"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 119D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553258"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 121A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553259"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 121B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553260"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 121C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553261"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 121D",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000553262"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 117A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000553251"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 119A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553255"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149589",
+   "addresses": [
+    "Tweede Oosterparkstraat 123A",
+    "Tweede Oosterparkstraat 123B",
+    "Tweede Oosterparkstraat 123C",
+    "Tweede Oosterparkstraat 123D",
+    "Tweede Oosterparkstraat 125C",
+    "Tweede Oosterparkstraat 125D",
+    "Tweede Oosterparkstraat 125A",
+    "Tweede Oosterparkstraat 125B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 125C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553270"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 125D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553271"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 123A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553264"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 123B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553265"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 123C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553266"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 123D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000553267"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 125A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553268"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 125B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553269"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120088",
+   "addresses": [
+    "Tweede Oosterparkstraat 127A",
+    "Tweede Oosterparkstraat 127B",
+    "Tweede Oosterparkstraat 127C",
+    "Tweede Oosterparkstraat 127D",
+    "Tweede Oosterparkstraat 129A",
+    "Tweede Oosterparkstraat 129B",
+    "Tweede Oosterparkstraat 129C",
+    "Tweede Oosterparkstraat 129D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 127A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553272"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 127B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553273"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 127C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553274"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 127D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000553275"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 129A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553284"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 129B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553285"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 129C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553286"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 129D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553287"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146431",
+   "addresses": [
+    "Tweede Oosterparkstraat 131A",
+    "Tweede Oosterparkstraat 131B",
+    "Tweede Oosterparkstraat 131C",
+    "Tweede Oosterparkstraat 131D",
+    "Tweede Oosterparkstraat 131E",
+    "Tweede Oosterparkstraat 131F",
+    "Tweede Oosterparkstraat 131G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 131A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000553288"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553289"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000553290"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131D",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000553291"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553292"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000553293"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 131G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553294"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10676305826,
+     "lngLat": [
+      4.9174245,
+      52.3573207
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "150",
+      "noname": "yes",
+      "panoramax": "8e0692af-0d56-4fed-8014-8fecd5342bb8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.6
+    }
+   ]
+  }
+ ]
+}

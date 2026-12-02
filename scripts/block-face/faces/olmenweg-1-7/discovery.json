@@ -1,0 +1,307 @@
+{
+ "street": "Olmenweg",
+ "seed": "0363100012100470",
+ "members": [
+  "0363100012100470",
+  "0363100012080143",
+  "0363100012062201",
+  "0363100012148415"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065226",
+   "reason": "frontage 48.5 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012067125",
+   "reason": "frontage 68.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012071214",
+   "reason": "frontage 80.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012074065",
+   "reason": "frontage 46.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012077887",
+   "reason": "frontage 61.2 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012084275",
+   "reason": "frontage 36.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012084997",
+   "reason": "frontage 72.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012085384",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012090207",
+   "reason": "frontage 57.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012091109",
+   "reason": "frontage 72.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012092604",
+   "reason": "sightline to Olmenweg crosses 0363100012093532"
+  },
+  {
+   "pandId": "0363100012096510",
+   "reason": "frontage 66.5 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012097025",
+   "reason": "frontage 62.1 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012099966",
+   "reason": "frontage 88.1 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012101441",
+   "reason": "frontage 45.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012103867",
+   "reason": "frontage 49.4 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012110052",
+   "reason": "frontage 30.6 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012110278",
+   "reason": "frontage 60.1 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012110851",
+   "reason": "frontage 79.5 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012112735",
+   "reason": "frontage 36.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012117492",
+   "reason": "frontage 50.2 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012124301",
+   "reason": "frontage 77.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012130006",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012131980",
+   "reason": "frontage 45.7 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012134649",
+   "reason": "frontage 85.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012136465",
+   "reason": "frontage 60.6 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012138018",
+   "reason": "frontage 35.8 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012142223",
+   "reason": "frontage 48.8 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012145444",
+   "reason": "frontage 41.7 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012156144",
+   "reason": "frontage 66.9 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012157437",
+   "reason": "frontage 58.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012158697",
+   "reason": "sightline to Olmenweg crosses 0363100012166221"
+  },
+  {
+   "pandId": "0363100012158930",
+   "reason": "frontage 90.7 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012159051",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012160141",
+   "reason": "frontage 67.7 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012161252",
+   "reason": "sightline to Olmenweg crosses 0363100012158697"
+  },
+  {
+   "pandId": "0363100012161667",
+   "reason": "frontage 30.5 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012162416",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012162536",
+   "reason": "frontage 60.7 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012162827",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012163071",
+   "reason": "frontage 70.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012163148",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012163182",
+   "reason": "frontage 68.8 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012163432",
+   "reason": "frontage 35.3 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012164402",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012164784",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012165404",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012166221",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012166774",
+   "reason": "frontage 94.6 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012167055",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012240279",
+   "reason": "frontage 99.0 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012240280",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012240317",
+   "reason": "no frontage on Olmenweg: No footprint edge faces Olmenweg"
+  },
+  {
+   "pandId": "0363100012240318",
+   "reason": "frontage 111.8 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012241006",
+   "reason": "frontage 39.4 m from Olmenweg"
+  },
+  {
+   "pandId": "0363100012093532",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110973",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112777",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136298",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241005",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012100470",
+   "alongM": 0,
+   "widthM": 8.49,
+   "eavesM": 10.84,
+   "roofMaxM": 10.94,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080143",
+   "alongM": 8.49,
+   "widthM": 8.49,
+   "eavesM": 10.89,
+   "roofMaxM": 10.95,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012062201",
+   "alongM": 16.99,
+   "widthM": 8.49,
+   "eavesM": 10.89,
+   "roofMaxM": 10.94,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012148415",
+   "alongM": 25.48,
+   "widthM": 8.5,
+   "eavesM": 10.82,
+   "roofMaxM": 10.88,
+   "storeys3dbag": 4,
+   "builtYear": 1951,
+   "uncertainty": []
+  }
+ ]
+}

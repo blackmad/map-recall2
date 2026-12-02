@@ -1,0 +1,277 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012141943",
+   "addresses": [
+    "Ruysdaelkade 255A",
+    "Ruysdaelkade 255C",
+    "Ruysdaelkade 255B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 255A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000801427"
+    },
+    {
+     "address": "Ruysdaelkade 255C",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000801429"
+    },
+    {
+     "address": "Ruysdaelkade 255B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000801428"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114591",
+   "addresses": [
+    "Ruysdaelkade 257A",
+    "Ruysdaelkade 257C",
+    "Ruysdaelkade 257D",
+    "Ruysdaelkade 257B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 257A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000801430"
+    },
+    {
+     "address": "Ruysdaelkade 257C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000801432"
+    },
+    {
+     "address": "Ruysdaelkade 257D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000801433"
+    },
+    {
+     "address": "Ruysdaelkade 257B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133844",
+   "addresses": [
+    "Ruysdaelkade 259A",
+    "Ruysdaelkade 259B",
+    "Ruysdaelkade 259D",
+    "Ruysdaelkade 259C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 259A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000801434"
+    },
+    {
+     "address": "Ruysdaelkade 259B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000801435"
+    },
+    {
+     "address": "Ruysdaelkade 259D",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000801437"
+    },
+    {
+     "address": "Ruysdaelkade 259C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801436"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063324",
+   "addresses": [
+    "Ruysdaelkade 261A",
+    "Ruysdaelkade 261B",
+    "Ruysdaelkade 261C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 261A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000801438"
+    },
+    {
+     "address": "Ruysdaelkade 261B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801439"
+    },
+    {
+     "address": "Ruysdaelkade 261C",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000801440"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080667",
+   "addresses": [
+    "Ruysdaelkade 263A",
+    "Ruysdaelkade 263B",
+    "Ruysdaelkade 263D",
+    "Ruysdaelkade 263C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 263A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000801441"
+    },
+    {
+     "address": "Ruysdaelkade 263B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000801442"
+    },
+    {
+     "address": "Ruysdaelkade 263D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000801444"
+    },
+    {
+     "address": "Ruysdaelkade 263C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801443"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088350",
+   "addresses": [
+    "Ruysdaelkade 265A",
+    "Ruysdaelkade 265B",
+    "Ruysdaelkade 265D",
+    "Ruysdaelkade 265C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 265A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000801445"
+    },
+    {
+     "address": "Ruysdaelkade 265B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000801446"
+    },
+    {
+     "address": "Ruysdaelkade 265D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000801448"
+    },
+    {
+     "address": "Ruysdaelkade 265C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801447"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134954",
+   "addresses": [
+    "Ruysdaelkade 267B",
+    "Ruysdaelkade 267C",
+    "Ruysdaelkade 267A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 267B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000801450"
+    },
+    {
+     "address": "Ruysdaelkade 267C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000801451"
+    },
+    {
+     "address": "Ruysdaelkade 267A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000801449"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130099",
+   "addresses": [
+    "Ruysdaelkade 269A",
+    "Ruysdaelkade 269B",
+    "Ruysdaelkade 269C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 269A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000801452"
+    },
+    {
+     "address": "Ruysdaelkade 269B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000801453"
+    },
+    {
+     "address": "Ruysdaelkade 269C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000801454"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

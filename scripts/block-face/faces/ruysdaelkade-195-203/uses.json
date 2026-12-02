@@ -1,0 +1,133 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164736",
+   "addresses": [
+    "Ruysdaelkade 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 195-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000801364"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163999",
+   "addresses": [
+    "Ruysdaelkade 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 197-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000801368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165987",
+   "addresses": [
+    "Ruysdaelkade 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 199-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000801372"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630389,
+     "lngLat": [
+      4.8869122,
+      52.3517204
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "199-1",
+      "addr:postcode": "1072AV",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "brothel",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161193",
+   "addresses": [
+    "Ruysdaelkade 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 201-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000801376"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166070",
+   "addresses": [
+    "Ruysdaelkade 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000844200"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817628524,
+     "lngLat": [
+      4.8868922,
+      52.3515985
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1072SL",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "restaurant",
+      "name": "Sjefietshe",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://sjefietshe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

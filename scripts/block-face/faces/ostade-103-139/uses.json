@@ -1,0 +1,351 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236840",
+   "addresses": [
+    "Van Ostadestraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 103",
+     "use": "onderwijsfunctie",
+     "areaM2": 3361,
+     "bagId": "0363010000844593"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817705366,
+     "lngLat": [
+      4.8925558,
+      52.3523643
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1072ST",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "school",
+      "description": "dependance, onderbouw",
+      "education": "school",
+      "email": "secretariaatonderbouw.mla@msa.nl",
+      "isced:level": "2",
+      "name": "Montessori Lyceum Amsterdam",
+      "operator": "Montessori Scholengemeenschap Amsterdam",
+      "operator:website": "https://msa.nl",
+      "operator:wikidata": "Q52220519",
+      "pedagogy": "montessori",
+      "phone": "+31 20 676 7855",
+      "school": "secondary",
+      "short_name": "MLA",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.montessorilyceumamsterdam.nl/",
+      "wikidata": "Q3960588",
+      "wikimedia_commons": "Category:Montessori Lyceum Amsterdam",
+      "wikipedia": "nl:Montessori Lyceum Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012142668",
+   "addresses": [
+    "Van Ostadestraat 105",
+    "Van Ostadestraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 105-H",
+     "use": "industriefunctie",
+     "areaM2": 114,
+     "bagId": "0363010000844599"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165804",
+   "addresses": [
+    "Van Ostadestraat 107A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 107A-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000844609"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158359",
+   "addresses": [
+    "Van Ostadestraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000844621"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152935",
+   "addresses": [
+    "Van Ostadestraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000844634"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153578",
+   "addresses": [
+    "Van Ostadestraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000844646"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162479",
+   "addresses": [
+    "Van Ostadestraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000844657"
+    },
+    {
+     "address": "Van Ostadestraat 115-O",
+     "use": "kantoorfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000844658"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165144",
+   "addresses": [
+    "Van Ostadestraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000844668"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165779",
+   "addresses": [
+    "Van Ostadestraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000844676"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166660",
+   "addresses": [
+    "Van Ostadestraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001006368"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160816",
+   "addresses": [
+    "Van Ostadestraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 123",
+     "use": "logiesfunctie",
+     "areaM2": 296,
+     "bagId": "0363010001023829"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817708893,
+     "lngLat": [
+      4.8936257,
+      52.3525126
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "123",
+      "addr:postcode": "1072SV",
+      "addr:street": "Van Ostadestraat",
+      "contact:facebook": "BicycleHotel",
+      "contact:instagram": "bicyclehotel",
+      "contact:twitter": "BicycleHotel",
+      "name": "Bicycle Hotel",
+      "phone": "+31 20 679 3452",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://www.bicyclehotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162107",
+   "addresses": [
+    "Van Ostadestraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 125-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000844697"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236726",
+   "addresses": [
+    "Van Ostadestraat 129B",
+    "Van Ostadestraat 129C",
+    "Van Ostadestraat 129A",
+    "Van Ostadestraat 131C",
+    "Van Ostadestraat 131A",
+    "Van Ostadestraat 131B",
+    "Van Ostadestraat 133A",
+    "Van Ostadestraat 133B",
+    "Van Ostadestraat 133C",
+    "Van Ostadestraat 133D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 133A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000797992"
+    },
+    {
+     "address": "Van Ostadestraat 133B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000797993"
+    },
+    {
+     "address": "Van Ostadestraat 133C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000797994"
+    },
+    {
+     "address": "Van Ostadestraat 129B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000798397"
+    },
+    {
+     "address": "Van Ostadestraat 133D",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000798087"
+    },
+    {
+     "address": "Van Ostadestraat 129C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000800628"
+    },
+    {
+     "address": "Van Ostadestraat 129A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000798211"
+    },
+    {
+     "address": "Van Ostadestraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000804092"
+    },
+    {
+     "address": "Van Ostadestraat 131A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000801053"
+    },
+    {
+     "address": "Van Ostadestraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000801054"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

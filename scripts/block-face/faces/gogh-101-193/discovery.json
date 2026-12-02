@@ -1,0 +1,2076 @@
+{
+ "street": "Vincent van Goghstraat",
+ "seed": "0363100012091073",
+ "members": [
+  "0363100012091073",
+  "0363100012111027",
+  "0363100012146670",
+  "0363100012101717",
+  "0363100012123893",
+  "0363100012125424",
+  "0363100012067637"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012091073 (face continues: 104711)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012067637 (face continues: 136062)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062412",
+   "reason": "frontage 185.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012063324",
+   "reason": "frontage 39.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012063493",
+   "reason": "frontage 160.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012063502",
+   "reason": "frontage 158.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012064284",
+   "reason": "frontage 42.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012064494",
+   "reason": "frontage 141.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012064721",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012064787",
+   "reason": "frontage 36.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012065305",
+   "reason": "frontage 183.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012065406",
+   "reason": "frontage 150.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012065487",
+   "reason": "frontage 160.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012065675",
+   "reason": "frontage 82.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012065877",
+   "reason": "frontage 100.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012066379",
+   "reason": "frontage 129.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012067572",
+   "reason": "frontage 76.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012068322",
+   "reason": "frontage 38.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012068756",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012068880",
+   "reason": "frontage 137.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012069022",
+   "reason": "frontage 120.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012069080",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012069447",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012088254"
+  },
+  {
+   "pandId": "0363100012069539",
+   "reason": "frontage 158.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012070962",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012071223",
+   "reason": "frontage 125.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012071275",
+   "reason": "frontage 124.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012071316",
+   "reason": "frontage 76.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072042",
+   "reason": "frontage 39.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072090",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072103",
+   "reason": "frontage 154.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072203",
+   "reason": "frontage 39.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072216",
+   "reason": "frontage 88.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072580",
+   "reason": "frontage 129.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072662",
+   "reason": "frontage 38.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012072796",
+   "reason": "frontage 39.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012073411",
+   "reason": "frontage 158.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012074438",
+   "reason": "frontage 154.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012074658",
+   "reason": "frontage 133.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012075092",
+   "reason": "frontage 151.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012075198",
+   "reason": "frontage 142.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012075258",
+   "reason": "frontage 90.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012075577",
+   "reason": "frontage 85.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012075635",
+   "reason": "frontage 41.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012076932",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012077174",
+   "reason": "frontage 168.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012077297",
+   "reason": "frontage 94.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012077713",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012148850"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 177.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012079928",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012080667",
+   "reason": "frontage 37.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012081100",
+   "reason": "frontage 37.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012081149",
+   "reason": "frontage 159.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012081378",
+   "reason": "frontage 38.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012082032",
+   "reason": "frontage 97.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012082535",
+   "reason": "frontage 111.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012083798",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012084326",
+   "reason": "frontage 159.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012084588",
+   "reason": "frontage 41.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012084805",
+   "reason": "frontage 118.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012084912",
+   "reason": "frontage 148.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012085549",
+   "reason": "frontage 41.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012086211",
+   "reason": "frontage 56.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012086247",
+   "reason": "frontage 41.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012086295",
+   "reason": "frontage 146.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012086651",
+   "reason": "frontage 158.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012086839",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012087484",
+   "reason": "frontage 40.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012087546",
+   "reason": "frontage 36.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012087782",
+   "reason": "frontage 155.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012088031",
+   "reason": "frontage 35.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012088254",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012136062"
+  },
+  {
+   "pandId": "0363100012088350",
+   "reason": "frontage 36.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012089020",
+   "reason": "frontage 186.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012089038",
+   "reason": "frontage 129.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012090143",
+   "reason": "frontage 123.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012090673",
+   "reason": "frontage 158.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012091741",
+   "reason": "frontage 41.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092012",
+   "reason": "frontage 78.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092296",
+   "reason": "frontage 112.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092503",
+   "reason": "frontage 111.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092652",
+   "reason": "frontage 156.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092682",
+   "reason": "frontage 131.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092941",
+   "reason": "frontage 102.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012092950",
+   "reason": "frontage 156.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012093966",
+   "reason": "frontage 151.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012094118",
+   "reason": "frontage 39.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012094266",
+   "reason": "frontage 158.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012094417",
+   "reason": "frontage 158.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012094733",
+   "reason": "frontage 44.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012094976",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012112539"
+  },
+  {
+   "pandId": "0363100012095027",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012105755"
+  },
+  {
+   "pandId": "0363100012095733",
+   "reason": "frontage 163.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012096387",
+   "reason": "frontage 76.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012096424",
+   "reason": "frontage 41.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012096425",
+   "reason": "frontage 40.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012097289",
+   "reason": "frontage 40.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012097475",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012098841",
+   "reason": "frontage 183.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012099252",
+   "reason": "frontage 40.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012099440",
+   "reason": "frontage 145.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012099600",
+   "reason": "frontage 39.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012100120",
+   "reason": "frontage 199.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012100197",
+   "reason": "frontage 114.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012101071",
+   "reason": "frontage 159.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012101190",
+   "reason": "frontage 205.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012101471",
+   "reason": "frontage 111.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012102011",
+   "reason": "frontage 77.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012102018",
+   "reason": "frontage 146.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012102561",
+   "reason": "frontage 111.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012103019",
+   "reason": "frontage 41.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012103766",
+   "reason": "frontage 93.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012103830",
+   "reason": "frontage 170.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012103961",
+   "reason": "frontage 112.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012104109",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012104375",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 182.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012105084",
+   "reason": "frontage 40.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "frontage 180.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012107260",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012107271",
+   "reason": "frontage 46.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "frontage 76.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012107876",
+   "reason": "frontage 115.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012107972",
+   "reason": "frontage 42.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012108298",
+   "reason": "frontage 126.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012108521",
+   "reason": "frontage 112.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012109002",
+   "reason": "frontage 128.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012109261",
+   "reason": "frontage 39.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012109299",
+   "reason": "frontage 158.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012109817",
+   "reason": "frontage 158.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012110344",
+   "reason": "frontage 112.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012110849",
+   "reason": "frontage 40.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012110904",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012110910",
+   "reason": "frontage 154.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012110999",
+   "reason": "frontage 159.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012111304",
+   "reason": "frontage 111.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012111308",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012111315",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012111723",
+   "reason": "frontage 111.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012112032",
+   "reason": "frontage 187.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012112177",
+   "reason": "frontage 42.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012112459",
+   "reason": "frontage 163.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012112584",
+   "reason": "frontage 111.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012113818",
+   "reason": "frontage 184.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012114217",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012114378",
+   "reason": "frontage 75.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012114591",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012115116",
+   "reason": "frontage 111.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012115147",
+   "reason": "frontage 119.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012115170",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012115626",
+   "reason": "frontage 111.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012115902",
+   "reason": "frontage 39.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012115968",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012116076",
+   "reason": "frontage 129.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012116394",
+   "reason": "frontage 112.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012116989",
+   "reason": "frontage 38.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012117708",
+   "reason": "frontage 132.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012118255",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012118537",
+   "reason": "frontage 75.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012118845",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012119207",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012119372",
+   "reason": "frontage 111.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012119484",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012122286",
+   "reason": "frontage 111.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012123189",
+   "reason": "frontage 43.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012123657",
+   "reason": "frontage 111.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012124282",
+   "reason": "frontage 113.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012125256",
+   "reason": "frontage 36.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012126006",
+   "reason": "frontage 76.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012126009",
+   "reason": "frontage 104.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012126400",
+   "reason": "frontage 40.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012126682",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012126831",
+   "reason": "frontage 140.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012127305",
+   "reason": "frontage 39.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012127517",
+   "reason": "frontage 164.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012127580",
+   "reason": "frontage 111.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012128430",
+   "reason": "frontage 146.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012128898",
+   "reason": "frontage 40.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012128974",
+   "reason": "frontage 80.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130099",
+   "reason": "frontage 41.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130389",
+   "reason": "frontage 168.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130395",
+   "reason": "frontage 151.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130497",
+   "reason": "frontage 86.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130802",
+   "reason": "frontage 162.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012130832",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012095027"
+  },
+  {
+   "pandId": "0363100012131392",
+   "reason": "frontage 124.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012131765",
+   "reason": "frontage 120.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012131814",
+   "reason": "frontage 182.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012132064",
+   "reason": "frontage 39.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012133283",
+   "reason": "frontage 140.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012133844",
+   "reason": "frontage 40.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012134304",
+   "reason": "frontage 158.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012134395",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012104711"
+  },
+  {
+   "pandId": "0363100012134904",
+   "reason": "frontage 39.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012134954",
+   "reason": "frontage 38.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012135001",
+   "reason": "frontage 39.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012136871",
+   "reason": "frontage 42.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012137213",
+   "reason": "frontage 42.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012137845",
+   "reason": "frontage 39.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012138410",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012138920",
+   "reason": "frontage 161.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012139061",
+   "reason": "frontage 41.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012139182",
+   "reason": "frontage 152.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012139349",
+   "reason": "frontage 39.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012139438",
+   "reason": "frontage 41.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012140087",
+   "reason": "frontage 159.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012140424",
+   "reason": "frontage 39.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012140430",
+   "reason": "frontage 93.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012141018",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012141080",
+   "reason": "frontage 68.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012141381",
+   "reason": "frontage 141.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012141897",
+   "reason": "frontage 137.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012141943",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012143777",
+   "reason": "frontage 72.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012143908",
+   "reason": "frontage 42.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012143965",
+   "reason": "frontage 41.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012158751",
+   "reason": "frontage 198.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012144030",
+   "reason": "frontage 143.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012144220",
+   "reason": "frontage 39.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012144623",
+   "reason": "frontage 158.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012144657",
+   "reason": "frontage 151.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012144661",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012145560",
+   "reason": "frontage 39.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012145898",
+   "reason": "frontage 39.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146033",
+   "reason": "frontage 39.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146050",
+   "reason": "frontage 151.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146088",
+   "reason": "frontage 38.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146349",
+   "reason": "frontage 163.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146504",
+   "reason": "frontage 124.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012146557",
+   "reason": "frontage 127.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012148038",
+   "reason": "frontage 75.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012148413",
+   "reason": "frontage 35.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012148438",
+   "reason": "frontage 43.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012148850",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012152255"
+  },
+  {
+   "pandId": "0363100012150997",
+   "reason": "frontage 187.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012151809",
+   "reason": "frontage 160.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012151815",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012151919",
+   "reason": "frontage 39.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012154686",
+   "reason": "frontage 96.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012154889",
+   "reason": "frontage 154.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012155316",
+   "reason": "frontage 190.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012156210",
+   "reason": "frontage 180.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012158448",
+   "reason": "frontage 195.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012158785",
+   "reason": "frontage 181.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012159210",
+   "reason": "frontage 193.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012159834",
+   "reason": "frontage 194.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012162037",
+   "reason": "frontage 191.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012162394",
+   "reason": "frontage 196.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012163579",
+   "reason": "frontage 192.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012165718",
+   "reason": "frontage 179.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012183123",
+   "reason": "frontage 138.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012183232",
+   "reason": "frontage 140.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012184190",
+   "reason": "frontage 139.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012184235",
+   "reason": "frontage 108.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012184920",
+   "reason": "frontage 92.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012184984",
+   "reason": "frontage 117.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012185224",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012185337",
+   "reason": "frontage 148.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012187982",
+   "reason": "frontage 143.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012188575",
+   "reason": "frontage 148.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012189149",
+   "reason": "frontage 139.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012191115",
+   "reason": "frontage 131.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "frontage 116.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "frontage 116.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012192961",
+   "reason": "frontage 139.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012194596",
+   "reason": "frontage 139.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012194935",
+   "reason": "frontage 139.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195323",
+   "reason": "frontage 141.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195920",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195921",
+   "reason": "frontage 34.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195922",
+   "reason": "frontage 34.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195923",
+   "reason": "frontage 34.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195924",
+   "reason": "frontage 34.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195925",
+   "reason": "frontage 34.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195926",
+   "reason": "frontage 34.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195927",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195928",
+   "reason": "frontage 34.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195929",
+   "reason": "frontage 34.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195930",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195932",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195933",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195934",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012066135"
+  },
+  {
+   "pandId": "0363100012195935",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012066135"
+  },
+  {
+   "pandId": "0363100012195936",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012068142"
+  },
+  {
+   "pandId": "0363100012195937",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012068142"
+  },
+  {
+   "pandId": "0363100012195938",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195939",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195940",
+   "reason": "frontage 34.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195941",
+   "reason": "frontage 34.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195942",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195943",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195944",
+   "reason": "frontage 34.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195945",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195946",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012195947",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012087342"
+  },
+  {
+   "pandId": "0363100012195948",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012087342"
+  },
+  {
+   "pandId": "0363100012196045",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012130690"
+  },
+  {
+   "pandId": "0363100012196046",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012130690"
+  },
+  {
+   "pandId": "0363100012196047",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091196"
+  },
+  {
+   "pandId": "0363100012196048",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091196"
+  },
+  {
+   "pandId": "0363100012196049",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012196050",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012196051",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012196052",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012078955"
+  },
+  {
+   "pandId": "0363100012196053",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012078955"
+  },
+  {
+   "pandId": "0363100012196054",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012063994"
+  },
+  {
+   "pandId": "0363100012196055",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012063994"
+  },
+  {
+   "pandId": "0363100012196056",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012197134",
+   "reason": "frontage 145.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199188",
+   "reason": "frontage 139.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199332",
+   "reason": "frontage 42.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199333",
+   "reason": "frontage 37.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199334",
+   "reason": "frontage 37.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199335",
+   "reason": "frontage 42.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199336",
+   "reason": "frontage 45.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199337",
+   "reason": "frontage 45.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199338",
+   "reason": "frontage 35.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199339",
+   "reason": "frontage 36.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199341",
+   "reason": "frontage 31.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199342",
+   "reason": "frontage 30.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199343",
+   "reason": "frontage 32.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199344",
+   "reason": "frontage 30.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199345",
+   "reason": "frontage 32.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199346",
+   "reason": "frontage 31.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199347",
+   "reason": "frontage 33.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199348",
+   "reason": "frontage 31.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199349",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199350",
+   "reason": "frontage 31.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199351",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012074787"
+  },
+  {
+   "pandId": "0363100012199418",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012074787"
+  },
+  {
+   "pandId": "0363100012199420",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012089487"
+  },
+  {
+   "pandId": "0363100012199421",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012094005"
+  },
+  {
+   "pandId": "0363100012199423",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012094005"
+  },
+  {
+   "pandId": "0363100012199424",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012145805"
+  },
+  {
+   "pandId": "0363100012199425",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012089487"
+  },
+  {
+   "pandId": "0363100012199426",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012089487"
+  },
+  {
+   "pandId": "0363100012199427",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012074787"
+  },
+  {
+   "pandId": "0363100012199428",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012074787"
+  },
+  {
+   "pandId": "0363100012199431",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012094005"
+  },
+  {
+   "pandId": "0363100012199433",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012154468"
+  },
+  {
+   "pandId": "0363100012199434",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012116432"
+  },
+  {
+   "pandId": "0363100012199435",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012096485"
+  },
+  {
+   "pandId": "0363100012199436",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012096485"
+  },
+  {
+   "pandId": "0363100012199439",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012096485"
+  },
+  {
+   "pandId": "0363100012199441",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012088901"
+  },
+  {
+   "pandId": "0363100012199442",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012077088"
+  },
+  {
+   "pandId": "0363100012199443",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012077088"
+  },
+  {
+   "pandId": "0363100012199444",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012077088"
+  },
+  {
+   "pandId": "0363100012199445",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012077088"
+  },
+  {
+   "pandId": "0363100012199446",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012116432"
+  },
+  {
+   "pandId": "0363100012199447",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012154468"
+  },
+  {
+   "pandId": "0363100012199448",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012096485"
+  },
+  {
+   "pandId": "0363100012199449",
+   "reason": "frontage 31.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199515",
+   "reason": "frontage 31.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199518",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012154633"
+  },
+  {
+   "pandId": "0363100012199519",
+   "reason": "frontage 31.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199520",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012073888"
+  },
+  {
+   "pandId": "0363100012199521",
+   "reason": "frontage 31.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199522",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012136996"
+  },
+  {
+   "pandId": "0363100012199524",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012145805"
+  },
+  {
+   "pandId": "0363100012199525",
+   "reason": "frontage 31.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199526",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012145158"
+  },
+  {
+   "pandId": "0363100012199759",
+   "reason": "frontage 131.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012199777",
+   "reason": "frontage 141.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012200252",
+   "reason": "frontage 141.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012201029",
+   "reason": "frontage 147.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012202912",
+   "reason": "frontage 131.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012203380",
+   "reason": "frontage 141.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "frontage 98.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012204642",
+   "reason": "frontage 174.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012205399",
+   "reason": "frontage 92.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012205400",
+   "reason": "frontage 92.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012208330",
+   "reason": "frontage 139.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012208809",
+   "reason": "frontage 141.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012208949",
+   "reason": "frontage 128.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012209245",
+   "reason": "frontage 148.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012210035",
+   "reason": "frontage 132.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012210036",
+   "reason": "frontage 136.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012210186",
+   "reason": "frontage 135.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012211951",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212052",
+   "reason": "frontage 92.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212053",
+   "reason": "frontage 92.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212054",
+   "reason": "frontage 92.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212135",
+   "reason": "frontage 145.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212615",
+   "reason": "frontage 145.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "frontage 117.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "frontage 97.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012213989",
+   "reason": "frontage 141.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216192",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012123893"
+  },
+  {
+   "pandId": "0363100012216193",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216194",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216195",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216196",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216197",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012067637"
+  },
+  {
+   "pandId": "0363100012216198",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012067637"
+  },
+  {
+   "pandId": "0363100012216199",
+   "reason": "frontage 33.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216200",
+   "reason": "frontage 33.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216201",
+   "reason": "frontage 33.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216202",
+   "reason": "frontage 33.4 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216203",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012125424"
+  },
+  {
+   "pandId": "0363100012216204",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012125424"
+  },
+  {
+   "pandId": "0363100012216205",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012067637"
+  },
+  {
+   "pandId": "0363100012216206",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012067637"
+  },
+  {
+   "pandId": "0363100012216207",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216208",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216209",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012123893"
+  },
+  {
+   "pandId": "0363100012216210",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216211",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216212",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216213",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012101717"
+  },
+  {
+   "pandId": "0363100012216214",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012101717"
+  },
+  {
+   "pandId": "0363100012216215",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012146670"
+  },
+  {
+   "pandId": "0363100012216216",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216217",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012146670"
+  },
+  {
+   "pandId": "0363100012216218",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091073"
+  },
+  {
+   "pandId": "0363100012216220",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091073"
+  },
+  {
+   "pandId": "0363100012216221",
+   "reason": "frontage 32.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216222",
+   "reason": "frontage 33.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216223",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012111027"
+  },
+  {
+   "pandId": "0363100012216224",
+   "reason": "frontage 33.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216225",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012111027"
+  },
+  {
+   "pandId": "0363100012216226",
+   "reason": "frontage 33.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216227",
+   "reason": "frontage 33.5 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216228",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216229",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216230",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091073"
+  },
+  {
+   "pandId": "0363100012216231",
+   "reason": "sightline to Vincent van Goghstraat crosses 0363100012091073"
+  },
+  {
+   "pandId": "0363100012216232",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012216233",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012217216",
+   "reason": "frontage 148.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012217252",
+   "reason": "frontage 119.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012217253",
+   "reason": "frontage 117.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012219099",
+   "reason": "frontage 93.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012219327",
+   "reason": "frontage 138.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012219732",
+   "reason": "frontage 197.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012220583",
+   "reason": "frontage 178.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012221400",
+   "reason": "frontage 139.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012222125",
+   "reason": "frontage 142.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012222126",
+   "reason": "frontage 142.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "frontage 95.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012225371",
+   "reason": "frontage 131.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012225955",
+   "reason": "frontage 141.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012226199",
+   "reason": "frontage 143.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012227450",
+   "reason": "frontage 151.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012227451",
+   "reason": "frontage 141.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012227823",
+   "reason": "frontage 104.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012227824",
+   "reason": "frontage 100.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012229041",
+   "reason": "frontage 135.2 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012229743",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012230697",
+   "reason": "frontage 142.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012230698",
+   "reason": "frontage 142.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012231583",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012231584",
+   "reason": "no frontage on Vincent van Goghstraat: No footprint edge faces Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012231593",
+   "reason": "frontage 92.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "frontage 96.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012233064",
+   "reason": "frontage 139.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012233192",
+   "reason": "frontage 135.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012233317",
+   "reason": "frontage 141.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012233318",
+   "reason": "frontage 146.9 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012233574",
+   "reason": "frontage 165.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012234289",
+   "reason": "frontage 145.1 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012234464",
+   "reason": "frontage 135.3 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012236291",
+   "reason": "frontage 188.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012236890",
+   "reason": "frontage 178.7 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012237060",
+   "reason": "frontage 189.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012237079",
+   "reason": "frontage 167.0 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012239636",
+   "reason": "frontage 123.6 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012251346",
+   "reason": "frontage 182.8 m from Vincent van Goghstraat"
+  },
+  {
+   "pandId": "0363100012063994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066135",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068142",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074787",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087342",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094005",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096133",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104817",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012111222",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112539",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145805",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150195",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155028",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012091073",
+   "alongM": 0,
+   "widthM": 14.8,
+   "eavesM": 9.95,
+   "roofMaxM": 12.25,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012111027",
+   "alongM": 11.83,
+   "widthM": 8.92,
+   "eavesM": 9.98,
+   "roofMaxM": 12.26,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012146670",
+   "alongM": 29.94,
+   "widthM": 15.48,
+   "eavesM": 9.98,
+   "roofMaxM": 12.29,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012101717",
+   "alongM": 53.76,
+   "widthM": 5.53,
+   "eavesM": 13.01,
+   "roofMaxM": 19.64,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123893",
+   "alongM": 65.28,
+   "widthM": 15.48,
+   "eavesM": 10.04,
+   "roofMaxM": 13.18,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012125424",
+   "alongM": 80.43,
+   "widthM": 14.8,
+   "eavesM": 10.09,
+   "roofMaxM": 12.35,
+   "storeys3dbag": 0,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012067637",
+   "alongM": 95.22,
+   "widthM": 14.8,
+   "eavesM": 10.01,
+   "roofMaxM": 12.81,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

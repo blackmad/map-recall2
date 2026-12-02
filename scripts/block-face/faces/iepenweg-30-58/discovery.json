@@ -1,0 +1,339 @@
+{
+ "street": "Iepenweg",
+ "seed": "0363100012136465",
+ "members": [
+  "0363100012090207",
+  "0363100012136465"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012132778 115.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062201",
+   "reason": "frontage 50.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012064394",
+   "reason": "frontage 77.5 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012067125",
+   "reason": "frontage 83.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012070074",
+   "reason": "frontage 38.9 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012074065",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012075837",
+   "reason": "frontage 75.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012080143",
+   "reason": "frontage 47.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012084275",
+   "reason": "frontage 48.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012084997",
+   "reason": "frontage 39.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012085384",
+   "reason": "frontage 52.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012087544",
+   "reason": "frontage 70.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012087795",
+   "reason": "frontage 40.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012089493",
+   "reason": "frontage 64.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012091109",
+   "reason": "frontage 96.1 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012096510",
+   "reason": "frontage 70.7 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012097025",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012099966",
+   "reason": "sightline to Iepenweg crosses 0363100012071214"
+  },
+  {
+   "pandId": "0363100012100386",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012100470",
+   "reason": "frontage 45.1 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012101441",
+   "reason": "frontage 36.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012103667",
+   "reason": "sightline to Iepenweg crosses 0363100012132778"
+  },
+  {
+   "pandId": "0363100012110052",
+   "reason": "frontage 48.5 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012110851",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012112735",
+   "reason": "frontage 98.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012127457",
+   "reason": "frontage 39.0 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012130006",
+   "reason": "frontage 33.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012131980",
+   "reason": "frontage 53.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012136298",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012138018",
+   "reason": "sightline to Iepenweg crosses 0363100012074065"
+  },
+  {
+   "pandId": "0363100012145444",
+   "reason": "sightline to Iepenweg crosses 0363100012090207"
+  },
+  {
+   "pandId": "0363100012148415",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012151829",
+   "reason": "frontage 81.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012156144",
+   "reason": "frontage 65.3 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012157016",
+   "reason": "frontage 68.9 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012157932",
+   "reason": "frontage 65.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012158697",
+   "reason": "frontage 48.3 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012158930",
+   "reason": "frontage 49.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012159051",
+   "reason": "sightline to Iepenweg crosses 0363100012162536"
+  },
+  {
+   "pandId": "0363100012159369",
+   "reason": "frontage 67.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012159544",
+   "reason": "frontage 62.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012160141",
+   "reason": "frontage 60.8 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012161252",
+   "reason": "frontage 43.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012161483",
+   "reason": "frontage 60.0 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012161667",
+   "reason": "frontage 38.0 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012162416",
+   "reason": "frontage 31.5 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012162536",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012162644",
+   "reason": "frontage 72.7 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012162827",
+   "reason": "frontage 38.7 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163071",
+   "reason": "frontage 51.7 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163148",
+   "reason": "frontage 43.7 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163182",
+   "reason": "frontage 56.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163225",
+   "reason": "frontage 53.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163290",
+   "reason": "frontage 58.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012163432",
+   "reason": "frontage 32.9 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012164402",
+   "reason": "sightline to Iepenweg crosses 0363100012159051"
+  },
+  {
+   "pandId": "0363100012164784",
+   "reason": "no frontage on Iepenweg: No footprint edge faces Iepenweg"
+  },
+  {
+   "pandId": "0363100012165404",
+   "reason": "frontage 64.9 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012166221",
+   "reason": "frontage 53.5 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012166774",
+   "reason": "frontage 54.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012167055",
+   "reason": "frontage 59.6 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012233469",
+   "reason": "frontage 50.2 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012233478",
+   "reason": "frontage 43.3 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012233551",
+   "reason": "frontage 79.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012240280",
+   "reason": "frontage 33.1 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012240317",
+   "reason": "frontage 38.3 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012240318",
+   "reason": "frontage 33.4 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012241005",
+   "reason": "frontage 59.0 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012241006",
+   "reason": "frontage 62.3 m from Iepenweg"
+  },
+  {
+   "pandId": "0363100012071214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157437",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240279",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012090207",
+   "alongM": -10.12,
+   "widthM": 8.4,
+   "eavesM": 11.7,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012136465",
+   "alongM": 0,
+   "widthM": 11.83,
+   "eavesM": 12.8,
+   "roofMaxM": 16.13,
+   "storeys3dbag": 5,
+   "builtYear": 1982,
+   "uncertainty": []
+  }
+ ]
+}

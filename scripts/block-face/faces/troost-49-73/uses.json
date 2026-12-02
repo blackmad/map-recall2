@@ -1,0 +1,246 @@
+{
+ "street": "Cornelis Trooststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165718",
+   "addresses": [
+    "Cornelis Trooststraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000610558"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 257441001,
+     "lngLat": [
+      4.8890862,
+      52.3507166
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1072JC",
+      "addr:street": "Cornelis Trooststraat",
+      "amenity": "pub",
+      "contact:facebook": "https://www.facebook.com/eetcafelust/",
+      "contact:instagram": "https://www.instagram.com/cafe_lust_amsterdam/",
+      "email": "info@eetcafelust.nl",
+      "name": "Lust",
+      "opening_hours": "Tu-Th 15:00-01:00; Fr 15:00-03:00; Sa 14:00-03:00; Su 14:00-01:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 671 6027",
+      "smoking": "outside",
+      "website": "https://www.eetcafelust.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156210",
+   "addresses": [
+    "Cornelis Trooststraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000610566"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158785",
+   "addresses": [
+    "Cornelis Trooststraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000610574"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131814",
+   "addresses": [
+    "Cornelis Trooststraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000610582"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098841",
+   "addresses": [
+    "Cornelis Trooststraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000610590"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113818",
+   "addresses": [
+    "Cornelis Trooststraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000610597"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062412",
+   "addresses": [
+    "Cornelis Trooststraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 61-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000610605"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089020",
+   "addresses": [
+    "Cornelis Trooststraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 63-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000610613"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150997",
+   "addresses": [
+    "Cornelis Trooststraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 65-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000610622"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236291",
+   "addresses": [
+    "Cornelis Trooststraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000610629"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237060",
+   "addresses": [
+    "Cornelis Trooststraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000610634"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155316",
+   "addresses": [
+    "Cornelis Trooststraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 71-H",
+     "use": "industriefunctie",
+     "areaM2": 165,
+     "bagId": "0363010000610638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162037",
+   "addresses": [
+    "Cornelis Trooststraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Trooststraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000610642"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

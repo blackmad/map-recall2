@@ -1,0 +1,140 @@
+{
+ "street": "Van Brakelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012063062",
+   "addresses": [
+    "Van Brakelstraat 29A",
+    "Van Brakelstraat 29B",
+    "Van Brakelstraat 29C",
+    "Van Brakelstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Brakelstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000836855"
+    },
+    {
+     "address": "Van Brakelstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000836856"
+    },
+    {
+     "address": "Van Brakelstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000836857"
+    },
+    {
+     "address": "Van Brakelstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000836858"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101074",
+   "addresses": [
+    "Van Brakelstraat 31A",
+    "Van Brakelstraat 31B",
+    "Van Brakelstraat 31C",
+    "Van Brakelstraat 31D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Brakelstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000836863"
+    },
+    {
+     "address": "Van Brakelstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000836864"
+    },
+    {
+     "address": "Van Brakelstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000836865"
+    },
+    {
+     "address": "Van Brakelstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000836866"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093832",
+   "addresses": [
+    "Van Brakelstraat 33"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146840",
+   "addresses": [
+    "Van Brakelstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Brakelstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000836878"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148519",
+   "addresses": [
+    "Van Brakelstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Brakelstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000836886"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107987",
+   "addresses": [
+    "Van Brakelstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 34A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000560861"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

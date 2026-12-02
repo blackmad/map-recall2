@@ -1,0 +1,197 @@
+{
+ "street": "Van der Helstplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096749",
+   "addresses": [
+    "Van der Helstplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 12-H",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000837454"
+    },
+    {
+     "address": "Van der Helstplein 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012128823"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155156",
+   "addresses": [
+    "Van der Helstplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000837446"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817705352,
+     "lngLat": [
+      4.8945347,
+      52.351529
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-H",
+      "addr:postcode": "1072PH",
+      "addr:street": "Van der Helstplein",
+      "amenity": "cafe",
+      "check_date": "2025-11-08",
+      "name": "Elevate Coffee Lab",
+      "opening_hours": "Tu-Fr 08:00-17:00; Sa 08:30-17:00,19:00-23:00; Su 08:30-17:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "toilets": "yes",
+      "toilets:wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128470",
+   "addresses": [
+    "Van der Helstplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000837438"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817716490,
+     "lngLat": [
+      4.894516,
+      52.3515919
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1072PH",
+      "addr:street": "Van der Helstplein",
+      "check_date": "2024-07-19",
+      "contact:whatsapp": "+31 6 10024332",
+      "name": "Coffeeshop Papillon",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.coffeeshoppapillonamsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067000",
+   "addresses": [
+    "Van der Helstplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000837430"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817716426,
+     "lngLat": [
+      4.8944872,
+      52.3516464
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1072PH",
+      "addr:street": "Van der Helstplein",
+      "check_date": "2024-07-19",
+      "contact:facebook": "iambe.amsterdam",
+      "name": "Iambe",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://iambe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012142164",
+   "addresses": [
+    "Van der Helstplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van der Helstplein 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000837426"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817715191,
+     "lngLat": [
+      4.8944688,
+      52.3517078
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1072PH",
+      "addr:street": "Van der Helstplein",
+      "beauty": "waxing",
+      "check_date": "2024-07-19",
+      "name": "Strips",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

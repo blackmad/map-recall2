@@ -1,0 +1,654 @@
+{
+ "street": "Pienemanstraat",
+ "seed": "0363100012152255",
+ "members": [
+  "0363100012148413",
+  "0363100012077713",
+  "0363100012148850",
+  "0363100012152255"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012105755 36.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064284",
+   "reason": "frontage 80.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012068322",
+   "reason": "frontage 32.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012068764",
+   "reason": "sightline to Pienemanstraat crosses 0363100012152255"
+  },
+  {
+   "pandId": "0363100012070962",
+   "reason": "frontage 40.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012072042",
+   "reason": "frontage 66.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012072203",
+   "reason": "frontage 74.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012072662",
+   "reason": "sightline to Pienemanstraat crosses 0363100012075635"
+  },
+  {
+   "pandId": "0363100012072796",
+   "reason": "frontage 46.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012073888",
+   "reason": "frontage 87.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012074787",
+   "reason": "frontage 36.9 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012074851",
+   "reason": "frontage 74.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012075635",
+   "reason": "sightline to Pienemanstraat crosses 0363100012091741"
+  },
+  {
+   "pandId": "0363100012076932",
+   "reason": "frontage 32.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012077088",
+   "reason": "frontage 37.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012078955",
+   "reason": "frontage 64.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012079681",
+   "reason": "frontage 62.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012079928",
+   "reason": "frontage 39.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012081100",
+   "reason": "frontage 73.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012081378",
+   "reason": "frontage 87.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012083798",
+   "reason": "frontage 58.8 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012085549",
+   "reason": "frontage 33.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012086247",
+   "reason": "sightline to Pienemanstraat crosses 0363100012148413"
+  },
+  {
+   "pandId": "0363100012086839",
+   "reason": "frontage 45.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012087342",
+   "reason": "sightline to Pienemanstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012087484",
+   "reason": "frontage 66.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012088901",
+   "reason": "frontage 55.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012089487",
+   "reason": "frontage 30.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012091073",
+   "reason": "sightline to Pienemanstraat crosses 0363100012104711"
+  },
+  {
+   "pandId": "0363100012091196",
+   "reason": "frontage 48.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012094005",
+   "reason": "frontage 55.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012094118",
+   "reason": "frontage 67.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012096425",
+   "reason": "frontage 53.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012096485",
+   "reason": "frontage 68.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012097289",
+   "reason": "sightline to Pienemanstraat crosses 0363100012087546"
+  },
+  {
+   "pandId": "0363100012097475",
+   "reason": "frontage 31.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012099252",
+   "reason": "frontage 59.8 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012101717",
+   "reason": "frontage 64.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012103019",
+   "reason": "frontage 87.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012104817",
+   "reason": "frontage 74.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012105084",
+   "reason": "sightline to Pienemanstraat crosses 0363100012087546"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "frontage 37.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012109261",
+   "reason": "frontage 59.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012110849",
+   "reason": "frontage 46.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012111027",
+   "reason": "frontage 34.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012111308",
+   "reason": "frontage 38.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012112177",
+   "reason": "frontage 104.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012116432",
+   "reason": "frontage 30.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012116989",
+   "reason": "frontage 39.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012118537",
+   "reason": "frontage 34.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012119207",
+   "reason": "sightline to Pienemanstraat crosses 0363100012125256"
+  },
+  {
+   "pandId": "0363100012119484",
+   "reason": "frontage 52.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012126400",
+   "reason": "frontage 81.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012128898",
+   "reason": "sightline to Pienemanstraat crosses 0363100012075635"
+  },
+  {
+   "pandId": "0363100012130690",
+   "reason": "frontage 34.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012132064",
+   "reason": "frontage 52.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012134354",
+   "reason": "frontage 87.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012135001",
+   "reason": "frontage 45.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012136996",
+   "reason": "frontage 80.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012137845",
+   "reason": "frontage 60.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012138410",
+   "reason": "sightline to Pienemanstraat crosses 0363100012119207"
+  },
+  {
+   "pandId": "0363100012145158",
+   "reason": "sightline to Pienemanstraat crosses 0363100012105755"
+  },
+  {
+   "pandId": "0363100012145560",
+   "reason": "sightline to Pienemanstraat crosses 0363100012086247"
+  },
+  {
+   "pandId": "0363100012145805",
+   "reason": "frontage 68.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012146670",
+   "reason": "frontage 48.2 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012151919",
+   "reason": "frontage 53.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012154468",
+   "reason": "sightline to Pienemanstraat crosses 0363100012105755"
+  },
+  {
+   "pandId": "0363100012154633",
+   "reason": "frontage 80.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012155028",
+   "reason": "sightline to Pienemanstraat crosses 0363100012068764"
+  },
+  {
+   "pandId": "0363100012195921",
+   "reason": "frontage 51.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195922",
+   "reason": "frontage 53.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195923",
+   "reason": "sightline to Pienemanstraat crosses 0363100012115170"
+  },
+  {
+   "pandId": "0363100012195924",
+   "reason": "sightline to Pienemanstraat crosses 0363100012115170"
+  },
+  {
+   "pandId": "0363100012195925",
+   "reason": "frontage 37.8 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195926",
+   "reason": "frontage 39.9 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195940",
+   "reason": "frontage 66.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195941",
+   "reason": "frontage 64.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195945",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195946",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012195947",
+   "reason": "sightline to Pienemanstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012195948",
+   "reason": "sightline to Pienemanstraat crosses 0363100012071441"
+  },
+  {
+   "pandId": "0363100012196045",
+   "reason": "frontage 39.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012196046",
+   "reason": "frontage 41.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012196047",
+   "reason": "frontage 54.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012196048",
+   "reason": "frontage 56.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012196049",
+   "reason": "sightline to Pienemanstraat crosses 0363100012115170"
+  },
+  {
+   "pandId": "0363100012196050",
+   "reason": "sightline to Pienemanstraat crosses 0363100012115170"
+  },
+  {
+   "pandId": "0363100012196051",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012196056",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199351",
+   "reason": "frontage 45.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199418",
+   "reason": "frontage 43.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199420",
+   "reason": "sightline to Pienemanstraat crosses 0363100012148850"
+  },
+  {
+   "pandId": "0363100012199421",
+   "reason": "frontage 60.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199423",
+   "reason": "frontage 60.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199424",
+   "reason": "frontage 70.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199425",
+   "reason": "sightline to Pienemanstraat crosses 0363100012077713"
+  },
+  {
+   "pandId": "0363100012199426",
+   "reason": "frontage 31.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199427",
+   "reason": "frontage 43.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199428",
+   "reason": "frontage 45.5 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199431",
+   "reason": "frontage 58.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199433",
+   "reason": "sightline to Pienemanstraat crosses 0363100012095027"
+  },
+  {
+   "pandId": "0363100012199434",
+   "reason": "frontage 31.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199435",
+   "reason": "frontage 73.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199436",
+   "reason": "frontage 71.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199439",
+   "reason": "frontage 71.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199441",
+   "reason": "frontage 59.9 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199442",
+   "reason": "frontage 45.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199443",
+   "reason": "frontage 45.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199444",
+   "reason": "frontage 43.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199445",
+   "reason": "frontage 43.7 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199446",
+   "reason": "frontage 31.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199447",
+   "reason": "sightline to Pienemanstraat crosses 0363100012095027"
+  },
+  {
+   "pandId": "0363100012199448",
+   "reason": "frontage 73.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199449",
+   "reason": "frontage 85.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199515",
+   "reason": "frontage 87.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199518",
+   "reason": "frontage 85.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199519",
+   "reason": "frontage 87.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199520",
+   "reason": "frontage 87.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199521",
+   "reason": "frontage 85.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199522",
+   "reason": "frontage 85.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199524",
+   "reason": "frontage 72.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199525",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012199526",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216215",
+   "reason": "frontage 55.9 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216216",
+   "reason": "frontage 63.6 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216217",
+   "reason": "frontage 53.8 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216218",
+   "reason": "sightline to Pienemanstraat crosses 0363100012134395"
+  },
+  {
+   "pandId": "0363100012216220",
+   "reason": "sightline to Pienemanstraat crosses 0363100012134395"
+  },
+  {
+   "pandId": "0363100012216221",
+   "reason": "sightline to Pienemanstraat crosses 0363100012134395"
+  },
+  {
+   "pandId": "0363100012216222",
+   "reason": "frontage 37.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216223",
+   "reason": "frontage 39.0 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216224",
+   "reason": "frontage 39.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216225",
+   "reason": "frontage 41.1 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216226",
+   "reason": "frontage 50.3 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216227",
+   "reason": "frontage 52.4 m from Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216228",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216229",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216230",
+   "reason": "sightline to Pienemanstraat crosses 0363100012134395"
+  },
+  {
+   "pandId": "0363100012216231",
+   "reason": "sightline to Pienemanstraat crosses 0363100012134395"
+  },
+  {
+   "pandId": "0363100012216232",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012216233",
+   "reason": "no frontage on Pienemanstraat: No footprint edge faces Pienemanstraat"
+  },
+  {
+   "pandId": "0363100012071441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087546",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125256",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134395",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012148413",
+   "alongM": -25.29,
+   "widthM": 15.51,
+   "eavesM": 13.02,
+   "roofMaxM": 17.81,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012077713",
+   "alongM": -14.41,
+   "widthM": 6.25,
+   "eavesM": 14.32,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148850",
+   "alongM": -8.17,
+   "widthM": 6.23,
+   "eavesM": 14.37,
+   "roofMaxM": 15.92,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152255",
+   "alongM": 0,
+   "widthM": 10.15,
+   "eavesM": 13.2,
+   "roofMaxM": 17.58,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

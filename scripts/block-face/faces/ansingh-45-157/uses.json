@@ -1,0 +1,411 @@
+{
+ "street": "Lizzy Ansinghstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012118272",
+   "addresses": [
+    "Lizzy Ansinghstraat 45",
+    "Lizzy Ansinghstraat 47",
+    "Lizzy Ansinghstraat 49",
+    "Lizzy Ansinghstraat 51",
+    "Lizzy Ansinghstraat 53",
+    "Lizzy Ansinghstraat 55",
+    "Lizzy Ansinghstraat 57",
+    "Lizzy Ansinghstraat 59",
+    "Lizzy Ansinghstraat 61",
+    "Lizzy Ansinghstraat 63",
+    "Lizzy Ansinghstraat 65",
+    "Lizzy Ansinghstraat 67",
+    "Lizzy Ansinghstraat 69",
+    "Lizzy Ansinghstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000915453"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000915455"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000915457"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000915459"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000915461"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000915463"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000915465"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000915467"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000915477"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000915479"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000915469"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000915471"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000915473"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000915475"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138616",
+   "addresses": [
+    "Lizzy Ansinghstraat 73",
+    "Lizzy Ansinghstraat 75",
+    "Lizzy Ansinghstraat 77",
+    "Lizzy Ansinghstraat 79",
+    "Lizzy Ansinghstraat 81",
+    "Lizzy Ansinghstraat 83",
+    "Lizzy Ansinghstraat 85",
+    "Lizzy Ansinghstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000915481"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000915483"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000915485"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915486"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915488"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915490"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915491"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000915493"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067677",
+   "addresses": [
+    "Lizzy Ansinghstraat 89",
+    "Lizzy Ansinghstraat 91",
+    "Lizzy Ansinghstraat 93",
+    "Lizzy Ansinghstraat 95",
+    "Lizzy Ansinghstraat 97",
+    "Lizzy Ansinghstraat 99",
+    "Lizzy Ansinghstraat 101",
+    "Lizzy Ansinghstraat 103",
+    "Lizzy Ansinghstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000915495"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000915496"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000915497"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000915498"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000915499"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000915509"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001173316"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001173317"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001173318"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070530",
+   "addresses": [
+    "Lizzy Ansinghstraat 119",
+    "Lizzy Ansinghstraat 121",
+    "Lizzy Ansinghstraat 123",
+    "Lizzy Ansinghstraat 125",
+    "Lizzy Ansinghstraat 127",
+    "Lizzy Ansinghstraat 129",
+    "Lizzy Ansinghstraat 131",
+    "Lizzy Ansinghstraat 133",
+    "Lizzy Ansinghstraat 135",
+    "Lizzy Ansinghstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000915510"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000915511"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000915512"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915513"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915514"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915515"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000915516"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000915517"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000915518"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000915519"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085798",
+   "addresses": [
+    "Lizzy Ansinghstraat 139",
+    "Lizzy Ansinghstraat 141",
+    "Lizzy Ansinghstraat 143",
+    "Lizzy Ansinghstraat 145",
+    "Lizzy Ansinghstraat 147",
+    "Lizzy Ansinghstraat 149",
+    "Lizzy Ansinghstraat 151",
+    "Lizzy Ansinghstraat 153",
+    "Lizzy Ansinghstraat 155",
+    "Lizzy Ansinghstraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000915520"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 141",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000915521"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000915522"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000915523"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000915524"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 149",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000915525"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000915526"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000915527"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000915528"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915529"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

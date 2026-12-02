@@ -1,0 +1,247 @@
+{
+ "street": "Dusartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162166",
+   "addresses": [
+    "Dusartstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 34-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001014043"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249406832,
+     "lngLat": [
+      4.8892597,
+      52.3519376
+     ],
+     "tags": {
+      "shop": "dry_cleaning"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161758",
+   "addresses": [
+    "Dusartstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001018807"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155929",
+   "addresses": [
+    "Dusartstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000627920"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161869",
+   "addresses": [
+    "Dusartstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000627913"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152409",
+   "addresses": [
+    "Dusartstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000996171"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156052",
+   "addresses": [
+    "Dusartstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000627897"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156915",
+   "addresses": [
+    "Dusartstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000627889"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817630545,
+     "lngLat": [
+      4.8891227,
+      52.352179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22-H",
+      "addr:postcode": "1072HS",
+      "addr:street": "Dusartstraat",
+      "amenity": "cafe",
+      "name": "Cereal & Chill",
+      "phone": "+31 20 210 1555",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236411",
+   "addresses": [
+    "Dusartstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dusartstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000627881"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076258",
+   "addresses": [
+    "Dusartstraat 18A",
+    "Dusartstraat 18B",
+    "Dusartstraat 18C",
+    "Dusartstraat 18D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 238",
+     "use": "kantoorfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001005988"
+    },
+    {
+     "address": "Dusartstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001005989"
+    },
+    {
+     "address": "Dusartstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001005990"
+    },
+    {
+     "address": "Dusartstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001005991"
+    },
+    {
+     "address": "Dusartstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001005992"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13020798643,
+     "lngLat": [
+      4.8890721,
+      52.3523501
+     ],
+     "tags": {
+      "addr:housenumber": "238",
+      "addr:postcode": "1072GE",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "cafe",
+      "check_date": "2025-07-24",
+      "cuisine": "brazilian",
+      "name": "Tapi 'n Bowls",
+      "opening_hours": "Mo-Fr,Su 10:00-17:00; Sa off",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "takeaway": "yes",
+      "website": "https://tapiandbowls.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

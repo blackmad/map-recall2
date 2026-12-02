@@ -1,0 +1,194 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166221",
+   "addresses": [
+    "Vrolikstraat 195A",
+    "Vrolikstraat 195B",
+    "Vrolikstraat 195C",
+    "Vrolikstraat 195D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 195A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000858990"
+    },
+    {
+     "address": "Vrolikstraat 195B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858991"
+    },
+    {
+     "address": "Vrolikstraat 195C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858992"
+    },
+    {
+     "address": "Vrolikstraat 195D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858993"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158697",
+   "addresses": [
+    "Vrolikstraat 197A",
+    "Vrolikstraat 197B",
+    "Vrolikstraat 197C",
+    "Vrolikstraat 197D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 197A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000858998"
+    },
+    {
+     "address": "Vrolikstraat 197B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000858999"
+    },
+    {
+     "address": "Vrolikstraat 197C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000859000"
+    },
+    {
+     "address": "Vrolikstraat 197D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000859001"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161252",
+   "addresses": [
+    "Vrolikstraat 199A",
+    "Vrolikstraat 199B",
+    "Vrolikstraat 199C",
+    "Vrolikstraat 199D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 199A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859007"
+    },
+    {
+     "address": "Vrolikstraat 199B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859008"
+    },
+    {
+     "address": "Vrolikstraat 199C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859009"
+    },
+    {
+     "address": "Vrolikstraat 199D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859010"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161667",
+   "addresses": [
+    "Vrolikstraat 201B",
+    "Vrolikstraat 201C",
+    "Vrolikstraat 201D",
+    "Vrolikstraat 201A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 201B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859016"
+    },
+    {
+     "address": "Vrolikstraat 201C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859017"
+    },
+    {
+     "address": "Vrolikstraat 201D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859018"
+    },
+    {
+     "address": "Vrolikstraat 201A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000859015"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163432",
+   "addresses": [
+    "Vrolikstraat 203A",
+    "Vrolikstraat 203B",
+    "Vrolikstraat 203C",
+    "Vrolikstraat 203D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 203A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000859027"
+    },
+    {
+     "address": "Vrolikstraat 203B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859028"
+    },
+    {
+     "address": "Vrolikstraat 203C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859029"
+    },
+    {
+     "address": "Vrolikstraat 203D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000859030"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

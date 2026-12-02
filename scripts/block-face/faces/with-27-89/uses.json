@@ -1,0 +1,416 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095996",
+   "addresses": [
+    "Witte de Withstraat 27D",
+    "Witte de Withstraat 27C",
+    "Witte de Withstraat 27A",
+    "Witte de Withstraat 27B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000874457"
+    },
+    {
+     "address": "Witte de Withstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000874456"
+    },
+    {
+     "address": "Witte de Withstraat 27A",
+     "use": "woonfunctie,overige gebruiksfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000874454"
+    },
+    {
+     "address": "Witte de Withstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000874455"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131963",
+   "addresses": [
+    "Witte de Withstraat 29A",
+    "Witte de Withstraat 29C",
+    "Witte de Withstraat 29B",
+    "Witte de Withstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000874466"
+    },
+    {
+     "address": "Witte de Withstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000874468"
+    },
+    {
+     "address": "Witte de Withstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000874467"
+    },
+    {
+     "address": "Witte de Withstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000874469"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111491",
+   "addresses": [
+    "Witte de Withstraat 31A",
+    "Witte de Withstraat 31B",
+    "Witte de Withstraat 31C",
+    "Witte de Withstraat 31D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874478"
+    },
+    {
+     "address": "Witte de Withstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874479"
+    },
+    {
+     "address": "Witte de Withstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874480"
+    },
+    {
+     "address": "Witte de Withstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874481"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091939",
+   "addresses": [
+    "Witte de Withstraat 33A",
+    "Witte de Withstraat 33B",
+    "Witte de Withstraat 33C",
+    "Witte de Withstraat 33D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874490"
+    },
+    {
+     "address": "Witte de Withstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874491"
+    },
+    {
+     "address": "Witte de Withstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874492"
+    },
+    {
+     "address": "Witte de Withstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000874493"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133902",
+   "addresses": [
+    "Witte de Withstraat 35A",
+    "Witte de Withstraat 35B",
+    "Witte de Withstraat 35D",
+    "Witte de Withstraat 35C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874498"
+    },
+    {
+     "address": "Witte de Withstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874499"
+    },
+    {
+     "address": "Witte de Withstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874501"
+    },
+    {
+     "address": "Witte de Withstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000874500"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094100",
+   "addresses": [
+    "Witte de Withstraat 37A",
+    "Witte de Withstraat 37B",
+    "Witte de Withstraat 37C",
+    "Witte de Withstraat 37D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874506"
+    },
+    {
+     "address": "Witte de Withstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874507"
+    },
+    {
+     "address": "Witte de Withstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874508"
+    },
+    {
+     "address": "Witte de Withstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000874509"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137671",
+   "addresses": [
+    "Witte de Withstraat 39A",
+    "Witte de Withstraat 39B",
+    "Witte de Withstraat 39C",
+    "Witte de Withstraat 39D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874514"
+    },
+    {
+     "address": "Witte de Withstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874515"
+    },
+    {
+     "address": "Witte de Withstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874516"
+    },
+    {
+     "address": "Witte de Withstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874517"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118232",
+   "addresses": [
+    "Witte de Withstraat 41B",
+    "Witte de Withstraat 41C",
+    "Witte de Withstraat 41D",
+    "Witte de Withstraat 41A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874523"
+    },
+    {
+     "address": "Witte de Withstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874524"
+    },
+    {
+     "address": "Witte de Withstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874525"
+    },
+    {
+     "address": "Witte de Withstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000874522"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131572",
+   "addresses": [
+    "Witte de Withstraat 43A",
+    "Witte de Withstraat 43B",
+    "Witte de Withstraat 43C",
+    "Witte de Withstraat 43D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874530"
+    },
+    {
+     "address": "Witte de Withstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874531"
+    },
+    {
+     "address": "Witte de Withstraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874532"
+    },
+    {
+     "address": "Witte de Withstraat 43D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874533"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112110",
+   "addresses": [
+    "Witte de Withstraat 45A",
+    "Witte de Withstraat 45B",
+    "Witte de Withstraat 45C",
+    "Witte de Withstraat 45D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874538"
+    },
+    {
+     "address": "Witte de Withstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874539"
+    },
+    {
+     "address": "Witte de Withstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874540"
+    },
+    {
+     "address": "Witte de Withstraat 45D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874541"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113025",
+   "addresses": [
+    "Witte de Withstraat 47A",
+    "Witte de Withstraat 47B",
+    "Witte de Withstraat 47C",
+    "Witte de Withstraat 47D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874546"
+    },
+    {
+     "address": "Witte de Withstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874547"
+    },
+    {
+     "address": "Witte de Withstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874548"
+    },
+    {
+     "address": "Witte de Withstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

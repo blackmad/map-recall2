@@ -1,0 +1,158 @@
+{
+ "street": "Lootsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155568",
+   "addresses": [
+    "Lootsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000728132"
+    },
+    {
+     "address": "Lootsstraat 1-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012076123"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160063",
+   "addresses": [
+    "Lootsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000728136"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146070",
+   "addresses": [
+    "Lootsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000728143"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132600",
+   "addresses": [
+    "Lootsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000728151"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107096",
+   "addresses": [
+    "Lootsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000728158"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120060",
+   "addresses": [
+    "Lootsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Borgerstraat 228",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000592033"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3120565866,
+     "lngLat": [
+      4.8612517,
+      52.3639667
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "228",
+      "addr:postcode": "1053RE",
+      "addr:street": "Borgerstraat",
+      "amenity": "fast_food",
+      "indoor_seating": "yes",
+      "name": "The Burger Maffia",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3120571797,
+     "lngLat": [
+      4.8612554,
+      52.3639651
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "changing_table": "no",
+      "check_date:opening_hours": "2023-07-01",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "The Burger Mafia",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "no",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

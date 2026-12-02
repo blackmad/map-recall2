@@ -1,0 +1,161 @@
+{
+ "street": "Olmenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100470",
+   "addresses": [
+    "Olmenweg 1A",
+    "Olmenweg 1B",
+    "Olmenweg 1C",
+    "Olmenweg 1D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 1A",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000760373"
+    },
+    {
+     "address": "Olmenweg 1B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760374"
+    },
+    {
+     "address": "Olmenweg 1C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760375"
+    },
+    {
+     "address": "Olmenweg 1D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760376"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12750721889,
+     "lngLat": [
+      4.9145215,
+      52.3551058
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "collection_times": "Mo-Fr 09:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080143",
+   "addresses": [
+    "Olmenweg 3A",
+    "Olmenweg 3B",
+    "Olmenweg 3C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 3A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760381"
+    },
+    {
+     "address": "Olmenweg 3B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760382"
+    },
+    {
+     "address": "Olmenweg 3C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760383"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062201",
+   "addresses": [
+    "Olmenweg 5A",
+    "Olmenweg 5B",
+    "Olmenweg 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 5A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760388"
+    },
+    {
+     "address": "Olmenweg 5B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760389"
+    },
+    {
+     "address": "Olmenweg 5C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000760390"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148415",
+   "addresses": [
+    "Olmenweg 7A",
+    "Olmenweg 7B",
+    "Olmenweg 7C",
+    "Olmenweg 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 7A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760395"
+    },
+    {
+     "address": "Olmenweg 7B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760396"
+    },
+    {
+     "address": "Olmenweg 7C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000760397"
+    },
+    {
+     "address": "Olmenweg 7D",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000760398"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012136062",
+   "addresses": [
+    "Ferdinand Bolstraat 426",
+    "Ferdinand Bolstraat 428",
+    "Ferdinand Bolstraat 430",
+    "Ferdinand Bolstraat 432",
+    "Ferdinand Bolstraat 434"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 426",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000635868"
+    },
+    {
+     "address": "Ferdinand Bolstraat 428",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000635869"
+    },
+    {
+     "address": "Ferdinand Bolstraat 432",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000635871"
+    },
+    {
+     "address": "Ferdinand Bolstraat 434",
+     "use": "winkelfunctie",
+     "areaM2": 285,
+     "bagId": "0363010000635872"
+    },
+    {
+     "address": "Vincent van Goghstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000855024"
+    },
+    {
+     "address": "Vincent van Goghstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000855028"
+    },
+    {
+     "address": "Vincent van Goghstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000855022"
+    },
+    {
+     "address": "Ferdinand Bolstraat 430",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000635870"
+    },
+    {
+     "address": "Vincent van Goghstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000855026"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105647742,
+     "lngLat": [
+      4.8912564,
+      52.3491188
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Alfen",
+      "operator:wikidata": "Q56683055"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012088254",
+   "addresses": [
+    "Ferdinand Bolstraat 418",
+    "Ferdinand Bolstraat 420",
+    "Ferdinand Bolstraat 422",
+    "Ferdinand Bolstraat 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 418",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000635864"
+    },
+    {
+     "address": "Ferdinand Bolstraat 420",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000635865"
+    },
+    {
+     "address": "Ferdinand Bolstraat 422",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000635866"
+    },
+    {
+     "address": "Ferdinand Bolstraat 424",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000635867"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069447",
+   "addresses": [
+    "Ferdinand Bolstraat 410",
+    "Ferdinand Bolstraat 412",
+    "Ferdinand Bolstraat 414",
+    "Ferdinand Bolstraat 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 410",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000635860"
+    },
+    {
+     "address": "Ferdinand Bolstraat 412",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635861"
+    },
+    {
+     "address": "Ferdinand Bolstraat 414",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000635862"
+    },
+    {
+     "address": "Ferdinand Bolstraat 416",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000635863"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088031",
+   "addresses": [
+    "Ferdinand Bolstraat 402",
+    "Ferdinand Bolstraat 404",
+    "Ferdinand Bolstraat 406",
+    "Ferdinand Bolstraat 408"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 404",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000635857"
+    },
+    {
+     "address": "Ferdinand Bolstraat 406",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000635858"
+    },
+    {
+     "address": "Ferdinand Bolstraat 408",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000635859"
+    },
+    {
+     "address": "Ferdinand Bolstraat 402",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000635856"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

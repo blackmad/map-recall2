@@ -1,0 +1,154 @@
+{
+ "street": "Cornelis Troostplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160994",
+   "addresses": [
+    "Cornelis Troostplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000610382"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160935",
+   "addresses": [
+    "Cornelis Troostplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000610375"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167004",
+   "addresses": [
+    "Cornelis Troostplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 8-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000610368"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162909",
+   "addresses": [
+    "Cornelis Troostplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 6-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000610361"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233689",
+   "addresses": [
+    "Cornelis Troostplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Troostplein 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 188,
+     "bagId": "0363010010953272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161366",
+   "addresses": [
+    "Cornelis Troostplein 2"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249442604,
+     "lngLat": [
+      4.8912435,
+      52.3511182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1072JK",
+      "addr:street": "Cornelis Troostplein",
+      "amenity": "restaurant",
+      "branch": "Amsterdam De Pijp",
+      "brand": "The Breakfast Club",
+      "brand:website": "https://thebreakfastclub.nl",
+      "brand:wikidata": "Q138774027",
+      "check_date": "2024-05-14",
+      "cuisine": "breakfast",
+      "email": "depijp@thebreakfastclub.nl",
+      "name": "The Breakfast Club",
+      "opening_hours": "Mo-Su 08:00-17:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 7220609",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.thebreakfastclub.nl/amsterdam/de-pijp"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817630288,
+     "lngLat": [
+      4.8912582,
+      52.3511723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "186-H",
+      "addr:postcode": "1072LV",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2024-05-14",
+      "name": "Massage Ying Ying",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

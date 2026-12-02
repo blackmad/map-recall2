@@ -1,0 +1,159 @@
+{
+ "street": "Lootsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012103018",
+   "addresses": [
+    "Lootsstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000728241"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085136",
+   "addresses": [
+    "Lootsstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000728233"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145062",
+   "addresses": [
+    "Lootsstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000728225"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146339",
+   "addresses": [
+    "Lootsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000728217"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119348",
+   "addresses": [
+    "Lootsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000728209"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082825",
+   "addresses": [
+    "Lootsstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000728201"
+    },
+    {
+     "address": "Lootsstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012120516"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077942",
+   "addresses": [
+    "Lootsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000728192"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077941",
+   "addresses": [
+    "Lootsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000728184"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087400",
+   "addresses": [
+    "Lootsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lootsstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012073995"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

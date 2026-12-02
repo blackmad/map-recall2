@@ -1,0 +1,2439 @@
+{
+ "street": "Ceintuurbaan",
+ "seed": "0363100012161536",
+ "members": [
+  "0363100012153797",
+  "0363100012166484",
+  "0363100012166085",
+  "0363100012163643",
+  "0363100012166457",
+  "0363100012158722",
+  "0363100012138144",
+  "0363100012160364",
+  "0363100012157258",
+  "0363100012160585",
+  "0363100012166107",
+  "0363100012155331",
+  "0363100012156205",
+  "0363100012161536"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012153797 (face continues: 153323)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012161536 (face continues: 096256)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012070072",
+   "reason": "frontage 50.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012072320",
+   "reason": "frontage 46.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012083942",
+   "reason": "frontage 53.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012086323",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012082408"
+  },
+  {
+   "pandId": "0363100012087190",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012092305",
+   "reason": "frontage 142.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012097977",
+   "reason": "frontage 46.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012101987",
+   "reason": "frontage 75.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012102639",
+   "reason": "frontage 75.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012062412",
+   "reason": "frontage 178.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012065305",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 142.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012080434",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012087887",
+   "reason": "frontage 139.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012089020",
+   "reason": "frontage 179.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012093540",
+   "reason": "frontage 139.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012097464",
+   "reason": "frontage 197.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012098841",
+   "reason": "frontage 179.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012100120",
+   "reason": "frontage 220.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012101190",
+   "reason": "frontage 213.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012103567",
+   "reason": "frontage 141.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 140.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012061406",
+   "reason": "frontage 154.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012066364",
+   "reason": "frontage 136.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012070477",
+   "reason": "frontage 50.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012071837",
+   "reason": "frontage 35.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012072820",
+   "reason": "frontage 38.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012074800",
+   "reason": "frontage 155.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012075418",
+   "reason": "frontage 105.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012081087",
+   "reason": "frontage 142.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012081566",
+   "reason": "frontage 163.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012084221",
+   "reason": "frontage 70.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012087088",
+   "reason": "frontage 141.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012087701",
+   "reason": "frontage 140.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012088908",
+   "reason": "frontage 142.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012090302",
+   "reason": "frontage 143.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012091135",
+   "reason": "frontage 94.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012091346",
+   "reason": "frontage 31.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012092769",
+   "reason": "frontage 37.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012095744",
+   "reason": "frontage 141.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012096331",
+   "reason": "frontage 50.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012099113",
+   "reason": "frontage 74.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012099321",
+   "reason": "frontage 30.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012104845",
+   "reason": "frontage 43.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012105602",
+   "reason": "frontage 140.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012109025",
+   "reason": "frontage 43.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012110677",
+   "reason": "frontage 79.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012115181",
+   "reason": "frontage 45.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012124310",
+   "reason": "frontage 74.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012126205",
+   "reason": "frontage 145.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012130876",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012153323"
+  },
+  {
+   "pandId": "0363100012134773",
+   "reason": "frontage 172.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012140787",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012096256"
+  },
+  {
+   "pandId": "0363100012142566",
+   "reason": "frontage 72.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152407",
+   "reason": "frontage 116.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152556",
+   "reason": "frontage 116.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152650",
+   "reason": "frontage 117.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152812",
+   "reason": "frontage 100.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "frontage 140.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012112032",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012113818",
+   "reason": "frontage 178.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012120351",
+   "reason": "frontage 139.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012123053",
+   "reason": "frontage 139.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012127517",
+   "reason": "frontage 163.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012130389",
+   "reason": "frontage 170.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012130802",
+   "reason": "frontage 163.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012131814",
+   "reason": "frontage 178.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012147675",
+   "reason": "frontage 227.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012150997",
+   "reason": "frontage 179.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012109395",
+   "reason": "frontage 141.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012110128",
+   "reason": "frontage 46.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012114267",
+   "reason": "frontage 140.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012118940",
+   "reason": "frontage 141.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012125391",
+   "reason": "frontage 157.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012128193",
+   "reason": "frontage 142.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012128297",
+   "reason": "frontage 140.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012128371",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012153742"
+  },
+  {
+   "pandId": "0363100012130515",
+   "reason": "frontage 70.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012130973",
+   "reason": "frontage 71.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012132022",
+   "reason": "frontage 143.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012134984",
+   "reason": "frontage 137.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012138888",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012140275",
+   "reason": "frontage 104.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012142959",
+   "reason": "frontage 136.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012148158",
+   "reason": "frontage 138.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152288",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152409",
+   "reason": "frontage 34.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152443",
+   "reason": "frontage 109.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152666",
+   "reason": "frontage 74.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152700",
+   "reason": "frontage 40.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152708",
+   "reason": "frontage 84.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152768",
+   "reason": "frontage 74.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152852",
+   "reason": "frontage 75.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152997",
+   "reason": "frontage 80.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153320",
+   "reason": "frontage 99.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153345",
+   "reason": "frontage 162.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153474",
+   "reason": "frontage 149.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153567",
+   "reason": "frontage 148.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153648",
+   "reason": "frontage 115.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153695",
+   "reason": "frontage 51.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153724",
+   "reason": "frontage 117.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153728",
+   "reason": "frontage 116.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153745",
+   "reason": "frontage 40.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153756",
+   "reason": "frontage 117.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153833",
+   "reason": "frontage 120.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153843",
+   "reason": "frontage 167.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012154121",
+   "reason": "frontage 118.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012154213",
+   "reason": "frontage 102.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155322",
+   "reason": "frontage 124.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155410",
+   "reason": "frontage 99.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155508",
+   "reason": "frontage 119.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155544",
+   "reason": "frontage 115.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155555",
+   "reason": "frontage 100.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155316",
+   "reason": "frontage 182.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152862",
+   "reason": "frontage 134.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152940",
+   "reason": "frontage 95.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152952",
+   "reason": "frontage 70.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012152978",
+   "reason": "frontage 69.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153103",
+   "reason": "frontage 46.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153176",
+   "reason": "frontage 44.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153534",
+   "reason": "frontage 44.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153643",
+   "reason": "frontage 99.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153707",
+   "reason": "frontage 74.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153742",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162211"
+  },
+  {
+   "pandId": "0363100012153772",
+   "reason": "frontage 99.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012153775",
+   "reason": "frontage 134.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012154363",
+   "reason": "frontage 166.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155326",
+   "reason": "frontage 70.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155332",
+   "reason": "frontage 90.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155364",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155381",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012156281"
+  },
+  {
+   "pandId": "0363100012155713",
+   "reason": "frontage 74.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155792",
+   "reason": "frontage 150.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155862",
+   "reason": "frontage 74.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155914",
+   "reason": "frontage 172.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155915",
+   "reason": "frontage 45.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155922",
+   "reason": "frontage 146.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155954",
+   "reason": "frontage 31.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156000",
+   "reason": "frontage 148.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156133",
+   "reason": "frontage 74.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156245",
+   "reason": "frontage 75.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156259",
+   "reason": "frontage 145.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156364",
+   "reason": "frontage 80.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156490",
+   "reason": "frontage 106.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156719",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012157585"
+  },
+  {
+   "pandId": "0363100012156987",
+   "reason": "frontage 182.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157009",
+   "reason": "frontage 74.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156210",
+   "reason": "frontage 175.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157245",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155832",
+   "reason": "frontage 103.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155909",
+   "reason": "frontage 135.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012155929",
+   "reason": "frontage 44.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156026",
+   "reason": "frontage 135.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156052",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012076258"
+  },
+  {
+   "pandId": "0363100012156281",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012159627"
+  },
+  {
+   "pandId": "0363100012156416",
+   "reason": "frontage 117.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156625",
+   "reason": "frontage 70.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156658",
+   "reason": "frontage 47.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156774",
+   "reason": "frontage 44.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156780",
+   "reason": "frontage 44.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156789",
+   "reason": "frontage 41.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156832",
+   "reason": "frontage 75.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156891",
+   "reason": "frontage 71.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156915",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012076258"
+  },
+  {
+   "pandId": "0363100012156956",
+   "reason": "frontage 41.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012156972",
+   "reason": "frontage 73.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157106",
+   "reason": "frontage 41.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157170",
+   "reason": "frontage 41.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157263",
+   "reason": "frontage 108.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157350",
+   "reason": "frontage 91.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157352",
+   "reason": "frontage 74.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157382",
+   "reason": "frontage 47.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157388",
+   "reason": "frontage 45.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157422",
+   "reason": "frontage 45.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157534",
+   "reason": "frontage 118.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157585",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012158333"
+  },
+  {
+   "pandId": "0363100012157620",
+   "reason": "frontage 148.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157662",
+   "reason": "frontage 148.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157877",
+   "reason": "frontage 147.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157941",
+   "reason": "frontage 110.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158037",
+   "reason": "frontage 116.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158040",
+   "reason": "frontage 118.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158053",
+   "reason": "frontage 147.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158264",
+   "reason": "frontage 46.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158271",
+   "reason": "frontage 148.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158333",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012159674"
+  },
+  {
+   "pandId": "0363100012158356",
+   "reason": "frontage 74.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158381",
+   "reason": "frontage 117.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158458",
+   "reason": "frontage 119.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158501",
+   "reason": "frontage 118.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158607",
+   "reason": "frontage 79.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158751",
+   "reason": "frontage 180.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158767",
+   "reason": "frontage 74.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158866",
+   "reason": "frontage 46.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158875",
+   "reason": "frontage 79.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159107",
+   "reason": "frontage 148.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159177",
+   "reason": "frontage 89.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158448",
+   "reason": "frontage 185.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158785",
+   "reason": "frontage 177.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157504",
+   "reason": "frontage 165.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157569",
+   "reason": "frontage 80.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157599",
+   "reason": "frontage 113.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157743",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157850",
+   "reason": "frontage 73.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157856",
+   "reason": "frontage 41.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012157920",
+   "reason": "frontage 76.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158060",
+   "reason": "frontage 73.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158626",
+   "reason": "frontage 40.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158809",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158962",
+   "reason": "frontage 42.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012158981",
+   "reason": "frontage 70.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159011",
+   "reason": "frontage 73.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159041",
+   "reason": "frontage 112.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159143",
+   "reason": "frontage 152.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159208",
+   "reason": "frontage 44.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159212",
+   "reason": "frontage 78.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159232",
+   "reason": "frontage 51.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159259",
+   "reason": "frontage 44.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159298",
+   "reason": "frontage 121.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159424",
+   "reason": "frontage 121.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159468",
+   "reason": "frontage 51.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159498",
+   "reason": "frontage 49.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159588",
+   "reason": "frontage 78.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159762",
+   "reason": "frontage 52.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159786",
+   "reason": "frontage 74.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159826",
+   "reason": "frontage 177.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159871",
+   "reason": "frontage 75.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159935",
+   "reason": "frontage 44.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160060",
+   "reason": "frontage 117.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160161",
+   "reason": "frontage 117.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160279",
+   "reason": "frontage 74.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160406",
+   "reason": "frontage 51.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160551",
+   "reason": "frontage 146.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159210",
+   "reason": "frontage 184.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159834",
+   "reason": "frontage 185.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159296",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159332",
+   "reason": "frontage 117.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159355",
+   "reason": "frontage 36.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "frontage 47.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159528",
+   "reason": "frontage 88.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159688",
+   "reason": "frontage 39.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159731",
+   "reason": "frontage 41.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159843",
+   "reason": "frontage 70.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012159883",
+   "reason": "frontage 118.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160163",
+   "reason": "frontage 163.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160395",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160408",
+   "reason": "frontage 39.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160618",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012155660"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "frontage 48.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160666",
+   "reason": "frontage 92.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160667",
+   "reason": "frontage 47.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160824",
+   "reason": "frontage 107.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160935",
+   "reason": "frontage 177.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160949",
+   "reason": "frontage 74.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160994",
+   "reason": "frontage 180.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161021",
+   "reason": "frontage 118.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161025",
+   "reason": "frontage 46.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161137",
+   "reason": "frontage 30.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161178",
+   "reason": "frontage 118.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161205",
+   "reason": "frontage 144.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161366",
+   "reason": "frontage 170.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161387",
+   "reason": "frontage 77.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161389",
+   "reason": "frontage 74.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161479",
+   "reason": "frontage 145.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161506",
+   "reason": "frontage 145.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161644",
+   "reason": "frontage 74.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161767",
+   "reason": "frontage 74.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161803",
+   "reason": "frontage 149.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161883",
+   "reason": "frontage 127.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161929",
+   "reason": "frontage 147.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162087",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012158333"
+  },
+  {
+   "pandId": "0363100012162177",
+   "reason": "frontage 117.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162350",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012165185"
+  },
+  {
+   "pandId": "0363100012162037",
+   "reason": "frontage 182.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160872",
+   "reason": "frontage 75.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160955",
+   "reason": "frontage 94.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012160972",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161001",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012155660"
+  },
+  {
+   "pandId": "0363100012161032",
+   "reason": "frontage 39.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161138",
+   "reason": "frontage 41.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "frontage 50.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161380",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161687",
+   "reason": "frontage 111.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161758",
+   "reason": "frontage 48.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161869",
+   "reason": "frontage 39.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012161930",
+   "reason": "frontage 41.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162007",
+   "reason": "frontage 73.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162131",
+   "reason": "frontage 74.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162166",
+   "reason": "frontage 53.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162266",
+   "reason": "frontage 70.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162354",
+   "reason": "frontage 73.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162413",
+   "reason": "frontage 120.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162447",
+   "reason": "frontage 148.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162455",
+   "reason": "frontage 46.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162515",
+   "reason": "frontage 46.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162517",
+   "reason": "frontage 79.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162726",
+   "reason": "frontage 121.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162846",
+   "reason": "frontage 116.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162909",
+   "reason": "frontage 172.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162911",
+   "reason": "frontage 45.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162913",
+   "reason": "frontage 105.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162949",
+   "reason": "frontage 147.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162964",
+   "reason": "frontage 83.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162967",
+   "reason": "frontage 42.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162998",
+   "reason": "frontage 120.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163014",
+   "reason": "frontage 74.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163133",
+   "reason": "frontage 119.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163136",
+   "reason": "frontage 74.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163399",
+   "reason": "frontage 165.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163512",
+   "reason": "frontage 36.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163682",
+   "reason": "frontage 117.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163990",
+   "reason": "frontage 51.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162394",
+   "reason": "frontage 184.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163579",
+   "reason": "frontage 183.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162626",
+   "reason": "frontage 74.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012162713",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162211"
+  },
+  {
+   "pandId": "0363100012162875",
+   "reason": "frontage 70.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163003",
+   "reason": "frontage 73.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163028",
+   "reason": "frontage 70.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163030",
+   "reason": "frontage 44.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163152",
+   "reason": "frontage 70.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163287",
+   "reason": "frontage 163.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163478",
+   "reason": "frontage 135.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163502",
+   "reason": "frontage 140.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163508",
+   "reason": "frontage 79.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163942",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162211"
+  },
+  {
+   "pandId": "0363100012164152",
+   "reason": "frontage 98.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164162",
+   "reason": "frontage 94.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164211",
+   "reason": "frontage 48.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164238",
+   "reason": "frontage 36.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164297",
+   "reason": "frontage 44.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164304",
+   "reason": "frontage 146.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164506",
+   "reason": "frontage 46.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164545",
+   "reason": "frontage 47.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164592",
+   "reason": "frontage 48.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164664",
+   "reason": "frontage 126.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164693",
+   "reason": "frontage 46.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164816",
+   "reason": "frontage 74.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164844",
+   "reason": "frontage 146.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165185",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012240435"
+  },
+  {
+   "pandId": "0363100012165196",
+   "reason": "frontage 40.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165387",
+   "reason": "frontage 75.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165519",
+   "reason": "frontage 148.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165567",
+   "reason": "frontage 95.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165568",
+   "reason": "frontage 42.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165853",
+   "reason": "frontage 117.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165866",
+   "reason": "frontage 105.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165901",
+   "reason": "frontage 154.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165718",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "frontage 39.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164003",
+   "reason": "frontage 104.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164208",
+   "reason": "frontage 135.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164584",
+   "reason": "frontage 74.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164606",
+   "reason": "frontage 95.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164692",
+   "reason": "frontage 148.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164729",
+   "reason": "frontage 85.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "frontage 33.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164826",
+   "reason": "frontage 41.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012164861",
+   "reason": "frontage 134.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165234",
+   "reason": "frontage 40.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165250",
+   "reason": "frontage 39.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165391",
+   "reason": "frontage 73.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165415",
+   "reason": "frontage 39.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165538",
+   "reason": "frontage 73.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165665",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165672",
+   "reason": "frontage 38.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165720",
+   "reason": "frontage 73.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165740",
+   "reason": "frontage 135.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165780",
+   "reason": "frontage 69.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165976",
+   "reason": "frontage 90.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "frontage 44.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "frontage 55.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166178",
+   "reason": "frontage 80.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166198",
+   "reason": "frontage 74.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166258",
+   "reason": "frontage 159.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166394",
+   "reason": "frontage 100.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166402",
+   "reason": "frontage 146.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166653",
+   "reason": "frontage 123.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166706",
+   "reason": "frontage 44.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166713",
+   "reason": "frontage 74.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166717",
+   "reason": "frontage 151.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166891",
+   "reason": "frontage 35.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166932",
+   "reason": "frontage 147.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166964",
+   "reason": "frontage 117.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167001",
+   "reason": "frontage 30.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167004",
+   "reason": "frontage 175.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167096",
+   "reason": "frontage 73.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012184210",
+   "reason": "frontage 40.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012185020",
+   "reason": "frontage 94.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012185033",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012161612"
+  },
+  {
+   "pandId": "0363100012186482",
+   "reason": "frontage 170.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012187010",
+   "reason": "frontage 96.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166092",
+   "reason": "frontage 73.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166392",
+   "reason": "frontage 73.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166508",
+   "reason": "frontage 74.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166620",
+   "reason": "frontage 162.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012097582"
+  },
+  {
+   "pandId": "0363100012166674",
+   "reason": "frontage 73.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166719",
+   "reason": "frontage 74.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012166970",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167005",
+   "reason": "frontage 114.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167090",
+   "reason": "frontage 69.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167121",
+   "reason": "frontage 107.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167234",
+   "reason": "frontage 144.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012167325",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162211"
+  },
+  {
+   "pandId": "0363100012167330",
+   "reason": "frontage 99.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012183705",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162989"
+  },
+  {
+   "pandId": "0363100012185742",
+   "reason": "frontage 90.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012185930",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012166222"
+  },
+  {
+   "pandId": "0363100012185969",
+   "reason": "frontage 30.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012186579",
+   "reason": "frontage 94.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012187240",
+   "reason": "frontage 36.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012190577",
+   "reason": "frontage 96.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012192791",
+   "reason": "frontage 104.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012193674",
+   "reason": "frontage 167.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012193988",
+   "reason": "frontage 95.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012196111",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012197189",
+   "reason": "frontage 30.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012198216",
+   "reason": "frontage 101.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012201571",
+   "reason": "frontage 100.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012203290",
+   "reason": "frontage 101.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012206423",
+   "reason": "frontage 110.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012208380",
+   "reason": "frontage 167.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012209229",
+   "reason": "frontage 158.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012209358",
+   "reason": "frontage 34.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012210134",
+   "reason": "frontage 165.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012213054",
+   "reason": "frontage 96.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012217224",
+   "reason": "frontage 30.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012219241",
+   "reason": "frontage 102.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012225587",
+   "reason": "frontage 96.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012225755",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012155384"
+  },
+  {
+   "pandId": "0363100012229980",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012236909"
+  },
+  {
+   "pandId": "0363100012231052",
+   "reason": "frontage 104.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012231062",
+   "reason": "frontage 169.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012233056",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012161536"
+  },
+  {
+   "pandId": "0363100012204642",
+   "reason": "frontage 162.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012205037",
+   "reason": "frontage 161.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012208870",
+   "reason": "frontage 161.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012220583",
+   "reason": "frontage 162.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012231722",
+   "reason": "frontage 161.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012187789",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012159992"
+  },
+  {
+   "pandId": "0363100012193664",
+   "reason": "frontage 88.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012195000",
+   "reason": "frontage 99.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012195283",
+   "reason": "frontage 30.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012196251",
+   "reason": "frontage 97.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012199774",
+   "reason": "frontage 30.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012203371",
+   "reason": "frontage 30.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012206963",
+   "reason": "frontage 30.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012207270",
+   "reason": "frontage 91.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012209577",
+   "reason": "frontage 90.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012213620",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162556"
+  },
+  {
+   "pandId": "0363100012215166",
+   "reason": "frontage 98.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012220164",
+   "reason": "frontage 89.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012220967",
+   "reason": "frontage 99.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012222982",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012152510"
+  },
+  {
+   "pandId": "0363100012225044",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162591"
+  },
+  {
+   "pandId": "0363100012225244",
+   "reason": "frontage 31.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012227407",
+   "reason": "frontage 89.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012228618",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012236065"
+  },
+  {
+   "pandId": "0363100012231206",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012161397"
+  },
+  {
+   "pandId": "0363100012233270",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012162556"
+  },
+  {
+   "pandId": "0363100012233666",
+   "reason": "frontage 71.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012233689",
+   "reason": "frontage 170.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012234243",
+   "reason": "frontage 107.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235909",
+   "reason": "frontage 111.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235914",
+   "reason": "frontage 35.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235962",
+   "reason": "frontage 45.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236007",
+   "reason": "frontage 98.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236034",
+   "reason": "frontage 80.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236043",
+   "reason": "frontage 116.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236067",
+   "reason": "frontage 44.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236073",
+   "reason": "frontage 117.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236087",
+   "reason": "frontage 86.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236208",
+   "reason": "frontage 39.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236447",
+   "reason": "frontage 75.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236501",
+   "reason": "frontage 42.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236630",
+   "reason": "frontage 73.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236691",
+   "reason": "frontage 74.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236769",
+   "reason": "frontage 110.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236840",
+   "reason": "frontage 44.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236900",
+   "reason": "frontage 123.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012233574",
+   "reason": "frontage 166.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012233636",
+   "reason": "frontage 139.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236291",
+   "reason": "frontage 180.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236890",
+   "reason": "no frontage on Ceintuurbaan: No footprint edge faces Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012237005",
+   "reason": "frontage 139.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012237060",
+   "reason": "frontage 181.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012237079",
+   "reason": "frontage 166.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012233499",
+   "reason": "frontage 38.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012234597",
+   "reason": "frontage 34.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235011",
+   "reason": "frontage 89.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235961",
+   "reason": "frontage 103.5 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235979",
+   "reason": "frontage 123.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012235993",
+   "reason": "frontage 75.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236040",
+   "reason": "frontage 73.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236120",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012166782"
+  },
+  {
+   "pandId": "0363100012236241",
+   "reason": "frontage 73.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236320",
+   "reason": "frontage 104.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236411",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012158800"
+  },
+  {
+   "pandId": "0363100012236484",
+   "reason": "frontage 145.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236488",
+   "reason": "frontage 73.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236784",
+   "reason": "frontage 45.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236938",
+   "reason": "frontage 45.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012236992",
+   "reason": "frontage 140.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012237174",
+   "reason": "frontage 36.6 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012239832",
+   "reason": "frontage 78.7 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012240426",
+   "reason": "frontage 34.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012240435",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012246036"
+  },
+  {
+   "pandId": "0363100012246036",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012240435"
+  },
+  {
+   "pandId": "0363100012247340",
+   "reason": "frontage 36.8 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012251346",
+   "reason": "frontage 163.3 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012237120",
+   "reason": "frontage 46.0 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012239645",
+   "reason": "frontage 105.4 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012240345",
+   "reason": "frontage 112.9 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012252226",
+   "reason": "frontage 30.1 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100012570814",
+   "reason": "frontage 33.2 m from Ceintuurbaan"
+  },
+  {
+   "pandId": "0363100100092244",
+   "reason": "sightline to Ceintuurbaan crosses 0363100012159252"
+  },
+  {
+   "pandId": "0363100012083637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154260",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155384",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154287",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155660",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156305",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158013",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158226",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159674",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160228",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159627",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159761",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160089",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160233",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161346",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161715",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161397",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162247",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162783",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162954",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163142",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163699",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164665",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166753",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166861",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166782",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236575",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236609",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236065",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237214",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100100091385",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012153797",
+   "alongM": -91.18,
+   "widthM": 4.01,
+   "eavesM": 16.47,
+   "roofMaxM": 16.52,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166484",
+   "alongM": -86.71,
+   "widthM": 4.93,
+   "eavesM": 16.43,
+   "roofMaxM": 16.48,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166085",
+   "alongM": -81.23,
+   "widthM": 6.04,
+   "eavesM": 17.45,
+   "roofMaxM": 17.5,
+   "storeys3dbag": 0,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163643",
+   "alongM": -75.07,
+   "widthM": 6.28,
+   "eavesM": 17.48,
+   "roofMaxM": 17.51,
+   "storeys3dbag": 0,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166457",
+   "alongM": -68.81,
+   "widthM": 6.25,
+   "eavesM": 17.65,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158722",
+   "alongM": -62.54,
+   "widthM": 6.27,
+   "eavesM": 17.52,
+   "roofMaxM": 17.54,
+   "storeys3dbag": 0,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012138144",
+   "alongM": -56.29,
+   "widthM": 6.24,
+   "eavesM": 17.99,
+   "roofMaxM": 18.02,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160364",
+   "alongM": -50.03,
+   "widthM": 6.28,
+   "eavesM": 17.69,
+   "roofMaxM": 17.72,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157258",
+   "alongM": -43.77,
+   "widthM": 6.25,
+   "eavesM": 18.06,
+   "roofMaxM": 18.09,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160585",
+   "alongM": -34.4,
+   "widthM": 12.48,
+   "eavesM": 17.52,
+   "roofMaxM": 17.53,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166107",
+   "alongM": -25.03,
+   "widthM": 6.26,
+   "eavesM": 17.56,
+   "roofMaxM": 17.58,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155331",
+   "alongM": -15.66,
+   "widthM": 12.47,
+   "eavesM": 17.44,
+   "roofMaxM": 20.23,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156205",
+   "alongM": -6.27,
+   "widthM": 6.32,
+   "eavesM": 17.42,
+   "roofMaxM": 17.43,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161536",
+   "alongM": 0,
+   "widthM": 6.22,
+   "eavesM": 17.33,
+   "roofMaxM": 17.36,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  }
+ ]
+}

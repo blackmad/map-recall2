@@ -1,0 +1,302 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012148038",
+   "addresses": [
+    "Ferdinand Bolstraat 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 194",
+     "use": "logiesfunctie,overige gebruiksfunctie",
+     "areaM2": 2025,
+     "bagId": "0363010001019155"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497165605,
+     "lngLat": [
+      4.8912188,
+      52.34973
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "194",
+      "addr:postcode": "1072LW",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2025-08-26",
+      "name": "Savoy Hotel",
+      "old_name": "Pax",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012082032",
+   "addresses": [
+    "Ferdinand Bolstraat 190A",
+    "Ferdinand Bolstraat 190B",
+    "Ferdinand Bolstraat 190C",
+    "Ferdinand Bolstraat 190D",
+    "Ferdinand Bolstraat 190E",
+    "Ferdinand Bolstraat 190F",
+    "Ferdinand Bolstraat 190G",
+    "Ferdinand Bolstraat 190H",
+    "Ferdinand Bolstraat 190K",
+    "Ferdinand Bolstraat 190L",
+    "Ferdinand Bolstraat 190M",
+    "Ferdinand Bolstraat 190N",
+    "Ferdinand Bolstraat 190P",
+    "Ferdinand Bolstraat 190S",
+    "Ferdinand Bolstraat 190T",
+    "Ferdinand Bolstraat 190U",
+    "Ferdinand Bolstraat 192",
+    "Ferdinand Bolstraat 192A",
+    "Ferdinand Bolstraat 192B",
+    "Ferdinand Bolstraat 192C",
+    "Ferdinand Bolstraat 192D",
+    "Ferdinand Bolstraat 192E",
+    "Ferdinand Bolstraat 192F",
+    "Ferdinand Bolstraat 192H",
+    "Ferdinand Bolstraat 192K",
+    "Ferdinand Bolstraat 192L",
+    "Ferdinand Bolstraat 192M",
+    "Ferdinand Bolstraat 192N",
+    "Ferdinand Bolstraat 192P",
+    "Ferdinand Bolstraat 192R",
+    "Ferdinand Bolstraat 192S",
+    "Ferdinand Bolstraat 192T"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 192",
+     "use": "kantoorfunctie",
+     "areaM2": 1712,
+     "bagId": "0363010012051912"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 982,
+     "bagId": "0363010012151016"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190E",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012151020"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012151021"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190G",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012151022"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012151023"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151024"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190L",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012151025"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190M",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012151026"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190N",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012151027"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190P",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012151028"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190S",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012151029"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190T",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012151030"
+    },
+    {
+     "address": "Ferdinand Bolstraat 190U",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012151031"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151032"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151033"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012151034"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151035"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151036"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151037"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012151038"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151039"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012151040"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192M",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012151041"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192N",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012151042"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192P",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012151043"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192R",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012151044"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192S",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012151045"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192T",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012151046"
+    },
+    {
+     "address": "Ferdinand Bolstraat 192",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 374,
+     "bagId": "0363010012567252"
+    }
+   ],
+   "units": 65,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105649106,
+     "lngLat": [
+      4.8913823,
+      52.3500185
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 13105651501,
+     "lngLat": [
+      4.8913964,
+      52.3501837
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  }
+ ]
+}

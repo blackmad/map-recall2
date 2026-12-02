@@ -1,0 +1,8951 @@
+{
+ "buurt": "Oosterparkbuurt-Zuidwest",
+ "code": "MC03",
+ "identificatie": "03630980000337",
+ "slug": "oosterparkbuurt-zuidwest",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   122998.28,
+   485353.473
+  ],
+  [
+   122969.317,
+   485337.048
+  ],
+  [
+   122955.368,
+   485327.955
+  ],
+  [
+   122928.653,
+   485308.083
+  ],
+  [
+   122903.664,
+   485286.078
+  ],
+  [
+   122880.573,
+   485262.091
+  ],
+  [
+   122801.99,
+   485324.716
+  ],
+  [
+   122782.76,
+   485355.485
+  ],
+  [
+   122752.983,
+   485361.38
+  ],
+  [
+   122740.043,
+   485364.826
+  ],
+  [
+   122727.287,
+   485368.901
+  ],
+  [
+   122702.45,
+   485378.898
+  ],
+  [
+   122690.429,
+   485384.796
+  ],
+  [
+   122667.322,
+   485398.321
+  ],
+  [
+   122645.649,
+   485414.04
+  ],
+  [
+   122627.423,
+   485428.862
+  ],
+  [
+   122580.141,
+   485410.29
+  ],
+  [
+   122549.96,
+   485495.499
+  ],
+  [
+   122998.518,
+   485675.517
+  ],
+  [
+   123115.291,
+   485409.067
+  ],
+  [
+   122998.28,
+   485353.473
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "beukenplein-10-20",
+   "street": "Beukenplein",
+   "side": "even",
+   "seed": "0363100012162018",
+   "members": [
+    "0363100012162160",
+    "0363100012158113",
+    "0363100012158112",
+    "0363100012161637",
+    "0363100012157334",
+    "0363100012162018"
+   ],
+   "numbers": [
+    10,
+    20
+   ],
+   "lengthM": 30.1
+  },
+  {
+   "id": "beukenweg-4-10",
+   "street": "Beukenweg",
+   "side": "even",
+   "seed": "0363100012166482",
+   "members": [
+    "0363100012163251",
+    "0363100012153828",
+    "0363100012166113",
+    "0363100012166482"
+   ],
+   "numbers": [
+    4,
+    10
+   ],
+   "lengthM": 20.8
+  },
+  {
+   "id": "beukenweg-20-24",
+   "street": "Beukenweg",
+   "side": "even",
+   "seed": "0363100012237317",
+   "members": [
+    "0363100012153635",
+    "0363100012237317"
+   ],
+   "numbers": [
+    20,
+    24
+   ],
+   "lengthM": 15.2
+  },
+  {
+   "id": "beukenweg-26-28",
+   "street": "Beukenweg",
+   "side": "even",
+   "seed": "0363100012068855",
+   "members": [
+    "0363100012115036",
+    "0363100012068855"
+   ],
+   "numbers": [
+    26,
+    28
+   ],
+   "lengthM": 16.6
+  },
+  {
+   "id": "oosterpark-2-34",
+   "street": "Derde Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012241006",
+   "members": [
+    "0363100012077887",
+    "0363100012162416",
+    "0363100012101441",
+    "0363100012241006"
+   ],
+   "numbers": [
+    2,
+    34
+   ],
+   "lengthM": 78.7
+  },
+  {
+   "id": "oosterpark-36-88",
+   "street": "Derde Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012240279",
+   "members": [
+    "0363100012236173",
+    "0363100012235997",
+    "0363100012157793",
+    "0363100012236516",
+    "0363100012165743",
+    "0363100012155838",
+    "0363100012166606",
+    "0363100012153075",
+    "0363100012240318",
+    "0363100012240279"
+   ],
+   "numbers": [
+    36,
+    88
+   ],
+   "lengthM": 129.4,
+   "dropped": [
+    "0363100012236173",
+    "0363100012235997"
+   ]
+  },
+  {
+   "id": "oosterpark-96-110",
+   "street": "Derde Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012089594",
+   "members": [
+    "0363100012129113",
+    "0363100012084237",
+    "0363100012141878",
+    "0363100012089594"
+   ],
+   "numbers": [
+    96,
+    110
+   ],
+   "lengthM": 67
+  },
+  {
+   "id": "oosterpark-1-37",
+   "street": "Derde Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012068978",
+   "members": [
+    "0363100012068978",
+    "0363100012124301",
+    "0363100012091109",
+    "0363100012067125",
+    "0363100012096510",
+    "0363100012156144",
+    "0363100012160141",
+    "0363100012163182",
+    "0363100012163071",
+    "0363100012084997"
+   ],
+   "numbers": [
+    1,
+    37
+   ],
+   "lengthM": 53.3
+  },
+  {
+   "id": "oosterpark-39-73",
+   "street": "Derde Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012233478",
+   "members": [
+    "0363100012233478",
+    "0363100012233469",
+    "0363100012233551",
+    "0363100012101798"
+   ],
+   "numbers": [
+    39,
+    73
+   ],
+   "lengthM": 74.6
+  },
+  {
+   "id": "oosterpark-79-101",
+   "street": "Derde Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012120932",
+   "members": [
+    "0363100012120932",
+    "0363100012123212"
+   ],
+   "numbers": [
+    79,
+    101
+   ],
+   "lengthM": 17.3
+  },
+  {
+   "id": "oosterpark-68-100",
+   "street": "Eerste Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012246848",
+   "members": [
+    "0363100012246848"
+   ],
+   "numbers": [
+    68,
+    100
+   ],
+   "lengthM": 71
+  },
+  {
+   "id": "oosterpark-126-128",
+   "street": "Eerste Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012092390",
+   "members": [
+    "0363100012077936",
+    "0363100012116525",
+    "0363100012117430",
+    "0363100012092390"
+   ],
+   "numbers": [
+    126,
+    128
+   ],
+   "lengthM": 29.6
+  },
+  {
+   "id": "oosterpark-154-192",
+   "street": "Eerste Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012127864",
+   "members": [
+    "0363100012135164",
+    "0363100012109895",
+    "0363100012116204",
+    "0363100012127864"
+   ],
+   "numbers": [
+    154,
+    192
+   ],
+   "lengthM": 26.9
+  },
+  {
+   "id": "oosterpark-206-302",
+   "street": "Eerste Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012094544",
+   "members": [
+    "0363100012091343",
+    "0363100012094544"
+   ],
+   "numbers": [
+    206,
+    302
+   ],
+   "lengthM": 37.9
+  },
+  {
+   "id": "iepenplein-2-20",
+   "street": "Iepenplein",
+   "side": "even",
+   "seed": "0363100012132778",
+   "members": [
+    "0363100012132778"
+   ],
+   "numbers": [
+    2,
+    20
+   ],
+   "lengthM": 17.1
+  },
+  {
+   "id": "iepenplein-40-100",
+   "street": "Iepenplein",
+   "side": "even",
+   "seed": "0363100012110851",
+   "members": [
+    "0363100012110851"
+   ],
+   "numbers": [
+    40,
+    100
+   ],
+   "lengthM": 50.2
+  },
+  {
+   "id": "iepenplein-7-9",
+   "street": "Iepenplein",
+   "side": "odd",
+   "seed": "0363100012129876",
+   "members": [
+    "0363100012129876"
+   ],
+   "numbers": [
+    7,
+    9
+   ],
+   "lengthM": 4.6
+  },
+  {
+   "id": "iepenplein-15-17",
+   "street": "Iepenplein",
+   "side": "odd",
+   "seed": "0363100012100386",
+   "members": [
+    "0363100012100386"
+   ],
+   "numbers": [
+    15,
+    17
+   ],
+   "lengthM": 10
+  },
+  {
+   "id": "iepenweg-6-24",
+   "street": "Iepenweg",
+   "side": "even",
+   "seed": "0363100012118444",
+   "members": [
+    "0363100012065583",
+    "0363100012075560",
+    "0363100012118445",
+    "0363100012118444"
+   ],
+   "numbers": [
+    6,
+    24
+   ],
+   "lengthM": 53
+  },
+  {
+   "id": "iepenweg-30-58",
+   "street": "Iepenweg",
+   "side": "even",
+   "seed": "0363100012136465",
+   "members": [
+    "0363100012090207",
+    "0363100012136465"
+   ],
+   "numbers": [
+    30,
+    58
+   ],
+   "lengthM": 20.2
+  },
+  {
+   "id": "iepenweg-3-29",
+   "street": "Iepenweg",
+   "side": "odd",
+   "seed": "0363100012151906",
+   "members": [
+    "0363100012151906",
+    "0363100012123341"
+   ],
+   "numbers": [
+    3,
+    29
+   ],
+   "lengthM": 21.9
+  },
+  {
+   "id": "iepenweg-31-59",
+   "street": "Iepenweg",
+   "side": "odd",
+   "seed": "0363100012134649",
+   "members": [
+    "0363100012134649",
+    "0363100012071214"
+   ],
+   "numbers": [
+    31,
+    59
+   ],
+   "lengthM": 20.3
+  },
+  {
+   "id": "olmenweg-1-7",
+   "street": "Olmenweg",
+   "side": "odd",
+   "seed": "0363100012100470",
+   "members": [
+    "0363100012100470",
+    "0363100012080143",
+    "0363100012062201",
+    "0363100012148415"
+   ],
+   "numbers": [
+    1,
+    7
+   ],
+   "lengthM": 34
+  },
+  {
+   "id": "populierenweg-10-10",
+   "street": "Populierenweg",
+   "side": "even",
+   "seed": "0363100012084275",
+   "members": [
+    "0363100012084275"
+   ],
+   "numbers": [
+    10,
+    10
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-16-16",
+   "street": "Populierenweg",
+   "side": "even",
+   "seed": "0363100012136633",
+   "members": [
+    "0363100012136633"
+   ],
+   "numbers": [
+    16,
+    16
+   ],
+   "lengthM": 6.3
+  },
+  {
+   "id": "populierenweg-22-22",
+   "street": "Populierenweg",
+   "side": "even",
+   "seed": "0363100012066192",
+   "members": [
+    "0363100012066192"
+   ],
+   "numbers": [
+    22,
+    22
+   ],
+   "lengthM": 6.3
+  },
+  {
+   "id": "populierenweg-28-28",
+   "street": "Populierenweg",
+   "side": "even",
+   "seed": "0363100012119722",
+   "members": [
+    "0363100012119722"
+   ],
+   "numbers": [
+    28,
+    28
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-5-8",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012136298",
+   "members": [
+    "0363100012136298",
+    "0363100012085384"
+   ],
+   "numbers": [
+    5,
+    8
+   ],
+   "lengthM": 34
+  },
+  {
+   "id": "populierenweg-9-9",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012110052",
+   "members": [
+    "0363100012110052"
+   ],
+   "numbers": [
+    9,
+    9
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-11-14",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012131980",
+   "members": [
+    "0363100012131980",
+    "0363100012097025"
+   ],
+   "numbers": [
+    11,
+    14
+   ],
+   "lengthM": 34
+  },
+  {
+   "id": "populierenweg-15-15",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012107128",
+   "members": [
+    "0363100012107128"
+   ],
+   "numbers": [
+    15,
+    15
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-17-20",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012119823",
+   "members": [
+    "0363100012119823",
+    "0363100012148402"
+   ],
+   "numbers": [
+    17,
+    20
+   ],
+   "lengthM": 34
+  },
+  {
+   "id": "populierenweg-21-21",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012118753",
+   "members": [
+    "0363100012118753"
+   ],
+   "numbers": [
+    21,
+    21
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-23-26",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012093797",
+   "members": [
+    "0363100012093797",
+    "0363100012077797"
+   ],
+   "numbers": [
+    23,
+    26
+   ],
+   "lengthM": 34
+  },
+  {
+   "id": "populierenweg-27-27",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012117371",
+   "members": [
+    "0363100012117371"
+   ],
+   "numbers": [
+    27,
+    27
+   ],
+   "lengthM": 6.4
+  },
+  {
+   "id": "populierenweg-29-34",
+   "street": "Populierenweg",
+   "side": "odd",
+   "seed": "0363100012116947",
+   "members": [
+    "0363100012116947",
+    "0363100012077380",
+    "0363100012120559"
+   ],
+   "numbers": [
+    29,
+    34
+   ],
+   "lengthM": 50.9
+  },
+  {
+   "id": "sparrenweg-26-78",
+   "street": "Sparrenweg",
+   "side": "even",
+   "seed": "0363100012096264",
+   "members": [
+    "0363100012096264"
+   ],
+   "numbers": [
+    26,
+    78
+   ],
+   "lengthM": 49.5
+  },
+  {
+   "id": "sparrenweg-80-126",
+   "street": "Sparrenweg",
+   "side": "even",
+   "seed": "0363100012143640",
+   "members": [
+    "0363100012114939",
+    "0363100012105070",
+    "0363100012143640"
+   ],
+   "numbers": [
+    80,
+    126
+   ],
+   "lengthM": 47.4
+  },
+  {
+   "id": "sparrenweg-9-49",
+   "street": "Sparrenweg",
+   "side": "odd",
+   "seed": "0363100012061690",
+   "members": [
+    "0363100012061690",
+    "0363100012076042",
+    "0363100012096194"
+   ],
+   "numbers": [
+    9,
+    49
+   ],
+   "lengthM": 40.7
+  },
+  {
+   "id": "sparrenweg-51-51",
+   "street": "Sparrenweg",
+   "side": "odd",
+   "seed": "0363100012072037",
+   "members": [
+    "0363100012072037"
+   ],
+   "numbers": [
+    51,
+    51
+   ],
+   "lengthM": 48
+  },
+  {
+   "id": "oosterpark-2-52",
+   "street": "Tweede Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012061522",
+   "members": [
+    "0363100012087795",
+    "0363100012089493",
+    "0363100012157016",
+    "0363100012162644",
+    "0363100012064394",
+    "0363100012151829",
+    "0363100012157449",
+    "0363100012159773",
+    "0363100012147144",
+    "0363100012077856",
+    "0363100012163816",
+    "0363100012158524",
+    "0363100012164104",
+    "0363100012164527",
+    "0363100012160342",
+    "0363100012162672",
+    "0363100012166996",
+    "0363100012162612",
+    "0363100012152294",
+    "0363100012092072",
+    "0363100012061522"
+   ],
+   "numbers": [
+    2,
+    52
+   ],
+   "lengthM": 132.3,
+   "dropped": [
+    "0363100012087795"
+   ]
+  },
+  {
+   "id": "oosterpark-58-86",
+   "street": "Tweede Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012070074",
+   "members": [
+    "0363100012087582",
+    "0363100012074482",
+    "0363100012120584",
+    "0363100012100468",
+    "0363100012070074"
+   ],
+   "numbers": [
+    58,
+    86
+   ],
+   "lengthM": 71.3
+  },
+  {
+   "id": "oosterpark-88-108",
+   "street": "Tweede Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012135650",
+   "members": [
+    "0363100012084305",
+    "0363100012083214",
+    "0363100012069027",
+    "0363100012135650"
+   ],
+   "numbers": [
+    88,
+    108
+   ],
+   "lengthM": 46.6
+  },
+  {
+   "id": "oosterpark-110-110",
+   "street": "Tweede Oosterparkstraat",
+   "side": "even",
+   "seed": "0363100012075206",
+   "members": [
+    "0363100012075206"
+   ],
+   "numbers": [
+    110,
+    110
+   ],
+   "lengthM": 15
+  },
+  {
+   "id": "oosterpark-1-33",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012089455",
+   "members": [
+    "0363100012089455",
+    "0363100012062369",
+    "0363100012116876",
+    "0363100012077177"
+   ],
+   "numbers": [
+    1,
+    33
+   ],
+   "lengthM": 43.9
+  },
+  {
+   "id": "oosterpark-3-3",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012071913",
+   "members": [
+    "0363100012092894",
+    "0363100012129936",
+    "0363100012147141",
+    "0363100012071913",
+    "0363100012122972",
+    "0363100012076300"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 23.4,
+   "intakeError": "Seed 0363100012071913 has no frontage on Tweede Oosterparkstraat: frontage 30.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "id": "oosterpark-35-47",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012165320",
+   "members": [
+    "0363100012165320",
+    "0363100012159876",
+    "0363100012163324",
+    "0363100012159369",
+    "0363100012159544",
+    "0363100012163290",
+    "0363100012163225"
+   ],
+   "numbers": [
+    35,
+    47
+   ],
+   "lengthM": 33.4
+  },
+  {
+   "id": "oosterpark-57-63",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012127457",
+   "members": [
+    "0363100012127457",
+    "0363100012103667"
+   ],
+   "numbers": [
+    57,
+    63
+   ],
+   "lengthM": 27.8
+  },
+  {
+   "id": "oosterpark-65-87",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012075722",
+   "members": [
+    "0363100012075722",
+    "0363100012116323",
+    "0363100012236550",
+    "0363100012237104",
+    "0363100012236024",
+    "0363100012065514",
+    "0363100012160250",
+    "0363100012152861",
+    "0363100012158190",
+    "0363100012158649"
+   ],
+   "numbers": [
+    65,
+    87
+   ],
+   "lengthM": 77.5
+  },
+  {
+   "id": "oosterpark-111-131",
+   "street": "Tweede Oosterparkstraat",
+   "side": "odd",
+   "seed": "0363100012131211",
+   "members": [
+    "0363100012131211",
+    "0363100012149589",
+    "0363100012120088",
+    "0363100012146431"
+   ],
+   "numbers": [
+    111,
+    131
+   ],
+   "lengthM": 79.9
+  },
+  {
+   "id": "vrolik-24-116",
+   "street": "Vrolikstraat",
+   "side": "even",
+   "seed": "0363100012138018",
+   "members": [
+    "0363100012113535",
+    "0363100012136692",
+    "0363100012157036",
+    "0363100012159260",
+    "0363100012159124",
+    "0363100012061582",
+    "0363100012156046",
+    "0363100012160162",
+    "0363100012164885",
+    "0363100012167188",
+    "0363100012159024",
+    "0363100012158435",
+    "0363100012162947",
+    "0363100012156122",
+    "0363100012160919",
+    "0363100012156711",
+    "0363100012161512",
+    "0363100012161615",
+    "0363100012157525",
+    "0363100012164687",
+    "0363100012160581",
+    "0363100012157750",
+    "0363100012153281",
+    "0363100012157932",
+    "0363100012161483",
+    "0363100012166774",
+    "0363100012158930",
+    "0363100012163148",
+    "0363100012162827",
+    "0363100012130006",
+    "0363100012164402",
+    "0363100012159051",
+    "0363100012164784",
+    "0363100012162536",
+    "0363100012157437",
+    "0363100012103867",
+    "0363100012074065",
+    "0363100012138018"
+   ],
+   "numbers": [
+    24,
+    116
+   ],
+   "lengthM": 275.6,
+   "dropped": [
+    "0363100012113535",
+    "0363100012136692",
+    "0363100012157036",
+    "0363100012159260",
+    "0363100012159124",
+    "0363100012061582",
+    "0363100012156046",
+    "0363100012160162",
+    "0363100012164885",
+    "0363100012167188",
+    "0363100012159024",
+    "0363100012158435",
+    "0363100012162947",
+    "0363100012156122",
+    "0363100012160919",
+    "0363100012156711",
+    "0363100012161512",
+    "0363100012161615",
+    "0363100012157525",
+    "0363100012164687",
+    "0363100012160581",
+    "0363100012157750"
+   ]
+  },
+  {
+   "id": "vrolik-149-165",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012156121",
+   "members": [
+    "0363100012156121",
+    "0363100012162313",
+    "0363100012156051",
+    "0363100012161566",
+    "0363100012152641",
+    "0363100012159667",
+    "0363100012160818",
+    "0363100012157947",
+    "0363100012152827"
+   ],
+   "numbers": [
+    149,
+    165
+   ],
+   "lengthM": 44
+  },
+  {
+   "id": "vrolik-171-193",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012112735",
+   "members": [
+    "0363100012112735",
+    "0363100012241005"
+   ],
+   "numbers": [
+    171,
+    193
+   ],
+   "lengthM": 72.7
+  },
+  {
+   "id": "vrolik-195-203",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012166221",
+   "members": [
+    "0363100012166221",
+    "0363100012158697",
+    "0363100012161252",
+    "0363100012161667",
+    "0363100012163432"
+   ],
+   "numbers": [
+    195,
+    203
+   ],
+   "lengthM": 25.9
+  },
+  {
+   "id": "vrolik-207-221",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012145444",
+   "members": [
+    "0363100012145444"
+   ],
+   "numbers": [
+    207,
+    221
+   ],
+   "lengthM": 16.1
+  },
+  {
+   "id": "vrolik-223-237",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012099966",
+   "members": [
+    "0363100012099966"
+   ],
+   "numbers": [
+    223,
+    237
+   ],
+   "lengthM": 16.7
+  },
+  {
+   "id": "vrolik-243-323",
+   "street": "Vrolikstraat",
+   "side": "odd",
+   "seed": "0363100012240280",
+   "members": [
+    "0363100012240280",
+    "0363100012240317",
+    "0363100012167055",
+    "0363100012165404",
+    "0363100012087544",
+    "0363100012075837",
+    "0363100012152321",
+    "0363100012158085",
+    "0363100012163448",
+    "0363100012163747",
+    "0363100012156348",
+    "0363100012063291",
+    "0363100012093421",
+    "0363100012165725",
+    "0363100012156518",
+    "0363100012164897",
+    "0363100012163281",
+    "0363100012164656",
+    "0363100012152930",
+    "0363100012156573",
+    "0363100012159454",
+    "0363100012157812",
+    "0363100012156881",
+    "0363100012121988",
+    "0363100012145384",
+    "0363100012163951",
+    "0363100012150582",
+    "0363100012163155",
+    "0363100012162819",
+    "0363100012160047",
+    "0363100012164181",
+    "0363100012163638",
+    "0363100012161239",
+    "0363100012158352",
+    "0363100012158509",
+    "0363100012153634"
+   ],
+   "numbers": [
+    243,
+    323
+   ],
+   "lengthM": 210.7,
+   "dropped": [
+    "0363100012164656",
+    "0363100012152930",
+    "0363100012156573",
+    "0363100012159454",
+    "0363100012157812",
+    "0363100012156881",
+    "0363100012121988",
+    "0363100012145384",
+    "0363100012163951",
+    "0363100012150582",
+    "0363100012163155",
+    "0363100012162819",
+    "0363100012160047",
+    "0363100012164181",
+    "0363100012163638",
+    "0363100012161239",
+    "0363100012158352",
+    "0363100012158509",
+    "0363100012153634"
+   ]
+  },
+  {
+   "id": "wibaut-87-101",
+   "street": "Wibautstraat",
+   "side": "odd",
+   "seed": "0363100012068680",
+   "members": [
+    "0363100012068680"
+   ],
+   "numbers": [
+    87,
+    101
+   ],
+   "lengthM": 6.5
+  },
+  {
+   "id": "wibaut-103-113",
+   "street": "Wibautstraat",
+   "side": "odd",
+   "seed": "0363100012163655",
+   "members": [
+    "0363100012163655",
+    "0363100012156366",
+    "0363100012157041",
+    "0363100012157602",
+    "0363100012166547",
+    "0363100012063988"
+   ],
+   "numbers": [
+    103,
+    113
+   ],
+   "lengthM": 27.1,
+   "intakeError": "Seed 0363100012163655 has no frontage on Wibautstraat: frontage 38.5 m from Wibautstraat"
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012101116",
+   "street": "Beukenplein",
+   "numbers": [
+    2,
+    4,
+    6
+   ],
+   "otherStreets": {
+    "Beukenweg": [
+     12
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "factsError": "No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012162018",
+   "street": "Beukenplein",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.918,
+    0.398
+   ],
+   "frontMidRD": [
+    123015.25,
+    485578.44
+   ]
+  },
+  {
+   "pandId": "0363100012157334",
+   "street": "Beukenplein",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 13.2,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.918,
+    0.398
+   ],
+   "frontMidRD": [
+    123017.28,
+    485573.77
+   ]
+  },
+  {
+   "pandId": "0363100012161637",
+   "street": "Beukenplein",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.918,
+    0.397
+   ],
+   "frontMidRD": [
+    123019.32,
+    485569.05
+   ]
+  },
+  {
+   "pandId": "0363100012158112",
+   "street": "Beukenplein",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 13.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.918,
+    0.397
+   ],
+   "frontMidRD": [
+    123021.27,
+    485564.54
+   ]
+  },
+  {
+   "pandId": "0363100012158113",
+   "street": "Beukenplein",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.7,
+   "ridgeM": 16.6,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.918,
+    0.398
+   ],
+   "frontMidRD": [
+    123023.18,
+    485560.13
+   ]
+  },
+  {
+   "pandId": "0363100012162160",
+   "street": "Beukenplein",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 13.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.918,
+    0.397
+   ],
+   "frontMidRD": [
+    123025.18,
+    485555.53
+   ]
+  },
+  {
+   "pandId": "0363100012106082",
+   "street": "Beukenplein",
+   "numbers": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78
+   ],
+   "otherStreets": {
+    "Beukenweg": [
+     16
+    ]
+   },
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 16,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "factsError": "No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012166482",
+   "street": "Beukenweg",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 16.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.5,
+   "normal": [
+    0.915,
+    0.404
+   ],
+   "frontMidRD": [
+    123000.68,
+    485642.26
+   ]
+  },
+  {
+   "pandId": "0363100012166113",
+   "street": "Beukenweg",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 16.3,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.913,
+    0.407
+   ],
+   "frontMidRD": [
+    123002.79,
+    485637.52
+   ]
+  },
+  {
+   "pandId": "0363100012153828",
+   "street": "Beukenweg",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 16.3,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.916,
+    0.402
+   ],
+   "frontMidRD": [
+    123004.87,
+    485632.81
+   ]
+  },
+  {
+   "pandId": "0363100012163251",
+   "street": "Beukenweg",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 16.2,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.913,
+    0.409
+   ],
+   "frontMidRD": [
+    123006.99,
+    485628.03
+   ]
+  },
+  {
+   "pandId": "0363100012237317",
+   "street": "Beukenweg",
+   "numbers": [
+    20,
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1966,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.912,
+    0.411
+   ],
+   "frontMidRD": [
+    123059.59,
+    485508.82
+   ]
+  },
+  {
+   "pandId": "0363100012153635",
+   "street": "Beukenweg",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.3,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.912,
+    0.411
+   ],
+   "frontMidRD": [
+    123062.73,
+    485501.84
+   ]
+  },
+  {
+   "pandId": "0363100012068855",
+   "street": "Beukenweg",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9,
+   "eavesM": 3.5,
+   "ridgeM": 3.6,
+   "roofMaxM": 3.5,
+   "normal": [
+    0.904,
+    0.428
+   ],
+   "frontMidRD": [
+    123078.56,
+    485453.55
+   ]
+  },
+  {
+   "pandId": "0363100012115036",
+   "street": "Beukenweg",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1951,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 4.3,
+   "ridgeM": 4.5,
+   "roofMaxM": 11.3,
+   "normal": [
+    0.908,
+    0.419
+   ],
+   "frontMidRD": [
+    123085.93,
+    485442.21
+   ]
+  },
+  {
+   "pandId": "0363100012068978",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.3,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.42,
+    -0.907
+   ],
+   "frontMidRD": [
+    122704.72,
+    485393.21
+   ]
+  },
+  {
+   "pandId": "0363100012241006",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2014,
+   "storeys3dbag": 5,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 36.4,
+   "eavesM": 13,
+   "ridgeM": 17.2,
+   "roofMaxM": 18.8,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122752.2,
+    485398.69
+   ]
+  },
+  {
+   "pandId": "0363100012124301",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    5,
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.3,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.423,
+    -0.906
+   ],
+   "frontMidRD": [
+    122716.69,
+    485398.79
+   ]
+  },
+  {
+   "pandId": "0363100012091109",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    9,
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13.9,
+   "ridgeM": 16.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    122728.74,
+    485404.41
+   ]
+  },
+  {
+   "pandId": "0363100012067125",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    13,
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 12.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.427,
+    -0.904
+   ],
+   "frontMidRD": [
+    122740.69,
+    485409.98
+   ]
+  },
+  {
+   "pandId": "0363100012101441",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    16,
+    18,
+    20,
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 25.5,
+   "eavesM": 13.9,
+   "ridgeM": 14.2,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.418,
+    0.908
+   ],
+   "frontMidRD": [
+    122780.36,
+    485411.63
+   ]
+  },
+  {
+   "pandId": "0363100012096510",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    17,
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13.9,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    122752.69,
+    485415.53
+   ]
+  },
+  {
+   "pandId": "0363100012162416",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.3,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    122794.38,
+    485418.07
+   ]
+  },
+  {
+   "pandId": "0363100012156144",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    122761.01,
+    485419.38
+   ]
+  },
+  {
+   "pandId": "0363100012077887",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    30,
+    32,
+    34
+   ],
+   "otherStreets": {
+    "Iepenplein": [
+     104
+    ]
+   },
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "industriefunctie,woonfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 11.8,
+   "ridgeM": 16.1,
+   "roofMaxM": 16,
+   "normal": [
+    -0.407,
+    0.913
+   ],
+   "frontMidRD": [
+    122802.08,
+    485421.53
+   ]
+  },
+  {
+   "pandId": "0363100012160141",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.8,
+   "eavesM": 14.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    122765.65,
+    485421.52
+   ]
+  },
+  {
+   "pandId": "0363100012163182",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 14.8,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    122770.05,
+    485423.55
+   ]
+  },
+  {
+   "pandId": "0363100012163071",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1897,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.8,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    122774.6,
+    485425.64
+   ]
+  },
+  {
+   "pandId": "0363100012240279",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    36,
+    38,
+    40,
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 12.9,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122850.39,
+    485443.32
+   ]
+  },
+  {
+   "pandId": "0363100012084997",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.5,
+   "ridgeM": 15.7,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.408,
+    -0.913
+   ],
+   "frontMidRD": [
+    122779.7,
+    485427.96
+   ]
+  },
+  {
+   "pandId": "0363100012233478",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    39,
+    41,
+    43,
+    45,
+    47
+   ],
+   "otherStreets": {
+    "Iepenplein": [
+     19,
+     21
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 11.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    122857.72,
+    485463.15
+   ]
+  },
+  {
+   "pandId": "0363100012240318",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2014,
+   "storeys3dbag": 5,
+   "units": 30,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 61.3,
+   "eavesM": 16.5,
+   "ridgeM": 16.9,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.422,
+    0.907
+   ],
+   "frontMidRD": [
+    122883.62,
+    485458.72
+   ]
+  },
+  {
+   "pandId": "0363100012233469",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    49,
+    51,
+    53,
+    55,
+    57
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 31.3,
+   "eavesM": 10.4,
+   "ridgeM": 13.6,
+   "roofMaxM": 13.4,
+   "normal": [
+    0.42,
+    -0.907
+   ],
+   "frontMidRD": [
+    122874.27,
+    485470.81
+   ]
+  },
+  {
+   "pandId": "0363100012233551",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    59,
+    61,
+    63,
+    65,
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 32.3,
+   "eavesM": 10.3,
+   "ridgeM": 13.5,
+   "roofMaxM": 15,
+   "normal": [
+    0.42,
+    -0.907
+   ],
+   "frontMidRD": [
+    122903.09,
+    485484.19
+   ]
+  },
+  {
+   "pandId": "0363100012153075",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 17.2,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.1,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    122913.76,
+    485472.74
+   ]
+  },
+  {
+   "pandId": "0363100012166606",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15.5,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    122918.45,
+    485474.91
+   ]
+  },
+  {
+   "pandId": "0363100012155838",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.7,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.2,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122923.08,
+    485476.99
+   ]
+  },
+  {
+   "pandId": "0363100012101798",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 15,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122920.34,
+    485492.19
+   ]
+  },
+  {
+   "pandId": "0363100012165743",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 17.1,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.406,
+    0.914
+   ],
+   "frontMidRD": [
+    122927.63,
+    485479.08
+   ]
+  },
+  {
+   "pandId": "0363100012236516",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 15.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122934.58,
+    485482.2
+   ]
+  },
+  {
+   "pandId": "0363100012157793",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    78,
+    80
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15.7,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122941.51,
+    485485.45
+   ]
+  },
+  {
+   "pandId": "0363100012120932",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    79,
+    81
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.8,
+   "eavesM": 10.2,
+   "ridgeM": 15.1,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.422,
+    -0.907
+   ],
+   "frontMidRD": [
+    122978.28,
+    485519.66
+   ]
+  },
+  {
+   "pandId": "0363100012235997",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1899,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.3,
+   "eavesM": 15.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 17,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    122948.51,
+    485488.6
+   ]
+  },
+  {
+   "pandId": "0363100012123212",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101
+   ],
+   "otherStreets": {
+    "Beukenplein": [
+     22
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 4,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 14.2,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.422,
+    -0.907
+   ],
+   "frontMidRD": [
+    122986.14,
+    485522.83
+   ]
+  },
+  {
+   "pandId": "0363100012236173",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    84,
+    86,
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 17.1,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.42,
+    0.907
+   ],
+   "frontMidRD": [
+    122957.79,
+    485492.87
+   ]
+  },
+  {
+   "pandId": "0363100012089594",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    96,
+    98
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 3.2,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    122971.96,
+    485499.39
+   ]
+  },
+  {
+   "pandId": "0363100012141878",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    100,
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.6,
+   "eavesM": 11.8,
+   "ridgeM": 15.3,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    122987.12,
+    485506.39
+   ]
+  },
+  {
+   "pandId": "0363100012084237",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    104,
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 3.2,
+   "ridgeM": 14.6,
+   "roofMaxM": 16,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    123002.28,
+    485513.39
+   ]
+  },
+  {
+   "pandId": "0363100012129113",
+   "street": "Derde Oosterparkstraat",
+   "numbers": [
+    108,
+    110
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.8,
+   "eavesM": 10.9,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.419,
+    0.908
+   ],
+   "frontMidRD": [
+    123017.5,
+    485520.42
+   ]
+  },
+  {
+   "pandId": "0363100012246848",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    68,
+    72,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    92,
+    96,
+    100
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2019,
+   "storeys3dbag": 5,
+   "units": 47,
+   "groundUses": [
+    "winkelfunctie",
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 71,
+   "eavesM": 14.2,
+   "ridgeM": 17.7,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.371,
+    0.929
+   ],
+   "frontMidRD": [
+    122662.78,
+    485530.11
+   ]
+  },
+  {
+   "pandId": "0363100012092390",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    126
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1936,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 16.9,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.371,
+    0.929
+   ],
+   "frontMidRD": [
+    122703.56,
+    485546.42
+   ]
+  },
+  {
+   "pandId": "0363100012116525",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    126
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1936,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.371,
+    0.929
+   ],
+   "frontMidRD": [
+    122714.6,
+    485550.82
+   ]
+  },
+  {
+   "pandId": "0363100012117430",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    126
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1936,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.37,
+    0.929
+   ],
+   "frontMidRD": [
+    122709.08,
+    485548.62
+   ]
+  },
+  {
+   "pandId": "0363100012077936",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    128
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1936,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 13.5,
+   "ridgeM": 17,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.37,
+    0.929
+   ],
+   "frontMidRD": [
+    122722.87,
+    485554.12
+   ]
+  },
+  {
+   "pandId": "0363100012127864",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    154,
+    156,
+    158,
+    162,
+    164
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 24,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.6,
+   "eavesM": 15,
+   "ridgeM": 15.2,
+   "roofMaxM": 15,
+   "normal": [
+    -0.374,
+    0.928
+   ],
+   "frontMidRD": [
+    122777.89,
+    485575.54
+   ]
+  },
+  {
+   "pandId": "0363100012116204",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    166,
+    168,
+    170
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.374,
+    0.928
+   ],
+   "frontMidRD": [
+    122807.47,
+    485587.46
+   ]
+  },
+  {
+   "pandId": "0363100012109895",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    172,
+    174,
+    176
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1989,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 15,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.374,
+    0.928
+   ],
+   "frontMidRD": [
+    122822.02,
+    485593.31
+   ]
+  },
+  {
+   "pandId": "0363100012135164",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    178,
+    180,
+    186,
+    190,
+    192
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 32,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15.6,
+   "ridgeM": 16.9,
+   "roofMaxM": 17,
+   "normal": [
+    -0.373,
+    0.928
+   ],
+   "frontMidRD": [
+    122836.5,
+    485599.15
+   ]
+  },
+  {
+   "pandId": "0363100012094544",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218,
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    234
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 4,
+   "units": 14,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 29,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.37,
+    0.929
+   ],
+   "frontMidRD": [
+    122933.46,
+    485638.39
+   ]
+  },
+  {
+   "pandId": "0363100012091343",
+   "street": "Eerste Oosterparkstraat",
+   "numbers": [
+    236,
+    240,
+    242,
+    244,
+    246,
+    248,
+    250,
+    252,
+    254,
+    256,
+    258,
+    260,
+    262,
+    264,
+    266,
+    268,
+    270,
+    272,
+    274,
+    276,
+    278,
+    280,
+    282,
+    284,
+    286,
+    288,
+    290,
+    292,
+    294,
+    296,
+    298,
+    300,
+    302
+   ],
+   "otherStreets": {
+    "Beukenweg": [
+     2
+    ]
+   },
+   "side": "even",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 35,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 8.9,
+   "eavesM": 15.4,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.9,
+   "normal": [
+    -0.474,
+    0.881
+   ],
+   "frontMidRD": [
+    122987.91,
+    485660.6
+   ]
+  },
+  {
+   "pandId": "0363100012132778",
+   "street": "Iepenplein",
+   "numbers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17.1,
+   "eavesM": 14.4,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.925,
+    -0.381
+   ],
+   "frontMidRD": [
+    122778.44,
+    485506.2
+   ]
+  },
+  {
+   "pandId": "0363100012129876",
+   "street": "Iepenplein",
+   "numbers": [
+    7,
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 11.6,
+   "ridgeM": 13.1,
+   "roofMaxM": 13,
+   "normal": [
+    0.407,
+    -0.913
+   ],
+   "frontMidRD": [
+    122812.22,
+    485513.73
+   ]
+  },
+  {
+   "pandId": "0363100012100386",
+   "street": "Iepenplein",
+   "numbers": [
+    15,
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 17,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.915,
+    -0.404
+   ],
+   "frontMidRD": [
+    122828.85,
+    485482.12
+   ]
+  },
+  {
+   "pandId": "0363100012110851",
+   "street": "Iepenplein",
+   "numbers": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 5,
+   "units": 38,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 50.2,
+   "eavesM": 12.7,
+   "ridgeM": 16,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.914,
+    0.405
+   ],
+   "frontMidRD": [
+    122789.56,
+    485459.81
+   ]
+  },
+  {
+   "pandId": "0363100012151906",
+   "street": "Iepenweg",
+   "numbers": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 17,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 15,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    -0.928,
+    -0.373
+   ],
+   "frontMidRD": [
+    122781.05,
+    485556.34
+   ]
+  },
+  {
+   "pandId": "0363100012118444",
+   "street": "Iepenweg",
+   "numbers": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "otherStreets": {
+    "Eerste Oosterparkstraat": [
+     146,
+     148,
+     150,
+     152
+    ]
+   },
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 12.3,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.925,
+    0.381
+   ],
+   "frontMidRD": [
+    122762.99,
+    485562.67
+   ]
+  },
+  {
+   "pandId": "0363100012118445",
+   "street": "Iepenweg",
+   "numbers": [
+    14,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.1,
+   "eavesM": 14.6,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.927,
+    0.375
+   ],
+   "frontMidRD": [
+    122768.14,
+    485550.22
+   ]
+  },
+  {
+   "pandId": "0363100012075560",
+   "street": "Iepenweg",
+   "numbers": [
+    18,
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13,
+   "eavesM": 14.6,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.927,
+    0.375
+   ],
+   "frontMidRD": [
+    122773.03,
+    485538.13
+   ]
+  },
+  {
+   "pandId": "0363100012065583",
+   "street": "Iepenweg",
+   "numbers": [
+    22,
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13,
+   "eavesM": 14.5,
+   "ridgeM": 14.6,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.927,
+    0.375
+   ],
+   "frontMidRD": [
+    122777.91,
+    485526.07
+   ]
+  },
+  {
+   "pandId": "0363100012123341",
+   "street": "Iepenweg",
+   "numbers": [
+    25,
+    27,
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.3,
+   "eavesM": 8,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.914,
+    -0.406
+   ],
+   "frontMidRD": [
+    122792.56,
+    485529.3
+   ]
+  },
+  {
+   "pandId": "0363100012136465",
+   "street": "Iepenweg",
+   "numbers": [
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 12.8,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.915,
+    0.404
+   ],
+   "frontMidRD": [
+    122827.67,
+    485411.48
+   ]
+  },
+  {
+   "pandId": "0363100012134649",
+   "street": "Iepenweg",
+   "numbers": [
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 13.1,
+   "ridgeM": 16,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.911,
+    -0.413
+   ],
+   "frontMidRD": [
+    122840.65,
+    485417.46
+   ]
+  },
+  {
+   "pandId": "0363100012090207",
+   "street": "Iepenweg",
+   "numbers": [
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 11.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.915,
+    0.404
+   ],
+   "frontMidRD": [
+    122831.76,
+    485402.23
+   ]
+  },
+  {
+   "pandId": "0363100012071214",
+   "street": "Iepenweg",
+   "numbers": [
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie,woonfunctie"
+   ],
+   "frontWidthM": 8.4,
+   "eavesM": 11.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.91,
+    -0.414
+   ],
+   "frontMidRD": [
+    122844.83,
+    485408.25
+   ]
+  },
+  {
+   "pandId": "0363100012100470",
+   "street": "Olmenweg",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 10.8,
+   "ridgeM": 11.3,
+   "roofMaxM": 10.9,
+   "normal": [
+    -0.846,
+    -0.533
+   ],
+   "frontMidRD": [
+    122806.29,
+    485348.92
+   ]
+  },
+  {
+   "pandId": "0363100012080143",
+   "street": "Olmenweg",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 11,
+   "normal": [
+    -0.847,
+    -0.532
+   ],
+   "frontMidRD": [
+    122810.8,
+    485341.72
+   ]
+  },
+  {
+   "pandId": "0363100012062201",
+   "street": "Olmenweg",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    -0.847,
+    -0.532
+   ],
+   "frontMidRD": [
+    122815.36,
+    485334.56
+   ]
+  },
+  {
+   "pandId": "0363100012148415",
+   "street": "Olmenweg",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 10.8,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    -0.847,
+    -0.532
+   ],
+   "frontMidRD": [
+    122819.85,
+    485327.34
+   ]
+  },
+  {
+   "pandId": "0363100012136298",
+   "street": "Populierenweg",
+   "numbers": [
+    5,
+    6
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.8,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.533,
+    -0.846
+   ],
+   "frontMidRD": [
+    122847.78,
+    485315.09
+   ]
+  },
+  {
+   "pandId": "0363100012085384",
+   "street": "Populierenweg",
+   "numbers": [
+    7,
+    8
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.8,
+   "ridgeM": 11,
+   "roofMaxM": 10.8,
+   "normal": [
+    0.533,
+    -0.846
+   ],
+   "frontMidRD": [
+    122862.15,
+    485324.14
+   ]
+  },
+  {
+   "pandId": "0363100012110052",
+   "street": "Populierenweg",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.7,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122874.49,
+    485334.05
+   ]
+  },
+  {
+   "pandId": "0363100012084275",
+   "street": "Populierenweg",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.5,
+    -0.866
+   ],
+   "frontMidRD": [
+    122880.02,
+    485337.24
+   ]
+  },
+  {
+   "pandId": "0363100012131980",
+   "street": "Populierenweg",
+   "numbers": [
+    11,
+    12
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.491,
+    -0.871
+   ],
+   "frontMidRD": [
+    122894.67,
+    485343.27
+   ]
+  },
+  {
+   "pandId": "0363100012097025",
+   "street": "Populierenweg",
+   "numbers": [
+    13,
+    14
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.491,
+    -0.871
+   ],
+   "frontMidRD": [
+    122909.47,
+    485351.6
+   ]
+  },
+  {
+   "pandId": "0363100012107128",
+   "street": "Populierenweg",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.7,
+   "ridgeM": 3.9,
+   "roofMaxM": 3.7,
+   "normal": [
+    0.468,
+    -0.883
+   ],
+   "frontMidRD": [
+    122922.22,
+    485361.01
+   ]
+  },
+  {
+   "pandId": "0363100012136633",
+   "street": "Populierenweg",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 3.6,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.468,
+    -0.883
+   ],
+   "frontMidRD": [
+    122927.83,
+    485363.98
+   ]
+  },
+  {
+   "pandId": "0363100012119823",
+   "street": "Populierenweg",
+   "numbers": [
+    17,
+    18
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.8,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.449,
+    -0.894
+   ],
+   "frontMidRD": [
+    122942.78,
+    485369.34
+   ]
+  },
+  {
+   "pandId": "0363100012148402",
+   "street": "Populierenweg",
+   "numbers": [
+    19,
+    20
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.8,
+   "ridgeM": 11,
+   "roofMaxM": 10.8,
+   "normal": [
+    0.449,
+    -0.894
+   ],
+   "frontMidRD": [
+    122957.95,
+    485376.96
+   ]
+  },
+  {
+   "pandId": "0363100012118753",
+   "street": "Populierenweg",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.7,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.425,
+    -0.905
+   ],
+   "frontMidRD": [
+    122971.14,
+    485385.72
+   ]
+  },
+  {
+   "pandId": "0363100012066192",
+   "street": "Populierenweg",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 3.5,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.425,
+    -0.905
+   ],
+   "frontMidRD": [
+    122976.89,
+    485388.42
+   ]
+  },
+  {
+   "pandId": "0363100012093797",
+   "street": "Populierenweg",
+   "numbers": [
+    23,
+    24
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    122992.01,
+    485393.15
+   ]
+  },
+  {
+   "pandId": "0363100012077797",
+   "street": "Populierenweg",
+   "numbers": [
+    25,
+    26
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123007.41,
+    485400.26
+   ]
+  },
+  {
+   "pandId": "0363100012117371",
+   "street": "Populierenweg",
+   "numbers": [
+    27
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.7,
+   "normal": [
+    0.417,
+    -0.909
+   ],
+   "frontMidRD": [
+    123020.93,
+    485408.43
+   ]
+  },
+  {
+   "pandId": "0363100012119722",
+   "street": "Populierenweg",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1951,
+   "storeys3dbag": 1,
+   "units": 1,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.8,
+   "roofMaxM": 3.6,
+   "normal": [
+    0.417,
+    -0.909
+   ],
+   "frontMidRD": [
+    123026.76,
+    485411.1
+   ]
+  },
+  {
+   "pandId": "0363100012116947",
+   "street": "Populierenweg",
+   "numbers": [
+    29,
+    30
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123041.81,
+    485415.77
+   ]
+  },
+  {
+   "pandId": "0363100012077380",
+   "street": "Populierenweg",
+   "numbers": [
+    31,
+    32
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.9,
+   "eavesM": 10.9,
+   "ridgeM": 11.1,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123057.23,
+    485422.78
+   ]
+  },
+  {
+   "pandId": "0363100012120559",
+   "street": "Populierenweg",
+   "numbers": [
+    33,
+    34
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1951,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17,
+   "eavesM": 10.8,
+   "ridgeM": 11,
+   "roofMaxM": 10.9,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123072.63,
+    485429.79
+   ]
+  },
+  {
+   "pandId": "0363100012061690",
+   "street": "Sparrenweg",
+   "numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35
+   ],
+   "otherStreets": {
+    "Eerste Oosterparkstraat": [
+     202,
+     204
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1994,
+   "storeys3dbag": 4,
+   "units": 16,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 27.9,
+   "eavesM": 13.5,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.929,
+    -0.369
+   ],
+   "frontMidRD": [
+    122894.85,
+    485608.27
+   ]
+  },
+  {
+   "pandId": "0363100012096264",
+   "street": "Sparrenweg",
+   "numbers": [
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 27,
+   "groundUses": [
+    "woonfunctie",
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 49.5,
+   "eavesM": 9,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.925,
+    0.38
+   ],
+   "frontMidRD": [
+    122894.55,
+    485576.85
+   ]
+  },
+  {
+   "pandId": "0363100012076042",
+   "street": "Sparrenweg",
+   "numbers": [
+    37,
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8.1,
+   "eavesM": 12.4,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.929,
+    -0.371
+   ],
+   "frontMidRD": [
+    122901.24,
+    485591.45
+   ]
+  },
+  {
+   "pandId": "0363100012096194",
+   "street": "Sparrenweg",
+   "numbers": [
+    43,
+    45,
+    47,
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 5.8,
+   "ridgeM": 15.9,
+   "roofMaxM": 16,
+   "normal": [
+    -0.913,
+    -0.409
+   ],
+   "frontMidRD": [
+    122914.18,
+    485588.35
+   ]
+  },
+  {
+   "pandId": "0363100012072037",
+   "street": "Sparrenweg",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1984,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 48,
+   "eavesM": 2.2,
+   "ridgeM": 2.7,
+   "roofMaxM": 2.7,
+   "normal": [
+    -0.915,
+    -0.404
+   ],
+   "frontMidRD": [
+    122930.84,
+    485523.78
+   ]
+  },
+  {
+   "pandId": "0363100012143640",
+   "street": "Sparrenweg",
+   "numbers": [
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1975,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 23.7,
+   "eavesM": 13.2,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.924,
+    0.383
+   ],
+   "frontMidRD": [
+    122913.25,
+    485529.28
+   ]
+  },
+  {
+   "pandId": "0363100012105070",
+   "street": "Sparrenweg",
+   "numbers": [
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 4,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.3,
+   "eavesM": 11.8,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.924,
+    0.383
+   ],
+   "frontMidRD": [
+    122919.87,
+    485513.61
+   ]
+  },
+  {
+   "pandId": "0363100012114939",
+   "street": "Sparrenweg",
+   "numbers": [
+    120,
+    122,
+    124,
+    126
+   ],
+   "otherStreets": {
+    "Derde Oosterparkstraat": [
+     75
+    ]
+   },
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.4,
+   "eavesM": 12.2,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.927,
+    0.375
+   ],
+   "frontMidRD": [
+    122924.42,
+    485502.67
+   ]
+  },
+  {
+   "pandId": "0363100012089455",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {
+    "Wibautstraat": [
+     115
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1957,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15.6,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.397,
+    -0.918
+   ],
+   "frontMidRD": [
+    122637.34,
+    485437.47
+   ]
+  },
+  {
+   "pandId": "0363100012061522",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    2,
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1956,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.9,
+   "eavesM": 15.6,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.395,
+    0.919
+   ],
+   "frontMidRD": [
+    122652.52,
+    485427.69
+   ]
+  },
+  {
+   "pandId": "0363100012062369",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3,
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 17.8,
+   "eavesM": 13.5,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.4,
+   "normal": [
+    0.395,
+    -0.919
+   ],
+   "frontMidRD": [
+    122650.15,
+    485443.06
+   ]
+  },
+  {
+   "pandId": "0363100012071913",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 4,
+   "ridgeM": 4.7,
+   "roofMaxM": 4.6,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    122645.47,
+    485465.72
+   ]
+  },
+  {
+   "pandId": "0363100012076300",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 4.1,
+   "ridgeM": 4.8,
+   "roofMaxM": 4.1,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    122652.58,
+    485468.76
+   ]
+  },
+  {
+   "pandId": "0363100012092894",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 2.8,
+   "ridgeM": 4.5,
+   "roofMaxM": 4.3,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    122634.8,
+    485461.15
+   ]
+  },
+  {
+   "pandId": "0363100012122972",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 4.1,
+   "ridgeM": 4.8,
+   "roofMaxM": 4.9,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    122649.02,
+    485467.24
+   ]
+  },
+  {
+   "pandId": "0363100012129936",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 4,
+   "ridgeM": 4.7,
+   "roofMaxM": 4.5,
+   "normal": [
+    0.394,
+    -0.919
+   ],
+   "frontMidRD": [
+    122638.36,
+    485462.68
+   ]
+  },
+  {
+   "pandId": "0363100012147141",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.9,
+   "eavesM": 4,
+   "ridgeM": 4.7,
+   "roofMaxM": 4.6,
+   "normal": [
+    0.393,
+    -0.919
+   ],
+   "frontMidRD": [
+    122641.91,
+    485464.2
+   ]
+  },
+  {
+   "pandId": "0363100012092072",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    6,
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 14.4,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.39,
+    0.921
+   ],
+   "frontMidRD": [
+    122663.46,
+    485432.48
+   ]
+  },
+  {
+   "pandId": "0363100012116876",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1937,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 12.7,
+   "ridgeM": 16.3,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.395,
+    -0.919
+   ],
+   "frontMidRD": [
+    122660.66,
+    485447.58
+   ]
+  },
+  {
+   "pandId": "0363100012152294",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.8,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.398,
+    0.917
+   ],
+   "frontMidRD": [
+    122671.08,
+    485435.74
+   ]
+  },
+  {
+   "pandId": "0363100012162612",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.8,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.9,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    122676.19,
+    485437.95
+   ]
+  },
+  {
+   "pandId": "0363100012166996",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    122680.84,
+    485439.96
+   ]
+  },
+  {
+   "pandId": "0363100012162672",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 16,
+   "ridgeM": 16.1,
+   "roofMaxM": 16,
+   "normal": [
+    -0.395,
+    0.919
+   ],
+   "frontMidRD": [
+    122685.02,
+    485441.77
+   ]
+  },
+  {
+   "pandId": "0363100012160342",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.7,
+   "ridgeM": 16,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.395,
+    0.919
+   ],
+   "frontMidRD": [
+    122689.21,
+    485443.57
+   ]
+  },
+  {
+   "pandId": "0363100012164527",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.2,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.403,
+    0.915
+   ],
+   "frontMidRD": [
+    122693.37,
+    485445.38
+   ]
+  },
+  {
+   "pandId": "0363100012164104",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.5,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    122697.49,
+    485447.17
+   ]
+  },
+  {
+   "pandId": "0363100012158524",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.401,
+    0.916
+   ],
+   "frontMidRD": [
+    122701.6,
+    485448.96
+   ]
+  },
+  {
+   "pandId": "0363100012163816",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.401,
+    0.916
+   ],
+   "frontMidRD": [
+    122705.73,
+    485450.76
+   ]
+  },
+  {
+   "pandId": "0363100012077856",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.5,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.398,
+    0.918
+   ],
+   "frontMidRD": [
+    122709.86,
+    485452.57
+   ]
+  },
+  {
+   "pandId": "0363100012147144",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.3,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.397,
+    0.918
+   ],
+   "frontMidRD": [
+    122714.01,
+    485454.36
+   ]
+  },
+  {
+   "pandId": "0363100012159773",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.3,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.398,
+    0.917
+   ],
+   "frontMidRD": [
+    122718.15,
+    485456.15
+   ]
+  },
+  {
+   "pandId": "0363100012077177",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    33
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1986,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "frontWidthM": 11,
+   "eavesM": 6.8,
+   "ridgeM": 11.2,
+   "roofMaxM": 11.2,
+   "normal": [
+    0.401,
+    -0.916
+   ],
+   "frontMidRD": [
+    122668.02,
+    485450.79
+   ]
+  },
+  {
+   "pandId": "0363100012157449",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.398,
+    0.918
+   ],
+   "frontMidRD": [
+    122722.29,
+    485457.95
+   ]
+  },
+  {
+   "pandId": "0363100012165320",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 17.1,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.4,
+    -0.917
+   ],
+   "frontMidRD": [
+    122717.02,
+    485472.16
+   ]
+  },
+  {
+   "pandId": "0363100012151829",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.3,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.394,
+    0.919
+   ],
+   "frontMidRD": [
+    122726.44,
+    485459.74
+   ]
+  },
+  {
+   "pandId": "0363100012159876",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    37
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 17.7,
+   "ridgeM": 18.1,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.4,
+    -0.916
+   ],
+   "frontMidRD": [
+    122721.6,
+    485474.16
+   ]
+  },
+  {
+   "pandId": "0363100012064394",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.394,
+    0.919
+   ],
+   "frontMidRD": [
+    122730.59,
+    485461.52
+   ]
+  },
+  {
+   "pandId": "0363100012163324",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 17.7,
+   "ridgeM": 19.4,
+   "roofMaxM": 18.8,
+   "normal": [
+    0.4,
+    -0.916
+   ],
+   "frontMidRD": [
+    122726.18,
+    485476.16
+   ]
+  },
+  {
+   "pandId": "0363100012162644",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.398,
+    0.918
+   ],
+   "frontMidRD": [
+    122734.74,
+    485463.3
+   ]
+  },
+  {
+   "pandId": "0363100012159369",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.5,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    122730.6,
+    485478.07
+   ]
+  },
+  {
+   "pandId": "0363100012157016",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.398,
+    0.918
+   ],
+   "frontMidRD": [
+    122738.88,
+    485465.1
+   ]
+  },
+  {
+   "pandId": "0363100012159544",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.6,
+   "ridgeM": 16,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    122734.82,
+    485479.89
+   ]
+  },
+  {
+   "pandId": "0363100012089493",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 15.4,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.396,
+    0.918
+   ],
+   "frontMidRD": [
+    122743.03,
+    485466.89
+   ]
+  },
+  {
+   "pandId": "0363100012163290",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    122739.04,
+    485481.71
+   ]
+  },
+  {
+   "pandId": "0363100012163225",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.5,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.396,
+    -0.918
+   ],
+   "frontMidRD": [
+    122743.26,
+    485483.53
+   ]
+  },
+  {
+   "pandId": "0363100012087795",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    48,
+    50,
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2001,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 24.9,
+   "eavesM": 9.9,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.3,
+   "normal": [
+    -0.4,
+    0.917
+   ],
+   "frontMidRD": [
+    122756.52,
+    485472.69
+   ]
+  },
+  {
+   "pandId": "0363100012127457",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 11.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.398,
+    -0.917
+   ],
+   "frontMidRD": [
+    122752.4,
+    485487.47
+   ]
+  },
+  {
+   "pandId": "0363100012070074",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    58,
+    60,
+    62,
+    64,
+    66
+   ],
+   "otherStreets": {
+    "Iepenplein": [
+     11,
+     13
+    ]
+   },
+   "side": "even",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 20.8,
+   "eavesM": 13.2,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.404,
+    0.915
+   ],
+   "frontMidRD": [
+    122842.22,
+    485510.88
+   ]
+  },
+  {
+   "pandId": "0363100012103667",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    61,
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1990,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.9,
+   "eavesM": 11.6,
+   "ridgeM": 14.6,
+   "roofMaxM": 15,
+   "normal": [
+    0.392,
+    -0.92
+   ],
+   "frontMidRD": [
+    122765.17,
+    485492.95
+   ]
+  },
+  {
+   "pandId": "0363100012075722",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    65,
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.4,
+   "eavesM": 5.9,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.407,
+    -0.913
+   ],
+   "frontMidRD": [
+    122821.35,
+    485517.8
+   ]
+  },
+  {
+   "pandId": "0363100012100468",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    68,
+    70,
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie",
+    "logiesfunctie"
+   ],
+   "frontWidthM": 15.8,
+   "eavesM": 10.1,
+   "ridgeM": 14.6,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.407,
+    0.914
+   ],
+   "frontMidRD": [
+    122858.92,
+    485518.28
+   ]
+  },
+  {
+   "pandId": "0363100012116323",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    69,
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.4,
+   "eavesM": 3.3,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.407,
+    -0.913
+   ],
+   "frontMidRD": [
+    122835.43,
+    485524.07
+   ]
+  },
+  {
+   "pandId": "0363100012236550",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.6,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.411,
+    -0.912
+   ],
+   "frontMidRD": [
+    122844.87,
+    485528.17
+   ]
+  },
+  {
+   "pandId": "0363100012120584",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    74,
+    76,
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.8,
+   "eavesM": 8.8,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    -0.403,
+    0.915
+   ],
+   "frontMidRD": [
+    122873.35,
+    485524.63
+   ]
+  },
+  {
+   "pandId": "0363100012237104",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    75
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 14.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.41,
+    -0.912
+   ],
+   "frontMidRD": [
+    122849.57,
+    485530.29
+   ]
+  },
+  {
+   "pandId": "0363100012236024",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    77
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "kantoorfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 14.7,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.411,
+    -0.912
+   ],
+   "frontMidRD": [
+    122854.27,
+    485532.4
+   ]
+  },
+  {
+   "pandId": "0363100012065514",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    79,
+    81
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1984,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "sportfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.8,
+   "eavesM": 14.7,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    0.411,
+    -0.912
+   ],
+   "frontMidRD": [
+    122861.1,
+    485535.48
+   ]
+  },
+  {
+   "pandId": "0363100012074482",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    80,
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1975,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 14.4,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.406,
+    0.914
+   ],
+   "frontMidRD": [
+    122884.9,
+    485529.73
+   ]
+  },
+  {
+   "pandId": "0363100012160250",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "sportfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 15,
+   "ridgeM": 15.1,
+   "roofMaxM": 15,
+   "normal": [
+    0.411,
+    -0.912
+   ],
+   "frontMidRD": [
+    122868.27,
+    485538.71
+   ]
+  },
+  {
+   "pandId": "0363100012087582",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    84,
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1975,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.5,
+   "eavesM": 11.1,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.1,
+   "normal": [
+    -0.405,
+    0.914
+   ],
+   "frontMidRD": [
+    122893.57,
+    485533.57
+   ]
+  },
+  {
+   "pandId": "0363100012152861",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 16.2,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.404,
+    -0.915
+   ],
+   "frontMidRD": [
+    122873.31,
+    485540.96
+   ]
+  },
+  {
+   "pandId": "0363100012158190",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 16.2,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.2,
+   "normal": [
+    0.404,
+    -0.915
+   ],
+   "frontMidRD": [
+    122878.02,
+    485543.04
+   ]
+  },
+  {
+   "pandId": "0363100012158649",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1896,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "sportfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15,
+   "ridgeM": 16.3,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.404,
+    -0.915
+   ],
+   "frontMidRD": [
+    122882.73,
+    485545.12
+   ]
+  },
+  {
+   "pandId": "0363100012135650",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    88,
+    90,
+    92,
+    94
+   ],
+   "otherStreets": {
+    "Derde Oosterparkstraat": [
+     77
+    ]
+   },
+   "side": "even",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 33,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 15.6,
+   "eavesM": 13.9,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.403,
+    0.915
+   ],
+   "frontMidRD": [
+    122938.34,
+    485553.33
+   ]
+  },
+  {
+   "pandId": "0363100012069027",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    96,
+    98
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 8.6,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.7,
+   "normal": [
+    -0.404,
+    0.915
+   ],
+   "frontMidRD": [
+    122952.53,
+    485559.31
+   ]
+  },
+  {
+   "pandId": "0363100012083214",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    100,
+    102,
+    104,
+    106
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 11,
+   "ridgeM": 13.9,
+   "roofMaxM": 13.9,
+   "normal": [
+    -0.408,
+    0.913
+   ],
+   "frontMidRD": [
+    122987.46,
+    485572.94
+   ]
+  },
+  {
+   "pandId": "0363100012084305",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    108
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1979,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 8.7,
+   "ridgeM": 11.8,
+   "roofMaxM": 11.9,
+   "normal": [
+    -0.404,
+    0.915
+   ],
+   "frontMidRD": [
+    122993.67,
+    485577.73
+   ]
+  },
+  {
+   "pandId": "0363100012075206",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    110
+   ],
+   "otherStreets": {
+    "Beukenplein": [
+     8
+    ]
+   },
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 15.8,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.398,
+    0.918
+   ],
+   "frontMidRD": [
+    123005.08,
+    485583.06
+   ]
+  },
+  {
+   "pandId": "0363100012131211",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    111,
+    113,
+    115,
+    117,
+    119,
+    121
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 4,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 34.3,
+   "eavesM": 10.5,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.405,
+    -0.914
+   ],
+   "frontMidRD": [
+    122940.74,
+    485570.95
+   ]
+  },
+  {
+   "pandId": "0363100012149589",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    123,
+    125
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 10,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.405,
+    -0.914
+   ],
+   "frontMidRD": [
+    122963.35,
+    485580.99
+   ]
+  },
+  {
+   "pandId": "0363100012120088",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    127,
+    129
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 10,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.405,
+    -0.914
+   ],
+   "frontMidRD": [
+    122977.21,
+    485587.14
+   ]
+  },
+  {
+   "pandId": "0363100012146431",
+   "street": "Tweede Oosterparkstraat",
+   "numbers": [
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1983,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 9.9,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    0.405,
+    -0.914
+   ],
+   "frontMidRD": [
+    122991.08,
+    485593.28
+   ]
+  },
+  {
+   "pandId": "0363100012138018",
+   "street": "Vrolikstraat",
+   "numbers": [
+    24,
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 12.7,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    122825.3,
+    485365.03
+   ]
+  },
+  {
+   "pandId": "0363100012074065",
+   "street": "Vrolikstraat",
+   "numbers": [
+    28,
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 15.2,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122836.34,
+    485370.05
+   ]
+  },
+  {
+   "pandId": "0363100012103867",
+   "street": "Vrolikstraat",
+   "numbers": [
+    32,
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1997,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 15.5,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122847.38,
+    485375.04
+   ]
+  },
+  {
+   "pandId": "0363100012157437",
+   "street": "Vrolikstraat",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.423,
+    0.906
+   ],
+   "frontMidRD": [
+    122855.44,
+    485378.73
+   ]
+  },
+  {
+   "pandId": "0363100012162536",
+   "street": "Vrolikstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13.3,
+   "ridgeM": 17.1,
+   "roofMaxM": 17,
+   "normal": [
+    -0.431,
+    0.902
+   ],
+   "frontMidRD": [
+    122860.57,
+    485380.96
+   ]
+  },
+  {
+   "pandId": "0363100012164784",
+   "street": "Vrolikstraat",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 16.9,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.41,
+    0.912
+   ],
+   "frontMidRD": [
+    122865.57,
+    485383.36
+   ]
+  },
+  {
+   "pandId": "0363100012159051",
+   "street": "Vrolikstraat",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.5,
+   "ridgeM": 20,
+   "roofMaxM": 19.9,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122870.66,
+    485385.61
+   ]
+  },
+  {
+   "pandId": "0363100012164402",
+   "street": "Vrolikstraat",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 16.9,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    122875.71,
+    485387.96
+   ]
+  },
+  {
+   "pandId": "0363100012130006",
+   "street": "Vrolikstraat",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 15.6,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.41,
+    0.912
+   ],
+   "frontMidRD": [
+    122880.83,
+    485390.28
+   ]
+  },
+  {
+   "pandId": "0363100012162827",
+   "street": "Vrolikstraat",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13.4,
+   "ridgeM": 17,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    122885.93,
+    485392.6
+   ]
+  },
+  {
+   "pandId": "0363100012163148",
+   "street": "Vrolikstraat",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    122890.96,
+    485394.9
+   ]
+  },
+  {
+   "pandId": "0363100012158930",
+   "street": "Vrolikstraat",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.4,
+   "ridgeM": 19.8,
+   "roofMaxM": 19.7,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    122896.01,
+    485397.22
+   ]
+  },
+  {
+   "pandId": "0363100012166774",
+   "street": "Vrolikstraat",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122901.09,
+    485399.54
+   ]
+  },
+  {
+   "pandId": "0363100012161483",
+   "street": "Vrolikstraat",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.1,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122906.17,
+    485401.83
+   ]
+  },
+  {
+   "pandId": "0363100012157932",
+   "street": "Vrolikstraat",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.9,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122911.24,
+    485404.13
+   ]
+  },
+  {
+   "pandId": "0363100012153281",
+   "street": "Vrolikstraat",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 13.9,
+   "ridgeM": 19.6,
+   "roofMaxM": 19.6,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122916.31,
+    485406.43
+   ]
+  },
+  {
+   "pandId": "0363100012157750",
+   "street": "Vrolikstraat",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13.5,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122921.37,
+    485408.72
+   ]
+  },
+  {
+   "pandId": "0363100012160581",
+   "street": "Vrolikstraat",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 13.4,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122926.37,
+    485410.99
+   ]
+  },
+  {
+   "pandId": "0363100012164687",
+   "street": "Vrolikstraat",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13.5,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    122931.35,
+    485413.27
+   ]
+  },
+  {
+   "pandId": "0363100012157525",
+   "street": "Vrolikstraat",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 13.6,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    122936.36,
+    485415.56
+   ]
+  },
+  {
+   "pandId": "0363100012161615",
+   "street": "Vrolikstraat",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.6,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122941.41,
+    485417.87
+   ]
+  },
+  {
+   "pandId": "0363100012161512",
+   "street": "Vrolikstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.6,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122946.48,
+    485420.19
+   ]
+  },
+  {
+   "pandId": "0363100012156711",
+   "street": "Vrolikstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.5,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122951.55,
+    485422.51
+   ]
+  },
+  {
+   "pandId": "0363100012160919",
+   "street": "Vrolikstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.4,
+   "ridgeM": 20.1,
+   "roofMaxM": 20.1,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122956.6,
+    485424.82
+   ]
+  },
+  {
+   "pandId": "0363100012156122",
+   "street": "Vrolikstraat",
+   "numbers": [
+    78
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122961.62,
+    485427.12
+   ]
+  },
+  {
+   "pandId": "0363100012162947",
+   "street": "Vrolikstraat",
+   "numbers": [
+    80
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.5,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122966.68,
+    485429.44
+   ]
+  },
+  {
+   "pandId": "0363100012158435",
+   "street": "Vrolikstraat",
+   "numbers": [
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.3,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    122971.74,
+    485431.76
+   ]
+  },
+  {
+   "pandId": "0363100012159024",
+   "street": "Vrolikstraat",
+   "numbers": [
+    84
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 14.5,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.416,
+    0.909
+   ],
+   "frontMidRD": [
+    122976.81,
+    485434.07
+   ]
+  },
+  {
+   "pandId": "0363100012167188",
+   "street": "Vrolikstraat",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.6,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122981.85,
+    485436.37
+   ]
+  },
+  {
+   "pandId": "0363100012164885",
+   "street": "Vrolikstraat",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.7,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122986.95,
+    485438.69
+   ]
+  },
+  {
+   "pandId": "0363100012160162",
+   "street": "Vrolikstraat",
+   "numbers": [
+    90
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.7,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.414,
+    0.91
+   ],
+   "frontMidRD": [
+    122991.96,
+    485440.97
+   ]
+  },
+  {
+   "pandId": "0363100012156046",
+   "street": "Vrolikstraat",
+   "numbers": [
+    92
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 16.9,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.4,
+   "normal": [
+    -0.413,
+    0.911
+   ],
+   "frontMidRD": [
+    122996.88,
+    485443.21
+   ]
+  },
+  {
+   "pandId": "0363100012061582",
+   "street": "Vrolikstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1955,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.6,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.411,
+    0.912
+   ],
+   "frontMidRD": [
+    123001.92,
+    485445.48
+   ]
+  },
+  {
+   "pandId": "0363100012159124",
+   "street": "Vrolikstraat",
+   "numbers": [
+    96
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.6,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    123007.05,
+    485447.82
+   ]
+  },
+  {
+   "pandId": "0363100012159260",
+   "street": "Vrolikstraat",
+   "numbers": [
+    98
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.6,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    123012.05,
+    485450.11
+   ]
+  },
+  {
+   "pandId": "0363100012157036",
+   "street": "Vrolikstraat",
+   "numbers": [
+    100
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1906,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.6,
+   "ridgeM": 20.3,
+   "roofMaxM": 20.3,
+   "normal": [
+    -0.417,
+    0.909
+   ],
+   "frontMidRD": [
+    123016.93,
+    485452.34
+   ]
+  },
+  {
+   "pandId": "0363100012136692",
+   "street": "Vrolikstraat",
+   "numbers": [
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 23,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 44,
+   "eavesM": 14.3,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    123039.46,
+    485462.62
+   ]
+  },
+  {
+   "pandId": "0363100012113535",
+   "street": "Vrolikstraat",
+   "numbers": [
+    116
+   ],
+   "otherStreets": {
+    "Beukenweg": [
+     26
+    ]
+   },
+   "side": "even",
+   "builtYear": 1955,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.1,
+   "eavesM": 16,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.415,
+    0.91
+   ],
+   "frontMidRD": [
+    123065.62,
+    485473.33
+   ]
+  },
+  {
+   "pandId": "0363100012156121",
+   "street": "Vrolikstraat",
+   "numbers": [
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1893,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.9,
+   "eavesM": 14.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 14.5,
+   "normal": [
+    -0.611,
+    -0.792
+   ],
+   "frontMidRD": [
+    122655.73,
+    485415.99
+   ]
+  },
+  {
+   "pandId": "0363100012162313",
+   "street": "Vrolikstraat",
+   "numbers": [
+    151
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 14.1,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.3,
+   "normal": [
+    -0.595,
+    -0.804
+   ],
+   "frontMidRD": [
+    122660.69,
+    485412.22
+   ]
+  },
+  {
+   "pandId": "0363100012156051",
+   "street": "Vrolikstraat",
+   "numbers": [
+    153
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.2,
+   "eavesM": 14.2,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.556,
+    -0.831
+   ],
+   "frontMidRD": [
+    122664.27,
+    485409.7
+   ]
+  },
+  {
+   "pandId": "0363100012161566",
+   "street": "Vrolikstraat",
+   "numbers": [
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 14.2,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.554,
+    -0.832
+   ],
+   "frontMidRD": [
+    122667.77,
+    485407.24
+   ]
+  },
+  {
+   "pandId": "0363100012152641",
+   "street": "Vrolikstraat",
+   "numbers": [
+    157
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie,industriefunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 14.1,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.2,
+   "normal": [
+    -0.554,
+    -0.832
+   ],
+   "frontMidRD": [
+    122671.37,
+    485404.84
+   ]
+  },
+  {
+   "pandId": "0363100012159667",
+   "street": "Vrolikstraat",
+   "numbers": [
+    159
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1894,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.4,
+   "eavesM": 14.4,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.4,
+   "normal": [
+    -0.541,
+    -0.841
+   ],
+   "frontMidRD": [
+    122675.07,
+    485402.56
+   ]
+  },
+  {
+   "pandId": "0363100012160818",
+   "street": "Vrolikstraat",
+   "numbers": [
+    161
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 14.8,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.8,
+   "normal": [
+    -0.482,
+    -0.876
+   ],
+   "frontMidRD": [
+    122679.25,
+    485400.15
+   ]
+  },
+  {
+   "pandId": "0363100012157947",
+   "street": "Vrolikstraat",
+   "numbers": [
+    163
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.7,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.48,
+    -0.877
+   ],
+   "frontMidRD": [
+    122683.5,
+    485397.69
+   ]
+  },
+  {
+   "pandId": "0363100012152827",
+   "street": "Vrolikstraat",
+   "numbers": [
+    165
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1895,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.6,
+   "ridgeM": 14.8,
+   "roofMaxM": 14.7,
+   "normal": [
+    -0.48,
+    -0.877
+   ],
+   "frontMidRD": [
+    122687.5,
+    485395.5
+   ]
+  },
+  {
+   "pandId": "0363100012112735",
+   "street": "Vrolikstraat",
+   "numbers": [
+    171,
+    173,
+    175,
+    177,
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 36.5,
+   "eavesM": 15.1,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.313,
+    -0.95
+   ],
+   "frontMidRD": [
+    122733.1,
+    485375.68
+   ]
+  },
+  {
+   "pandId": "0363100012241005",
+   "street": "Vrolikstraat",
+   "numbers": [
+    183,
+    185,
+    187,
+    191,
+    193
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2014,
+   "storeys3dbag": 5,
+   "units": 18,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "gezondheidszorgfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 36.2,
+   "eavesM": 13.3,
+   "ridgeM": 17,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.195,
+    -0.981
+   ],
+   "frontMidRD": [
+    122768.25,
+    485366.89
+   ]
+  },
+  {
+   "pandId": "0363100012166221",
+   "street": "Vrolikstraat",
+   "numbers": [
+    195
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1903,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 17.1,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.399,
+    -0.917
+   ],
+   "frontMidRD": [
+    122793.31,
+    485367.04
+   ]
+  },
+  {
+   "pandId": "0363100012158697",
+   "street": "Vrolikstraat",
+   "numbers": [
+    197
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1903,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 12.7,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.409,
+    -0.912
+   ],
+   "frontMidRD": [
+    122798.03,
+    485369.13
+   ]
+  },
+  {
+   "pandId": "0363100012161252",
+   "street": "Vrolikstraat",
+   "numbers": [
+    199
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1903,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 12.8,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.409,
+    -0.913
+   ],
+   "frontMidRD": [
+    122802.74,
+    485371.24
+   ]
+  },
+  {
+   "pandId": "0363100012161667",
+   "street": "Vrolikstraat",
+   "numbers": [
+    201
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1903,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 13,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.409,
+    -0.913
+   ],
+   "frontMidRD": [
+    122807.45,
+    485373.35
+   ]
+  },
+  {
+   "pandId": "0363100012163432",
+   "street": "Vrolikstraat",
+   "numbers": [
+    203
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1903,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 12.9,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.409,
+    -0.912
+   ],
+   "frontMidRD": [
+    122812.12,
+    485375.45
+   ]
+  },
+  {
+   "pandId": "0363100012145444",
+   "street": "Vrolikstraat",
+   "numbers": [
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1981,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.1,
+   "eavesM": 11.6,
+   "ridgeM": 14.5,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.405,
+    -0.914
+   ],
+   "frontMidRD": [
+    122823.02,
+    485380.66
+   ]
+  },
+  {
+   "pandId": "0363100012099966",
+   "street": "Vrolikstraat",
+   "numbers": [
+    223,
+    225,
+    227,
+    229,
+    231,
+    233,
+    235,
+    237
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1982,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 16.7,
+   "eavesM": 6.7,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    122866.56,
+    485400.32
+   ]
+  },
+  {
+   "pandId": "0363100012240280",
+   "street": "Vrolikstraat",
+   "numbers": [
+    243
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.2,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.415,
+    -0.91
+   ],
+   "frontMidRD": [
+    122876.88,
+    485405.01
+   ]
+  },
+  {
+   "pandId": "0363100012240317",
+   "street": "Vrolikstraat",
+   "numbers": [
+    245,
+    247,
+    249,
+    251
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2014,
+   "storeys3dbag": 5,
+   "units": 12,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 21.2,
+   "eavesM": 15.3,
+   "ridgeM": 16.1,
+   "roofMaxM": 16.1,
+   "normal": [
+    0.417,
+    -0.909
+   ],
+   "frontMidRD": [
+    122888.92,
+    485410.61
+   ]
+  },
+  {
+   "pandId": "0363100012167055",
+   "street": "Vrolikstraat",
+   "numbers": [
+    253
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.3,
+   "normal": [
+    0.4,
+    -0.917
+   ],
+   "frontMidRD": [
+    122901.01,
+    485416.09
+   ]
+  },
+  {
+   "pandId": "0363100012165404",
+   "street": "Vrolikstraat",
+   "numbers": [
+    255
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.4,
+    -0.917
+   ],
+   "frontMidRD": [
+    122905.88,
+    485418.21
+   ]
+  },
+  {
+   "pandId": "0363100012087544",
+   "street": "Vrolikstraat",
+   "numbers": [
+    257
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.4,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.409,
+    -0.913
+   ],
+   "frontMidRD": [
+    122910.77,
+    485420.47
+   ]
+  },
+  {
+   "pandId": "0363100012075837",
+   "street": "Vrolikstraat",
+   "numbers": [
+    259
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1988,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 14.4,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.409,
+    -0.913
+   ],
+   "frontMidRD": [
+    122915.73,
+    485422.69
+   ]
+  },
+  {
+   "pandId": "0363100012152321",
+   "street": "Vrolikstraat",
+   "numbers": [
+    261
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 14.9,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.416,
+    -0.909
+   ],
+   "frontMidRD": [
+    122920.74,
+    485424.86
+   ]
+  },
+  {
+   "pandId": "0363100012158085",
+   "street": "Vrolikstraat",
+   "numbers": [
+    263
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15,
+   "ridgeM": 15.3,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.416,
+    -0.909
+   ],
+   "frontMidRD": [
+    122925.68,
+    485427.12
+   ]
+  },
+  {
+   "pandId": "0363100012163448",
+   "street": "Vrolikstraat",
+   "numbers": [
+    269
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.3,
+   "normal": [
+    0.416,
+    -0.909
+   ],
+   "frontMidRD": [
+    122930.59,
+    485429.37
+   ]
+  },
+  {
+   "pandId": "0363100012163747",
+   "street": "Vrolikstraat",
+   "numbers": [
+    271
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 15.1,
+   "ridgeM": 20.9,
+   "roofMaxM": 20.9,
+   "normal": [
+    0.416,
+    -0.909
+   ],
+   "frontMidRD": [
+    122935.5,
+    485431.62
+   ]
+  },
+  {
+   "pandId": "0363100012156348",
+   "street": "Vrolikstraat",
+   "numbers": [
+    273
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.5,
+   "eavesM": 15.2,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.416,
+    -0.909
+   ],
+   "frontMidRD": [
+    122940.44,
+    485433.88
+   ]
+  },
+  {
+   "pandId": "0363100012063291",
+   "street": "Vrolikstraat",
+   "numbers": [
+    275
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.424,
+    -0.905
+   ],
+   "frontMidRD": [
+    122945.25,
+    485436.21
+   ]
+  },
+  {
+   "pandId": "0363100012093421",
+   "street": "Vrolikstraat",
+   "numbers": [
+    277
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.424,
+    -0.906
+   ],
+   "frontMidRD": [
+    122949.98,
+    485438.42
+   ]
+  },
+  {
+   "pandId": "0363100012165725",
+   "street": "Vrolikstraat",
+   "numbers": [
+    279
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.1,
+   "eavesM": 15.1,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.6,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    122954.69,
+    485440.52
+   ]
+  },
+  {
+   "pandId": "0363100012156518",
+   "street": "Vrolikstraat",
+   "numbers": [
+    281,
+    283
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.3,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    122959.24,
+    485442.72
+   ]
+  },
+  {
+   "pandId": "0363100012164897",
+   "street": "Vrolikstraat",
+   "numbers": [
+    283
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.3,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.419,
+    -0.908
+   ],
+   "frontMidRD": [
+    122963.79,
+    485444.82
+   ]
+  },
+  {
+   "pandId": "0363100012163281",
+   "street": "Vrolikstraat",
+   "numbers": [
+    285
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.7,
+   "ridgeM": 16.1,
+   "roofMaxM": 16,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    122968.34,
+    485446.92
+   ]
+  },
+  {
+   "pandId": "0363100012164656",
+   "street": "Vrolikstraat",
+   "numbers": [
+    287
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5,
+   "eavesM": 15.6,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.42,
+    -0.908
+   ],
+   "frontMidRD": [
+    122972.89,
+    485449.03
+   ]
+  },
+  {
+   "pandId": "0363100012152930",
+   "street": "Vrolikstraat",
+   "numbers": [
+    289
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.4,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122977.61,
+    485451.08
+   ]
+  },
+  {
+   "pandId": "0363100012156573",
+   "street": "Vrolikstraat",
+   "numbers": [
+    291
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.7,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.5,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122982.45,
+    485453.27
+   ]
+  },
+  {
+   "pandId": "0363100012159454",
+   "street": "Vrolikstraat",
+   "numbers": [
+    291,
+    293
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.4,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122987.3,
+    485455.34
+   ]
+  },
+  {
+   "pandId": "0363100012156881",
+   "street": "Vrolikstraat",
+   "numbers": [
+    297
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.6,
+   "ridgeM": 18.2,
+   "roofMaxM": 17.9,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122996.88,
+    485459.68
+   ]
+  },
+  {
+   "pandId": "0363100012157812",
+   "street": "Vrolikstraat",
+   "numbers": [
+    297
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.4,
+   "ridgeM": 18.4,
+   "roofMaxM": 18.4,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    122992.09,
+    485457.51
+   ]
+  },
+  {
+   "pandId": "0363100012121988",
+   "street": "Vrolikstraat",
+   "numbers": [
+    299
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    123001.67,
+    485461.86
+   ]
+  },
+  {
+   "pandId": "0363100012145384",
+   "street": "Vrolikstraat",
+   "numbers": [
+    301
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1902,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.7,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.413,
+    -0.911
+   ],
+   "frontMidRD": [
+    123006.46,
+    485464.03
+   ]
+  },
+  {
+   "pandId": "0363100012163951",
+   "street": "Vrolikstraat",
+   "numbers": [
+    303
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.8,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123011.23,
+    485466.26
+   ]
+  },
+  {
+   "pandId": "0363100012150582",
+   "street": "Vrolikstraat",
+   "numbers": [
+    305
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.6,
+   "ridgeM": 16.1,
+   "roofMaxM": 17,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123016.04,
+    485468.45
+   ]
+  },
+  {
+   "pandId": "0363100012162819",
+   "street": "Vrolikstraat",
+   "numbers": [
+    309
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.7,
+   "ridgeM": 16.2,
+   "roofMaxM": 16,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123025.65,
+    485472.82
+   ]
+  },
+  {
+   "pandId": "0363100012163155",
+   "street": "Vrolikstraat",
+   "numbers": [
+    309
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.8,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.4,
+   "normal": [
+    0.414,
+    -0.91
+   ],
+   "frontMidRD": [
+    123020.84,
+    485470.63
+   ]
+  },
+  {
+   "pandId": "0363100012160047",
+   "street": "Vrolikstraat",
+   "numbers": [
+    311
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.6,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.2,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    123030.41,
+    485475.08
+   ]
+  },
+  {
+   "pandId": "0363100012164181",
+   "street": "Vrolikstraat",
+   "numbers": [
+    311
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.3,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.8,
+   "normal": [
+    0.422,
+    -0.907
+   ],
+   "frontMidRD": [
+    123035.18,
+    485477.3
+   ]
+  },
+  {
+   "pandId": "0363100012163638",
+   "street": "Vrolikstraat",
+   "numbers": [
+    315
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.6,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    123040.01,
+    485479.41
+   ]
+  },
+  {
+   "pandId": "0363100012161239",
+   "street": "Vrolikstraat",
+   "numbers": [
+    317
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 15.6,
+   "ridgeM": 18.1,
+   "roofMaxM": 18.1,
+   "normal": [
+    0.421,
+    -0.907
+   ],
+   "frontMidRD": [
+    123044.78,
+    485481.63
+   ]
+  },
+  {
+   "pandId": "0363100012158352",
+   "street": "Vrolikstraat",
+   "numbers": [
+    319
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 14.5,
+   "ridgeM": 14.9,
+   "roofMaxM": 14.9,
+   "normal": [
+    0.41,
+    -0.912
+   ],
+   "frontMidRD": [
+    123049.59,
+    485483.77
+   ]
+  },
+  {
+   "pandId": "0363100012158509",
+   "street": "Vrolikstraat",
+   "numbers": [
+    321
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.3,
+   "eavesM": 14.1,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.41,
+    -0.912
+   ],
+   "frontMidRD": [
+    123055.31,
+    485486.34
+   ]
+  },
+  {
+   "pandId": "0363100012153634",
+   "street": "Vrolikstraat",
+   "numbers": [
+    323
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1901,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 14.3,
+   "ridgeM": 14.7,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.41,
+    -0.912
+   ],
+   "frontMidRD": [
+    123062.29,
+    485489.48
+   ]
+  },
+  {
+   "pandId": "0363100012068680",
+   "street": "Wibautstraat",
+   "numbers": [
+    87,
+    89,
+    91,
+    93,
+    95,
+    99,
+    101
+   ],
+   "otherStreets": {
+    "Eerste Oosterparkstraat": [
+     66
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1987,
+   "storeys3dbag": 5,
+   "units": 40,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 15.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.938,
+    -0.347
+   ],
+   "frontMidRD": [
+    122587,
+    485476.54
+   ]
+  },
+  {
+   "pandId": "0363100012163655",
+   "street": "Wibautstraat",
+   "numbers": [
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.3,
+   "eavesM": 13.6,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.723,
+    -0.691
+   ],
+   "frontMidRD": [
+    122612.24,
+    485457.55
+   ]
+  },
+  {
+   "pandId": "0363100012156366",
+   "street": "Wibautstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 13.7,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.743,
+    -0.67
+   ],
+   "frontMidRD": [
+    122615.25,
+    485454.29
+   ]
+  },
+  {
+   "pandId": "0363100012157041",
+   "street": "Wibautstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 13.9,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.744,
+    -0.669
+   ],
+   "frontMidRD": [
+    122618.3,
+    485450.93
+   ]
+  },
+  {
+   "pandId": "0363100012157602",
+   "street": "Wibautstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 15.1,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.739,
+    -0.674
+   ],
+   "frontMidRD": [
+    122621.4,
+    485447.6
+   ]
+  },
+  {
+   "pandId": "0363100012166547",
+   "street": "Wibautstraat",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.4,
+   "ridgeM": 17.5,
+   "roofMaxM": 18.2,
+   "normal": [
+    -0.743,
+    -0.669
+   ],
+   "frontMidRD": [
+    122624.51,
+    485444.24
+   ]
+  },
+  {
+   "pandId": "0363100012063988",
+   "street": "Wibautstraat",
+   "numbers": [
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.4,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.736,
+    -0.677
+   ],
+   "frontMidRD": [
+    122627.64,
+    485440.9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "seed": "0363100012082032",
+ "members": [
+  "0363100012148038",
+  "0363100012082032"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012088031 45.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012082032 (face continues: 126831)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012158751",
+   "reason": "frontage 52.7 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012064721",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012140430"
+  },
+  {
+   "pandId": "0363100012065877",
+   "reason": "frontage 34.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012069080",
+   "reason": "frontage 72.2 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012072090",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012077174",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012151809"
+  },
+  {
+   "pandId": "0363100012083798",
+   "reason": "frontage 87.8 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012086839",
+   "reason": "frontage 101.1 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012095794",
+   "reason": "frontage 51.6 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012100120",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012219732"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "frontage 71.7 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012110372",
+   "reason": "frontage 46.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012110904",
+   "reason": "frontage 45.6 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012111315",
+   "reason": "frontage 52.2 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012112459",
+   "reason": "frontage 103.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012112661",
+   "reason": "frontage 43.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012114378",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012148038"
+  },
+  {
+   "pandId": "0363100012115902",
+   "reason": "frontage 65.8 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012115968",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012119484",
+   "reason": "frontage 94.5 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012127305",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012088031"
+  },
+  {
+   "pandId": "0363100012134904",
+   "reason": "frontage 32.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012139349",
+   "reason": "frontage 39.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012143908",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012144220",
+   "reason": "frontage 58.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012144661",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012150195"
+  },
+  {
+   "pandId": "0363100012147675",
+   "reason": "frontage 37.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012150997",
+   "reason": "frontage 114.2 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012155316",
+   "reason": "frontage 97.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012158448",
+   "reason": "frontage 70.6 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012159210",
+   "reason": "frontage 81.1 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012159834",
+   "reason": "frontage 75.8 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012162037",
+   "reason": "frontage 92.1 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012162394",
+   "reason": "frontage 65.5 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012163579",
+   "reason": "frontage 86.8 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012184235",
+   "reason": "frontage 34.4 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012185224",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216195",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216196",
+   "reason": "no frontage on Ferdinand Bolstraat: No footprint edge faces Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216197",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012088254"
+  },
+  {
+   "pandId": "0363100012216198",
+   "reason": "sightline to Ferdinand Bolstraat crosses 0363100012069447"
+  },
+  {
+   "pandId": "0363100012216199",
+   "reason": "frontage 30.4 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216200",
+   "reason": "frontage 32.5 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216201",
+   "reason": "frontage 43.6 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216202",
+   "reason": "frontage 45.7 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216207",
+   "reason": "frontage 56.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216208",
+   "reason": "frontage 59.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216210",
+   "reason": "frontage 70.2 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216211",
+   "reason": "frontage 72.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216212",
+   "reason": "frontage 85.9 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216213",
+   "reason": "frontage 80.1 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216214",
+   "reason": "frontage 78.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216215",
+   "reason": "frontage 96.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216216",
+   "reason": "frontage 88.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216217",
+   "reason": "frontage 98.1 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216226",
+   "reason": "frontage 101.3 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012216227",
+   "reason": "frontage 99.2 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012227823",
+   "reason": "frontage 31.6 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012227824",
+   "reason": "frontage 31.5 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012236291",
+   "reason": "frontage 108.7 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012237060",
+   "reason": "frontage 103.0 m from Ferdinand Bolstraat"
+  },
+  {
+   "pandId": "0363100012084805",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086295",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097464",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101190",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126009",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150195",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012219732",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012148038",
+   "alongM": -32.24,
+   "widthM": 22.03,
+   "eavesM": 12.32,
+   "roofMaxM": 18.02,
+   "storeys3dbag": 0,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012082032",
+   "alongM": 0,
+   "widthM": 42.43,
+   "eavesM": 12.07,
+   "roofMaxM": 16.99,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156121",
+   "addresses": [
+    "Vrolikstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 149-H",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000858808"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162313",
+   "addresses": [
+    "Vrolikstraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 151-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000858816"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156051",
+   "addresses": [
+    "Vrolikstraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 153-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000858825"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161566",
+   "addresses": [
+    "Vrolikstraat 155"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152641",
+   "addresses": [
+    "Vrolikstraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 157-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000858842"
+    },
+    {
+     "address": "Vrolikstraat 157-H",
+     "use": "bijeenkomstfunctie,industriefunctie",
+     "areaM2": 184,
+     "bagId": "0363010012069637"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159667",
+   "addresses": [
+    "Vrolikstraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 159-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000858851"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160818",
+   "addresses": [
+    "Vrolikstraat 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 161-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000858860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157947",
+   "addresses": [
+    "Vrolikstraat 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 163-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000858869"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152827",
+   "addresses": [
+    "Vrolikstraat 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 165-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000858878"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

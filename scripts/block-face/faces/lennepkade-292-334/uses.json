@@ -1,0 +1,939 @@
+{
+ "street": "Jacob van Lennepkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236442",
+   "addresses": [
+    "Jacob van Lennepkade 334A",
+    "Jacob van Lennepkade 334B",
+    "Jacob van Lennepkade 334C",
+    "Jacob van Lennepkade 334E",
+    "Jacob van Lennepkade 334F",
+    "Jacob van Lennepkade 334G",
+    "Jacob van Lennepkade 334H",
+    "Jacob van Lennepkade 334K",
+    "Jacob van Lennepkade 334L",
+    "Jacob van Lennepkade 334M",
+    "Jacob van Lennepkade 334N",
+    "Jacob van Lennepkade 334P",
+    "Jacob van Lennepkade 334R"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 334A",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000681141"
+    },
+    {
+     "address": "Jacob van Lennepkade 334B",
+     "use": "kantoorfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000681142"
+    },
+    {
+     "address": "Jacob van Lennepkade 334C",
+     "use": "kantoorfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000681143"
+    },
+    {
+     "address": "Jacob van Lennepkade 334E",
+     "use": "kantoorfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000681145"
+    },
+    {
+     "address": "Jacob van Lennepkade 334F",
+     "use": "industriefunctie",
+     "areaM2": 130,
+     "bagId": "0363010000681146"
+    },
+    {
+     "address": "Jacob van Lennepkade 334G",
+     "use": "industriefunctie",
+     "areaM2": 140,
+     "bagId": "0363010000681147"
+    },
+    {
+     "address": "Jacob van Lennepkade 334H",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000681148"
+    },
+    {
+     "address": "Jacob van Lennepkade 334K",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000681149"
+    },
+    {
+     "address": "Jacob van Lennepkade 334L",
+     "use": "kantoorfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000681150"
+    },
+    {
+     "address": "Jacob van Lennepkade 334M",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000681151"
+    },
+    {
+     "address": "Jacob van Lennepkade 334N",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000681152"
+    },
+    {
+     "address": "Jacob van Lennepkade 334P",
+     "use": "kantoorfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000681153"
+    },
+    {
+     "address": "Jacob van Lennepkade 334R",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000681154"
+    },
+    {
+     "address": "Jacob van Lennepstraat 305A",
+     "use": "industriefunctie",
+     "areaM2": 202,
+     "bagId": "0363010000682185"
+    },
+    {
+     "address": "Jacob van Lennepstraat 305B",
+     "use": "industriefunctie",
+     "areaM2": 309,
+     "bagId": "0363010000682186"
+    },
+    {
+     "address": "Jacob van Lennepstraat 305C",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000682187"
+    },
+    {
+     "address": "Lootsstraat 35",
+     "use": "industriefunctie",
+     "areaM2": 162,
+     "bagId": "0363010000728253"
+    },
+    {
+     "address": "Lootsstraat 37",
+     "use": "industriefunctie",
+     "areaM2": 351,
+     "bagId": "0363010000728258"
+    },
+    {
+     "address": "Lootsstraat 39",
+     "use": "industriefunctie",
+     "areaM2": 157,
+     "bagId": "0363010000728263"
+    },
+    {
+     "address": "Lootsstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001035514"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1741573975,
+     "lngLat": [
+      4.8618235,
+      52.3628715
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "bottle": "no",
+      "fountain": "bubbler",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 2809821702,
+     "lngLat": [
+      4.8619283,
+      52.3631075
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "334K",
+      "addr:postcode": "1053NJ",
+      "addr:street": "Jacob van Lennepkade",
+      "name": "Therp",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2809821707,
+     "lngLat": [
+      4.8620018,
+      52.3631079
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "334R",
+      "addr:postcode": "1053NJ",
+      "addr:street": "Jacob van Lennepkade",
+      "name": "CipherMail",
+      "office": "it",
+      "official_name": "CipherMail B.V.",
+      "phone": "+31 20 290 0088",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ciphermail.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2809822131,
+     "lngLat": [
+      4.8616921,
+      52.3632233
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1053NV",
+      "addr:street": "Lootsstraat",
+      "amenity": "doctors",
+      "check_date": "2025-01-26",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Huisartsenpraktijk Fijnhout",
+      "phone": "+31 20 618 7687",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://praktijkfijnhout.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156132",
+   "addresses": [
+    "Jacob van Lennepkade 334D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 334D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000681144"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809821197,
+     "lngLat": [
+      4.8622382,
+      52.3629741
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "334D",
+      "addr:postcode": "1053NJ",
+      "addr:street": "Jacob van Lennepkade",
+      "amenity": "pub",
+      "check_date": "2025-01-25",
+      "email": "info@bonburger.nl",
+      "indoor_seating": "yes",
+      "name": "Bon Burger",
+      "opening_hours": "Mo-Th 17:00-23:00; Fr 17:00-00:30; Sa 13:00-00:30; Su 13:00-23:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.bonburger.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160275",
+   "addresses": [
+    "Jacob van Lennepkade 330",
+    "Jacob van Lennepkade 332"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 330-H",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000681132"
+    },
+    {
+     "address": "Jacob van Lennepkade 332-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010001971105"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156575",
+   "addresses": [
+    "Jacob van Lennepkade 328"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 328-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000681127"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157489",
+   "addresses": [
+    "Jacob van Lennepkade 326"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 326-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000681122"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152293",
+   "addresses": [
+    "Jacob van Lennepkade 324"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 324-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000681117"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158181",
+   "addresses": [
+    "Jacob van Lennepkade 320",
+    "Jacob van Lennepkade 322"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 320-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010011290886"
+    },
+    {
+     "address": "Jacob van Lennepkade 322-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000681112"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9161172183,
+     "lngLat": [
+      4.8626662,
+      52.3630477
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "330A",
+      "addr:postcode": "1053NJ",
+      "addr:street": "Jacob van Lennepkade",
+      "description": "Hair Salon for kids",
+      "email": "yona@kidsandcuts.nl",
+      "female": "yes",
+      "internet_access": "wlan",
+      "internet_access:ssid": "droid",
+      "male": "yes",
+      "name": "Yona's Kids&Cuts",
+      "opening_hours": "Tu,Th,Fr 08:30-14:00; Sa 08:30-17:30",
+      "phone": "+31 6 33323623",
+      "shop": "hairdresser",
+      "stroller": "yes",
+      "website": "https://kidsandcuts.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153171",
+   "addresses": [
+    "Jacob van Lennepkade 318"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 318-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000681102"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140142",
+   "addresses": [
+    "Jacob van Lennepkade 314B",
+    "Jacob van Lennepkade 314D",
+    "Jacob van Lennepkade 314F",
+    "Jacob van Lennepkade 314A",
+    "Jacob van Lennepkade 314C",
+    "Jacob van Lennepkade 314E",
+    "Jacob van Lennepkade 316A",
+    "Jacob van Lennepkade 316C",
+    "Jacob van Lennepkade 316E",
+    "Jacob van Lennepkade 316F",
+    "Jacob van Lennepkade 316B",
+    "Jacob van Lennepkade 316D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 314B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941908"
+    },
+    {
+     "address": "Jacob van Lennepkade 314D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941909"
+    },
+    {
+     "address": "Jacob van Lennepkade 314F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941910"
+    },
+    {
+     "address": "Jacob van Lennepkade 314A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000941912"
+    },
+    {
+     "address": "Jacob van Lennepkade 314C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000941913"
+    },
+    {
+     "address": "Jacob van Lennepkade 314E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000941914"
+    },
+    {
+     "address": "Jacob van Lennepkade 316A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000941920"
+    },
+    {
+     "address": "Jacob van Lennepkade 316C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000941921"
+    },
+    {
+     "address": "Jacob van Lennepkade 316E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000941922"
+    },
+    {
+     "address": "Jacob van Lennepkade 316F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000941923"
+    },
+    {
+     "address": "Jacob van Lennepkade 316B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990158"
+    },
+    {
+     "address": "Jacob van Lennepkade 316D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990160"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097146",
+   "addresses": [
+    "Jacob van Lennepkade 312"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 312",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000941928"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102951",
+   "addresses": [
+    "Jacob van Lennepkade 310"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 310",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000941927"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107317",
+   "addresses": [
+    "Jacob van Lennepkade 306A",
+    "Jacob van Lennepkade 306B",
+    "Jacob van Lennepkade 306C",
+    "Jacob van Lennepkade 306E",
+    "Jacob van Lennepkade 306D",
+    "Jacob van Lennepkade 306F",
+    "Jacob van Lennepkade 308E",
+    "Jacob van Lennepkade 308F",
+    "Jacob van Lennepkade 308A",
+    "Jacob van Lennepkade 308B",
+    "Jacob van Lennepkade 308C",
+    "Jacob van Lennepkade 308D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 306A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000941902"
+    },
+    {
+     "address": "Jacob van Lennepkade 306B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941903"
+    },
+    {
+     "address": "Jacob van Lennepkade 306C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000941904"
+    },
+    {
+     "address": "Jacob van Lennepkade 306E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000941905"
+    },
+    {
+     "address": "Jacob van Lennepkade 306D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941906"
+    },
+    {
+     "address": "Jacob van Lennepkade 306F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000941907"
+    },
+    {
+     "address": "Jacob van Lennepkade 308E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000941915"
+    },
+    {
+     "address": "Jacob van Lennepkade 308F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000941917"
+    },
+    {
+     "address": "Jacob van Lennepkade 308A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000941918"
+    },
+    {
+     "address": "Jacob van Lennepkade 308B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990155"
+    },
+    {
+     "address": "Jacob van Lennepkade 308C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000941919"
+    },
+    {
+     "address": "Jacob van Lennepkade 308D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000990157"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137112",
+   "addresses": [
+    "Jacob van Lennepkade 304"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 304",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000941926"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106426",
+   "addresses": [
+    "Jacob van Lennepkade 300A",
+    "Jacob van Lennepkade 300E",
+    "Jacob van Lennepkade 300C",
+    "Jacob van Lennepkade 300B",
+    "Jacob van Lennepkade 300D",
+    "Jacob van Lennepkade 300F",
+    "Jacob van Lennepkade 302C",
+    "Jacob van Lennepkade 302E",
+    "Jacob van Lennepkade 302D",
+    "Jacob van Lennepkade 302F",
+    "Jacob van Lennepkade 302G",
+    "Jacob van Lennepkade 302A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 300A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000617555"
+    },
+    {
+     "address": "Jacob van Lennepkade 300E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000743832"
+    },
+    {
+     "address": "Jacob van Lennepkade 300C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000941804"
+    },
+    {
+     "address": "Jacob van Lennepkade 300B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000941847"
+    },
+    {
+     "address": "Jacob van Lennepkade 300D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000941848"
+    },
+    {
+     "address": "Jacob van Lennepkade 300F",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000941849"
+    },
+    {
+     "address": "Jacob van Lennepkade 302C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000941899"
+    },
+    {
+     "address": "Jacob van Lennepkade 302E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000941900"
+    },
+    {
+     "address": "Jacob van Lennepkade 302D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000990152"
+    },
+    {
+     "address": "Jacob van Lennepkade 302F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000990153"
+    },
+    {
+     "address": "Jacob van Lennepkade 302G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010003696807"
+    },
+    {
+     "address": "Jacob van Lennepkade 302A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010011951707"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148885",
+   "addresses": [
+    "Jacob van Lennepkade 298"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 298",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000941925"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074703",
+   "addresses": [
+    "Jacob van Lennepkade 296"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 296",
+     "use": "kantoorfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000941924"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104660",
+   "addresses": [
+    "Jacob van Lennepkade 292A",
+    "Jacob van Lennepkade 292C",
+    "Jacob van Lennepkade 292B",
+    "Jacob van Lennepkade 292D",
+    "Jacob van Lennepkade 292E",
+    "Jacob van Lennepkade 294A",
+    "Jacob van Lennepkade 294C",
+    "Jacob van Lennepkade 294E",
+    "Jacob van Lennepkade 294G",
+    "Jacob van Lennepkade 294B",
+    "Jacob van Lennepkade 294D",
+    "Jacob van Lennepkade 294F",
+    "Jacob van Lennepkade 294H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 292A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000864486"
+    },
+    {
+     "address": "Jacob van Lennepkade 292C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000864487"
+    },
+    {
+     "address": "Jacob van Lennepkade 292B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000879190"
+    },
+    {
+     "address": "Jacob van Lennepkade 292D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000879191"
+    },
+    {
+     "address": "Jacob van Lennepkade 292E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000877721"
+    },
+    {
+     "address": "Jacob van Lennepkade 294C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000935870"
+    },
+    {
+     "address": "Jacob van Lennepkade 294E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000935871"
+    },
+    {
+     "address": "Jacob van Lennepkade 294G",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000939382"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 108",
+     "use": "winkelfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000941932"
+    },
+    {
+     "address": "Jacob van Lennepkade 294B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990147"
+    },
+    {
+     "address": "Jacob van Lennepkade 294D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000990148"
+    },
+    {
+     "address": "Jacob van Lennepkade 294F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000990149"
+    },
+    {
+     "address": "Jacob van Lennepkade 294H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000990150"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2019513441,
+     "lngLat": [
+      4.8634621,
+      52.3631557
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 4712589798,
+     "lngLat": [
+      4.8634304,
+      52.3633405
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108",
+      "addr:postcode": "1053GT",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-12-13",
+      "check_date:opening_hours": "2025-12-13",
+      "name": "Makelaar Bert",
+      "office": "estate_agent",
+      "old_name": "Dotshop",
+      "opening_hours:signed": "no",
+      "phone": "+31 20 261 3470",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://makelaarbert.nu",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

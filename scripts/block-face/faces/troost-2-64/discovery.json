@@ -1,0 +1,1778 @@
+{
+ "street": "Cornelis Trooststraat",
+ "seed": "0363100012146557",
+ "members": [
+  "0363100012077297",
+  "0363100012144030",
+  "0363100012133283",
+  "0363100012239636",
+  "0363100012089038",
+  "0363100012067572",
+  "0363100012109002",
+  "0363100012108298",
+  "0363100012146557"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012077297 (face continues: 086651 130395 072103 146050 084912)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063324",
+   "reason": "frontage 117.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012063378",
+   "reason": "frontage 146.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012064284",
+   "reason": "frontage 187.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012064787",
+   "reason": "frontage 122.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012065305",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012065675",
+   "reason": "frontage 52.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012068322",
+   "reason": "frontage 109.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012068756",
+   "reason": "frontage 86.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012068764",
+   "reason": "frontage 168.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012071316",
+   "reason": "frontage 49.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012071441",
+   "reason": "frontage 171.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072042",
+   "reason": "frontage 188.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072203",
+   "reason": "frontage 99.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072216",
+   "reason": "frontage 50.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072662",
+   "reason": "frontage 110.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072796",
+   "reason": "frontage 105.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012073888",
+   "reason": "frontage 154.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012074787",
+   "reason": "frontage 161.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012074851",
+   "reason": "frontage 131.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012075577",
+   "reason": "frontage 51.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012075635",
+   "reason": "frontage 113.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012076932",
+   "reason": "frontage 109.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012077088",
+   "reason": "frontage 133.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012077713",
+   "reason": "frontage 191.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012077847",
+   "reason": "frontage 33.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012078791",
+   "reason": "frontage 104.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012079377",
+   "reason": "frontage 153.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012079681",
+   "reason": "frontage 130.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012080434",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012080667",
+   "reason": "frontage 124.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012080823",
+   "reason": "frontage 129.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012081100",
+   "reason": "frontage 184.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012081334",
+   "reason": "frontage 138.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012081378",
+   "reason": "frontage 179.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012082508",
+   "reason": "frontage 132.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012082864",
+   "reason": "frontage 94.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012084325",
+   "reason": "frontage 94.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012086211",
+   "reason": "frontage 84.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012070169",
+   "reason": "frontage 216.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012070477",
+   "reason": "frontage 136.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012071575",
+   "reason": "frontage 113.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012072820",
+   "reason": "frontage 139.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012078923",
+   "reason": "frontage 149.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012081087",
+   "reason": "frontage 44.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012086247",
+   "reason": "frontage 201.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087342",
+   "reason": "frontage 168.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087546",
+   "reason": "frontage 202.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087887",
+   "reason": "frontage 38.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012088350",
+   "reason": "frontage 131.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012088901",
+   "reason": "frontage 133.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012089487",
+   "reason": "frontage 165.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012090704",
+   "reason": "frontage 138.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012091073",
+   "reason": "frontage 143.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012091741",
+   "reason": "frontage 114.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012092012",
+   "reason": "frontage 50.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012092941",
+   "reason": "frontage 36.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012093540",
+   "reason": "frontage 38.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012094005",
+   "reason": "frontage 159.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012094118",
+   "reason": "frontage 100.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012094733",
+   "reason": "frontage 181.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012095027",
+   "reason": "frontage 134.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012096387",
+   "reason": "frontage 55.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012096485",
+   "reason": "frontage 128.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012097475",
+   "reason": "frontage 195.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012098496",
+   "reason": "frontage 98.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012100197",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012146557"
+  },
+  {
+   "pandId": "0363100012102011",
+   "reason": "frontage 55.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012103019",
+   "reason": "frontage 94.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012103567",
+   "reason": "frontage 41.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012103766",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104109",
+   "reason": "frontage 45.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104375",
+   "reason": "frontage 30.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104688",
+   "reason": "frontage 38.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104711",
+   "reason": "frontage 145.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104817",
+   "reason": "frontage 153.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087088",
+   "reason": "frontage 42.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087605",
+   "reason": "frontage 190.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012087701",
+   "reason": "frontage 39.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012088908",
+   "reason": "frontage 44.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012090302",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012095170",
+   "reason": "frontage 185.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012095744",
+   "reason": "frontage 41.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012096016",
+   "reason": "frontage 199.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012096331",
+   "reason": "frontage 136.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012099113",
+   "reason": "frontage 106.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012104087",
+   "reason": "frontage 143.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012105207",
+   "reason": "frontage 203.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012105602",
+   "reason": "frontage 39.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012105755",
+   "reason": "frontage 140.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012106078",
+   "reason": "frontage 36.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012107260",
+   "reason": "frontage 38.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012107271",
+   "reason": "frontage 88.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012107328",
+   "reason": "frontage 54.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012107972",
+   "reason": "frontage 159.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012109261",
+   "reason": "frontage 188.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012109511",
+   "reason": "frontage 112.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012111027",
+   "reason": "frontage 140.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012111222",
+   "reason": "frontage 144.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012111308",
+   "reason": "frontage 195.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012112032",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012112177",
+   "reason": "frontage 91.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012113133",
+   "reason": "frontage 103.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012114217",
+   "reason": "frontage 121.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012114591",
+   "reason": "frontage 104.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012115170",
+   "reason": "frontage 185.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012116432",
+   "reason": "frontage 136.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012116989",
+   "reason": "frontage 107.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012117648",
+   "reason": "frontage 145.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012118012",
+   "reason": "frontage 148.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012118255",
+   "reason": "frontage 152.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012118537",
+   "reason": "frontage 72.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012119207",
+   "reason": "frontage 114.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012120351",
+   "reason": "frontage 38.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012123053",
+   "reason": "frontage 36.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012123189",
+   "reason": "frontage 176.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012123209",
+   "reason": "frontage 172.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012125256",
+   "reason": "frontage 118.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012126006",
+   "reason": "frontage 53.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012126400",
+   "reason": "frontage 97.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012126682",
+   "reason": "frontage 50.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012108217",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012109395",
+   "reason": "frontage 42.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012110128",
+   "reason": "frontage 135.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012111391",
+   "reason": "frontage 161.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012111965",
+   "reason": "frontage 172.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012112080",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012114267",
+   "reason": "frontage 39.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012118871",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012118940",
+   "reason": "frontage 42.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012119956",
+   "reason": "frontage 179.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012120252",
+   "reason": "frontage 157.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012121850",
+   "reason": "frontage 103.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012125787",
+   "reason": "frontage 181.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012128898",
+   "reason": "frontage 111.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012128974",
+   "reason": "frontage 54.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012129987",
+   "reason": "frontage 132.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012130099",
+   "reason": "frontage 145.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012130198",
+   "reason": "frontage 150.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012130497",
+   "reason": "frontage 55.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012130690",
+   "reason": "frontage 166.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012130832",
+   "reason": "frontage 128.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012132064",
+   "reason": "frontage 191.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012133844",
+   "reason": "frontage 110.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012134354",
+   "reason": "frontage 117.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012134395",
+   "reason": "frontage 130.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012134507",
+   "reason": "frontage 243.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012134954",
+   "reason": "frontage 138.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012135001",
+   "reason": "frontage 192.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012136871",
+   "reason": "frontage 180.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012136996",
+   "reason": "frontage 157.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012137213",
+   "reason": "frontage 90.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012137845",
+   "reason": "frontage 102.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012138410",
+   "reason": "frontage 111.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012139061",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012140424",
+   "reason": "frontage 169.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012141943",
+   "reason": "frontage 96.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012143077",
+   "reason": "frontage 121.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012145158",
+   "reason": "frontage 141.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012145560",
+   "reason": "frontage 198.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012145805",
+   "reason": "frontage 155.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012128193",
+   "reason": "frontage 42.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012128297",
+   "reason": "frontage 38.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012129603",
+   "reason": "frontage 148.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012132022",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012134997",
+   "reason": "frontage 177.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012137815",
+   "reason": "frontage 177.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012138651",
+   "reason": "frontage 175.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012138888",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012140275",
+   "reason": "frontage 67.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012140466",
+   "reason": "frontage 208.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012140844",
+   "reason": "frontage 166.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012142316",
+   "reason": "frontage 106.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012146435",
+   "reason": "frontage 142.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012154213",
+   "reason": "frontage 96.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012148413",
+   "reason": "frontage 197.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012148438",
+   "reason": "frontage 152.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012148632",
+   "reason": "frontage 188.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012148850",
+   "reason": "frontage 185.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012151815",
+   "reason": "frontage 51.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012151919",
+   "reason": "frontage 104.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152255",
+   "reason": "frontage 169.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012154468",
+   "reason": "frontage 138.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012154633",
+   "reason": "frontage 123.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012154686",
+   "reason": "frontage 43.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012155028",
+   "reason": "frontage 166.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012157245",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012156210"
+  },
+  {
+   "pandId": "0363100012146709",
+   "reason": "frontage 190.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012150915",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152288",
+   "reason": "frontage 105.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152443",
+   "reason": "frontage 85.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152666",
+   "reason": "frontage 105.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152708",
+   "reason": "frontage 110.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152768",
+   "reason": "frontage 103.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012152940",
+   "reason": "frontage 100.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153103",
+   "reason": "frontage 141.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153176",
+   "reason": "frontage 133.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153534",
+   "reason": "frontage 135.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153643",
+   "reason": "frontage 96.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153707",
+   "reason": "frontage 105.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012153772",
+   "reason": "frontage 89.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012155332",
+   "reason": "frontage 98.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012155364",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012155832",
+   "reason": "frontage 91.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156416",
+   "reason": "frontage 79.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156658",
+   "reason": "frontage 133.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156774",
+   "reason": "frontage 134.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156780",
+   "reason": "frontage 135.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156832",
+   "reason": "frontage 105.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012156972",
+   "reason": "frontage 109.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012157743",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012157850",
+   "reason": "frontage 105.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012157920",
+   "reason": "frontage 107.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012158060",
+   "reason": "frontage 110.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012158809",
+   "reason": "frontage 107.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012158962",
+   "reason": "frontage 134.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159011",
+   "reason": "frontage 110.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159041",
+   "reason": "frontage 69.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159296",
+   "reason": "frontage 106.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159332",
+   "reason": "frontage 70.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159402",
+   "reason": "frontage 132.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159588",
+   "reason": "frontage 120.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160824",
+   "reason": "frontage 91.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012161205",
+   "reason": "frontage 44.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162964",
+   "reason": "frontage 115.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012164152",
+   "reason": "frontage 101.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012184920",
+   "reason": "frontage 47.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012184984",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012108298"
+  },
+  {
+   "pandId": "0363100012187982",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012146050"
+  },
+  {
+   "pandId": "0363100012192159",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012108298"
+  },
+  {
+   "pandId": "0363100012159528",
+   "reason": "frontage 111.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012159883",
+   "reason": "frontage 70.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160395",
+   "reason": "frontage 108.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160643",
+   "reason": "frontage 132.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160666",
+   "reason": "frontage 105.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160667",
+   "reason": "frontage 133.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160872",
+   "reason": "frontage 101.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012160972",
+   "reason": "frontage 108.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012161193",
+   "reason": "frontage 137.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012161380",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012161687",
+   "reason": "frontage 85.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012161758",
+   "reason": "frontage 147.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162007",
+   "reason": "frontage 109.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162131",
+   "reason": "frontage 105.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162166",
+   "reason": "frontage 142.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162354",
+   "reason": "frontage 103.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012162626",
+   "reason": "frontage 125.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012163003",
+   "reason": "frontage 113.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012163030",
+   "reason": "frontage 134.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012163508",
+   "reason": "frontage 116.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012163999",
+   "reason": "frontage 148.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012164584",
+   "reason": "frontage 106.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012164606",
+   "reason": "frontage 94.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012164736",
+   "reason": "frontage 153.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165391",
+   "reason": "frontage 106.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165538",
+   "reason": "frontage 105.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165665",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165720",
+   "reason": "frontage 105.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165976",
+   "reason": "frontage 105.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012165987",
+   "reason": "frontage 142.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166070",
+   "reason": "frontage 131.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166092",
+   "reason": "frontage 104.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166392",
+   "reason": "frontage 106.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166508",
+   "reason": "frontage 105.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166643",
+   "reason": "frontage 164.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166674",
+   "reason": "frontage 106.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166719",
+   "reason": "frontage 105.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012166970",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012167005",
+   "reason": "frontage 70.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012185930",
+   "reason": "frontage 160.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012192160",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012108298"
+  },
+  {
+   "pandId": "0363100012195923",
+   "reason": "frontage 195.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195924",
+   "reason": "frontage 194.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195925",
+   "reason": "frontage 192.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195926",
+   "reason": "frontage 192.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195945",
+   "reason": "frontage 185.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195946",
+   "reason": "frontage 183.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195947",
+   "reason": "frontage 181.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195948",
+   "reason": "frontage 181.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196045",
+   "reason": "frontage 178.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196049",
+   "reason": "frontage 191.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196050",
+   "reason": "frontage 189.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196051",
+   "reason": "frontage 194.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196056",
+   "reason": "frontage 195.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199332",
+   "reason": "frontage 103.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199333",
+   "reason": "frontage 107.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199334",
+   "reason": "frontage 106.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199335",
+   "reason": "frontage 104.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199336",
+   "reason": "frontage 101.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199337",
+   "reason": "frontage 102.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199338",
+   "reason": "frontage 113.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199339",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199341",
+   "reason": "frontage 172.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199342",
+   "reason": "frontage 170.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199343",
+   "reason": "frontage 171.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199344",
+   "reason": "frontage 169.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199345",
+   "reason": "frontage 162.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199346",
+   "reason": "frontage 160.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199347",
+   "reason": "frontage 156.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199348",
+   "reason": "frontage 155.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199349",
+   "reason": "frontage 154.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199350",
+   "reason": "frontage 153.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199351",
+   "reason": "frontage 180.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199418",
+   "reason": "frontage 181.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199420",
+   "reason": "frontage 184.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199421",
+   "reason": "frontage 179.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199423",
+   "reason": "frontage 177.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199424",
+   "reason": "frontage 174.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199425",
+   "reason": "frontage 186.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199426",
+   "reason": "frontage 186.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199427",
+   "reason": "frontage 183.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199428",
+   "reason": "frontage 182.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199431",
+   "reason": "frontage 179.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199433",
+   "reason": "frontage 128.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199434",
+   "reason": "frontage 128.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199435",
+   "reason": "frontage 117.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199436",
+   "reason": "frontage 118.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012193664",
+   "reason": "frontage 94.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012195000",
+   "reason": "frontage 93.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012196251",
+   "reason": "frontage 90.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199439",
+   "reason": "frontage 120.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199441",
+   "reason": "frontage 123.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199442",
+   "reason": "frontage 126.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199443",
+   "reason": "frontage 124.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199444",
+   "reason": "frontage 127.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199445",
+   "reason": "frontage 125.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199446",
+   "reason": "frontage 130.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199447",
+   "reason": "frontage 130.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199448",
+   "reason": "frontage 119.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199449",
+   "reason": "frontage 113.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199515",
+   "reason": "frontage 113.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199518",
+   "reason": "frontage 115.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199519",
+   "reason": "frontage 175.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199520",
+   "reason": "frontage 173.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199521",
+   "reason": "frontage 176.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199522",
+   "reason": "frontage 174.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199524",
+   "reason": "frontage 174.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199525",
+   "reason": "frontage 128.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012199526",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012201029",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012130395"
+  },
+  {
+   "pandId": "0363100012203634",
+   "reason": "frontage 42.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012204642",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012110999"
+  },
+  {
+   "pandId": "0363100012205037",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012130389"
+  },
+  {
+   "pandId": "0363100012205399",
+   "reason": "frontage 61.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012205400",
+   "reason": "frontage 61.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012208870",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012103830"
+  },
+  {
+   "pandId": "0363100012211951",
+   "reason": "frontage 34.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012212052",
+   "reason": "frontage 63.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012212053",
+   "reason": "frontage 63.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012212054",
+   "reason": "frontage 62.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012212739",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012146557"
+  },
+  {
+   "pandId": "0363100012213466",
+   "reason": "frontage 42.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216218",
+   "reason": "frontage 137.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216220",
+   "reason": "frontage 136.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216221",
+   "reason": "frontage 126.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216228",
+   "reason": "frontage 138.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216229",
+   "reason": "frontage 137.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216230",
+   "reason": "frontage 134.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216231",
+   "reason": "frontage 132.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216232",
+   "reason": "frontage 130.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012216233",
+   "reason": "frontage 128.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012217252",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012109002"
+  },
+  {
+   "pandId": "0363100012217253",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012109002"
+  },
+  {
+   "pandId": "0363100012219099",
+   "reason": "frontage 45.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012220583",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012110999"
+  },
+  {
+   "pandId": "0363100012225102",
+   "reason": "frontage 44.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012226199",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012072103"
+  },
+  {
+   "pandId": "0363100012231583",
+   "reason": "frontage 32.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012215166",
+   "reason": "frontage 90.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012220967",
+   "reason": "frontage 93.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236900",
+   "reason": "frontage 73.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012231584",
+   "reason": "frontage 30.4 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012231593",
+   "reason": "frontage 52.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012231722",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012130389"
+  },
+  {
+   "pandId": "0363100012232768",
+   "reason": "frontage 43.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012233636",
+   "reason": "frontage 38.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236890",
+   "reason": "no frontage on Cornelis Trooststraat: No footprint edge faces Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012237005",
+   "reason": "frontage 38.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012251346",
+   "reason": "sightline to Cornelis Trooststraat crosses 0363100012130802"
+  },
+  {
+   "pandId": "0363100012233853",
+   "reason": "frontage 141.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012235961",
+   "reason": "frontage 69.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012235979",
+   "reason": "frontage 72.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236040",
+   "reason": "frontage 121.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236241",
+   "reason": "frontage 93.1 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236320",
+   "reason": "frontage 68.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236484",
+   "reason": "frontage 47.8 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236488",
+   "reason": "frontage 120.5 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236784",
+   "reason": "frontage 137.0 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236938",
+   "reason": "frontage 137.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012236992",
+   "reason": "frontage 39.2 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012237120",
+   "reason": "frontage 136.3 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012237188",
+   "reason": "frontage 159.7 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012240345",
+   "reason": "frontage 69.6 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012570814",
+   "reason": "frontage 144.9 m from Cornelis Trooststraat"
+  },
+  {
+   "pandId": "0363100012062412",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072090",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093966",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103830",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110999",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113818",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131814",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139182",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156210",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237079",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012077297",
+   "alongM": -111.45,
+   "widthM": 13.66,
+   "eavesM": 15.62,
+   "roofMaxM": 15.63,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144030",
+   "alongM": -98.21,
+   "widthM": 12.83,
+   "eavesM": 15.05,
+   "roofMaxM": 16.35,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012133283",
+   "alongM": -85.32,
+   "widthM": 12.94,
+   "eavesM": 15,
+   "roofMaxM": 16.29,
+   "storeys3dbag": 5,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012239636",
+   "alongM": -75.55,
+   "widthM": 6.6,
+   "eavesM": 15.06,
+   "roofMaxM": 15.12,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012089038",
+   "alongM": -62.18,
+   "widthM": 20.15,
+   "eavesM": 15.22,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012067572",
+   "alongM": -45.63,
+   "widthM": 12.96,
+   "eavesM": 15.05,
+   "roofMaxM": 18.06,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012109002",
+   "alongM": -29.25,
+   "widthM": 19.72,
+   "eavesM": 15.17,
+   "roofMaxM": 15.24,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012108298",
+   "alongM": -12.87,
+   "widthM": 13.03,
+   "eavesM": 15.18,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012146557",
+   "alongM": 0,
+   "widthM": 12.72,
+   "eavesM": 15.16,
+   "roofMaxM": 16.65,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

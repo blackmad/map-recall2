@@ -1,0 +1,559 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152810",
+   "addresses": [
+    "Ceintuurbaan 310"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153105",
+   "addresses": [
+    "Ceintuurbaan 308"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 308-H",
+     "use": "kantoorfunctie",
+     "areaM2": 246,
+     "bagId": "0363010010914586"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713238,
+     "lngLat": [
+      4.892595,
+      52.3528049
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "308-H",
+      "addr:postcode": "1072GL",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "dentist",
+      "check_date": "2024-06-29",
+      "contact:facebook": "DentistaAmsterdam",
+      "contact:instagram": "dentista.nl",
+      "email": "info@dentista.nl",
+      "healthcare": "dentist",
+      "name": "Dentista",
+      "opening_hours": "Mo-Su 08:30-17:00",
+      "phone": "+31 20 218 4386",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://dentista.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166683",
+   "addresses": [
+    "Ceintuurbaan 306"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 306-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000602936"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713234,
+     "lngLat": [
+      4.8925069,
+      52.3528131
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "306-H",
+      "addr:postcode": "1072GL",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2024-06-29",
+      "contact:facebook": "yogisha.amsterdam",
+      "contact:instagram": "yogisha_store",
+      "email": "info@yogisha.nl",
+      "name": "Yogisha Yogawinkel Amsterdam",
+      "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-17:00",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 664 0743",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "sport": "yoga",
+      "website": "https://www.yogisha.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155706",
+   "addresses": [
+    "Ceintuurbaan 304"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 304-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000602933"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162850",
+   "addresses": [
+    "Ceintuurbaan 302"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 302-H",
+     "use": "winkelfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000602929"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155775",
+   "addresses": [
+    "Ceintuurbaan 300"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 300-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000602925"
+    },
+    {
+     "address": "Ceintuurbaan 300-H",
+     "use": "winkelfunctie",
+     "areaM2": 331,
+     "bagId": "0363010012096445"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713221,
+     "lngLat": [
+      4.8922579,
+      52.3527759
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "300-H",
+      "addr:postcode": "1072GL",
+      "addr:street": "Ceintuurbaan",
+      "brand": "Intertoys",
+      "brand:wikidata": "Q1891407",
+      "check_date": "2024-06-29",
+      "contact:facebook": "Intertoys",
+      "contact:instagram": "intertoys",
+      "name": "Intertoys",
+      "opening_hours": "Mo 11:00-18:00; Tu-Fr 09:00-18:00; Sa 09:00-17:00",
+      "phone": "+31 88 334 3626",
+      "shop": "toys",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.intertoys.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165417",
+   "addresses": [
+    "Ceintuurbaan 298"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 298-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000602921"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713088,
+     "lngLat": [
+      4.8921699,
+      52.3527667
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "298-H",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2024-06-29",
+      "email": "info@foneup.nl",
+      "mobile_phone:repair": "yes",
+      "name": "Fone Up",
+      "opening_hours": "Mo 12:00-18:00; Tu-Fr 10:00-18:00; Sa 11:00-17:00",
+      "phone": "+31 20 670 2998",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.foneup.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162205",
+   "addresses": [
+    "Ceintuurbaan 296"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 296-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000602917"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12020149411,
+     "lngLat": [
+      4.8920798,
+      52.3527447
+     ],
+     "tags": {
+      "addr:housenumber": "296-H",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "ice_cream",
+      "check_date": "2024-10-07",
+      "contact:facebook": "https://www.facebook.com/shakespeare070/",
+      "contact:instagram": "https://www.instagram.com/shakespeare070",
+      "name": "Shakespeare - The Milkshake Bar",
+      "website": "https://www.themilkshakebar.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156673",
+   "addresses": [
+    "Ceintuurbaan 294"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 294-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000602913"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713078,
+     "lngLat": [
+      4.8919942,
+      52.352739
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "294-H",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2024-06-29",
+      "contact:instagram": "djamhairdressing_",
+      "email": "djam1010@outlook.com",
+      "female": "yes",
+      "name": "Djam Hairdressing",
+      "opening_hours": "Mo-Sa 09:00-18:00; Su 12:00-17:00",
+      "phone": "+31 20 471 2433",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://djamhairdressing.mytreatwell.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160199",
+   "addresses": [
+    "Ceintuurbaan 292"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 292-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000602910"
+    },
+    {
+     "address": "Ceintuurbaan 292-H",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012068823"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713073,
+     "lngLat": [
+      4.8919346,
+      52.3527303
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "292-H",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "bank",
+      "bic": "ASNBNL21",
+      "branch": "Amsterdam Zuid",
+      "brand": "ASN Bank",
+      "brand:wikidata": "Q2084143",
+      "email": "ASNBank.amsterdamzuid@asnbank.nl",
+      "name": "ASN Bank",
+      "opening_hours": "Mo 13:00-17:30; Tu-Fr 09:30-17:30; Sa 10:00-16:00",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.asnbank.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159526",
+   "addresses": [
+    "Ceintuurbaan 288",
+    "Ceintuurbaan 290"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 288-H",
+     "use": "winkelfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000602903"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713049,
+     "lngLat": [
+      4.8917453,
+      52.3527022
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "288-H",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "brand": "Ulla Popken",
+      "brand:wikidata": "Q2475146",
+      "brand:wikipedia": "en:Ulla Popken",
+      "check_date": "2024-06-29",
+      "clothes": "oversize",
+      "name": "Ulla Popken",
+      "opening_hours": "Mo 11:00-17:00; Tu-Sa 09:00-17:00; Su 12:00-17:00",
+      "phone": "+31 20 379 2915",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.ullapopken.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236593",
+   "addresses": [
+    "Ceintuurbaan 286"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 286-H",
+     "use": "winkelfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000602900"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817713044,
+     "lngLat": [
+      4.8916423,
+      52.3526926
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "286-H",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "casino",
+      "check_date": "2025-07-24",
+      "check_date:opening_hours": "2025-07-24",
+      "contact:facebook": "CasinoCityNL",
+      "contact:twitter": "CasinoCityNL",
+      "email": "cb@casinocity.nl",
+      "name": "Casino City",
+      "opening_hours": "Mo-Sa 09:00-01:00, Su 10:00-24:00",
+      "phone": "+31 20 679 3635",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.casinocity.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012082408",
+   "addresses": [
+    "Ceintuurbaan 282"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 282",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 410,
+     "bagId": "0363010000602899"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3565415593,
+     "lngLat": [
+      4.8915032,
+      52.3526674
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "282-284",
+      "addr:postcode": "1072GK",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "restaurant",
+      "check_date": "2025-09-21",
+      "name": "Ceintuur Theater",
+      "opening_hours": "Mo-Th,Su 07:00-01:00; Fr-Sa 07:00-03:00; Sep 21-Dec 01 off",
+      "phone": "+31 20 354 11 04",
+      "website": "https://ceintuurtheater.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012134118",
+   "addresses": [
+    "Ceintuurbaan 280"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 115-H",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000982011"
+    },
+    {
+     "address": "Ferdinand Bolstraat 115-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000982014"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817708831,
+     "lngLat": [
+      4.8914384,
+      52.3525394
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115-H",
+      "addr:postcode": "1072LG",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2025-11-08",
+      "contact:facebook": "BestsellerAmsterdam",
+      "contact:instagram": "bestselleramsterdam",
+      "email": "info@bestselleronline.nl",
+      "name": "Bestseller Amsterdam",
+      "opening_hours": "Mo-Sa 09:00-20:00; Su 10:00-20:00",
+      "phone": "+31 20 737 1534",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://bestselleronline.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

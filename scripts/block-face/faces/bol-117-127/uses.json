@@ -1,0 +1,248 @@
+{
+ "street": "Ferdinand Bolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086323",
+   "addresses": [
+    "Ferdinand Bolstraat 117",
+    "Ferdinand Bolstraat 119",
+    "Ferdinand Bolstraat 121A",
+    "Ferdinand Bolstraat 121B",
+    "Ferdinand Bolstraat 121C",
+    "Ferdinand Bolstraat 121D",
+    "Ferdinand Bolstraat 121E",
+    "Ferdinand Bolstraat 123F",
+    "Ferdinand Bolstraat 123G",
+    "Ferdinand Bolstraat 123C",
+    "Ferdinand Bolstraat 123B",
+    "Ferdinand Bolstraat 123A",
+    "Ferdinand Bolstraat 123D",
+    "Ferdinand Bolstraat 123H",
+    "Ferdinand Bolstraat 123E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 119",
+     "use": "winkelfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000756572"
+    },
+    {
+     "address": "Ferdinand Bolstraat 121A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759263"
+    },
+    {
+     "address": "Ferdinand Bolstraat 121B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759297"
+    },
+    {
+     "address": "Ferdinand Bolstraat 117",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000756449"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123F",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759388"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123G",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759478"
+    },
+    {
+     "address": "Ferdinand Bolstraat 121C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000759479"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000759480"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000772246"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000772247"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000772248"
+    },
+    {
+     "address": "Ferdinand Bolstraat 121D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000777114"
+    },
+    {
+     "address": "Ferdinand Bolstraat 121E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988526"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010003701521"
+    },
+    {
+     "address": "Ferdinand Bolstraat 123E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000759264"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 332598833,
+     "lngLat": [
+      4.891442,
+      52.3524527
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "119",
+      "addr:postcode": "1072LG",
+      "addr:street": "Ferdinand Bolstraat",
+      "check_date": "2026-05-20",
+      "delivery": "yes",
+      "name": "Kwekkeboom",
+      "opening_hours": "Mo-Fr 08:45-17:45; Sa 09:00-17:00",
+      "phone": "+31 20 673 7114",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://kwekkeboom.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012115181",
+   "addresses": [
+    "Ferdinand Bolstraat 125",
+    "Ferdinand Bolstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ferdinand Bolstraat 127",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000635625"
+    },
+    {
+     "address": "Van Ostadestraat 97",
+     "use": "sportfunctie",
+     "areaM2": 1036,
+     "bagId": "0363010000844578"
+    },
+    {
+     "address": "Van Ostadestraat 99",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000844583"
+    },
+    {
+     "address": "Ferdinand Bolstraat 125",
+     "use": "winkelfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000999807"
+    },
+    {
+     "address": "Van Ostadestraat 97",
+     "use": "logiesfunctie",
+     "areaM2": 1458,
+     "bagId": "0363010012062030"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817709406,
+     "lngLat": [
+      4.8914997,
+      52.352306
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125",
+      "addr:postcode": "1072LG",
+      "addr:street": "Ferdinand Bolstraat",
+      "brand": "Kruidvat",
+      "brand:website": "https://www.kruidvat.nl",
+      "brand:wikidata": "Q2226366",
+      "brand:wikipedia": "nl:Kruidvat",
+      "name": "Kruidvat",
+      "opening_hours": "Mo-We,Fr 09:00-18:30; Th 09:00-20:00; Sa 09:00-18:30; Su 12:00-18:00; PH off",
+      "operator": "Kruidvat",
+      "ref": "7929",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.kruidvat.nl/store/drogisterij-kruidvat-7929",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2817717137,
+     "lngLat": [
+      4.8918077,
+      52.352295
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1072ST",
+      "addr:street": "Van Ostadestraat",
+      "brand": "easyHotel",
+      "brand:wikidata": "Q17011598",
+      "brand:wikipedia": "en:EasyHotel",
+      "name": "easyHotel",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://www.easyhotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

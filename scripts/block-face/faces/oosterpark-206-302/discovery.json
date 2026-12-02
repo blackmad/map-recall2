@@ -1,0 +1,206 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "seed": "0363100012094544",
+ "members": [
+  "0363100012091343",
+  "0363100012094544"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012152406 34.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012094544 (face continues: 061690)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065514",
+   "reason": "frontage 55.0 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012069027",
+   "reason": "frontage 89.1 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012072037",
+   "reason": "frontage 90.0 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012075206",
+   "reason": "frontage 85.1 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012076042",
+   "reason": "frontage 36.1 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012083214",
+   "reason": "frontage 89.5 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012084305",
+   "reason": "frontage 86.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012096194",
+   "reason": "frontage 45.3 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012096264",
+   "reason": "sightline to Eerste Oosterparkstraat crosses 0363100012135164"
+  },
+  {
+   "pandId": "0363100012101116",
+   "reason": "frontage 46.6 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012120088",
+   "reason": "frontage 59.3 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012123212",
+   "reason": "frontage 121.1 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012124008",
+   "reason": "no frontage on Eerste Oosterparkstraat: No footprint edge faces Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012131211",
+   "reason": "frontage 50.0 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012135650",
+   "reason": "frontage 89.4 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012143640",
+   "reason": "frontage 90.6 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012146431",
+   "reason": "frontage 50.8 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012149589",
+   "reason": "frontage 59.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152861",
+   "reason": "frontage 54.5 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153828",
+   "reason": "frontage 35.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012157334",
+   "reason": "frontage 95.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158112",
+   "reason": "frontage 106.6 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158113",
+   "reason": "frontage 110.5 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158190",
+   "reason": "frontage 54.3 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158649",
+   "reason": "frontage 54.1 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160250",
+   "reason": "frontage 54.7 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012161559",
+   "reason": "sightline to Eerste Oosterparkstraat crosses 0363100012154226"
+  },
+  {
+   "pandId": "0363100012161637",
+   "reason": "frontage 101.3 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012162018",
+   "reason": "frontage 90.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012162160",
+   "reason": "frontage 115.4 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163251",
+   "reason": "frontage 40.8 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012166113",
+   "reason": "frontage 30.5 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012166482",
+   "reason": "sightline to Eerste Oosterparkstraat crosses 0363100012091343"
+  },
+  {
+   "pandId": "0363100012186383",
+   "reason": "frontage 37.7 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012186757",
+   "reason": "frontage 111.9 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012236024",
+   "reason": "frontage 55.2 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012236550",
+   "reason": "frontage 55.6 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012237104",
+   "reason": "frontage 55.4 m from Eerste Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012124921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154226",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012091343",
+   "alongM": -58.8,
+   "widthM": 8.88,
+   "eavesM": 15.37,
+   "roofMaxM": 18.86,
+   "storeys3dbag": 5,
+   "builtYear": 1993,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012094544",
+   "alongM": 0,
+   "widthM": 29.01,
+   "eavesM": 15.27,
+   "roofMaxM": 15.32,
+   "storeys3dbag": 4,
+   "builtYear": 1993,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

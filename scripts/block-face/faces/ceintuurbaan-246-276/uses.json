@@ -1,0 +1,491 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153797",
+   "addresses": [
+    "Ceintuurbaan 276"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 276-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000602888"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817632664,
+     "lngLat": [
+      4.8909339,
+      52.3526132
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "276-H",
+      "addr:postcode": "1072GJ",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "cafe",
+      "name": "Miro",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166484",
+   "addresses": [
+    "Ceintuurbaan 274"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 274-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000602884"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 371534970,
+     "lngLat": [
+      4.8908646,
+      52.3526052
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "274-H",
+      "addr:postcode": "1072GJ",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "pub",
+      "check_date": "2025-11-08",
+      "name": "Cafe 't Podium",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166085",
+   "addresses": [
+    "Ceintuurbaan 272"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 272-H",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000602880"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866268108,
+     "lngLat": [
+      4.8908003,
+      52.3525675
+     ],
+     "tags": {
+      "check_date": "2025-11-08",
+      "name": "Madison Slijterij",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163643",
+   "addresses": [
+    "Ceintuurbaan 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 270-H",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000602876"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 371534294,
+     "lngLat": [
+      4.8906934,
+      52.3525824
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "276",
+      "addr:postcode": "1072GJ",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2025-11-08",
+      "name": "Nightstop Supermarket",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166457",
+   "addresses": [
+    "Ceintuurbaan 268"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 268-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000602873"
+    },
+    {
+     "address": "Ceintuurbaan 268-H",
+     "use": "winkelfunctie",
+     "areaM2": 154,
+     "bagId": "0363010012111669"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13289096188,
+     "lngLat": [
+      4.890616,
+      52.3525558
+     ],
+     "tags": {
+      "check_date": "2025-11-08",
+      "name": "Tabak De Pijp",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158722",
+   "addresses": [
+    "Ceintuurbaan 266"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 266-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000602869"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817632602,
+     "lngLat": [
+      4.8905226,
+      52.3525624
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "266-H",
+      "addr:postcode": "1072GJ",
+      "addr:street": "Ceintuurbaan",
+      "branch": "Amsterdam",
+      "brand": "Wereldwinkel",
+      "brand:website": "https://wereldwinkels.nl",
+      "brand:wikidata": "Q136703550",
+      "check_date": "2025-11-08",
+      "name": "Wereldwinkel",
+      "opening_hours": "Mo 13:00-17:00; Tu-Sa 10:00-18:00",
+      "phone": "+31 20 6641083",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.wereldwinkelamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138144",
+   "addresses": [
+    "Ceintuurbaan 264C",
+    "Ceintuurbaan 264D",
+    "Ceintuurbaan 264B",
+    "Ceintuurbaan 264A",
+    "Ceintuurbaan 264E",
+    "Ceintuurbaan 264F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 264C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000964756"
+    },
+    {
+     "address": "Ceintuurbaan 264D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000979280"
+    },
+    {
+     "address": "Ceintuurbaan 264B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000970900"
+    },
+    {
+     "address": "Ceintuurbaan 264A",
+     "use": "winkelfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000998993"
+    },
+    {
+     "address": "Ceintuurbaan 264E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000998997"
+    },
+    {
+     "address": "Ceintuurbaan 264F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000999000"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866268110,
+     "lngLat": [
+      4.8904367,
+      52.3525359
+     ],
+     "tags": {
+      "check_date": "2025-11-08",
+      "craft": "electronics_repair",
+      "name": "Phone Repair Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160364",
+   "addresses": [
+    "Ceintuurbaan 262"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 262-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000602860"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157258",
+   "addresses": [
+    "Ceintuurbaan 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 260-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000994976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160585",
+   "addresses": [
+    "Ceintuurbaan 256",
+    "Ceintuurbaan 258"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 256-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 426,
+     "bagId": "0363010001169403"
+    },
+    {
+     "address": "Ceintuurbaan 256-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 562,
+     "bagId": "0363010012090082"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166107",
+   "addresses": [
+    "Ceintuurbaan 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 254-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000602832"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155331",
+   "addresses": [
+    "Ceintuurbaan 250",
+    "Ceintuurbaan 252"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 250-H",
+     "use": "industriefunctie",
+     "areaM2": 506,
+     "bagId": "0363010000602818"
+    },
+    {
+     "address": "Ceintuurbaan 252-H",
+     "use": "winkelfunctie",
+     "areaM2": 183,
+     "bagId": "0363010012066944"
+    },
+    {
+     "address": "Ceintuurbaan 250-H",
+     "use": "winkelfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012066945"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156205",
+   "addresses": [
+    "Ceintuurbaan 248"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 248-H",
+     "use": "winkelfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000602810"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817631485,
+     "lngLat": [
+      4.8897246,
+      52.3524113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "248-H",
+      "addr:postcode": "1072GG",
+      "addr:street": "Ceintuurbaan",
+      "check_date:currency:XBT": "2024-01-01",
+      "currency:XBT": "yes",
+      "name": "Behind The Pines",
+      "opening_hours": "Mo-Sa 10:00-18:30; Su 10:00-17:00",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "yes",
+      "phone": "+31 20 3376 718",
+      "shop": "ski",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "survey:date": "2025-01-24",
+      "website": "https://behindthepines.eu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161536",
+   "addresses": [
+    "Ceintuurbaan 246"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 246-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000602803"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13006292931,
+     "lngLat": [
+      4.8896353,
+      52.3524045
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "Ikkoku Omakase"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

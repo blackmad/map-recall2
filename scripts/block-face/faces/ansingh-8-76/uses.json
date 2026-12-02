@@ -1,0 +1,281 @@
+{
+ "street": "Lizzy Ansinghstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072362",
+   "addresses": [
+    "Lizzy Ansinghstraat 56",
+    "Lizzy Ansinghstraat 58",
+    "Lizzy Ansinghstraat 60",
+    "Lizzy Ansinghstraat 62",
+    "Lizzy Ansinghstraat 64",
+    "Lizzy Ansinghstraat 66",
+    "Lizzy Ansinghstraat 68",
+    "Lizzy Ansinghstraat 70",
+    "Lizzy Ansinghstraat 72",
+    "Lizzy Ansinghstraat 74",
+    "Lizzy Ansinghstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000915464"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000915466"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000915468"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915470"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915472"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915474"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915476"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000915478"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915480"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915482"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915484"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110372",
+   "addresses": [
+    "Lizzy Ansinghstraat 32",
+    "Lizzy Ansinghstraat 34",
+    "Lizzy Ansinghstraat 36",
+    "Lizzy Ansinghstraat 38",
+    "Lizzy Ansinghstraat 40",
+    "Lizzy Ansinghstraat 42",
+    "Lizzy Ansinghstraat 44",
+    "Lizzy Ansinghstraat 46",
+    "Lizzy Ansinghstraat 48",
+    "Lizzy Ansinghstraat 50",
+    "Lizzy Ansinghstraat 52",
+    "Lizzy Ansinghstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000915440"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915443"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000915445"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915447"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915449"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915451"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915452"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915454"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915456"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915458"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915460"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915462"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144661",
+   "addresses": [
+    "Lizzy Ansinghstraat 8",
+    "Lizzy Ansinghstraat 10",
+    "Lizzy Ansinghstraat 12",
+    "Lizzy Ansinghstraat 14",
+    "Lizzy Ansinghstraat 16",
+    "Lizzy Ansinghstraat 18",
+    "Lizzy Ansinghstraat 20",
+    "Lizzy Ansinghstraat 22",
+    "Lizzy Ansinghstraat 24",
+    "Lizzy Ansinghstraat 26",
+    "Lizzy Ansinghstraat 28",
+    "Lizzy Ansinghstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lizzy Ansinghstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000915417"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000915419"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000915421"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915423"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915425"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000915426"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915428"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000915430"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915432"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915434"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915436"
+    },
+    {
+     "address": "Lizzy Ansinghstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000915438"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

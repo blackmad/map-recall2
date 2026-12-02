@@ -1,0 +1,174 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164821",
+   "addresses": [
+    "Ruysdaelkade 187",
+    "Ruysdaelkade 187D",
+    "Ruysdaelkade 187C",
+    "Ruysdaelkade 187B",
+    "Ruysdaelkade 187A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 186-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000602577"
+    },
+    {
+     "address": "Ruysdaelkade 187D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012602142"
+    },
+    {
+     "address": "Ruysdaelkade 187C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012602141"
+    },
+    {
+     "address": "Ruysdaelkade 187B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012602140"
+    },
+    {
+     "address": "Ruysdaelkade 187A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012602139"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506636567,
+     "lngLat": [
+      4.8869523,
+      52.3520539
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "186",
+      "addr:postcode": "1072GC",
+      "addr:street": "Ceintuurbaan",
+      "amenity": "bar",
+      "check_date": "2023-05-12",
+      "name": "Emperium Lounge",
+      "website": "http://loungebaremperium.wix.com/loungebar-emperium",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012097582",
+   "addresses": [
+    "Ruysdaelkade 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 189-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000962042"
+    },
+    {
+     "address": "Ruysdaelkade 189-O",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000986333"
+    },
+    {
+     "address": "Ruysdaelkade 189-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012106799"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166643",
+   "addresses": [
+    "Ruysdaelkade 191",
+    "Ruysdaelkade 191A",
+    "Ruysdaelkade 191B",
+    "Ruysdaelkade 191C",
+    "Ruysdaelkade 191D",
+    "Ruysdaelkade 191E",
+    "Ruysdaelkade 191F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 191-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000801355"
+    },
+    {
+     "address": "Ruysdaelkade 191-O",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010000801356"
+    },
+    {
+     "address": "Ruysdaelkade 191-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012106190"
+    },
+    {
+     "address": "Ruysdaelkade 191A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012146081"
+    },
+    {
+     "address": "Ruysdaelkade 191B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012146082"
+    },
+    {
+     "address": "Ruysdaelkade 191C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012146083"
+    },
+    {
+     "address": "Ruysdaelkade 191D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012146084"
+    },
+    {
+     "address": "Ruysdaelkade 191E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012146085"
+    },
+    {
+     "address": "Ruysdaelkade 191F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012146086"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

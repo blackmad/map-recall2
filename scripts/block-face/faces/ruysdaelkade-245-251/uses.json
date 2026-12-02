@@ -1,0 +1,127 @@
+{
+ "street": "Ruysdaelkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012092941",
+   "addresses": [
+    "Ruysdaelkade 245",
+    "Ruysdaelkade 245A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 245-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000801418"
+    },
+    {
+     "address": "Ruysdaelkade 245-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012071167"
+    },
+    {
+     "address": "Ruysdaelkade 245A",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012071168"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154686",
+   "addresses": [
+    "Ruysdaelkade 247"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072216",
+   "addresses": [
+    "Ruysdaelkade 249",
+    "Ruysdaelkade 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ruysdaelkade 251",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000801425"
+    },
+    {
+     "address": "Ruysdaelkade 251",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012092614"
+    },
+    {
+     "address": "Ruysdaelkade 249",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012092615"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817631918,
+     "lngLat": [
+      4.8869036,
+      52.3498779
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "251",
+      "addr:postcode": "1072AX",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Omahe",
+      "opening_hours": "Mo-Th 17:00-22:00; Fr-Su 12:00-22:00",
+      "phone": "+31 6 24 77 68 79",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://omahe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4341807689,
+     "lngLat": [
+      4.8868945,
+      52.3498996
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "251",
+      "addr:postcode": "1072AX",
+      "addr:street": "Ruysdaelkade",
+      "amenity": "fast_food",
+      "cuisine": "hot_dog",
+      "email": "info@thefatdog.nl",
+      "name": "The Fat Dog",
+      "opening_hours": "We-Su 12:00-24:00",
+      "operator": "Ron Blaauw",
+      "phone": "+31 20 221 6249",
+      "website": "https://www.thefatdog.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

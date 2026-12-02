@@ -1,0 +1,139 @@
+{
+ "street": "Pienemanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012071441",
+   "addresses": [
+    "Pienemanstraat 33",
+    "Pienemanstraat 35",
+    "Pienemanstraat 37",
+    "Pienemanstraat 39",
+    "Pienemanstraat 41",
+    "Pienemanstraat 43",
+    "Pienemanstraat 45",
+    "Pienemanstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pienemanstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000773341"
+    },
+    {
+     "address": "Pienemanstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000773349"
+    },
+    {
+     "address": "Pienemanstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000773351"
+    },
+    {
+     "address": "Pienemanstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000773355"
+    },
+    {
+     "address": "Pienemanstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000773353"
+    },
+    {
+     "address": "Pienemanstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000773343"
+    },
+    {
+     "address": "Pienemanstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000773345"
+    },
+    {
+     "address": "Pienemanstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000773347"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115170",
+   "addresses": [
+    "Pienemanstraat 49",
+    "Pienemanstraat 51",
+    "Pienemanstraat 53",
+    "Pienemanstraat 55",
+    "Pienemanstraat 57",
+    "Pienemanstraat 59",
+    "Pienemanstraat 61",
+    "Pienemanstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pienemanstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000773357"
+    },
+    {
+     "address": "Pienemanstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000773359"
+    },
+    {
+     "address": "Pienemanstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000773361"
+    },
+    {
+     "address": "Pienemanstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000773363"
+    },
+    {
+     "address": "Pienemanstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000773365"
+    },
+    {
+     "address": "Pienemanstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000773367"
+    },
+    {
+     "address": "Pienemanstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000773369"
+    },
+    {
+     "address": "Pienemanstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000773371"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

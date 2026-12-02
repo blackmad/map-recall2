@@ -1,0 +1,278 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012088887",
+   "addresses": [
+    "Tweede Van der Helststraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000959267"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091937",
+   "addresses": [
+    "Tweede Van der Helststraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000554133"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106253",
+   "addresses": [
+    "Tweede Van der Helststraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000554125"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133031",
+   "addresses": [
+    "Tweede Van der Helststraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000554117"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104419",
+   "addresses": [
+    "Tweede Van der Helststraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000980028"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405508,
+     "lngLat": [
+      4.8945859,
+      52.3509106
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1157405508,
+     "lngLat": [
+      4.8945859,
+      52.3509106
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012073549",
+   "addresses": [
+    "Tweede Van der Helststraat 42A",
+    "Tweede Van der Helststraat 42B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001024939"
+    },
+    {
+     "address": "Tweede Van der Helststraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001024990"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092126",
+   "addresses": [
+    "Tweede Van der Helststraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000554102"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817715197,
+     "lngLat": [
+      4.8945118,
+      52.3510278
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40-H",
+      "addr:postcode": "1072PE",
+      "addr:street": "Tweede Van der Helststraat",
+      "check_date": "2024-07-19",
+      "craft": "electronics_repair",
+      "name": "Allcom Electronics",
+      "phone": "+31 20 672 2451",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012076522",
+   "addresses": [
+    "Tweede Van der Helststraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 38-H",
+     "use": "kantoorfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000554094"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817715116,
+     "lngLat": [
+      4.8945251,
+      52.3510953
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38-H",
+      "addr:postcode": "1072PE",
+      "addr:street": "Tweede Van der Helststraat",
+      "beauty": "skin_care;hair_removal",
+      "branch": "Amsterdam-Zuid",
+      "check_date": "2026-01-01",
+      "name": "De Huidkliniek",
+      "opening_hours": "Mo-We 08:30-21:00; Th-Fr 08:30-17:30; Sa 10:00-17:00",
+      "phone": "+31 88 2240300",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://dehuidkliniek.nl/klinieken/de-huidkliniek-amsterdam-zuid-2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012071010",
+   "addresses": [
+    "Tweede Van der Helststraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000554086"
+    },
+    {
+     "address": "Tweede Van der Helststraat 36-1",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000554087"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2647227085,
+     "lngLat": [
+      4.8944778,
+      52.3512116
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1072SK",
+      "addr:street": "Karel du Jardinstraat",
+      "amenity": "restaurant",
+      "check_date": "2026-01-01",
+      "cuisine": "pizza",
+      "email": "pizzeria@renatos.nl",
+      "name": "Renato's Pizzeria",
+      "opening_hours": "Mo-Su 17:30-22:00",
+      "phone": "+31 20 6732300",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.renatos.nl/renatos-pizzeria-amsterdam-depijp/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
