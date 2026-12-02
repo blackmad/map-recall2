@@ -1,0 +1,571 @@
+{
+ "street": "Vancouverstraat",
+ "seed": "0363100012138227",
+ "members": [
+  "0363100012108156",
+  "0363100012082963",
+  "0363100012087000",
+  "0363100012148393",
+  "0363100012118151",
+  "0363100012123033",
+  "0363100012124192",
+  "0363100012081400",
+  "0363100012087926",
+  "0363100012138227"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012108156 (face continues: 073286)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061557",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012062283",
+   "reason": "sightline to Vancouverstraat crosses 0363100012115950"
+  },
+  {
+   "pandId": "0363100012064693",
+   "reason": "frontage 60.5 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012064777",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012065215",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012065225",
+   "reason": "frontage 64.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012065227",
+   "reason": "frontage 57.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012066335",
+   "reason": "frontage 41.5 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012067268",
+   "reason": "frontage 40.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012067744",
+   "reason": "frontage 47.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012068931",
+   "reason": "frontage 89.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012070695",
+   "reason": "frontage 41.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012071000",
+   "reason": "frontage 60.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012071328",
+   "reason": "frontage 53.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012073858",
+   "reason": "frontage 52.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012074165",
+   "reason": "frontage 70.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012074337",
+   "reason": "frontage 65.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012077066",
+   "reason": "frontage 35.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012077849",
+   "reason": "sightline to Vancouverstraat crosses 0363100012073286"
+  },
+  {
+   "pandId": "0363100012077974",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012078998",
+   "reason": "frontage 35.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012079224",
+   "reason": "frontage 39.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012079437",
+   "reason": "frontage 60.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012081705",
+   "reason": "frontage 53.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012082348",
+   "reason": "sightline to Vancouverstraat crosses 0363100012103698"
+  },
+  {
+   "pandId": "0363100012086667",
+   "reason": "frontage 48.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012087770",
+   "reason": "sightline to Vancouverstraat crosses 0363100012101485"
+  },
+  {
+   "pandId": "0363100012091357",
+   "reason": "frontage 42.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012094743",
+   "reason": "frontage 64.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012094941",
+   "reason": "frontage 34.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012095565",
+   "reason": "frontage 46.8 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012099867",
+   "reason": "frontage 54.4 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012101485",
+   "reason": "sightline to Vancouverstraat crosses 0363100012140751"
+  },
+  {
+   "pandId": "0363100012101940",
+   "reason": "frontage 84.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012101993",
+   "reason": "frontage 52.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012102352",
+   "reason": "frontage 80.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012103698",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012104372",
+   "reason": "sightline to Vancouverstraat crosses 0363100012082348"
+  },
+  {
+   "pandId": "0363100012106545",
+   "reason": "frontage 86.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012108056",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012109576",
+   "reason": "frontage 60.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012110054",
+   "reason": "frontage 56.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012110308",
+   "reason": "frontage 82.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012112779",
+   "reason": "frontage 93.5 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012116729",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012116814",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012123293",
+   "reason": "frontage 43.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012125926",
+   "reason": "frontage 39.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012126332",
+   "reason": "frontage 84.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012128349",
+   "reason": "frontage 35.4 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012128458",
+   "reason": "sightline to Vancouverstraat crosses 0363100012073286"
+  },
+  {
+   "pandId": "0363100012130181",
+   "reason": "frontage 90.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012132393",
+   "reason": "sightline to Vancouverstraat crosses 0363100012101485"
+  },
+  {
+   "pandId": "0363100012133557",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012134270",
+   "reason": "frontage 70.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012136971",
+   "reason": "frontage 58.4 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012138637",
+   "reason": "frontage 48.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012142480",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012143491",
+   "reason": "sightline to Vancouverstraat crosses 0363100012150950"
+  },
+  {
+   "pandId": "0363100012144020",
+   "reason": "frontage 46.9 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012144487",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012145045",
+   "reason": "frontage 54.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012146580",
+   "reason": "frontage 35.8 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012146897",
+   "reason": "frontage 42.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012148579",
+   "reason": "frontage 30.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012150950",
+   "reason": "sightline to Vancouverstraat crosses 0363100012152100"
+  },
+  {
+   "pandId": "0363100012151779",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012152100",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012152253",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012183832",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012186031",
+   "reason": "frontage 69.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012188119",
+   "reason": "frontage 60.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012188289",
+   "reason": "frontage 80.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012188875",
+   "reason": "sightline to Vancouverstraat crosses 0363100012115950"
+  },
+  {
+   "pandId": "0363100012190056",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012190057",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012190576",
+   "reason": "frontage 31.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012193119",
+   "reason": "frontage 34.6 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012193120",
+   "reason": "frontage 34.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012193121",
+   "reason": "frontage 32.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012193122",
+   "reason": "frontage 31.8 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012194220",
+   "reason": "frontage 32.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012197264",
+   "reason": "sightline to Vancouverstraat crosses 0363100012115950"
+  },
+  {
+   "pandId": "0363100012199613",
+   "reason": "no frontage on Vancouverstraat: No footprint edge faces Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012201871",
+   "reason": "frontage 39.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012205373",
+   "reason": "sightline to Vancouverstraat crosses 0363100012074383"
+  },
+  {
+   "pandId": "0363100012205739",
+   "reason": "sightline to Vancouverstraat crosses 0363100012079294"
+  },
+  {
+   "pandId": "0363100012214607",
+   "reason": "frontage 36.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012215937",
+   "reason": "frontage 38.5 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012215938",
+   "reason": "frontage 36.1 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012216878",
+   "reason": "frontage 74.3 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012217346",
+   "reason": "sightline to Vancouverstraat crosses 0363100012082963"
+  },
+  {
+   "pandId": "0363100012220159",
+   "reason": "sightline to Vancouverstraat crosses 0363100012082963"
+  },
+  {
+   "pandId": "0363100012222871",
+   "reason": "frontage 36.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012223888",
+   "reason": "sightline to Vancouverstraat crosses 0363100012082963"
+  },
+  {
+   "pandId": "0363100012230011",
+   "reason": "frontage 33.2 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012231298",
+   "reason": "frontage 30.7 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012231299",
+   "reason": "frontage 35.0 m from Vancouverstraat"
+  },
+  {
+   "pandId": "0363100012064384",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066200",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074383",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092274",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012201602",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012108156",
+   "alongM": -55.23,
+   "widthM": 6,
+   "eavesM": 14.6,
+   "roofMaxM": 17.33,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012082963",
+   "alongM": -49.25,
+   "widthM": 6,
+   "eavesM": 14.7,
+   "roofMaxM": 17.44,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087000",
+   "alongM": -43.28,
+   "widthM": 6,
+   "eavesM": 14.86,
+   "roofMaxM": 17.59,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148393",
+   "alongM": -37.3,
+   "widthM": 6,
+   "eavesM": 14.88,
+   "roofMaxM": 17.65,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118151",
+   "alongM": -31.33,
+   "widthM": 6,
+   "eavesM": 14.81,
+   "roofMaxM": 17.51,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123033",
+   "alongM": -25.35,
+   "widthM": 6,
+   "eavesM": 14.65,
+   "roofMaxM": 17.35,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124192",
+   "alongM": -19.01,
+   "widthM": 6.72,
+   "eavesM": 14.74,
+   "roofMaxM": 18.08,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012081400",
+   "alongM": -12.66,
+   "widthM": 6,
+   "eavesM": 14.7,
+   "roofMaxM": 17.33,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087926",
+   "alongM": -7.22,
+   "widthM": 4.89,
+   "eavesM": 3.74,
+   "roofMaxM": 17.72,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012138227",
+   "alongM": 0,
+   "widthM": 6.2,
+   "eavesM": 14.71,
+   "roofMaxM": 17.43,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  }
+ ]
+}

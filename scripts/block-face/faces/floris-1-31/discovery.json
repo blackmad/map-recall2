@@ -1,0 +1,815 @@
+{
+ "street": "Graaf Florisstraat",
+ "seed": "0363100012098693",
+ "members": [
+  "0363100012098693",
+  "0363100012160550",
+  "0363100012162245",
+  "0363100012159555",
+  "0363100012155997",
+  "0363100012162756",
+  "0363100012163194",
+  "0363100012156782",
+  "0363100012165456",
+  "0363100012160482",
+  "0363100012163323",
+  "0363100012164232",
+  "0363100012156138",
+  "0363100012163970",
+  "0363100012163518",
+  "0363100012158892"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065769",
+   "reason": "frontage 172.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012081547",
+   "reason": "frontage 149.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012089076",
+   "reason": "frontage 177.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 126.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012115996",
+   "reason": "frontage 167.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012133007",
+   "reason": "frontage 147.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012134707",
+   "reason": "frontage 194.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012137420",
+   "reason": "frontage 211.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012104483",
+   "reason": "frontage 199.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012125431",
+   "reason": "frontage 193.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012139121",
+   "reason": "frontage 187.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012064983",
+   "reason": "frontage 140.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012073336",
+   "reason": "frontage 66.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012074387",
+   "reason": "frontage 35.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012082270",
+   "reason": "frontage 73.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012084240",
+   "reason": "frontage 39.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012091167",
+   "reason": "frontage 68.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012096035",
+   "reason": "frontage 59.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012105572",
+   "reason": "frontage 54.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012107041",
+   "reason": "frontage 105.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012110278",
+   "reason": "frontage 120.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012110470",
+   "reason": "frontage 44.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012111896",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012113419",
+   "reason": "frontage 71.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012114346",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012163518"
+  },
+  {
+   "pandId": "0363100012117143",
+   "reason": "frontage 141.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012118498",
+   "reason": "frontage 107.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012120551",
+   "reason": "frontage 91.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012123499",
+   "reason": "frontage 64.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012123594",
+   "reason": "frontage 91.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012123842",
+   "reason": "frontage 30.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012140061",
+   "reason": "frontage 104.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012069587",
+   "reason": "frontage 184.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012071578",
+   "reason": "frontage 118.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012078805",
+   "reason": "frontage 171.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012084266",
+   "reason": "frontage 118.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012086797",
+   "reason": "frontage 142.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012091324",
+   "reason": "frontage 162.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012102807",
+   "reason": "frontage 189.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012105882",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012115496",
+   "reason": "frontage 142.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012116968",
+   "reason": "frontage 118.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012120195",
+   "reason": "frontage 118.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012133926",
+   "reason": "frontage 162.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012143368",
+   "reason": "frontage 152.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012149365",
+   "reason": "frontage 188.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012151777",
+   "reason": "frontage 183.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012152623",
+   "reason": "frontage 142.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155638",
+   "reason": "frontage 146.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157348",
+   "reason": "frontage 172.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012148978",
+   "reason": "frontage 140.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012149232",
+   "reason": "frontage 123.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012152314",
+   "reason": "frontage 89.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153272",
+   "reason": "frontage 118.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153419",
+   "reason": "frontage 63.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153577",
+   "reason": "frontage 91.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153626",
+   "reason": "frontage 91.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155989",
+   "reason": "frontage 65.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012156293",
+   "reason": "frontage 63.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012156924",
+   "reason": "frontage 91.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157402",
+   "reason": "frontage 92.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157477",
+   "reason": "frontage 32.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157492",
+   "reason": "frontage 118.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157893",
+   "reason": "frontage 58.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158183",
+   "reason": "frontage 45.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158495",
+   "reason": "frontage 39.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158790",
+   "reason": "frontage 100.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158937",
+   "reason": "frontage 65.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159156",
+   "reason": "frontage 92.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012142532",
+   "reason": "frontage 171.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012152515",
+   "reason": "frontage 118.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012152527",
+   "reason": "frontage 90.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012152975",
+   "reason": "frontage 189.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153349",
+   "reason": "frontage 131.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153378",
+   "reason": "frontage 89.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153533",
+   "reason": "frontage 118.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153545",
+   "reason": "frontage 90.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153811",
+   "reason": "frontage 118.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012154356",
+   "reason": "frontage 166.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155545",
+   "reason": "frontage 118.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155883",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012156883",
+   "reason": "frontage 118.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157094",
+   "reason": "frontage 89.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157833",
+   "reason": "frontage 97.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158472",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158960",
+   "reason": "frontage 118.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159126",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012159639",
+   "reason": "frontage 73.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163130",
+   "reason": "frontage 133.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012186744",
+   "reason": "frontage 198.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012189315",
+   "reason": "frontage 180.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012199147",
+   "reason": "frontage 175.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012202495",
+   "reason": "frontage 192.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159677",
+   "reason": "frontage 92.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012160131",
+   "reason": "frontage 65.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012160931",
+   "reason": "frontage 106.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012161132",
+   "reason": "frontage 64.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012162134",
+   "reason": "frontage 64.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012162659",
+   "reason": "frontage 118.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012162855",
+   "reason": "frontage 87.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163544",
+   "reason": "frontage 91.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164126",
+   "reason": "frontage 65.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "frontage 64.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012166250",
+   "reason": "frontage 52.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012188453",
+   "reason": "frontage 65.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159782",
+   "reason": "frontage 118.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159797",
+   "reason": "frontage 118.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012160353",
+   "reason": "frontage 137.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012161288",
+   "reason": "frontage 144.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012161524",
+   "reason": "frontage 61.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163023",
+   "reason": "frontage 67.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163176",
+   "reason": "frontage 118.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163431",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164380",
+   "reason": "frontage 124.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164471",
+   "reason": "frontage 92.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164871",
+   "reason": "frontage 199.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012165133",
+   "reason": "frontage 187.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012165979",
+   "reason": "frontage 80.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012166681",
+   "reason": "frontage 31.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012166866",
+   "reason": "frontage 118.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012167247",
+   "reason": "frontage 200.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012167351",
+   "reason": "frontage 50.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012190880",
+   "reason": "frontage 138.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012195475",
+   "reason": "frontage 137.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012196831",
+   "reason": "frontage 137.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012199657",
+   "reason": "frontage 214.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012200739",
+   "reason": "frontage 138.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012205066",
+   "reason": "frontage 169.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012254545",
+   "reason": "frontage 128.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012211754",
+   "reason": "frontage 74.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012211755",
+   "reason": "frontage 83.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012229049",
+   "reason": "frontage 77.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012229050",
+   "reason": "frontage 68.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012235972",
+   "reason": "frontage 113.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012236275",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012237344"
+  },
+  {
+   "pandId": "0363100012236544",
+   "reason": "frontage 91.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012207315",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012219660",
+   "reason": "frontage 124.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012233121",
+   "reason": "frontage 138.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012236364",
+   "reason": "frontage 43.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012236374",
+   "reason": "frontage 97.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012251339",
+   "reason": "frontage 157.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012251340",
+   "reason": "frontage 151.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012253735",
+   "reason": "frontage 216.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012254531",
+   "reason": "frontage 89.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012066315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100813",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105341",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148405",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237344",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241501",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012098693",
+   "alongM": 0,
+   "widthM": 35.81,
+   "eavesM": 10.26,
+   "roofMaxM": 18.17,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012160550",
+   "alongM": 20.7,
+   "widthM": 5.6,
+   "eavesM": 16.02,
+   "roofMaxM": 18.53,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162245",
+   "alongM": 26.3,
+   "widthM": 5.6,
+   "eavesM": 15.18,
+   "roofMaxM": 15.69,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159555",
+   "alongM": 31.9,
+   "widthM": 5.6,
+   "eavesM": 15.16,
+   "roofMaxM": 15.59,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155997",
+   "alongM": 37.5,
+   "widthM": 5.6,
+   "eavesM": 15.35,
+   "roofMaxM": 15.74,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162756",
+   "alongM": 43.09,
+   "widthM": 5.6,
+   "eavesM": 15.47,
+   "roofMaxM": 15.85,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163194",
+   "alongM": 48.7,
+   "widthM": 5.6,
+   "eavesM": 15.4,
+   "roofMaxM": 15.78,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156782",
+   "alongM": 54.29,
+   "widthM": 5.6,
+   "eavesM": 15.33,
+   "roofMaxM": 16.18,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165456",
+   "alongM": 59.89,
+   "widthM": 5.6,
+   "eavesM": 15.92,
+   "roofMaxM": 16.4,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160482",
+   "alongM": 65.49,
+   "widthM": 5.6,
+   "eavesM": 16.24,
+   "roofMaxM": 18.51,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163323",
+   "alongM": 71.09,
+   "widthM": 5.6,
+   "eavesM": 15.57,
+   "roofMaxM": 16.04,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164232",
+   "alongM": 76.69,
+   "widthM": 5.6,
+   "eavesM": 15.37,
+   "roofMaxM": 15.85,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156138",
+   "alongM": 81.98,
+   "widthM": 4.98,
+   "eavesM": 15.05,
+   "roofMaxM": 17.65,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163970",
+   "alongM": 86.95,
+   "widthM": 4.96,
+   "eavesM": 14.93,
+   "roofMaxM": 17.56,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163518",
+   "alongM": 91.92,
+   "widthM": 4.98,
+   "eavesM": 12.75,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158892",
+   "alongM": 96.39,
+   "widthM": 3.96,
+   "eavesM": 12.44,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

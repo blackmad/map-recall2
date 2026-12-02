@@ -1,0 +1,41 @@
+{
+ "street": "Eikenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012072923",
+   "addresses": [
+    "Eikenweg 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 27-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000630384"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062310",
+   "addresses": [
+    "Eikenweg 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000630389"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

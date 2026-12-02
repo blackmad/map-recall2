@@ -1,0 +1,100 @@
+{
+ "street": "Jacob Obrechtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012065798",
+   "addresses": [
+    "Jacob Obrechtstraat 86",
+    "Jacob Obrechtstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000679942"
+    },
+    {
+     "address": "Jacob Obrechtstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000679943"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121774",
+   "addresses": [
+    "Jacob Obrechtstraat 82",
+    "Jacob Obrechtstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000679938"
+    },
+    {
+     "address": "Jacob Obrechtstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000679941"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146113",
+   "addresses": [
+    "Jacob Obrechtstraat 78",
+    "Jacob Obrechtstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000679931"
+    },
+    {
+     "address": "Jacob Obrechtstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000679935"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109686",
+   "addresses": [
+    "Jacob Obrechtstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000679927"
+    },
+    {
+     "address": "Nicolaas Maesstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000750854"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

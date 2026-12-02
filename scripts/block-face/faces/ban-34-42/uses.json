@@ -1,0 +1,96 @@
+{
+ "street": "Banstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012085425",
+   "addresses": [
+    "Banstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000577127"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070121",
+   "addresses": [
+    "Banstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000577126"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142196",
+   "addresses": [
+    "Banstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 282,
+     "bagId": "0363010000577125"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111065",
+   "addresses": [
+    "Banstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000577124"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012184863",
+   "addresses": [],
+   "groundUnits": [],
+   "units": 0,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086333",
+   "addresses": [
+    "Banstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 34",
+     "use": "kantoorfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000577123"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

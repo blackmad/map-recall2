@@ -1,0 +1,301 @@
+{
+ "street": "Heinzestraat",
+ "seed": "0363100012130151",
+ "members": [
+  "0363100012130151",
+  "0363100012062539",
+  "0363100012121517",
+  "0363100012108722",
+  "0363100012076562",
+  "0363100012147832",
+  "0363100012121695"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012121695 (face continues: 106926)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061926",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012064104",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012065316",
+   "reason": "frontage 74.4 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012067423",
+   "reason": "frontage 33.0 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012068409",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012070083",
+   "reason": "frontage 45.0 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012072812",
+   "reason": "frontage 52.2 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012075176",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012076543",
+   "reason": "frontage 67.5 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012077440",
+   "reason": "frontage 37.4 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012078430",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012079477",
+   "reason": "frontage 48.6 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012079949",
+   "reason": "frontage 40.7 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012083972",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012085425",
+   "reason": "frontage 58.8 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012086316",
+   "reason": "frontage 46.1 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012091786",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012093676",
+   "reason": "frontage 55.2 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012093975",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012093999",
+   "reason": "frontage 47.1 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012096682",
+   "reason": "frontage 54.6 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012097142",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012099055",
+   "reason": "sightline to Heinzestraat crosses 0363100012122255"
+  },
+  {
+   "pandId": "0363100012109064",
+   "reason": "frontage 55.7 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012118801",
+   "reason": "frontage 60.1 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012120258",
+   "reason": "frontage 43.7 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012120956",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012121336",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012121843",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012130475",
+   "reason": "frontage 44.9 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012131746",
+   "reason": "sightline to Heinzestraat crosses 0363100012093975"
+  },
+  {
+   "pandId": "0363100012134293",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012143917",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012144493",
+   "reason": "frontage 38.7 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012145993",
+   "reason": "frontage 43.4 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012146538",
+   "reason": "frontage 39.7 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012150414",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012154962",
+   "reason": "frontage 63.6 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012156533",
+   "reason": "frontage 31.2 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012207168",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012236746",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012236749",
+   "reason": "no frontage on Heinzestraat: No footprint edge faces Heinzestraat"
+  },
+  {
+   "pandId": "0363100012237196",
+   "reason": "frontage 39.2 m from Heinzestraat"
+  },
+  {
+   "pandId": "0363100012074574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140050",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012130151",
+   "alongM": 0,
+   "widthM": 7.44,
+   "eavesM": 9.92,
+   "roofMaxM": 11.65,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012062539",
+   "alongM": 9.37,
+   "widthM": 7.65,
+   "eavesM": 11.17,
+   "roofMaxM": 11.2,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012121517",
+   "alongM": 16.93,
+   "widthM": 7.48,
+   "eavesM": 11.11,
+   "roofMaxM": 11.12,
+   "storeys3dbag": 3,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012108722",
+   "alongM": 24.41,
+   "widthM": 7.49,
+   "eavesM": 11.07,
+   "roofMaxM": 11.31,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012076562",
+   "alongM": 30.39,
+   "widthM": 4.47,
+   "eavesM": 11.13,
+   "roofMaxM": 14.69,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012147832",
+   "alongM": 40.67,
+   "widthM": 9.76,
+   "eavesM": 13.67,
+   "roofMaxM": 13.72,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012121695",
+   "alongM": 48.99,
+   "widthM": 6.87,
+   "eavesM": 13.11,
+   "roofMaxM": 13.19,
+   "storeys3dbag": 4,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

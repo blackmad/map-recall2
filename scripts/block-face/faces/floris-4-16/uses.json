@@ -1,0 +1,139 @@
+{
+ "street": "Graaf Florisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012100813",
+   "addresses": [
+    "Graaf Florisstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003702320"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105341",
+   "addresses": [
+    "Graaf Florisstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000649643"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066315",
+   "addresses": [
+    "Graaf Florisstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649635"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100595",
+   "addresses": [
+    "Graaf Florisstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000649627"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068272",
+   "addresses": [
+    "Graaf Florisstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649619"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148405",
+   "addresses": [
+    "Graaf Florisstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000649611"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141823",
+   "addresses": [
+    "Graaf Florisstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000649601"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12909609214,
+     "lngLat": [
+      4.9121853,
+      52.3522921
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  }
+ ]
+}

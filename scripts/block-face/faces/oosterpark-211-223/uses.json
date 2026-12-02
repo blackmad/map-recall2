@@ -1,0 +1,174 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163391",
+   "addresses": [
+    "Tweede Oosterparkstraat 211"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 211-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000553537"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162382",
+   "addresses": [
+    "Tweede Oosterparkstraat 213"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 213-H",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000553540"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159238",
+   "addresses": [
+    "Tweede Oosterparkstraat 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 215-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000553543"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160653",
+   "addresses": [
+    "Tweede Oosterparkstraat 217"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 217-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000553546"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164053",
+   "addresses": [
+    "Tweede Oosterparkstraat 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 219-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000553549"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236542",
+   "addresses": [
+    "Tweede Oosterparkstraat 221",
+    "Tweede Oosterparkstraat 221A",
+    "Tweede Oosterparkstraat 221B",
+    "Tweede Oosterparkstraat 221C",
+    "Tweede Oosterparkstraat 221F",
+    "Tweede Oosterparkstraat 221D",
+    "Tweede Oosterparkstraat 221E",
+    "Tweede Oosterparkstraat 221H",
+    "Tweede Oosterparkstraat 221G",
+    "Tweede Oosterparkstraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 221A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012134146"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012134147"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012134148"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012134149"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012134150"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012134151"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012134152"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012134153"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001036206"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 223",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000553552"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 221",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 815,
+     "bagId": "0363010012077474"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

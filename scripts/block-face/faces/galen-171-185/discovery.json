@@ -1,0 +1,318 @@
+{
+ "street": "Jan van Galenstraat",
+ "seed": "0363100012112779",
+ "members": [
+  "0363100012112779",
+  "0363100012068931",
+  "0363100012101940",
+  "0363100012110308",
+  "0363100012102352"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012143309 68.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012102352 (face continues: 077974 074165 074337 065225 079437 109576 065227 110054 071328 073858 086667)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061557",
+   "reason": "frontage 51.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012063628",
+   "reason": "frontage 39.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012064693",
+   "reason": "frontage 58.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012064777",
+   "reason": "frontage 56.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012065215",
+   "reason": "frontage 42.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012068343",
+   "reason": "frontage 41.9 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012074601",
+   "reason": "frontage 39.7 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012081400",
+   "reason": "frontage 67.8 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012087000",
+   "reason": "frontage 58.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012087926",
+   "reason": "frontage 66.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012091896",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012117325"
+  },
+  {
+   "pandId": "0363100012099572",
+   "reason": "frontage 119.9 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012100276",
+   "reason": "frontage 103.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012103993",
+   "reason": "frontage 75.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012106545",
+   "reason": "frontage 35.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012110564",
+   "reason": "frontage 39.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012110751",
+   "reason": "frontage 75.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012112210",
+   "reason": "frontage 115.8 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012117325",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012143309"
+  },
+  {
+   "pandId": "0363100012118151",
+   "reason": "frontage 61.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012121877",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012091896"
+  },
+  {
+   "pandId": "0363100012123033",
+   "reason": "frontage 63.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012124192",
+   "reason": "frontage 65.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012130146",
+   "reason": "frontage 90.9 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012130175",
+   "reason": "frontage 35.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012137731",
+   "reason": "frontage 97.1 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012138227",
+   "reason": "frontage 68.5 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012144487",
+   "reason": "frontage 49.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012146475",
+   "reason": "frontage 109.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012148393",
+   "reason": "frontage 59.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012155572",
+   "reason": "frontage 106.8 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012183832",
+   "reason": "frontage 44.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012188119",
+   "reason": "frontage 44.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012188289",
+   "reason": "frontage 37.5 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012190576",
+   "reason": "frontage 44.6 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012193119",
+   "reason": "frontage 43.7 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012193120",
+   "reason": "frontage 43.8 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012193121",
+   "reason": "frontage 41.9 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012193122",
+   "reason": "frontage 41.9 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012194220",
+   "reason": "frontage 46.3 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012201871",
+   "reason": "frontage 47.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012214607",
+   "reason": "frontage 45.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012215937",
+   "reason": "frontage 47.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012215938",
+   "reason": "frontage 49.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012216878",
+   "reason": "frontage 39.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012217346",
+   "reason": "frontage 50.2 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012220159",
+   "reason": "frontage 49.1 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012222871",
+   "reason": "frontage 45.4 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012223888",
+   "reason": "frontage 51.0 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012226265",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012073123"
+  },
+  {
+   "pandId": "0363100012226266",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012105273"
+  },
+  {
+   "pandId": "0363100012226267",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012143255"
+  },
+  {
+   "pandId": "0363100012230011",
+   "reason": "frontage 46.7 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012230385",
+   "reason": "no frontage on Jan van Galenstraat: No footprint edge faces Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012230386",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012143255"
+  },
+  {
+   "pandId": "0363100012230387",
+   "reason": "sightline to Jan van Galenstraat crosses 0363100012073123"
+  },
+  {
+   "pandId": "0363100012231298",
+   "reason": "frontage 56.8 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012231299",
+   "reason": "frontage 50.1 m from Jan van Galenstraat"
+  },
+  {
+   "pandId": "0363100012071557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075000",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012112779",
+   "alongM": 0,
+   "widthM": 4.98,
+   "eavesM": 4.53,
+   "roofMaxM": 19.98,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068931",
+   "alongM": 12.86,
+   "widthM": 6.26,
+   "eavesM": 16.88,
+   "roofMaxM": 20.15,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012101940",
+   "alongM": 18.93,
+   "widthM": 6.26,
+   "eavesM": 16.95,
+   "roofMaxM": 20.22,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110308",
+   "alongM": 25,
+   "widthM": 6.26,
+   "eavesM": 16.86,
+   "roofMaxM": 20.14,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102352",
+   "alongM": 31.93,
+   "widthM": 8,
+   "eavesM": 16.88,
+   "roofMaxM": 20.73,
+   "storeys3dbag": 0,
+   "builtYear": 1931,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

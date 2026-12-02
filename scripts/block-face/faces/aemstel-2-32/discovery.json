@@ -1,0 +1,1054 @@
+{
+ "street": "Gijsbrecht van Aemstelstraat",
+ "seed": "0363100012157833",
+ "members": [
+  "0363100012159156",
+  "0363100012159677",
+  "0363100012153626",
+  "0363100012163544",
+  "0363100012156924",
+  "0363100012152314",
+  "0363100012153577",
+  "0363100012162855",
+  "0363100012153378",
+  "0363100012158472",
+  "0363100012163431",
+  "0363100012152527",
+  "0363100012153545",
+  "0363100012164471",
+  "0363100012157833"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012157833 (face continues: 236374)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 236.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012066315",
+   "reason": "frontage 117.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012068272",
+   "reason": "frontage 117.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012073336",
+   "reason": "frontage 175.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012074387",
+   "reason": "frontage 70.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012082270",
+   "reason": "frontage 31.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012083651",
+   "reason": "frontage 74.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012084240",
+   "reason": "frontage 65.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012091167",
+   "reason": "frontage 36.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012095997",
+   "reason": "frontage 95.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012096035",
+   "reason": "frontage 46.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012100595",
+   "reason": "frontage 117.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012100813",
+   "reason": "frontage 117.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012105341",
+   "reason": "frontage 117.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012105572",
+   "reason": "frontage 50.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012110278",
+   "reason": "frontage 44.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012110470",
+   "reason": "frontage 56.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012111896",
+   "reason": "frontage 200.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012113419",
+   "reason": "frontage 181.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012114346",
+   "reason": "frontage 79.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012118289",
+   "reason": "frontage 84.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012120551",
+   "reason": "frontage 201.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012123499",
+   "reason": "frontage 41.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012123594",
+   "reason": "frontage 201.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012064241",
+   "reason": "frontage 179.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012065574",
+   "reason": "frontage 154.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012074497",
+   "reason": "frontage 88.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012078805",
+   "reason": "frontage 61.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012081071",
+   "reason": "frontage 163.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012082909",
+   "reason": "frontage 176.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012084229",
+   "reason": "frontage 167.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012086225",
+   "reason": "frontage 160.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012086797",
+   "reason": "frontage 32.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012089068",
+   "reason": "frontage 178.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012089131",
+   "reason": "frontage 161.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012091324",
+   "reason": "frontage 52.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012093330",
+   "reason": "frontage 184.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012098109",
+   "reason": "frontage 83.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012098693",
+   "reason": "frontage 78.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012102807",
+   "reason": "frontage 79.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012105072",
+   "reason": "frontage 156.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012105882",
+   "reason": "frontage 84.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012108058",
+   "reason": "frontage 173.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012110504",
+   "reason": "frontage 136.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012115496",
+   "reason": "frontage 32.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012121059",
+   "reason": "no frontage on Gijsbrecht van Aemstelstraat: No footprint edge faces Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012123842",
+   "reason": "frontage 74.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012140061",
+   "reason": "frontage 69.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012141823",
+   "reason": "frontage 117.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012145392",
+   "reason": "frontage 79.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012148405",
+   "reason": "frontage 117.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012150987",
+   "reason": "frontage 90.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012153419",
+   "reason": "frontage 173.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155989",
+   "reason": "frontage 174.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155997",
+   "reason": "frontage 90.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012156138",
+   "reason": "frontage 91.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012156293",
+   "reason": "frontage 173.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012156782",
+   "reason": "frontage 90.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012133926",
+   "reason": "frontage 52.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012134158",
+   "reason": "frontage 172.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012136257",
+   "reason": "frontage 169.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012138521",
+   "reason": "no frontage on Gijsbrecht van Aemstelstraat: No footprint edge faces Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012141621",
+   "reason": "frontage 164.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012142532",
+   "reason": "frontage 62.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012147456",
+   "reason": "frontage 165.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012152358",
+   "reason": "frontage 86.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012152590",
+   "reason": "frontage 154.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012152742",
+   "reason": "frontage 132.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012152855",
+   "reason": "frontage 172.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012152975",
+   "reason": "frontage 79.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012153009",
+   "reason": "frontage 163.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012153307",
+   "reason": "frontage 87.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012153349",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012084266"
+  },
+  {
+   "pandId": "0363100012153442",
+   "reason": "frontage 139.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012153700",
+   "reason": "frontage 165.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012154356",
+   "reason": "frontage 57.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155228",
+   "reason": "frontage 166.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155434",
+   "reason": "frontage 134.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155676",
+   "reason": "frontage 212.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155725",
+   "reason": "frontage 135.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155883",
+   "reason": "frontage 90.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012155988",
+   "reason": "frontage 125.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012156417",
+   "reason": "frontage 131.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012156877",
+   "reason": "frontage 168.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012157477",
+   "reason": "frontage 142.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012157893",
+   "reason": "frontage 168.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158183",
+   "reason": "frontage 155.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158495",
+   "reason": "frontage 148.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158892",
+   "reason": "frontage 88.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158937",
+   "reason": "frontage 175.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159555",
+   "reason": "frontage 90.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160131",
+   "reason": "frontage 175.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160482",
+   "reason": "frontage 90.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160550",
+   "reason": "frontage 90.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161132",
+   "reason": "frontage 174.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012162134",
+   "reason": "frontage 173.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012162245",
+   "reason": "frontage 90.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012162756",
+   "reason": "frontage 90.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012157094",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012236374"
+  },
+  {
+   "pandId": "0363100012157292",
+   "reason": "frontage 152.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012157347",
+   "reason": "frontage 129.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158373",
+   "reason": "frontage 130.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158596",
+   "reason": "frontage 85.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012158977",
+   "reason": "frontage 167.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159091",
+   "reason": "frontage 135.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159126",
+   "reason": "frontage 77.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159413",
+   "reason": "frontage 174.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159639",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012157094"
+  },
+  {
+   "pandId": "0363100012159809",
+   "reason": "frontage 170.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012159886",
+   "reason": "frontage 90.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160353",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012084266"
+  },
+  {
+   "pandId": "0363100012160582",
+   "reason": "frontage 91.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160739",
+   "reason": "frontage 132.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012160932",
+   "reason": "frontage 164.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161288",
+   "reason": "frontage 35.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161524",
+   "reason": "frontage 41.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161552",
+   "reason": "frontage 124.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161631",
+   "reason": "frontage 91.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161648",
+   "reason": "frontage 169.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161737",
+   "reason": "frontage 138.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161905",
+   "reason": "frontage 133.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012161939",
+   "reason": "frontage 92.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012162386",
+   "reason": "frontage 122.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163194",
+   "reason": "frontage 90.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163323",
+   "reason": "frontage 90.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163518",
+   "reason": "frontage 92.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163970",
+   "reason": "frontage 91.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164126",
+   "reason": "frontage 175.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164232",
+   "reason": "frontage 91.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "frontage 174.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165456",
+   "reason": "frontage 90.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012166250",
+   "reason": "frontage 161.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012186004",
+   "reason": "frontage 70.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012188453",
+   "reason": "frontage 174.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163023",
+   "reason": "frontage 35.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163166",
+   "reason": "frontage 128.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012163641",
+   "reason": "frontage 140.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164051",
+   "reason": "frontage 125.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164200",
+   "reason": "frontage 89.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164352",
+   "reason": "frontage 138.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164380",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012084266"
+  },
+  {
+   "pandId": "0363100012164414",
+   "reason": "frontage 169.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164669",
+   "reason": "frontage 123.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164771",
+   "reason": "frontage 166.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164785",
+   "reason": "frontage 123.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164871",
+   "reason": "frontage 89.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012164907",
+   "reason": "frontage 164.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165133",
+   "reason": "frontage 78.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165581",
+   "reason": "frontage 129.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165916",
+   "reason": "frontage 85.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165944",
+   "reason": "frontage 159.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012165979",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012236374"
+  },
+  {
+   "pandId": "0363100012166202",
+   "reason": "frontage 137.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012166663",
+   "reason": "frontage 88.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012166681",
+   "reason": "frontage 65.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012166903",
+   "reason": "frontage 126.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012167247",
+   "reason": "frontage 90.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012167351",
+   "reason": "frontage 47.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012190880",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012162659"
+  },
+  {
+   "pandId": "0363100012191447",
+   "reason": "frontage 85.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012195475",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012152515"
+  },
+  {
+   "pandId": "0363100012196831",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012163176"
+  },
+  {
+   "pandId": "0363100012199657",
+   "reason": "frontage 104.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012200739",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012116968"
+  },
+  {
+   "pandId": "0363100012201957",
+   "reason": "frontage 149.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012204394",
+   "reason": "frontage 149.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012211754",
+   "reason": "no frontage on Gijsbrecht van Aemstelstraat: No footprint edge faces Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012211755",
+   "reason": "no frontage on Gijsbrecht van Aemstelstraat: No footprint edge faces Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012229049",
+   "reason": "frontage 31.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012229050",
+   "reason": "frontage 34.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012236275",
+   "reason": "frontage 128.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012236544",
+   "reason": "frontage 201.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012237344",
+   "reason": "frontage 116.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012241501",
+   "reason": "frontage 117.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012246905",
+   "reason": "frontage 100.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012204619",
+   "reason": "frontage 142.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012204620",
+   "reason": "frontage 140.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012204621",
+   "reason": "frontage 136.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012207315",
+   "reason": "frontage 84.4 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012208254",
+   "reason": "frontage 149.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012209779",
+   "reason": "frontage 166.0 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012214301",
+   "reason": "frontage 145.3 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012215222",
+   "reason": "frontage 152.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012219584",
+   "reason": "frontage 148.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012219660",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012120195"
+  },
+  {
+   "pandId": "0363100012220998",
+   "reason": "frontage 182.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012224183",
+   "reason": "frontage 158.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012230633",
+   "reason": "frontage 150.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012230986",
+   "reason": "frontage 145.6 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012233121",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012159797"
+  },
+  {
+   "pandId": "0363100012236284",
+   "reason": "frontage 204.9 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012236364",
+   "reason": "frontage 52.8 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012236632",
+   "reason": "frontage 204.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012251309",
+   "reason": "frontage 122.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012251339",
+   "reason": "frontage 48.2 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012251340",
+   "reason": "frontage 41.7 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012253735",
+   "reason": "frontage 107.1 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012254412",
+   "reason": "frontage 108.5 m from Gijsbrecht van Aemstelstraat"
+  },
+  {
+   "pandId": "0363100012254531",
+   "reason": "sightline to Gijsbrecht van Aemstelstraat crosses 0363100012157833"
+  },
+  {
+   "pandId": "0363100012071578",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084266",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120195",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153533",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153811",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162659",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159782",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159797",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166866",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012159156",
+   "alongM": -102.86,
+   "widthM": 6.82,
+   "eavesM": 14.25,
+   "roofMaxM": 14.3,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159677",
+   "alongM": -96.6,
+   "widthM": 5.71,
+   "eavesM": 14.47,
+   "roofMaxM": 14.48,
+   "storeys3dbag": 4,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153626",
+   "alongM": -90.92,
+   "widthM": 5.71,
+   "eavesM": 14.5,
+   "roofMaxM": 14.51,
+   "storeys3dbag": 4,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163544",
+   "alongM": -85.18,
+   "widthM": 5.74,
+   "eavesM": 14.48,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 4,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156924",
+   "alongM": -79.46,
+   "widthM": 5.7,
+   "eavesM": 14.48,
+   "roofMaxM": 16.49,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152314",
+   "alongM": -73.75,
+   "widthM": 5.74,
+   "eavesM": 14.62,
+   "roofMaxM": 17.19,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153577",
+   "alongM": -67.89,
+   "widthM": 5.96,
+   "eavesM": 14.07,
+   "roofMaxM": 16.66,
+   "storeys3dbag": 5,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162855",
+   "alongM": -53.06,
+   "widthM": 23.69,
+   "eavesM": 10.07,
+   "roofMaxM": 11.44,
+   "storeys3dbag": 0,
+   "builtYear": 1884,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153378",
+   "alongM": -38.23,
+   "widthM": 6,
+   "eavesM": 10.3,
+   "roofMaxM": 10.75,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158472",
+   "alongM": -32.15,
+   "widthM": 6.17,
+   "eavesM": 10.03,
+   "roofMaxM": 10.49,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163431",
+   "alongM": -26.13,
+   "widthM": 5.87,
+   "eavesM": 10.33,
+   "roofMaxM": 10.56,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152527",
+   "alongM": -20.26,
+   "widthM": 5.87,
+   "eavesM": 10.15,
+   "roofMaxM": 10.68,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153545",
+   "alongM": -14.24,
+   "widthM": 6.17,
+   "eavesM": 10.32,
+   "roofMaxM": 10.58,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164471",
+   "alongM": -8.22,
+   "widthM": 5.88,
+   "eavesM": 10.19,
+   "roofMaxM": 10.65,
+   "storeys3dbag": 3,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157833",
+   "alongM": 0,
+   "widthM": 10.55,
+   "eavesM": 13.7,
+   "roofMaxM": 20.5,
+   "storeys3dbag": 5,
+   "builtYear": 1887,
+   "uncertainty": []
+  }
+ ]
+}

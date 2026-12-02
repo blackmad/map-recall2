@@ -1,0 +1,265 @@
+{
+ "street": "Schollenbrugstraat",
+ "seed": "0363100012123759",
+ "members": [
+  "0363100012123759",
+  "0363100012084412"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012084412 (face continues: 093557 111232 135787 067282 064838)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065951",
+   "reason": "frontage 36.6 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012076631",
+   "reason": "frontage 60.2 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012079415",
+   "reason": "frontage 38.4 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012083567",
+   "reason": "frontage 52.6 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012092808",
+   "reason": "frontage 80.6 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012101671",
+   "reason": "frontage 46.2 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012113262",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012233612"
+  },
+  {
+   "pandId": "0363100012116866",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012143160"
+  },
+  {
+   "pandId": "0363100012130459",
+   "reason": "frontage 30.7 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012130717",
+   "reason": "frontage 48.3 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012133731",
+   "reason": "frontage 39.0 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012136033",
+   "reason": "frontage 53.9 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012136198",
+   "reason": "frontage 38.0 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012136461",
+   "reason": "frontage 83.4 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012138654",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012064838"
+  },
+  {
+   "pandId": "0363100012143160",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012237395"
+  },
+  {
+   "pandId": "0363100012143776",
+   "reason": "frontage 50.1 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012150322",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012064838"
+  },
+  {
+   "pandId": "0363100012152341",
+   "reason": "frontage 59.8 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012153649",
+   "reason": "frontage 43.7 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012153735",
+   "reason": "frontage 60.1 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012154292",
+   "reason": "frontage 68.2 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012156822",
+   "reason": "frontage 72.3 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012157050",
+   "reason": "frontage 32.1 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012158766",
+   "reason": "frontage 49.5 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012160129",
+   "reason": "frontage 55.2 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012161478",
+   "reason": "frontage 56.2 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012162996",
+   "reason": "frontage 37.9 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012167235",
+   "reason": "frontage 63.9 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012190213",
+   "reason": "frontage 31.1 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012195342",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012195343"
+  },
+  {
+   "pandId": "0363100012195343",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012233626"
+  },
+  {
+   "pandId": "0363100012206399",
+   "reason": "frontage 39.4 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012218784",
+   "reason": "sightline to Schollenbrugstraat crosses 0363100012237395"
+  },
+  {
+   "pandId": "0363100012233522",
+   "reason": "frontage 75.4 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012236301",
+   "reason": "frontage 60.6 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012241087",
+   "reason": "frontage 74.3 m from Schollenbrugstraat"
+  },
+  {
+   "pandId": "0363100012064690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066223",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069472",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095601",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115218",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126407",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141805",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146974",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148874",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151977",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012123759",
+   "alongM": 0,
+   "widthM": 9.66,
+   "eavesM": 13.06,
+   "roofMaxM": 19.02,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012084412",
+   "alongM": 8.24,
+   "widthM": 6.83,
+   "eavesM": 13.05,
+   "roofMaxM": 19.2,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

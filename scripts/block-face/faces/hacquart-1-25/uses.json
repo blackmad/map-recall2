@@ -1,0 +1,240 @@
+{
+ "street": "Hacquartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012078027",
+   "addresses": [
+    "Hacquartstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000657911"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114765",
+   "addresses": [
+    "Hacquartstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000657913"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138831",
+   "addresses": [
+    "Hacquartstraat 5",
+    "Hacquartstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000657917"
+    },
+    {
+     "address": "Hacquartstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000657918"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088385",
+   "addresses": [
+    "Hacquartstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000657920"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103319",
+   "addresses": [
+    "Hacquartstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000657924"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068416",
+   "addresses": [
+    "Hacquartstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000657928"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081949",
+   "addresses": [
+    "Hacquartstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000657930"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132164",
+   "addresses": [
+    "Hacquartstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 398,
+     "bagId": "0363010000657932"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114577",
+   "addresses": [
+    "Hacquartstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 476,
+     "bagId": "0363010000657934"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139128",
+   "addresses": [
+    "Hacquartstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000657936"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098114",
+   "addresses": [
+    "Hacquartstraat 19A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000657937"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090632",
+   "addresses": [
+    "Hacquartstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000657939"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117654",
+   "addresses": [
+    "Hacquartstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000657941"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120998",
+   "addresses": [
+    "Hacquartstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000657945"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

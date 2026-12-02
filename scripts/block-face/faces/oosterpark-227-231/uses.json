@@ -1,0 +1,57 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152923",
+   "addresses": [
+    "Tweede Oosterparkstraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 227",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 1308,
+     "bagId": "0363010000553556"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162966",
+   "addresses": [
+    "Tweede Oosterparkstraat 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 229-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000553558"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155970",
+   "addresses": [
+    "Tweede Oosterparkstraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 8",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000957020"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

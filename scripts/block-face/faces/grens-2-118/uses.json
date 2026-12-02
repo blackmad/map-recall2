@@ -1,0 +1,374 @@
+{
+ "street": "Grensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012098109",
+   "addresses": [
+    "Grensstraat 100",
+    "Grensstraat 102",
+    "Grensstraat 104",
+    "Grensstraat 106",
+    "Grensstraat 108",
+    "Grensstraat 110",
+    "Grensstraat 112",
+    "Grensstraat 114",
+    "Grensstraat 116",
+    "Grensstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000949843"
+    },
+    {
+     "address": "Grensstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000949844"
+    },
+    {
+     "address": "Grensstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000949845"
+    },
+    {
+     "address": "Grensstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000949846"
+    },
+    {
+     "address": "Grensstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949847"
+    },
+    {
+     "address": "Grensstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949848"
+    },
+    {
+     "address": "Grensstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949849"
+    },
+    {
+     "address": "Grensstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949850"
+    },
+    {
+     "address": "Grensstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949852"
+    },
+    {
+     "address": "Grensstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000949853"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158596",
+   "addresses": [
+    "Grensstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000650421"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165916",
+   "addresses": [
+    "Grensstraat 22",
+    "Grensstraat 22A",
+    "Grensstraat 22B",
+    "Grensstraat 22C",
+    "Grensstraat 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000650418"
+    },
+    {
+     "address": "Grensstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010011957695"
+    },
+    {
+     "address": "Grensstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010011957696"
+    },
+    {
+     "address": "Grensstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010011957697"
+    },
+    {
+     "address": "Grensstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011957698"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152358",
+   "addresses": [
+    "Grensstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 239,
+     "bagId": "0363010001169566"
+    },
+    {
+     "address": "Grensstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 237,
+     "bagId": "0363010012132792"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153307",
+   "addresses": [
+    "Grensstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000650406"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166663",
+   "addresses": [
+    "Grensstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000650402"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074497",
+   "addresses": [
+    "Grensstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010001002162"
+    },
+    {
+     "address": "Grensstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010012154967"
+    },
+    {
+     "address": "Grensstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012565842"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164200",
+   "addresses": [
+    "Grensstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000650390"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159886",
+   "addresses": [
+    "Grensstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000650384"
+    },
+    {
+     "address": "Grensstraat 10-2",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000650385"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161631",
+   "addresses": [
+    "Grensstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000650380"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160582",
+   "addresses": [
+    "Grensstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000650368"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161939",
+   "addresses": [
+    "Grensstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000650362"
+    },
+    {
+     "address": "Grensstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012568805"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167247",
+   "addresses": [
+    "Grensstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000650356"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165133",
+   "addresses": [
+    "Grensstraat 2B",
+    "Grensstraat 2A",
+    "Grensstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 72G",
+     "use": "woonfunctie",
+     "areaM2": 305,
+     "bagId": "0363010001043456"
+    },
+    {
+     "address": "Grensstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012095451"
+    },
+    {
+     "address": "Weesperzijde 71",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010001044281"
+    },
+    {
+     "address": "Weesperzijde 72H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001044302"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

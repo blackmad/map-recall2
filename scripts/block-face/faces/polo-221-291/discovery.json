@@ -1,0 +1,2376 @@
+{
+ "street": "Marco Polostraat",
+ "seed": "0363100012096961",
+ "members": [
+  "0363100012096961",
+  "0363100012114761",
+  "0363100012107252",
+  "0363100012140017",
+  "0363100012089151",
+  "0363100012124707",
+  "0363100012134709",
+  "0363100012136305",
+  "0363100012117012",
+  "0363100012121246",
+  "0363100012097410",
+  "0363100012061480",
+  "0363100012131019",
+  "0363100012075528",
+  "0363100012096021",
+  "0363100012106524"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012093459 41.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012106524 (face continues: 096589 150205 066044 131472 105152 147089 152236 109879 071000 081705 067744 066335)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064112",
+   "reason": "frontage 199.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068706",
+   "reason": "frontage 171.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012061253",
+   "reason": "frontage 43.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012061604",
+   "reason": "frontage 42.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012061790",
+   "reason": "frontage 136.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062057",
+   "reason": "frontage 140.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062061",
+   "reason": "frontage 111.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "frontage 115.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062259",
+   "reason": "frontage 138.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062411",
+   "reason": "frontage 179.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012062999",
+   "reason": "frontage 188.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012063139",
+   "reason": "frontage 104.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 161.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012063786",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012063890",
+   "reason": "frontage 156.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064061",
+   "reason": "frontage 51.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064136",
+   "reason": "frontage 80.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064172",
+   "reason": "frontage 79.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064173",
+   "reason": "frontage 51.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064202",
+   "reason": "frontage 104.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064551",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012064784",
+   "reason": "frontage 140.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012065062",
+   "reason": "frontage 108.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012065765",
+   "reason": "frontage 51.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012065913",
+   "reason": "frontage 147.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012065988",
+   "reason": "frontage 182.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012066767",
+   "reason": "frontage 33.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012066866",
+   "reason": "frontage 141.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 121.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012067469",
+   "reason": "frontage 167.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012067636",
+   "reason": "frontage 44.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012067968",
+   "reason": "frontage 120.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068123",
+   "reason": "frontage 62.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "frontage 114.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068378",
+   "reason": "frontage 137.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068447",
+   "reason": "frontage 50.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068598",
+   "reason": "sightline to Marco Polostraat crosses 0363100012069348"
+  },
+  {
+   "pandId": "0363100012068685",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068815",
+   "reason": "frontage 115.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012068832",
+   "reason": "frontage 79.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012069574",
+   "reason": "frontage 76.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070225",
+   "reason": "frontage 140.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070990",
+   "reason": "frontage 172.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012073746",
+   "reason": "frontage 170.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070389",
+   "reason": "frontage 45.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070421",
+   "reason": "frontage 143.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070651",
+   "reason": "frontage 123.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070695",
+   "reason": "frontage 83.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070848",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 114.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 155.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012071745",
+   "reason": "frontage 145.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012072351",
+   "reason": "frontage 186.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012073356",
+   "reason": "frontage 144.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012073763",
+   "reason": "frontage 49.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012073771",
+   "reason": "frontage 123.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012073852",
+   "reason": "frontage 45.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012074860",
+   "reason": "frontage 142.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012075011",
+   "reason": "frontage 174.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012075270",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012075573",
+   "reason": "frontage 45.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012076546",
+   "reason": "frontage 74.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012076734",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012077667",
+   "reason": "frontage 93.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012077755",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012078090",
+   "reason": "frontage 56.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "frontage 130.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012078348",
+   "reason": "frontage 176.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012078910",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012078998",
+   "reason": "frontage 84.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012079023",
+   "reason": "frontage 86.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012079120",
+   "reason": "sightline to Marco Polostraat crosses 0363100012096961"
+  },
+  {
+   "pandId": "0363100012079439",
+   "reason": "frontage 137.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012079551",
+   "reason": "frontage 158.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012079628",
+   "reason": "sightline to Marco Polostraat crosses 0363100012120095"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 114.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 148.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080137",
+   "reason": "frontage 115.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080193",
+   "reason": "frontage 99.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 136.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080829",
+   "reason": "frontage 39.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080838",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012085815",
+   "reason": "frontage 205.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012080856",
+   "reason": "frontage 39.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012081251",
+   "reason": "sightline to Marco Polostraat crosses 0363100012068598"
+  },
+  {
+   "pandId": "0363100012082062",
+   "reason": "frontage 40.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012082135",
+   "reason": "frontage 113.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 114.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012082283",
+   "reason": "frontage 124.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012082701",
+   "reason": "frontage 163.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012082813",
+   "reason": "frontage 107.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "frontage 142.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012083205",
+   "reason": "frontage 182.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 114.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012083715",
+   "reason": "frontage 127.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012083874",
+   "reason": "frontage 44.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012084243",
+   "reason": "frontage 144.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012084800",
+   "reason": "frontage 44.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012084878",
+   "reason": "frontage 180.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "frontage 176.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012085532",
+   "reason": "frontage 98.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012086123",
+   "reason": "frontage 185.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012086205",
+   "reason": "frontage 130.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012086424",
+   "reason": "frontage 193.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012086840",
+   "reason": "frontage 74.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012087018",
+   "reason": "sightline to Marco Polostraat crosses 0363100012079628"
+  },
+  {
+   "pandId": "0363100012087127",
+   "reason": "sightline to Marco Polostraat crosses 0363100012086058"
+  },
+  {
+   "pandId": "0363100012087248",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012087704",
+   "reason": "frontage 136.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012087770",
+   "reason": "frontage 54.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012088045",
+   "reason": "frontage 203.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012088293",
+   "reason": "frontage 150.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012088403",
+   "reason": "frontage 97.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012088641",
+   "reason": "frontage 149.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012088726",
+   "reason": "frontage 39.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012089218",
+   "reason": "frontage 102.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012089507",
+   "reason": "frontage 152.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 131.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012089865",
+   "reason": "frontage 81.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012089870",
+   "reason": "frontage 169.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090345",
+   "reason": "sightline to Marco Polostraat crosses 0363100012086058"
+  },
+  {
+   "pandId": "0363100012090356",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 114.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090763",
+   "reason": "frontage 164.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090824",
+   "reason": "frontage 39.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012095403",
+   "reason": "frontage 167.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 161.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012090910",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012091026",
+   "reason": "frontage 103.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012091079",
+   "reason": "frontage 44.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012091357",
+   "reason": "frontage 53.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "frontage 129.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012091704",
+   "reason": "sightline to Marco Polostraat crosses 0363100012099541"
+  },
+  {
+   "pandId": "0363100012091990",
+   "reason": "frontage 146.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012092044",
+   "reason": "frontage 48.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012092098",
+   "reason": "frontage 88.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012092430",
+   "reason": "frontage 50.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012092556",
+   "reason": "frontage 42.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012093102",
+   "reason": "frontage 41.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012093773",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012094286",
+   "reason": "frontage 146.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012094327",
+   "reason": "frontage 36.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012094610",
+   "reason": "frontage 137.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012094960",
+   "reason": "frontage 39.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012095065",
+   "reason": "frontage 100.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012095353",
+   "reason": "frontage 168.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012095530",
+   "reason": "frontage 157.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012096089",
+   "reason": "frontage 44.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012096302",
+   "reason": "sightline to Marco Polostraat crosses 0363100012079120"
+  },
+  {
+   "pandId": "0363100012096476",
+   "reason": "frontage 139.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012096629",
+   "reason": "frontage 73.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012096977",
+   "reason": "frontage 151.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012097029",
+   "reason": "frontage 42.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012097074",
+   "reason": "frontage 144.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012097274",
+   "reason": "frontage 132.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012097319",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012098148",
+   "reason": "frontage 68.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012098500",
+   "reason": "frontage 149.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "frontage 115.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012098910",
+   "reason": "frontage 181.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012099114",
+   "reason": "frontage 194.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012099731",
+   "reason": "frontage 151.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104930",
+   "reason": "frontage 213.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012099808",
+   "reason": "frontage 44.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012099867",
+   "reason": "frontage 52.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012099924",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012100558",
+   "reason": "frontage 206.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012100708",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012101115",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012101228",
+   "reason": "frontage 45.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012101336",
+   "reason": "frontage 100.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012101364",
+   "reason": "sightline to Marco Polostraat crosses 0363100012106108"
+  },
+  {
+   "pandId": "0363100012101456",
+   "reason": "frontage 115.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "frontage 134.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012102945",
+   "reason": "frontage 113.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012102998",
+   "reason": "frontage 69.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012103113",
+   "reason": "frontage 133.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012103507",
+   "reason": "frontage 104.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012103732",
+   "reason": "sightline to Marco Polostraat crosses 0363100012093459"
+  },
+  {
+   "pandId": "0363100012103940",
+   "reason": "frontage 82.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104469",
+   "reason": "frontage 124.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104546",
+   "reason": "frontage 143.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "frontage 114.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104822",
+   "reason": "frontage 104.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012104890",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012105586",
+   "reason": "frontage 50.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012105588",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012106081",
+   "reason": "frontage 114.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012106108",
+   "reason": "sightline to Marco Polostraat crosses 0363100012149681"
+  },
+  {
+   "pandId": "0363100012106659",
+   "reason": "frontage 187.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012106998",
+   "reason": "sightline to Marco Polostraat crosses 0363100012073738"
+  },
+  {
+   "pandId": "0363100012107315",
+   "reason": "sightline to Marco Polostraat crosses 0363100012093459"
+  },
+  {
+   "pandId": "0363100012107343",
+   "reason": "frontage 57.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012107408",
+   "reason": "sightline to Marco Polostraat crosses 0363100012093459"
+  },
+  {
+   "pandId": "0363100012107448",
+   "reason": "frontage 80.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012107821",
+   "reason": "frontage 156.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012107849",
+   "reason": "frontage 127.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012108056",
+   "reason": "frontage 45.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012108415",
+   "reason": "frontage 152.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012108587",
+   "reason": "frontage 78.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012108800",
+   "reason": "frontage 113.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012109163",
+   "reason": "frontage 153.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012109587",
+   "reason": "frontage 42.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012109635",
+   "reason": "frontage 72.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012115487",
+   "reason": "frontage 212.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012115735",
+   "reason": "frontage 171.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012118042",
+   "reason": "frontage 165.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012119446",
+   "reason": "frontage 169.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012109724",
+   "reason": "frontage 109.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012110182",
+   "reason": "frontage 75.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012110400",
+   "reason": "frontage 112.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012110500",
+   "reason": "frontage 136.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "frontage 130.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012111407",
+   "reason": "frontage 110.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012111451",
+   "reason": "frontage 71.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012111751",
+   "reason": "frontage 108.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012112481",
+   "reason": "frontage 98.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012112996",
+   "reason": "frontage 40.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113053",
+   "reason": "frontage 164.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113409",
+   "reason": "frontage 73.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113438",
+   "reason": "frontage 165.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 119.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113783",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "frontage 147.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012114144",
+   "reason": "frontage 168.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012114373",
+   "reason": "frontage 42.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012114395",
+   "reason": "frontage 188.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012114417",
+   "reason": "frontage 135.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "frontage 114.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012115308",
+   "reason": "frontage 106.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012115671",
+   "reason": "frontage 125.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012115682",
+   "reason": "frontage 69.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012116174",
+   "reason": "frontage 197.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012116514",
+   "reason": "frontage 155.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012116792",
+   "reason": "frontage 143.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012117138",
+   "reason": "frontage 92.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012117400",
+   "reason": "frontage 43.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012117420",
+   "reason": "frontage 170.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012117900",
+   "reason": "frontage 73.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012118576",
+   "reason": "sightline to Marco Polostraat crosses 0363100012086058"
+  },
+  {
+   "pandId": "0363100012118594",
+   "reason": "sightline to Marco Polostraat crosses 0363100012070749"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 125.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 160.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012119552",
+   "reason": "frontage 173.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012119877",
+   "reason": "frontage 81.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120095",
+   "reason": "sightline to Marco Polostraat crosses 0363100012126620"
+  },
+  {
+   "pandId": "0363100012123196",
+   "reason": "frontage 209.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012127196",
+   "reason": "frontage 198.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 119.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "frontage 113.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120571",
+   "reason": "frontage 125.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120890",
+   "reason": "frontage 92.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012120991",
+   "reason": "frontage 162.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 154.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012121587",
+   "reason": "frontage 49.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012121666",
+   "reason": "frontage 72.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012121672",
+   "reason": "frontage 43.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122077",
+   "reason": "frontage 132.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122091",
+   "reason": "frontage 144.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122189",
+   "reason": "frontage 34.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122230",
+   "reason": "frontage 41.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122261",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 114.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012123141",
+   "reason": "frontage 114.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012123291",
+   "reason": "frontage 136.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012123376",
+   "reason": "frontage 71.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012123394",
+   "reason": "frontage 141.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012123770",
+   "reason": "frontage 132.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012124120",
+   "reason": "frontage 191.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012124392",
+   "reason": "frontage 159.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012124715",
+   "reason": "frontage 46.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012124819",
+   "reason": "sightline to Marco Polostraat crosses 0363100012115017"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "frontage 161.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125024",
+   "reason": "frontage 76.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125064",
+   "reason": "frontage 139.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 149.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125148",
+   "reason": "frontage 115.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125198",
+   "reason": "frontage 43.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125417",
+   "reason": "frontage 43.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012125640",
+   "reason": "frontage 79.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126326",
+   "reason": "frontage 74.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126332",
+   "reason": "frontage 45.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126463",
+   "reason": "frontage 41.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126587",
+   "reason": "frontage 138.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126623",
+   "reason": "frontage 136.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012126967",
+   "reason": "frontage 99.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "frontage 114.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012127306",
+   "reason": "frontage 140.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130720",
+   "reason": "frontage 147.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134247",
+   "reason": "frontage 211.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012127935",
+   "reason": "frontage 30.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 113.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128089",
+   "reason": "frontage 137.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128296",
+   "reason": "frontage 124.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128347",
+   "reason": "frontage 92.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 148.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 154.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 125.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128711",
+   "reason": "frontage 99.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128848",
+   "reason": "frontage 161.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128886",
+   "reason": "frontage 70.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012128896",
+   "reason": "sightline to Marco Polostraat crosses 0363100012115017"
+  },
+  {
+   "pandId": "0363100012128973",
+   "reason": "frontage 131.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 136.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012129472",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130169",
+   "reason": "frontage 82.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130181",
+   "reason": "frontage 45.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130531",
+   "reason": "frontage 81.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 142.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130691",
+   "reason": "frontage 47.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012130775",
+   "reason": "frontage 74.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012131300",
+   "reason": "frontage 32.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012131368",
+   "reason": "frontage 114.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012132420",
+   "reason": "frontage 124.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012132530",
+   "reason": "frontage 41.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012132538",
+   "reason": "frontage 110.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012132669",
+   "reason": "frontage 75.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012133375",
+   "reason": "frontage 46.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012133695",
+   "reason": "frontage 125.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012133752",
+   "reason": "frontage 146.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134037",
+   "reason": "frontage 113.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134101",
+   "reason": "frontage 33.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134248",
+   "reason": "frontage 200.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134723",
+   "reason": "frontage 44.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012134746",
+   "reason": "frontage 102.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012135588",
+   "reason": "frontage 98.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012139046",
+   "reason": "frontage 192.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012139720",
+   "reason": "frontage 148.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012140818",
+   "reason": "frontage 145.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012141518",
+   "reason": "frontage 145.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012141949",
+   "reason": "frontage 167.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142949",
+   "reason": "frontage 206.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143416",
+   "reason": "frontage 155.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "frontage 149.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012135935",
+   "reason": "frontage 144.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012137092",
+   "reason": "frontage 112.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012137692",
+   "reason": "frontage 41.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012137735",
+   "reason": "frontage 136.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012137828",
+   "reason": "frontage 48.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012138097",
+   "reason": "frontage 111.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012138169",
+   "reason": "frontage 142.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012138497",
+   "reason": "frontage 133.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012138637",
+   "reason": "frontage 52.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012138997",
+   "reason": "frontage 99.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012139260",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012139472",
+   "reason": "frontage 44.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "frontage 149.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012140019",
+   "reason": "frontage 72.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012140338",
+   "reason": "sightline to Marco Polostraat crosses 0363100012079120"
+  },
+  {
+   "pandId": "0363100012140603",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012140743",
+   "reason": "frontage 82.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012140955",
+   "reason": "frontage 150.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 143.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012141200",
+   "reason": "sightline to Marco Polostraat crosses 0363100012068598"
+  },
+  {
+   "pandId": "0363100012141686",
+   "reason": "frontage 77.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142005",
+   "reason": "frontage 169.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142083",
+   "reason": "frontage 125.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142326",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142480",
+   "reason": "frontage 42.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012142520",
+   "reason": "frontage 70.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143110",
+   "reason": "frontage 112.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143491",
+   "reason": "frontage 84.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143559",
+   "reason": "frontage 80.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143588",
+   "reason": "frontage 98.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143695",
+   "reason": "frontage 138.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012143827",
+   "reason": "frontage 134.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144877",
+   "reason": "frontage 168.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145498",
+   "reason": "frontage 211.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145908",
+   "reason": "frontage 215.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012148487",
+   "reason": "frontage 170.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144020",
+   "reason": "frontage 83.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144026",
+   "reason": "frontage 69.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144087",
+   "reason": "frontage 42.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144120",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "frontage 155.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144127",
+   "reason": "frontage 150.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144148",
+   "reason": "frontage 139.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144187",
+   "reason": "frontage 41.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144282",
+   "reason": "frontage 43.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144473",
+   "reason": "frontage 41.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144630",
+   "reason": "frontage 94.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144752",
+   "reason": "frontage 47.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144856",
+   "reason": "frontage 109.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012144980",
+   "reason": "frontage 146.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145015",
+   "reason": "frontage 103.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 142.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145906",
+   "reason": "frontage 98.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012145919",
+   "reason": "frontage 77.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146031",
+   "reason": "frontage 147.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146069",
+   "reason": "frontage 92.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146210",
+   "reason": "frontage 105.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146408",
+   "reason": "frontage 175.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146411",
+   "reason": "frontage 44.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146500",
+   "reason": "sightline to Marco Polostraat crosses 0363100012073738"
+  },
+  {
+   "pandId": "0363100012146513",
+   "reason": "frontage 162.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146580",
+   "reason": "frontage 53.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012146926",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147017",
+   "reason": "frontage 176.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147193",
+   "reason": "frontage 158.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147366",
+   "reason": "frontage 138.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147483",
+   "reason": "frontage 39.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147518",
+   "reason": "frontage 33.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 131.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012147848",
+   "reason": "frontage 143.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012148833",
+   "reason": "frontage 78.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012149006",
+   "reason": "frontage 44.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012149007",
+   "reason": "frontage 139.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012149875",
+   "reason": "frontage 142.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 113.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150437",
+   "reason": "frontage 148.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012151042",
+   "reason": "frontage 200.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012151788",
+   "reason": "frontage 169.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012184707",
+   "reason": "frontage 164.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012185097",
+   "reason": "frontage 195.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012193818",
+   "reason": "frontage 163.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012195523",
+   "reason": "frontage 163.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150257",
+   "reason": "frontage 138.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150339",
+   "reason": "frontage 113.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150577",
+   "reason": "frontage 114.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150950",
+   "reason": "frontage 85.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012150986",
+   "reason": "frontage 133.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012151244",
+   "reason": "frontage 114.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012152011",
+   "reason": "frontage 137.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012153862",
+   "reason": "frontage 63.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012153987",
+   "reason": "frontage 107.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012154436",
+   "reason": "frontage 194.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012154565",
+   "reason": "frontage 68.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012155048",
+   "reason": "frontage 170.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012184927",
+   "reason": "frontage 131.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012185035",
+   "reason": "frontage 30.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012185375",
+   "reason": "frontage 131.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012185449",
+   "reason": "sightline to Marco Polostraat crosses 0363100012144002"
+  },
+  {
+   "pandId": "0363100012186031",
+   "reason": "sightline to Marco Polostraat crosses 0363100012094743"
+  },
+  {
+   "pandId": "0363100012187018",
+   "reason": "frontage 132.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012187662",
+   "reason": "frontage 201.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012190056",
+   "reason": "frontage 102.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012190057",
+   "reason": "frontage 102.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 154.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "frontage 142.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "frontage 140.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "frontage 164.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "frontage 155.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 164.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "frontage 142.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "frontage 140.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "frontage 152.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 151.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012192014",
+   "reason": "sightline to Marco Polostraat crosses 0363100012075528"
+  },
+  {
+   "pandId": "0363100012197375",
+   "reason": "frontage 30.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012197623",
+   "reason": "frontage 160.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012199451",
+   "reason": "frontage 172.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012200050",
+   "reason": "frontage 134.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012201879",
+   "reason": "frontage 158.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012201880",
+   "reason": "frontage 160.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012205258",
+   "reason": "frontage 156.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012206206",
+   "reason": "frontage 33.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012212999",
+   "reason": "frontage 162.1 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012217641",
+   "reason": "frontage 202.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012217642",
+   "reason": "frontage 206.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012220639",
+   "reason": "frontage 163.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012224167",
+   "reason": "frontage 161.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012227528",
+   "reason": "frontage 162.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012230355",
+   "reason": "frontage 160.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012230967",
+   "reason": "frontage 160.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012231446",
+   "reason": "frontage 159.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012235696",
+   "reason": "frontage 163.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012206940",
+   "reason": "frontage 184.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012207352",
+   "reason": "frontage 30.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012208049",
+   "reason": "frontage 131.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012209217",
+   "reason": "frontage 137.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012209809",
+   "reason": "frontage 131.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012211134",
+   "reason": "frontage 178.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012212220",
+   "reason": "frontage 147.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012212723",
+   "reason": "frontage 68.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012212735",
+   "reason": "frontage 159.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012212736",
+   "reason": "frontage 159.8 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012213418",
+   "reason": "frontage 189.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012215615",
+   "reason": "frontage 166.0 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012216238",
+   "reason": "frontage 131.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012218995",
+   "reason": "frontage 131.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012221796",
+   "reason": "frontage 143.7 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012222622",
+   "reason": "frontage 195.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012223441",
+   "reason": "frontage 161.4 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012224862",
+   "reason": "frontage 176.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012225330",
+   "reason": "frontage 30.6 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012225452",
+   "reason": "sightline to Marco Polostraat crosses 0363100012075425"
+  },
+  {
+   "pandId": "0363100012228026",
+   "reason": "frontage 139.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012228360",
+   "reason": "frontage 93.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012231998",
+   "reason": "frontage 153.2 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012234143",
+   "reason": "frontage 33.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 148.5 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 137.9 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012253074",
+   "reason": "frontage 149.3 m from Marco Polostraat"
+  },
+  {
+   "pandId": "0363100012061772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066677",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075425",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076337",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090883",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092457",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012094743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112118",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115017",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117360",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012118094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126093",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126349",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126620",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130238",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131124",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012131498",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012136971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137823",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141066",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141304",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148594",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154763",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155306",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012096961",
+   "alongM": 0,
+   "widthM": 8.14,
+   "eavesM": 16.58,
+   "roofMaxM": 16.61,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114761",
+   "alongM": 7.07,
+   "widthM": 6,
+   "eavesM": 16.83,
+   "roofMaxM": 16.83,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012107252",
+   "alongM": 12.99,
+   "widthM": 5.84,
+   "eavesM": 15.54,
+   "roofMaxM": 17.35,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140017",
+   "alongM": 19.16,
+   "widthM": 6.54,
+   "eavesM": 12.86,
+   "roofMaxM": 12.92,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012089151",
+   "alongM": 25.51,
+   "widthM": 6.2,
+   "eavesM": 12.77,
+   "roofMaxM": 12.8,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124707",
+   "alongM": 31.71,
+   "widthM": 6.2,
+   "eavesM": 12.62,
+   "roofMaxM": 12.63,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134709",
+   "alongM": 37.91,
+   "widthM": 6.2,
+   "eavesM": 12.62,
+   "roofMaxM": 12.68,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012136305",
+   "alongM": 44.11,
+   "widthM": 6.2,
+   "eavesM": 12.69,
+   "roofMaxM": 13.91,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117012",
+   "alongM": 50.31,
+   "widthM": 6.2,
+   "eavesM": 12.62,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012121246",
+   "alongM": 56.51,
+   "widthM": 6.2,
+   "eavesM": 12.6,
+   "roofMaxM": 12.61,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012097410",
+   "alongM": 62.71,
+   "widthM": 6.2,
+   "eavesM": 12.58,
+   "roofMaxM": 12.6,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061480",
+   "alongM": 68.91,
+   "widthM": 6.2,
+   "eavesM": 12.59,
+   "roofMaxM": 12.6,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131019",
+   "alongM": 75.11,
+   "widthM": 6.2,
+   "eavesM": 12.65,
+   "roofMaxM": 12.79,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012075528",
+   "alongM": 81.31,
+   "widthM": 6.2,
+   "eavesM": 12.65,
+   "roofMaxM": 15.07,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096021",
+   "alongM": 87.51,
+   "widthM": 6.2,
+   "eavesM": 12.61,
+   "roofMaxM": 12.71,
+   "storeys3dbag": 4,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012106524",
+   "alongM": 93.56,
+   "widthM": 5.9,
+   "eavesM": 13.81,
+   "roofMaxM": 14.75,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  }
+ ]
+}

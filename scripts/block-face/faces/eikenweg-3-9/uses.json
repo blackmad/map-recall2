@@ -1,0 +1,171 @@
+{
+ "street": "Eikenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158757",
+   "addresses": [
+    "Eikenweg 3A",
+    "Eikenweg 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 3A",
+     "use": "woonfunctie",
+     "areaM2": 291,
+     "bagId": "0363010001009084"
+    },
+    {
+     "address": "Eikenweg 3B",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001009085"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155598",
+   "addresses": [
+    "Eikenweg 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 5A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000630346"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233652",
+   "addresses": [
+    "Eikenweg 7",
+    "Eikenweg 9A",
+    "Eikenweg 9B",
+    "Eikenweg 9C",
+    "Eikenweg 9D",
+    "Eikenweg 9L",
+    "Eikenweg 9H",
+    "Eikenweg 9F",
+    "Eikenweg 9K",
+    "Eikenweg 9E",
+    "Eikenweg 9G",
+    "Eikenweg 9M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 7",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000630351"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 209A",
+     "use": "woonfunctie",
+     "areaM2": 261,
+     "bagId": "0363010012085646"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 209B",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012085647"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 209C",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012085648"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 209D",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012085649"
+    },
+    {
+     "address": "Eikenweg 9A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000954746"
+    },
+    {
+     "address": "Eikenweg 9B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000954747"
+    },
+    {
+     "address": "Eikenweg 9C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000954748"
+    },
+    {
+     "address": "Eikenweg 9D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000954749"
+    },
+    {
+     "address": "Eikenweg 9L",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000954755"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 209",
+     "use": "kantoorfunctie",
+     "areaM2": 1294,
+     "bagId": "0363010000553535"
+    },
+    {
+     "address": "Eikenweg 9H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000954753"
+    },
+    {
+     "address": "Eikenweg 9F",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000954751"
+    },
+    {
+     "address": "Eikenweg 9K",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000954754"
+    },
+    {
+     "address": "Eikenweg 9E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000954750"
+    },
+    {
+     "address": "Eikenweg 9G",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000954752"
+    },
+    {
+     "address": "Eikenweg 9M",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000954756"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}

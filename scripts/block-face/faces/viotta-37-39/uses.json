@@ -1,0 +1,41 @@
+{
+ "street": "J.J. Viottastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012146306",
+   "addresses": [
+    "J.J. Viottastraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 37",
+     "use": "woonfunctie",
+     "areaM2": 461,
+     "bagId": "0363010000678655"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117921",
+   "addresses": [
+    "J.J. Viottastraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 39",
+     "use": "woonfunctie",
+     "areaM2": 521,
+     "bagId": "0363010000678657"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

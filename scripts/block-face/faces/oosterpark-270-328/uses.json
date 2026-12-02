@@ -1,0 +1,397 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066558",
+   "addresses": [
+    "Tweede Oosterparkstraat 322",
+    "Tweede Oosterparkstraat 324",
+    "Tweede Oosterparkstraat 326",
+    "Tweede Oosterparkstraat 328"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012150351"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 322",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000553649"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 324",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000553650"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153645",
+   "addresses": [
+    "Tweede Oosterparkstraat 314",
+    "Tweede Oosterparkstraat 316",
+    "Tweede Oosterparkstraat 318",
+    "Tweede Oosterparkstraat 320"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 314",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000553645"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 316",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000553646"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 318",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000553647"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 320",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000553648"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104173",
+   "addresses": [
+    "Tweede Oosterparkstraat 302",
+    "Tweede Oosterparkstraat 304",
+    "Tweede Oosterparkstraat 306",
+    "Tweede Oosterparkstraat 308",
+    "Tweede Oosterparkstraat 310",
+    "Tweede Oosterparkstraat 312"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 302",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000985615"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 304",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000985616"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 306",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000985617"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 308",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000985618"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 310",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000985619"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 312",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000985620"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157741",
+   "addresses": [
+    "Tweede Oosterparkstraat 286D",
+    "Tweede Oosterparkstraat 286C",
+    "Tweede Oosterparkstraat 286E",
+    "Tweede Oosterparkstraat 286B",
+    "Tweede Oosterparkstraat 286A",
+    "Tweede Oosterparkstraat 286",
+    "Tweede Oosterparkstraat 288",
+    "Tweede Oosterparkstraat 290",
+    "Tweede Oosterparkstraat 292B",
+    "Tweede Oosterparkstraat 292E",
+    "Tweede Oosterparkstraat 292C",
+    "Tweede Oosterparkstraat 292D",
+    "Tweede Oosterparkstraat 292A",
+    "Tweede Oosterparkstraat 292"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 290",
+     "use": "industriefunctie",
+     "areaM2": 115,
+     "bagId": "0363010012098971"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 288",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000553636"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 286D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989776"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 286C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989775"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989778"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989781"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 286E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989777"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989779"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 286B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989774"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000989780"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 286A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000553633"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000553637"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 292",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010012607754"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153720",
+   "addresses": [
+    "Tweede Oosterparkstraat 276"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 276",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000553632"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153516",
+   "addresses": [
+    "Tweede Oosterparkstraat 274A",
+    "Tweede Oosterparkstraat 274B",
+    "Tweede Oosterparkstraat 274C",
+    "Tweede Oosterparkstraat 274D",
+    "Tweede Oosterparkstraat 274E",
+    "Tweede Oosterparkstraat 274F",
+    "Tweede Oosterparkstraat 274G",
+    "Tweede Oosterparkstraat 274H",
+    "Tweede Oosterparkstraat 274K",
+    "Tweede Oosterparkstraat 274L",
+    "Tweede Oosterparkstraat 274M",
+    "Tweede Oosterparkstraat 274N",
+    "Tweede Oosterparkstraat 274P",
+    "Tweede Oosterparkstraat 274"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 274A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001975930"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274B",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001975931"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274C",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001975933"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274D",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001975934"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274E",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001975935"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274F",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001975936"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274G",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001975938"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001975939"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274K",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 17,
+     "bagId": "0363010001975941"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274L",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 22,
+     "bagId": "0363010001975942"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274M",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001975943"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274N",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001975944"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274P",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001975945"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 274",
+     "use": "kantoorfunctie",
+     "areaM2": 1355,
+     "bagId": "0363010000553631"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1260595065,
+     "lngLat": [
+      4.9245091,
+      52.3589831
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "dispensing": "yes",
+      "electricity": "grid",
+      "healthcare": "doctor;pharmacy",
+      "name": "Medisch Centrum Oost",
+      "operational_status": "operational",
+      "water_source": "water_works",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155680",
+   "addresses": [
+    "Tweede Oosterparkstraat 270",
+    "Tweede Oosterparkstraat 272"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 270",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000553628"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 272",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000553630"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012121336",
+   "addresses": [
+    "Reijnier Vinkeleskade 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 58-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000789664"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068409",
+   "addresses": [
+    "Reijnier Vinkeleskade 56",
+    "Reijnier Vinkeleskade 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 56",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000789662"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 57",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000789663"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

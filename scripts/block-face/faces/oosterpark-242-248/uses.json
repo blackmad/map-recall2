@@ -1,0 +1,91 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156445",
+   "addresses": [
+    "Derde Oosterparkstraat 248"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 248-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000556352"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012572088",
+   "addresses": [
+    "Derde Oosterparkstraat 246"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 246-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012568241"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012572087",
+   "addresses": [
+    "Derde Oosterparkstraat 244"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 453N",
+     "use": "industriefunctie",
+     "areaM2": 81,
+     "bagId": "0363010000997428"
+    },
+    {
+     "address": "Derde Oosterparkstraat 244-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012568240"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012572086",
+   "addresses": [
+    "Derde Oosterparkstraat 242"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 453L",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000997425"
+    },
+    {
+     "address": "Vrolikstraat 453M",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000997427"
+    },
+    {
+     "address": "Derde Oosterparkstraat 242-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012568239"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

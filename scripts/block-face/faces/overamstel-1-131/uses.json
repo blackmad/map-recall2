@@ -1,0 +1,516 @@
+{
+ "street": "Overamstelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083027",
+   "addresses": [
+    "Overamstelstraat 1A",
+    "Overamstelstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000767948"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2825107803,
+     "lngLat": [
+      4.912677,
+      52.350094
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1091TL",
+      "addr:street": "Overamstelstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-05-18",
+      "cuisine": "burger;american",
+      "delivery": "yes",
+      "internet_access": "wlan",
+      "name": "Food Brothers",
+      "opening_hours": "Tu-Th 15:00-01:00, Fr 17:00-02:00, Sa 16:00-02:00, Su 15:00-22:00; Mo off",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "takeaway": "only",
+      "website": "https://www.foodbrothersamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067275",
+   "addresses": [
+    "Overamstelstraat 17",
+    "Overamstelstraat 19",
+    "Overamstelstraat 21",
+    "Overamstelstraat 23",
+    "Overamstelstraat 25",
+    "Overamstelstraat 27",
+    "Overamstelstraat 29",
+    "Overamstelstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903655"
+    },
+    {
+     "address": "Overamstelstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000924173"
+    },
+    {
+     "address": "Overamstelstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000790832"
+    },
+    {
+     "address": "Overamstelstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000790834"
+    },
+    {
+     "address": "Overamstelstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903656"
+    },
+    {
+     "address": "Overamstelstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000924172"
+    },
+    {
+     "address": "Overamstelstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000924191"
+    },
+    {
+     "address": "Overamstelstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000924192"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120376",
+   "addresses": [
+    "Overamstelstraat 33",
+    "Overamstelstraat 35",
+    "Overamstelstraat 37",
+    "Overamstelstraat 39",
+    "Overamstelstraat 41",
+    "Overamstelstraat 43",
+    "Overamstelstraat 45",
+    "Overamstelstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903657"
+    },
+    {
+     "address": "Overamstelstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000924194"
+    },
+    {
+     "address": "Overamstelstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000790838"
+    },
+    {
+     "address": "Overamstelstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000790835"
+    },
+    {
+     "address": "Overamstelstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903658"
+    },
+    {
+     "address": "Overamstelstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000924174"
+    },
+    {
+     "address": "Overamstelstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000924183"
+    },
+    {
+     "address": "Overamstelstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000924195"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083567",
+   "addresses": [
+    "Overamstelstraat 49",
+    "Overamstelstraat 51",
+    "Overamstelstraat 53",
+    "Overamstelstraat 55",
+    "Overamstelstraat 57",
+    "Overamstelstraat 59",
+    "Overamstelstraat 61",
+    "Overamstelstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000878055"
+    },
+    {
+     "address": "Overamstelstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000924184"
+    },
+    {
+     "address": "Overamstelstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000924196"
+    },
+    {
+     "address": "Overamstelstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000924197"
+    },
+    {
+     "address": "Overamstelstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000790870"
+    },
+    {
+     "address": "Overamstelstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000903659"
+    },
+    {
+     "address": "Overamstelstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903660"
+    },
+    {
+     "address": "Overamstelstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000924180"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065951",
+   "addresses": [
+    "Overamstelstraat 65",
+    "Overamstelstraat 67",
+    "Overamstelstraat 69",
+    "Overamstelstraat 71",
+    "Overamstelstraat 73",
+    "Overamstelstraat 75",
+    "Overamstelstraat 77",
+    "Overamstelstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000878058"
+    },
+    {
+     "address": "Overamstelstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000903661"
+    },
+    {
+     "address": "Overamstelstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000924181"
+    },
+    {
+     "address": "Overamstelstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000924182"
+    },
+    {
+     "address": "Overamstelstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000924198"
+    },
+    {
+     "address": "Overamstelstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000878056"
+    },
+    {
+     "address": "Overamstelstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000903662"
+    },
+    {
+     "address": "Overamstelstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000924199"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137420",
+   "addresses": [
+    "Overamstelstraat 81",
+    "Overamstelstraat 83",
+    "Overamstelstraat 85",
+    "Overamstelstraat 87",
+    "Overamstelstraat 89",
+    "Overamstelstraat 91",
+    "Overamstelstraat 93",
+    "Overamstelstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000903630"
+    },
+    {
+     "address": "Overamstelstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000924186"
+    },
+    {
+     "address": "Overamstelstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000924200"
+    },
+    {
+     "address": "Overamstelstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000924201"
+    },
+    {
+     "address": "Overamstelstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000878059"
+    },
+    {
+     "address": "Overamstelstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000903663"
+    },
+    {
+     "address": "Overamstelstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000917486"
+    },
+    {
+     "address": "Overamstelstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000924185"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134707",
+   "addresses": [
+    "Overamstelstraat 97",
+    "Overamstelstraat 99",
+    "Overamstelstraat 101",
+    "Overamstelstraat 103",
+    "Overamstelstraat 105",
+    "Overamstelstraat 107",
+    "Overamstelstraat 109",
+    "Overamstelstraat 111",
+    "Overamstelstraat 113",
+    "Overamstelstraat 115",
+    "Overamstelstraat 117",
+    "Overamstelstraat 119",
+    "Overamstelstraat 121",
+    "Overamstelstraat 123",
+    "Overamstelstraat 125",
+    "Overamstelstraat 127",
+    "Overamstelstraat 129",
+    "Overamstelstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000903646"
+    },
+    {
+     "address": "Overamstelstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000903653"
+    },
+    {
+     "address": "Overamstelstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000917519"
+    },
+    {
+     "address": "Overamstelstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000917550"
+    },
+    {
+     "address": "Overamstelstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000924171"
+    },
+    {
+     "address": "Overamstelstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000924187"
+    },
+    {
+     "address": "Overamstelstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000924189"
+    },
+    {
+     "address": "Overamstelstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000924190"
+    },
+    {
+     "address": "Overamstelstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000924202"
+    },
+    {
+     "address": "Overamstelstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000924204"
+    },
+    {
+     "address": "Overamstelstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000924206"
+    },
+    {
+     "address": "Overamstelstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000924207"
+    },
+    {
+     "address": "Overamstelstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000924208"
+    },
+    {
+     "address": "Overamstelstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000924209"
+    },
+    {
+     "address": "Overamstelstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000917518"
+    },
+    {
+     "address": "Overamstelstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000924188"
+    },
+    {
+     "address": "Overamstelstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000924203"
+    },
+    {
+     "address": "Overamstelstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000924205"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  }
+ ]
+}

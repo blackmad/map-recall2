@@ -1,0 +1,41 @@
+{
+ "street": "Richard Holstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012091786",
+   "addresses": [
+    "Richard Holstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Richard Holstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000792264"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075176",
+   "addresses": [
+    "Richard Holstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Richard Holstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001171259"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

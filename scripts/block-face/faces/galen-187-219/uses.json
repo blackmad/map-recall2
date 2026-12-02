@@ -1,0 +1,285 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012077974",
+   "addresses": [
+    "Jan van Galenstraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 187-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000687497"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074165",
+   "addresses": [
+    "Jan van Galenstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 189-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000687503"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074337",
+   "addresses": [
+    "Jan van Galenstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 191-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687508"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065225",
+   "addresses": [
+    "Jan van Galenstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 193-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687515"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079437",
+   "addresses": [
+    "Jan van Galenstraat 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 195-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000687523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109576",
+   "addresses": [
+    "Jan van Galenstraat 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 197-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687528"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065227",
+   "addresses": [
+    "Jan van Galenstraat 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 199-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687532"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110054",
+   "addresses": [
+    "Jan van Galenstraat 201"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 201-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000687541"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071328",
+   "addresses": [
+    "Jan van Galenstraat 203"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 203-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687548"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073858",
+   "addresses": [
+    "Jan van Galenstraat 205"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 205-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687553"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086667",
+   "addresses": [
+    "Jan van Galenstraat 207",
+    "Jan van Galenstraat 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 207-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000687557"
+    },
+    {
+     "address": "Jan van Galenstraat 209-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000687564"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6109351254,
+     "lngLat": [
+      4.8538327,
+      52.3736076
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "check_date": "2024-06-06",
+      "indoor": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012123293",
+   "addresses": [
+    "Jan van Galenstraat 211",
+    "Jan van Galenstraat 213"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 213-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000687575"
+    },
+    {
+     "address": "Jan van Galenstraat 211-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000687571"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146897",
+   "addresses": [
+    "Jan van Galenstraat 215"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 215-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000687579"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079224",
+   "addresses": [
+    "Jan van Galenstraat 217",
+    "Jan van Galenstraat 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 219",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000687586"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4277804557,
+     "lngLat": [
+      4.8534687,
+      52.3734155
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Broodje Daan",
+      "outdoor_seating": "no",
+      "takeaway": "yes",
+      "website": "https://www.broodjedaan.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

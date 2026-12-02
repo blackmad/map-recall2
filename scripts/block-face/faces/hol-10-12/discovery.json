@@ -1,0 +1,163 @@
+{
+ "street": "Richard Holstraat",
+ "seed": "0363100012075176",
+ "members": [
+  "0363100012091786",
+  "0363100012075176"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012091786 (face continues: 064104)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012061926 15.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061679",
+   "reason": "frontage 64.1 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012062539",
+   "reason": "frontage 101.0 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012068409",
+   "reason": "sightline to Richard Holstraat crosses 0363100012064104"
+  },
+  {
+   "pandId": "0363100012071148",
+   "reason": "no frontage on Richard Holstraat: No footprint edge faces Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012073748",
+   "reason": "frontage 102.2 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012074574",
+   "reason": "sightline to Richard Holstraat crosses 0363100012079949"
+  },
+  {
+   "pandId": "0363100012079278",
+   "reason": "frontage 64.4 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012079949",
+   "reason": "sightline to Richard Holstraat crosses 0363100012093999"
+  },
+  {
+   "pandId": "0363100012080156",
+   "reason": "frontage 70.9 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012093138",
+   "reason": "frontage 67.7 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012093460",
+   "reason": "frontage 76.1 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012093999",
+   "reason": "no frontage on Richard Holstraat: No footprint edge faces Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012097110",
+   "reason": "frontage 75.9 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012101097",
+   "reason": "frontage 67.7 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012108722",
+   "reason": "frontage 116.1 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012120956",
+   "reason": "frontage 44.8 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012121336",
+   "reason": "frontage 31.9 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012121517",
+   "reason": "frontage 108.6 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012121843",
+   "reason": "sightline to Richard Holstraat crosses 0363100012064104"
+  },
+  {
+   "pandId": "0363100012125119",
+   "reason": "no frontage on Richard Holstraat: No footprint edge faces Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012129093",
+   "reason": "frontage 87.9 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012130151",
+   "reason": "frontage 91.7 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012130952",
+   "reason": "frontage 60.0 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012134293",
+   "reason": "frontage 38.3 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012139819",
+   "reason": "no frontage on Richard Holstraat: No footprint edge faces Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012140050",
+   "reason": "frontage 53.5 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012154962",
+   "reason": "frontage 51.2 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012156533",
+   "reason": "frontage 57.8 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012207168",
+   "reason": "frontage 38.6 m from Richard Holstraat"
+  },
+  {
+   "pandId": "0363100012076543",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012091786",
+   "alongM": -8.35,
+   "widthM": 10.13,
+   "eavesM": 12.74,
+   "roofMaxM": 15.02,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012075176",
+   "alongM": 0,
+   "widthM": 6.56,
+   "eavesM": 12.79,
+   "roofMaxM": 12.83,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

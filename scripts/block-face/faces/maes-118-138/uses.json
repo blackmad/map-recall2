@@ -1,0 +1,158 @@
+{
+ "street": "Nicolaas Maesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012090623",
+   "addresses": [
+    "Nicolaas Maesstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 340,
+     "bagId": "0363010000750877"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090861",
+   "addresses": [
+    "Nicolaas Maesstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 315,
+     "bagId": "0363010000750872"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106478",
+   "addresses": [
+    "Nicolaas Maesstraat 134",
+    "Nicolaas Maesstraat 134B",
+    "Nicolaas Maesstraat 134A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 134",
+     "use": "kantoorfunctie",
+     "areaM2": 271,
+     "bagId": "0363010000750868"
+    },
+    {
+     "address": "Nicolaas Maesstraat 134B",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010012133040"
+    },
+    {
+     "address": "Nicolaas Maesstraat 134A",
+     "use": "kantoorfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012133039"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135826",
+   "addresses": [
+    "Nicolaas Maesstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000750865"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105717",
+   "addresses": [
+    "Nicolaas Maesstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000750862"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137074",
+   "addresses": [
+    "Nicolaas Maesstraat 122",
+    "Nicolaas Maesstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 264,
+     "bagId": "0363010011118211"
+    },
+    {
+     "address": "Nicolaas Maesstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000943334"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134433",
+   "addresses": [
+    "Nicolaas Maesstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000979466"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129710",
+   "addresses": [
+    "Nicolaas Maesstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 279,
+     "bagId": "0363010000750840"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

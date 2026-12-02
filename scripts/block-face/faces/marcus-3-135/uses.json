@@ -1,0 +1,854 @@
+{
+ "street": "Marcusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165140",
+   "addresses": [
+    "Marcusstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000735042"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161132",
+   "addresses": [
+    "Marcusstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001019676"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153419",
+   "addresses": [
+    "Marcusstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000735052"
+    },
+    {
+     "address": "Marcusstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012574688"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162134",
+   "addresses": [
+    "Marcusstraat 9",
+    "Marcusstraat 9B",
+    "Marcusstraat 9C",
+    "Marcusstraat 9A",
+    "Marcusstraat 9F",
+    "Marcusstraat 9E",
+    "Marcusstraat 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000735056"
+    },
+    {
+     "address": "Marcusstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000735057"
+    },
+    {
+     "address": "Marcusstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000735058"
+    },
+    {
+     "address": "Marcusstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012568702"
+    },
+    {
+     "address": "Marcusstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012568703"
+    },
+    {
+     "address": "Marcusstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012568705"
+    },
+    {
+     "address": "Marcusstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012568704"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073336",
+   "addresses": [
+    "Marcusstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001002104"
+    },
+    {
+     "address": "Marcusstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012061397"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156293",
+   "addresses": [
+    "Marcusstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000735082"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158937",
+   "addresses": [
+    "Marcusstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000735086"
+    },
+    {
+     "address": "Marcusstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012092497"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160131",
+   "addresses": [
+    "Marcusstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000735089"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164126",
+   "addresses": [
+    "Marcusstraat 19A",
+    "Marcusstraat 19B",
+    "Marcusstraat 19C",
+    "Marcusstraat 19D",
+    "Marcusstraat 19E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000735094"
+    },
+    {
+     "address": "Marcusstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000735095"
+    },
+    {
+     "address": "Marcusstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000735096"
+    },
+    {
+     "address": "Marcusstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012149268"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012241501",
+   "addresses": [
+    "Marcusstraat 21",
+    "Marcusstraat 23",
+    "Marcusstraat 25",
+    "Marcusstraat 27",
+    "Marcusstraat 29",
+    "Marcusstraat 31",
+    "Marcusstraat 33",
+    "Marcusstraat 35",
+    "Marcusstraat 37",
+    "Marcusstraat 39",
+    "Marcusstraat 41",
+    "Marcusstraat 43",
+    "Marcusstraat 45",
+    "Marcusstraat 47",
+    "Marcusstraat 49",
+    "Marcusstraat 51",
+    "Marcusstraat 53",
+    "Marcusstraat 55A",
+    "Marcusstraat 55",
+    "Marcusstraat 57",
+    "Marcusstraat 59",
+    "Marcusstraat 61",
+    "Marcusstraat 63",
+    "Marcusstraat 65",
+    "Marcusstraat 67",
+    "Marcusstraat 69",
+    "Marcusstraat 71",
+    "Marcusstraat 73",
+    "Marcusstraat 75",
+    "Marcusstraat 77",
+    "Marcusstraat 79",
+    "Marcusstraat 81",
+    "Marcusstraat 83",
+    "Marcusstraat 85",
+    "Marcusstraat 87",
+    "Marcusstraat 89",
+    "Marcusstraat 91",
+    "Marcusstraat 93",
+    "Marcusstraat 95",
+    "Marcusstraat 97",
+    "Marcusstraat 99",
+    "Marcusstraat 101",
+    "Marcusstraat 103",
+    "Marcusstraat 105",
+    "Marcusstraat 107",
+    "Marcusstraat 109",
+    "Marcusstraat 111",
+    "Marcusstraat 113",
+    "Marcusstraat 115",
+    "Marcusstraat 117",
+    "Marcusstraat 119",
+    "Marcusstraat 121",
+    "Marcusstraat 123",
+    "Marcusstraat 125",
+    "Marcusstraat 127",
+    "Marcusstraat 129",
+    "Marcusstraat 131",
+    "Marcusstraat 133",
+    "Marcusstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Graaf Florisstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000649659"
+    },
+    {
+     "address": "Graaf Florisstraat 20-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000649667"
+    },
+    {
+     "address": "Marcusstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000735099"
+    },
+    {
+     "address": "Marcusstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000735109"
+    },
+    {
+     "address": "Marcusstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000735113"
+    },
+    {
+     "address": "Marcusstraat 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000735117"
+    },
+    {
+     "address": "Marcusstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000735121"
+    },
+    {
+     "address": "Wibautstraat 198-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000868139"
+    },
+    {
+     "address": "Marcusstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012075122"
+    },
+    {
+     "address": "Marcusstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012075123"
+    },
+    {
+     "address": "Marcusstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012075124"
+    },
+    {
+     "address": "Marcusstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012075125"
+    },
+    {
+     "address": "Marcusstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012075126"
+    },
+    {
+     "address": "Marcusstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012075128"
+    },
+    {
+     "address": "Marcusstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075129"
+    },
+    {
+     "address": "Marcusstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075130"
+    },
+    {
+     "address": "Marcusstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012075131"
+    },
+    {
+     "address": "Marcusstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075132"
+    },
+    {
+     "address": "Marcusstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012075133"
+    },
+    {
+     "address": "Marcusstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012075134"
+    },
+    {
+     "address": "Marcusstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012075135"
+    },
+    {
+     "address": "Marcusstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012075136"
+    },
+    {
+     "address": "Marcusstraat 55A",
+     "use": "industriefunctie",
+     "areaM2": 250,
+     "bagId": "0363010012090853"
+    },
+    {
+     "address": "Marcusstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075054"
+    },
+    {
+     "address": "Marcusstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012075055"
+    },
+    {
+     "address": "Marcusstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075056"
+    },
+    {
+     "address": "Marcusstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075057"
+    },
+    {
+     "address": "Marcusstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075058"
+    },
+    {
+     "address": "Marcusstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075059"
+    },
+    {
+     "address": "Marcusstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012075060"
+    },
+    {
+     "address": "Marcusstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012075061"
+    },
+    {
+     "address": "Marcusstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012075066"
+    },
+    {
+     "address": "Wibautstraat 204",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 393,
+     "bagId": "0363010012075070"
+    },
+    {
+     "address": "Wibautstraat 202",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 352,
+     "bagId": "0363010012075071"
+    },
+    {
+     "address": "Wibautstraat 200",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 408,
+     "bagId": "0363010012075072"
+    },
+    {
+     "address": "Marcusstraat 55",
+     "use": "winkelfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012075073"
+    },
+    {
+     "address": "Marcusstraat 57",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 2850,
+     "bagId": "0363010012075074"
+    },
+    {
+     "address": "Wibautstraat 206",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 470,
+     "bagId": "0363010012075075"
+    },
+    {
+     "address": "Wibautstraat 198G",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012075076"
+    },
+    {
+     "address": "Wibautstraat 198F",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012075077"
+    },
+    {
+     "address": "Wibautstraat 198H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012075078"
+    },
+    {
+     "address": "Wibautstraat 198L",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012075079"
+    },
+    {
+     "address": "Wibautstraat 198K",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012075080"
+    },
+    {
+     "address": "Wibautstraat 198E",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012075081"
+    },
+    {
+     "address": "Wibautstraat 198A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012075082"
+    },
+    {
+     "address": "Wibautstraat 198U",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012075083"
+    },
+    {
+     "address": "Wibautstraat 198B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012075084"
+    },
+    {
+     "address": "Wibautstraat 198D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012075085"
+    },
+    {
+     "address": "Wibautstraat 198C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012075086"
+    },
+    {
+     "address": "Wibautstraat 198R",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012075087"
+    },
+    {
+     "address": "Wibautstraat 198S",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012075088"
+    },
+    {
+     "address": "Wibautstraat 198T",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012075089"
+    },
+    {
+     "address": "Wibautstraat 198M",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012075090"
+    },
+    {
+     "address": "Wibautstraat 198N",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012075091"
+    },
+    {
+     "address": "Wibautstraat 198P",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012075092"
+    },
+    {
+     "address": "Marcusstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012075093"
+    },
+    {
+     "address": "Marcusstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012075094"
+    },
+    {
+     "address": "Marcusstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012075095"
+    },
+    {
+     "address": "Marcusstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012075096"
+    },
+    {
+     "address": "Marcusstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012075097"
+    },
+    {
+     "address": "Marcusstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012075098"
+    },
+    {
+     "address": "Marcusstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012075099"
+    },
+    {
+     "address": "Marcusstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012075103"
+    },
+    {
+     "address": "Marcusstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012075104"
+    },
+    {
+     "address": "Marcusstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012075105"
+    },
+    {
+     "address": "Marcusstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012075107"
+    },
+    {
+     "address": "Marcusstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012075108"
+    },
+    {
+     "address": "Marcusstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012075109"
+    },
+    {
+     "address": "Marcusstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075110"
+    },
+    {
+     "address": "Marcusstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075111"
+    },
+    {
+     "address": "Marcusstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075112"
+    },
+    {
+     "address": "Marcusstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012075113"
+    },
+    {
+     "address": "Marcusstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012075114"
+    },
+    {
+     "address": "Marcusstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012075115"
+    },
+    {
+     "address": "Marcusstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012075116"
+    },
+    {
+     "address": "Marcusstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012075117"
+    },
+    {
+     "address": "Marcusstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012075118"
+    },
+    {
+     "address": "Marcusstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012075119"
+    },
+    {
+     "address": "Marcusstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012075120"
+    },
+    {
+     "address": "Marcusstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012075106"
+    },
+    {
+     "address": "Marcusstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012075121"
+    }
+   ],
+   "units": 159,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4911112238,
+     "lngLat": [
+      4.9130522,
+      52.3520305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "206",
+      "addr:postcode": "1091GS",
+      "addr:street": "Wibautstraat",
+      "alt_name": "Mr. Watson",
+      "amenity": "restaurant",
+      "bar": "yes",
+      "check_date": "2026-04-20",
+      "check_date:opening_hours": "2026-04-20",
+      "contact:instagram": "misterwatson.ams",
+      "diet:vegan": "only",
+      "name": "Mr Watson",
+      "opening_hours": "Tu-Sa 17:00-00:00; Su 17:00-23:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 2615495",
+      "reservation": "yes",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2017-06-12",
+      "website": "https://misterwatson.nl",
+      "website:menu": "https://misterwatson.nl/menu/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5823830888,
+     "lngLat": [
+      4.9128056,
+      52.3524294
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "196",
+      "addr:postcode": "1091GS",
+      "addr:street": "Wibautstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-02-20",
+      "cuisine": "lunch",
+      "diet:vegetarian": "yes",
+      "name": "Benji's",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 223 8787",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2022-04-09",
+      "website": "https://benjis.amsterdam",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

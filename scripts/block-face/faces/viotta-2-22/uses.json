@@ -1,0 +1,185 @@
+{
+ "street": "J.J. Viottastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012110458",
+   "addresses": [
+    "J.J. Viottastraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 22",
+     "use": "woonfunctie",
+     "areaM2": 356,
+     "bagId": "0363010000678639"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074960",
+   "addresses": [
+    "J.J. Viottastraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 20",
+     "use": "woonfunctie",
+     "areaM2": 471,
+     "bagId": "0363010000678636"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129170",
+   "addresses": [
+    "J.J. Viottastraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 18",
+     "use": "woonfunctie",
+     "areaM2": 288,
+     "bagId": "0363010000678633"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128012",
+   "addresses": [
+    "J.J. Viottastraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 16",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000678630"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101844",
+   "addresses": [
+    "J.J. Viottastraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 14",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000678627"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144642",
+   "addresses": [
+    "J.J. Viottastraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 12",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000678624"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131152",
+   "addresses": [
+    "J.J. Viottastraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 10",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000678621"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130671",
+   "addresses": [
+    "J.J. Viottastraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 8",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000678618"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144861",
+   "addresses": [
+    "J.J. Viottastraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 6",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000678616"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080908",
+   "addresses": [
+    "J.J. Viottastraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 4",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000678614"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139184",
+   "addresses": [
+    "J.J. Viottastraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 2",
+     "use": "woonfunctie",
+     "areaM2": 396,
+     "bagId": "0363010000678612"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

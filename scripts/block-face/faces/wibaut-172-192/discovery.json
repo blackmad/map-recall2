@@ -1,0 +1,377 @@
+{
+ "street": "Wibautstraat",
+ "seed": "0363100012123499",
+ "members": [
+  "0363100012114346",
+  "0363100012123842",
+  "0363100012074387",
+  "0363100012084240",
+  "0363100012110470",
+  "0363100012105572",
+  "0363100012096035",
+  "0363100012123499"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012158892 12.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012229050 7.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012066315",
+   "reason": "frontage 39.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012068272",
+   "reason": "frontage 50.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012082270",
+   "reason": "sightline to Wibautstraat crosses 0363100012229050"
+  },
+  {
+   "pandId": "0363100012091167",
+   "reason": "sightline to Wibautstraat crosses 0363100012229050"
+  },
+  {
+   "pandId": "0363100012100595",
+   "reason": "frontage 44.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012100813",
+   "reason": "sightline to Wibautstraat crosses 0363100012241501"
+  },
+  {
+   "pandId": "0363100012105341",
+   "reason": "frontage 33.8 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012140061",
+   "reason": "no frontage on Wibautstraat: No footprint edge faces Wibautstraat"
+  },
+  {
+   "pandId": "0363100012141823",
+   "reason": "frontage 60.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012148405",
+   "reason": "frontage 55.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012152314",
+   "reason": "frontage 47.7 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153272",
+   "reason": "frontage 46.2 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153577",
+   "reason": "frontage 53.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153626",
+   "reason": "frontage 31.0 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012155997",
+   "reason": "frontage 77.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012156138",
+   "reason": "frontage 33.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012156782",
+   "reason": "frontage 60.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012156924",
+   "reason": "frontage 42.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012157492",
+   "reason": "frontage 58.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012159555",
+   "reason": "frontage 82.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012159677",
+   "reason": "sightline to Wibautstraat crosses 0363100012159156"
+  },
+  {
+   "pandId": "0363100012071578",
+   "reason": "frontage 112.0 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012086797",
+   "reason": "frontage 92.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012098693",
+   "reason": "frontage 100.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012105882",
+   "reason": "frontage 121.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012116968",
+   "reason": "frontage 64.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012133926",
+   "reason": "frontage 92.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012152527",
+   "reason": "frontage 100.4 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153378",
+   "reason": "frontage 82.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153533",
+   "reason": "frontage 88.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153545",
+   "reason": "frontage 106.2 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012153811",
+   "reason": "frontage 70.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012155545",
+   "reason": "frontage 100.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012156883",
+   "reason": "frontage 82.4 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012157833",
+   "reason": "frontage 118.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012158472",
+   "reason": "frontage 88.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012158960",
+   "reason": "frontage 76.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012159126",
+   "reason": "frontage 120.0 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012159782",
+   "reason": "frontage 94.2 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012160482",
+   "reason": "frontage 49.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012160550",
+   "reason": "frontage 93.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012162245",
+   "reason": "frontage 88.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012162659",
+   "reason": "frontage 52.4 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012162756",
+   "reason": "frontage 71.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012162855",
+   "reason": "frontage 59.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012163194",
+   "reason": "frontage 66.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012163323",
+   "reason": "frontage 44.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012163518",
+   "reason": "sightline to Wibautstraat crosses 0363100012158892"
+  },
+  {
+   "pandId": "0363100012163544",
+   "reason": "frontage 36.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012163970",
+   "reason": "sightline to Wibautstraat crosses 0363100012158892"
+  },
+  {
+   "pandId": "0363100012164232",
+   "reason": "frontage 38.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012165456",
+   "reason": "frontage 55.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012159797",
+   "reason": "frontage 106.0 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012161524",
+   "reason": "frontage 132.4 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012163431",
+   "reason": "frontage 94.7 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012164471",
+   "reason": "frontage 112.3 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012165979",
+   "reason": "frontage 116.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012166681",
+   "reason": "frontage 118.0 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012167351",
+   "reason": "frontage 127.7 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012190880",
+   "reason": "no frontage on Wibautstraat: No footprint edge faces Wibautstraat"
+  },
+  {
+   "pandId": "0363100012200739",
+   "reason": "frontage 67.5 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012207315",
+   "reason": "frontage 109.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012236364",
+   "reason": "frontage 128.6 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012254531",
+   "reason": "frontage 117.1 m from Wibautstraat"
+  },
+  {
+   "pandId": "0363100012110278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012211754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012211755",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012114346",
+   "alongM": -39.16,
+   "widthM": 4.59,
+   "eavesM": 12.03,
+   "roofMaxM": 15.09,
+   "storeys3dbag": 4,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123842",
+   "alongM": -34.15,
+   "widthM": 5.43,
+   "eavesM": 20.17,
+   "roofMaxM": 26.07,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012074387",
+   "alongM": -29.25,
+   "widthM": 4.37,
+   "eavesM": 25.66,
+   "roofMaxM": 28.56,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012084240",
+   "alongM": -24.48,
+   "widthM": 5.17,
+   "eavesM": 20.87,
+   "roofMaxM": 28.61,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110470",
+   "alongM": -17.27,
+   "widthM": 9.24,
+   "eavesM": 25.59,
+   "roofMaxM": 28.67,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105572",
+   "alongM": -10,
+   "widthM": 5.31,
+   "eavesM": 25.67,
+   "roofMaxM": 28.71,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096035",
+   "alongM": -4.89,
+   "widthM": 4.9,
+   "eavesM": 20.77,
+   "roofMaxM": 28.59,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123499",
+   "alongM": 0,
+   "widthM": 4.89,
+   "eavesM": 20.74,
+   "roofMaxM": 28.6,
+   "storeys3dbag": 0,
+   "builtYear": 1998,
+   "uncertainty": []
+  }
+ ]
+}

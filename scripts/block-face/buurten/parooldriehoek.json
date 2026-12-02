@@ -1,0 +1,811 @@
+{
+ "buurt": "Parooldriehoek",
+ "code": "MB03",
+ "identificatie": "03630980000334",
+ "slug": "parooldriehoek",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-02",
+ "outlineRD": [
+  [
+   122890.406,
+   485254.254
+  ],
+  [
+   122870.875,
+   485230.291
+  ],
+  [
+   122860.392,
+   485215.758
+  ],
+  [
+   122842.647,
+   485184.967
+  ],
+  [
+   122836.37,
+   485172.592
+  ],
+  [
+   122824.592,
+   485146.006
+  ],
+  [
+   122809.61,
+   485096.957
+  ],
+  [
+   122804.244,
+   485072.828
+  ],
+  [
+   122800.106,
+   485045.956
+  ],
+  [
+   122797.963,
+   485021.331
+  ],
+  [
+   122797.604,
+   484985.507
+  ],
+  [
+   122799.76,
+   484955.834
+  ],
+  [
+   122803.487,
+   484932.427
+  ],
+  [
+   122802.79,
+   484929.594
+  ],
+  [
+   122801.826,
+   484929.326
+  ],
+  [
+   122807.804,
+   484903.202
+  ],
+  [
+   122748.824,
+   484958.134
+  ],
+  [
+   122739.243,
+   484969.71
+  ],
+  [
+   122731.868,
+   484982.803
+  ],
+  [
+   122580.141,
+   485410.29
+  ],
+  [
+   122627.423,
+   485428.862
+  ],
+  [
+   122645.649,
+   485414.04
+  ],
+  [
+   122667.322,
+   485398.321
+  ],
+  [
+   122690.429,
+   485384.796
+  ],
+  [
+   122702.45,
+   485378.898
+  ],
+  [
+   122727.287,
+   485368.901
+  ],
+  [
+   122740.043,
+   485364.826
+  ],
+  [
+   122752.983,
+   485361.38
+  ],
+  [
+   122782.76,
+   485355.485
+  ],
+  [
+   122801.99,
+   485324.716
+  ],
+  [
+   122880.573,
+   485262.091
+  ],
+  [
+   122890.406,
+   485254.254
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "olmenweg-2-12",
+   "street": "Olmenweg",
+   "side": "even",
+   "seed": "0363100012093532",
+   "members": [
+    "0363100012110973",
+    "0363100012112777",
+    "0363100012093532"
+   ],
+   "numbers": [
+    2,
+    12
+   ],
+   "lengthM": 42.6
+  },
+  {
+   "id": "platanenweg-2-12",
+   "street": "Platanenweg",
+   "side": "even",
+   "seed": "0363100012140061",
+   "members": [
+    "0363100012107041",
+    "0363100012118498",
+    "0363100012140061"
+   ],
+   "numbers": [
+    2,
+    12
+   ],
+   "lengthM": 29.9,
+   "intakeError": "--from/--to not on the face (140061)"
+  },
+  {
+   "id": "platanenweg-14-24",
+   "street": "Platanenweg",
+   "side": "even",
+   "seed": "0363100012117143",
+   "members": [
+    "0363100012117143",
+    "0363100012064983",
+    "0363100012148978"
+   ],
+   "numbers": [
+    14,
+    24
+   ],
+   "lengthM": 29.9,
+   "intakeError": "Seed 0363100012117143 has no frontage on Platanenweg: frontage 36.5 m from Platanenweg"
+  },
+  {
+   "id": "platanenweg-26-36",
+   "street": "Platanenweg",
+   "side": "even",
+   "seed": "0363100012108120",
+   "members": [
+    "0363100012087333",
+    "0363100012108120",
+    "0363100012132138"
+   ],
+   "numbers": [
+    26,
+    36
+   ],
+   "lengthM": 30.4,
+   "intakeError": "--from/--to not on the face (108120)"
+  },
+  {
+   "id": "platanenweg-38-48",
+   "street": "Platanenweg",
+   "side": "even",
+   "seed": "0363100012117492",
+   "members": [
+    "0363100012117492",
+    "0363100012142223",
+    "0363100012065226"
+   ],
+   "numbers": [
+    38,
+    48
+   ],
+   "lengthM": 29.8,
+   "intakeError": "Seed 0363100012117492 has no frontage on Platanenweg: frontage 37.1 m from Platanenweg"
+  },
+  {
+   "id": "platanenweg-50-50",
+   "street": "Platanenweg",
+   "side": "even",
+   "seed": "0363100012092604",
+   "members": [
+    "0363100012092604"
+   ],
+   "numbers": [
+    50,
+    50
+   ],
+   "lengthM": 8
+  },
+  {
+   "id": "vrolik-4-4",
+   "street": "Vrolikstraat",
+   "side": "even",
+   "seed": "0363100012214048",
+   "members": [
+    "0363100012214048"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 2.7
+  },
+  {
+   "id": "wibaut-125-131",
+   "street": "Wibautstraat",
+   "side": "odd",
+   "seed": "0363100012110278",
+   "members": [
+    "0363100012110278"
+   ],
+   "numbers": [
+    125,
+    131
+   ],
+   "lengthM": 73.1
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012102589",
+   "street": "Metrostation Wibautstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "factsError": "Street \"Metrostation Wibautstraat\" not found in the routing extract"
+  },
+  {
+   "pandId": "0363100012093532",
+   "street": "Olmenweg",
+   "numbers": [
+    2,
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.5,
+   "eavesM": 15.2,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    0.645,
+    0.764
+   ],
+   "frontMidRD": [
+    122809.45,
+    485303.42
+   ]
+  },
+  {
+   "pandId": "0363100012112777",
+   "street": "Olmenweg",
+   "numbers": [
+    6,
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 13.8,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    0.645,
+    0.764
+   ],
+   "frontMidRD": [
+    122820.24,
+    485294.32
+   ]
+  },
+  {
+   "pandId": "0363100012110973",
+   "street": "Olmenweg",
+   "numbers": [
+    10,
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.3,
+   "eavesM": 15.1,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.645,
+    0.764
+   ],
+   "frontMidRD": [
+    122830.94,
+    485285.28
+   ]
+  },
+  {
+   "pandId": "0363100012140061",
+   "street": "Platanenweg",
+   "numbers": [
+    2,
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.931,
+    0.364
+   ],
+   "frontMidRD": [
+    122725.56,
+    485177.02
+   ]
+  },
+  {
+   "pandId": "0363100012107041",
+   "street": "Platanenweg",
+   "numbers": [
+    6,
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 15.1,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.931,
+    0.364
+   ],
+   "frontMidRD": [
+    122739.14,
+    485171.98
+   ]
+  },
+  {
+   "pandId": "0363100012118498",
+   "street": "Platanenweg",
+   "numbers": [
+    10,
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.931,
+    0.364
+   ],
+   "frontMidRD": [
+    122751.72,
+    485166.85
+   ]
+  },
+  {
+   "pandId": "0363100012117143",
+   "street": "Platanenweg",
+   "numbers": [
+    14,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.7,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.901,
+    0.434
+   ],
+   "frontMidRD": [
+    122765.81,
+    485198.81
+   ]
+  },
+  {
+   "pandId": "0363100012148978",
+   "street": "Platanenweg",
+   "numbers": [
+    18,
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.901,
+    0.434
+   ],
+   "frontMidRD": [
+    122753.2,
+    485204.7
+   ]
+  },
+  {
+   "pandId": "0363100012064983",
+   "street": "Platanenweg",
+   "numbers": [
+    22,
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.901,
+    0.434
+   ],
+   "frontMidRD": [
+    122740.31,
+    485210.97
+   ]
+  },
+  {
+   "pandId": "0363100012108120",
+   "street": "Platanenweg",
+   "numbers": [
+    26,
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.2,
+   "eavesM": 14.9,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.9,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    122758.06,
+    485243.54
+   ]
+  },
+  {
+   "pandId": "0363100012132138",
+   "street": "Platanenweg",
+   "numbers": [
+    30,
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15.2,
+   "ridgeM": 15.8,
+   "roofMaxM": 18.2,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    122770.18,
+    485236.35
+   ]
+  },
+  {
+   "pandId": "0363100012087333",
+   "street": "Platanenweg",
+   "numbers": [
+    34,
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.86,
+    0.51
+   ],
+   "frontMidRD": [
+    122782.01,
+    485229.34
+   ]
+  },
+  {
+   "pandId": "0363100012117492",
+   "street": "Platanenweg",
+   "numbers": [
+    38,
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.6,
+   "eavesM": 15.1,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.815,
+    0.579
+   ],
+   "frontMidRD": [
+    122801.1,
+    485258.69
+   ]
+  },
+  {
+   "pandId": "0363100012142223",
+   "street": "Platanenweg",
+   "numbers": [
+    42,
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.815,
+    0.579
+   ],
+   "frontMidRD": [
+    122789.75,
+    485266.46
+   ]
+  },
+  {
+   "pandId": "0363100012065226",
+   "street": "Platanenweg",
+   "numbers": [
+    46,
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 15.1,
+   "ridgeM": 16,
+   "roofMaxM": 16,
+   "normal": [
+    -0.815,
+    0.579
+   ],
+   "frontMidRD": [
+    122778.06,
+    485274.76
+   ]
+  },
+  {
+   "pandId": "0363100012092604",
+   "street": "Platanenweg",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1954,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "industriefunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 3.5,
+   "ridgeM": 3.6,
+   "roofMaxM": 3.6,
+   "normal": [
+    -0.78,
+    0.626
+   ],
+   "frontMidRD": [
+    122793,
+    485296.2
+   ]
+  },
+  {
+   "pandId": "0363100012214048",
+   "street": "Vrolikstraat",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1956,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 2.7,
+   "eavesM": 2.6,
+   "ridgeM": 2.7,
+   "roofMaxM": 2.6,
+   "normal": [
+    0.793,
+    0.609
+   ],
+   "frontMidRD": [
+    122636.96,
+    485399.65
+   ]
+  },
+  {
+   "pandId": "0363100012109375",
+   "street": "Vrolikstraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 1,
+   "groundUses": [
+    "onderwijsfunctie"
+   ],
+   "factsError": "No footprint edge faces Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012110278",
+   "street": "Wibautstraat",
+   "numbers": [
+    125,
+    129,
+    131
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1964,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "sportfunctie",
+    "kantoorfunctie",
+    "logiesfunctie,bijeenkomstfunctie"
+   ],
+   "frontWidthM": 73.1,
+   "eavesM": 5.9,
+   "ridgeM": 50.5,
+   "roofMaxM": 52.1,
+   "normal": [
+    -0.983,
+    -0.182
+   ],
+   "frontMidRD": [
+    122678.62,
+    485237.26
+   ]
+  }
+ ]
+}

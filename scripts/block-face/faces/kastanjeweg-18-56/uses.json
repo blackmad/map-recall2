@@ -1,0 +1,288 @@
+{
+ "street": "Kastanjeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012136947",
+   "addresses": [
+    "Kastanjeweg 26",
+    "Kastanjeweg 28",
+    "Kastanjeweg 30",
+    "Kastanjeweg 32",
+    "Kastanjeweg 34",
+    "Kastanjeweg 36",
+    "Kastanjeweg 38",
+    "Kastanjeweg 40",
+    "Kastanjeweg 42",
+    "Kastanjeweg 44",
+    "Kastanjeweg 46",
+    "Kastanjeweg 48",
+    "Kastanjeweg 50",
+    "Kastanjeweg 52",
+    "Kastanjeweg 54",
+    "Kastanjeweg 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 26",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000699286"
+    },
+    {
+     "address": "Kastanjeweg 28",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000699288"
+    },
+    {
+     "address": "Kastanjeweg 30",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000699290"
+    },
+    {
+     "address": "Kastanjeweg 32",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000699292"
+    },
+    {
+     "address": "Kastanjeweg 34",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699294"
+    },
+    {
+     "address": "Kastanjeweg 36",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000699295"
+    },
+    {
+     "address": "Kastanjeweg 38",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000699296"
+    },
+    {
+     "address": "Kastanjeweg 42",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000699298"
+    },
+    {
+     "address": "Kastanjeweg 44",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699299"
+    },
+    {
+     "address": "Kastanjeweg 46",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000699300"
+    },
+    {
+     "address": "Kastanjeweg 48",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000699301"
+    },
+    {
+     "address": "Kastanjeweg 50",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000699302"
+    },
+    {
+     "address": "Kastanjeweg 52",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000699303"
+    },
+    {
+     "address": "Kastanjeweg 54",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000699304"
+    },
+    {
+     "address": "Kastanjeweg 56",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000699305"
+    },
+    {
+     "address": "Vrolikstraat 459",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000859692"
+    },
+    {
+     "address": "Kastanjeweg 40",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000699297"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156583",
+   "addresses": [
+    "Kastanjeweg 24A",
+    "Kastanjeweg 24B",
+    "Kastanjeweg 24C",
+    "Kastanjeweg 24D",
+    "Kastanjeweg 24E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 24A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000699280"
+    },
+    {
+     "address": "Kastanjeweg 24B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000699281"
+    },
+    {
+     "address": "Kastanjeweg 24C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000699282"
+    },
+    {
+     "address": "Kastanjeweg 24D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000699283"
+    },
+    {
+     "address": "Kastanjeweg 24E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699284"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164552",
+   "addresses": [
+    "Kastanjeweg 20",
+    "Kastanjeweg 22A",
+    "Kastanjeweg 22B",
+    "Kastanjeweg 22C",
+    "Kastanjeweg 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 20",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000699272"
+    },
+    {
+     "address": "Kastanjeweg 22A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000699274"
+    },
+    {
+     "address": "Kastanjeweg 22B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000699276"
+    },
+    {
+     "address": "Kastanjeweg 22C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000699277"
+    },
+    {
+     "address": "Kastanjeweg 22D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000699278"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 393235136,
+     "lngLat": [
+      4.923733,
+      52.3581591
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1092CG",
+      "addr:street": "Kastanjeweg",
+      "name": "Fietsenmakerij Jeroen",
+      "shop": "bicycle"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164551",
+   "addresses": [
+    "Kastanjeweg 18E",
+    "Kastanjeweg 18D",
+    "Kastanjeweg 18C",
+    "Kastanjeweg 18A",
+    "Kastanjeweg 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 18E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000699270"
+    },
+    {
+     "address": "Kastanjeweg 18D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000699269"
+    },
+    {
+     "address": "Kastanjeweg 18C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000699268"
+    },
+    {
+     "address": "Kastanjeweg 18A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699266"
+    },
+    {
+     "address": "Kastanjeweg 18B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000699267"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

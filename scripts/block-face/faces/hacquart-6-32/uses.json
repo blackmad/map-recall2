@@ -1,0 +1,224 @@
+{
+ "street": "Hacquartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135828",
+   "addresses": [
+    "Hacquartstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 206,
+     "bagId": "0363010000657952"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103738",
+   "addresses": [
+    "Hacquartstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000657951"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078708",
+   "addresses": [
+    "Hacquartstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010000657949"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111103",
+   "addresses": [
+    "Hacquartstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000657946"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149971",
+   "addresses": [
+    "Hacquartstraat 22",
+    "Hacquartstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000657940"
+    },
+    {
+     "address": "Hacquartstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000657942"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089859",
+   "addresses": [
+    "Hacquartstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 302,
+     "bagId": "0363010000657938"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114112",
+   "addresses": [
+    "Hacquartstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 363,
+     "bagId": "0363010000657935"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082315",
+   "addresses": [
+    "Hacquartstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000657933"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145616",
+   "addresses": [
+    "Hacquartstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 297,
+     "bagId": "0363010000657931"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100261",
+   "addresses": [
+    "Hacquartstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000657929"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129833",
+   "addresses": [
+    "Hacquartstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 231,
+     "bagId": "0363010000657927"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123659",
+   "addresses": [
+    "Hacquartstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000657923"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087589",
+   "addresses": [
+    "Hacquartstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 253,
+     "bagId": "0363010000657919"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

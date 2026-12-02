@@ -1,0 +1,255 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237526",
+   "addresses": [
+    "Derde Oosterparkstraat 145",
+    "Derde Oosterparkstraat 147A",
+    "Derde Oosterparkstraat 147B",
+    "Derde Oosterparkstraat 147C",
+    "Derde Oosterparkstraat 147D",
+    "Derde Oosterparkstraat 147G",
+    "Derde Oosterparkstraat 147E",
+    "Derde Oosterparkstraat 147F",
+    "Derde Oosterparkstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010011323404"
+    },
+    {
+     "address": "Derde Oosterparkstraat 149",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010011323405"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010011323406"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011323407"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010011323408"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011323409"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147G",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010011323410"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010011323411"
+    },
+    {
+     "address": "Derde Oosterparkstraat 147F",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011323412"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233506",
+   "addresses": [
+    "Derde Oosterparkstraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 159",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 821,
+     "bagId": "0363010000556158"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068776",
+   "addresses": [
+    "Derde Oosterparkstraat 161",
+    "Derde Oosterparkstraat 163",
+    "Derde Oosterparkstraat 165",
+    "Derde Oosterparkstraat 167B",
+    "Derde Oosterparkstraat 167A",
+    "Derde Oosterparkstraat 169",
+    "Derde Oosterparkstraat 171",
+    "Derde Oosterparkstraat 173",
+    "Derde Oosterparkstraat 175A",
+    "Derde Oosterparkstraat 175B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 167B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000556179"
+    },
+    {
+     "address": "Derde Oosterparkstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000556184"
+    },
+    {
+     "address": "Derde Oosterparkstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000556162"
+    },
+    {
+     "address": "Derde Oosterparkstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000556173"
+    },
+    {
+     "address": "Derde Oosterparkstraat 171",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000556190"
+    },
+    {
+     "address": "Derde Oosterparkstraat 175A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000556200"
+    },
+    {
+     "address": "Derde Oosterparkstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000556168"
+    },
+    {
+     "address": "Derde Oosterparkstraat 167A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000556178"
+    },
+    {
+     "address": "Derde Oosterparkstraat 173",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000556195"
+    },
+    {
+     "address": "Derde Oosterparkstraat 175B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000556201"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130490",
+   "addresses": [
+    "Derde Oosterparkstraat 177",
+    "Derde Oosterparkstraat 179",
+    "Derde Oosterparkstraat 181",
+    "Derde Oosterparkstraat 183A",
+    "Derde Oosterparkstraat 183B",
+    "Derde Oosterparkstraat 185",
+    "Derde Oosterparkstraat 187",
+    "Derde Oosterparkstraat 189",
+    "Derde Oosterparkstraat 191A",
+    "Derde Oosterparkstraat 191B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 177",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000556206"
+    },
+    {
+     "address": "Derde Oosterparkstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000556211"
+    },
+    {
+     "address": "Derde Oosterparkstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000556212"
+    },
+    {
+     "address": "Derde Oosterparkstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000556220"
+    },
+    {
+     "address": "Derde Oosterparkstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000556224"
+    },
+    {
+     "address": "Derde Oosterparkstraat 183A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000556213"
+    },
+    {
+     "address": "Derde Oosterparkstraat 191A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000556234"
+    },
+    {
+     "address": "Derde Oosterparkstraat 183B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000556214"
+    },
+    {
+     "address": "Derde Oosterparkstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000556229"
+    },
+    {
+     "address": "Derde Oosterparkstraat 191B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000556240"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

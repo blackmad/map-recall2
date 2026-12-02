@@ -1,0 +1,85 @@
+{
+ "street": "Banstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012242648",
+   "addresses": [
+    "Banstraat 23",
+    "Banstraat 25A",
+    "Banstraat 25B",
+    "Banstraat 25",
+    "Banstraat 27A",
+    "Banstraat 27B",
+    "Banstraat 27C",
+    "Banstraat 27D",
+    "Banstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 23",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 652,
+     "bagId": "0363010012080359"
+    },
+    {
+     "address": "Banstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012080360"
+    },
+    {
+     "address": "Banstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010012080361"
+    },
+    {
+     "address": "Banstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010012080363"
+    },
+    {
+     "address": "Banstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010012080364"
+    },
+    {
+     "address": "Banstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010012080365"
+    },
+    {
+     "address": "Banstraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000937857"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110840",
+   "addresses": [
+    "Banstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 29",
+     "use": "onderwijsfunctie",
+     "areaM2": 800,
+     "bagId": "0363010000577109"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

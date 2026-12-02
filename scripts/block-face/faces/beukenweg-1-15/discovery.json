@@ -1,0 +1,321 @@
+{
+ "street": "Beukenweg",
+ "seed": "0363100012161559",
+ "members": [
+  "0363100012161559",
+  "0363100012124008",
+  "0363100012149284",
+  "0363100012061601",
+  "0363100012117093",
+  "0363100012144008"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012161559 (face continues: 154226)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012091160 34.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061397",
+   "reason": "frontage 41.1 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012063386",
+   "reason": "frontage 51.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012066132",
+   "reason": "sightline to Beukenweg crosses 0363100012091160"
+  },
+  {
+   "pandId": "0363100012068800",
+   "reason": "frontage 44.3 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012070318",
+   "reason": "sightline to Beukenweg crosses 0363100012152406"
+  },
+  {
+   "pandId": "0363100012076067",
+   "reason": "frontage 39.5 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012078013",
+   "reason": "frontage 63.4 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012083214",
+   "reason": "frontage 39.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012084305",
+   "reason": "frontage 30.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012085895",
+   "reason": "frontage 81.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012094544",
+   "reason": "frontage 52.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012094741",
+   "reason": "sightline to Beukenweg crosses 0363100012140570"
+  },
+  {
+   "pandId": "0363100012107362",
+   "reason": "frontage 39.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012112474",
+   "reason": "frontage 65.8 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012119271",
+   "reason": "frontage 36.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012120088",
+   "reason": "frontage 39.1 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012131211",
+   "reason": "frontage 69.4 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012134220",
+   "reason": "frontage 35.2 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012140570",
+   "reason": "no frontage on Beukenweg: No footprint edge faces Beukenweg"
+  },
+  {
+   "pandId": "0363100012142606",
+   "reason": "frontage 49.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012143269",
+   "reason": "sightline to Beukenweg crosses 0363100012070318"
+  },
+  {
+   "pandId": "0363100012146431",
+   "reason": "sightline to Beukenweg crosses 0363100012101116"
+  },
+  {
+   "pandId": "0363100012149589",
+   "reason": "frontage 54.2 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012152406",
+   "reason": "sightline to Beukenweg crosses 0363100012154226"
+  },
+  {
+   "pandId": "0363100012154373",
+   "reason": "sightline to Beukenweg crosses 0363100012152406"
+  },
+  {
+   "pandId": "0363100012156319",
+   "reason": "frontage 65.7 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012157417",
+   "reason": "frontage 47.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012158849",
+   "reason": "frontage 96.1 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012160454",
+   "reason": "frontage 108.4 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012162337",
+   "reason": "frontage 53.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012163258",
+   "reason": "frontage 59.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012164806",
+   "reason": "frontage 102.2 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012167248",
+   "reason": "frontage 71.8 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012190934",
+   "reason": "frontage 58.1 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012201655",
+   "reason": "sightline to Beukenweg crosses 0363100012124008"
+  },
+  {
+   "pandId": "0363100012202685",
+   "reason": "sightline to Beukenweg crosses 0363100012149284"
+  },
+  {
+   "pandId": "0363100012202686",
+   "reason": "sightline to Beukenweg crosses 0363100012149284"
+  },
+  {
+   "pandId": "0363100012202687",
+   "reason": "frontage 35.3 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012202688",
+   "reason": "frontage 38.9 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012208483",
+   "reason": "frontage 94.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012209129",
+   "reason": "frontage 31.9 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012232956",
+   "reason": "frontage 88.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012233503",
+   "reason": "frontage 53.6 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012233549",
+   "reason": "frontage 77.9 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012236092",
+   "reason": "frontage 83.9 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012236576",
+   "reason": "frontage 90.0 m from Beukenweg"
+  },
+  {
+   "pandId": "0363100012075206",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091343",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101116",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166482",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161559",
+   "alongM": 0,
+   "widthM": 5.77,
+   "eavesM": 16.61,
+   "roofMaxM": 16.65,
+   "storeys3dbag": 5,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124008",
+   "alongM": 8.94,
+   "widthM": 12.11,
+   "eavesM": 14.93,
+   "roofMaxM": 14.98,
+   "storeys3dbag": 5,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012149284",
+   "alongM": 16.99,
+   "widthM": 4,
+   "eavesM": 14.73,
+   "roofMaxM": 14.73,
+   "storeys3dbag": 5,
+   "builtYear": 1997,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061601",
+   "alongM": 23.1,
+   "widthM": 8.23,
+   "eavesM": 14.88,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 4,
+   "builtYear": 1997,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012117093",
+   "alongM": 29.66,
+   "widthM": 4.87,
+   "eavesM": 12.45,
+   "roofMaxM": 16.39,
+   "storeys3dbag": 5,
+   "builtYear": 1906,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144008",
+   "alongM": 33.34,
+   "widthM": 2.49,
+   "eavesM": 12.33,
+   "roofMaxM": 17.12,
+   "storeys3dbag": 4,
+   "builtYear": 1906,
+   "uncertainty": []
+  }
+ ]
+}

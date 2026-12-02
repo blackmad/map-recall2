@@ -1,0 +1,304 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "seed": "0363100012152923",
+ "members": [
+  "0363100012152923",
+  "0363100012162966",
+  "0363100012155970"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012152923 (face continues: 233652 163391 162382 159238 160653 164053 236542)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012160928 38.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012121022",
+   "reason": "frontage 41.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012136947",
+   "reason": "frontage 77.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012137054",
+   "reason": "frontage 45.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152582",
+   "reason": "frontage 49.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152601",
+   "reason": "frontage 47.7 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012152882",
+   "reason": "frontage 67.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153353",
+   "reason": "frontage 67.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153504",
+   "reason": "frontage 34.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153596",
+   "reason": "frontage 45.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153624",
+   "reason": "frontage 67.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012153777",
+   "reason": "frontage 41.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012155565",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012155598",
+   "reason": "frontage 31.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012155906",
+   "reason": "frontage 45.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012156360",
+   "reason": "frontage 51.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012156445",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012156583",
+   "reason": "frontage 71.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158392",
+   "reason": "frontage 48.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012158757",
+   "reason": "frontage 35.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012159104",
+   "reason": "frontage 46.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012159431",
+   "reason": "frontage 44.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012159563",
+   "reason": "frontage 53.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160123",
+   "reason": "frontage 47.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160125",
+   "reason": "frontage 52.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160637",
+   "reason": "frontage 44.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012160672",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012161294",
+   "reason": "frontage 54.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012161989",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012162306",
+   "reason": "frontage 49.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163024",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163063",
+   "reason": "frontage 47.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163109",
+   "reason": "frontage 66.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163411",
+   "reason": "frontage 48.5 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163418",
+   "reason": "frontage 44.2 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163513",
+   "reason": "frontage 41.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163895",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012163980",
+   "reason": "frontage 49.8 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012164551",
+   "reason": "frontage 60.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012164552",
+   "reason": "frontage 65.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012164702",
+   "reason": "frontage 49.9 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012164763",
+   "reason": "frontage 47.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012166126",
+   "reason": "frontage 51.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012166261",
+   "reason": "frontage 63.7 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012167038",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012167078",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012167110",
+   "reason": "frontage 48.6 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012167278",
+   "reason": "frontage 49.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012209704",
+   "reason": "frontage 34.3 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012213757",
+   "reason": "frontage 32.4 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012236477",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012236666",
+   "reason": "frontage 47.7 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012237323",
+   "reason": "frontage 42.1 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012572085",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012572086",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012572087",
+   "reason": "frontage 50.0 m from Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012572088",
+   "reason": "no frontage on Tweede Oosterparkstraat: No footprint edge faces Tweede Oosterparkstraat"
+  },
+  {
+   "pandId": "0363100012132048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158836",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233445",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236215",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237283",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012152923",
+   "alongM": 0,
+   "widthM": 27.99,
+   "eavesM": 16.26,
+   "roofMaxM": 20.84,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012162966",
+   "alongM": 17.19,
+   "widthM": 6.44,
+   "eavesM": 12.06,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012155970",
+   "alongM": 25.2,
+   "widthM": 9.81,
+   "eavesM": 11.07,
+   "roofMaxM": 13.15,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "street": "Gijsbrecht van Aemstelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120195",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 1"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152515",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001014285"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166866",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 3A-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001007799"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163176",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000646183"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071578",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000997046"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159797",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000646191"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155545",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 11",
+    "Gijsbrecht van Aemstelstraat 11D",
+    "Gijsbrecht van Aemstelstraat 11C",
+    "Gijsbrecht van Aemstelstraat 11B",
+    "Gijsbrecht van Aemstelstraat 11A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010001171242"
+    },
+    {
+     "address": "Gijsbrecht van Aemstelstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012609391"
+    },
+    {
+     "address": "Gijsbrecht van Aemstelstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012609390"
+    },
+    {
+     "address": "Gijsbrecht van Aemstelstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012609389"
+    },
+    {
+     "address": "Gijsbrecht van Aemstelstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012609388"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159782",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000646203"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153533",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012157612"
+    },
+    {
+     "address": "Gijsbrecht van Aemstelstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000991511"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156883",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000646213"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158960",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000646214"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153811",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000955998"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116968",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000646229"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157492",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000646236"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162659",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000646242"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153272",
+   "addresses": [
+    "Gijsbrecht van Aemstelstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gijsbrecht van Aemstelstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000646248"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

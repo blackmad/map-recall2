@@ -1,0 +1,239 @@
+{
+ "street": "J.J. Viottastraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012137910",
+   "addresses": [
+    "J.J. Viottastraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 1",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010001019660"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142852",
+   "addresses": [
+    "J.J. Viottastraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 3",
+     "use": "woonfunctie",
+     "areaM2": 211,
+     "bagId": "0363010000678613"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106417",
+   "addresses": [
+    "J.J. Viottastraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 5",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000678615"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091696",
+   "addresses": [
+    "J.J. Viottastraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 7",
+     "use": "woonfunctie",
+     "areaM2": 214,
+     "bagId": "0363010000678617"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081746",
+   "addresses": [
+    "J.J. Viottastraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 445,
+     "bagId": "0363010000678619"
+    },
+    {
+     "address": "J.J. Viottastraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010012068320"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096287",
+   "addresses": [
+    "J.J. Viottastraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 303,
+     "bagId": "0363010000678622"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110856",
+   "addresses": [
+    "J.J. Viottastraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 321,
+     "bagId": "0363010000678625"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118111",
+   "addresses": [
+    "J.J. Viottastraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 291,
+     "bagId": "0363010000678628"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077416",
+   "addresses": [
+    "J.J. Viottastraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000678631"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124868",
+   "addresses": [
+    "J.J. Viottastraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 301,
+     "bagId": "0363010000678634"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102667",
+   "addresses": [
+    "J.J. Viottastraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 303,
+     "bagId": "0363010000678637"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126275",
+   "addresses": [
+    "J.J. Viottastraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 295,
+     "bagId": "0363010000678640"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126993",
+   "addresses": [
+    "J.J. Viottastraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000678642"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093822",
+   "addresses": [
+    "J.J. Viottastraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "J.J. Viottastraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 304,
+     "bagId": "0363010000678644"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

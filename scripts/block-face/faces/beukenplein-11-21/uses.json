@@ -1,0 +1,151 @@
+{
+ "street": "Beukenplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159495",
+   "addresses": [
+    "Beukenplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 11-H",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000583376"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164609",
+   "addresses": [
+    "Beukenplein 13"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12436731689,
+     "lngLat": [
+      4.9184102,
+      52.3572697
+     ],
+     "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Beukenplein",
+      "name": "Club Kleurrijk",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:00",
+      "shop": "art"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153304",
+   "addresses": [
+    "Beukenplein 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000583385"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155615",
+   "addresses": [
+    "Beukenplein 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000583402"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124452",
+   "addresses": [
+    "Beukenplein 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000948660"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4455347821,
+     "lngLat": [
+      4.9184985,
+      52.3571473
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1092BB",
+      "addr:street": "Beukenplein",
+      "amenity": "restaurant",
+      "name": "Massalia",
+      "opening_hours": "Mo-Th 16:00-24:00, Fr 16:00-01:00, Sa 12:00-01:00, Su 12:00-24:00",
+      "website": "https://restobarmassalia.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092373",
+   "addresses": [
+    "Beukenplein 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 21-H",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000583421"
+    },
+    {
+     "address": "Beukenplein 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012027479"
+    },
+    {
+     "address": "Beukenplein 21-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 210,
+     "bagId": "0363010012575045"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

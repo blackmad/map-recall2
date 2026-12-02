@@ -1,0 +1,92 @@
+{
+ "street": "Reijnier Vinkeleskade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012145993",
+   "addresses": [
+    "Reijnier Vinkeleskade 64A",
+    "Reijnier Vinkeleskade 64B",
+    "Reijnier Vinkeleskade 64C",
+    "Reijnier Vinkeleskade 64D",
+    "Reijnier Vinkeleskade 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 64A",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012111523"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 64B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012111524"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 64C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012111525"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 64D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012111526"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 64",
+     "use": "woonfunctie",
+     "areaM2": 492,
+     "bagId": "0363010000939411"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156533",
+   "addresses": [
+    "Reijnier Vinkeleskade 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reijnier Vinkeleskade 62",
+     "use": "onderwijsfunctie",
+     "areaM2": 3046,
+     "bagId": "0363010000789671"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1712433522,
+     "lngLat": [
+      4.8764128,
+      52.3520981
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62",
+      "addr:postcode": "1071SX",
+      "addr:street": "Reijnier Vinkeleskade",
+      "amenity": "school",
+      "name": "Joke Smit",
+      "operator": "ROC van Amsterdam",
+      "phone": "+31 20 579 7750",
+      "website": "https://www.rocva.nl/Educatie/Contact/Pages/Reijnier_Vinkeleskade_62.aspx"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

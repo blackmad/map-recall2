@@ -1,0 +1,108 @@
+{
+ "street": "Banstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012143917",
+   "addresses": [
+    "Banstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000577141"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131746",
+   "addresses": [
+    "Banstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000577144"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077440",
+   "addresses": [
+    "Banstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 57-H",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000577153"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070083",
+   "addresses": [
+    "Banstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 59-H",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000577157"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072812",
+   "addresses": [
+    "Banstraat 61",
+    "Banstraat 61A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Banstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000577161"
+    },
+    {
+     "address": "Banstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001019033"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 69",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000789681"
+    },
+    {
+     "address": "Reijnier Vinkeleskade 70",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000789682"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

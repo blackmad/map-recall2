@@ -1,0 +1,343 @@
+{
+ "street": "Cornelis Schuytstraat",
+ "seed": "0363100012112295",
+ "members": [
+  "0363100012112295",
+  "0363100012121310"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012094660 24.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012066050 27.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065307",
+   "reason": "frontage 46.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012068206",
+   "reason": "frontage 54.7 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012068416",
+   "reason": "frontage 97.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012071424",
+   "reason": "frontage 49.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012071825",
+   "reason": "frontage 66.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012074960",
+   "reason": "frontage 48.7 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012074994",
+   "reason": "frontage 32.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012076787",
+   "reason": "frontage 45.9 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012077416",
+   "reason": "frontage 87.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012078708",
+   "reason": "frontage 36.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012080908",
+   "reason": "frontage 108.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012081746",
+   "reason": "frontage 117.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012081949",
+   "reason": "frontage 90.6 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012082315",
+   "reason": "frontage 82.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012083442",
+   "reason": "frontage 47.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012087589",
+   "reason": "frontage 120.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012089859",
+   "reason": "frontage 66.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012090632",
+   "reason": "frontage 50.6 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012091696",
+   "reason": "frontage 125.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012092413",
+   "reason": "frontage 60.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012093822",
+   "reason": "frontage 48.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012095146",
+   "reason": "frontage 67.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012096287",
+   "reason": "frontage 109.6 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012097438",
+   "reason": "frontage 39.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012098114",
+   "reason": "frontage 58.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012098319",
+   "reason": "frontage 40.0 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012100261",
+   "reason": "frontage 97.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012101844",
+   "reason": "frontage 72.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012102667",
+   "reason": "frontage 71.6 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012103319",
+   "reason": "frontage 103.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012103738",
+   "reason": "sightline to Cornelis Schuytstraat crosses 0363100012121310"
+  },
+  {
+   "pandId": "0363100012103823",
+   "reason": "frontage 90.7 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012106372",
+   "reason": "frontage 32.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012106417",
+   "reason": "frontage 131.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012109483",
+   "reason": "frontage 53.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012110458",
+   "reason": "frontage 39.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012110856",
+   "reason": "frontage 102.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012111103",
+   "reason": "frontage 43.9 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012114112",
+   "reason": "frontage 74.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012114577",
+   "reason": "frontage 70.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012115790",
+   "reason": "frontage 73.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012117654",
+   "reason": "frontage 43.9 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012118111",
+   "reason": "frontage 94.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012120998",
+   "reason": "frontage 35.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012123659",
+   "reason": "frontage 112.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012124868",
+   "reason": "frontage 79.2 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012126275",
+   "reason": "frontage 64.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012126993",
+   "reason": "frontage 56.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012128012",
+   "reason": "frontage 66.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012129170",
+   "reason": "frontage 56.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012129833",
+   "reason": "frontage 105.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012130671",
+   "reason": "frontage 94.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012131152",
+   "reason": "frontage 87.2 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012132164",
+   "reason": "frontage 81.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012135828",
+   "reason": "sightline to Cornelis Schuytstraat crosses 0363100012121310"
+  },
+  {
+   "pandId": "0363100012139128",
+   "reason": "frontage 64.7 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012139184",
+   "reason": "frontage 117.4 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012144642",
+   "reason": "frontage 80.2 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012144861",
+   "reason": "frontage 101.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012145616",
+   "reason": "frontage 90.3 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012147637",
+   "reason": "frontage 79.1 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012149971",
+   "reason": "frontage 50.2 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012186217",
+   "reason": "frontage 38.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012207149",
+   "reason": "frontage 63.9 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012210660",
+   "reason": "frontage 37.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012234000",
+   "reason": "frontage 34.8 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012235009",
+   "reason": "frontage 67.5 m from Cornelis Schuytstraat"
+  },
+  {
+   "pandId": "0363100012087604",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012092996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012140339",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154883",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012112295",
+   "alongM": 0,
+   "widthM": 10.75,
+   "eavesM": 11.05,
+   "roofMaxM": 11.08,
+   "storeys3dbag": 3,
+   "builtYear": 1924,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012121310",
+   "alongM": 8.71,
+   "widthM": 6.68,
+   "eavesM": 10.56,
+   "roofMaxM": 10.79,
+   "storeys3dbag": 3,
+   "builtYear": 1924,
+   "uncertainty": []
+  }
+ ]
+}

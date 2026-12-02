@@ -1,0 +1,455 @@
+{
+ "street": "Banstraat",
+ "seed": "0363100012086333",
+ "members": [
+  "0363100012085425",
+  "0363100012070121",
+  "0363100012142196",
+  "0363100012111065",
+  "0363100012184863",
+  "0363100012086333"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012078027 25.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012193151 29.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068416",
+   "reason": "frontage 49.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012069254",
+   "reason": "sightline to Banstraat crosses 0363100012072656"
+  },
+  {
+   "pandId": "0363100012076155",
+   "reason": "sightline to Banstraat crosses 0363100012105690"
+  },
+  {
+   "pandId": "0363100012076441",
+   "reason": "frontage 65.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012077416",
+   "reason": "frontage 70.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012078708",
+   "reason": "frontage 114.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012080908",
+   "reason": "frontage 48.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012081746",
+   "reason": "frontage 40.1 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012081949",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012082315",
+   "reason": "frontage 74.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012087589",
+   "reason": "frontage 34.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012088073",
+   "reason": "frontage 56.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012088385",
+   "reason": "frontage 41.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012089859",
+   "reason": "frontage 90.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012090597",
+   "reason": "frontage 65.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012091029",
+   "reason": "frontage 56.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012091696",
+   "reason": "frontage 33.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012092189",
+   "reason": "frontage 40.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012093822",
+   "reason": "frontage 108.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012096287",
+   "reason": "frontage 47.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012099747",
+   "reason": "frontage 32.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012100261",
+   "reason": "frontage 59.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012101844",
+   "reason": "frontage 85.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012102667",
+   "reason": "frontage 85.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012103319",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012106417",
+   "reason": "sightline to Banstraat crosses 0363100012086333"
+  },
+  {
+   "pandId": "0363100012107659",
+   "reason": "frontage 82.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012110856",
+   "reason": "frontage 55.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012061252",
+   "reason": "frontage 46.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012069054",
+   "reason": "frontage 98.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012072656",
+   "reason": "sightline to Banstraat crosses 0363100012085425"
+  },
+  {
+   "pandId": "0363100012074968",
+   "reason": "frontage 71.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012083401",
+   "reason": "sightline to Banstraat crosses 0363100012072656"
+  },
+  {
+   "pandId": "0363100012085089",
+   "reason": "frontage 36.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012090623",
+   "reason": "sightline to Banstraat crosses 0363100012110840"
+  },
+  {
+   "pandId": "0363100012090861",
+   "reason": "sightline to Banstraat crosses 0363100012090623"
+  },
+  {
+   "pandId": "0363100012093037",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012098952",
+   "reason": "frontage 46.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012105717",
+   "reason": "frontage 46.0 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012106478",
+   "reason": "frontage 30.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012109214",
+   "reason": "sightline to Banstraat crosses 0363100012154652"
+  },
+  {
+   "pandId": "0363100012111103",
+   "reason": "frontage 114.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012114112",
+   "reason": "frontage 82.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012114577",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012118111",
+   "reason": "frontage 62.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012120769",
+   "reason": "sightline to Banstraat crosses 0363100012105690"
+  },
+  {
+   "pandId": "0363100012123659",
+   "reason": "frontage 44.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012124868",
+   "reason": "frontage 78.0 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012126275",
+   "reason": "frontage 93.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012126993",
+   "reason": "frontage 100.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012128012",
+   "reason": "frontage 92.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012129170",
+   "reason": "frontage 99.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012129833",
+   "reason": "frontage 52.0 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012130671",
+   "reason": "frontage 64.3 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012131152",
+   "reason": "frontage 71.3 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012132164",
+   "reason": "frontage 60.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012133383",
+   "reason": "sightline to Banstraat crosses 0363100012156613"
+  },
+  {
+   "pandId": "0363100012134755",
+   "reason": "frontage 46.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012137910",
+   "reason": "sightline to Banstraat crosses 0363100012086333"
+  },
+  {
+   "pandId": "0363100012138601",
+   "reason": "frontage 36.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012138831",
+   "reason": "frontage 39.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012139128",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012139184",
+   "reason": "frontage 38.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012141671",
+   "reason": "frontage 72.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012142852",
+   "reason": "sightline to Banstraat crosses 0363100012086333"
+  },
+  {
+   "pandId": "0363100012144642",
+   "reason": "frontage 78.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012144861",
+   "reason": "frontage 57.0 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012145616",
+   "reason": "frontage 67.2 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012149971",
+   "reason": "frontage 98.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012151288",
+   "reason": "frontage 48.6 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012151460",
+   "reason": "sightline to Banstraat crosses 0363100012133383"
+  },
+  {
+   "pandId": "0363100012114765",
+   "reason": "frontage 32.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012118112",
+   "reason": "frontage 66.9 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012119741",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012129766",
+   "reason": "frontage 56.7 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012134433",
+   "reason": "frontage 75.2 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012135826",
+   "reason": "frontage 38.3 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012137074",
+   "reason": "frontage 53.4 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012144482",
+   "reason": "no frontage on Banstraat: No footprint edge faces Banstraat"
+  },
+  {
+   "pandId": "0363100012144785",
+   "reason": "sightline to Banstraat crosses 0363100012154652"
+  },
+  {
+   "pandId": "0363100012145293",
+   "reason": "frontage 76.8 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012232260",
+   "reason": "frontage 46.5 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012233625",
+   "reason": "sightline to Banstraat crosses 0363100012093676"
+  },
+  {
+   "pandId": "0363100012236749",
+   "reason": "frontage 36.0 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012237375",
+   "reason": "frontage 47.3 m from Banstraat"
+  },
+  {
+   "pandId": "0363100012093676",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110840",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154652",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146538",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012242648",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012085425",
+   "alongM": -39.71,
+   "widthM": 10.84,
+   "eavesM": 10.56,
+   "roofMaxM": 10.87,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012070121",
+   "alongM": -28.62,
+   "widthM": 11.35,
+   "eavesM": 10.38,
+   "roofMaxM": 12.13,
+   "storeys3dbag": 3,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142196",
+   "alongM": -19.69,
+   "widthM": 6.51,
+   "eavesM": 10.62,
+   "roofMaxM": 10.7,
+   "storeys3dbag": 3,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012111065",
+   "alongM": -13.21,
+   "widthM": 6.44,
+   "eavesM": 10.61,
+   "roofMaxM": 10.62,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012184863",
+   "alongM": -8.24,
+   "widthM": 3.49,
+   "eavesM": 10.67,
+   "roofMaxM": 10.69,
+   "storeys3dbag": 0,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086333",
+   "alongM": 0,
+   "widthM": 13,
+   "eavesM": 7.54,
+   "roofMaxM": 10.71,
+   "storeys3dbag": 0,
+   "builtYear": 1925,
+   "uncertainty": []
+  }
+ ]
+}

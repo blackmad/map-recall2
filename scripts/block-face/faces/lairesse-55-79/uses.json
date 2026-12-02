@@ -1,0 +1,238 @@
+{
+ "street": "De Lairessestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156613",
+   "addresses": [
+    "De Lairessestraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 55",
+     "use": "woonfunctie",
+     "areaM2": 370,
+     "bagId": "0363010001975179"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133383",
+   "addresses": [
+    "De Lairessestraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 57",
+     "use": "woonfunctie",
+     "areaM2": 379,
+     "bagId": "0363010000618045"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151460",
+   "addresses": [
+    "De Lairessestraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 59",
+     "use": "woonfunctie",
+     "areaM2": 471,
+     "bagId": "0363010000618049"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099747",
+   "addresses": [
+    "De Lairessestraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 61",
+     "use": "woonfunctie",
+     "areaM2": 442,
+     "bagId": "0363010000618052"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012092189",
+   "addresses": [
+    "De Lairessestraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 63",
+     "use": "woonfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000618055"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151288",
+   "addresses": [
+    "De Lairessestraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 65",
+     "use": "woonfunctie",
+     "areaM2": 263,
+     "bagId": "0363010000618058"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088073",
+   "addresses": [
+    "De Lairessestraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 67",
+     "use": "woonfunctie",
+     "areaM2": 236,
+     "bagId": "0363010000618062"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076441",
+   "addresses": [
+    "De Lairessestraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 69",
+     "use": "woonfunctie",
+     "areaM2": 223,
+     "bagId": "0363010000618066"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141671",
+   "addresses": [
+    "De Lairessestraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 71",
+     "use": "woonfunctie",
+     "areaM2": 293,
+     "bagId": "0363010000618070"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107659",
+   "addresses": [
+    "De Lairessestraat 73A",
+    "De Lairessestraat 73B",
+    "De Lairessestraat 73C",
+    "De Lairessestraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 73A",
+     "use": "kantoorfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012158674"
+    },
+    {
+     "address": "De Lairessestraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012158675"
+    },
+    {
+     "address": "De Lairessestraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 234,
+     "bagId": "0363010012158676"
+    },
+    {
+     "address": "De Lairessestraat 73",
+     "use": "kantoorfunctie",
+     "areaM2": 366,
+     "bagId": "0363010000618074"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071825",
+   "addresses": [
+    "De Lairessestraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 75",
+     "use": "woonfunctie",
+     "areaM2": 365,
+     "bagId": "0363010000618078"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151231",
+   "addresses": [
+    "De Lairessestraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 77-H",
+     "use": "kantoorfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012080517"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071424",
+   "addresses": [
+    "De Lairessestraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 79",
+     "use": "woonfunctie",
+     "areaM2": 297,
+     "bagId": "0363010000618087"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

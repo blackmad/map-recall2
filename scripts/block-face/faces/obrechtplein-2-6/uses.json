@@ -1,0 +1,48 @@
+{
+ "street": "Jacob Obrechtplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012093999",
+   "addresses": [
+    "Jacob Obrechtplein 4",
+    "Jacob Obrechtplein 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtplein 4",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000679755"
+    },
+    {
+     "address": "Jacob Obrechtplein 6",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000679760"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079949",
+   "addresses": [
+    "Jacob Obrechtplein 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtplein 2-H",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000679750"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

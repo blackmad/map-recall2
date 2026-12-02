@@ -1,0 +1,127 @@
+{
+ "street": "Kastanjeweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158836",
+   "addresses": [
+    "Kastanjeweg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 2",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699099"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039014963,
+     "lngLat": [
+      4.9232393,
+      52.3589046
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1092CJ",
+      "addr:street": "Kastanjeplein",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name": "Stooker Roasting Company",
+      "phone": "+31 20 737 1714",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://stookerspecialtycoffee.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163895",
+   "addresses": [
+    "Kastanjeweg 6",
+    "Kastanjeweg 6A",
+    "Kastanjeweg 6C",
+    "Kastanjeweg 6D",
+    "Kastanjeweg 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 6-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000699251"
+    },
+    {
+     "address": "Kastanjeweg 6A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012149145"
+    },
+    {
+     "address": "Kastanjeweg 6C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012149147"
+    },
+    {
+     "address": "Kastanjeweg 6D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012149148"
+    },
+    {
+     "address": "Kastanjeweg 6B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012149146"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160672",
+   "addresses": [
+    "Kastanjeweg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 4-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000952559"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163024",
+   "addresses": [
+    "Kastanjeweg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeweg 2-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000699235"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

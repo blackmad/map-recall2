@@ -1,0 +1,221 @@
+{
+ "street": "Weesperzijde",
+ "seed": "0363100012143368",
+ "members": [
+  "0363100012143368",
+  "0363100012157348"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012143368 (face continues: 152623 155638)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012157348 (face continues: 139014 164639 160983 156391 159864 087302 158568 237006)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065769",
+   "reason": "frontage 47.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012065951",
+   "reason": "frontage 80.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012067275",
+   "reason": "frontage 32.8 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012081547",
+   "reason": "frontage 77.8 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012083027",
+   "reason": "sightline to Weesperzijde crosses 0363100012237006"
+  },
+  {
+   "pandId": "0363100012083567",
+   "reason": "frontage 64.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012089076",
+   "reason": "frontage 49.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012092808",
+   "reason": "frontage 51.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 106.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012115996",
+   "reason": "frontage 46.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012120376",
+   "reason": "frontage 48.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012130717",
+   "reason": "frontage 61.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012133007",
+   "reason": "frontage 37.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012137420",
+   "reason": "frontage 95.8 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012149365",
+   "reason": "frontage 52.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012151777",
+   "reason": "frontage 51.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012152341",
+   "reason": "frontage 70.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012153649",
+   "reason": "frontage 85.0 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012154292",
+   "reason": "frontage 62.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012156822",
+   "reason": "frontage 58.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012157050",
+   "reason": "frontage 96.2 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012158766",
+   "reason": "frontage 79.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012160129",
+   "reason": "frontage 74.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012161094",
+   "reason": "frontage 47.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012161906",
+   "reason": "frontage 35.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012162996",
+   "reason": "frontage 90.6 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012163806",
+   "reason": "frontage 53.3 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012111896",
+   "reason": "frontage 99.5 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012120551",
+   "reason": "frontage 43.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012123594",
+   "reason": "sightline to Weesperzijde crosses 0363100012157402"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "sightline to Weesperzijde crosses 0363100012113419"
+  },
+  {
+   "pandId": "0363100012166779",
+   "reason": "frontage 41.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012167235",
+   "reason": "frontage 66.6 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012186744",
+   "reason": "frontage 107.9 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012189315",
+   "reason": "frontage 39.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012199147",
+   "reason": "frontage 39.2 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012202495",
+   "reason": "frontage 69.8 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012205066",
+   "reason": "frontage 38.8 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012209120",
+   "reason": "frontage 40.6 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012225436",
+   "reason": "frontage 40.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012233522",
+   "reason": "frontage 56.4 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012241087",
+   "reason": "frontage 56.7 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012254550",
+   "reason": "frontage 30.1 m from Weesperzijde"
+  },
+  {
+   "pandId": "0363100012236544",
+   "reason": "frontage 51.4 m from Weesperzijde"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012143368",
+   "alongM": 0,
+   "widthM": 21.73,
+   "eavesM": 12.75,
+   "roofMaxM": 12.76,
+   "storeys3dbag": 3,
+   "builtYear": 1932,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012157348",
+   "alongM": 13.94,
+   "widthM": 6.15,
+   "eavesM": 9.18,
+   "roofMaxM": 12.96,
+   "storeys3dbag": 3,
+   "builtYear": 1938,
+   "uncertainty": []
+  }
+ ]
+}

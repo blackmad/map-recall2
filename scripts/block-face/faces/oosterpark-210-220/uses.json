@@ -1,0 +1,111 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163596",
+   "addresses": [
+    "Derde Oosterparkstraat 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 220-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000556298"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166581",
+   "addresses": [
+    "Derde Oosterparkstraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 218-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000556294"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157289",
+   "addresses": [
+    "Derde Oosterparkstraat 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 216-O",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000556290"
+    },
+    {
+     "address": "Derde Oosterparkstraat 216-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000556289"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159021",
+   "addresses": [
+    "Derde Oosterparkstraat 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 214-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000556284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155456",
+   "addresses": [
+    "Derde Oosterparkstraat 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 212-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000556279"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160167",
+   "addresses": [
+    "Derde Oosterparkstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 210-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000556274"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

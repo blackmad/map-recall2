@@ -1,0 +1,96 @@
+{
+ "street": "Vancouverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012115950",
+   "addresses": [
+    "Vancouverstraat 11",
+    "Vancouverstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000851354"
+    },
+    {
+     "address": "Vancouverstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000851359"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079294",
+   "addresses": [
+    "Vancouverstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000851367"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101507",
+   "addresses": [
+    "Vancouverstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000851375"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074383",
+   "addresses": [
+    "Vancouverstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000851383"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064384",
+   "addresses": [
+    "Vancouverstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000851391"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

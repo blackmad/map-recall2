@@ -1,0 +1,545 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084335",
+   "addresses": [
+    "Vrolikstraat 413B",
+    "Vrolikstraat 413C",
+    "Vrolikstraat 413G",
+    "Vrolikstraat 413L",
+    "Vrolikstraat 413F",
+    "Vrolikstraat 413E",
+    "Vrolikstraat 413D",
+    "Vrolikstraat 413A",
+    "Vrolikstraat 413K",
+    "Vrolikstraat 413H",
+    "Vrolikstraat 415"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 413B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000859597"
+    },
+    {
+     "address": "Vrolikstraat 413C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000859598"
+    },
+    {
+     "address": "Vrolikstraat 413G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000859602"
+    },
+    {
+     "address": "Eikenweg 23",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000630381"
+    },
+    {
+     "address": "Vrolikstraat 413L",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000859605"
+    },
+    {
+     "address": "Vrolikstraat 413F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000859601"
+    },
+    {
+     "address": "Vrolikstraat 413E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000859600"
+    },
+    {
+     "address": "Vrolikstraat 415",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000859606"
+    },
+    {
+     "address": "Vrolikstraat 413D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000859599"
+    },
+    {
+     "address": "Vrolikstraat 413A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000859596"
+    },
+    {
+     "address": "Vrolikstraat 413K",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000859604"
+    },
+    {
+     "address": "Vrolikstraat 413H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000859603"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062009",
+   "addresses": [
+    "Vrolikstraat 417",
+    "Vrolikstraat 419A",
+    "Vrolikstraat 419B",
+    "Vrolikstraat 419C",
+    "Vrolikstraat 419D",
+    "Vrolikstraat 421A",
+    "Vrolikstraat 421B",
+    "Vrolikstraat 421C",
+    "Vrolikstraat 421D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 417",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000859607"
+    },
+    {
+     "address": "Vrolikstraat 419A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859608"
+    },
+    {
+     "address": "Vrolikstraat 419B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859609"
+    },
+    {
+     "address": "Vrolikstraat 419C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859610"
+    },
+    {
+     "address": "Vrolikstraat 419D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859611"
+    },
+    {
+     "address": "Vrolikstraat 421A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859612"
+    },
+    {
+     "address": "Vrolikstraat 421B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859613"
+    },
+    {
+     "address": "Vrolikstraat 421C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859614"
+    },
+    {
+     "address": "Vrolikstraat 421D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000859615"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132717",
+   "addresses": [
+    "Vrolikstraat 423A",
+    "Vrolikstraat 423B",
+    "Vrolikstraat 423C",
+    "Vrolikstraat 423D",
+    "Vrolikstraat 423E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 423A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986580"
+    },
+    {
+     "address": "Vrolikstraat 423B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986581"
+    },
+    {
+     "address": "Vrolikstraat 423C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986582"
+    },
+    {
+     "address": "Vrolikstraat 423D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986583"
+    },
+    {
+     "address": "Vrolikstraat 423E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986584"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063509",
+   "addresses": [
+    "Vrolikstraat 425A",
+    "Vrolikstraat 425B",
+    "Vrolikstraat 425C",
+    "Vrolikstraat 425D",
+    "Vrolikstraat 425E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 425A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986585"
+    },
+    {
+     "address": "Vrolikstraat 425B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986586"
+    },
+    {
+     "address": "Vrolikstraat 425C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986587"
+    },
+    {
+     "address": "Vrolikstraat 425D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986588"
+    },
+    {
+     "address": "Vrolikstraat 425E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986589"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061766",
+   "addresses": [
+    "Vrolikstraat 427A",
+    "Vrolikstraat 427B",
+    "Vrolikstraat 427C",
+    "Vrolikstraat 427D",
+    "Vrolikstraat 427E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 427A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986590"
+    },
+    {
+     "address": "Vrolikstraat 427B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986591"
+    },
+    {
+     "address": "Vrolikstraat 427C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986592"
+    },
+    {
+     "address": "Vrolikstraat 427D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986593"
+    },
+    {
+     "address": "Vrolikstraat 427E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986594"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115014",
+   "addresses": [
+    "Vrolikstraat 429A",
+    "Vrolikstraat 429B",
+    "Vrolikstraat 429C",
+    "Vrolikstraat 429D",
+    "Vrolikstraat 429E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 429A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986595"
+    },
+    {
+     "address": "Vrolikstraat 429B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986596"
+    },
+    {
+     "address": "Vrolikstraat 429C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986597"
+    },
+    {
+     "address": "Vrolikstraat 429D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986598"
+    },
+    {
+     "address": "Vrolikstraat 429E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986599"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071293",
+   "addresses": [
+    "Vrolikstraat 431A",
+    "Vrolikstraat 431B",
+    "Vrolikstraat 431C",
+    "Vrolikstraat 431D",
+    "Vrolikstraat 431E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 431A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986600"
+    },
+    {
+     "address": "Vrolikstraat 431B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986601"
+    },
+    {
+     "address": "Vrolikstraat 431C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986602"
+    },
+    {
+     "address": "Vrolikstraat 431D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986603"
+    },
+    {
+     "address": "Vrolikstraat 431E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986604"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123317",
+   "addresses": [
+    "Vrolikstraat 433A",
+    "Vrolikstraat 433B",
+    "Vrolikstraat 433C",
+    "Vrolikstraat 433D",
+    "Vrolikstraat 433E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 433A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986605"
+    },
+    {
+     "address": "Vrolikstraat 433B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986606"
+    },
+    {
+     "address": "Vrolikstraat 433C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000986607"
+    },
+    {
+     "address": "Vrolikstraat 433D",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000986608"
+    },
+    {
+     "address": "Vrolikstraat 433E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000986609"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159473",
+   "addresses": [
+    "Vrolikstraat 447",
+    "Vrolikstraat 453C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 447-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012165900"
+    },
+    {
+     "address": "Vrolikstraat 453C",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000997415"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167403",
+   "addresses": [
+    "Vrolikstraat 449",
+    "Vrolikstraat 453B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 449-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012165902"
+    },
+    {
+     "address": "Vrolikstraat 453B",
+     "use": "industriefunctie",
+     "areaM2": 51,
+     "bagId": "0363010000997404"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147206",
+   "addresses": [
+    "Vrolikstraat 451",
+    "Vrolikstraat 453A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 451-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012568236"
+    },
+    {
+     "address": "Vrolikstraat 453A",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000997403"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164740",
+   "addresses": [
+    "Vrolikstraat 453"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 453-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012568237"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161975",
+   "addresses": [
+    "Vrolikstraat 453S",
+    "Vrolikstraat 455"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 455-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012568238"
+    },
+    {
+     "address": "Vrolikstraat 453S",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000997432"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

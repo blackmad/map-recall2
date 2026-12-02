@@ -1,0 +1,587 @@
+{
+ "street": "Vrolikstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074604",
+   "addresses": [
+    "Vrolikstraat 331A",
+    "Vrolikstraat 331C",
+    "Vrolikstraat 331B",
+    "Vrolikstraat 333A",
+    "Vrolikstraat 333C",
+    "Vrolikstraat 333B",
+    "Vrolikstraat 335A",
+    "Vrolikstraat 335C",
+    "Vrolikstraat 335B",
+    "Vrolikstraat 337A",
+    "Vrolikstraat 337C",
+    "Vrolikstraat 337B",
+    "Vrolikstraat 339A",
+    "Vrolikstraat 339C",
+    "Vrolikstraat 339B",
+    "Vrolikstraat 341A",
+    "Vrolikstraat 341C",
+    "Vrolikstraat 341B",
+    "Vrolikstraat 343A",
+    "Vrolikstraat 343C",
+    "Vrolikstraat 343B",
+    "Vrolikstraat 345A",
+    "Vrolikstraat 345C",
+    "Vrolikstraat 345B",
+    "Vrolikstraat 347A",
+    "Vrolikstraat 347B",
+    "Vrolikstraat 347C",
+    "Vrolikstraat 347D",
+    "Vrolikstraat 347E",
+    "Vrolikstraat 347F",
+    "Vrolikstraat 347G",
+    "Vrolikstraat 347H",
+    "Vrolikstraat 347K",
+    "Vrolikstraat 347L",
+    "Vrolikstraat 347M",
+    "Vrolikstraat 347N",
+    "Vrolikstraat 347P",
+    "Vrolikstraat 347R",
+    "Vrolikstraat 347S",
+    "Vrolikstraat 347T"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 331A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991434"
+    },
+    {
+     "address": "Vrolikstraat 331C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991436"
+    },
+    {
+     "address": "Vrolikstraat 333A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991440"
+    },
+    {
+     "address": "Vrolikstraat 333C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991442"
+    },
+    {
+     "address": "Vrolikstraat 335A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991443"
+    },
+    {
+     "address": "Vrolikstraat 335C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991445"
+    },
+    {
+     "address": "Vrolikstraat 337A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991446"
+    },
+    {
+     "address": "Vrolikstraat 337C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991449"
+    },
+    {
+     "address": "Vrolikstraat 339A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991451"
+    },
+    {
+     "address": "Vrolikstraat 339C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991453"
+    },
+    {
+     "address": "Vrolikstraat 341A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991454"
+    },
+    {
+     "address": "Vrolikstraat 341C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991456"
+    },
+    {
+     "address": "Vrolikstraat 343A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991457"
+    },
+    {
+     "address": "Vrolikstraat 343C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991459"
+    },
+    {
+     "address": "Vrolikstraat 345A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991460"
+    },
+    {
+     "address": "Vrolikstraat 345C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000991462"
+    },
+    {
+     "address": "Vrolikstraat 347A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000991463"
+    },
+    {
+     "address": "Vrolikstraat 347B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991464"
+    },
+    {
+     "address": "Vrolikstraat 347C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991465"
+    },
+    {
+     "address": "Vrolikstraat 347D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991466"
+    },
+    {
+     "address": "Vrolikstraat 347E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991468"
+    },
+    {
+     "address": "Vrolikstraat 347F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991469"
+    },
+    {
+     "address": "Vrolikstraat 347G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991470"
+    },
+    {
+     "address": "Vrolikstraat 347H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991471"
+    },
+    {
+     "address": "Vrolikstraat 347K",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991472"
+    },
+    {
+     "address": "Vrolikstraat 347L",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991473"
+    },
+    {
+     "address": "Vrolikstraat 347M",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991474"
+    },
+    {
+     "address": "Vrolikstraat 347N",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991475"
+    },
+    {
+     "address": "Vrolikstraat 347P",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991476"
+    },
+    {
+     "address": "Vrolikstraat 347R",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991477"
+    },
+    {
+     "address": "Vrolikstraat 347S",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991478"
+    },
+    {
+     "address": "Vrolikstraat 347T",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991479"
+    },
+    {
+     "address": "Vrolikstraat 331B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000991435"
+    },
+    {
+     "address": "Vrolikstraat 339B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991452"
+    },
+    {
+     "address": "Vrolikstraat 345B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000991461"
+    },
+    {
+     "address": "Vrolikstraat 341B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991455"
+    },
+    {
+     "address": "Vrolikstraat 333B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991441"
+    },
+    {
+     "address": "Vrolikstraat 343B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991458"
+    },
+    {
+     "address": "Vrolikstraat 337B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991448"
+    },
+    {
+     "address": "Vrolikstraat 335B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991444"
+    }
+   ],
+   "units": 40,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119938",
+   "addresses": [
+    "Vrolikstraat 349A",
+    "Vrolikstraat 349B",
+    "Vrolikstraat 349C",
+    "Vrolikstraat 349D",
+    "Vrolikstraat 349E",
+    "Vrolikstraat 349F",
+    "Vrolikstraat 349G",
+    "Vrolikstraat 349H",
+    "Vrolikstraat 349K",
+    "Vrolikstraat 349L",
+    "Vrolikstraat 349M",
+    "Vrolikstraat 349N",
+    "Vrolikstraat 349P",
+    "Vrolikstraat 349R",
+    "Vrolikstraat 349S",
+    "Vrolikstraat 349T",
+    "Vrolikstraat 351A",
+    "Vrolikstraat 351C",
+    "Vrolikstraat 351B",
+    "Vrolikstraat 353A",
+    "Vrolikstraat 353C",
+    "Vrolikstraat 353B",
+    "Vrolikstraat 355A",
+    "Vrolikstraat 355C",
+    "Vrolikstraat 355B",
+    "Vrolikstraat 357A",
+    "Vrolikstraat 357C",
+    "Vrolikstraat 357B",
+    "Vrolikstraat 359A",
+    "Vrolikstraat 359C",
+    "Vrolikstraat 359B",
+    "Vrolikstraat 361A",
+    "Vrolikstraat 361C",
+    "Vrolikstraat 361B",
+    "Vrolikstraat 363A",
+    "Vrolikstraat 363C",
+    "Vrolikstraat 363B",
+    "Vrolikstraat 365A",
+    "Vrolikstraat 365C",
+    "Vrolikstraat 365B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vrolikstraat 349A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000991103"
+    },
+    {
+     "address": "Vrolikstraat 349B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991104"
+    },
+    {
+     "address": "Vrolikstraat 349C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991105"
+    },
+    {
+     "address": "Vrolikstraat 349D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991106"
+    },
+    {
+     "address": "Vrolikstraat 349E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991122"
+    },
+    {
+     "address": "Vrolikstraat 349F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991123"
+    },
+    {
+     "address": "Vrolikstraat 349G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991124"
+    },
+    {
+     "address": "Vrolikstraat 349H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991125"
+    },
+    {
+     "address": "Vrolikstraat 349K",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991126"
+    },
+    {
+     "address": "Vrolikstraat 349L",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991127"
+    },
+    {
+     "address": "Vrolikstraat 349M",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991128"
+    },
+    {
+     "address": "Vrolikstraat 349N",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991129"
+    },
+    {
+     "address": "Vrolikstraat 349P",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991130"
+    },
+    {
+     "address": "Vrolikstraat 349R",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991132"
+    },
+    {
+     "address": "Vrolikstraat 349S",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000991133"
+    },
+    {
+     "address": "Vrolikstraat 349T",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000991134"
+    },
+    {
+     "address": "Vrolikstraat 351A",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000991141"
+    },
+    {
+     "address": "Vrolikstraat 351C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991143"
+    },
+    {
+     "address": "Vrolikstraat 353A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991144"
+    },
+    {
+     "address": "Vrolikstraat 353C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991146"
+    },
+    {
+     "address": "Vrolikstraat 355A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991147"
+    },
+    {
+     "address": "Vrolikstraat 355C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991149"
+    },
+    {
+     "address": "Vrolikstraat 357A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991150"
+    },
+    {
+     "address": "Vrolikstraat 357C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991152"
+    },
+    {
+     "address": "Vrolikstraat 359A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991153"
+    },
+    {
+     "address": "Vrolikstraat 359C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991155"
+    },
+    {
+     "address": "Vrolikstraat 361A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991156"
+    },
+    {
+     "address": "Vrolikstraat 361C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991158"
+    },
+    {
+     "address": "Vrolikstraat 363A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991159"
+    },
+    {
+     "address": "Vrolikstraat 363C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991161"
+    },
+    {
+     "address": "Vrolikstraat 365A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000991162"
+    },
+    {
+     "address": "Vrolikstraat 365C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000991164"
+    },
+    {
+     "address": "Vrolikstraat 363B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991160"
+    },
+    {
+     "address": "Vrolikstraat 351B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000991142"
+    },
+    {
+     "address": "Vrolikstraat 357B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991151"
+    },
+    {
+     "address": "Vrolikstraat 365B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991163"
+    },
+    {
+     "address": "Vrolikstraat 353B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991145"
+    },
+    {
+     "address": "Vrolikstraat 359B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991154"
+    },
+    {
+     "address": "Vrolikstraat 361B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991157"
+    },
+    {
+     "address": "Vrolikstraat 355B",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000991148"
+    }
+   ],
+   "units": 40,
+   "osm": []
+  }
+ ]
+}

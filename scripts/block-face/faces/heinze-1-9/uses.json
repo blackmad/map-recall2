@@ -1,0 +1,98 @@
+{
+ "street": "Heinzestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074574",
+   "addresses": [
+    "Heinzestraat 1",
+    "Heinzestraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 3",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000984026"
+    },
+    {
+     "address": "Heinzestraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 421,
+     "bagId": "0363010000661251"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2512596944,
+     "lngLat": [
+      4.877496,
+      52.3525574
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "Raw Aron Schuster Synagoge",
+      "religion": "jewish",
+      "wikidata": "Q2692567"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012140050",
+   "addresses": [
+    "Heinzestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000661254"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139819",
+   "addresses": [
+    "Heinzestraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000661256"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125119",
+   "addresses": [
+    "Heinzestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 9",
+     "use": "sportfunctie",
+     "areaM2": 434,
+     "bagId": "0363010000661259"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

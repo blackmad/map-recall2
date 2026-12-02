@@ -1,0 +1,125 @@
+{
+ "street": "Marcusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012120551",
+   "addresses": [
+    "Marcusstraat 32",
+    "Marcusstraat 34",
+    "Marcusstraat 36",
+    "Marcusstraat 38",
+    "Marcusstraat 40",
+    "Marcusstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000714974"
+    },
+    {
+     "address": "Marcusstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000714975"
+    },
+    {
+     "address": "Marcusstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000714976"
+    },
+    {
+     "address": "Marcusstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000725405"
+    },
+    {
+     "address": "Marcusstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000725152"
+    },
+    {
+     "address": "Marcusstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000746154"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123594",
+   "addresses": [
+    "Marcusstraat 16",
+    "Marcusstraat 18",
+    "Marcusstraat 20",
+    "Marcusstraat 22",
+    "Marcusstraat 24",
+    "Marcusstraat 26",
+    "Marcusstraat 28",
+    "Marcusstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marcusstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000707473"
+    },
+    {
+     "address": "Marcusstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000714968"
+    },
+    {
+     "address": "Marcusstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000714969"
+    },
+    {
+     "address": "Marcusstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000714970"
+    },
+    {
+     "address": "Marcusstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000714971"
+    },
+    {
+     "address": "Marcusstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000714972"
+    },
+    {
+     "address": "Marcusstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000714973"
+    },
+    {
+     "address": "Marcusstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000714572"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

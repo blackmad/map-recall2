@@ -1,0 +1,265 @@
+{
+ "street": "Marco Polostraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096961",
+   "addresses": [
+    "Marco Polostraat 221"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Evertsenstraat 68",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000684254"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114761",
+   "addresses": [
+    "Marco Polostraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 223-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000734713"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107252",
+   "addresses": [
+    "Marco Polostraat 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 225-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000734720"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140017",
+   "addresses": [
+    "Marco Polostraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 227-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000734727"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089151",
+   "addresses": [
+    "Marco Polostraat 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 229-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734734"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124707",
+   "addresses": [
+    "Marco Polostraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 231-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734742"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134709",
+   "addresses": [
+    "Marco Polostraat 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 233-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734750"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136305",
+   "addresses": [
+    "Marco Polostraat 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 235-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734758"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117012",
+   "addresses": [
+    "Marco Polostraat 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 237-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734766"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121246",
+   "addresses": [
+    "Marco Polostraat 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 239-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734774"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097410",
+   "addresses": [
+    "Marco Polostraat 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 241-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000734782"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061480",
+   "addresses": [
+    "Marco Polostraat 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 243-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734790"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131019",
+   "addresses": [
+    "Marco Polostraat 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 245-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734798"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075528",
+   "addresses": [
+    "Marco Polostraat 247"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 247-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000734806"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096021",
+   "addresses": [
+    "Marco Polostraat 249"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 249-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000734814"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106524",
+   "addresses": [
+    "Marco Polostraat 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marco Polostraat 251-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000734822"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

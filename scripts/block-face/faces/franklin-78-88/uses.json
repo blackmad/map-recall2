@@ -1,0 +1,66 @@
+{
+ "street": "John Franklinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012128458",
+   "addresses": [
+    "John Franklinstraat 84",
+    "John Franklinstraat 86",
+    "John Franklinstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "John Franklinstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000694867"
+    },
+    {
+     "address": "John Franklinstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001022803"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077849",
+   "addresses": [
+    "John Franklinstraat 80",
+    "John Franklinstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "John Franklinstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000694862"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073286",
+   "addresses": [
+    "John Franklinstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 30",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000851412"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

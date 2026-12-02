@@ -1,0 +1,399 @@
+{
+ "street": "Wibautstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114346",
+   "addresses": [
+    "Wibautstraat 188A",
+    "Wibautstraat 188B",
+    "Wibautstraat 188C",
+    "Wibautstraat 192"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 192",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000985499"
+    },
+    {
+     "address": "Wibautstraat 188A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000986751"
+    },
+    {
+     "address": "Wibautstraat 188B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000986753"
+    },
+    {
+     "address": "Wibautstraat 188C",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000986754"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123842",
+   "addresses": [
+    "Wibautstraat 186A",
+    "Wibautstraat 186B",
+    "Wibautstraat 186C",
+    "Wibautstraat 186D",
+    "Wibautstraat 186E",
+    "Wibautstraat 186F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 186A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000986739"
+    },
+    {
+     "address": "Wibautstraat 186B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000986741"
+    },
+    {
+     "address": "Wibautstraat 186C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000986743"
+    },
+    {
+     "address": "Wibautstraat 186D",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000986745"
+    },
+    {
+     "address": "Wibautstraat 186E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986747"
+    },
+    {
+     "address": "Wibautstraat 186F",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000986749"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074387",
+   "addresses": [
+    "Wibautstraat 190"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 190",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000985496"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084240",
+   "addresses": [
+    "Wibautstraat 184A",
+    "Wibautstraat 184B",
+    "Wibautstraat 184C",
+    "Wibautstraat 184D",
+    "Wibautstraat 184E",
+    "Wibautstraat 184F",
+    "Wibautstraat 184G",
+    "Wibautstraat 184H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 184A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986727"
+    },
+    {
+     "address": "Wibautstraat 184B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986728"
+    },
+    {
+     "address": "Wibautstraat 184C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986730"
+    },
+    {
+     "address": "Wibautstraat 184D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986731"
+    },
+    {
+     "address": "Wibautstraat 184E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986733"
+    },
+    {
+     "address": "Wibautstraat 184F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986734"
+    },
+    {
+     "address": "Wibautstraat 184G",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000986736"
+    },
+    {
+     "address": "Wibautstraat 184H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000986738"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110470",
+   "addresses": [
+    "Wibautstraat 182A",
+    "Wibautstraat 182B",
+    "Wibautstraat 182C",
+    "Wibautstraat 182D",
+    "Wibautstraat 182E",
+    "Wibautstraat 182F",
+    "Wibautstraat 182G",
+    "Wibautstraat 182H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 182A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000986713"
+    },
+    {
+     "address": "Wibautstraat 182B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986714"
+    },
+    {
+     "address": "Wibautstraat 182C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986717"
+    },
+    {
+     "address": "Wibautstraat 182D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986718"
+    },
+    {
+     "address": "Wibautstraat 182E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986719"
+    },
+    {
+     "address": "Wibautstraat 182F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986721"
+    },
+    {
+     "address": "Wibautstraat 182G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986723"
+    },
+    {
+     "address": "Wibautstraat 182H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000986725"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105572",
+   "addresses": [
+    "Wibautstraat 180A",
+    "Wibautstraat 180B",
+    "Wibautstraat 180C",
+    "Wibautstraat 180D",
+    "Wibautstraat 180E",
+    "Wibautstraat 180F",
+    "Wibautstraat 180G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 180A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000986706"
+    },
+    {
+     "address": "Wibautstraat 180B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986707"
+    },
+    {
+     "address": "Wibautstraat 180C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986708"
+    },
+    {
+     "address": "Wibautstraat 180D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986709"
+    },
+    {
+     "address": "Wibautstraat 180E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986710"
+    },
+    {
+     "address": "Wibautstraat 180F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986711"
+    },
+    {
+     "address": "Wibautstraat 180G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000986712"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096035",
+   "addresses": [
+    "Wibautstraat 178A",
+    "Wibautstraat 178B",
+    "Wibautstraat 178C",
+    "Wibautstraat 178D",
+    "Wibautstraat 178E",
+    "Wibautstraat 178F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 178A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986698"
+    },
+    {
+     "address": "Wibautstraat 178B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986699"
+    },
+    {
+     "address": "Wibautstraat 178C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000986700"
+    },
+    {
+     "address": "Wibautstraat 178D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986701"
+    },
+    {
+     "address": "Wibautstraat 178E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986702"
+    },
+    {
+     "address": "Wibautstraat 178F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000986703"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123499",
+   "addresses": [
+    "Wibautstraat 172",
+    "Wibautstraat 178G",
+    "Wibautstraat 178H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 172",
+     "use": "kantoorfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000985491"
+    },
+    {
+     "address": "Wibautstraat 178G",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000986704"
+    },
+    {
+     "address": "Wibautstraat 178H",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000986705"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12909599020,
+     "lngLat": [
+      4.9124122,
+      52.353087
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "Amsterdental"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

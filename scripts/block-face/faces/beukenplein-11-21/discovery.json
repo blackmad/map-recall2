@@ -1,0 +1,491 @@
+{
+ "street": "Beukenplein",
+ "seed": "0363100012159495",
+ "members": [
+  "0363100012159495",
+  "0363100012164609",
+  "0363100012153304",
+  "0363100012155615",
+  "0363100012124452",
+  "0363100012092373"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012159495 (face continues: 091160)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012092373 (face continues: 236737)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061397",
+   "reason": "frontage 62.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012061601",
+   "reason": "sightline to Beukenplein crosses 0363100012117093"
+  },
+  {
+   "pandId": "0363100012063386",
+   "reason": "frontage 41.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012066132",
+   "reason": "sightline to Beukenplein crosses 0363100012091160"
+  },
+  {
+   "pandId": "0363100012068800",
+   "reason": "frontage 32.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012070140",
+   "reason": "frontage 91.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012070318",
+   "reason": "frontage 56.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012070912",
+   "reason": "frontage 96.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012074604",
+   "reason": "frontage 63.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012076067",
+   "reason": "sightline to Beukenplein crosses 0363100012092373"
+  },
+  {
+   "pandId": "0363100012078013",
+   "reason": "frontage 51.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012083214",
+   "reason": "sightline to Beukenplein crosses 0363100012084305"
+  },
+  {
+   "pandId": "0363100012083537",
+   "reason": "frontage 76.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012084231",
+   "reason": "frontage 71.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012084237",
+   "reason": "frontage 36.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012084305",
+   "reason": "sightline to Beukenplein crosses 0363100012075206"
+  },
+  {
+   "pandId": "0363100012085895",
+   "reason": "frontage 70.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012088481",
+   "reason": "frontage 75.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012090074",
+   "reason": "frontage 86.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012091343",
+   "reason": "frontage 50.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012091725",
+   "reason": "frontage 61.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012094741",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012099781",
+   "reason": "frontage 81.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012101116",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012106082",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012107362",
+   "reason": "sightline to Beukenplein crosses 0363100012066132"
+  },
+  {
+   "pandId": "0363100012112474",
+   "reason": "frontage 55.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012113547",
+   "reason": "frontage 66.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012117093",
+   "reason": "sightline to Beukenplein crosses 0363100012140570"
+  },
+  {
+   "pandId": "0363100012119271",
+   "reason": "sightline to Beukenplein crosses 0363100012094741"
+  },
+  {
+   "pandId": "0363100012120088",
+   "reason": "frontage 30.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012120932",
+   "reason": "frontage 55.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012124008",
+   "reason": "frontage 39.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012124921",
+   "reason": "frontage 87.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012129113",
+   "reason": "sightline to Beukenplein crosses 0363100012106082"
+  },
+  {
+   "pandId": "0363100012134220",
+   "reason": "frontage 59.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012136474",
+   "reason": "frontage 108.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012140570",
+   "reason": "sightline to Beukenplein crosses 0363100012165908"
+  },
+  {
+   "pandId": "0363100012141878",
+   "reason": "frontage 52.0 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012142606",
+   "reason": "frontage 37.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012143269",
+   "reason": "frontage 57.9 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012144008",
+   "reason": "sightline to Beukenplein crosses 0363100012140570"
+  },
+  {
+   "pandId": "0363100012146431",
+   "reason": "sightline to Beukenplein crosses 0363100012101116"
+  },
+  {
+   "pandId": "0363100012149284",
+   "reason": "frontage 35.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012152406",
+   "reason": "frontage 55.8 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012152617",
+   "reason": "sightline to Beukenplein crosses 0363100012121409"
+  },
+  {
+   "pandId": "0363100012152645",
+   "reason": "frontage 80.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012153635",
+   "reason": "frontage 42.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012153828",
+   "reason": "frontage 34.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012154226",
+   "reason": "frontage 57.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012154373",
+   "reason": "frontage 55.9 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012155578",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012155904",
+   "reason": "frontage 80.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012156319",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012157178",
+   "reason": "frontage 55.9 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012157184",
+   "reason": "frontage 37.9 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012157417",
+   "reason": "frontage 61.9 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012158315",
+   "reason": "frontage 47.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012158627",
+   "reason": "frontage 65.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012160095",
+   "reason": "sightline to Beukenplein crosses 0363100012121409"
+  },
+  {
+   "pandId": "0363100012161559",
+   "reason": "frontage 52.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012162011",
+   "reason": "frontage 75.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012162337",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012162844",
+   "reason": "frontage 85.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012163251",
+   "reason": "sightline to Beukenplein crosses 0363100012101116"
+  },
+  {
+   "pandId": "0363100012163258",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012163966",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012163976",
+   "reason": "frontage 42.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012164635",
+   "reason": "frontage 83.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012164757",
+   "reason": "frontage 33.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012165908",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012166094",
+   "reason": "frontage 70.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012166113",
+   "reason": "frontage 39.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012166300",
+   "reason": "frontage 51.5 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012166482",
+   "reason": "frontage 44.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012167072",
+   "reason": "frontage 60.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012167248",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012183944",
+   "reason": "frontage 106.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012186757",
+   "reason": "sightline to Beukenplein crosses 0363100012158113"
+  },
+  {
+   "pandId": "0363100012189229",
+   "reason": "frontage 100.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012190934",
+   "reason": "frontage 46.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012201655",
+   "reason": "frontage 39.4 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012202685",
+   "reason": "frontage 40.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012202686",
+   "reason": "frontage 41.6 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012202687",
+   "reason": "frontage 45.2 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012202688",
+   "reason": "frontage 47.3 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012208483",
+   "reason": "frontage 89.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012222396",
+   "reason": "frontage 94.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012232956",
+   "reason": "frontage 83.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012233503",
+   "reason": "frontage 41.7 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012233549",
+   "reason": "no frontage on Beukenplein: No footprint edge faces Beukenplein"
+  },
+  {
+   "pandId": "0363100012237317",
+   "reason": "frontage 32.1 m from Beukenplein"
+  },
+  {
+   "pandId": "0363100012075206",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121409",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157334",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162160",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012159495",
+   "alongM": 0,
+   "widthM": 5.02,
+   "eavesM": 13.41,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1965,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164609",
+   "alongM": 5.02,
+   "widthM": 5.02,
+   "eavesM": 15.7,
+   "roofMaxM": 15.75,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153304",
+   "alongM": 10.04,
+   "widthM": 5.02,
+   "eavesM": 15.94,
+   "roofMaxM": 16.05,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155615",
+   "alongM": 15.05,
+   "widthM": 5.02,
+   "eavesM": 15.36,
+   "roofMaxM": 15.41,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012124452",
+   "alongM": 20.04,
+   "widthM": 4.99,
+   "eavesM": 15.22,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012092373",
+   "alongM": 25.02,
+   "widthM": 4.98,
+   "eavesM": 13.23,
+   "roofMaxM": 15.33,
+   "storeys3dbag": 4,
+   "builtYear": 1896,
+   "uncertainty": []
+  }
+ ]
+}

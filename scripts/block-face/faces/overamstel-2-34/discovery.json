@@ -1,0 +1,705 @@
+{
+ "street": "Overamstelstraat",
+ "seed": "0363100012156976",
+ "members": [
+  "0363100012233612",
+  "0363100012113262",
+  "0363100012157050",
+  "0363100012162996",
+  "0363100012153649",
+  "0363100012158766",
+  "0363100012160129",
+  "0363100012152341",
+  "0363100012167235",
+  "0363100012154292",
+  "0363100012156822",
+  "0363100012163806",
+  "0363100012161094",
+  "0363100012166779",
+  "0363100012161906",
+  "0363100012156976"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064690",
+   "reason": "frontage 96.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012064838",
+   "reason": "frontage 54.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012065769",
+   "reason": "frontage 57.6 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012066223",
+   "reason": "frontage 96.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012067282",
+   "reason": "frontage 53.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012067283",
+   "reason": "frontage 96.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012069472",
+   "reason": "frontage 100.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012069510",
+   "reason": "frontage 83.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012076631",
+   "reason": "frontage 53.6 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012079415",
+   "reason": "frontage 53.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012081547",
+   "reason": "frontage 43.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012083616",
+   "reason": "frontage 31.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012084412",
+   "reason": "frontage 97.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012087302",
+   "reason": "sightline to Overamstelstraat crosses 0363100012158568"
+  },
+  {
+   "pandId": "0363100012089076",
+   "reason": "frontage 52.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012092808",
+   "reason": "frontage 31.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012093557",
+   "reason": "frontage 90.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012095601",
+   "reason": "frontage 96.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012096916",
+   "reason": "frontage 96.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012099970",
+   "reason": "frontage 96.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012100637",
+   "reason": "frontage 96.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012101671",
+   "reason": "frontage 53.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 38.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012108077",
+   "reason": "frontage 31.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012109357",
+   "reason": "frontage 109.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012111232",
+   "reason": "frontage 84.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012112910",
+   "reason": "frontage 96.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012115218",
+   "reason": "frontage 96.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012115996",
+   "reason": "frontage 63.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012116866",
+   "reason": "frontage 32.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012123759",
+   "reason": "frontage 104.6 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012125728",
+   "reason": "frontage 31.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012066712",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012068963",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012126133",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012063471",
+   "reason": "frontage 101.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012077463",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012079037",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012088780",
+   "reason": "no frontage on Overamstelstraat: No footprint edge faces Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012105783",
+   "reason": "frontage 128.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012111896",
+   "reason": "frontage 104.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012113419",
+   "reason": "frontage 157.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012120551",
+   "reason": "frontage 128.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012123594",
+   "reason": "frontage 132.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012126407",
+   "reason": "frontage 96.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012130459",
+   "reason": "frontage 53.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012130717",
+   "reason": "frontage 30.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012133007",
+   "reason": "frontage 76.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012133731",
+   "reason": "frontage 31.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012135787",
+   "reason": "frontage 78.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012136033",
+   "reason": "frontage 53.6 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012136198",
+   "reason": "frontage 183.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012136461",
+   "reason": "frontage 31.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012138654",
+   "reason": "frontage 53.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012139014",
+   "reason": "frontage 55.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012141805",
+   "reason": "frontage 102.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012142809",
+   "reason": "frontage 96.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012143160",
+   "reason": "frontage 32.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012143368",
+   "reason": "frontage 66.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012143776",
+   "reason": "frontage 187.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012146974",
+   "reason": "frontage 96.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012148874",
+   "reason": "frontage 104.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012149365",
+   "reason": "frontage 41.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012150322",
+   "reason": "frontage 54.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012151777",
+   "reason": "frontage 46.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012151977",
+   "reason": "frontage 96.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012152623",
+   "reason": "frontage 92.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012153735",
+   "reason": "frontage 53.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012155638",
+   "reason": "frontage 86.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012156251",
+   "reason": "frontage 59.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012156391",
+   "reason": "frontage 37.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012157348",
+   "reason": "frontage 61.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012157651",
+   "reason": "frontage 35.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012157969",
+   "reason": "frontage 77.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012158568",
+   "reason": "sightline to Overamstelstraat crosses 0363100012237006"
+  },
+  {
+   "pandId": "0363100012159074",
+   "reason": "sightline to Overamstelstraat crosses 0363100012156976"
+  },
+  {
+   "pandId": "0363100012159864",
+   "reason": "frontage 32.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012160983",
+   "reason": "frontage 43.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012154803",
+   "reason": "frontage 133.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012155989",
+   "reason": "frontage 164.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012157402",
+   "reason": "frontage 137.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012157893",
+   "reason": "frontage 171.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012158790",
+   "reason": "frontage 130.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012160931",
+   "reason": "frontage 123.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012161196",
+   "reason": "sightline to Overamstelstraat crosses 0363100012156976"
+  },
+  {
+   "pandId": "0363100012161279",
+   "reason": "frontage 53.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012161478",
+   "reason": "frontage 53.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012163130",
+   "reason": "frontage 98.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012163393",
+   "reason": "sightline to Overamstelstraat crosses 0363100012156976"
+  },
+  {
+   "pandId": "0363100012164639",
+   "reason": "frontage 50.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012164854",
+   "reason": "frontage 65.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012165172",
+   "reason": "sightline to Overamstelstraat crosses 0363100012156976"
+  },
+  {
+   "pandId": "0363100012166054",
+   "reason": "frontage 70.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012186744",
+   "reason": "sightline to Overamstelstraat crosses 0363100012134707"
+  },
+  {
+   "pandId": "0363100012189315",
+   "reason": "frontage 52.7 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012190213",
+   "reason": "frontage 69.2 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012195342",
+   "reason": "sightline to Overamstelstraat crosses 0363100012113262"
+  },
+  {
+   "pandId": "0363100012195343",
+   "reason": "sightline to Overamstelstraat crosses 0363100012233612"
+  },
+  {
+   "pandId": "0363100012199147",
+   "reason": "frontage 58.0 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012202495",
+   "reason": "frontage 37.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012205066",
+   "reason": "frontage 63.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012206399",
+   "reason": "sightline to Overamstelstraat crosses 0363100012162996"
+  },
+  {
+   "pandId": "0363100012209120",
+   "reason": "frontage 41.9 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012218784",
+   "reason": "sightline to Overamstelstraat crosses 0363100012195343"
+  },
+  {
+   "pandId": "0363100012225436",
+   "reason": "frontage 47.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012233508",
+   "reason": "sightline to Overamstelstraat crosses 0363100012233612"
+  },
+  {
+   "pandId": "0363100012233522",
+   "reason": "frontage 31.3 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012233626",
+   "reason": "sightline to Overamstelstraat crosses 0363100012233508"
+  },
+  {
+   "pandId": "0363100012236301",
+   "reason": "frontage 53.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012237395",
+   "reason": "sightline to Overamstelstraat crosses 0363100012233508"
+  },
+  {
+   "pandId": "0363100012241087",
+   "reason": "sightline to Overamstelstraat crosses 0363100012163806"
+  },
+  {
+   "pandId": "0363100012254545",
+   "reason": "frontage 104.4 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012254550",
+   "reason": "frontage 37.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012571499",
+   "reason": "frontage 192.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012161132",
+   "reason": "frontage 156.1 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "frontage 156.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012188453",
+   "reason": "frontage 163.5 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012235972",
+   "reason": "frontage 108.8 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012236544",
+   "reason": "frontage 94.6 m from Overamstelstraat"
+  },
+  {
+   "pandId": "0363100012065951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067275",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083027",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134707",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137420",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237006",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012233612",
+   "alongM": -93.89,
+   "widthM": 11.47,
+   "eavesM": 13.61,
+   "roofMaxM": 19.35,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012113262",
+   "alongM": -85.08,
+   "widthM": 6.16,
+   "eavesM": 13.81,
+   "roofMaxM": 19.15,
+   "storeys3dbag": 5,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157050",
+   "alongM": -78.99,
+   "widthM": 6.04,
+   "eavesM": 10.1,
+   "roofMaxM": 12.74,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162996",
+   "alongM": -73,
+   "widthM": 5.95,
+   "eavesM": 10.09,
+   "roofMaxM": 12.73,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153649",
+   "alongM": -67.05,
+   "widthM": 5.95,
+   "eavesM": 10.01,
+   "roofMaxM": 12.92,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158766",
+   "alongM": -61.06,
+   "widthM": 6.02,
+   "eavesM": 10.09,
+   "roofMaxM": 13.56,
+   "storeys3dbag": 4,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160129",
+   "alongM": -55.93,
+   "widthM": 4.25,
+   "eavesM": 14.09,
+   "roofMaxM": 16.09,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152341",
+   "alongM": -51.58,
+   "widthM": 4.44,
+   "eavesM": 13.27,
+   "roofMaxM": 15.46,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167235",
+   "alongM": -47.24,
+   "widthM": 4.25,
+   "eavesM": 13.23,
+   "roofMaxM": 15.48,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012154292",
+   "alongM": -42.9,
+   "widthM": 4.42,
+   "eavesM": 13.37,
+   "roofMaxM": 15.54,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156822",
+   "alongM": -38.53,
+   "widthM": 4.36,
+   "eavesM": 13.46,
+   "roofMaxM": 15.55,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163806",
+   "alongM": -33.79,
+   "widthM": 5.11,
+   "eavesM": 13.72,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161094",
+   "alongM": -28.38,
+   "widthM": 5.72,
+   "eavesM": 12.74,
+   "roofMaxM": 18.72,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166779",
+   "alongM": -22.25,
+   "widthM": 6.53,
+   "eavesM": 13.35,
+   "roofMaxM": 17.71,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161906",
+   "alongM": -15.73,
+   "widthM": 6.5,
+   "eavesM": 13.75,
+   "roofMaxM": 17.7,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156976",
+   "alongM": 0,
+   "widthM": 24.96,
+   "eavesM": 7.29,
+   "roofMaxM": 16.7,
+   "storeys3dbag": 4,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

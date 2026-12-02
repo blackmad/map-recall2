@@ -1,0 +1,127 @@
+{
+ "street": "Heinzestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012130151",
+   "addresses": [
+    "Heinzestraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000661260"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062539",
+   "addresses": [
+    "Heinzestraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000661262"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121517",
+   "addresses": [
+    "Heinzestraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000661264"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108722",
+   "addresses": [
+    "Heinzestraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000661266"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076562",
+   "addresses": [
+    "Heinzestraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000661268"
+    },
+    {
+     "address": "Heinzestraat 21",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 316,
+     "bagId": "0363010012143076"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147832",
+   "addresses": [
+    "Heinzestraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000661269"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121695",
+   "addresses": [
+    "Heinzestraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Heinzestraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000661272"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

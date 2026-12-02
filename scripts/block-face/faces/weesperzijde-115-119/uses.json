@@ -1,0 +1,56 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012143368",
+   "addresses": [
+    "Weesperzijde 115",
+    "Weesperzijde 116",
+    "Weesperzijde 117",
+    "Weesperzijde 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 117",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000864593"
+    },
+    {
+     "address": "Weesperzijde 115-H",
+     "use": "sportfunctie",
+     "areaM2": 262,
+     "bagId": "0363010001024853"
+    },
+    {
+     "address": "Weesperzijde 116",
+     "use": "kantoorfunctie",
+     "areaM2": 455,
+     "bagId": "0363010001024937"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157348",
+   "addresses": [
+    "Weesperzijde 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 119-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000864616"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

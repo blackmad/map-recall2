@@ -1,0 +1,241 @@
+{
+ "street": "Marcusstraat",
+ "seed": "0363100012123594",
+ "members": [
+  "0363100012120551",
+  "0363100012123594"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012120551 (face continues: 111896 236544)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012157402 17.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065769",
+   "reason": "frontage 86.8 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012065951",
+   "reason": "frontage 127.9 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012081547",
+   "reason": "frontage 64.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012089076",
+   "reason": "frontage 92.3 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 42.3 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012115996",
+   "reason": "frontage 81.4 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012133007",
+   "reason": "frontage 61.9 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012137420",
+   "reason": "frontage 126.3 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012139014",
+   "reason": "frontage 93.0 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012143368",
+   "reason": "frontage 66.5 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012149365",
+   "reason": "frontage 103.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012151777",
+   "reason": "frontage 97.7 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012152623",
+   "reason": "frontage 56.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012155638",
+   "reason": "frontage 60.7 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012157348",
+   "reason": "frontage 87.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012163130",
+   "reason": "frontage 47.7 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012189315",
+   "reason": "frontage 94.6 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012199147",
+   "reason": "frontage 89.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012202495",
+   "reason": "frontage 106.9 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012205066",
+   "reason": "frontage 83.7 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012209120",
+   "reason": "frontage 105.5 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012225436",
+   "reason": "frontage 100.0 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012155989",
+   "reason": "sightline to Marcusstraat crosses 0363100012113419"
+  },
+  {
+   "pandId": "0363100012157477",
+   "reason": "frontage 46.5 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012157893",
+   "reason": "sightline to Marcusstraat crosses 0363100012113419"
+  },
+  {
+   "pandId": "0363100012158183",
+   "reason": "frontage 33.6 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012158495",
+   "reason": "frontage 40.0 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012158790",
+   "reason": "sightline to Marcusstraat crosses 0363100012157402"
+  },
+  {
+   "pandId": "0363100012160931",
+   "reason": "sightline to Marcusstraat crosses 0363100012157402"
+  },
+  {
+   "pandId": "0363100012166250",
+   "reason": "sightline to Marcusstraat crosses 0363100012113419"
+  },
+  {
+   "pandId": "0363100012188453",
+   "reason": "sightline to Marcusstraat crosses 0363100012113419"
+  },
+  {
+   "pandId": "0363100012235972",
+   "reason": "sightline to Marcusstraat crosses 0363100012157402"
+  },
+  {
+   "pandId": "0363100012236275",
+   "reason": "frontage 61.6 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012098693",
+   "reason": "frontage 92.1 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012155883",
+   "reason": "frontage 98.6 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012254545",
+   "reason": "frontage 42.9 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012237344",
+   "reason": "frontage 30.7 m from Marcusstraat"
+  },
+  {
+   "pandId": "0363100012073336",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113419",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153419",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160131",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161132",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162134",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164126",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241501",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012120551",
+   "alongM": -14.78,
+   "widthM": 15,
+   "eavesM": 13.99,
+   "roofMaxM": 19.67,
+   "storeys3dbag": 5,
+   "builtYear": 1993,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012123594",
+   "alongM": 0,
+   "widthM": 14.58,
+   "eavesM": 14.21,
+   "roofMaxM": 14.61,
+   "storeys3dbag": 5,
+   "builtYear": 1993,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

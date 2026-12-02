@@ -1,0 +1,239 @@
+{
+ "street": "Jan Bernardusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012101671",
+   "addresses": [
+    "Jan Bernardusstraat 18"
+   ],
+   "groundUnits": [],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136033",
+   "addresses": [
+    "Jan Bernardusstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000683379"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076631",
+   "addresses": [
+    "Jan Bernardusstraat 14C",
+    "Jan Bernardusstraat 14D",
+    "Jan Bernardusstraat 14",
+    "Jan Bernardusstraat 14A",
+    "Jan Bernardusstraat 14E",
+    "Jan Bernardusstraat 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000683373"
+    },
+    {
+     "address": "Jan Bernardusstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000683374"
+    },
+    {
+     "address": "Jan Bernardusstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010010953789"
+    },
+    {
+     "address": "Jan Bernardusstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012075376"
+    },
+    {
+     "address": "Jan Bernardusstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012075377"
+    },
+    {
+     "address": "Jan Bernardusstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012075378"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153735",
+   "addresses": [
+    "Jan Bernardusstraat 12",
+    "Jan Bernardusstraat 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 12-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000683363"
+    },
+    {
+     "address": "Jan Bernardusstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012134521"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161478",
+   "addresses": [
+    "Jan Bernardusstraat 10",
+    "Jan Bernardusstraat 10A",
+    "Jan Bernardusstraat 10B",
+    "Jan Bernardusstraat 10C",
+    "Jan Bernardusstraat 10D",
+    "Jan Bernardusstraat 12K",
+    "Jan Bernardusstraat 12F",
+    "Jan Bernardusstraat 12L",
+    "Jan Bernardusstraat 12H",
+    "Jan Bernardusstraat 12G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 118,
+     "bagId": "0363010000683351"
+    },
+    {
+     "address": "Jan Bernardusstraat 10A",
+     "use": "winkelfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012134517"
+    },
+    {
+     "address": "Jan Bernardusstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012134519"
+    },
+    {
+     "address": "Jan Bernardusstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012134520"
+    },
+    {
+     "address": "Jan Bernardusstraat 12K",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012591735"
+    },
+    {
+     "address": "Jan Bernardusstraat 12F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012591732"
+    },
+    {
+     "address": "Jan Bernardusstraat 12L",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012591736"
+    },
+    {
+     "address": "Jan Bernardusstraat 12H",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012591734"
+    },
+    {
+     "address": "Jan Bernardusstraat 12G",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012591733"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236301",
+   "addresses": [
+    "Jan Bernardusstraat 6",
+    "Jan Bernardusstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000683335"
+    },
+    {
+     "address": "Jan Bernardusstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000683343"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067282",
+   "addresses": [
+    "Jan Bernardusstraat 2",
+    "Jan Bernardusstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Bernardusstraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 299,
+     "bagId": "0363010000683320"
+    },
+    {
+     "address": "Weesperzijde 143",
+     "use": "kantoorfunctie,overige gebruiksfunctie",
+     "areaM2": 1968,
+     "bagId": "0363010000807567"
+    },
+    {
+     "address": "Jan Bernardusstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 307,
+     "bagId": "0363010012078756"
+    },
+    {
+     "address": "Jan Bernardusstraat 4-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000822989"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}

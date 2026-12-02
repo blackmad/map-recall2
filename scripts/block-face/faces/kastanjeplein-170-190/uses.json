@@ -1,0 +1,66 @@
+{
+ "street": "Kastanjeplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167078",
+   "addresses": [
+    "Kastanjeplein 184",
+    "Kastanjeplein 186",
+    "Kastanjeplein 188",
+    "Kastanjeplein 190",
+    "Kastanjeplein 192",
+    "Kastanjeplein 194"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 192",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699233"
+    },
+    {
+     "address": "Kastanjeplein 194",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699234"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161989",
+   "addresses": [
+    "Kastanjeplein 176",
+    "Kastanjeplein 178",
+    "Kastanjeplein 180",
+    "Kastanjeplein 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 178",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000699226"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155565",
+   "addresses": [
+    "Kastanjeplein 170",
+    "Kastanjeplein 172",
+    "Kastanjeplein 174"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

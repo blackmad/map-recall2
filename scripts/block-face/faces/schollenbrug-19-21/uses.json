@@ -1,0 +1,51 @@
+{
+ "street": "Schollenbrugstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123759",
+   "addresses": [
+    "Schollenbrugstraat 19",
+    "Schollenbrugstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schollenbrugstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000807548"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12823771176,
+     "lngLat": [
+      4.9145421,
+      52.3495353
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "panoramax": "2852743d-560c-407a-8be8-4f7b3d1ec3d8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012084412",
+   "addresses": [
+    "Schollenbrugstraat 21"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

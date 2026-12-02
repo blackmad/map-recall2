@@ -1,0 +1,105 @@
+{
+ "street": "Oetgensdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012095772",
+   "addresses": [
+    "Oetgensdwarsstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 70",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903870"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070560",
+   "addresses": [
+    "Oetgensdwarsstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 68",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903869"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104642",
+   "addresses": [
+    "Oetgensdwarsstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 66",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903868"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155121",
+   "addresses": [
+    "Oetgensdwarsstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 64",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903867"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090510",
+   "addresses": [
+    "Oetgensdwarsstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 62",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903866"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070288",
+   "addresses": [
+    "Oetgensdwarsstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oetgensdwarsstraat 60",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000903865"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "street": "Derde Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012113158",
+   "addresses": [
+    "Derde Oosterparkstraat 326",
+    "Derde Oosterparkstraat 328",
+    "Derde Oosterparkstraat 330",
+    "Derde Oosterparkstraat 332",
+    "Derde Oosterparkstraat 334",
+    "Derde Oosterparkstraat 336",
+    "Derde Oosterparkstraat 338"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 334",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000817692"
+    },
+    {
+     "address": "Derde Oosterparkstraat 338",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000817693"
+    },
+    {
+     "address": "Derde Oosterparkstraat 328",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000817694"
+    },
+    {
+     "address": "Derde Oosterparkstraat 332",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000817697"
+    },
+    {
+     "address": "Derde Oosterparkstraat 326",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000817230"
+    },
+    {
+     "address": "Derde Oosterparkstraat 330",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000817262"
+    },
+    {
+     "address": "Derde Oosterparkstraat 336",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000817839"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068568",
+   "addresses": [
+    "Derde Oosterparkstraat 310",
+    "Derde Oosterparkstraat 312",
+    "Derde Oosterparkstraat 314",
+    "Derde Oosterparkstraat 316",
+    "Derde Oosterparkstraat 318",
+    "Derde Oosterparkstraat 320",
+    "Derde Oosterparkstraat 322",
+    "Derde Oosterparkstraat 324"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 310",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000816984"
+    },
+    {
+     "address": "Derde Oosterparkstraat 316",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817695"
+    },
+    {
+     "address": "Derde Oosterparkstraat 314",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000817696"
+    },
+    {
+     "address": "Derde Oosterparkstraat 312",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000817201"
+    },
+    {
+     "address": "Derde Oosterparkstraat 320",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817789"
+    },
+    {
+     "address": "Derde Oosterparkstraat 318",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817790"
+    },
+    {
+     "address": "Derde Oosterparkstraat 324",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817840"
+    },
+    {
+     "address": "Derde Oosterparkstraat 322",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817841"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155689",
+   "addresses": [
+    "Derde Oosterparkstraat 300",
+    "Derde Oosterparkstraat 302",
+    "Derde Oosterparkstraat 304",
+    "Derde Oosterparkstraat 306",
+    "Derde Oosterparkstraat 308"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 300",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556398"
+    },
+    {
+     "address": "Derde Oosterparkstraat 308",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000556405"
+    },
+    {
+     "address": "Derde Oosterparkstraat 302",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556399"
+    },
+    {
+     "address": "Derde Oosterparkstraat 306",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556403"
+    },
+    {
+     "address": "Derde Oosterparkstraat 304",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000556401"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153429",
+   "addresses": [
+    "Derde Oosterparkstraat 290",
+    "Derde Oosterparkstraat 292",
+    "Derde Oosterparkstraat 294",
+    "Derde Oosterparkstraat 296",
+    "Derde Oosterparkstraat 298"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 298",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000556397"
+    },
+    {
+     "address": "Derde Oosterparkstraat 290",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000556384"
+    },
+    {
+     "address": "Derde Oosterparkstraat 294",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556395"
+    },
+    {
+     "address": "Derde Oosterparkstraat 296",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556396"
+    },
+    {
+     "address": "Derde Oosterparkstraat 292",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556394"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160610",
+   "addresses": [
+    "Derde Oosterparkstraat 280",
+    "Derde Oosterparkstraat 282",
+    "Derde Oosterparkstraat 284",
+    "Derde Oosterparkstraat 286",
+    "Derde Oosterparkstraat 288"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 286",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000556382"
+    },
+    {
+     "address": "Derde Oosterparkstraat 288",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000556383"
+    },
+    {
+     "address": "Derde Oosterparkstraat 284",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000556381"
+    },
+    {
+     "address": "Derde Oosterparkstraat 282",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000556380"
+    },
+    {
+     "address": "Derde Oosterparkstraat 280",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000556379"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925756936,
+     "lngLat": [
+      4.9242109,
+      52.3583681
+     ],
+     "tags": {
+      "craft": "glaziery",
+      "name": "Glashandel van 't Hull"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161052",
+   "addresses": [
+    "Derde Oosterparkstraat 270",
+    "Derde Oosterparkstraat 272",
+    "Derde Oosterparkstraat 274",
+    "Derde Oosterparkstraat 276",
+    "Derde Oosterparkstraat 278"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Oosterparkstraat 270",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000556373"
+    },
+    {
+     "address": "Derde Oosterparkstraat 276",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556377"
+    },
+    {
+     "address": "Derde Oosterparkstraat 274",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556376"
+    },
+    {
+     "address": "Derde Oosterparkstraat 278",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000556378"
+    },
+    {
+     "address": "Derde Oosterparkstraat 272",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000556375"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

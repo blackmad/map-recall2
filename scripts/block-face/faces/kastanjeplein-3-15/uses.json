@@ -1,0 +1,180 @@
+{
+ "street": "Kastanjeplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237283",
+   "addresses": [
+    "Kastanjeplein 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 3-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000699100"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 262",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000553621"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 266",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000553624"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155717",
+   "addresses": [
+    "Kastanjeplein 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 5-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000699106"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160452",
+   "addresses": [
+    "Kastanjeplein 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 7-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000699111"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156797",
+   "addresses": [
+    "Kastanjeplein 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699116"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925778841,
+     "lngLat": [
+      4.924187,
+      52.3587822
+     ],
+     "tags": {
+      "name": "World Explorers",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163661",
+   "addresses": [
+    "Kastanjeplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 11-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000699123"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162532",
+   "addresses": [
+    "Kastanjeplein 13",
+    "Kastanjeplein 13A",
+    "Kastanjeplein 13B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 13A",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010001025236"
+    },
+    {
+     "address": "Kastanjeplein 13B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001025237"
+    },
+    {
+     "address": "Kastanjeplein 13-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000786220"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155956",
+   "addresses": [
+    "Kastanjeplein 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kastanjeplein 15-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000699129"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925740372,
+     "lngLat": [
+      4.9242583,
+      52.3586171
+     ],
+     "tags": {
+      "name": "Monsieur Alieu",
+      "shop": "hairdresser",
+      "website": "https://alieu.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

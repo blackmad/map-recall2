@@ -1,0 +1,335 @@
+{
+ "street": "Oetgensdwarsstraat",
+ "seed": "0363100012070288",
+ "members": [
+  "0363100012095772",
+  "0363100012070560",
+  "0363100012104642",
+  "0363100012155121",
+  "0363100012090510",
+  "0363100012070288"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012074118 32.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063882",
+   "reason": "frontage 42.1 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012066899",
+   "reason": "frontage 45.2 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012092761",
+   "reason": "frontage 35.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012093813",
+   "reason": "frontage 51.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012095804",
+   "reason": "sightline to Oetgensdwarsstraat crosses 0363100012074118"
+  },
+  {
+   "pandId": "0363100012114602",
+   "reason": "frontage 38.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012132728",
+   "reason": "sightline to Oetgensdwarsstraat crosses 0363100012074118"
+  },
+  {
+   "pandId": "0363100012150951",
+   "reason": "frontage 34.3 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153579",
+   "reason": "frontage 48.4 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012156341",
+   "reason": "frontage 59.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012156611",
+   "reason": "frontage 54.0 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012160164",
+   "reason": "frontage 65.5 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012068680",
+   "reason": "frontage 74.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012102589",
+   "reason": "sightline to Oetgensdwarsstraat crosses 0363100012200825"
+  },
+  {
+   "pandId": "0363100012067300",
+   "reason": "frontage 90.1 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012081071",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012087360",
+   "reason": "sightline to Oetgensdwarsstraat crosses 0363100012155121"
+  },
+  {
+   "pandId": "0363100012093415",
+   "reason": "frontage 85.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012141621",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012146838",
+   "reason": "sightline to Oetgensdwarsstraat crosses 0363100012222143"
+  },
+  {
+   "pandId": "0363100012153009",
+   "reason": "frontage 65.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153298",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153457",
+   "reason": "frontage 97.0 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153597",
+   "reason": "frontage 91.4 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153691",
+   "reason": "frontage 69.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012153700",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012155228",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012155431",
+   "reason": "frontage 59.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012155676",
+   "reason": "frontage 120.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012156553",
+   "reason": "frontage 102.2 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012156824",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012157001",
+   "reason": "frontage 64.5 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012158030",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012159214",
+   "reason": "frontage 63.6 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012160195",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012160420",
+   "reason": "frontage 80.4 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012160932",
+   "reason": "frontage 68.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012160969",
+   "reason": "frontage 59.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012161368",
+   "reason": "frontage 61.5 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164320",
+   "reason": "frontage 77.3 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164488",
+   "reason": "frontage 68.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167335",
+   "reason": "frontage 71.4 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012161552",
+   "reason": "frontage 90.2 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012162027",
+   "reason": "frontage 75.1 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012162386",
+   "reason": "frontage 89.2 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012163934",
+   "reason": "frontage 85.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164315",
+   "reason": "frontage 54.8 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164669",
+   "reason": "frontage 89.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164771",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012164785",
+   "reason": "frontage 89.6 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167135",
+   "reason": "frontage 118.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012199047",
+   "reason": "frontage 73.0 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012200824",
+   "reason": "frontage 34.0 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012204619",
+   "reason": "frontage 83.9 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012222143",
+   "reason": "no frontage on Oetgensdwarsstraat: No footprint edge faces Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012236284",
+   "reason": "frontage 109.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012236632",
+   "reason": "frontage 114.7 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012251309",
+   "reason": "frontage 82.5 m from Oetgensdwarsstraat"
+  },
+  {
+   "pandId": "0363100012129127",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012101108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124954",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012200825",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012095772",
+   "alongM": -15.23,
+   "widthM": 3.21,
+   "eavesM": 2.56,
+   "roofMaxM": 4.01,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012070560",
+   "alongM": -12.12,
+   "widthM": 3,
+   "eavesM": 2.56,
+   "roofMaxM": 4.02,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104642",
+   "alongM": -9.12,
+   "widthM": 3,
+   "eavesM": 2.54,
+   "roofMaxM": 4.02,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155121",
+   "alongM": -6.12,
+   "widthM": 3.01,
+   "eavesM": 2.62,
+   "roofMaxM": 4.07,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012090510",
+   "alongM": -3.12,
+   "widthM": 2.99,
+   "eavesM": 2.65,
+   "roofMaxM": 4.08,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012070288",
+   "alongM": 0,
+   "widthM": 3.25,
+   "eavesM": 2.65,
+   "roofMaxM": 4.12,
+   "storeys3dbag": 0,
+   "builtYear": 1981,
+   "uncertainty": []
+  }
+ ]
+}

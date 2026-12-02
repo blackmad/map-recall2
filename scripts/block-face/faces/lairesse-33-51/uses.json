@@ -1,0 +1,280 @@
+{
+ "street": "De Lairessestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061959",
+   "addresses": [
+    "De Lairessestraat 33",
+    "De Lairessestraat 33A",
+    "De Lairessestraat 33B",
+    "De Lairessestraat 33C",
+    "De Lairessestraat 33D",
+    "De Lairessestraat 33E",
+    "De Lairessestraat 33F",
+    "De Lairessestraat 33G",
+    "De Lairessestraat 33H"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 33",
+     "use": "woonfunctie",
+     "areaM2": 303,
+     "bagId": "0363010012111916"
+    },
+    {
+     "address": "De Lairessestraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000955087"
+    },
+    {
+     "address": "De Lairessestraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989933"
+    },
+    {
+     "address": "De Lairessestraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989934"
+    },
+    {
+     "address": "De Lairessestraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989935"
+    },
+    {
+     "address": "De Lairessestraat 33E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989936"
+    },
+    {
+     "address": "De Lairessestraat 33F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989937"
+    },
+    {
+     "address": "De Lairessestraat 33G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989938"
+    },
+    {
+     "address": "De Lairessestraat 33H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000989939"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106312",
+   "addresses": [
+    "De Lairessestraat 35A",
+    "De Lairessestraat 35B",
+    "De Lairessestraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012146589"
+    },
+    {
+     "address": "De Lairessestraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 280,
+     "bagId": "0363010012146590"
+    },
+    {
+     "address": "De Lairessestraat 35",
+     "use": "woonfunctie",
+     "areaM2": 415,
+     "bagId": "0363010000617993"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145293",
+   "addresses": [
+    "De Lairessestraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 37",
+     "use": "woonfunctie",
+     "areaM2": 538,
+     "bagId": "0363010000617994"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118112",
+   "addresses": [
+    "De Lairessestraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 39",
+     "use": "woonfunctie",
+     "areaM2": 562,
+     "bagId": "0363010001963459"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129766",
+   "addresses": [
+    "De Lairessestraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 41",
+     "use": "woonfunctie",
+     "areaM2": 347,
+     "bagId": "0363010000618000"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2816598784,
+     "lngLat": [
+      4.8754767,
+      52.3544128
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1071NS",
+      "addr:street": "De Lairessestraat",
+      "name": "Wiel Arets Architect",
+      "office": "architect",
+      "official_name": "Wiel Arets Architect B.V.",
+      "phone": "+31 20 577 6000",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.wielaretsarchitects.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012098952",
+   "addresses": [
+    "De Lairessestraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 43",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000618003"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085089",
+   "addresses": [
+    "De Lairessestraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 45",
+     "use": "woonfunctie",
+     "areaM2": 409,
+     "bagId": "0363010000618007"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109214",
+   "addresses": [
+    "De Lairessestraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 47",
+     "use": "woonfunctie",
+     "areaM2": 409,
+     "bagId": "0363010000618012"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144785",
+   "addresses": [
+    "De Lairessestraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 49-H",
+     "use": "kantoorfunctie",
+     "areaM2": 246,
+     "bagId": "0363010000618024"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154652",
+   "addresses": [
+    "De Lairessestraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Lairessestraat 51",
+     "use": "woonfunctie",
+     "areaM2": 406,
+     "bagId": "0363010001025430"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13105651705,
+     "lngLat": [
+      4.8746599,
+      52.3542335
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "street": "Jacob Obrechtstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012126879",
+   "addresses": [
+    "Jacob Obrechtstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000679923"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134221",
+   "addresses": [
+    "Jacob Obrechtstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 330,
+     "bagId": "0363010000679919"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062427",
+   "addresses": [
+    "Jacob Obrechtstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 70",
+     "use": "kantoorfunctie",
+     "areaM2": 512,
+     "bagId": "0363010000679916"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147677",
+   "addresses": [
+    "Jacob Obrechtstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 463,
+     "bagId": "0363010001983563"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122962",
+   "addresses": [
+    "Jacob Obrechtstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 427,
+     "bagId": "0363010000679896"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091399",
+   "addresses": [
+    "Jacob Obrechtstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000679891"
+    },
+    {
+     "address": "Jacob Obrechtstraat 64-H",
+     "use": "woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010012089796"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069054",
+   "addresses": [
+    "Jacob Obrechtstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob Obrechtstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000679888"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "street": "Eikenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012106168",
+   "addresses": [
+    "Eikenweg 10",
+    "Eikenweg 12",
+    "Eikenweg 14",
+    "Eikenweg 16",
+    "Eikenweg 18",
+    "Eikenweg 20",
+    "Eikenweg 22",
+    "Eikenweg 24",
+    "Eikenweg 26",
+    "Eikenweg 28",
+    "Eikenweg 30",
+    "Eikenweg 32",
+    "Eikenweg 34",
+    "Eikenweg 36",
+    "Eikenweg 38",
+    "Eikenweg 40",
+    "Eikenweg 42",
+    "Eikenweg 44",
+    "Eikenweg 46",
+    "Eikenweg 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 28",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630388"
+    },
+    {
+     "address": "Eikenweg 30",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630390"
+    },
+    {
+     "address": "Eikenweg 32",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630391"
+    },
+    {
+     "address": "Eikenweg 34",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630392"
+    },
+    {
+     "address": "Eikenweg 36",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630393"
+    },
+    {
+     "address": "Eikenweg 38",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630394"
+    },
+    {
+     "address": "Eikenweg 40",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630395"
+    },
+    {
+     "address": "Eikenweg 42",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630396"
+    },
+    {
+     "address": "Eikenweg 46",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000630398"
+    },
+    {
+     "address": "Eikenweg 48",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 670,
+     "bagId": "0363010000630399"
+    },
+    {
+     "address": "Eikenweg 10",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630360"
+    },
+    {
+     "address": "Eikenweg 12",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630361"
+    },
+    {
+     "address": "Eikenweg 14",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630362"
+    },
+    {
+     "address": "Eikenweg 16",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630364"
+    },
+    {
+     "address": "Eikenweg 18",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630369"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 207",
+     "use": "winkelfunctie",
+     "areaM2": 250,
+     "bagId": "0363010000553533"
+    },
+    {
+     "address": "Eikenweg 20",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630375"
+    },
+    {
+     "address": "Eikenweg 22",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630380"
+    },
+    {
+     "address": "Eikenweg 24",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630382"
+    },
+    {
+     "address": "Eikenweg 26",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000630383"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149580",
+   "addresses": [
+    "Eikenweg 6A",
+    "Eikenweg 6B",
+    "Eikenweg 6C",
+    "Eikenweg 6D",
+    "Eikenweg 6E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 6A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000960592"
+    },
+    {
+     "address": "Eikenweg 6B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000960593"
+    },
+    {
+     "address": "Eikenweg 6C",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000960594"
+    },
+    {
+     "address": "Eikenweg 6D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000960595"
+    },
+    {
+     "address": "Eikenweg 6E",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000960596"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159943",
+   "addresses": [
+    "Eikenweg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 4-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000630342"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160259",
+   "addresses": [
+    "Eikenweg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eikenweg 2-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000630340"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

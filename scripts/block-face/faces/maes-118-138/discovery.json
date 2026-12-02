@@ -1,0 +1,441 @@
+{
+ "street": "Nicolaas Maesstraat",
+ "seed": "0363100012129710",
+ "members": [
+  "0363100012090623",
+  "0363100012090861",
+  "0363100012106478",
+  "0363100012135826",
+  "0363100012105717",
+  "0363100012137074",
+  "0363100012134433",
+  "0363100012129710"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012090623 (face continues: 110840)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012126879 20.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061252",
+   "reason": "frontage 40.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012061581",
+   "reason": "frontage 85.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012061959",
+   "reason": "frontage 83.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012062427",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012126879"
+  },
+  {
+   "pandId": "0363100012062452",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012093105"
+  },
+  {
+   "pandId": "0363100012065316",
+   "reason": "frontage 34.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012065330",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012065200"
+  },
+  {
+   "pandId": "0363100012065798",
+   "reason": "frontage 31.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012069054",
+   "reason": "frontage 58.2 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012072656",
+   "reason": "no frontage on Nicolaas Maesstraat: No footprint edge faces Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012074730",
+   "reason": "frontage 31.9 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012079935",
+   "reason": "frontage 76.6 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012083384",
+   "reason": "frontage 30.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012083401",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012070121"
+  },
+  {
+   "pandId": "0363100012083972",
+   "reason": "frontage 34.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012085089",
+   "reason": "frontage 79.8 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012085425",
+   "reason": "no frontage on Nicolaas Maesstraat: No footprint edge faces Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012086729",
+   "reason": "frontage 122.5 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012091399",
+   "reason": "frontage 51.0 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012092421",
+   "reason": "frontage 120.9 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012093676",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012105656"
+  },
+  {
+   "pandId": "0363100012095692",
+   "reason": "frontage 38.5 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012097110",
+   "reason": "frontage 67.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012098952",
+   "reason": "frontage 80.4 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012099055",
+   "reason": "frontage 88.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012099468",
+   "reason": "frontage 40.8 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012105244",
+   "reason": "frontage 88.4 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012105894",
+   "reason": "frontage 89.0 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012106312",
+   "reason": "frontage 82.6 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012107142",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012065200"
+  },
+  {
+   "pandId": "0363100012109214",
+   "reason": "frontage 79.2 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012111065",
+   "reason": "no frontage on Nicolaas Maesstraat: No footprint edge faces Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012111363",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012065200"
+  },
+  {
+   "pandId": "0363100012118112",
+   "reason": "frontage 81.5 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012120258",
+   "reason": "frontage 67.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012121774",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012109686"
+  },
+  {
+   "pandId": "0363100012122255",
+   "reason": "frontage 92.4 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012122929",
+   "reason": "frontage 83.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012122962",
+   "reason": "frontage 42.9 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012123541",
+   "reason": "frontage 79.5 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012127853",
+   "reason": "frontage 121.4 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012128629",
+   "reason": "frontage 32.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012128736",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012062452"
+  },
+  {
+   "pandId": "0363100012129766",
+   "reason": "frontage 81.0 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012134221",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012126879"
+  },
+  {
+   "pandId": "0363100012136080",
+   "reason": "frontage 122.9 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012138291",
+   "reason": "frontage 121.9 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012139354",
+   "reason": "frontage 42.5 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012144493",
+   "reason": "frontage 67.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012144785",
+   "reason": "frontage 78.6 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012145293",
+   "reason": "frontage 82.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012146105",
+   "reason": "frontage 32.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012146113",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012109686"
+  },
+  {
+   "pandId": "0363100012146538",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012093676"
+  },
+  {
+   "pandId": "0363100012147677",
+   "reason": "frontage 34.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012148154",
+   "reason": "frontage 35.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012150414",
+   "reason": "frontage 34.6 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012155248",
+   "reason": "frontage 31.0 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012183440",
+   "reason": "frontage 63.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012184863",
+   "reason": "no frontage on Nicolaas Maesstraat: No footprint edge faces Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012211101",
+   "reason": "frontage 78.0 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012218010",
+   "reason": "frontage 73.3 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012227333",
+   "reason": "frontage 72.8 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012232260",
+   "reason": "sightline to Nicolaas Maesstraat crosses 0363100012105717"
+  },
+  {
+   "pandId": "0363100012236749",
+   "reason": "frontage 36.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012237196",
+   "reason": "frontage 36.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012242648",
+   "reason": "frontage 30.7 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012254672",
+   "reason": "frontage 67.1 m from Nicolaas Maesstraat"
+  },
+  {
+   "pandId": "0363100012070121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082599",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093105",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012107170",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109686",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012142196",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237375",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012090623",
+   "alongM": -70.45,
+   "widthM": 7.44,
+   "eavesM": 7.35,
+   "roofMaxM": 14.41,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012090861",
+   "alongM": -62.9,
+   "widthM": 7.67,
+   "eavesM": 7.38,
+   "roofMaxM": 14.42,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012106478",
+   "alongM": -55.24,
+   "widthM": 7.66,
+   "eavesM": 9.65,
+   "roofMaxM": 16.11,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012135826",
+   "alongM": -47.58,
+   "widthM": 7.67,
+   "eavesM": 7.35,
+   "roofMaxM": 14.44,
+   "storeys3dbag": 4,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012105717",
+   "alongM": -40.04,
+   "widthM": 7.44,
+   "eavesM": 7.37,
+   "roofMaxM": 14.6,
+   "storeys3dbag": 3,
+   "builtYear": 1923,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012137074",
+   "alongM": -25.34,
+   "widthM": 21.92,
+   "eavesM": 10.77,
+   "roofMaxM": 20.68,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134433",
+   "alongM": -9.56,
+   "widthM": 9.65,
+   "eavesM": 14.86,
+   "roofMaxM": 18.75,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012129710",
+   "alongM": 0,
+   "widthM": 9.47,
+   "eavesM": 15.08,
+   "roofMaxM": 20.74,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

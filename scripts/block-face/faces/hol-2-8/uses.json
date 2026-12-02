@@ -1,0 +1,64 @@
+{
+ "street": "Richard Holstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012061926",
+   "addresses": [
+    "Richard Holstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Richard Holstraat 8",
+     "use": "onderwijsfunctie",
+     "areaM2": 1553,
+     "bagId": "0363010000792260"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118801",
+   "addresses": [
+    "Richard Holstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Richard Holstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000792258"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096682",
+   "addresses": [
+    "Richard Holstraat 2",
+    "Richard Holstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Richard Holstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000792256"
+    },
+    {
+     "address": "Richard Holstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000792257"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

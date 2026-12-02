@@ -1,0 +1,78 @@
+{
+ "street": "Olmenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012110973",
+   "addresses": [
+    "Olmenweg 10",
+    "Olmenweg 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 10-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000760403"
+    },
+    {
+     "address": "Olmenweg 12-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000760407"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112777",
+   "addresses": [
+    "Olmenweg 6",
+    "Olmenweg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 6-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000760391"
+    },
+    {
+     "address": "Olmenweg 8-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000760399"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093532",
+   "addresses": [
+    "Olmenweg 2",
+    "Olmenweg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Olmenweg 2-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000760377"
+    },
+    {
+     "address": "Olmenweg 4-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000760384"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

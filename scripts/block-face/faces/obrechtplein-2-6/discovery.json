@@ -1,0 +1,223 @@
+{
+ "street": "Jacob Obrechtplein",
+ "seed": "0363100012079949",
+ "members": [
+  "0363100012093999",
+  "0363100012079949"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012079949 (face continues: 074574)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061410",
+   "reason": "frontage 36.7 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012061926",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012062539",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012064104",
+   "reason": "frontage 47.5 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012068409",
+   "reason": "frontage 48.3 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012075176",
+   "reason": "frontage 36.0 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012091786",
+   "reason": "frontage 41.9 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012092203",
+   "reason": "frontage 38.6 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012093138",
+   "reason": "frontage 83.9 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012093632",
+   "reason": "frontage 45.5 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012099055",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012122255"
+  },
+  {
+   "pandId": "0363100012099485",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012080156"
+  },
+  {
+   "pandId": "0363100012099803",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012093460"
+  },
+  {
+   "pandId": "0363100012108722",
+   "reason": "frontage 93.2 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012118801",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012120956",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012121336",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012121517",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012121843",
+   "reason": "frontage 49.2 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012125119",
+   "reason": "frontage 42.4 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012130151",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012134185",
+   "reason": "frontage 31.8 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012134293",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012139819",
+   "reason": "frontage 34.8 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012140050",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012074574"
+  },
+  {
+   "pandId": "0363100012141661",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012093460"
+  },
+  {
+   "pandId": "0363100012144493",
+   "reason": "frontage 38.7 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012154962",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012156533",
+   "reason": "frontage 80.9 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012160067",
+   "reason": "frontage 52.7 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012190884",
+   "reason": "frontage 32.3 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012207168",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012211064",
+   "reason": "frontage 32.5 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012211065",
+   "reason": "sightline to Jacob Obrechtplein crosses 0363100012122255"
+  },
+  {
+   "pandId": "0363100012211066",
+   "reason": "frontage 46.9 m from Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012211067",
+   "reason": "no frontage on Jacob Obrechtplein: No footprint edge faces Jacob Obrechtplein"
+  },
+  {
+   "pandId": "0363100012076543",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079291",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080156",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093460",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096682",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233624",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012093999",
+   "alongM": -8.04,
+   "widthM": 9.76,
+   "eavesM": 13.94,
+   "roofMaxM": 16.44,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079949",
+   "alongM": 0,
+   "widthM": 6.32,
+   "eavesM": 13.8,
+   "roofMaxM": 13.85,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

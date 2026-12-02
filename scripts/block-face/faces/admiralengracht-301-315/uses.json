@@ -1,0 +1,112 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012064693",
+   "addresses": [
+    "Admiralengracht 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 301",
+     "use": "onderwijsfunctie",
+     "areaM2": 1045,
+     "bagId": "0363010000561600"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6638541906,
+     "lngLat": [
+      4.855378,
+      52.3734273
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "bottle": "yes",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012064777",
+   "addresses": [
+    "Admiralengracht 303"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 303-H",
+     "use": "industriefunctie",
+     "areaM2": 146,
+     "bagId": "0363010000561601"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144487",
+   "addresses": [
+    "Admiralengracht 305",
+    "Admiralengracht 307"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 305",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000561605"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065215",
+   "addresses": [
+    "Admiralengracht 309",
+    "Admiralengracht 311"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 311",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000561612"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106545",
+   "addresses": [
+    "Admiralengracht 313",
+    "Admiralengracht 315"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 313",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000561613"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

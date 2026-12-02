@@ -1,0 +1,423 @@
+{
+ "street": "De Lairessestraat",
+ "seed": "0363100012108730",
+ "members": [
+  "0363100012108730",
+  "0363100012096120",
+  "0363100012125862",
+  "0363100012104246",
+  "0363100012073056",
+  "0363100012117646",
+  "0363100012131291",
+  "0363100012134429",
+  "0363100012137958",
+  "0363100012128897"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012108730 (face continues: 087604)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012128237 9.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064873",
+   "reason": "sightline to De Lairessestraat crosses 0363100012062487"
+  },
+  {
+   "pandId": "0363100012065307",
+   "reason": "frontage 40.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012068206",
+   "reason": "frontage 74.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012074448",
+   "reason": "no frontage on De Lairessestraat: No footprint edge faces De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012074786",
+   "reason": "frontage 41.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012075909",
+   "reason": "sightline to De Lairessestraat crosses 0363100012128237"
+  },
+  {
+   "pandId": "0363100012076859",
+   "reason": "frontage 42.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012083442",
+   "reason": "frontage 74.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012089981",
+   "reason": "frontage 40.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012090624",
+   "reason": "frontage 41.3 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012091070",
+   "reason": "frontage 109.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012092996",
+   "reason": "frontage 76.0 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012093428",
+   "reason": "frontage 76.3 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012094660",
+   "reason": "frontage 76.0 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012100144",
+   "reason": "frontage 41.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012106372",
+   "reason": "frontage 40.7 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012117061",
+   "reason": "frontage 47.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012117212",
+   "reason": "sightline to De Lairessestraat crosses 0363100012087604"
+  },
+  {
+   "pandId": "0363100012117294",
+   "reason": "frontage 87.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012117848",
+   "reason": "sightline to De Lairessestraat crosses 0363100012236783"
+  },
+  {
+   "pandId": "0363100012117921",
+   "reason": "frontage 76.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012121659",
+   "reason": "frontage 41.5 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012132563",
+   "reason": "frontage 40.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012135586",
+   "reason": "frontage 45.8 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012140339",
+   "reason": "frontage 30.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012145346",
+   "reason": "frontage 41.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012146306",
+   "reason": "frontage 76.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012150752",
+   "reason": "frontage 41.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012153094",
+   "reason": "frontage 35.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012154883",
+   "reason": "frontage 37.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012155586",
+   "reason": "frontage 81.3 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012155646",
+   "reason": "frontage 81.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012155815",
+   "reason": "frontage 41.7 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012155902",
+   "reason": "frontage 46.0 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012156232",
+   "reason": "frontage 47.6 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012156705",
+   "reason": "frontage 46.0 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012157198",
+   "reason": "frontage 41.4 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012157405",
+   "reason": "frontage 45.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012158110",
+   "reason": "frontage 45.8 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012158335",
+   "reason": "frontage 46.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012158539",
+   "reason": "frontage 47.6 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012159949",
+   "reason": "frontage 45.8 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012160560",
+   "reason": "frontage 46.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012160731",
+   "reason": "frontage 45.7 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012161771",
+   "reason": "frontage 42.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012161950",
+   "reason": "frontage 34.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012162304",
+   "reason": "frontage 47.5 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012163945",
+   "reason": "frontage 44.9 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012164439",
+   "reason": "frontage 80.5 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012164696",
+   "reason": "frontage 81.5 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012165233",
+   "reason": "frontage 44.1 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012166039",
+   "reason": "frontage 48.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012167003",
+   "reason": "frontage 81.6 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012186217",
+   "reason": "frontage 87.2 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012189744",
+   "reason": "sightline to De Lairessestraat crosses 0363100012075909"
+  },
+  {
+   "pandId": "0363100012210660",
+   "reason": "sightline to De Lairessestraat crosses 0363100012087604"
+  },
+  {
+   "pandId": "0363100012212817",
+   "reason": "frontage 30.8 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012234000",
+   "reason": "frontage 42.4 m from De Lairessestraat"
+  },
+  {
+   "pandId": "0363100012062487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012069081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012070647",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072277",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075246",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076329",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083412",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103357",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123944",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124728",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236783",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012108730",
+   "alongM": 0,
+   "widthM": 7.36,
+   "eavesM": 11.74,
+   "roofMaxM": 11.76,
+   "storeys3dbag": 3,
+   "builtYear": 1920,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096120",
+   "alongM": 7.36,
+   "widthM": 7.36,
+   "eavesM": 11.55,
+   "roofMaxM": 11.58,
+   "storeys3dbag": 3,
+   "builtYear": 1920,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012125862",
+   "alongM": 14.79,
+   "widthM": 7.5,
+   "eavesM": 11.57,
+   "roofMaxM": 11.58,
+   "storeys3dbag": 3,
+   "builtYear": 1920,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104246",
+   "alongM": 22.29,
+   "widthM": 7.5,
+   "eavesM": 11.77,
+   "roofMaxM": 14.4,
+   "storeys3dbag": 4,
+   "builtYear": 1920,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012073056",
+   "alongM": 30.63,
+   "widthM": 9.18,
+   "eavesM": 11.83,
+   "roofMaxM": 11.91,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117646",
+   "alongM": 39.66,
+   "widthM": 8.88,
+   "eavesM": 11.6,
+   "roofMaxM": 11.63,
+   "storeys3dbag": 3,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131291",
+   "alongM": 48.62,
+   "widthM": 9.04,
+   "eavesM": 11.78,
+   "roofMaxM": 11.82,
+   "storeys3dbag": 3,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012134429",
+   "alongM": 56.97,
+   "widthM": 7.66,
+   "eavesM": 11.87,
+   "roofMaxM": 11.88,
+   "storeys3dbag": 3,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012137958",
+   "alongM": 64.34,
+   "widthM": 7.07,
+   "eavesM": 11.88,
+   "roofMaxM": 14.11,
+   "storeys3dbag": 3,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128897",
+   "alongM": 72.73,
+   "widthM": 9.7,
+   "eavesM": 11.63,
+   "roofMaxM": 14.05,
+   "storeys3dbag": 0,
+   "builtYear": 1921,
+   "uncertainty": []
+  }
+ ]
+}

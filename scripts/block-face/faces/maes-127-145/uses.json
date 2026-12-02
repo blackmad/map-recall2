@@ -1,0 +1,106 @@
+{
+ "street": "Nicolaas Maesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082599",
+   "addresses": [
+    "Nicolaas Maesstraat 127",
+    "Nicolaas Maesstraat 129",
+    "Nicolaas Maesstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000750861"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074968",
+   "addresses": [
+    "Nicolaas Maesstraat 133",
+    "Nicolaas Maesstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 133-H",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000750866"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237375",
+   "addresses": [
+    "Nicolaas Maesstraat 137",
+    "Nicolaas Maesstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000750873"
+    },
+    {
+     "address": "Nicolaas Maesstraat 139-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000750878"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233625",
+   "addresses": [
+    "Nicolaas Maesstraat 141",
+    "Nicolaas Maesstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 141-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000750882"
+    },
+    {
+     "address": "Nicolaas Maesstraat 143-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000750886"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105656",
+   "addresses": [
+    "Nicolaas Maesstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nicolaas Maesstraat 145-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000750890"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

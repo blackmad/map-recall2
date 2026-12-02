@@ -1,0 +1,246 @@
+{
+ "street": "Beukenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161559",
+   "addresses": [
+    "Beukenweg 1"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124008",
+   "addresses": [
+    "Beukenweg 3A",
+    "Beukenweg 3B",
+    "Beukenweg 3C",
+    "Beukenweg 3D",
+    "Beukenweg 5B",
+    "Beukenweg 5C",
+    "Beukenweg 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 3A",
+     "use": "winkelfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000958210"
+    },
+    {
+     "address": "Beukenweg 3B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000958212"
+    },
+    {
+     "address": "Beukenweg 3C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000958213"
+    },
+    {
+     "address": "Beukenweg 5B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000958216"
+    },
+    {
+     "address": "Beukenweg 5C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000958220"
+    },
+    {
+     "address": "Beukenweg 3D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000958214"
+    },
+    {
+     "address": "Beukenweg 5A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000958215"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149284",
+   "addresses": [
+    "Beukenweg 7A",
+    "Beukenweg 7B",
+    "Beukenweg 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 7A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000958243"
+    },
+    {
+     "address": "Beukenweg 7B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000958248"
+    },
+    {
+     "address": "Beukenweg 7C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000958249"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061601",
+   "addresses": [
+    "Beukenweg 9A",
+    "Beukenweg 9B",
+    "Beukenweg 9C",
+    "Beukenweg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 9A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000958250"
+    },
+    {
+     "address": "Beukenweg 9B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000958251"
+    },
+    {
+     "address": "Beukenweg 9C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000958252"
+    },
+    {
+     "address": "Beukenweg 11",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000986146"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281646,
+     "lngLat": [
+      4.9178864,
+      52.3576892
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1092AX",
+      "addr:street": "Beukenweg",
+      "branch": "Amsterdam oost",
+      "brand": "Beter Horen",
+      "brand:website": "https://beterhoren.nl",
+      "brand:wikidata": "Q98282942",
+      "check_date:opening_hours": "2026-08-08",
+      "name": "Beter Horen",
+      "opening_hours": "Mo-Fr 09:00-17:30",
+      "opening_hours:url": "https://www.beterhoren.nl/audiciens/gehoorapparaten-noord-holland/beter-horen-amsterdam-oost-s128",
+      "phone": "+31 20 693 9135",
+      "shop": "hearing_aids",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:opening_hours": "website",
+      "website": "https://www.beterhoren.nl/audiciens/gehoorapparaten-noord-holland/beter-horen-amsterdam-oost-s128",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012117093",
+   "addresses": [
+    "Beukenweg 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenweg 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001009707"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281651,
+     "lngLat": [
+      4.9179211,
+      52.357638
+     ],
+     "tags": {
+      "name": "GSM & Tabaks Winkel Beukenplein",
+      "opening_hours": "Mo-Sa 10:00-10:00, Su 11:00-10:00",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012144008",
+   "addresses": [
+    "Beukenweg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000583352"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 393225833,
+     "lngLat": [
+      4.917979,
+      52.3576071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1092BA",
+      "addr:street": "Beukenplein",
+      "amenity": "cafe",
+      "name": "Nini's Coffeebar",
+      "opening_hours": "Mo-Su 07:30-18:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

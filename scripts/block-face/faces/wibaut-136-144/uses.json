@@ -1,0 +1,89 @@
+{
+ "street": "Wibautstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012083651",
+   "addresses": [
+    "Wibautstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 144-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000868132"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145392",
+   "addresses": [
+    "Wibautstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000868127"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118289",
+   "addresses": [
+    "Wibautstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 140-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000868122"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150987",
+   "addresses": [
+    "Wibautstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 138-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000868118"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095997",
+   "addresses": [
+    "Wibautstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wibautstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000868112"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

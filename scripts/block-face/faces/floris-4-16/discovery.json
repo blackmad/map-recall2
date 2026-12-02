@@ -1,0 +1,358 @@
+{
+ "street": "Graaf Florisstraat",
+ "seed": "0363100012141823",
+ "members": [
+  "0363100012100813",
+  "0363100012105341",
+  "0363100012066315",
+  "0363100012100595",
+  "0363100012068272",
+  "0363100012148405",
+  "0363100012141823"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012100813 (face continues: 241501)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012237344 36.8 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012105249",
+   "reason": "frontage 126.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012073336",
+   "reason": "frontage 66.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012074387",
+   "reason": "frontage 35.5 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012084240",
+   "reason": "frontage 39.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012096035",
+   "reason": "frontage 59.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012105572",
+   "reason": "frontage 54.0 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012110470",
+   "reason": "frontage 44.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012111896",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012113419",
+   "reason": "frontage 71.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012114346",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012163518"
+  },
+  {
+   "pandId": "0363100012120551",
+   "reason": "frontage 91.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012123499",
+   "reason": "frontage 64.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012123842",
+   "reason": "frontage 30.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153419",
+   "reason": "frontage 63.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155989",
+   "reason": "frontage 65.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012156293",
+   "reason": "frontage 63.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157477",
+   "reason": "frontage 32.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012157893",
+   "reason": "frontage 58.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158183",
+   "reason": "frontage 45.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158495",
+   "reason": "frontage 39.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158937",
+   "reason": "frontage 65.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012160131",
+   "reason": "frontage 65.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012161132",
+   "reason": "frontage 64.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012162134",
+   "reason": "frontage 64.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012105882",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012152527",
+   "reason": "frontage 90.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153378",
+   "reason": "frontage 89.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012153545",
+   "reason": "frontage 90.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155883",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012157833",
+   "reason": "frontage 97.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012158472",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012159126",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012161524",
+   "reason": "frontage 61.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012162855",
+   "reason": "frontage 87.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164126",
+   "reason": "frontage 65.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012165140",
+   "reason": "frontage 64.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012166250",
+   "reason": "frontage 52.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012188453",
+   "reason": "frontage 65.3 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012236275",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012237344"
+  },
+  {
+   "pandId": "0363100012236544",
+   "reason": "frontage 91.2 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163023",
+   "reason": "frontage 67.7 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012163431",
+   "reason": "frontage 90.9 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012164471",
+   "reason": "frontage 92.1 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012165979",
+   "reason": "frontage 80.8 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012166681",
+   "reason": "frontage 31.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012167351",
+   "reason": "frontage 50.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012207315",
+   "reason": "sightline to Graaf Florisstraat crosses 0363100012098693"
+  },
+  {
+   "pandId": "0363100012236364",
+   "reason": "frontage 43.6 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012254531",
+   "reason": "frontage 89.4 m from Graaf Florisstraat"
+  },
+  {
+   "pandId": "0363100012155997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156138",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156782",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159555",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160550",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163323",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165456",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012100813",
+   "alongM": -32.8,
+   "widthM": 5.45,
+   "eavesM": 15.04,
+   "roofMaxM": 30.44,
+   "storeys3dbag": 5,
+   "builtYear": 1908,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105341",
+   "alongM": -27.35,
+   "widthM": 5.45,
+   "eavesM": 15.4,
+   "roofMaxM": 15.61,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012066315",
+   "alongM": -21.9,
+   "widthM": 5.45,
+   "eavesM": 13.16,
+   "roofMaxM": 16.07,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100595",
+   "alongM": -16.45,
+   "widthM": 5.45,
+   "eavesM": 13.12,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068272",
+   "alongM": -11,
+   "widthM": 5.45,
+   "eavesM": 13.11,
+   "roofMaxM": 15.84,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012148405",
+   "alongM": -5.55,
+   "widthM": 5.45,
+   "eavesM": 13.19,
+   "roofMaxM": 15.98,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012141823",
+   "alongM": 0,
+   "widthM": 5.65,
+   "eavesM": 12.99,
+   "roofMaxM": 15.93,
+   "storeys3dbag": 5,
+   "builtYear": 1909,
+   "uncertainty": []
+  }
+ ]
+}

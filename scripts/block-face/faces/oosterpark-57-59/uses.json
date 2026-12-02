@@ -1,0 +1,75 @@
+{
+ "street": "Oosterpark",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164763",
+   "addresses": [
+    "Oosterpark 59",
+    "Oosterpark 59A",
+    "Oosterpark 59B",
+    "Oosterpark 59C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oosterpark 59",
+     "use": "kantoorfunctie",
+     "areaM2": 356,
+     "bagId": "0363010001017184"
+    },
+    {
+     "address": "Oosterpark 59A",
+     "use": "kantoorfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012149269"
+    },
+    {
+     "address": "Oosterpark 59B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012149270"
+    },
+    {
+     "address": "Oosterpark 59C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012149271"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236666",
+   "addresses": [
+    "Oosterpark 57",
+    "Oosterpark 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oosterpark 58-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010012076152"
+    },
+    {
+     "address": "Oosterpark 57-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000762984"
+    },
+    {
+     "address": "Oosterpark 58-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000762988"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

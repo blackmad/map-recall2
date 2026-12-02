@@ -1,0 +1,165 @@
+{
+ "street": "Oosterpark",
+ "seed": "0363100012236666",
+ "members": [
+  "0363100012164763",
+  "0363100012236666"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012164763 (face continues: 153504 159104 152601 161294 156360 159563 160125 166126 163411 163980 167110 167278 160123)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012236666 (face continues: 158392 152582 163063 162306 164702 121022 163513)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012087784",
+   "reason": "frontage 46.1 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012106168",
+   "reason": "frontage 33.9 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012120005",
+   "reason": "frontage 46.6 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012132048",
+   "reason": "frontage 72.1 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012149580",
+   "reason": "frontage 31.0 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012152923",
+   "reason": "frontage 35.7 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012155598",
+   "reason": "frontage 30.6 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012155970",
+   "reason": "frontage 56.7 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012158757",
+   "reason": "sightline to Oosterpark crosses 0363100012121022"
+  },
+  {
+   "pandId": "0363100012158836",
+   "reason": "frontage 47.2 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012159238",
+   "reason": "frontage 44.0 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012159943",
+   "reason": "sightline to Oosterpark crosses 0363100012105654"
+  },
+  {
+   "pandId": "0363100012160259",
+   "reason": "sightline to Oosterpark crosses 0363100012105654"
+  },
+  {
+   "pandId": "0363100012160653",
+   "reason": "frontage 43.9 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012160672",
+   "reason": "frontage 36.3 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012162382",
+   "reason": "frontage 42.6 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012162966",
+   "reason": "frontage 51.4 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012163024",
+   "reason": "frontage 30.9 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012163391",
+   "reason": "frontage 42.7 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012163895",
+   "reason": "frontage 41.9 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012164053",
+   "reason": "frontage 43.8 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012209704",
+   "reason": "sightline to Oosterpark crosses 0363100012167278"
+  },
+  {
+   "pandId": "0363100012215847",
+   "reason": "sightline to Oosterpark crosses 0363100012162258"
+  },
+  {
+   "pandId": "0363100012233445",
+   "reason": "frontage 71.5 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012233652",
+   "reason": "frontage 34.6 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012236215",
+   "reason": "frontage 71.8 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012236477",
+   "reason": "frontage 47.1 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012236542",
+   "reason": "frontage 30.8 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012236913",
+   "reason": "frontage 75.0 m from Oosterpark"
+  },
+  {
+   "pandId": "0363100012237323",
+   "reason": "frontage 107.5 m from Oosterpark"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012164763",
+   "alongM": -8.49,
+   "widthM": 6.55,
+   "eavesM": 9.53,
+   "roofMaxM": 13.24,
+   "storeys3dbag": 0,
+   "builtYear": 1894,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012236666",
+   "alongM": 0,
+   "widthM": 10.42,
+   "eavesM": 15.12,
+   "roofMaxM": 18.32,
+   "storeys3dbag": 5,
+   "builtYear": 1894,
+   "uncertainty": []
+  }
+ ]
+}

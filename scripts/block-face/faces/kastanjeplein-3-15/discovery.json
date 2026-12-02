@@ -1,0 +1,515 @@
+{
+ "street": "Kastanjeplein",
+ "seed": "0363100012237283",
+ "members": [
+  "0363100012237283",
+  "0363100012155717",
+  "0363100012160452",
+  "0363100012156797",
+  "0363100012163661",
+  "0363100012162532",
+  "0363100012155956"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012065987",
+   "reason": "frontage 31.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012066558",
+   "reason": "frontage 92.9 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012068568",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012069875",
+   "reason": "frontage 74.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012080098",
+   "reason": "frontage 69.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012083726",
+   "reason": "frontage 83.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012085630",
+   "reason": "frontage 65.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012104173",
+   "reason": "frontage 73.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012107257",
+   "reason": "frontage 55.0 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012109593",
+   "reason": "frontage 104.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012113158",
+   "reason": "frontage 33.0 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012113841",
+   "reason": "frontage 110.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012117351",
+   "reason": "frontage 38.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012133213",
+   "reason": "frontage 43.9 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012137054",
+   "reason": "frontage 46.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012150739",
+   "reason": "frontage 43.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012152425",
+   "reason": "frontage 81.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012152601",
+   "reason": "frontage 47.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012152923",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012152955",
+   "reason": "frontage 58.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153142",
+   "reason": "frontage 107.4 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153504",
+   "reason": "frontage 34.4 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153516",
+   "reason": "frontage 31.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153596",
+   "reason": "frontage 45.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153645",
+   "reason": "frontage 86.2 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153720",
+   "reason": "frontage 51.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153768",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012153777",
+   "reason": "frontage 42.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012154253",
+   "reason": "frontage 95.2 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012155601",
+   "reason": "frontage 71.4 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012155680",
+   "reason": "sightline to Kastanjeplein crosses 0363100012155717"
+  },
+  {
+   "pandId": "0363100012155689",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012155906",
+   "reason": "frontage 45.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012156360",
+   "reason": "frontage 52.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012156405",
+   "reason": "frontage 46.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012156583",
+   "reason": "sightline to Kastanjeplein crosses 0363100012164551"
+  },
+  {
+   "pandId": "0363100012157172",
+   "reason": "sightline to Kastanjeplein crosses 0363100012155956"
+  },
+  {
+   "pandId": "0363100012157355",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012157428",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012157603",
+   "reason": "frontage 40.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012157741",
+   "reason": "frontage 58.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012158152",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012159104",
+   "reason": "frontage 46.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012159431",
+   "reason": "frontage 53.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160122",
+   "reason": "frontage 112.0 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160490",
+   "reason": "frontage 107.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160637",
+   "reason": "frontage 50.2 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160672",
+   "reason": "sightline to Kastanjeplein crosses 0363100012158836"
+  },
+  {
+   "pandId": "0363100012160682",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160771",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160957",
+   "reason": "frontage 100.9 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012160963",
+   "reason": "frontage 109.9 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012161052",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012161294",
+   "reason": "frontage 51.4 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012161320",
+   "reason": "frontage 70.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012161616",
+   "reason": "frontage 93.2 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012161638",
+   "reason": "frontage 53.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012162253",
+   "reason": "frontage 78.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012162586",
+   "reason": "frontage 64.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012162621",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012162966",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163024",
+   "reason": "frontage 30.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163121",
+   "reason": "frontage 84.1 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163223",
+   "reason": "frontage 88.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163418",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163481",
+   "reason": "sightline to Kastanjeplein crosses 0363100012155956"
+  },
+  {
+   "pandId": "0363100012163777",
+   "reason": "frontage 89.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163849",
+   "reason": "frontage 75.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012163895",
+   "reason": "sightline to Kastanjeplein crosses 0363100012158836"
+  },
+  {
+   "pandId": "0363100012164551",
+   "reason": "sightline to Kastanjeplein crosses 0363100012167078"
+  },
+  {
+   "pandId": "0363100012164552",
+   "reason": "sightline to Kastanjeplein crosses 0363100012164551"
+  },
+  {
+   "pandId": "0363100012164685",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012165367",
+   "reason": "frontage 68.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012165481",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012165839",
+   "reason": "frontage 99.6 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012165840",
+   "reason": "frontage 99.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012165907",
+   "reason": "sightline to Kastanjeplein crosses 0363100012157172"
+  },
+  {
+   "pandId": "0363100012166691",
+   "reason": "frontage 112.7 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012166790",
+   "reason": "frontage 35.5 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012167038",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012184378",
+   "reason": "frontage 105.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012190340",
+   "reason": "frontage 54.2 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012213757",
+   "reason": "frontage 34.3 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012237271",
+   "reason": "frontage 94.8 m from Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012572085",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012572086",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012572087",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012572088",
+   "reason": "no frontage on Kastanjeplein: No footprint edge faces Kastanjeplein"
+  },
+  {
+   "pandId": "0363100012132048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153429",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155565",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156445",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156468",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158836",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160081",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160928",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161672",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167078",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236477",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012237283",
+   "alongM": 0,
+   "widthM": 2.91,
+   "eavesM": 11.38,
+   "roofMaxM": 13.76,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155717",
+   "alongM": 7.8,
+   "widthM": 6.19,
+   "eavesM": 13.58,
+   "roofMaxM": 13.61,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160452",
+   "alongM": 13.95,
+   "widthM": 6.34,
+   "eavesM": 13.69,
+   "roofMaxM": 13.69,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156797",
+   "alongM": 20.04,
+   "widthM": 5.87,
+   "eavesM": 14.56,
+   "roofMaxM": 17.98,
+   "storeys3dbag": 5,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012163661",
+   "alongM": 26.12,
+   "widthM": 6.34,
+   "eavesM": 13.76,
+   "roofMaxM": 13.77,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162532",
+   "alongM": 32.22,
+   "widthM": 6.16,
+   "eavesM": 13.6,
+   "roofMaxM": 13.61,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155956",
+   "alongM": 40.02,
+   "widthM": 3.01,
+   "eavesM": 11.36,
+   "roofMaxM": 13.77,
+   "storeys3dbag": 4,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

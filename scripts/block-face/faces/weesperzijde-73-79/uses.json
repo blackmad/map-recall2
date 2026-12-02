@@ -1,0 +1,104 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152975",
+   "addresses": [
+    "Weesperzijde 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 73-H",
+     "use": "woonfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000864483"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102807",
+   "addresses": [
+    "Weesperzijde 74C",
+    "Weesperzijde 74A",
+    "Weesperzijde 74",
+    "Weesperzijde 74B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 74C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012574171"
+    },
+    {
+     "address": "Weesperzijde 74A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012574169"
+    },
+    {
+     "address": "Weesperzijde 74",
+     "use": "kantoorfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001001453"
+    },
+    {
+     "address": "Weesperzijde 74B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012574170"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078805",
+   "addresses": [
+    "Weesperzijde 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1675,
+     "bagId": "0363010012079752"
+    },
+    {
+     "address": "Weesperzijde 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 993,
+     "bagId": "0363010000980328"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8986645361,
+     "lngLat": [
+      4.9103047,
+      52.3534873
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "check_date": "2025-07-15",
+      "name": "Moskee Al Kabir",
+      "name:ar": "المسجد الكبير",
+      "name:nl": "Moskee Al Kabir",
+      "religion": "muslim"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

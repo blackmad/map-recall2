@@ -1,0 +1,71 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012125926",
+   "addresses": [
+    "Jan van Galenstraat 221",
+    "Jan van Galenstraat 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "John Franklinstraat 89",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000694884"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4277804555,
+     "lngLat": [
+      4.85314,
+      52.3733375
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105",
+      "addr:postcode": "1056BK",
+      "addr:street": "Jan van Galenstraat",
+      "alt_name": "BSO John Franklin",
+      "amenity": "kindergarten",
+      "name": "BSO De Roos",
+      "website": "https://www.akros-amsterdam.nl/kinderen/buitenschoolse-opvang"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012073879",
+   "addresses": [
+    "Jan van Galenstraat 225",
+    "Jan van Galenstraat 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 225-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000687593"
+    },
+    {
+     "address": "Jan van Galenstraat 227-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001022762"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

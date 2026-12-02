@@ -1,0 +1,1370 @@
+{
+ "street": "Vrolikstraat",
+ "seed": "0363100012147212",
+ "members": [
+  "0363100012162173",
+  "0363100012158383",
+  "0363100012163610",
+  "0363100012166951",
+  "0363100012153699",
+  "0363100012155703",
+  "0363100012161953",
+  "0363100012157784",
+  "0363100012163966",
+  "0363100012155578",
+  "0363100012164635",
+  "0363100012155904",
+  "0363100012088481",
+  "0363100012104357",
+  "0363100012147212"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012162173 (face continues: 158374 161091 161365 159605 160459 164767 152832 162269 152685 159314 156411 163339 158527 153535 158995 158393 166755 166076)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012113535 37.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061601",
+   "reason": "frontage 153.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012061690",
+   "reason": "frontage 172.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012061780",
+   "reason": "frontage 171.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012062960",
+   "reason": "frontage 222.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012063386",
+   "reason": "frontage 131.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012064816",
+   "reason": "frontage 231.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012066132",
+   "reason": "frontage 105.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012066147",
+   "reason": "frontage 126.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012066192",
+   "reason": "frontage 40.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012066390",
+   "reason": "frontage 168.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012068543",
+   "reason": "frontage 195.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012068776",
+   "reason": "frontage 69.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012068800",
+   "reason": "frontage 69.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012068855",
+   "reason": "sightline to Vrolikstraat crosses 0363100012113535"
+  },
+  {
+   "pandId": "0363100012069027",
+   "reason": "frontage 105.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012069871",
+   "reason": "frontage 34.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012070004",
+   "reason": "frontage 168.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012070140",
+   "reason": "frontage 69.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012070785",
+   "reason": "frontage 97.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012070879",
+   "reason": "frontage 194.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012070912",
+   "reason": "frontage 69.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012072037",
+   "reason": "frontage 70.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012072109",
+   "reason": "frontage 195.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012072390",
+   "reason": "frontage 222.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012072572",
+   "reason": "frontage 222.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012072967",
+   "reason": "frontage 171.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012075206",
+   "reason": "frontage 111.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012075638",
+   "reason": "frontage 40.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012076019",
+   "reason": "sightline to Vrolikstraat crosses 0363100012147212"
+  },
+  {
+   "pandId": "0363100012076042",
+   "reason": "frontage 162.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012076067",
+   "reason": "frontage 69.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012076117",
+   "reason": "frontage 154.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012076819",
+   "reason": "frontage 223.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012076911",
+   "reason": "frontage 195.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012077380",
+   "reason": "frontage 41.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012077740",
+   "reason": "frontage 135.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012077797",
+   "reason": "frontage 41.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012077864",
+   "reason": "frontage 40.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012078013",
+   "reason": "frontage 69.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012079185",
+   "reason": "frontage 145.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012081213",
+   "reason": "frontage 148.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012081370",
+   "reason": "frontage 202.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012081491",
+   "reason": "frontage 135.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012082556",
+   "reason": "frontage 222.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012082879",
+   "reason": "frontage 170.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012083214",
+   "reason": "frontage 103.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012083537",
+   "reason": "frontage 69.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012083980",
+   "reason": "frontage 163.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012083997",
+   "reason": "frontage 195.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012084231",
+   "reason": "frontage 69.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012084237",
+   "reason": "frontage 42.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012084305",
+   "reason": "frontage 104.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012084849",
+   "reason": "frontage 48.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012085154",
+   "reason": "frontage 42.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012085212",
+   "reason": "frontage 170.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012085895",
+   "reason": "frontage 131.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012088349",
+   "reason": "frontage 40.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012088651",
+   "reason": "frontage 174.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012089241",
+   "reason": "frontage 117.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012089270",
+   "reason": "frontage 202.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012089594",
+   "reason": "frontage 42.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012090074",
+   "reason": "frontage 69.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012090239",
+   "reason": "frontage 40.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012091160",
+   "reason": "frontage 108.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012091343",
+   "reason": "frontage 176.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012091725",
+   "reason": "frontage 69.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012092303",
+   "reason": "frontage 101.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012092373",
+   "reason": "frontage 78.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012093743",
+   "reason": "frontage 126.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012093797",
+   "reason": "frontage 40.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012094544",
+   "reason": "frontage 180.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012094741",
+   "reason": "frontage 132.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012095054",
+   "reason": "frontage 193.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012096194",
+   "reason": "frontage 158.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012096769",
+   "reason": "frontage 170.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012098414",
+   "reason": "frontage 123.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012098791",
+   "reason": "frontage 40.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012099781",
+   "reason": "frontage 69.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012101116",
+   "reason": "frontage 132.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012102414",
+   "reason": "frontage 222.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012103605",
+   "reason": "frontage 130.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012103856",
+   "reason": "frontage 194.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012104385",
+   "reason": "frontage 41.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012105196",
+   "reason": "frontage 170.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012105624",
+   "reason": "frontage 41.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012106082",
+   "reason": "frontage 32.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012107128",
+   "reason": "frontage 41.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012107351",
+   "reason": "frontage 130.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012107362",
+   "reason": "frontage 104.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012107568",
+   "reason": "frontage 140.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012108401",
+   "reason": "frontage 119.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012109786",
+   "reason": "frontage 194.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012109982",
+   "reason": "frontage 194.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012110312",
+   "reason": "frontage 40.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012112474",
+   "reason": "frontage 131.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012112873",
+   "reason": "frontage 210.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012113269",
+   "reason": "frontage 193.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012113547",
+   "reason": "frontage 69.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012114764",
+   "reason": "frontage 41.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012114939",
+   "reason": "frontage 70.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012115036",
+   "reason": "frontage 35.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012115114",
+   "reason": "frontage 170.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012115710",
+   "reason": "frontage 222.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012116585",
+   "reason": "frontage 129.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012116947",
+   "reason": "frontage 41.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012117093",
+   "reason": "frontage 148.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012117371",
+   "reason": "frontage 40.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012117552",
+   "reason": "frontage 40.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012118192",
+   "reason": "frontage 130.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012118282",
+   "reason": "frontage 194.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012118753",
+   "reason": "frontage 40.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012119271",
+   "reason": "frontage 131.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012119722",
+   "reason": "frontage 40.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012119823",
+   "reason": "frontage 41.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012120088",
+   "reason": "frontage 132.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012120559",
+   "reason": "frontage 41.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012120932",
+   "reason": "frontage 71.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012122164",
+   "reason": "frontage 190.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012122165",
+   "reason": "frontage 196.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012123028",
+   "reason": "frontage 159.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012123127",
+   "reason": "frontage 40.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012123212",
+   "reason": "frontage 70.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012124008",
+   "reason": "frontage 165.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012124305",
+   "reason": "frontage 135.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012124452",
+   "reason": "frontage 83.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012125167",
+   "reason": "frontage 40.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012126391",
+   "reason": "frontage 202.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012126785",
+   "reason": "frontage 129.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012127468",
+   "reason": "frontage 181.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012127927",
+   "reason": "frontage 39.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012129083",
+   "reason": "frontage 146.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012129113",
+   "reason": "frontage 42.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012130490",
+   "reason": "frontage 69.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012131211",
+   "reason": "frontage 133.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012133240",
+   "reason": "frontage 155.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012134096",
+   "reason": "frontage 216.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012135650",
+   "reason": "frontage 70.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012136133",
+   "reason": "frontage 136.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012136633",
+   "reason": "frontage 41.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012137027",
+   "reason": "frontage 170.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012137237",
+   "reason": "frontage 40.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012137732",
+   "reason": "frontage 222.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012138352",
+   "reason": "frontage 32.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012138910",
+   "reason": "frontage 192.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012140469",
+   "reason": "frontage 194.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012140570",
+   "reason": "frontage 139.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012140943",
+   "reason": "frontage 169.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012141204",
+   "reason": "frontage 195.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012141878",
+   "reason": "frontage 42.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012141884",
+   "reason": "frontage 164.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012142103",
+   "reason": "frontage 168.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012142255",
+   "reason": "frontage 194.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012142310",
+   "reason": "frontage 222.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012142606",
+   "reason": "frontage 69.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012142961",
+   "reason": "frontage 129.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012143825",
+   "reason": "frontage 157.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012144008",
+   "reason": "frontage 143.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012146431",
+   "reason": "frontage 132.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012146881",
+   "reason": "frontage 134.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012148402",
+   "reason": "frontage 41.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012149072",
+   "reason": "frontage 40.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012149284",
+   "reason": "frontage 161.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012149589",
+   "reason": "frontage 133.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012149642",
+   "reason": "frontage 222.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012151291",
+   "reason": "frontage 146.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012152617",
+   "reason": "frontage 44.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012152645",
+   "reason": "frontage 42.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012152811",
+   "reason": "frontage 98.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012152840",
+   "reason": "frontage 42.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012153304",
+   "reason": "frontage 93.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012153601",
+   "reason": "frontage 40.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012153635",
+   "reason": "sightline to Vrolikstraat crosses 0363100012153634"
+  },
+  {
+   "pandId": "0363100012153828",
+   "reason": "frontage 160.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012153910",
+   "reason": "frontage 41.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012153943",
+   "reason": "frontage 40.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012154226",
+   "reason": "frontage 182.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012154820",
+   "reason": "frontage 223.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012155615",
+   "reason": "frontage 88.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012155694",
+   "reason": "frontage 43.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012155838",
+   "reason": "frontage 40.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012155897",
+   "reason": "frontage 97.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012156962",
+   "reason": "frontage 42.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157178",
+   "reason": "frontage 42.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157184",
+   "reason": "frontage 41.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157334",
+   "reason": "frontage 101.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157706",
+   "reason": "frontage 42.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157719",
+   "reason": "frontage 102.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012157793",
+   "reason": "frontage 43.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158112",
+   "reason": "frontage 91.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158113",
+   "reason": "frontage 86.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158211",
+   "reason": "frontage 41.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158315",
+   "reason": "frontage 40.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158627",
+   "reason": "frontage 42.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158810",
+   "reason": "frontage 43.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012158994",
+   "reason": "frontage 97.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012159495",
+   "reason": "frontage 103.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012159504",
+   "reason": "frontage 42.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012160095",
+   "reason": "frontage 44.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012161559",
+   "reason": "frontage 177.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012161637",
+   "reason": "frontage 96.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162003",
+   "reason": "frontage 42.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162011",
+   "reason": "frontage 42.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162018",
+   "reason": "frontage 106.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162160",
+   "reason": "frontage 81.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162844",
+   "reason": "frontage 41.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012162879",
+   "reason": "frontage 98.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012163251",
+   "reason": "frontage 155.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012163292",
+   "reason": "frontage 42.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012163563",
+   "reason": "frontage 40.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012163976",
+   "reason": "frontage 40.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012164138",
+   "reason": "frontage 40.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012164609",
+   "reason": "frontage 98.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012164757",
+   "reason": "frontage 43.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012165312",
+   "reason": "frontage 43.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012165743",
+   "reason": "frontage 43.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012165908",
+   "reason": "frontage 133.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012166094",
+   "reason": "frontage 42.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012166113",
+   "reason": "frontage 165.4 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012166300",
+   "reason": "frontage 40.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012166482",
+   "reason": "frontage 170.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012166606",
+   "reason": "frontage 43.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012167072",
+   "reason": "frontage 42.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012186757",
+   "reason": "frontage 87.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012190934",
+   "reason": "frontage 88.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012193930",
+   "reason": "sightline to Vrolikstraat crosses 0363100012061582"
+  },
+  {
+   "pandId": "0363100012198507",
+   "reason": "frontage 216.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012201655",
+   "reason": "frontage 164.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012202685",
+   "reason": "frontage 164.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012202686",
+   "reason": "frontage 163.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012202687",
+   "reason": "frontage 163.0 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012202688",
+   "reason": "frontage 162.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012213083",
+   "reason": "frontage 214.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012219523",
+   "reason": "frontage 30.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012233503",
+   "reason": "frontage 69.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012233506",
+   "reason": "frontage 69.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012233564",
+   "reason": "frontage 129.8 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012233606",
+   "reason": "frontage 127.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012234548",
+   "reason": "frontage 217.9 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012235997",
+   "reason": "frontage 43.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012236173",
+   "reason": "frontage 44.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012236516",
+   "reason": "frontage 43.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012236737",
+   "reason": "frontage 71.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012236876",
+   "reason": "frontage 158.5 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012236913",
+   "reason": "frontage 69.1 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012237317",
+   "reason": "sightline to Vrolikstraat crosses 0363100012153634"
+  },
+  {
+   "pandId": "0363100012237526",
+   "reason": "frontage 69.6 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012240693",
+   "reason": "frontage 104.7 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012251277",
+   "reason": "frontage 185.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012252891",
+   "reason": "sightline to Vrolikstraat crosses 0363100012163448"
+  },
+  {
+   "pandId": "0363100012252892",
+   "reason": "sightline to Vrolikstraat crosses 0363100012163747"
+  },
+  {
+   "pandId": "0363100012252893",
+   "reason": "sightline to Vrolikstraat crosses 0363100012165725"
+  },
+  {
+   "pandId": "0363100012252903",
+   "reason": "sightline to Vrolikstraat crosses 0363100012163281"
+  },
+  {
+   "pandId": "0363100012252904",
+   "reason": "sightline to Vrolikstraat crosses 0363100012159454"
+  },
+  {
+   "pandId": "0363100012252905",
+   "reason": "sightline to Vrolikstraat crosses 0363100012157812"
+  },
+  {
+   "pandId": "0363100012252906",
+   "reason": "sightline to Vrolikstraat crosses 0363100012156881"
+  },
+  {
+   "pandId": "0363100012252907",
+   "reason": "frontage 30.3 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012252908",
+   "reason": "frontage 30.2 m from Vrolikstraat"
+  },
+  {
+   "pandId": "0363100012252909",
+   "reason": "sightline to Vrolikstraat crosses 0363100012160047"
+  },
+  {
+   "pandId": "0363100012252910",
+   "reason": "sightline to Vrolikstraat crosses 0363100012164181"
+  },
+  {
+   "pandId": "0363100012063291",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074604",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012079508",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012119938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121409",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143322",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012145384",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150582",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156348",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158085",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158352",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159454",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163448",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163638",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164897",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165725",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012162173",
+   "alongM": -102.52,
+   "widthM": 5.75,
+   "eavesM": 16.61,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158383",
+   "alongM": -96.77,
+   "widthM": 5.75,
+   "eavesM": 16.74,
+   "roofMaxM": 19.44,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163610",
+   "alongM": -91.02,
+   "widthM": 5.75,
+   "eavesM": 14.24,
+   "roofMaxM": 19.55,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166951",
+   "alongM": -85.4,
+   "widthM": 5.5,
+   "eavesM": 13.94,
+   "roofMaxM": 17,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153699",
+   "alongM": -79.9,
+   "widthM": 5.5,
+   "eavesM": 13.96,
+   "roofMaxM": 17.05,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155703",
+   "alongM": -74.4,
+   "widthM": 5.5,
+   "eavesM": 14.04,
+   "roofMaxM": 17.15,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161953",
+   "alongM": -68.89,
+   "widthM": 5.52,
+   "eavesM": 14.01,
+   "roofMaxM": 17.13,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012157784",
+   "alongM": -63.37,
+   "widthM": 5.51,
+   "eavesM": 13.66,
+   "roofMaxM": 19.39,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012163966",
+   "alongM": -57.87,
+   "widthM": 5.51,
+   "eavesM": 16.54,
+   "roofMaxM": 16.89,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155578",
+   "alongM": -52.35,
+   "widthM": 5.52,
+   "eavesM": 13.75,
+   "roofMaxM": 16.9,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164635",
+   "alongM": -46.89,
+   "widthM": 5.4,
+   "eavesM": 14.33,
+   "roofMaxM": 16.98,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155904",
+   "alongM": -41.5,
+   "widthM": 5.39,
+   "eavesM": 14.35,
+   "roofMaxM": 17.03,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012088481",
+   "alongM": -31.18,
+   "widthM": 15.24,
+   "eavesM": 13.95,
+   "roofMaxM": 13.99,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104357",
+   "alongM": -14.85,
+   "widthM": 17.41,
+   "eavesM": 13.97,
+   "roofMaxM": 14.04,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012147212",
+   "alongM": 0,
+   "widthM": 11.73,
+   "eavesM": 16.03,
+   "roofMaxM": 16.17,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

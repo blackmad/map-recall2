@@ -1,0 +1,131 @@
+{
+ "street": "Grensstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166903",
+   "addresses": [
+    "Grensstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000650440"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164051",
+   "addresses": [
+    "Grensstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000650441"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155988",
+   "addresses": [
+    "Grensstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000650442"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161552",
+   "addresses": [
+    "Grensstraat 39"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164669",
+   "addresses": [
+    "Grensstraat 41"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164785",
+   "addresses": [
+    "Grensstraat 43"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162386",
+   "addresses": [
+    "Grensstraat 45"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012251309",
+   "addresses": [
+    "Grensstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Grensstraat 47",
+     "use": "kantoorfunctie",
+     "areaM2": 537,
+     "bagId": "0363010012131672"
+    },
+    {
+     "address": "Wibautstraat 130",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012131673"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12909578451,
+     "lngLat": [
+      4.9115395,
+      52.3546236
+     ],
+     "tags": {
+      "craft": "winery",
+      "name": "Bottleshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

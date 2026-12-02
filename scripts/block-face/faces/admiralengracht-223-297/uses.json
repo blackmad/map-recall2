@@ -1,0 +1,222 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117400",
+   "addresses": [
+    "Admiralengracht 223"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 223-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000561435"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114373",
+   "addresses": [
+    "Admiralengracht 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 225-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000561443"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122230",
+   "addresses": [
+    "Admiralengracht 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 227-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000561451"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144187",
+   "addresses": [
+    "Admiralengracht 229",
+    "Admiralengracht 229A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 229A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000561462"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012125198",
+   "addresses": [
+    "Admiralengracht 231",
+    "Admiralengracht 233",
+    "Admiralengracht 235",
+    "Admiralengracht 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 231",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561467"
+    },
+    {
+     "address": "Admiralengracht 237",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561486"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099808",
+   "addresses": [
+    "Admiralengracht 239",
+    "Admiralengracht 241",
+    "Admiralengracht 243",
+    "Admiralengracht 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 239",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561491"
+    },
+    {
+     "address": "Admiralengracht 245",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561503"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067636",
+   "addresses": [
+    "Admiralengracht 247",
+    "Admiralengracht 249",
+    "Admiralengracht 251",
+    "Admiralengracht 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 247",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000561508"
+    },
+    {
+     "address": "Admiralengracht 253",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561527"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083874",
+   "addresses": [
+    "Admiralengracht 255",
+    "Admiralengracht 257",
+    "Admiralengracht 259",
+    "Admiralengracht 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 255",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000561528"
+    },
+    {
+     "address": "Admiralengracht 261",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000561535"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146411",
+   "addresses": [
+    "Admiralengracht 263",
+    "Admiralengracht 265",
+    "Admiralengracht 267",
+    "Admiralengracht 269"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 263",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561536"
+    },
+    {
+     "address": "Admiralengracht 269",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000561543"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084800",
+   "addresses": [
+    "Admiralengracht 271",
+    "Admiralengracht 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 271-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000561544"
+    },
+    {
+     "address": "Admiralengracht 273-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000561548"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

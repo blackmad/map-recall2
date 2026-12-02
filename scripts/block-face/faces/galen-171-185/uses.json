@@ -1,0 +1,124 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112779",
+   "addresses": [
+    "Jan van Galenstraat 171",
+    "Jan van Galenstraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 319",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000561620"
+    },
+    {
+     "address": "Jan van Galenstraat 171",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011122759"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2811986516,
+     "lngLat": [
+      4.8551465,
+      52.3740513
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "171",
+      "addr:postcode": "1056BS",
+      "addr:street": "Jan van Galenstraat",
+      "amenity": "dentist",
+      "email": "info@tandartspraktijkjanvangalen.nl",
+      "name": "Tandartspraktijk Jan van Galen",
+      "opening_hours": "Mo-Th 08:00-21:30; Fr 08:00-17:30; Sa-Su 09:00-16:00",
+      "phone": "+31 20 6180074",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://tandartsjanvangalen.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068931",
+   "addresses": [
+    "Jan van Galenstraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 175-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000687468"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101940",
+   "addresses": [
+    "Jan van Galenstraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 177-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000687475"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110308",
+   "addresses": [
+    "Jan van Galenstraat 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 179-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000687481"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102352",
+   "addresses": [
+    "Jan van Galenstraat 181",
+    "Jan van Galenstraat 183",
+    "Jan van Galenstraat 185"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 181",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000687485"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

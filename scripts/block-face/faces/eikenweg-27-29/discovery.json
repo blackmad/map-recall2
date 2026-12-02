@@ -1,0 +1,399 @@
+{
+ "street": "Eikenweg",
+ "seed": "0363100012072923",
+ "members": [
+  "0363100012072923",
+  "0363100012062310"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012072923 (face continues: 063951)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012151174 20.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061506",
+   "reason": "sightline to Eikenweg crosses 0363100012063951"
+  },
+  {
+   "pandId": "0363100012061766",
+   "reason": "frontage 56.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012062009",
+   "reason": "sightline to Eikenweg crosses 0363100012084335"
+  },
+  {
+   "pandId": "0363100012063509",
+   "reason": "frontage 46.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012069459",
+   "reason": "frontage 30.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012071293",
+   "reason": "frontage 76.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012075382",
+   "reason": "sightline to Eikenweg crosses 0363100012134939"
+  },
+  {
+   "pandId": "0363100012075638",
+   "reason": "frontage 88.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012077864",
+   "reason": "frontage 47.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012079508",
+   "reason": "frontage 38.9 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012086922",
+   "reason": "sightline to Eikenweg crosses 0363100012114656"
+  },
+  {
+   "pandId": "0363100012090239",
+   "reason": "frontage 71.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012092987",
+   "reason": "sightline to Eikenweg crosses 0363100012063951"
+  },
+  {
+   "pandId": "0363100012098791",
+   "reason": "sightline to Eikenweg crosses 0363100012084849"
+  },
+  {
+   "pandId": "0363100012100898",
+   "reason": "frontage 68.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012115014",
+   "reason": "frontage 66.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012120280",
+   "reason": "sightline to Eikenweg crosses 0363100012086922"
+  },
+  {
+   "pandId": "0363100012121873",
+   "reason": "frontage 58.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012123127",
+   "reason": "frontage 32.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012123317",
+   "reason": "frontage 86.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012124525",
+   "reason": "frontage 73.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012131167",
+   "reason": "frontage 31.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012132717",
+   "reason": "frontage 36.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012136947",
+   "reason": "frontage 122.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012137224",
+   "reason": "frontage 51.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012137237",
+   "reason": "frontage 60.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012137411",
+   "reason": "frontage 85.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012143322",
+   "reason": "frontage 56.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012147206",
+   "reason": "frontage 106.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012149072",
+   "reason": "frontage 53.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012152516",
+   "reason": "frontage 31.2 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012152544",
+   "reason": "frontage 51.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012152685",
+   "reason": "frontage 80.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012152832",
+   "reason": "frontage 69.3 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012152882",
+   "reason": "frontage 58.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012153353",
+   "reason": "frontage 64.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012153624",
+   "reason": "frontage 71.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012155456",
+   "reason": "sightline to Eikenweg crosses 0363100012084076"
+  },
+  {
+   "pandId": "0363100012155839",
+   "reason": "frontage 89.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012156583",
+   "reason": "frontage 127.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012157289",
+   "reason": "sightline to Eikenweg crosses 0363100012084076"
+  },
+  {
+   "pandId": "0363100012157371",
+   "reason": "frontage 46.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012158194",
+   "reason": "frontage 94.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012158313",
+   "reason": "frontage 110.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012158374",
+   "reason": "frontage 36.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012158513",
+   "reason": "frontage 46.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012158883",
+   "reason": "sightline to Eikenweg crosses 0363100012061506"
+  },
+  {
+   "pandId": "0363100012159021",
+   "reason": "sightline to Eikenweg crosses 0363100012084076"
+  },
+  {
+   "pandId": "0363100012159314",
+   "reason": "frontage 85.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012159473",
+   "reason": "frontage 96.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012159605",
+   "reason": "frontage 52.9 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012159788",
+   "reason": "frontage 73.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012160167",
+   "reason": "sightline to Eikenweg crosses 0363100012084076"
+  },
+  {
+   "pandId": "0363100012160459",
+   "reason": "frontage 58.3 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012161091",
+   "reason": "frontage 42.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012161365",
+   "reason": "frontage 47.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012161975",
+   "reason": "frontage 116.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012162269",
+   "reason": "frontage 74.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012163029",
+   "reason": "sightline to Eikenweg crosses 0363100012061506"
+  },
+  {
+   "pandId": "0363100012163109",
+   "reason": "frontage 77.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012163596",
+   "reason": "frontage 39.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012163922",
+   "reason": "frontage 35.2 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012164102",
+   "reason": "frontage 99.9 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012164487",
+   "reason": "frontage 105.3 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012164542",
+   "reason": "frontage 40.6 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012164740",
+   "reason": "frontage 111.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012164767",
+   "reason": "frontage 63.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012165480",
+   "reason": "frontage 78.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012165996",
+   "reason": "frontage 56.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012166261",
+   "reason": "frontage 83.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012166581",
+   "reason": "frontage 33.3 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012166879",
+   "reason": "sightline to Eikenweg crosses 0363100012086922"
+  },
+  {
+   "pandId": "0363100012166892",
+   "reason": "frontage 52.2 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012166928",
+   "reason": "frontage 83.7 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012167038",
+   "reason": "frontage 89.4 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012167403",
+   "reason": "frontage 101.8 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012236215",
+   "reason": "frontage 32.1 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012236574",
+   "reason": "frontage 62.2 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012241221",
+   "reason": "frontage 77.0 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012572085",
+   "reason": "frontage 95.5 m from Eikenweg"
+  },
+  {
+   "pandId": "0363100012069871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084499",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084849",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012123316",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236913",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237595",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012072923",
+   "alongM": 0,
+   "widthM": 6.15,
+   "eavesM": 12.94,
+   "roofMaxM": 15.69,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012062310",
+   "alongM": 7.09,
+   "widthM": 8.02,
+   "eavesM": 3.61,
+   "roofMaxM": 13.64,
+   "storeys3dbag": 0,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "street": "Tweede Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107362",
+   "addresses": [
+    "Tweede Oosterparkstraat 134",
+    "Tweede Oosterparkstraat 136",
+    "Tweede Oosterparkstraat 138",
+    "Tweede Oosterparkstraat 140",
+    "Tweede Oosterparkstraat 142",
+    "Tweede Oosterparkstraat 144",
+    "Tweede Oosterparkstraat 146",
+    "Tweede Oosterparkstraat 148",
+    "Tweede Oosterparkstraat 150",
+    "Tweede Oosterparkstraat 152",
+    "Tweede Oosterparkstraat 154G",
+    "Tweede Oosterparkstraat 154H",
+    "Tweede Oosterparkstraat 154K",
+    "Tweede Oosterparkstraat 154L",
+    "Tweede Oosterparkstraat 154M",
+    "Tweede Oosterparkstraat 154N",
+    "Tweede Oosterparkstraat 154P",
+    "Tweede Oosterparkstraat 154R",
+    "Tweede Oosterparkstraat 154S",
+    "Tweede Oosterparkstraat 154T",
+    "Tweede Oosterparkstraat 154A",
+    "Tweede Oosterparkstraat 154B",
+    "Tweede Oosterparkstraat 154C",
+    "Tweede Oosterparkstraat 154D",
+    "Tweede Oosterparkstraat 154E",
+    "Tweede Oosterparkstraat 154F",
+    "Tweede Oosterparkstraat 156D",
+    "Tweede Oosterparkstraat 156E",
+    "Tweede Oosterparkstraat 156F",
+    "Tweede Oosterparkstraat 156G",
+    "Tweede Oosterparkstraat 156H",
+    "Tweede Oosterparkstraat 156A",
+    "Tweede Oosterparkstraat 156B",
+    "Tweede Oosterparkstraat 156C",
+    "Tweede Oosterparkstraat 158",
+    "Tweede Oosterparkstraat 160",
+    "Tweede Oosterparkstraat 162",
+    "Tweede Oosterparkstraat 164",
+    "Tweede Oosterparkstraat 166",
+    "Tweede Oosterparkstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992672"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992673"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992674"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000992675"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992676"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992677"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154K",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992678"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154L",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000992679"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154M",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000992680"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154N",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992681"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154P",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992682"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154R",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992683"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154S",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992684"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154T",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000992685"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000992686"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156E",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000992688"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000992690"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156G",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000992692"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000992693"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992694"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 160",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992695"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 162",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992696"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 164",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992697"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000992698"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 168",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000992699"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000993068"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000993069"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000993070"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000993071"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000993072"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 154F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000993074"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000993075"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000993077"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 156C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000993078"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993062"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993063"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993064"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993067"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993065"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000993066"
+    }
+   ],
+   "units": 40,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066132",
+   "addresses": [
+    "Tweede Oosterparkstraat 132B",
+    "Tweede Oosterparkstraat 132D",
+    "Tweede Oosterparkstraat 132E",
+    "Tweede Oosterparkstraat 132F",
+    "Tweede Oosterparkstraat 132G",
+    "Tweede Oosterparkstraat 132H",
+    "Tweede Oosterparkstraat 132K",
+    "Tweede Oosterparkstraat 132A",
+    "Tweede Oosterparkstraat 132C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Oosterparkstraat 132B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000553296"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000553298"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000553299"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000553300"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000553301"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000553302"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132K",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000553303"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000553295"
+    },
+    {
+     "address": "Tweede Oosterparkstraat 132C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000553297"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091160",
+   "addresses": [
+    "Tweede Oosterparkstraat 128",
+    "Tweede Oosterparkstraat 128A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beukenplein 7",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000583368"
+    },
+    {
+     "address": "Beukenplein 9",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000583370"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363281653,
+     "lngLat": [
+      4.9183174,
+      52.3573957
+     ],
+     "tags": {
+      "female": "yes",
+      "name": "Ideaal Dameskapper",
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12729145069,
+     "lngLat": [
+      4.9183439,
+      52.3573556
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "name": "Spazio"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

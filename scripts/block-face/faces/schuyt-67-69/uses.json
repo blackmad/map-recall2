@@ -1,0 +1,41 @@
+{
+ "street": "Cornelis Schuytstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112295",
+   "addresses": [
+    "Cornelis Schuytstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001024114"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121310",
+   "addresses": [
+    "Cornelis Schuytstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000610194"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

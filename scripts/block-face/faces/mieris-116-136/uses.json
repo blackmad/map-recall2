@@ -1,0 +1,125 @@
+{
+ "street": "Frans van Mierisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237196",
+   "addresses": [
+    "Frans van Mierisstraat 134",
+    "Frans van Mierisstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans van Mierisstraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000639011"
+    },
+    {
+     "address": "Frans van Mierisstraat 136-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000639017"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236749",
+   "addresses": [
+    "Frans van Mierisstraat 130",
+    "Frans van Mierisstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans van Mierisstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000639001"
+    },
+    {
+     "address": "Frans van Mierisstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000639007"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150414",
+   "addresses": [
+    "Frans van Mierisstraat 126",
+    "Frans van Mierisstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans van Mierisstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000638992"
+    },
+    {
+     "address": "Frans van Mierisstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000638997"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083972",
+   "addresses": [
+    "Frans van Mierisstraat 122",
+    "Frans van Mierisstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans van Mierisstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000638985"
+    },
+    {
+     "address": "Frans van Mierisstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000638989"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065316",
+   "addresses": [
+    "Frans van Mierisstraat 116",
+    "Frans van Mierisstraat 118",
+    "Frans van Mierisstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Frans van Mierisstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000638980"
+    },
+    {
+     "address": "Frans van Mierisstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000638982"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

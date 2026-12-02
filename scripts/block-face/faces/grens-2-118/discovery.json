@@ -1,0 +1,1167 @@
+{
+ "street": "Grensstraat",
+ "seed": "0363100012165133",
+ "members": [
+  "0363100012098109",
+  "0363100012158596",
+  "0363100012165916",
+  "0363100012152358",
+  "0363100012153307",
+  "0363100012166663",
+  "0363100012074497",
+  "0363100012164200",
+  "0363100012159886",
+  "0363100012161631",
+  "0363100012160582",
+  "0363100012161939",
+  "0363100012167247",
+  "0363100012165133"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012254412 4.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012165133 (face continues: 253735)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012074118",
+   "reason": "frontage 149.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012066315",
+   "reason": "frontage 239.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012068272",
+   "reason": "frontage 240.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012074387",
+   "reason": "frontage 190.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012082270",
+   "reason": "frontage 151.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012083651",
+   "reason": "frontage 37.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012084240",
+   "reason": "frontage 185.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012091167",
+   "reason": "frontage 156.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012095997",
+   "reason": "sightline to Grensstraat crosses 0363100012246905"
+  },
+  {
+   "pandId": "0363100012096035",
+   "reason": "frontage 165.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012100595",
+   "reason": "frontage 239.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012100813",
+   "reason": "frontage 238.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012102589",
+   "reason": "frontage 65.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012105341",
+   "reason": "frontage 238.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012105572",
+   "reason": "frontage 170.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012109375",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012110278",
+   "reason": "frontage 52.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012110470",
+   "reason": "frontage 175.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012114346",
+   "reason": "frontage 199.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012064241",
+   "reason": "frontage 44.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012065574",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012067300",
+   "reason": "frontage 156.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012070288",
+   "reason": "frontage 122.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012070560",
+   "reason": "frontage 110.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012071578",
+   "reason": "frontage 107.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012078350",
+   "reason": "frontage 145.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012078805",
+   "reason": "frontage 52.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012081071",
+   "reason": "frontage 35.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012082909",
+   "reason": "frontage 49.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012084229",
+   "reason": "frontage 38.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012084266",
+   "reason": "frontage 117.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012086797",
+   "reason": "frontage 82.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012087360",
+   "reason": "frontage 108.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012090510",
+   "reason": "frontage 119.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012091324",
+   "reason": "frontage 69.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012093415",
+   "reason": "frontage 96.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012095727",
+   "reason": "frontage 146.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012095772",
+   "reason": "frontage 107.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012098693",
+   "reason": "frontage 207.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012100070",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012101108",
+   "reason": "frontage 33.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012102807",
+   "reason": "frontage 50.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012104642",
+   "reason": "frontage 113.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012105072",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012105882",
+   "reason": "frontage 216.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012115496",
+   "reason": "frontage 84.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012116968",
+   "reason": "frontage 100.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012129127",
+   "reason": "frontage 110.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012118289",
+   "reason": "sightline to Grensstraat crosses 0363100012095997"
+  },
+  {
+   "pandId": "0363100012123499",
+   "reason": "frontage 160.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012123842",
+   "reason": "frontage 194.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012141823",
+   "reason": "frontage 241.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012145392",
+   "reason": "frontage 32.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012148405",
+   "reason": "frontage 241.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012149232",
+   "reason": "frontage 54.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012150987",
+   "reason": "sightline to Grensstraat crosses 0363100012095997"
+  },
+  {
+   "pandId": "0363100012152314",
+   "reason": "frontage 127.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153272",
+   "reason": "frontage 99.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153577",
+   "reason": "frontage 128.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153626",
+   "reason": "frontage 126.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012120195",
+   "reason": "frontage 116.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012124954",
+   "reason": "sightline to Grensstraat crosses 0363100012164051"
+  },
+  {
+   "pandId": "0363100012133926",
+   "reason": "frontage 55.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012134158",
+   "reason": "frontage 39.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012141621",
+   "reason": "frontage 39.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012142532",
+   "reason": "frontage 59.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012146838",
+   "reason": "frontage 70.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012152515",
+   "reason": "frontage 105.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012152527",
+   "reason": "frontage 134.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012152590",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012152855",
+   "reason": "frontage 39.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012152863",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012152975",
+   "reason": "frontage 43.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153009",
+   "reason": "frontage 38.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153072",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012153073",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012153298",
+   "reason": "frontage 71.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153349",
+   "reason": "frontage 105.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153378",
+   "reason": "frontage 132.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153457",
+   "reason": "frontage 71.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153533",
+   "reason": "frontage 105.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153545",
+   "reason": "frontage 134.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153564",
+   "reason": "frontage 90.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153597",
+   "reason": "frontage 71.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153691",
+   "reason": "frontage 71.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153700",
+   "reason": "frontage 39.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012153811",
+   "reason": "frontage 101.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012154308",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012154356",
+   "reason": "frontage 55.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155121",
+   "reason": "frontage 116.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155228",
+   "reason": "frontage 39.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155431",
+   "reason": "frontage 38.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155997",
+   "reason": "frontage 217.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156138",
+   "reason": "frontage 212.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156782",
+   "reason": "frontage 215.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156924",
+   "reason": "frontage 127.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012157492",
+   "reason": "frontage 99.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158892",
+   "reason": "frontage 207.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159156",
+   "reason": "frontage 124.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159555",
+   "reason": "frontage 217.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159677",
+   "reason": "frontage 125.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160482",
+   "reason": "frontage 213.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160550",
+   "reason": "frontage 219.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155545",
+   "reason": "frontage 106.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155676",
+   "reason": "frontage 77.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012155883",
+   "reason": "frontage 222.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156201",
+   "reason": "frontage 198.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156346",
+   "reason": "frontage 170.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156553",
+   "reason": "frontage 71.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156824",
+   "reason": "frontage 71.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156877",
+   "reason": "frontage 38.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012156883",
+   "reason": "frontage 104.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012157001",
+   "reason": "frontage 71.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012157094",
+   "reason": "frontage 144.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012157292",
+   "reason": "sightline to Grensstraat crosses 0363100012153442"
+  },
+  {
+   "pandId": "0363100012157833",
+   "reason": "frontage 136.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158030",
+   "reason": "frontage 71.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158472",
+   "reason": "frontage 132.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158946",
+   "reason": "frontage 161.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158960",
+   "reason": "frontage 103.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158977",
+   "reason": "frontage 38.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012158997",
+   "reason": "frontage 194.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159126",
+   "reason": "frontage 209.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159214",
+   "reason": "frontage 38.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159413",
+   "reason": "frontage 39.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159415",
+   "reason": "frontage 150.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159639",
+   "reason": "frontage 162.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159782",
+   "reason": "frontage 105.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159797",
+   "reason": "frontage 107.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012159809",
+   "reason": "frontage 38.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160195",
+   "reason": "frontage 71.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160265",
+   "reason": "frontage 163.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160353",
+   "reason": "frontage 97.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160420",
+   "reason": "frontage 71.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012162245",
+   "reason": "frontage 218.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012162659",
+   "reason": "frontage 100.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012162756",
+   "reason": "frontage 216.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012162855",
+   "reason": "frontage 130.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163194",
+   "reason": "frontage 215.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163323",
+   "reason": "frontage 213.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163518",
+   "reason": "frontage 212.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163544",
+   "reason": "frontage 126.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163970",
+   "reason": "frontage 212.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164232",
+   "reason": "frontage 212.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012165456",
+   "reason": "frontage 214.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160707",
+   "reason": "frontage 166.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160932",
+   "reason": "frontage 39.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012160969",
+   "reason": "frontage 71.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161274",
+   "reason": "frontage 185.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161288",
+   "reason": "frontage 91.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161368",
+   "reason": "frontage 38.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161524",
+   "reason": "frontage 174.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161540",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012161648",
+   "reason": "frontage 34.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012161781",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012162027",
+   "reason": "frontage 71.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012162111",
+   "reason": "frontage 204.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163023",
+   "reason": "frontage 168.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163176",
+   "reason": "frontage 108.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163431",
+   "reason": "frontage 133.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012163934",
+   "reason": "frontage 71.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164315",
+   "reason": "frontage 71.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164380",
+   "reason": "frontage 111.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164414",
+   "reason": "frontage 38.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164471",
+   "reason": "frontage 135.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164771",
+   "reason": "frontage 39.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164871",
+   "reason": "frontage 36.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012164907",
+   "reason": "sightline to Grensstraat crosses 0363100012157292"
+  },
+  {
+   "pandId": "0363100012186004",
+   "reason": "frontage 39.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012202326",
+   "reason": "frontage 80.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012229049",
+   "reason": "frontage 148.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012229050",
+   "reason": "frontage 151.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012165842",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012165944",
+   "reason": "sightline to Grensstraat crosses 0363100012157292"
+  },
+  {
+   "pandId": "0363100012165979",
+   "reason": "frontage 151.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012166082",
+   "reason": "frontage 152.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012166681",
+   "reason": "frontage 197.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012166697",
+   "reason": "no frontage on Grensstraat: No footprint edge faces Grensstraat"
+  },
+  {
+   "pandId": "0363100012166866",
+   "reason": "frontage 108.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012167135",
+   "reason": "frontage 83.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012167227",
+   "reason": "frontage 209.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012167351",
+   "reason": "frontage 180.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012184302",
+   "reason": "frontage 168.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012190880",
+   "reason": "frontage 90.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012191447",
+   "reason": "frontage 31.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012195475",
+   "reason": "frontage 99.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012196831",
+   "reason": "frontage 98.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012199047",
+   "reason": "sightline to Grensstraat crosses 0363100012251309"
+  },
+  {
+   "pandId": "0363100012199657",
+   "reason": "sightline to Grensstraat crosses 0363100012253735"
+  },
+  {
+   "pandId": "0363100012200739",
+   "reason": "frontage 92.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012200824",
+   "reason": "frontage 65.2 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012200825",
+   "reason": "frontage 79.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012201957",
+   "reason": "sightline to Grensstraat crosses 0363100012163166"
+  },
+  {
+   "pandId": "0363100012204394",
+   "reason": "sightline to Grensstraat crosses 0363100012165581"
+  },
+  {
+   "pandId": "0363100012204619",
+   "reason": "sightline to Grensstraat crosses 0363100012166903"
+  },
+  {
+   "pandId": "0363100012204620",
+   "reason": "sightline to Grensstraat crosses 0363100012166903"
+  },
+  {
+   "pandId": "0363100012204621",
+   "reason": "sightline to Grensstraat crosses 0363100012166903"
+  },
+  {
+   "pandId": "0363100012207315",
+   "reason": "frontage 214.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012208254",
+   "reason": "sightline to Grensstraat crosses 0363100012152742"
+  },
+  {
+   "pandId": "0363100012209779",
+   "reason": "frontage 33.6 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012214301",
+   "reason": "sightline to Grensstraat crosses 0363100012163166"
+  },
+  {
+   "pandId": "0363100012215222",
+   "reason": "sightline to Grensstraat crosses 0363100012159091"
+  },
+  {
+   "pandId": "0363100012219584",
+   "reason": "sightline to Grensstraat crosses 0363100012156417"
+  },
+  {
+   "pandId": "0363100012219660",
+   "reason": "frontage 109.4 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012222143",
+   "reason": "frontage 88.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012224183",
+   "reason": "sightline to Grensstraat crosses 0363100012166202"
+  },
+  {
+   "pandId": "0363100012230633",
+   "reason": "sightline to Grensstraat crosses 0363100012165581"
+  },
+  {
+   "pandId": "0363100012230986",
+   "reason": "sightline to Grensstraat crosses 0363100012165581"
+  },
+  {
+   "pandId": "0363100012233121",
+   "reason": "frontage 97.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012233662",
+   "reason": "frontage 147.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012236284",
+   "reason": "frontage 71.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012237344",
+   "reason": "frontage 245.9 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012241501",
+   "reason": "frontage 237.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012236364",
+   "reason": "frontage 184.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012236374",
+   "reason": "frontage 138.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012236604",
+   "reason": "frontage 173.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012236632",
+   "reason": "frontage 70.8 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012237302",
+   "reason": "frontage 185.0 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012237368",
+   "reason": "frontage 160.5 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012251339",
+   "reason": "frontage 80.3 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012251340",
+   "reason": "frontage 84.7 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012254531",
+   "reason": "frontage 144.1 m from Grensstraat"
+  },
+  {
+   "pandId": "0363100012110504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152742",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153442",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156417",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157347",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160739",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161552",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161737",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161905",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162386",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163166",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163641",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164352",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164669",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166202",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166903",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012251309",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012098109",
+   "alongM": -97.53,
+   "widthM": 12.19,
+   "eavesM": 14.17,
+   "roofMaxM": 14.23,
+   "storeys3dbag": 5,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158596",
+   "alongM": -88.4,
+   "widthM": 6.1,
+   "eavesM": 14.03,
+   "roofMaxM": 16.38,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165916",
+   "alongM": -82.3,
+   "widthM": 6.1,
+   "eavesM": 14.25,
+   "roofMaxM": 16.35,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152358",
+   "alongM": -76.21,
+   "widthM": 6.1,
+   "eavesM": 14.18,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153307",
+   "alongM": -70.11,
+   "widthM": 6.1,
+   "eavesM": 14.37,
+   "roofMaxM": 14.41,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166663",
+   "alongM": -64.02,
+   "widthM": 6.09,
+   "eavesM": 15.73,
+   "roofMaxM": 18.36,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012074497",
+   "alongM": -57.94,
+   "widthM": 6.09,
+   "eavesM": 15.04,
+   "roofMaxM": 18.28,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012164200",
+   "alongM": -51.77,
+   "widthM": 6.25,
+   "eavesM": 15.06,
+   "roofMaxM": 15.1,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159886",
+   "alongM": -45.54,
+   "widthM": 6.22,
+   "eavesM": 15.09,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161631",
+   "alongM": -39.31,
+   "widthM": 6.26,
+   "eavesM": 15.2,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160582",
+   "alongM": -33.06,
+   "widthM": 6.26,
+   "eavesM": 15.56,
+   "roofMaxM": 15.64,
+   "storeys3dbag": 4,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012161939",
+   "alongM": -26.81,
+   "widthM": 6.24,
+   "eavesM": 15.94,
+   "roofMaxM": 18.86,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167247",
+   "alongM": -20.47,
+   "widthM": 6.44,
+   "eavesM": 15.63,
+   "roofMaxM": 15.65,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165133",
+   "alongM": 0,
+   "widthM": 33.97,
+   "eavesM": 5.02,
+   "roofMaxM": 18.33,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

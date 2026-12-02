@@ -1,0 +1,90 @@
+{
+ "face": "obrechtplein-2-6",
+ "image": "staging/block-face/obrechtplein-2-6/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 643,
+ "height": 738,
+ "groundNAP": 0.545,
+ "heightM": 18.44,
+ "frame": {
+  "midRD": [
+   120287.76425,
+   485069.83924999996
+  ],
+  "uRD": [
+   -0.39048146390569394,
+   0.9206107898270941
+  ],
+  "nRD": [
+   0.9206107898270941,
+   0.39048146390569394
+  ]
+ },
+ "x0M": -8.9,
+ "x1M": 7.18,
+ "date": "2021-04-26",
+ "coverage": 0.5,
+ "spans": [
+  {
+   "pandId": "0363100012093999",
+   "x0M": -8.9,
+   "x1M": 0.86,
+   "px": [
+    0,
+    390
+   ],
+   "date": "2021-04-26",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002118_pano_0000_007444",
+     "timestamp": "2021-04-26T11:32:19.824110Z",
+     "distanceM": 6.4,
+     "obliquityDeg": 21,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012079949",
+   "x0M": 0.86,
+   "x1M": 7.18,
+   "px": [
+    390,
+    643
+   ],
+   "date": "2017-04-19",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000263_pano_0001_000695",
+     "timestamp": "2017-04-19T08:17:48.733090Z",
+     "distanceM": 6.3,
+     "obliquityDeg": 41.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2017-04-19": 0,
+  "2016-08-03": 0,
+  "2021-04-26": 1,
+  "2020-05-13": 0,
+  "2019-05-03": 0,
+  "2025-07-30": 0,
+  "2018-06-06": 0,
+  "2022-03-21": 0,
+  "2025-01-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

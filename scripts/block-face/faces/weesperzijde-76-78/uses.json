@@ -1,0 +1,63 @@
+{
+ "street": "Weesperzijde",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012142532",
+   "addresses": [
+    "Weesperzijde 76",
+    "Weesperzijde 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 77-H",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012079753"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091324",
+   "addresses": [
+    "Weesperzijde 78",
+    "Weesperzijde 78A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperzijde 78A-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012069225"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8986645363,
+     "lngLat": [
+      4.9101118,
+      52.3532912
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "78-AH",
+      "addr:postcode": "1091EJ",
+      "addr:street": "Weesperzijde",
+      "amenity": "fast_food",
+      "name": "Night food"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

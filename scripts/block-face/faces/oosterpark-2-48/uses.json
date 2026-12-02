@@ -1,0 +1,753 @@
+{
+ "street": "Eerste Oosterparkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156341",
+   "addresses": [
+    "Eerste Oosterparkstraat 34A",
+    "Eerste Oosterparkstraat 34B",
+    "Eerste Oosterparkstraat 34C",
+    "Eerste Oosterparkstraat 34D",
+    "Eerste Oosterparkstraat 34E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547764"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547765"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547766"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547767"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547768"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160164",
+   "addresses": [
+    "Eerste Oosterparkstraat 32B",
+    "Eerste Oosterparkstraat 32C",
+    "Eerste Oosterparkstraat 32A",
+    "Eerste Oosterparkstraat 32D",
+    "Eerste Oosterparkstraat 32E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547755"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547756"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547754"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547757"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 32E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000547758"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167335",
+   "addresses": [
+    "Eerste Oosterparkstraat 30A",
+    "Eerste Oosterparkstraat 30D",
+    "Eerste Oosterparkstraat 30E",
+    "Eerste Oosterparkstraat 30B",
+    "Eerste Oosterparkstraat 30C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547744"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547747"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547748"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547745"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000547746"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164320",
+   "addresses": [
+    "Eerste Oosterparkstraat 28E",
+    "Eerste Oosterparkstraat 28C",
+    "Eerste Oosterparkstraat 28D",
+    "Eerste Oosterparkstraat 28B",
+    "Eerste Oosterparkstraat 28A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 28E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547736"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000547734"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547735"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547733"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000547732"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156084",
+   "addresses": [
+    "Eerste Oosterparkstraat 26E",
+    "Eerste Oosterparkstraat 26A",
+    "Eerste Oosterparkstraat 26D",
+    "Eerste Oosterparkstraat 26B",
+    "Eerste Oosterparkstraat 26C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 26E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547724"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547720"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547723"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547721"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547722"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165156",
+   "addresses": [
+    "Eerste Oosterparkstraat 24D",
+    "Eerste Oosterparkstraat 24C",
+    "Eerste Oosterparkstraat 24E",
+    "Eerste Oosterparkstraat 24A",
+    "Eerste Oosterparkstraat 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547717"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547716"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547718"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000547714"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547715"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159574",
+   "addresses": [
+    "Eerste Oosterparkstraat 22A",
+    "Eerste Oosterparkstraat 22B",
+    "Eerste Oosterparkstraat 22D",
+    "Eerste Oosterparkstraat 22E",
+    "Eerste Oosterparkstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547709"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547710"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547712"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000547713"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547711"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164447",
+   "addresses": [
+    "Eerste Oosterparkstraat 20E",
+    "Eerste Oosterparkstraat 20B",
+    "Eerste Oosterparkstraat 20C",
+    "Eerste Oosterparkstraat 20D",
+    "Eerste Oosterparkstraat 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547708"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547705"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000547706"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547707"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547704"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158582",
+   "addresses": [
+    "Eerste Oosterparkstraat 18D",
+    "Eerste Oosterparkstraat 18C",
+    "Eerste Oosterparkstraat 18A",
+    "Eerste Oosterparkstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547703"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547702"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547700"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547701"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236800",
+   "addresses": [
+    "Eerste Oosterparkstraat 10D",
+    "Eerste Oosterparkstraat 10E",
+    "Eerste Oosterparkstraat 10F",
+    "Eerste Oosterparkstraat 12A",
+    "Eerste Oosterparkstraat 12C",
+    "Eerste Oosterparkstraat 12B",
+    "Eerste Oosterparkstraat 12E",
+    "Eerste Oosterparkstraat 12F",
+    "Eerste Oosterparkstraat 12D",
+    "Eerste Oosterparkstraat 14",
+    "Eerste Oosterparkstraat 14A",
+    "Eerste Oosterparkstraat 14B",
+    "Eerste Oosterparkstraat 16A",
+    "Eerste Oosterparkstraat 16B",
+    "Eerste Oosterparkstraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547683"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 10E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000547684"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000547690"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547692"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 715,
+     "bagId": "0363010000547696"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000547697"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000547698"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 14A",
+     "use": "kantoorfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012155274"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 14B",
+     "use": "kantoorfunctie",
+     "areaM2": 438,
+     "bagId": "0363010012155275"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 10F",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000547685"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000547691"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547694"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12F",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000547695"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000547699"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547693"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067428",
+   "addresses": [
+    "Eerste Oosterparkstraat 8C",
+    "Eerste Oosterparkstraat 8B",
+    "Eerste Oosterparkstraat 8A",
+    "Eerste Oosterparkstraat 10A",
+    "Eerste Oosterparkstraat 10C",
+    "Eerste Oosterparkstraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000547680"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000547675"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000547682"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000547674"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000547681"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000547673"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236444",
+   "addresses": [
+    "Eerste Oosterparkstraat 4B",
+    "Eerste Oosterparkstraat 4C",
+    "Eerste Oosterparkstraat 4D",
+    "Eerste Oosterparkstraat 4E",
+    "Eerste Oosterparkstraat 4F",
+    "Eerste Oosterparkstraat 4A",
+    "Eerste Oosterparkstraat 6A",
+    "Eerste Oosterparkstraat 6B",
+    "Eerste Oosterparkstraat 6C",
+    "Eerste Oosterparkstraat 6D",
+    "Eerste Oosterparkstraat 6E",
+    "Eerste Oosterparkstraat 6F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000547664"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547665"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989728"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989729"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989730"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989731"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989732"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989734"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989735"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989737"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989739"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000547663"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164538",
+   "addresses": [
+    "Eerste Oosterparkstraat 2A",
+    "Eerste Oosterparkstraat 2B",
+    "Eerste Oosterparkstraat 2D",
+    "Eerste Oosterparkstraat 2H",
+    "Eerste Oosterparkstraat 2F",
+    "Eerste Oosterparkstraat 2G",
+    "Eerste Oosterparkstraat 2C",
+    "Eerste Oosterparkstraat 2E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Oosterparkstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547651"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547652"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547654"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000547658"
+    },
+    {
+     "address": "Weesperzijde 48",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000864440"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2F",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000547656"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000547657"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000547653"
+    },
+    {
+     "address": "Eerste Oosterparkstraat 2E",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000547655"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5024655629,
+     "lngLat": [
+      4.9076425,
+      52.3554514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48",
+      "addr:postcode": "1091EG",
+      "addr:street": "Weesperzijde",
+      "amenity": "restaurant",
+      "check_date": "2024-07-25",
+      "check_date:opening_hours": "2023-04-14",
+      "cuisine": "pizza;italian;mediterranean;turkish",
+      "name": "Saffraan aan de Amstel",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "website": "https://www.saffraandeamstel.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

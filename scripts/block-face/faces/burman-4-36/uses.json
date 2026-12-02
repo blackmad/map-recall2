@@ -1,0 +1,253 @@
+{
+ "street": "Burmanstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155431",
+   "addresses": [
+    "Burmanstraat 36"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161368",
+   "addresses": [
+    "Burmanstraat 34"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159214",
+   "addresses": [
+    "Burmanstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000601325"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153009",
+   "addresses": [
+    "Burmanstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 30-H",
+     "use": "industriefunctie",
+     "areaM2": 123,
+     "bagId": "0363010000601315"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160932",
+   "addresses": [
+    "Burmanstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000601306"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141621",
+   "addresses": [
+    "Burmanstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000601297"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153700",
+   "addresses": [
+    "Burmanstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000601288"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164771",
+   "addresses": [
+    "Burmanstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000601279"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155228",
+   "addresses": [
+    "Burmanstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000601271"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081071",
+   "addresses": [
+    "Burmanstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000601266"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084229",
+   "addresses": [
+    "Burmanstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000601261"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158977",
+   "addresses": [
+    "Burmanstraat 14"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156877",
+   "addresses": [
+    "Burmanstraat 12"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164414",
+   "addresses": [
+    "Burmanstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000601242"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159809",
+   "addresses": [
+    "Burmanstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001170277"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152855",
+   "addresses": [
+    "Burmanstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000601229"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134158",
+   "addresses": [
+    "Burmanstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Burmanstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000601222"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

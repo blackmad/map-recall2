@@ -1,0 +1,57 @@
+{
+ "street": "Hacquartstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069254",
+   "addresses": [
+    "Hacquartstraat 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000657916"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083401",
+   "addresses": [
+    "Hacquartstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010000657915"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072656",
+   "addresses": [
+    "Hacquartstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hacquartstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000657912"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

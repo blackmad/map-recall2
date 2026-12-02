@@ -1,0 +1,116 @@
+{
+ "street": "Cornelis Schuytstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012135586",
+   "addresses": [
+    "Cornelis Schuytstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 460,
+     "bagId": "0363010000610193"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154883",
+   "addresses": [
+    "Cornelis Schuytstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 283,
+     "bagId": "0363010000610190"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140339",
+   "addresses": [
+    "Cornelis Schuytstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 323,
+     "bagId": "0363010000610188"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117212",
+   "addresses": [
+    "Cornelis Schuytstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000610187"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087604",
+   "addresses": [
+    "Cornelis Schuytstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Schuytstraat 58",
+     "use": "logiesfunctie",
+     "areaM2": 3069,
+     "bagId": "0363010000610186"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 430123000,
+     "lngLat": [
+      4.8720837,
+      52.3534673
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "58-60",
+      "addr:postcode": "1071JL",
+      "addr:street": "Cornelis Schuytstraat",
+      "alt_name": "The Alfred Hotel",
+      "check_date": "2024-10-10",
+      "name": "Alfred",
+      "note": "formerly Memphis hotel",
+      "phone": "+31 20 673 3141",
+      "service:bicycle:rental": "yes",
+      "tourism": "hotel",
+      "website": "https://www.thealfredhotel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

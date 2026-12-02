@@ -1,0 +1,389 @@
+{
+ "street": "Overamstelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233612",
+   "addresses": [
+    "Overamstelstraat 30",
+    "Overamstelstraat 32",
+    "Overamstelstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schollenbrugstraat 32",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000807587"
+    },
+    {
+     "address": "Schollenbrugstraat 32",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012081637"
+    },
+    {
+     "address": "Overamstelstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000768072"
+    },
+    {
+     "address": "Overamstelstraat 32-H",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000768076"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113262",
+   "addresses": [
+    "Overamstelstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000768068"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157050",
+   "addresses": [
+    "Overamstelstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012086159"
+    },
+    {
+     "address": "Overamstelstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000768049"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162996",
+   "addresses": [
+    "Overamstelstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000768044"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153649",
+   "addresses": [
+    "Overamstelstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012100670"
+    },
+    {
+     "address": "Overamstelstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000768039"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158766",
+   "addresses": [
+    "Overamstelstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000768035"
+    },
+    {
+     "address": "Overamstelstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012069443"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160129",
+   "addresses": [
+    "Overamstelstraat 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 18A-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000768016"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152341",
+   "addresses": [
+    "Overamstelstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000768012"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167235",
+   "addresses": [
+    "Overamstelstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000768008"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154292",
+   "addresses": [
+    "Overamstelstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000768004"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156822",
+   "addresses": [
+    "Overamstelstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000767988"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163806",
+   "addresses": [
+    "Overamstelstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010002005713"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161094",
+   "addresses": [
+    "Overamstelstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012062242"
+    },
+    {
+     "address": "Overamstelstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000767980"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166779",
+   "addresses": [
+    "Overamstelstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000767973"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161906",
+   "addresses": [
+    "Overamstelstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000767959"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156976",
+   "addresses": [
+    "Overamstelstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overamstelstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001009967"
+    },
+    {
+     "address": "Weesperzijde 130-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000982540"
+    },
+    {
+     "address": "Weesperzijde 131B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012568996"
+    },
+    {
+     "address": "Weesperzijde 131N",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012569005"
+    },
+    {
+     "address": "Weesperzijde 131C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012568997"
+    },
+    {
+     "address": "Weesperzijde 131E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012568999"
+    },
+    {
+     "address": "Weesperzijde 131F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012569000"
+    },
+    {
+     "address": "Weesperzijde 131K",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012569002"
+    },
+    {
+     "address": "Weesperzijde 131P",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012569006"
+    },
+    {
+     "address": "Weesperzijde 131L",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012569003"
+    },
+    {
+     "address": "Weesperzijde 130-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 388,
+     "bagId": "0363010012595239"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1083518288,
+     "lngLat": [
+      4.9125658,
+      52.3498325
+     ],
+     "tags": {
+      "amenity": "pub",
+      "bitterballen": "yes",
+      "check_date": "2025-05-18",
+      "food": "yes",
+      "name": "Hesp",
+      "opening_hours": "Mo-We 09:00-23:00, Th-Sa 09:00-01:00, Su 09:00-21:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "street": "Vancouverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012108156",
+   "addresses": [
+    "Vancouverstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000851408"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082963",
+   "addresses": [
+    "Vancouverstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000851404"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087000",
+   "addresses": [
+    "Vancouverstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000851400"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148393",
+   "addresses": [
+    "Vancouverstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000851395"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118151",
+   "addresses": [
+    "Vancouverstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000851387"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123033",
+   "addresses": [
+    "Vancouverstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000851379"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124192",
+   "addresses": [
+    "Vancouverstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000851371"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081400",
+   "addresses": [
+    "Vancouverstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000851363"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087926",
+   "addresses": [
+    "Vancouverstraat 10",
+    "Vancouverstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000851358"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138227",
+   "addresses": [
+    "Vancouverstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vancouverstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000851343"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}
