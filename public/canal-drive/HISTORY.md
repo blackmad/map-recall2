@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Faces round 19: curved erkers, the install batch restaged (2026-12-02)
+
+- **New intent value `bayWindows.plan: canted | segmental | round`.** This is the second field under David's standing rule. Faces with photo evidence: hooch-8-22 plots 3/6/7, lairesse-7-19 plot 2, obrecht-75-81 plot 1, honthorst-30-40 plot 2.
+  - `buildingRecipe/erkerPlan.ts` builds the plan.
+  - `segmental` is a circular arc rising 0.55 m. `round` is a half ellipse, up to 0.9 m deep.
+  - `canalhouseGlazedBay` draws 4–8 faceted lights, and the caps follow the bow.
+  - Absent or `canted` is byte-identical (fit-golden 448, plus a GLB byte test).
+- **Dormer-top settle fix.** A white or cream dormer against a blown white sky read as sky, so the round 18 settle cut real dormers to 0.6 m slits (maes, hals, heije). The settle now checks the band between the read top and the drawn top for edges or off-white pixels before capping. Where it finds something, the plot is left uncapped with an `unread` receipt. Dark zinc dormers (hooch-30-48) still cap.
+- **Install batch:** all nine restaged under current code, each GLB identical to its judged draw: maes-113-121, hals-5-19, reij-8-24, mieris-14-22, honthorst-42-50, heije-40-56, hasebroek-90-98, obrecht-75-81, bast-18-30. Only maes needed a fresh judge sample, and it passed.
+- **Reruns: all three passed the judge and are held by the self-check.**
+  - hooch-8-22: segmental erkers draw, but the author put flat dormers on a near-flat roof.
+  - lairesse-7-19: opening columns.
+  - hooch-30-48: one dormer frame.
+
 ## Faces round 18: audit narrowed, photo roof tops, one window cell per series (2026-12-02)
 
 - **geometryAudit beside-a-wall skip narrowed.** Round 17 skipped every part standing wholly beside a wall. A diff over all 629 landmark and 646 kit GLBs showed that this also passed real defects: windows past a wall's end with nothing behind them (wou-12-22), and ground-floor glass (apollolaan-4, evertsen-91-135).
