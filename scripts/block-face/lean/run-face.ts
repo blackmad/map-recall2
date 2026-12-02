@@ -29,7 +29,9 @@ import {LAST_STAGED_DIR} from '../../../src/canalRecall/blockFace/lean/neverWors
 import {snapshotJudged} from './never-worse.ts';
 import {foldThinTopStoreys, settleCrownSeries} from '../../../src/canalRecall/blockFace/lean/crownSeries.ts';
 import {measureStripePitch} from '../../../src/canalRecall/blockFace/lean/groundStripes.ts';
-import {keepInFamily, screenedHold, seriesFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {keepInFamily, screenedHold, seriesFamily, transientLines, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {settleFrontAnswers} from '../../../src/canalRecall/blockFace/lean/frontAnswers.ts';
+import {FRAME_READ} from '../../../src/canalRecall/blockFace/lean/frameRead.ts';
 import {balance, designChroma, designHue, designRatios, keepHueInFamily, scaleLightness, whiteGains} from '../../../src/canalRecall/blockFace/lean/colourPatch.ts';
 import {kitRepairs} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {failingPerPlot, guardPatches, judgeRevise, plotShape, type PlotScore} from '../../../src/canalRecall/blockFace/lean/reviseGuard.ts';
@@ -144,6 +146,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
   }
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
   const retail = ff.plots.filter(p => p.retailTemplate).map(p => p.pandId);
+  const transients: string[] = [];
+  // Round B item 2: the front read's ground runs (groundRun.ts `joined`); undefined when no plot answered one.
+  const joinedGround = () => ff.plots.some(p => p.read?.groundRun && p.read.groundRun !== 'own') ? ff.plots.map(p => !!p.read?.groundRun && p.read.groundRun !== 'own') : undefined;
   // 1b. Front read (round 3): the cornice line and the wall family by eye, one call; the wall re-fitted inside the family.
   if (o.frontRead !== false && !(retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face)))) {
     const fr = await frontRead(ff, {model: o.readModel, ledgerFace});
@@ -154,6 +159,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // Round 12: a plot under scaffold or a construction screen holds the face before the author (frontRead.ts screenedHold).
       const screened = screenedHold(fr.answer.plots, ff.plots.map(p => p.pandId));
       if (screened) return stop('held:strip', screened);
+      // Round B item 2: a lesser wrap (and boarded windows, lit shops, shutters) draws the building behind it, said on the sheet.
+      transients.push(...transientLines(fr.answer.plots, ff.plots.map(p => p.pandId)));
+      if (transients.length) console.log(`${face}: ${transients.join('; ')}`);
     } else state.stages.frontRead = {error: fr.error};
   }
   // 1c. Round 4 (white.ts): the cornice band on each plot under the cornice line now in use (after the front read).
@@ -195,6 +203,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if (curve) schemaLimits.push({component: 'front.curve', what: `plot ${number(p.pandId)}: the street wall curves round the corner (${/: (.*) \(was/.exec(curve)?.[1] ?? 'a rounded end'}); the kit has one plane per front, so the curve is drawn square, read, not drawn`});
     if (step) schemaLimits.push({component: 'front.step', what: `plot ${number(p.pandId)}: the street wall steps back (${/: (.*) \(was/.exec(step)?.[1] ?? 'a recessed stretch'}); the kit has one plane per front, so the recessed stretch is drawn flush with the front, read, not drawn as a recess`});
   }
+  for (const t of transients) schemaLimits.push({component: 'transient', what: t});
   state.stages.author = authorLog;
   plots.sort((a, b) => number(a.pandId) - number(b.pandId));
   const rowEaves = new Set(plots.filter(p => p.eavesAtRow).map(p => p.pandId));
@@ -336,9 +345,16 @@ export async function runFace(face: string, o: RunOptions = {}) {
         fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd}));
       if (glasses.length) state.stages.glassRead = glasses;
       // Round A item 1b (frameRead.ts): a frame class the strip clearly contradicts takes the measured frame colour.
-      const frameCols = settleFrameColours(fd, frameReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
-        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd}));
+      const frRaw = frameReads(await readRaw(ff.strip.image), {plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), windows: run.windows, fd});
+      const frameCols = settleFrameColours(fd, frRaw);
       if (frameCols.length) state.stages.frameRead = frameCols;
+      // Round B item 2 (frontAnswers.ts): a roof the photo does not show is the cornice only; the eye's frame class where the
+      // strip measured no frame.
+      const answers = settleFrontAnswers(fd, ff.plots.map((p, i) => ({pandId: p.pandId, n: i + 1, read: p.read})),
+        {frameMeasured: new Set(frRaw.filter(x => x.front === 0 && x.windows.filter(Boolean).length >= FRAME_READ.minWindows).map(x => x.design))});
+      if (answers.settled.length) state.stages.frontAnswers = answers.settled;
+      for (const l of answers.limits) schemaLimits.push({component: l.split(':')[0], what: l.slice(l.indexOf(':') + 2)});
       // Round A items 4-5: a cornice in its own shadow draws white; one median wall tint per series of one design.
       const shadowCornices = settleCorniceShadows(fd as any), seriesTints = settleSeriesTints(fd);
       if (shadowCornices.length) state.stages.corniceShadow = shadowCornices;
@@ -357,7 +373,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // ground storey top (the strip's band line) and one ground colour.
       const stripRaw = await readRaw(ff.strip.image);
       const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8'))});
-      const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads);
+      const groundRuns = settleGroundRuns(fd, gr.plots, gr.reads, undefined, joinedGround());
       if (groundRuns.length) state.stages.groundRun = groundRuns;
       // Round 20 (crownHalves.ts, David on mieris-32-50): two gables standing on one party wall are one gable over it.
       const halves = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
@@ -372,7 +388,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.some(g => g.colour) || frameCols.length > 0 || shadowCornices.length > 0 || seriesTints.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.some(d => !d.unread) || cornices.length || doors.length || groundRuns.some(g => g.moved.length || g.colour) || halves.some(x => x.drawn) || glasses.some(g => g.colour) || frameCols.length > 0 || answers.settled.length > 0 || shadowCornices.length > 0 || seriesTints.length > 0 || archTones.some(x => x.mode === 'band' || x.mode === 'stone') || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
@@ -576,12 +592,17 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const unhalved = JSON.stringify(fd.designs), unplaced = JSON.stringify(fd.plots), stripRaw = await readRaw(ff.strip.image);
     const lastDir = rounds.at(-1)!.dir;
     const gr = groundReads(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre, fc: JSON.parse(fs.readFileSync(path.join(lastDir, 'review', 'facade-compare.json'), 'utf8'))});
-    const runsAgain = settleGroundRuns(fd, gr.plots, gr.reads);
+    const runsAgain = settleGroundRuns(fd, gr.plots, gr.reads, undefined, joinedGround());
     if (runsAgain.length) state.stages.groundRun = [...(state.stages.groundRun ?? []), ...runsAgain.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
     const again = settleCrownHalves(fd, crownTopReader(stripRaw, {plots: ff.plots, ppm: ff.pixelsPerMetre}));
     if (again.length) state.stages.crownHalves = [...(state.stages.crownHalves ?? []), ...again.map(x => ({...x, receipt: `after the revise: ${x.receipt}`}))];
     for (const x of again.filter(y => !y.drawn && !y.two)) schemaLimits.push({component: 'crownHalf', what: x.receipt});
-    if (again.some(x => x.drawn) || runsAgain.some(g => g.moved.length || g.colour)) {
+    // Round B item 2: a revise patch that drew a roof or gable back over a plot whose roof the photo does not show.
+    const beforeRoof = JSON.stringify([fd.designs, fd.plots]);
+    settleFrontAnswers(fd, ff.plots.map((p, i) => ({pandId: p.pandId, n: i + 1, read: p.read})), {frameMeasured: new Set(fd.designs.map(d => d.id))});
+    const roofAgain = JSON.stringify([fd.designs, fd.plots]) !== beforeRoof;
+    if (roofAgain) console.log(`${face}: hidden roof settled again after the revise`);
+    if (again.some(x => x.drawn) || runsAgain.some(g => g.moved.length || g.colour) || roofAgain) {
       intent = expandToIntent(fd);
       console.log(`${face}: ground run / crown halves settled after the revise; recompiling`);
       try { rounds.push(await selfCheck(ff, intent, designOf, 'ph', rowEaves, splits)); }

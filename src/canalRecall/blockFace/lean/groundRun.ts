@@ -55,16 +55,21 @@ function groundOf(fd: FaceDesigns, i: number): {g: Record<string, any>; where: '
   return g ? {g, where: 'variant', variant: name} : null;
 }
 
-/** Runs of neighbouring plots (indices into `fd.plots`) with a ground front and one read finish. */
-export function groundRuns(fd: FaceDesigns, reads: (GroundRead | null)[], r = GROUND_RUN): number[][] {
+/**
+ * Runs of neighbouring plots (indices into `fd.plots`) with a ground front and one read finish.
+ * Round B item 2: `joined[i]` is the front read's answer that plot i's ground storey belongs to one shop or stucco run
+ * with its neighbour; two neighbouring joined plots stay one run when the strip's colour read is missing or differs
+ * (sun and shade, a sign), and the eye's run is the evidence. Absent, the runs are the strip's alone (byte-identical).
+ */
+export function groundRuns(fd: FaceDesigns, reads: (GroundRead | null)[], r = GROUND_RUN, joined?: readonly boolean[]): number[][] {
   const runs: number[][] = [];
   let cur: number[] = [];
   const close = () => { if (cur.length >= 2) runs.push(cur); cur = []; };
   fd.plots.forEach((_, i) => {
-    const g = groundOf(fd, i), c = reads[i]?.colour ?? null;
-    if (!g || !c) { close(); return; }
+    const g = groundOf(fd, i), c = reads[i]?.colour ?? null, eye = !!joined?.[i] && (cur.length > 0 ? !!joined[cur.at(-1)!] : !!joined[i + 1] && !!groundOf(fd, i + 1));
+    if (!g || (!c && !eye)) { close(); return; }
     const prev = cur.length ? reads[cur.at(-1)!]?.colour : null;
-    if (prev && otherFinish(c, prev, r)) close();
+    if (prev && c && otherFinish(c, prev, r) && !eye) close();
     cur.push(i);
   });
   close();
@@ -73,9 +78,9 @@ export function groundRuns(fd: FaceDesigns, reads: (GroundRead | null)[], r = GR
 
 export interface GroundRunSettled { pands: string[]; topM: number; source: 'strip' | 'drawn'; moved: string[]; colour?: string; receipt: string }
 
-export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (GroundRead | null)[], r = GROUND_RUN): GroundRunSettled[] {
+export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (GroundRead | null)[], r = GROUND_RUN, joined?: readonly boolean[]): GroundRunSettled[] {
   const out: GroundRunSettled[] = [];
-  for (const run of groundRuns(fd, reads, r)) {
+  for (const run of groundRuns(fd, reads, r, joined)) {
     const usable = run.filter(i => plots[i] && plots[i].groundStoreys === 1 && plots[i].storeyHeightsM.length >= 2);
     if (usable.length < 2) continue;
     const pands = run.map(i => fd.plots[i].pandId), short = (i: number) => fd.plots[i].pandId.slice(-6);
@@ -113,7 +118,7 @@ export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (G
       if (x.where === 'variant' && fd.plots.some((q, j) => !run.includes(j) && q.design === fd.plots[x.i].design && groundOf(fd, j)?.g === x.g)) { notes.push(`${short(x.i)} keeps its ground colour (its type's ground variant is drawn outside the run)`); continue; }
       x.g.colour = colour; recoloured.push(short(x.i));
     }
-    const receipt = `lean ground run (groundRun.ts): plots ${run.map(short).join(', ')} read one ground finish on the strip; one ground storey top at ${top} m (${measured ? `the strip's band line over ${tops.length} plot(s)` : 'the median drawn top'})${moved.length ? `: ${moved.join(', ')}` : ', all within ' + r.tol + ' m'}${recoloured.length ? `; ground colour ${colour} on ${recoloured.join(', ')}` : ''}${notes.length ? `; ${notes.join('; ')}` : ''}`;
+    const receipt = `lean ground run (groundRun.ts): plots ${run.map(short).join(', ')} read one ground finish ${joined && run.some(i => joined[i]) ? 'by eye (front read groundRun) and on the strip' : 'on the strip'}; one ground storey top at ${top} m (${measured ? `the strip's band line over ${tops.length} plot(s)` : 'the median drawn top'})${moved.length ? `: ${moved.join(', ')}` : ', all within ' + r.tol + ' m'}${recoloured.length ? `; ground colour ${colour} on ${recoloured.join(', ')}` : ''}${notes.length ? `; ${notes.join('; ')}` : ''}`;
     for (const i of run) {
       const d = fd.designs.find(x => x.id === fd.plots[i].design)!;
       const host = (d.design ?? d.type) as {notes?: string[]} | undefined;

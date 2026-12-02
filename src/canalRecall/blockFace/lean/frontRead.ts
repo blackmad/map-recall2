@@ -165,15 +165,34 @@ export const READ_ERKERS = ['none', 'white', 'brick', 'unsure'] as const;
 /** Round 12: what covers the front in the photo. scaffold (a scaffold, with or without sheeting) or screen (a construction
  * screen, hoarding or printed wrap over the front): the author would draw the wrap (ruysdael-59-99's sheeted plot). */
 export const READ_SCREENS = ['none', 'scaffold', 'screen'] as const;
+/**
+ * Round B item 2 (David 2026-12-02, the Fable critique: "make the description say what the photos show"): five more
+ * questions per plot, each answered with the evidence. Optional in the type: an answer cached before round B has none.
+ *  - frame: the window frame colour class (white, cream, dark, colour), settled into `palette.frame` when the strip's
+ *    frame measurement (frameRead.ts) has no reading of its own;
+ *  - roof: whether the roof over the cornice is seen at all (visible, hidden by a tree, hidden behind a parapet, not in
+ *    the frame); a hidden roof gets the cornice only, the reason printed (frontAnswers.ts), never a neighbour's roof;
+ *  - groundRun: the ground storey belongs to one shop or one stucco run across neighbouring plots (groundRun.ts);
+ *  - transient: what stands in front of the building now (scaffold, a screen or hoarding, boarded windows, a lit shop
+ *    interior, graffiti shutters); the building behind it draws in its plain period default, never the transient.
+ */
+export const READ_FRAMES = ['white', 'cream', 'dark', 'colour', 'unsure'] as const;
+export const READ_ROOFS = ['visible', 'tree', 'parapet', 'not-in-frame'] as const;
+export const READ_GROUND_RUNS = ['own', 'shop-run', 'stucco-run'] as const;
+export const READ_TRANSIENTS = ['none', 'scaffold', 'screen', 'boarded', 'lit-shop', 'shutter'] as const;
 export interface FrontReadFields {
   gable: typeof READ_GABLES[number]; stepCap: typeof READ_STEP_CAPS[number]; windowHead: typeof READ_HEADS[number];
   ground: typeof READ_GROUNDS[number]; erker: typeof READ_ERKERS[number]; cols: number; wideCols: number; colsSure: boolean;
+  frame?: typeof READ_FRAMES[number]; roof?: typeof READ_ROOFS[number]; groundRun?: typeof READ_GROUND_RUNS[number];
+  transient?: typeof READ_TRANSIENTS[number]; evidence?: string;
 }
 /** The round-5 fields of one plot's read, or undefined when the answer predates them. */
 export function readFields(r: FrontReadPlot): FrontReadFields | undefined {
   if (r.gable === undefined || r.windowHead === undefined || r.ground === undefined) return undefined;
   // 'mixed' was an option of the first round-5 read (every ruysch plot answered it); it is no head kind.
-  return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: (r.windowHead as string) === 'mixed' ? 'unsure' : r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0};
+  return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: (r.windowHead as string) === 'mixed' ? 'unsure' : r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0,
+    ...(r.frame ? {frame: r.frame} : {}), ...(r.roof ? {roof: r.roof} : {}), ...(r.groundRun ? {groundRun: r.groundRun} : {}),
+    ...(r.transient ? {transient: r.transient} : {}), ...(r.evidence ? {evidence: r.evidence} : {})};
 }
 export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string; screen?: typeof READ_SCREENS[number] }
 
@@ -181,20 +200,33 @@ export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; fam
  * Round 12 candidate screening: a face with a plot read under scaffold or a construction screen is held after the front
  * read (~12k tokens), before the author (~200k): the photo shows the wrap, not the front. Answers cached before round 12
  * carry no `screen` and never hold.
+ * Round B item 2: a round-B answer (one with `transient`) holds only when more than `SCREEN_HOLD_SHARE` of the plots are
+ * wrapped; a lesser wrap draws the plots behind it in their plain period default (the series' design), said on the sheet
+ * as read, not drawn (ruysdael-59-99: one sheeted plot of 21 held the whole face).
  */
+export const SCREEN_HOLD_SHARE = 0.5;
+const wrapped = (p: FrontReadPlot) => p.screen === 'scaffold' || p.screen === 'screen' || p.transient === 'scaffold' || p.transient === 'screen';
 export function screenedHold(plots: readonly FrontReadPlot[], pandIds: readonly string[]): string | null {
-  const hit = plots.filter(p => p.screen === 'scaffold' || p.screen === 'screen');
+  const hit = plots.filter(wrapped);
   if (!hit.length) return null;
-  return `${hit.length} of ${pandIds.length} plot(s) under scaffold or a construction screen in the photo: ${hit.map(p => `${p.n} ${(pandIds[p.n - 1] ?? '?').slice(-6)} ${p.screen}`).join(', ')}`;
+  if (plots.some(p => p.transient !== undefined) && hit.length <= SCREEN_HOLD_SHARE * pandIds.length) return null;
+  return `${hit.length} of ${pandIds.length} plot(s) under scaffold or a construction screen in the photo: ${hit.map(p => `${p.n} ${(pandIds[p.n - 1] ?? '?').slice(-6)} ${wrapped({...p, transient: undefined}) ? p.screen : p.transient}`).join(', ')}`;
 }
+/** Round B: the plots a transient state covers, as "read, not drawn" lines for the sheet (empty for cached answers). */
+export function transientLines(plots: readonly FrontReadPlot[], pandIds: readonly string[]): string[] {
+  return plots.filter(p => p.transient && p.transient !== 'none').map(p => `plot ${p.n} ${(pandIds[p.n - 1] ?? '?').slice(-6)}: ${TRANSIENT_WORDS[p.transient!]} in the photo${p.evidence ? ` (${p.evidence})` : ''}; read, not drawn: the building behind it draws in its plain period default`);
+}
+const TRANSIENT_WORDS: Record<typeof READ_TRANSIENTS[number], string> = {none: '', scaffold: 'scaffold', screen: 'a construction screen or hoarding', boarded: 'boarded windows', 'lit-shop': 'a lit shop interior', shutter: 'roller or graffiti shutters'};
 export interface FrontReadAnswer { plots: FrontReadPlot[] }
 
 export const FRONT_READ_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['plots'],
-  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure', 'screen'],
+  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure', 'screen', 'frame', 'roof', 'groundRun', 'transient', 'evidence'],
     properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...READ_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'},
       gable: {type: 'string', enum: [...READ_GABLES]}, stepCap: {type: 'string', enum: [...READ_STEP_CAPS]}, windowHead: {type: 'string', enum: [...READ_HEADS]},
-      ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}, screen: {type: 'string', enum: [...READ_SCREENS]}}}}},
+      ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}, screen: {type: 'string', enum: [...READ_SCREENS]},
+      frame: {type: 'string', enum: [...READ_FRAMES]}, roof: {type: 'string', enum: [...READ_ROOFS]}, groundRun: {type: 'string', enum: [...READ_GROUND_RUNS]},
+      transient: {type: 'string', enum: [...READ_TRANSIENTS]}, evidence: {type: 'string'}}}}},
 } as const;
 
 export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rectified Amsterdam street photo with a height ruler drawn on it. You never guess colours as numbers and never describe anything else.
@@ -208,12 +240,17 @@ export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rec
    erker: a projecting bay window on the upper storeys: none, white (painted or stucco), brick; unsure.
    cols: the separate window openings on a typical upper storey (a wide window of two lights side by side counts once); wideCols: how many of those are wide; colsSure: false when trees, balconies or the crop make the count doubtful.
    screen: what covers the front: none (the front itself is seen, trees and parked vans included), scaffold (a scaffold stands in front of it, sheeted or not), screen (a construction screen, hoarding or printed wrap hides the front).
+   frame: the colour of the upper window frames: white (bright white paint), cream (off-white, ivory, sand), dark (black, anthracite, dark brown or dark green that reads near-black), colour (a clear colour: green, red, blue, brown wood); unsure when the frames cannot be told.
+   roof: whether the roof over the cornice can be seen: visible (roof slope, dormers or a gable seen over the cornice), tree (a tree crown hides what is over the cornice), parapet (a raised parapet or balustrade hides it; also a flat roof), not-in-frame (the photo's top cuts it off).
+   groundRun: own (this plot's ground storey is its own), shop-run (one shopfront runs across this plot and a neighbour), stucco-run (one plastered or painted ground band runs across this plot and a neighbour with one finish and one top line).
+   transient: what stands in front of the building now, not the building: none, scaffold, screen (hoarding or printed wrap), boarded (windows boarded or blinded with panels), lit-shop (a lit shop interior or posters behind the glass), shutter (closed roller or graffiti shutters).
+   evidence: one short sentence per plot saying what in the photo shows the frame, roof, groundRun and transient answers.
 Answer only with JSON matching the schema.`;
 
 export function frontReadPrompt(a: {street: string; plots: number; images: string[]}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right on the labels over the photo.
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth, gable, stepCap, windowHead, ground, erker, cols, wideCols, colsSure, screen and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
+The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth, gable, stepCap, windowHead, ground, erker, cols, wideCols, colsSure, screen, frame, roof, groundRun, transient, evidence and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
 }
 
 /** How far a cornice read may sit from the skyline / 3DBAG before it is refused (a misread line, not a front). */
