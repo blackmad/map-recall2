@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Faces rounds 8–9: white sashes, inline images, colour patch (2026-12-02)
+
+**White sashes (round 8).** The kit has drawn `windowFrames.frame` (0.04–0.18 m) since the belt fronts, but the lean digest listed only fields already seen on installed faces, so no lean author was ever offered it. The digest now proposes a 0.11–0.14 m white frame for painted timber sashes. bellamy-127-141 went to good (slim white sashes at photo size) and heije-40-56 reads whiter at eye level.
+
+**Casements (round 9).** The author did pick `casement-triple` on honthorst, but its 0.05 m mullions were invisible. `lightPiers()` (fit.ts) now gives casement kinds whose lights stand apart a mullion as wide as `windowFrames.frame`, and the mullion cap goes from 0.08 to 0.18. The 70 installed intents are byte-identical, since none combines `windowFrames` with a casement kind.
+
+**Inline images (round 9).** `scripts/lib/modelCall.ts` now sends images inline over stream-json. The Read tool's second turn, which billed the whole prompt twice, is gone. The author pass dropped from ~71k to ~41k tokens on 17-plot faces and revise calls from ~45k to 20–29k, so long faces get a revise within 200k. The parser finds the CLI's result event by `type`, because its keys come in no fixed order. The image-call estimate is refitted on 27 calls.
+
+**Colour patch (round 9),** two measurement bugs:
+- The family clamp pulled every patch back to L* 40. A patch now keeps the family's hue and chroma: lighter readings keep their own lightness up to the box plus 10, and darker readings stop at the inner box.
+- One face-wide ratio from a mixed strip. Each design now takes the median ratio of its own well-exposed plots and is left as authored when fewer than half are readable.
+
+**Faces.** Round 8 staged ruysdaelkade-15-55, bree-151-195, bree-152-192 and maes-32-42 as new faces, and re-staged heije-40-56, honthorst-42-50, hooch-30-48 and bellamy-127-141. Round 9 adds maes-113-121 (good, stages), maes-106-114 and mieris-14-22. Honthorst comes out fair-good: its white three-light windows read and it stages, though its right-hand plots lean pink.
+
+On a 17-plot face one revise can make structure worse: bree-151-195 got free-standing gables and a red roof band.
+
 ## Munttoren, Westerkerk nave and Nieuwe Kerk colours (2026-12-02)
 
 Each tag rests on at least two dated frames that agree within about ±10 % on lightness. The ratios inside each frame are trusted over absolute hue, because the 2025 frames have a cyan cast.
