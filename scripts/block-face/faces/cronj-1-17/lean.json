@@ -1,6 +1,6 @@
 {
  "face": "cronj-1-17",
- "startedAt": "2026-12-02T04:50:23.045Z",
+ "startedAt": "2026-12-02T05:38:24.865Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -339,7 +339,7 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 30665,
@@ -347,12 +347,12 @@
      "output": 7248,
      "total": 37915
     },
-    "ms": 69054,
+    "ms": 1,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 14701,
@@ -360,12 +360,12 @@
      "output": 1313,
      "total": 18044
     },
-    "ms": 10909,
+    "ms": 1,
     "repair": true
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 17736,
@@ -373,7 +373,7 @@
      "output": 3981,
      "total": 23747
     },
-    "ms": 29172,
+    "ms": 0,
     "repair": true
    }
   ],
@@ -582,6 +582,13 @@
     "settled": []
    }
   ],
+  "seriesCell": [
+   {
+    "pand": "0363100012141046",
+    "design": "d4",
+    "receipt": "d4 draws 5 bays at 3.06 m on its widest plot; 141046 is 6.08 m (1.22 m bays): 2 bays at the series pitch, the strip reads no windows there"
+   }
+  ],
   "windows": [
    {
     "design": "d1",
@@ -632,174 +639,167 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 26652,
-    "note": "Plots 3-4 lose the cream cornice the photo doesn't show and are redrawn with their two-axis layout (one narrow axis, one wide axis, mirrored between the two plots); plot 6's dormer moves right and gets wider to match the photo.",
+    "tokens": 26854,
+    "note": "Plots 3 and 4 now have two axes each (a narrow window beside a wide one), with no cream cornice; plots 1 and 2 get shorter top windows; plots 6 and 7 get a dark brick ground storey; and plot 6's dormer moves to the right.",
     "applied": [
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d2",
-      "scope": "front",
-      "field": "crowns.main.cornice",
-      "valueJson": "\"none\"",
-      "why": "Plots 3-4 photo: the brick wall runs straight up to a thin grey gutter under the roof face. There is no cream cornice band like the one the render draws."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "design": null,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "0",
-      "why": "Plot 3 photo: the black doors are on the ground floor at the left."
-     },
      {
       "op": "set",
       "plot": 4,
       "design": null,
+      "front": null,
       "scope": "front",
       "field": "doorBay",
       "valueJson": "1",
-      "why": "Plot 4 photo: the black double doors sit in the right axis."
+      "why": "Plot 4's paired doors are under the right-hand narrow axis, which is bay 1 once the front has two bays."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "front": null,
+      "scope": "front",
+      "field": "crowns.main.cornice",
+      "valueJson": "\"none\"",
+      "why": "On plots 3 and 4 the brick runs straight up to the grey roof edge. There is no cream cornice band like the one the render draws."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "front": null,
+      "scope": "front",
+      "field": "windowHeights",
+      "valueJson": "[0.45,0.62,0.35]",
+      "why": "The top storey of plots 1 and 2 has low strip windows and small squares, clearly shorter than the render's top windows."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "front": null,
+      "scope": "front",
+      "field": "paintedStoreys",
+      "valueJson": "{\"storeys\":[0],\"colour\":\"#3e3430\"}",
+      "why": "Plots 6 and 7 have a dark brown-black brick ground storey under the white band, below the lighter red brick above it."
      },
      {
       "op": "set",
       "plot": 6,
       "design": null,
+      "front": null,
       "scope": "front",
       "field": "dormerAt",
-      "valueJson": "[{\"from\":0.66,\"to\":0.92}]",
-      "why": "Plot 6 photo: the single white flat-topped dormer sits toward the right of the roof and is wider than the narrow one drawn left of centre."
+      "valueJson": "[{\"from\":0.68,\"to\":0.9}]",
+      "why": "Plot 6's white flat dormer sits at the right of its roof, not left of centre, and is wider than the narrow slot the render draws."
      },
      {
       "op": "set",
-      "plot": 3,
-      "design": null,
+      "plot": null,
+      "design": "d2",
+      "front": null,
       "scope": "front",
       "field": "bays",
       "valueJson": "2",
-      "why": "Plot 3 photo shows two window axes: a narrow left axis (small window up top, window in the middle, paired doors below) and a wide right axis (wide windows). It does not show three."
+      "why": "Plots 3 and 4 each show two window axes per storey: a small or medium window beside one wide multi-light window (top: small square plus wide strip). The render draws three axes."
      },
      {
       "op": "set",
-      "plot": 3,
-      "design": null,
+      "plot": null,
+      "design": "d2",
+      "front": null,
       "scope": "front",
       "field": "bayWidths",
       "valueJson": "[1,1.8]",
-      "why": "Plot 3 photo: a narrow left axis beside a wide right axis with wide multi-light windows."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "design": null,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "Plot 4 photo shows two axes: a wide window up top on the left with a small window on the right, and the doors below on the right."
-     },
-     {
-      "op": "set",
-      "plot": 4,
-      "design": null,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1.8,1]",
-      "why": "Plot 4 photo: a wide left axis (wide top window) and a narrow right axis (small top window, pair of doors)."
+      "why": "On plot 3 the narrow axis is on the left and the wide axis on the right, on every storey."
      }
     ],
-    "refused": [],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": 4,
+       "design": null,
+       "front": null,
+       "scope": "front",
+       "field": "bayWidths",
+       "valueJson": "[1.8,1]",
+       "why": "Plot 4 mirrors plot 3: the wide strip window is on the left, the small window and the paired black doors are on the right."
+      },
+      "why": "Invalid block face cronj-1-17: |  - Invalid intent cronj-082065: |  - front front0.bayWidths: 3 relative widths (one per axis), each 0.15..8"
+     }
+    ],
     "guard": {
      "kept": [
-      "d2",
+      "d1",
+      "d4",
       "own-141046"
      ],
      "worse": [
-      {
-       "design": "own-082509",
-       "checks": true,
-       "shape": false,
-       "why": "failing self-checks 2 -> 3"
-      },
       {
        "design": "own-082065",
        "checks": true,
        "shape": false,
        "why": "failing self-checks 1 -> 2"
+      },
+      {
+       "design": "d2",
+       "checks": true,
+       "shape": false,
+       "why": "failing self-checks 3 -> 4"
       }
      ],
      "dropped": [
       {
        "patch": {
         "op": "set",
-        "plot": 3,
-        "design": null,
-        "scope": "front",
-        "field": "doorBay",
-        "valueJson": "0",
-        "why": "Plot 3 photo: the black doors are on the ground floor at the left."
-       },
-       "why": "failing self-checks 2 -> 3"
-      },
-      {
-       "patch": {
-        "op": "set",
         "plot": 4,
         "design": null,
+        "front": null,
         "scope": "front",
         "field": "doorBay",
         "valueJson": "1",
-        "why": "Plot 4 photo: the black double doors sit in the right axis."
+        "why": "Plot 4's paired doors are under the right-hand narrow axis, which is bay 1 once the front has two bays."
        },
        "why": "failing self-checks 1 -> 2"
       },
       {
        "patch": {
         "op": "set",
-        "plot": 3,
-        "design": null,
+        "plot": null,
+        "design": "d2",
+        "front": null,
         "scope": "front",
-        "field": "bays",
-        "valueJson": "2",
-        "why": "Plot 3 photo shows two window axes: a narrow left axis (small window up top, window in the middle, paired doors below) and a wide right axis (wide windows). It does not show three."
+        "field": "crowns.main.cornice",
+        "valueJson": "\"none\"",
+        "why": "On plots 3 and 4 the brick runs straight up to the grey roof edge. There is no cream cornice band like the one the render draws."
        },
-       "why": "failing self-checks 2 -> 3"
+       "why": "failing self-checks 3 -> 4"
       },
       {
        "patch": {
         "op": "set",
-        "plot": 3,
-        "design": null,
+        "plot": null,
+        "design": "d2",
+        "front": null,
+        "scope": "front",
+        "field": "bays",
+        "valueJson": "2",
+        "why": "Plots 3 and 4 each show two window axes per storey: a small or medium window beside one wide multi-light window (top: small square plus wide strip). The render draws three axes."
+       },
+       "why": "failing self-checks 3 -> 4"
+      },
+      {
+       "patch": {
+        "op": "set",
+        "plot": null,
+        "design": "d2",
+        "front": null,
         "scope": "front",
         "field": "bayWidths",
         "valueJson": "[1,1.8]",
-        "why": "Plot 3 photo: a narrow left axis beside a wide right axis with wide multi-light windows."
+        "why": "On plot 3 the narrow axis is on the left and the wide axis on the right, on every storey."
        },
-       "why": "failing self-checks 2 -> 3"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": 4,
-        "design": null,
-        "scope": "front",
-        "field": "bays",
-        "valueJson": "2",
-        "why": "Plot 4 photo shows two axes: a wide window up top on the left with a small window on the right, and the doors below on the right."
-       },
-       "why": "failing self-checks 1 -> 2"
-      },
-      {
-       "patch": {
-        "op": "set",
-        "plot": 4,
-        "design": null,
-        "scope": "front",
-        "field": "bayWidths",
-        "valueJson": "[1.8,1]",
-        "why": "Plot 4 photo: a wide left axis (wide top window) and a narrow right axis (small top window, pair of doors)."
-       },
-       "why": "failing self-checks 1 -> 2"
+       "why": "failing self-checks 3 -> 4"
       }
      ]
     }
@@ -864,7 +864,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5",
+      "detail": "window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5",
       "design": "d4"
      },
      {
@@ -963,10 +963,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.21); 082065 hue -13 deg; 144602 hue -61 deg, too saturated (+0.20); 141046 hue -77 deg, too saturated (+0.27), too light (+0.32); 098579 too saturated (+0.31), too light (+0.13)"
+      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.21); 082065 hue -13 deg; 144602 hue -61 deg, too saturated (+0.20); 141046 hue -75 deg, too saturated (+0.27), too light (+0.32); 098579 too saturated (+0.31), too light (+0.13)"
      }
     ],
-    "triangles": 8593,
+    "triangles": 7909,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1030,7 +1030,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5",
+      "detail": "window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5",
       "design": "d4"
      },
      {
@@ -1129,10 +1129,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.21); 082065 hue -13 deg; 144602 hue -61 deg, too saturated (+0.20); 141046 hue -76 deg, too saturated (+0.28), too light (+0.32); 098579 too saturated (+0.31), too light (+0.13)"
+      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.21); 082065 hue -13 deg; 144602 hue -61 deg, too saturated (+0.20); 141046 hue -76 deg, too saturated (+0.27), too light (+0.32); 098579 too saturated (+0.31), too light (+0.13)"
      }
     ],
-    "triangles": 8593,
+    "triangles": 7909,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1196,7 +1196,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5",
+      "detail": "window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5",
       "design": "d4"
      },
      {
@@ -1295,10 +1295,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.15); 082065 hue -26 deg; 144602 hue -61 deg, too saturated (+0.21); 141046 hue -76 deg, too saturated (+0.13), too light (+0.19); 098579 too saturated (+0.22)"
+      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.15); 082065 hue -26 deg; 144602 hue -61 deg, too saturated (+0.21); 141046 hue -76 deg, too saturated (+0.13), too light (+0.20); 098579 too saturated (+0.22)"
      }
     ],
-    "triangles": 8593,
+    "triangles": 7909,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1362,7 +1362,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5",
+      "detail": "window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5",
       "design": "d4"
      },
      {
@@ -1461,10 +1461,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.14); 082065 hue -24 deg; 144602 hue -61 deg, too saturated (+0.22); 141046 hue -76 deg, too saturated (+0.18), too light (+0.22); 098579 too saturated (+0.21)"
+      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.14); 082065 hue -24 deg; 144602 hue -61 deg, too saturated (+0.22); 141046 hue -76 deg, too saturated (+0.18), too light (+0.23); 098579 too saturated (+0.21)"
      }
     ],
-    "triangles": 8593,
+    "triangles": 7909,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1480,8 +1480,8 @@
      },
      {
       "id": "install-audit",
-      "pass": false,
-      "detail": "the install's GLB audit refuses this compile: FAIL opening-outside: 2 of 305 opening parts reach past their wall's silhouette or through a roof plane (0.966 m2 in all; worst 0.755 m2 2a3a42_glass at (15.8, 11.1, 0.1)); FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: opening-outside-parts 2 > baseline 0; opening-outside-m2 0.97 > baseline 0"
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
      },
      {
       "id": "opening-rows",
@@ -1528,7 +1528,7 @@
      {
       "id": "opening-cols",
       "pass": false,
-      "detail": "window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5",
+      "detail": "window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5",
       "design": "d4"
      },
      {
@@ -1603,13 +1603,13 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (4 storey reading(s))",
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.16 (4 storey reading(s))",
       "design": "d1"
      },
      {
       "id": "window-size",
-      "pass": false,
-      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.37 (2 storey reading(s)); drawn windows shorter than the photo's",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
       "design": "d2"
      },
      {
@@ -1627,10 +1627,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.14); 082065 hue -24 deg; 144602 hue -61 deg, too saturated (+0.22); 141046 hue -76 deg, too saturated (+0.18), too light (+0.22); 098579 too saturated (+0.21)"
+      "detail": "129435 ok; 090011 ok; 082509 too dark (-0.14); 082065 hue -24 deg; 144602 hue -61 deg, too saturated (+0.22); 141046 hue -76 deg, too saturated (+0.18), too light (+0.23); 098579 too saturated (+0.21)"
      }
     ],
-    "triangles": 8569,
+    "triangles": 8185,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1752,13 +1752,10 @@
   "sheet": "artifacts/lean-faces/cronj-1-17/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "author": 37915,
-  "author-repair": 18044,
-  "author-reconcile": 23747,
-  "revise-p2": 26652
+  "revise-p2": 26854
  },
  "status": "held:self-check",
- "why": "compile-gates: 082509/storey-height, 082065/storey-height; install-audit: the install's GLB audit refuses this compile: FAIL opening-outside: 2 of 305 opening parts reach past their wall's silhouette or through a roof plane (0.966 m2 in all; worst 0.755 m2 2a3a42_glass at (15.8, 11.1, 0.1)); FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: opening-outside-parts 2 > baseline 0; opening-outside-m2 0.97 > baseline 0; opening-cols/d3: window columns: strip 1 (100 %) vs model 2; opening-cols/d4: window columns: 141046 strip 1 vs model 5; 098579 read 5 vs model 5; eaves: 082509 model 8.06 vs strip 9; window-size/d2: d2: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.37 (2 storey reading(s)); drawn windows shorter than the photo's",
- "tokens": 106358,
- "seconds": 184
+ "why": "compile-gates: 082509/storey-height, 082065/storey-height; opening-cols/d3: window columns: strip 1 (100 %) vs model 2; opening-cols/d4: window columns: 141046 strip 1 vs model 2; 098579 read 5 vs model 5; eaves: 082509 model 8.06 vs strip 9",
+ "tokens": 26854,
+ "seconds": 70
 }

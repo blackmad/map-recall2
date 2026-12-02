@@ -43,6 +43,8 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {settleTowerRises} from '../../../src/canalRecall/blockFace/lean/towerRise.ts';
+import {holdSeriesCells} from '../../../src/canalRecall/blockFace/lean/seriesCell.ts';
+import {settleDormerTops} from '../../../src/canalRecall/blockFace/lean/dormerTop.ts';
 import {compareRoundFits, flaggedPlots, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
@@ -195,6 +197,14 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const patchedDesigns = new Set<string>();
   let patchChroma = new Map<string, number>(), patchHue = new Map<string, number>();
   const keep = (hex: string, fam: WallFamily | undefined, design: string) => patchedDesigns.has(design) ? keepHueInFamily(hex, fam, patchChroma.get(design), undefined, patchHue.get(design)) : keepInFamily(hex, fam);
+  // Round 18 (seriesCell.ts): a series keeps one window cell; a much narrower member draws fewer bays, not slits (cronj-1-17 141046).
+  let stripCounts = new Map<string, number | null>();
+  const plotWidths = new Map(ff.plots.map(p => [p.pandId, (p.px[1] - p.px[0]) / ff.pixelsPerMetre]));
+  const holdCells = () => {
+    const held = holdSeriesCells(fd, plotWidths, stripCounts);
+    for (const h of held) console.log(`${face}: series cell ${h.receipt}`);
+    if (held.length) state.stages.seriesCell = [...(state.stages.seriesCell ?? []), ...held];
+  };
   const keepFamilies = () => {
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
@@ -207,11 +217,13 @@ export async function runFace(face: string, o: RunOptions = {}) {
     // Round 13: twin crowns share one rise, gables and raised blocks carry their lights (crownSeries.ts).
     for (const n of settleCrownSeries(fd.designs, fd.plots)) console.log(`${face}: crown series ${n}`);
     for (const n of foldThinTopStoreys(fd.designs)) console.log(`${face}: storey fold ${n}`);
+    holdCells();
   };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   let gains: [number, number, number] | undefined;
   const rounds: SelfCheckRun[] = [];
+  holdCells();
   let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false, guardSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
@@ -234,6 +246,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       k--; continue;
     }
     rounds.push(run);
+    stripCounts = new Map(run.windows.filter(w => w.front === 0).map(w => [w.pandId, w.strip?.count ?? null]));
     console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
     // Window size (windowSize.ts, David 2026-12-01): after the first compile, the strip's window width, height and head
     // line per design front are written into the design's window fields (with a receipt in its notes) and the face
@@ -283,6 +296,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // Round 15 (towerRise.ts): a tower over bays rises to the photo's roof top over its bays (hofmeyr-2-14 077463).
       const towers = settleTowerRises(fd.designs, fd.plots, {img: await readRaw(ff.strip.image), ppm: ff.pixelsPerMetre, plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: eavesUse(p)}))});
       if (towers.length) state.stages.towerRise = towers;
+      // Round 18 (dormerTop.ts, continuity.photoTops): dormers no taller than the photo's roof top over their plots (beets-42-48).
+      const dormerTops = settleDormerTops(fd.continuity, {img: await readRaw(ff.strip.image), ppm: ff.pixelsPerMetre, plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px}))},
+        JSON.parse(fs.readFileSync(path.join(run.dir, 'report.json'), 'utf8')).perPand ?? []);
+      if (dormerTops.length) state.stages.dormerTop = dormerTops;
       // A white cornice the front read names (cornice.ts) and, on a face with a souterrain, each plot's entrance and base
       // from the foot read (foot-read.ts, entrance.ts); a door off a short stoop is read, not drawn (a schema limit).
       const cornices = whiteCornices(fd, frNotes);
@@ -296,7 +313,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       }
       // A souterrain or a base door moves the storey lines: the windows are settled again on the next render (r0b).
       baseChanged = souterrains.length > 0 || entrances.some(e => e.mode === 'design' || e.mode === 'plot');
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size || souterrains.length || skyRoofs.length || towers.length || dormerTops.length || cornices.length || entrances.some(e => e.mode !== 'skip' && e.mode !== 'read-not-drawn')) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}${souterrains.length ? `; souterrain on ${souterrains.map(x => x.design).join(', ')}` : ''}${skyRoofs.length ? `; flat roof on ${skyRoofs.map(x => x.design).join(', ')}` : ''}${towers.length ? `; tower ${towers.map(x => `${x.design} (${x.receipt})`).join(', ')}` : ''}${cornices.length ? `; white cornice on ${cornices.map(x => x.design).join(', ')}` : ''}${entrances.length ? `; entrances ${entrances.map(e => `${e.pandId.slice(-6)} ${e.mode}`).join(', ')}` : ''}; recompiling`);
