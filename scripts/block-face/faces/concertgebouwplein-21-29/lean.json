@@ -1,0 +1,883 @@
+{
+ "face": "concertgebouwplein-21-29",
+ "startedAt": "2026-12-02T03:48:08.585Z",
+ "models": {
+  "author": "claude-opus-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012065378",
+     "address": "Concertgebouwplein 21",
+     "year": 1915,
+     "widthM": 8.34,
+     "eaves": {
+      "bagM": 11.73,
+      "skylineM": 12.6,
+      "useM": 12.6,
+      "why": "strip skyline 12.6 m (3DBAG 11.73)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#443c21",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012097766",
+     "address": "Concertgebouwplein 23",
+     "year": 1915,
+     "widthM": 9.15,
+     "eaves": {
+      "bagM": 11.76,
+      "skylineM": 12.63,
+      "useM": 12.63,
+      "why": "strip skyline 12.63 m (3DBAG 11.76)"
+     },
+     "storeys": {
+      "bag": 3,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#3e3424",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012124673",
+     "address": "Concertgebouwplein 25",
+     "year": 1915,
+     "widthM": 9.13,
+     "eaves": {
+      "bagM": 11.8,
+      "skylineM": 12.53,
+      "useM": 12.53,
+      "why": "strip skyline 12.53 m (3DBAG 11.80)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#533b29",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012102212",
+     "address": "Concertgebouwplein 27",
+     "year": 1915,
+     "widthM": 8.94,
+     "eaves": {
+      "bagM": 11.77,
+      "skylineM": 13.4,
+      "useM": 13.4,
+      "why": "strip skyline 13.4 m (3DBAG 11.77)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#443020",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012144118",
+     "address": "Concertgebouwplein 29",
+     "year": 1915,
+     "widthM": 11.39,
+     "eaves": {
+      "bagM": 19.1,
+      "skylineM": 19.75,
+      "useM": 19.75,
+      "why": "strip skyline 19.75 m (3DBAG 19.10)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#3a402e",
+     "ground": "office",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      12.6,
+      12.6
+     ],
+     "wall": [
+      "#443c21",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      12.63,
+      12.7
+     ],
+     "wall": [
+      "#3e3424",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      12.53,
+      12.5
+     ],
+     "wall": [
+      "#533b29",
+      "#955e49"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      13.4,
+      12.5
+     ],
+     "wall": [
+      "#443020",
+      "#926045"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      19.75,
+      19.5
+     ],
+     "wall": [
+      "#3a402e",
+      "#945f48"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Stucco cornice with dentils at ~12.6 m; taller block rising at left edge belongs to neighbour. Tree covers lower front.",
+    "2: Stucco cornice with dentils, flat roofline; tree in front partly hides it.",
+    "3: White stucco cornice with dentils, flat top at ~12.5 m.",
+    "4: Stucco cornice with dentils at ~12.5 m; tree hides the left part; taller neighbour block at right.",
+    "5: Taller corner block; flat roof cornice/parapet at ~19.5 m above a loggia attic; tree covers much of front."
+   ]
+  },
+  "corniceBands": [
+   "#5e6554",
+   "#4f4e3b",
+   "#4c5646",
+   "#3e4737",
+   "#3d4938"
+  ],
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012065378",
+      "0363100012097766",
+      "0363100012124673",
+      "0363100012102212"
+     ],
+     "crowns": [
+      [
+       "0363100012065378",
+       "0363100012097766",
+       "0363100012124673"
+      ],
+      [
+       "0363100012102212"
+      ]
+     ],
+     "mirrored": [
+      "0363100012097766",
+      "0363100012124673"
+     ]
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012144118"
+     ],
+     "crowns": [
+      [
+       "0363100012144118"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 22220,
+     "cacheRead": 2028,
+     "output": 4015,
+     "total": 28265
+    },
+    "ms": 37290,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 14940,
+     "cacheRead": 2028,
+     "output": 1541,
+     "total": 18511
+    },
+    "ms": 12365,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "firstErrors": [
+     "Invalid block face concertgebouwplein-21-29-d1:",
+     "Invalid intent concertgebouwplein-065378:",
+     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console or iron-bracketed one)",
+     "front front0.entablature.consoles: an integer 2..24",
+     "front front0.windowShare: 0.3..0.8 of the front, on the equal-pier grid (not with bayWidths or piers \"margin\")"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     5
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "type body",
+    "changes": {
+     "windowHeights": [
+      0.55,
+      0.62,
+      0.77
+     ],
+     "headLines": [
+      0.86,
+      0.86,
+      0.9
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.6 of the storey (head 0.77) vs drawn 0.61 (3 plot(s): 097766, 124673, 102212); kept; storey 2: strip window 0.77 of the storey (head 0.97) vs drawn 0.59 (3 plot(s): 097766, 124673, 102212)",
+    "unsettled": []
+   }
+  ],
+  "skyOverCornice": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 26502,
+    "note": "Plot 5 now has five storeys: four brick storeys plus an open top loggia whose columns the kit can't draw. Its windows are narrower and line up with the photo. Plot 2 gets its brown door, and the row of plots 1-4 (d1) gets white stone lintels over its ground-floor windows; the cream stone doorcases on plots 2-4 can't be drawn with the kit fields.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "windowShare",
+      "valueJson": "0.4",
+      "why": "In the photo the upper windows of plot 5 are narrow, about 55 px, with broad brick piers. The render draws them wider."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": null,
+      "front": null,
+      "scope": "palette",
+      "field": "door",
+      "valueJson": "\"#9a5a2e\"",
+      "why": "Plot 2's front door, inside its cream stone doorcase, is clearly orange-brown varnished wood, not the near-black drawn."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "front": null,
+      "scope": "front",
+      "field": "windowSurround",
+      "valueJson": "\"stone-lintel\"",
+      "why": "On plots 3 and 4 the ground-storey windows have white stone lintels over them, which the render lacks."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "front": null,
+      "scope": "front",
+      "field": "surroundStoreys",
+      "valueJson": "[0]",
+      "why": "The white lintels appear only over the ground-storey windows; the upper windows have plain brick heads."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "storeys",
+      "valueJson": "5",
+      "why": "Photo of plot 5 shows four brick window storeys (ground, balcony-run storey, stone-balcony storey, top brick storey), then a cream entablature and a fifth open loggia storey with white columns up to the measured eaves. The render draws only four storeys, so its windows sit too high."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyHeights",
+      "valueJson": "[3.2,3.2,3.3,3.3,2.7]",
+      "why": "Storey lines in the photo are at about 140, 140, 145 and 145 px for the brick storeys and about 120 px for the loggia above the cream band. These heights line the windows up with the photo under the same eaves."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "windowHeights",
+      "valueJson": "[0.6,0.72,0.72,0.65,0.8]",
+      "why": "The photo shows tall openings between the loggia columns at the top. The lower storeys' window heights are kept in proportion."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyWindows.4",
+      "valueJson": "\"plain\"",
+      "why": "The loggia storey shows plain dark openings between white columns, not casements with toplights."
+     }
+    ],
+    "refused": [],
+    "guard": {
+     "kept": [
+      "d2",
+      "own-097766",
+      "d1"
+     ],
+     "worse": []
+    }
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/concertgebouwplein-21-29/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 4 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 065378 strip-wide 2-3 vs model 3; 097766 strip 3 vs model 3; 124673 read 3-4 vs model 3; 102212 strip-wide 3-5 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 1 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 144118 strip-wide 3-5 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.311 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "5 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.03 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "065378 hue -38 deg, too grey (-0.14), too light (+0.13); 097766 hue -22 deg; 124673 too light (+0.21); 102212 hue -26 deg, too light (+0.30); 144118 hue -75 deg, too saturated (+0.09), too light (+0.34)"
+     }
+    ],
+    "triangles": 9608,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 17.8
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/concertgebouwplein-21-29/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 4 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 065378 strip-wide 2-3 vs model 3; 097766 strip 3 vs model 3; 124673 read 3-4 vs model 3; 102212 strip-wide 3-5 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 1 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 144118 strip-wide 3-5 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.311 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "5 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "065378 hue -39 deg, too grey (-0.12), too light (+0.14); 097766 hue -21 deg, too light (+0.10); 124673 too light (+0.21); 102212 hue -22 deg, too light (+0.29); 144118 hue -75 deg, too saturated (+0.09), too light (+0.34)"
+     }
+    ],
+    "triangles": 9608,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 17.8
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/concertgebouwplein-21-29/p2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 4 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 065378 strip-wide 2-3 vs model 3; 097766 strip 3 vs model 3; 124673 read 3-4 vs model 3; 102212 strip-wide 3-5 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 1 (100 % of 1 plots) vs model 4",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 144118 strip-wide 3-5 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: none read (1 voting plots); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.311 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": true,
+      "detail": "spans contiguous"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "5 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.01 (6 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: windows not read on the strip; not gated",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "065378 hue -39 deg, too grey (-0.12), too light (+0.14); 097766 hue -21 deg, too light (+0.10); 124673 too light (+0.21); 102212 hue -22 deg, too light (+0.29); 144118 hue -75 deg, too light (+0.34)"
+     }
+    ],
+    "triangles": 9772,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4
+      ]
+     ],
+     "savedPercent": 17.5
+    }
+   }
+  ],
+  "unread": [
+   {
+    "id": "opening-rows",
+    "design": "d2",
+    "detail": "unread (1/1 plots flagged by exposure: 144118 luma 51 clip 0 %): upper window storeys: strip 1 (100 % of 1 plots) vs model 4"
+   },
+   {
+    "id": "colour",
+    "detail": "unread (5 of 5 plots flagged by exposure: 065378 luma 49 clip 0 %, 097766 luma 54 clip 0 %, 124673 luma 59 clip 0 %, 102212 luma 46 clip 0 %, 144118 luma 51 clip 0 %): strip over drawn (linear) median 0.311 (5 plots), bar 0.8-1.25"
+   }
+  ]
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "own",
+   "plots": [
+    5
+   ]
+  },
+  {
+   "id": "own-097766",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "door surround",
+   "what": "cream stone pilaster frame round the front door with a lattice fanlight, plots 1-4 (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "per-plot door colour",
+   "what": "plot 2 has a varnished brown wooden door; plots 3 and 4 black (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "ground window hood",
+   "what": "projecting stone hood/erker base over the wide ground window, plots 2-4 (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "balconies per plot",
+   "what": "plot 2 has no rail over its erker; its right axis is a wide window (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "storeys",
+   "what": "draft read 4 storeys on plots 1 and 4; photo shows 3 under the cornice (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "guard balcony rail",
+   "what": "iron rail on the guard balcony on the erker roof (second storey, right axis), plots 1, 3, 4; the guard style has no rail choice (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "entablature consoles",
+   "what": "dentilled cream entablature with no consoles; consoles cannot be set to 0, so the field is left out, plots 1-4 (plots 1, 2, 3, 4)"
+  },
+  {
+   "component": "roof loggia",
+   "what": "open top storey of cream square piers carrying a flat slab over the entablature, plot 5 (plots 5)"
+  },
+  {
+   "component": "risalit",
+   "what": "left axis projects as a brick pier/tower block with its own cream entablature, plot 5 (plots 5)"
+  },
+  {
+   "component": "door grille",
+   "what": "white decorative lattice grille over the double door and fanlight, plot 5 (plots 5)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/concertgebouwplein-21-29/intent.json",
+  "manifestEntry": "artifacts/lean-faces/concertgebouwplein-21-29/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/concertgebouwplein-21-29/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 8684,
+  "author": 28265,
+  "author-repair": 18511,
+  "revise-p2": 26502
+ },
+ "status": "staged",
+ "why": "self-check and judge pass (unread on exposure: opening-rows/d2, colour); manifest entry staged, not installed",
+ "tokens": 81962,
+ "seconds": 116
+}
