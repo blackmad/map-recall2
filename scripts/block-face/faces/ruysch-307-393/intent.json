@@ -1,0 +1,1105 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "ruysch-307-393",
+ "street": "Ruyschstraat",
+ "sources": [
+  {
+   "id": "strip-2020-04-29",
+   "kind": "street-panorama",
+   "capturedAt": "2020-04-29",
+   "image": "staging/block-face/ruysch-307-393/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T18:57:52.642Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 2 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE); face-restage lane 2026-12-02, targeted edit, no model call: the stone dormers carry pediments (dormerStyle flat -> pediment, 5 fronts/crowns), as every dormer on the strip"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "ruysch-307-393-d1",
+   "description": "Ruyschstraat 307-393: row of eleven c.1900 four-storey red-brown brick houses with three axes, a centre stack of iron balconies on stone consoles, brick relieving arches, a brick frieze cornice and white flat-topped dormers; small gables on 323 and 371 and a tall pointed gable on 347",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 4,
+    "storeyHeights": [
+     3.6,
+     3.4,
+     3.3,
+     4.7
+    ],
+    "windowHeights": [
+     0.6,
+     0.66,
+     0.66,
+     0.5
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "tympanum": "band",
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "archRing": {
+      "colour": "wall"
+     }
+    },
+    "windowSurround": "sill",
+    "bands": "storey",
+    "balconies": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "partyClip": true,
+    "entablature": {
+     "rise": 1,
+     "cap": 0.3,
+     "frieze": "wall",
+     "architrave": 0.1,
+     "consoles": 6
+    }
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "bracketed",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 0.8,
+      "setback": 0.3
+     },
+     "dormerWindow": {
+      "light": 0.7,
+      "apron": 0.12,
+      "tall": 0.55
+     }
+    },
+    "bell": {
+     "gable": "bell",
+     "cornice": "bracketed",
+     "crownAt": {
+      "from": 0.24,
+      "to": 0.6
+     },
+     "crownRise": 0.31,
+     "crownCap": "rounded",
+     "atticWindows": 1,
+     "dormers": 0
+    },
+    "neck": {
+     "gable": "neck",
+     "cornice": "bracketed",
+     "crownAt": {
+      "from": 0.27,
+      "to": 0.65
+     },
+     "crownRise": 0.3,
+     "atticWindows": 1,
+     "dormers": 0
+    },
+    "point": {
+     "gable": "bell",
+     "cornice": "bracketed",
+     "crownRise": 1,
+     "atticWindows": 1,
+     "dormers": 0,
+     "windowHead": {
+      "kind": "flat"
+     },
+     "windowSurround": "keystone",
+     "crownAt": {
+      "from": 0.1,
+      "to": 0.9
+     },
+     "crownCap": "pediment"
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 0
+    },
+    "puiRight": {
+     "basement": "none",
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "window",
+       "window",
+       "door"
+      ],
+      "evidence": "wide glazed ground window on the left, red house door on the right"
+     }
+    },
+    "puiLeft": {
+     "basement": "none",
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "door",
+       "window",
+       "window"
+      ],
+      "evidence": "dark door on the left, broad glazed ground front with white mullions"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#6b1d1e",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5b3b35",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "form": "saddle",
+    "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+    "rise": 0.3,
+    "source": "front",
+    "pitchDeg": 30
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 11 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "ruysch-307-393",
+     "pands": [
+      "155605",
+      "162696",
+      "159606",
+      "161684",
+      "155674",
+      "156748",
+      "162898",
+      "157939",
+      "163888",
+      "159831",
+      "236020"
+     ],
+     "citation": "strip.jpg 2020-04-29, plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
+    }
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012155605",
+   "slug": "ruysch-155605",
+   "address": "Ruyschstraat 307",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "paletteOverrides": {
+     "brick": "#634039",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 1 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012162696",
+   "slug": "ruysch-162696",
+   "address": "Ruyschstraat 315",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012159606",
+   "slug": "ruysch-159606",
+   "address": "Ruyschstraat 323",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "crown": "bell",
+    "paletteOverrides": {
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    },
+    "overrides": {
+     "cornice": "simple",
+     "balconies": {
+      "storeys": [
+       1,
+       2,
+       3
+      ],
+      "bays": [
+       1
+      ]
+     }
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012161684",
+   "slug": "ruysch-161684",
+   "address": "Ruyschstraat 331",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#5b3933",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012155674",
+   "slug": "ruysch-155674",
+   "address": "Ruyschstraat 339",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruyschstraat",
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.3,
+       4.7
+      ],
+      "windowHeights": [
+       0.6,
+       0.66,
+       0.66,
+       0.5
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "entablature": {
+       "rise": 1,
+       "cap": 0.3,
+       "frieze": "wall",
+       "architrave": 0.1,
+       "consoles": 6
+      },
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 0.8,
+       "setback": 0.3
+      },
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.12,
+       "tall": 0.55
+      },
+      "basement": "none",
+      "doorBay": 0
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5a3b30",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 5 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012156748",
+   "slug": "ruysch-156748",
+   "address": "Ruyschstraat 347",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "crown": "point",
+    "ground": "puiRight",
+    "doorBay": 2,
+    "paletteOverrides": {
+     "brick": "#5e3c34",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 6 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012162898",
+   "slug": "ruysch-162898",
+   "address": "Ruyschstraat 355",
+   "type": {
+    "type": "ruysch-307-393-d1",
+    "paletteOverrides": {
+     "brick": "#5b3a32",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2020-04-29 plot 7 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012157939",
+   "slug": "ruysch-157939",
+   "address": "Ruyschstraat 363G",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruyschstraat",
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.3,
+       4.7
+      ],
+      "windowHeights": [
+       0.6,
+       0.66,
+       0.66,
+       0.5
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "entablature": {
+       "rise": 1,
+       "cap": 0.3,
+       "frieze": "wall",
+       "architrave": 0.1,
+       "consoles": 6
+      },
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 0.8,
+       "setback": 0.3
+      },
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.12,
+       "tall": 0.55
+      },
+      "basement": "none",
+      "doorBay": 2
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5b3933",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 8 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012163888",
+   "slug": "ruysch-163888",
+   "address": "Ruyschstraat 371",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruyschstraat",
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.3,
+       4.7
+      ],
+      "windowHeights": [
+       0.6,
+       0.66,
+       0.66,
+       0.5
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "entablature": {
+       "rise": 1,
+       "cap": 0.3,
+       "frieze": "wall",
+       "architrave": 0.1,
+       "consoles": 6
+      },
+      "gable": "neck",
+      "cornice": "bracketed",
+      "crownAt": {
+       "from": 0.27,
+       "to": 0.65
+      },
+      "crownRise": 0.3,
+      "atticWindows": 1,
+      "dormers": 0,
+      "basement": "none",
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "door",
+        "window",
+        "window"
+       ],
+       "evidence": "dark door on the left, broad glazed ground front with white mullions"
+      },
+      "doorBay": 0,
+      "hoist": false
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5e3c35",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 9 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012159831",
+   "slug": "ruysch-159831",
+   "address": "Ruyschstraat 379",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruyschstraat",
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.3,
+       4.7
+      ],
+      "windowHeights": [
+       0.6,
+       0.66,
+       0.66,
+       0.5
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "entablature": {
+       "rise": 1,
+       "cap": 0.3,
+       "frieze": "wall",
+       "architrave": 0.1,
+       "consoles": 6
+      },
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 0.8,
+       "setback": 0.3
+      },
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.12,
+       "tall": 0.55
+      },
+      "basement": "none",
+      "doorBay": 2
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5e3d34",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 10 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012236020",
+   "slug": "ruysch-236020",
+   "address": "Ruyschstraat 389",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ruyschstraat",
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.3,
+       4.7
+      ],
+      "windowHeights": [
+       0.6,
+       0.66,
+       0.66,
+       0.5
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "archRing": {
+        "colour": "wall"
+       }
+      },
+      "windowSurround": "sill",
+      "bands": "storey",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "partyClip": true,
+      "entablature": {
+       "rise": 1,
+       "cap": 0.3,
+       "frieze": "wall",
+       "architrave": 0.1,
+       "consoles": 6
+      },
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 0.8,
+       "setback": 0.3
+      },
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.12,
+       "tall": 0.55
+      },
+      "basement": "none",
+      "doorBay": 0
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "evidence": "only a sliver of slate roof behind the cornice; white dormers stand on it; crowns from the strip: neck: crownRise 0.3 -> measured 0.19 (top 0.88 m over the cornice line)",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ffffff",
+     "door": "#1f2324",
+     "stone": "#ffffff",
+     "cornice": "#c4b5b3",
+     "brick": "#5f4134",
+     "wallTint": "measured",
+     "whitePoint": "#9fa1a2"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2020-04-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground; door alternates left/right",
+    "groundFloor": "house doors (red or black) beside two windows; 347 and 371 have wide glazed ground fronts",
+    "signage": "none",
+    "roofline": "brick frieze and moulded cornice, white flat-topped dormers (some with a spiky finial); small curved gables on 323 and 371; tall pointed gable on 347",
+    "citation": "strip.jpg 2020-04-29 plot 11 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "palette.door",
+   "what": "door colour varies per plot: red on 307, 315, 323, 331, 347, 355; black on 339, 363G, 371, 379, 389 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "crown point gable flanks",
+   "what": "347's gable has concave curved flanks rising to a pointed top with a finial, not straight rakes (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "dormer finial",
+   "what": "spiky iron/zinc ornament on the dormer lids of 355, 363G, 379, 389 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "ground arches",
+   "what": "307 has white-block-dressed arches over its ground and first-storey openings (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "crownFinial",
+   "what": "read but refused by the kit after repair, not drawn: needs a step, neck or bell gable (a flat top to stand on) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012159606",
+    "stripRow": 219,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 15.07 m and 3DBAG 15.54 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012156748",
+    "stripRow": 219,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 15.65 m and 3DBAG 15.94 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012163888",
+    "stripRow": 219,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 15 m (median of the face; skyline 14.68 m and 3DBAG 15.94 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012155605",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.72 m)"
+   },
+   {
+    "pand": "0363100012162696",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.59 m)"
+   },
+   {
+    "pand": "0363100012161684",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.5 m)"
+   },
+   {
+    "pand": "0363100012155674",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.62 m)"
+   },
+   {
+    "pand": "0363100012162898",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.98 m)"
+   },
+   {
+    "pand": "0363100012157939",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.94 m)"
+   },
+   {
+    "pand": "0363100012159831",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 16 m)"
+   },
+   {
+    "pand": "0363100012236020",
+    "stripRow": 219,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 15 m (median of 11 plots of this run; 3DBAG 15.71 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012155605",
+     "0363100012162696",
+     "0363100012159606",
+     "0363100012161684",
+     "0363100012155674",
+     "0363100012156748",
+     "0363100012162898",
+     "0363100012157939",
+     "0363100012163888",
+     "0363100012159831",
+     "0363100012236020"
+    ],
+    "evidence": "lean pipeline: design d1, one row; its roof behind the cornice is one line on strip.jpg 2020-04-29"
+   }
+  ]
+ }
+}

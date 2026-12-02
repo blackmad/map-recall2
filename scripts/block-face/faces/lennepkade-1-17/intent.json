@@ -1,0 +1,1156 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "lennepkade-1-17",
+ "street": "Jacob van Lennepkade",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/lennepkade-1-17/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T17:59:01.611Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 1 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE); pass 3 (face-kit lane 2026-12-01, targeted edits, no model call): palette.stone cream #e8dcb6 painted (strip sunlit blocks #e8e0b7), cornice heavy on d2/d3 (console entablature), jambBlocks on d3/d5/d6, jack blocks on the top storey only and 0.3 m springers on d3, doorArch + portiek over a stoop on d2/d3, wallAnchors off plot 1, plot 9 sill/transom/head courses; triangle budget held (consoles 5, d3 jamb blocks on storeys 0-1, no entablature dentils)"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "lennepkade-1-17-d3",
+   "description": "Striped neo-renaissance pair: red brick with cream stone courses and pier blocks, relieving arches with keystones on ground and first storey, deep dentil entablature on consoles, pedimented stone dormer",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 3,
+    "storeyHeights": [
+     5.3,
+     3.3,
+     4.7
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "storeys": [
+      0,
+      1
+     ],
+     "archRing": {
+      "colour": "stone",
+      "style": "springers",
+      "keystone": true,
+      "springerSize": [
+       0.3,
+       0.3
+      ]
+     }
+    },
+    "bands": "painted",
+    "bandLines": [
+     "sill",
+     "transom",
+     "head"
+    ],
+    "bandHeights": {
+     "sill": 0.2,
+     "transom": 0.18,
+     "head": 0.2
+    },
+    "bandTransomAt": 0.7,
+    "windowSurround": "jack-blocks",
+    "entablature": {
+     "rise": 1.6,
+     "cap": 0.35,
+     "frieze": "trim",
+     "architrave": 0.12,
+     "consoles": 5
+    },
+    "partyClip": true,
+    "windowShare": 0.6,
+    "windowHeights": [
+     0.62,
+     0.85,
+     0.56
+    ],
+    "headLines": [
+     0.82,
+     0.9,
+     0.78
+    ],
+    "surroundStoreys": [
+     2
+    ],
+    "jambBlocks": {
+     "count": 2,
+     "rise": 0.3,
+     "reach": 0.32,
+     "storeys": [
+      0,
+      1
+     ]
+    }
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerWindow": {
+      "light": 0.8,
+      "apron": 0.3,
+      "tall": 1.1
+     },
+     "dormerSize": {
+      "sill": 0.4,
+      "rise": 2,
+      "setback": 0.6
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "stoop-and-windows",
+     "doorBay": 0,
+     "doorArch": {
+      "span": 1.2,
+      "apex": 3
+     },
+     "doorReveal": {
+      "form": "portiek",
+      "deep": 0.9,
+      "jamb": "stone"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "#ece9e0",
+     "door": "#1f2324",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#674637",
+     "wallTint": "measured",
+     "whitePoint": "#c0c4b1",
+     "stoneMaterial": "painted"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 0.3,
+    "source": "front",
+    "pitchDeg": 30
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: door + 2 windows | first: 3 | second: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "raised ground with recessed door left over a stoop, basement windows",
+    "signage": "none",
+    "roofline": "deep cream dentil entablature on consoles; pedimented stone dormer",
+    "citation": "strip.jpg 2024-11-29 plot 4 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "lennepkade-1-17",
+     "pands": [
+      "163172",
+      "152833"
+     ],
+     "citation": "strip.jpg 2024-11-29, plots 3, 4"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): windowShare 0.6 (each plot's windows of 1.2 m over its front): strip window 1.2 m vs drawn 1.02 m (median over 1 plot(s): 163172); storey 1: strip window 0.86 of the storey (head 1.03) vs drawn 0.57 (1 plot(s): 163172); storey 2: strip window 0.5 of the storey (head 0.84) vs drawn 0.56 (1 plot(s): 163172); kept"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "lennepkade-1-17-d4",
+   "description": "Brick pair over a rusticated cream stucco ground with round-arched openings, segmental upper windows under brick arches, deep cream entablature, pedimented stone dormer",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 3,
+    "storeyHeights": [
+     5.8,
+     3.2,
+     5.4
+    ],
+    "windowHead": {
+     "kind": "segmental",
+     "storeys": [
+      1,
+      2
+     ],
+     "archRing": {
+      "colour": "wall",
+      "style": "solid"
+     }
+    },
+    "entablature": {
+     "rise": 2,
+     "cap": 0.4,
+     "frieze": "trim",
+     "architrave": 0.12,
+     "consoles": 2
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "guard",
+     "projecting": true
+    },
+    "partyClip": true,
+    "windowHeights": [
+     0.62,
+     0.58,
+     0.5
+    ],
+    "headLines": [
+     0.82,
+     0.8,
+     0.89
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "heavy",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.4,
+      "rise": 2,
+      "setback": 0.6
+     },
+     "dormerWindow": {
+      "light": 0.8,
+      "apron": 0.35,
+      "tall": 1
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 2,
+     "groundFront": {
+      "kind": "wall",
+      "bays": [
+       "window",
+       "window",
+       "door"
+      ],
+      "colour": "cream-painted",
+      "evidence": "rusticated cream stucco ground storey with two round-arched windows and an arched door recess"
+     }
+    },
+    "doorLeft": {
+     "doorBay": 0,
+     "basement": "none",
+     "groundFront": {
+      "kind": "wall",
+      "bays": [
+       "door",
+       "window",
+       "window"
+      ],
+      "colour": "cream-painted",
+      "evidence": "plot 6: arched door left, wide arched window right in cream stucco"
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "#ece9e0",
+     "door": "#1f2324",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#64473a",
+     "wallTint": "measured",
+     "whitePoint": "#bbb399",
+     "stoneMaterial": "painted"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "rise": 0.3,
+    "source": "front",
+    "pitchDeg": 30
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: 2 windows + door | first: 3 | second: 3 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "rusticated cream stucco ground with round-arched openings and stoop",
+    "signage": "none",
+    "roofline": "deep cream entablature; pedimented stone dormer",
+    "citation": "strip.jpg 2024-11-29 plot 5 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "lennepkade-1-17",
+     "pands": [
+      "156086",
+      "165613"
+     ],
+     "citation": "strip.jpg 2024-11-29, plots 5, 6"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 0.8 m vs drawn 1.22 m (median over 1 plot(s): 156086), within 12 % or no consensus; kept; storey 1: strip window 0.63 of the storey (head 1.02) vs drawn 0.56 (1 plot(s): 156086); kept; storey 2: strip window 0.7 of the storey (head 0.89) vs drawn 0.55 (1 plot(s): 156086)"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "lennepkade-1-17-d5",
+   "description": "Pair with a white painted two-storey centre erker, striped brick side axes with cream block lintels, round-arched ground openings, and a full-width pointed gable (striped brick on 11, rendered cream on 13)",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "bayWidths": [
+     0.27,
+     0.46,
+     0.27
+    ],
+    "storeys": 3,
+    "storeyHeights": [
+     5.6,
+     3.9,
+     4.1
+    ],
+    "windowHead": {
+     "kind": "round",
+     "storeys": [
+      0
+     ]
+    },
+    "windowSurround": "jack-blocks",
+    "bands": "painted",
+    "bandLines": [
+     "sill",
+     "transom",
+     "head"
+    ],
+    "bandHeights": {
+     "sill": 0.18,
+     "transom": 0.15,
+     "head": 0.18
+    },
+    "bandTransomAt": 0.7,
+    "bayWindows": {
+     "bays": {
+      "from": 1,
+      "to": 1
+     },
+     "storeys": [
+      1,
+      2
+     ],
+     "finish": "painted",
+     "cap": "flat"
+    },
+    "brickStripes": [
+     {
+      "rise": [
+       13.6,
+       17.3
+      ],
+      "pitch": 0.6,
+      "stripe": 0.15
+     }
+    ],
+    "palette": {
+     "band": "#e6dfc8"
+    },
+    "partyClip": true,
+    "jambBlocks": {
+     "count": 2,
+     "rise": 0.25,
+     "reach": 0.25,
+     "storeys": [
+      1,
+      2
+     ]
+    }
+   },
+   "crowns": {
+    "main": {
+     "gable": "point",
+     "hoist": false,
+     "cornice": "bracketed",
+     "crownAt": {
+      "from": 0,
+      "to": 1
+     },
+     "crownRise": 0.9,
+     "atticWindows": 1
+    },
+    "rendered": {
+     "gable": "point",
+     "cornice": "bracketed",
+     "crownAt": {
+      "from": 0,
+      "to": 1
+     },
+     "crownRise": 0.85,
+     "atticWindows": 1,
+     "renderedGable": {
+      "bargeboard": 0.15,
+      "colour": "#e8dfc4"
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "windows",
+     "doorBay": 0
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "#ece9e0",
+     "door": "#1f2324",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#624538",
+     "wallTint": "measured",
+     "whitePoint": "#bdb8a0",
+     "stoneMaterial": "painted"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "source": "front",
+    "rakeClear": true
+   },
+   "rhythm": {
+    "bays": "3 axes, wide centre",
+    "windowsPerStorey": "ground: arched door + 2 round-arched windows | first: 3 (white erker centre) | second: 3 (white erker centre) | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "round-arched door recess left, two round-arched windows, basement openings",
+    "signage": "none",
+    "roofline": "full-width pointed gable over a bracketed cornice; striped brick on 11, cream rendered with brick centre pier on 13",
+    "citation": "strip.jpg 2024-11-29 plot 7 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   },
+   "evidence": [
+    {
+     "face": "lennepkade-1-17",
+     "pands": [
+      "157474",
+      "161673"
+     ],
+     "citation": "strip.jpg 2024-11-29, plots 7, 8"
+    }
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012236045",
+   "slug": "lennepkade-236045",
+   "address": "Jacob van Lennepkade 1",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jacob van Lennepkade",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "casement-toplight",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [
+       5.2,
+       3.3,
+       5.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "entablature": {
+       "rise": 1.2,
+       "cap": 0.3,
+       "frieze": "trim",
+       "architrave": 0.1,
+       "consoles": 2
+      },
+      "groundFront": {
+       "kind": "pui",
+       "bays": [
+        "window",
+        "door"
+       ],
+       "colour": "cream-painted",
+       "evidence": "cream stucco ground storey with one large glazed window left and a recessed door right"
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.6,
+       "setback": 0.5
+      },
+      "partyClip": true,
+      "windowShare": 0.56,
+      "windowHeights": [
+       0.62,
+       0.67,
+       0.56
+      ],
+      "headLines": [
+       0.82,
+       0.9,
+       0.78
+      ],
+      "dormerWindow": {
+       "light": 0.7,
+       "apron": 0.35,
+       "tall": 0.9
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "#ece9e0",
+     "door": "#1f2324",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#916044",
+     "wallTint": "measured",
+     "whitePoint": "#b7ad91",
+     "stoneMaterial": "painted"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): windowShare 0.56 (each plot's windows of 1.1 m over its front): strip window 1.1 m vs drawn 0.92 m (median over 1 plot(s): 236045); storey 1: strip window 0.67 of the storey (head 0.96) vs drawn 0.54 (1 plot(s): 236045); storey 2: strip window 0.42 of the storey (head 0.67) vs drawn 0.57 (1 plot(s): 236045); kept"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "2 equal axes",
+    "windowsPerStorey": "ground: 1 large window + door | first: 2 | second: 2 | roof: 1 dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "cream stucco ground with a large window and a door",
+    "signage": "none",
+    "roofline": "cream ornamented frieze and cornice; round-topped stone dormer",
+    "citation": "strip.jpg 2024-11-29 plot 1 (lean pipeline)",
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012158679",
+   "slug": "lennepkade-158679",
+   "address": "Jacob van Lennepkade 1A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jacob van Lennepkade",
+      "basement": "stoop-and-windows",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       5.3,
+       3.5,
+       5.4
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "entablature": {
+       "rise": 2,
+       "cap": 0.4,
+       "frieze": "trim",
+       "architrave": 0.12,
+       "consoles": 4
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.4,
+       "rise": 2.2,
+       "setback": 0.6
+      },
+      "partyClip": true,
+      "windowHeights": [
+       0.62,
+       0.69,
+       0.56
+      ],
+      "headLines": [
+       0.82,
+       0.9,
+       0.78
+      ],
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1
+      },
+      "doorArch": {
+       "span": 1.2,
+       "apex": 3
+      },
+      "doorReveal": {
+       "form": "portiek",
+       "deep": 0.9,
+       "jamb": "stone"
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "#ece9e0",
+     "door": "#1a1a19",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#916044",
+     "wallTint": "measured",
+     "whitePoint": "#b0ac9b",
+     "stoneMaterial": "painted"
+    },
+    "notes": [
+     "lean window size (strip openings, windowSize.ts): width: strip window 0.8 m vs drawn 1.12 m (median over 1 plot(s): 158679), within 12 % or no consensus; kept; storey 1: strip window 0.69 of the storey (head 1.06) vs drawn 0.59 (1 plot(s): 158679); storey 2: strip window 0.45 of the storey (head 0.81) vs drawn 0.57 (1 plot(s): 158679); kept"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 windows + arched door | first: 3, centre with projecting iron balcony | second: 3, centre balconette | roof: 1 dormer",
+    "symmetry": "asymmetric ground (door right)",
+    "groundFloor": "white stone bay at the centre axis, round-arched door recess with stoop right",
+    "signage": "none",
+    "roofline": "deep cream entablature with consoles; ornate pedimented stone dormer",
+    "citation": "strip.jpg 2024-11-29 plot 2 (lean pipeline)",
+    "photoRows": [
+     2,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012163172",
+   "slug": "lennepkade-163172",
+   "address": "Jacob van Lennepkade 3",
+   "type": {
+    "type": "lennepkade-1-17-d3",
+    "paletteOverrides": {
+     "brick": "#83523c",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012152833",
+   "slug": "lennepkade-152833",
+   "address": "Jacob van Lennepkade 5",
+   "type": {
+    "type": "lennepkade-1-17-d3",
+    "paletteOverrides": {
+     "brick": "#603d2a",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012156086",
+   "slug": "lennepkade-156086",
+   "address": "Jacob van Lennepkade 7",
+   "type": {
+    "type": "lennepkade-1-17-d4"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "none"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 5 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012165613",
+   "slug": "lennepkade-165613",
+   "address": "Jacob van Lennepkade 9",
+   "type": {
+    "type": "lennepkade-1-17-d4",
+    "ground": "doorLeft",
+    "paletteOverrides": {
+     "brick": "#5e4032",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 6 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012157474",
+   "slug": "lennepkade-157474",
+   "address": "Jacob van Lennepkade 11",
+   "type": {
+    "type": "lennepkade-1-17-d5",
+    "paletteOverrides": {
+     "brick": "#7e5441",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 7 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012161673",
+   "slug": "lennepkade-161673",
+   "address": "Jacob van Lennepkade 13",
+   "type": {
+    "type": "lennepkade-1-17-d5",
+    "crown": "rendered",
+    "paletteOverrides": {
+     "brick": "#7e5441",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-29 plot 8 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012236701",
+   "slug": "lennepkade-236701",
+   "address": "Jacob van Lennepkade 15A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jacob van Lennepkade",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "bayWidths": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3,
+       3.6,
+       3.6,
+       3.8
+      ],
+      "windowHead": {
+       "kind": "relieving",
+       "storeys": [
+        1,
+        3
+       ],
+       "archRing": {
+        "colour": "wall",
+        "style": "solid",
+        "keystone": true
+       }
+      },
+      "bands": "painted",
+      "bandLines": [
+       "sill",
+       "transom",
+       "head"
+      ],
+      "bandHeights": {
+       "sill": 0.14,
+       "transom": 0.14,
+       "head": 0.16
+      },
+      "bandTransomAt": 0.7,
+      "bayWindows": {
+       "bays": {
+        "from": 0,
+        "to": 0
+       },
+       "storeys": [
+        2
+       ],
+       "finish": "painted",
+       "cap": "flat"
+      },
+      "balconies": {
+       "storeys": [
+        3
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard"
+      },
+      "groundFront": {
+       "kind": "wall",
+       "bays": [
+        "window",
+        "door",
+        "door",
+        "window"
+       ],
+       "colour": "cream-painted",
+       "evidence": "cream stucco ground storey with two dark doors between two windows"
+      },
+      "dormers": 2,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerAt": [
+       {
+        "from": 0.12,
+        "to": 0.35
+       },
+       {
+        "from": 0.63,
+        "to": 0.85
+       }
+      ],
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 1.8,
+       "setback": 0.6
+      },
+      "partyClip": true,
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1
+      },
+      "jambBlocks": {
+       "count": 1,
+       "rise": 0.3,
+       "reach": 0.25,
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      }
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "rise": 0.3,
+     "source": "front",
+     "pitchDeg": 30
+    },
+    "palette": {
+     "frame": "#ece9e0",
+     "door": "#1f2324",
+     "stone": "#e8dcb6",
+     "wallMaterial": "brick",
+     "cornice": "#e8dcb6",
+     "brick": "#634437",
+     "wallTint": "measured",
+     "whitePoint": "#bbb8a2",
+     "stoneMaterial": "painted"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "3 axes, wide left axis",
+    "windowsPerStorey": "ground: 2 windows + 2 doors | first: 3-light left + 2 | second: erker left + narrow light + 2 | third: balcony window left + 2 | roof: 2 dormers",
+    "symmetry": "asymmetric (erker stack left)",
+    "groundFloor": "cream stucco ground with two doors",
+    "signage": "none",
+    "roofline": "simple cornice over a brick dentil frieze; two pedimented stone dormers",
+    "citation": "strip.jpg 2024-11-29 plot 9 (lean pipeline)",
+    "photoRows": [
+     2,
+     5,
+     4,
+     3,
+     2
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "groundFront",
+   "what": "plot 1: ground window and door have round-arched heads in the cream stucco (plots 1)"
+  },
+  {
+   "component": "basement",
+   "what": "plot 1: basement windows under the stucco ground storey cannot be drawn together with a groundFront (plots 1)"
+  },
+  {
+   "component": "bayWindows",
+   "what": "plot 2: white painted stone bay window on the ground storey at the centre axis (bayWindows only on storeys 1-2) (plots 2)"
+  },
+  {
+   "component": "doorReveal",
+   "what": "plot 2: door in a deep round-arched brick recess with a stoop (plots 2)"
+  },
+  {
+   "component": "balconies",
+   "what": "plot 2: storey-1 balcony wider than the centre axis, on iron brackets; storey-2 is a flat balconette (plots 2)"
+  },
+  {
+   "component": "groundFront",
+   "what": "plots 5-6: rusticated stucco and round-arched ground openings (plots 5, 6)"
+  },
+  {
+   "component": "basement",
+   "what": "plots 5-6: basement windows and stoop under the stucco ground storey cannot be drawn together with a groundFront (plots 5, 6)"
+  },
+  {
+   "component": "balconies",
+   "what": "plot 5 has cast-iron box balconies on iron brackets at the centre axis; plot 6 has only shallow balconettes/flower boxes there (plots 5, 6)"
+  },
+  {
+   "component": "windowHead",
+   "what": "plots 7-8: ground-storey windows and door recess are round-arched with stone blocks, upper windows square (plots 7, 8)"
+  },
+  {
+   "component": "renderedGable",
+   "what": "plot 8: cream rendered gable with a brick centre pier framing the attic window (plots 7, 8)"
+  },
+  {
+   "component": "bayWindows",
+   "what": "plot 9: the storey-2 erker stands on stone consoles, and its roof is the storey-3 balcony (plots 9)"
+  },
+  {
+   "component": "axisWindows",
+   "what": "plot 9: storey 1 left axis is a triple window (narrow-wide-narrow) under one arch (plots 9)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012236045",
+    "stripRow": 279,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.8 m (median of 1 plots of this run; 3DBAG 14.63 m)"
+   },
+   {
+    "pand": "0363100012158679",
+    "stripRow": 263,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.2 m (median of 1 plots of this run; 3DBAG 15.46 m)"
+   },
+   {
+    "pand": "0363100012152833",
+    "stripRow": 299,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.3 m (median of 2 plots of this run; 3DBAG 15.17 m)"
+   },
+   {
+    "pand": "0363100012156086",
+    "stripRow": 259,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.3 m (median of 2 plots of this run; 3DBAG 15.02 m)"
+   },
+   {
+    "pand": "0363100012165613",
+    "stripRow": 259,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14.3 m (median of 2 plots of this run; 3DBAG 13.85 m)"
+   },
+   {
+    "pand": "0363100012157474",
+    "stripRow": 279,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 13.8 m (median of the face; skyline 14.65 m and 3DBAG 13.43 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012161673",
+    "stripRow": 279,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 13.8 m (median of the face; skyline 14.78 m and 3DBAG 13.55 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012236701",
+    "stripRow": 271,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 14 m (median of 1 plots of this run; 3DBAG 15.35 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012163172",
+     "0363100012152833"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2024-11-29"
+   },
+   {
+    "pands": [
+     "0363100012156086",
+     "0363100012165613"
+    ],
+    "evidence": "lean pipeline: design d4, one row; its roof behind the cornice is one line on strip.jpg 2024-11-29"
+   },
+   {
+    "pands": [
+     "0363100012157474",
+     "0363100012161673"
+    ],
+    "evidence": "lean pipeline: design d5, one row; its roof behind the cornice is one line on strip.jpg 2024-11-29"
+   }
+  ]
+ }
+}

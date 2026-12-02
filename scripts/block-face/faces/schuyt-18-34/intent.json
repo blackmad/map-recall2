@@ -13,284 +13,684 @@
   }
  ],
  "authoring": {
-  "author": "claude-opus-5.5 (shopping-streets-5 lane), from strip-labelled.png",
-  "passes": 1,
-  "note": "Cornelis Schuytstraat 18-34 (even), the shop end towards the Willemsparkweg: a Jugendstil block at 30-34 with a tower axis and a curved gable, then the 1890s jack-block row with two stepped gables (28, 22) and mansards with pediment dormers (26, 24, 20, 18); Organic over 26-28, Gall & Gall at 20."
+  "author": "lean-faces pipeline (author claude-opus-5-5)",
+  "passes": 3,
+  "startedAt": "2026-12-01T18:57:52.640Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge; 2 revision pass(es): render beside the photo, author patches (comparePatch.ts REVISE); face-restage lane 2026-12-02, targeted edit, no model call: plot 1 (237370) keeps the window-size lane's design (measured four-front split, the 2.5 m French windows as bayWidths/bayFill; the restage's revise pass had made it four equal fronts at 13.8 m against the strip's 11.1 m eaves), and its corner tower's windows widen to windowShare 0.72 (the open fault: tower window too small); its roof low (rise 0.3, as the restage read it)"
  },
- "continuity": {
-  "streetLevel": "shared",
-  "corniceGroups": [],
-  "identical": [],
-  "measuredEaves": [
-   {
-    "pand": "0363100012237370",
-    "front": "a",
-    "stripRow": 227,
-    "evidence": "strip 2022-03-21: the tower axis's deep eaves at row 227"
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "schuyt-18-34-d2",
+   "description": "Red-brick 3-axis house with stepped gable, white stone bands at transom height, relieving arches over the windows",
+   "body": {
+    "storeys": 3,
+    "storeyHeights": [
+     4,
+     3.2,
+     3.2
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "relieving",
+     "tympanum": "band",
+     "storeys": [
+      1,
+      2
+     ],
+     "archRing": {
+      "colour": "wall",
+      "style": "solid"
+     }
+    },
+    "bands": "painted",
+    "bandLines": [
+     "transom"
+    ],
+    "bandTransomAt": 0.7,
+    "bandHeights": {
+     "transom": 0.12
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "guard",
+     "projecting": true
+    },
+    "windowHeights": [
+     0.62,
+     0.58,
+     0.65
+    ],
+    "headLines": [
+     0.82,
+     0.8,
+     0.7
+    ]
    },
-   {
-    "pand": "0363100012237370",
-    "front": "b",
-    "stripRow": 313,
-    "evidence": "strip 2022-03-21: top of the parapet cornice at row 313"
+   "crowns": {
+    "main": {
+     "gable": "step",
+     "hoist": false,
+     "crownSteps": 3,
+     "crownRise": 1.1,
+     "crownAt": {
+      "from": 0.08,
+      "to": 0.92
+     },
+     "atticWindows": 1,
+     "cornice": "simple",
+     "crownStepCap": "point"
+    }
    },
-   {
-    "pand": "0363100012157345",
-    "stripRow": 318,
-    "evidence": "strip 2022-03-21: foot of the stepped gable at row 318"
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 2,
+     "shopfront": {
+      "colour": "#e8e6e0",
+      "fascia": true,
+      "fasciaColour": "#ece9e2",
+      "entrance": "right",
+      "glazing": "single",
+      "stallriser": "low",
+      "stallriserColour": "#e8e6e0",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#e8e6e0"
+      },
+      "sign": {
+       "text": "VNEW",
+       "mount": "fascia",
+       "align": "centre",
+       "span": 0.4,
+       "textColour": "#3a3a38"
+      },
+      "evidence": "white shopfront with fascia sign and a display window, white house door on the right"
+     }
+    },
+    "awning": {
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "fasciaColour": "#1c1c1a",
+      "entrance": "centre",
+      "glazing": "single",
+      "stallriser": "none",
+      "awning": {
+       "style": "fabric-straight",
+       "colour": "#2f5a3a"
+      },
+      "evidence": "black fascia and green awning over the grocer's display"
+     },
+     "doorBay": null
+    },
+    "house-2": {
+     "doorBay": 2,
+     "basement": "none",
+     "shopfront": null,
+     "groundFront": {
+      "kind": "pui",
+      "bays": [
+       "window",
+       "window",
+       "glazed-door"
+      ],
+      "evidence": "plot 2: glazed ground front with display glazing on a residential (BAG) ground, door at the right axis"
+     }
+    }
    },
-   {
-    "pand": "0363100012160258",
-    "stripRow": 313,
-    "evidence": "strip 2022-03-21: top of the white cornice under the mansard at row 313"
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#e8e6e0",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#876354",
+     "wallTint": "measured",
+     "whitePoint": "#baaa95"
+    }
    },
-   {
-    "pand": "0363100012235947",
-    "stripRow": 313,
-    "evidence": "strip 2022-03-21: top of the white cornice under the mansard at row 313"
+   "roof": {
+    "material": "slate",
+    "source": "front",
+    "rise": 0.3
    },
-   {
-    "pand": "0363100012166878",
-    "stripRow": 318,
-    "evidence": "strip 2022-03-21: foot of the stepped gable at row 318"
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop / pui | first: 3 | second: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "white shopfront on 5; glazed residential pui on 2",
+    "signage": "fascia sign on 5",
+    "roofline": "stepped gable with a flat crest over the row cornice",
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
    },
-   {
-    "pand": "0363100012158893",
-    "stripRow": 313,
-    "evidence": "strip 2022-03-21: top of the white cornice under the mansard at row 313"
+   "evidence": [
+    {
+     "face": "schuyt-18-34",
+     "pands": [
+      "157345",
+      "166878"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 2, 5"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 0.9 m vs drawn 0.92 m (median over 2 plot(s): 157345, 166878), within 12 % or no consensus; kept; storey 1: strip window 0.66 of the storey (head 0.8) vs drawn 0.58 (2 plot(s): 157345, 166878); kept; storey 2: strip window 0.66 of the storey (head 0.7) vs drawn 0.55 (2 plot(s): 157345, 166878)"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "schuyt-18-34-d3",
+   "description": "Orange-red brick 3-axis row houses with bracketed cornice, white transom bands, central balcony stack and an ornate stone dormer",
+   "body": {
+    "storeys": 3,
+    "storeyHeights": [
+     4,
+     3.4,
+     3.4
+    ],
+    "bays": 3,
+    "windows": "casement-toplight",
+    "windowHead": {
+     "kind": "relieving",
+     "tympanum": "band",
+     "storeys": [
+      1,
+      2
+     ],
+     "archRing": {
+      "colour": "wall",
+      "style": "solid"
+     }
+    },
+    "bands": "painted",
+    "bandLines": [
+     "transom"
+    ],
+    "bandTransomAt": 0.7,
+    "bandHeights": {
+     "transom": 0.12
+    },
+    "balconies": {
+     "storeys": [
+      1,
+      2
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "windowHeights": [
+     0.62,
+     0.74,
+     0.56
+    ],
+    "headLines": [
+     0.82,
+     0.9,
+     0.78
+    ]
    },
-   {
-    "pand": "0363100012236596",
-    "stripRow": 313,
-    "evidence": "strip 2022-03-21: top of the white cornice under the mansard at row 313"
-   }
-  ],
-  "notes": [
-   "Rows read on the strip at 40 px/m, ground row 755."
-  ]
- },
+   "crowns": {
+    "main": {
+     "gable": "cornice",
+     "hoist": false,
+     "cornice": "bracketed",
+     "dormers": 1,
+     "dormerStyle": "pediment",
+     "dormerBody": "stone",
+     "dormerSize": {
+      "sill": 0.3,
+      "rise": 2,
+      "setback": 0.5
+     },
+     "dormerWindow": {
+      "light": 0.8,
+      "apron": 0.35,
+      "tall": 1.1
+     }
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "none",
+     "doorBay": 0,
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "entrance": "centre",
+      "glazing": "single",
+      "stallriser": "low",
+      "stallriserColour": "#1c1c1a",
+      "awning": {
+       "style": "rigid",
+       "colour": "#1c1c1a"
+      },
+      "evidence": "dark shopfront under a canopy with red sign"
+     }
+    },
+    "grocer": {
+     "shopfront": {
+      "colour": "#1c1c1a",
+      "fascia": true,
+      "fasciaColour": "#1c1c1a",
+      "entrance": "centre",
+      "glazing": "single",
+      "stallriser": "none",
+      "awning": {
+       "style": "fabric-straight",
+       "colour": "#2f5a3a"
+      },
+      "evidence": "black fascia and green awning over a grocer's display"
+     },
+     "doorBay": null
+    },
+    "white": {
+     "shopfront": {
+      "colour": "#e8e6e0",
+      "fascia": true,
+      "fasciaColour": "#ece9e2",
+      "entrance": "left",
+      "glazing": "single",
+      "stallriser": "low",
+      "stallriserColour": "#e8e6e0",
+      "evidence": "white shopfront with a wide display window"
+     },
+     "doorBay": 0
+    }
+   },
+   "palettes": {
+    "measured": {
+     "frame": "white",
+     "door": "#2a2a28",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#a56e4e",
+     "wallTint": "measured",
+     "whitePoint": "#b8ab97"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "pitchDeg": 30,
+    "rise": 0.3,
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: stone dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfronts",
+    "signage": "awning / fascia signs",
+    "roofline": "bracketed cornice with an ornate stone dormer",
+    "citation": "strip.jpg 2022-03-21 plot 6 (lean pipeline)",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "schuyt-18-34",
+     "pands": [
+      "160258",
+      "235947",
+      "158893"
+     ],
+     "citation": "strip.jpg 2022-03-21, plots 3, 4, 6"
+    }
+   ],
+   "notes": [
+    "lean window size (strip openings, windowSize.ts): width: strip window 0.8 m vs drawn 1.02 m (median over 1 plot(s): 158893), within 12 % or no consensus; kept; storey 1: strip window 0.74 of the storey (head 1.01) vs drawn 0.56 (1 plot(s): 158893); storey 2: strip window 0.59 of the storey (head 0.78) vs drawn 0.56 (1 plot(s): 158893); kept"
+   ]
+  }
+ ],
  "houses": [
   {
    "pandId": "0363100012237370",
-   "slug": "hface-237370",
-   "address": "Cornelis Schuytstraat 30-34",
+   "slug": "schuyt-237370",
+   "address": "Cornelis Schuytstraat 30",
    "design": {
     "fronts": [
      {
-      "id": "a",
+      "id": "h0",
       "street": "Cornelis Schuytstraat",
-      "share": 0.22,
       "basement": "none",
       "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 1,
       "storeys": 4,
       "storeyHeights": [
-       3.9,
-       3.45,
        3.3,
+       2.6,
+       2.6,
        2.6
       ],
-      "windowHeights": [
-       0.6,
-       0.68,
-       0.68,
-       0.5
-      ],
-      "windowShare": 0.78,
-      "bayWindows": {
-       "bay": 0,
+      "bays": 1,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "cornice",
+      "cornice": "simple",
+      "balconies": {
        "storeys": [
-        1,
         2
        ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "bayWindows": {
+       "bays": {
+        "from": 0,
+        "to": 0
+       },
+       "storeys": [
+        1
+       ],
+       "finish": "painted",
        "cap": "flat"
       },
       "shopfront": {
-       "colour": "#3a3a36",
+       "colour": "#1c1c1a",
        "fascia": true,
-       "display": "#c8b890",
-       "entrance": "right",
-       "glazing": "single",
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
        "awning": {
         "style": "fabric-straight",
-        "colour": "#55554e"
-       },
-       "evidence": "strip 2022-03-21 x 0-147: a grey fabric awning with a white leaf logo over a café window; terrace furniture in front",
-       "stallriser": "low",
-       "stallriserColour": "#3a3a36"
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
       },
-      "partyClip": true
+      "share": 0.22,
+      "windowShare": 0.72
      },
      {
-      "id": "b",
+      "id": "h1",
       "street": "Cornelis Schuytstraat",
-      "share": 0.78,
       "basement": "none",
       "hoist": false,
-      "gable": "bell",
-      "cornice": "simple",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 5,
-      "bayWidths": [
-       2.0,
-       2.1,
-       3.25,
-       3.15,
-       2.65
-      ],
-      "bayFill": [
-       0.5,
-       0.5,
-       0.78,
-       0.78,
-       0.4
-      ],
       "storeys": 3,
       "storeyHeights": [
-       3.9,
-       3.45,
-       3.3
+       3.8,
+       3.7,
+       3.7
       ],
-      "windowHeights": [
-       0.6,
-       0.68,
-       0.68
-      ],
+      "bays": 2,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
       "windowHead": {
-       "kind": "segmental"
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
       },
+      "gable": "cornice",
+      "cornice": "simple",
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.247
+     },
+     {
+      "id": "h2",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "bays": 1,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "bell",
       "crownAt": {
-       "from": 0.32,
-       "to": 0.56
+       "from": 0.2,
+       "to": 0.8
       },
       "crownRise": 0.6,
+      "atticWindows": 1,
+      "cornice": "simple",
       "balconies": {
        "storeys": [
         1,
         2
        ],
        "bays": [
-        2,
-        3
+        0
        ],
-       "style": "guard"
+       "style": "guard",
+       "projecting": true
       },
       "shopfront": {
-       "colour": "#2c2c2a",
+       "colour": "#1c1c1a",
        "fascia": true,
-       "display": "#b8a888",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 3,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
        "awning": {
         "style": "fabric-straight",
-        "colour": "#7d8558",
+        "colour": "#5e5d4a",
         "extent": {
-         "from": 0.55,
+         "from": 0.62,
          "to": 1
         }
-       },
-       "evidence": "strip 2022-03-21 x 147-673: brick piers with a dark glazed shop at the centre and an olive fabric awning lettered in white script at the right (half legible)",
-       "stallriser": "low",
-       "stallriserColour": "#2c2c2a"
+       }
       },
-      "partyClip": true
+      "share": 0.178,
+      "windowShare": 0.74
+     },
+     {
+      "id": "h3",
+      "street": "Cornelis Schuytstraat",
+      "basement": "none",
+      "hoist": false,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "bays": 2,
+      "doorBay": null,
+      "windows": "casement-gridded-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
+      "gable": "cornice",
+      "cornice": "simple",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        0
+       ],
+       "style": "guard",
+       "projecting": true
+      },
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "entrance": "centre-recessed",
+       "glazing": "transom",
+       "stallriser": "low",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#5e5d4a",
+        "extent": {
+         "from": 0.62,
+         "to": 1
+        }
+       }
+      },
+      "share": 0.355,
+      "bayWidths": [
+       3.3,
+       2.68
+      ],
+      "bayFill": [
+       0.76,
+       0.3
+      ]
      }
     ],
     "roof": {
-     "material": "bitumen"
+     "material": "slate",
+     "form": "saddle",
+     "source": "front",
+     "rise": 0.3,
+     "pitchDeg": 30,
+     "evidence": "face-restage: the strip shows terrace rails and sky over the cornices, no tall roof face"
     },
     "palette": {
-     "brick": "#8a6c58",
+     "wallMaterial": "brick",
      "frame": "white",
      "door": "#2a2a28",
-     "stone": "#e6e0d0",
-     "cornice": "#e6e0d0",
+     "stone": "#ece9e0",
+     "cornice": "#a49a85",
+     "brick": "#775749",
      "wallTint": "measured",
-     "whitePoint": "#d0ccb8"
-    }
+     "whitePoint": "#b8b199"
+    },
+    "notes": [
+     "lean front split (windowSize.ts fitFrontSplit): edges 3.7, 7.85, 10.85 m (author 4.23, 8.41, 12.60) from BAG chain vertices [0, 0.07, 0.98, 3.57, 3.83, 10.58, 16.83] and strip wall gaps; window groups per front 1/1/1/2 vs bays 1/2/1/2 (author's split 1/1/2/1); shares 0.22/0.247/0.178/0.355",
+     "lean window size, front 2 (strip openings, windowSize.ts): windowShare 0.74 (each plot's windows of 2.2 m over its front): strip window 2.2 m vs drawn 1.32 m (median over 1 plot(s): 237370); storey 1: strip window 0.59 of the storey (head 0.85) vs drawn 0.79 (1 plot(s): 237370); kept",
+     "lean window size, front 3 (strip openings, windowSize.ts): bayWidths 3.3/2.68 with bayFill 0.76/0.3: the strip's windows 2.5 m, 0.8 m on one plot (237370) vs drawn 1.62 m each; storey 1: strip window 0.61 of the storey (head 0.9) vs drawn 0.58 (1 plot(s): 237370); kept; storey 2: strip window 0.46 of the storey (head 0.68) vs drawn 0.55 (1 plot(s): 237370); kept"
+    ]
    },
    "groundFloor": {
-    "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "bag-only",
-    "note": "BAG winkelfunctie and woonfunctie at 30-34; no OSM business inside; the awning lettering is half legible on 2022-03-21.",
+    "use": "other",
     "bag": [
      "winkelfunctie,woonfunctie",
      "woonfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
      "winkelfunctie"
     ],
-    "category": "shop"
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
-    "bays": "a narrow tower axis with an oriel, then five axes (two wide balcony axes)",
-    "windowsPerStorey": "ground: café, shop, shop | first: oriel, 5 | second: oriel, 5 | third (tower): 1 | gable: 1",
-    "symmetry": "asymmetric",
-    "groundFloor": "café under a grey awning, shops with an olive awning",
-    "signage": "white script on the olive awning, half legible",
-    "roofline": "Jugendstil: a tower axis with a deep bracketed eaves, a flat roof with terraces behind a parapet, a curved gable dormer over the two balcony axes",
+    "bays": "7 axes, centre pair wide",
+    "windowsPerStorey": "ground: shops | first: 7 with white erker left | second: 7",
+    "symmetry": "none",
+    "groundFloor": "dark shop puis, olive awning right",
+    "signage": "awning lettering",
+    "roofline": "simple cornice, small pointed gable with one window over the centre; left corner house rises a storey higher",
+    "citation": "strip.jpg 2022-03-21 plot 1 (lean pipeline)",
     "photoRows": [
      3,
-     6,
-     6,
-     1,
+     7,
+     7,
      1
     ],
-    "photoGables": 1,
-    "schemaLimits": [
-     "the tower eaves are drawn as a bracketed cornice; its hipped overhang roof is left out",
-     "the roof terrace railings and planters are left out",
-     "the brick relieving arches over the windows are drawn as segmental heads",
-     "brick set by judgement to #8a6c58: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 0-673 px"
+    "photoGables": 1
    }
   },
   {
    "pandId": "0363100012157345",
-   "slug": "hface-157345",
+   "slug": "schuyt-157345",
    "address": "Cornelis Schuytstraat 28",
    "design": {
     "fronts": [
      {
       "id": "front0",
       "street": "Cornelis Schuytstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "step",
-      "cornice": "none",
-      "doorBay": null,
-      "windows": "sash",
-      "crownSteps": 3,
-      "crownFinial": true,
-      "crownRise": 0.75,
-      "bays": 3,
       "storeys": 3,
       "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
+       4,
+       3.2,
+       3.2
       ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
+      "bays": 3,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2
+       ],
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
       "bands": "painted",
       "bandLines": [
        "transom"
       ],
-      "bandTransomAt": 0.76,
+      "bandTransomAt": 0.7,
       "bandHeights": {
-       "transom": 0.14
+       "transom": 0.12
       },
       "balconies": {
        "storeys": [
@@ -300,119 +700,125 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "guard",
+       "projecting": true
       },
+      "windowHeights": [
+       0.62,
+       0.58,
+       0.65
+      ],
+      "headLines": [
+       0.82,
+       0.8,
+       0.7
+      ],
+      "gable": "step",
+      "hoist": false,
+      "crownSteps": 3,
+      "crownRise": 1,
+      "crownAt": {
+       "from": 0.08,
+       "to": 0.92
+      },
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": null,
+      "basement": "none",
       "shopfront": {
-       "colour": "#1e1e1c",
+       "colour": "#1c1c1a",
        "fascia": true,
-       "name": "Organic",
-       "display": "#a89060",
-       "entrance": "right",
-       "glazing": "split",
-       "displayWindows": 2,
+       "fasciaColour": "#1c1c1a",
+       "entrance": "centre",
+       "glazing": "single",
+       "stallriser": "none",
        "awning": {
         "style": "fabric-straight",
-        "colour": "#4c7046"
-       },
-       "evidence": "strip 2022-03-21 x 673-890: a black fascia over a green fabric awning that runs on over 26; the Organic shop",
-       "stallriser": "low",
-       "stallriserColour": "#1e1e1c"
+        "colour": "#5e5d4a"
+       }
       },
-      "partyClip": true
+      "crownStepCap": "point"
      }
     ],
     "roof": {
-     "material": "slate"
+     "material": "slate",
+     "source": "front",
+     "rise": 0.3
     },
     "palette": {
-     "brick": "#9a6a50",
      "frame": "white",
-     "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
+     "door": "#e8e6e0",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#775749",
      "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+     "whitePoint": "#baaa95"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "photo-only",
-    "note": "BAG lists no unit at 28; the Organic shop (OSM node 2297199268, addr 26-28) runs on under one awning from 26.",
     "bag": [
      "none"
     ],
-    "name": "Organic",
-    "category": "shop=convenience"
+    "photoDate": "2022-03-21",
+    "agreement": "photo-only",
+    "note": "lean compare loop: Plot 2 ground storey is a dark shopfront under an olive awning, not a white house front."
    },
    "rhythm": {
-    "bays": "3 equal axes",
-    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | gable: 1",
-    "symmetry": "symmetric",
-    "groundFloor": "black fascia, green awning",
-    "signage": "none on this pand",
-    "roofline": "brick stepped gable with white shoulder plaques and a finial",
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop / pui | first: 3 | second: 3 | gable: 1",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "white shopfront on 5; glazed residential pui on 2",
+    "signage": "fascia sign on 5",
+    "roofline": "stepped gable with a flat crest over the row cornice",
+    "citation": "strip.jpg 2022-03-21 plot 2 (lean pipeline)",
     "photoRows": [
-     2,
+     1,
      3,
      3,
      1
     ],
-    "photoGables": 1,
-    "schemaLimits": [
-     "the white shoulder plaques and the gable ornament are left out",
-     "brick set by judgement to #9a6a50: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 673-890 px"
+    "photoGables": 1
    }
   },
   {
    "pandId": "0363100012160258",
-   "slug": "hface-160258",
+   "slug": "schuyt-160258",
    "address": "Cornelis Schuytstraat 26",
    "design": {
     "fronts": [
      {
       "id": "front0",
       "street": "Cornelis Schuytstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 3,
       "storeys": 3,
       "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
+       4,
+       3.4,
+       3.4
       ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
+      "bays": 3,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2
+       ],
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
       "bands": "painted",
       "bandLines": [
        "transom"
       ],
-      "bandTransomAt": 0.76,
+      "bandTransomAt": 0.7,
       "bandHeights": {
-       "transom": 0.14
+       "transom": 0.12
       },
-      "entablature": {
-       "rise": 0.6,
-       "cap": 0.2,
-       "frieze": "trim",
-       "consoles": 4,
-       "architrave": 0.1
-      },
-      "roofFront": "mansard",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "dormerBody": "stone",
       "balconies": {
        "storeys": [
         1,
@@ -421,353 +827,178 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "stone-console",
+       "rail": "turned"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.56
+      ],
+      "headLines": [
+       0.82,
+       0.9,
+       0.78
+      ],
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 2,
+       "setback": 0.5
+      },
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1.1
       },
       "shopfront": {
-       "colour": "#1e1e1c",
+       "colour": "#1c1c1a",
        "fascia": true,
-       "name": "Organic",
-       "display": "#a89060",
-       "sign": {
-        "text": "Organic",
-        "textColour": "#f0f0e8",
-        "span": 0.3,
-        "align": "left"
-       },
+       "fasciaColour": "#1c1c1a",
        "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
+       "glazing": "single",
+       "stallriser": "none",
        "awning": {
         "style": "fabric-straight",
-        "colour": "#4c7046"
+        "colour": "#2f5a3a"
        },
-       "evidence": "strip 2022-03-21 x 891-1124: a black fascia, a green fabric awning, the Organic logo box on the pier at the left; produce crates in front",
-       "stallriser": "low",
-       "stallriserColour": "#1e1e1c"
+       "evidence": "black fascia and green awning over a grocer's display"
       },
-      "partyClip": true
+      "doorBay": null,
+      "basement": "none"
      }
     ],
     "roof": {
-     "material": "slate"
+     "material": "slate",
+     "pitchDeg": 30,
+     "rise": 0.3,
+     "source": "front"
     },
     "palette": {
-     "brick": "#a8704f",
      "frame": "white",
      "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#9f6d50",
      "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+     "whitePoint": "#b8ab97"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "osm-and-photo",
-    "note": "OSM node 2297199268 Organic (convenience, addr 26-28, organicfoodforyou.nl); the Organic logo box reads on 2022-03-21.",
     "bag": [
      "winkelfunctie"
     ],
-    "name": "Organic",
-    "category": "shop=convenience",
-    "osm": {
-     "type": "node",
-     "id": 2297199268,
-     "name": "Organic",
-     "tags": "shop=convenience"
-    }
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
-    "bays": "3 equal axes",
-    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: 1 pediment dormer",
-    "symmetry": "symmetric",
-    "groundFloor": "black fascia, green awning",
-    "signage": "the Organic logo box",
-    "roofline": "white bracketed cornice on consoles, slate mansard with a tall white pediment dormer",
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: stone dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfronts",
+    "signage": "awning / fascia signs",
+    "roofline": "bracketed cornice with an ornate stone dormer",
+    "citation": "strip.jpg 2022-03-21 plot 3 (lean pipeline)",
     "photoRows": [
-     2,
+     1,
      3,
      3,
      1
     ],
-    "photoGables": 0,
-    "schemaLimits": [
-     "the white stone balustrade balconies are drawn as guard balconies",
-     "the logo box is drawn as fascia lettering",
-     "brick set by judgement to #a8704f: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 891-1124 px"
+    "photoGables": 0
    }
   },
   {
    "pandId": "0363100012235947",
-   "slug": "hface-235947",
+   "slug": "schuyt-235947",
    "address": "Cornelis Schuytstraat 24",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Cornelis Schuytstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 3,
-      "storeys": 3,
-      "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
-      ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
-      "bands": "painted",
-      "bandLines": [
-       "transom"
-      ],
-      "bandTransomAt": 0.76,
-      "bandHeights": {
-       "transom": 0.14
-      },
-      "entablature": {
-       "rise": 0.6,
-       "cap": 0.2,
-       "frieze": "trim",
-       "consoles": 4,
-       "architrave": 0.1
-      },
-      "roofFront": "mansard",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "dormerBody": "stone",
-      "balconies": {
-       "storeys": [
-        1,
-        2
-       ],
-       "bays": [
-        1
-       ],
-       "style": "guard"
-      },
-      "shopfront": {
-       "colour": "#ecebe4",
-       "fascia": true,
-       "display": "#d8d0c0",
-       "entrance": "left",
-       "glazing": "single",
-       "evidence": "strip 2022-03-21 x 1124-1337: a white pui with one large window and a glazed door; no sign",
-       "stallriser": "low",
-       "stallriserColour": "#ecebe4"
-      },
-      "partyClip": true
-     }
-    ],
-    "roof": {
-     "material": "slate"
-    },
-    "palette": {
-     "brick": "#a2725a",
-     "frame": "white",
-     "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
-     "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+   "type": {
+    "type": "schuyt-18-34-d3",
+    "ground": "white",
+    "paletteOverrides": {
+     "brick": "#a37053",
+     "wallTint": "measured"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "bag-only",
-    "note": "BAG winkelfunctie at 24; no OSM business; no sign on 2022-03-21.",
     "bag": [
      "winkelfunctie"
     ],
-    "category": "shop"
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
-    "bays": "3 equal axes",
-    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: 1 pediment dormer",
-    "symmetry": "symmetric",
-    "groundFloor": "white pui",
-    "signage": "none",
-    "roofline": "white bracketed cornice on consoles, slate mansard with a white pediment dormer",
-    "photoRows": [
-     2,
-     3,
-     3,
-     1
-    ],
-    "photoGables": 0,
-    "schemaLimits": [
-     "the ornate iron balcony cages are drawn as guard balconies",
-     "brick set by judgement to #a2725a: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 1124-1337 px"
+    "citation": "strip.jpg 2022-03-21 plot 4 (lean pipeline)"
    }
   },
   {
    "pandId": "0363100012166878",
-   "slug": "hface-166878",
+   "slug": "schuyt-166878",
    "address": "Cornelis Schuytstraat 22",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Cornelis Schuytstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "step",
-      "cornice": "none",
-      "doorBay": null,
-      "windows": "sash",
-      "crownSteps": 3,
-      "crownFinial": true,
-      "crownRise": 0.75,
-      "bays": 3,
-      "storeys": 3,
-      "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
-      ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
-      "bands": "painted",
-      "bandLines": [
-       "transom"
-      ],
-      "bandTransomAt": 0.76,
-      "bandHeights": {
-       "transom": 0.14
-      },
-      "balconies": {
-       "storeys": [
-        1,
-        2
-       ],
-       "bays": [
-        1
-       ],
-       "style": "guard"
-      },
-      "shopfront": {
-       "colour": "#f0efe8",
-       "fascia": true,
-       "display": "#e0c8c8",
-       "entrance": "right",
-       "glazing": "single",
-       "evidence": "strip 2022-03-21 x 1338-1560: a white pui with a white fascia lettered in grey capitals (not legible), a lit window of red dresses and a white door at the right",
-       "stallriser": "low",
-       "stallriserColour": "#f0efe8"
-      },
-      "partyClip": true
-     }
-    ],
-    "roof": {
-     "material": "slate"
-    },
-    "palette": {
-     "brick": "#a87458",
-     "frame": "white",
-     "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
-     "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+   "type": {
+    "type": "schuyt-18-34-d2",
+    "paletteOverrides": {
+     "brick": "#795647",
+     "wallTint": "measured"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "bag-only",
-    "note": "BAG winkelfunctie at 22; no OSM business; the fascia word is not legible on 2022-03-21.",
     "bag": [
      "winkelfunctie"
     ],
-    "category": "shop"
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
-    "bays": "3 equal axes",
-    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | gable: 1",
-    "symmetry": "symmetric",
-    "groundFloor": "white pui",
-    "signage": "grey capitals, not legible",
-    "roofline": "brick stepped gable with a finial, the twin of 28",
-    "photoRows": [
-     2,
-     3,
-     3,
-     1
-    ],
-    "photoGables": 1,
-    "schemaLimits": [
-     "the white shoulder plaques are left out",
-     "the fascia lettering is left out",
-     "brick set by judgement to #a87458: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 1338-1560 px"
+    "citation": "strip.jpg 2022-03-21 plot 5 (lean pipeline)"
    }
   },
   {
    "pandId": "0363100012158893",
-   "slug": "hface-158893",
+   "slug": "schuyt-158893",
    "address": "Cornelis Schuytstraat 20",
    "design": {
     "fronts": [
      {
       "id": "front0",
       "street": "Cornelis Schuytstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 3,
       "storeys": 3,
       "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
+       4,
+       3.4,
+       3.4
       ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
+      "bays": 3,
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2
+       ],
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
       "bands": "painted",
       "bandLines": [
        "transom"
       ],
-      "bandTransomAt": 0.76,
+      "bandTransomAt": 0.7,
       "bandHeights": {
-       "transom": 0.14
+       "transom": 0.12
       },
-      "entablature": {
-       "rise": 0.6,
-       "cap": 0.2,
-       "frieze": "trim",
-       "consoles": 4,
-       "architrave": 0.1
-      },
-      "roofFront": "mansard",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "dormerBody": "stone",
       "balconies": {
        "storeys": [
         1,
@@ -776,83 +1007,97 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "stone-console",
+       "rail": "turned"
       },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.56
+      ],
+      "headLines": [
+       0.82,
+       0.9,
+       0.78
+      ],
+      "gable": "cornice",
+      "hoist": false,
+      "cornice": "bracketed",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 2,
+       "setback": 0.5
+      },
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1.1
+      },
+      "basement": "none",
+      "doorBay": 0,
       "shopfront": {
-       "colour": "#2a2422",
+       "colour": "#1c1c1a",
        "fascia": true,
-       "name": "Gall & Gall",
-       "display": "#a07850",
-       "sign": {
-        "text": "Gall & Gall",
-        "textColour": "#d8202a",
-        "span": 0.5
-       },
        "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "evidence": "strip 2022-03-21 x 1560-1791: brick piers, a dark fascia box lettered in red and white over a dark glazed door and window",
+       "glazing": "single",
        "stallriser": "low",
-       "stallriserColour": "#2a2422"
-      },
-      "partyClip": true
+       "stallriserColour": "#1c1c1a",
+       "awning": {
+        "style": "rigid",
+        "colour": "#1c1c1a"
+       },
+       "evidence": "dark shopfront under a canopy with red sign"
+      }
      }
     ],
     "roof": {
-     "material": "slate"
+     "material": "slate",
+     "pitchDeg": 30,
+     "rise": 0.3,
+     "source": "front"
     },
     "palette": {
-     "brick": "#9a684e",
      "frame": "white",
      "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#966448",
      "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+     "whitePoint": "#b8ab97"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "osm-and-photo",
-    "note": "OSM node 483553126 Gall & Gall (alcohol, brand Gall & Gall); the red lettering reads on 2022-03-21.",
     "bag": [
      "winkelfunctie"
     ],
-    "name": "Gall & Gall",
-    "category": "shop=alcohol",
-    "osm": {
-     "type": "node",
-     "id": 483553126,
-     "name": "Gall & Gall",
-     "tags": "brand=Gall & Gall; shop=alcohol"
-    }
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
-    "bays": "3 equal axes",
-    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: 1 pediment dormer",
-    "symmetry": "symmetric",
-    "groundFloor": "brick piers, dark shop",
-    "signage": "Gall & Gall red on dark",
-    "roofline": "white bracketed cornice on consoles, slate mansard with a white pediment dormer",
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: shop | first: 3 | second: 3 | roof: stone dormer",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "shopfronts",
+    "signage": "awning / fascia signs",
+    "roofline": "bracketed cornice with an ornate stone dormer",
+    "citation": "strip.jpg 2022-03-21 plot 6 (lean pipeline)",
     "photoRows": [
-     2,
+     1,
      3,
      3,
      1
     ],
-    "photoGables": 0,
-    "schemaLimits": [
-     "the stone balustrade balconies are drawn as guard balconies",
-     "the projecting sign is left out",
-     "brick set by judgement to #9a684e: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 1560-1791 px"
+    "photoGables": 0
    }
   },
   {
    "pandId": "0363100012236596",
-   "slug": "hface-236596",
+   "slug": "schuyt-236596",
    "address": "Cornelis Schuytstraat 18",
    "design": {
     "fronts": [
@@ -861,98 +1106,192 @@
       "street": "Cornelis Schuytstraat",
       "basement": "none",
       "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 2,
       "storeys": 3,
       "storeyHeights": [
-       3.7,
-       3.45,
-       3.3
+       3.8,
+       3.4,
+       3.4
       ],
-      "windowHeights": [
-       0.6,
-       0.64,
-       0.64
-      ],
-      "windowSurround": "jack-blocks",
+      "bays": 2,
+      "gable": "cornice",
+      "cornice": "simple",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.3,
+       "rise": 2,
+       "setback": 0.5
+      },
+      "windows": "casement-toplight",
+      "windowHead": {
+       "kind": "relieving",
+       "tympanum": "band",
+       "storeys": [
+        1,
+        2
+       ],
+       "archRing": {
+        "colour": "wall",
+        "style": "solid"
+       }
+      },
       "bands": "painted",
       "bandLines": [
        "transom"
       ],
-      "bandTransomAt": 0.76,
+      "bandTransomAt": 0.7,
       "bandHeights": {
-       "transom": 0.14
+       "transom": 0.12
       },
-      "entablature": {
-       "rise": 0.6,
-       "cap": 0.2,
-       "frieze": "trim",
-       "consoles": 3,
-       "architrave": 0.1
-      },
-      "roofFront": "mansard",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "dormerBody": "stone",
+      "doorBay": null,
       "shopfront": {
-       "colour": "#6a6c68",
+       "colour": "#2a2a28",
        "fascia": true,
-       "display": "#c8c8c0",
-       "entrance": "left",
+       "fasciaColour": "#ece9e2",
+       "entrance": "centre-recessed",
        "glazing": "single",
-       "evidence": "strip 2022-03-21 x 1791-1971: a grey pui under a white cornice band, mannequins behind a window lettered in white (not legible)",
        "stallriser": "low",
-       "stallriserColour": "#6a6c68"
+       "stallriserColour": "#2a2a28",
+       "evidence": "white fascia over a dark recessed shop entrance with display windows"
       },
-      "partyClip": true
+      "dormerWindow": {
+       "light": 0.8,
+       "apron": 0.35,
+       "tall": 1.1
+      }
      }
     ],
     "roof": {
-     "material": "slate"
+     "material": "slate",
+     "pitchDeg": 30,
+     "rise": 0.3,
+     "source": "front"
     },
     "palette": {
-     "brick": "#a87a5a",
      "frame": "white",
      "door": "#2a2a28",
-     "stone": "#e8e6de",
-     "cornice": "#e8e6de",
+     "stone": "#ffffff",
+     "wallMaterial": "brick",
+     "cornice": "#ece9e0",
+     "brick": "#b07c5e",
      "wallTint": "measured",
-     "whitePoint": "#d6d0c0"
+     "whitePoint": "#bbaf9a"
     }
    },
    "groundFloor": {
     "use": "shop",
-    "photoDate": "2022-03-21",
-    "agreement": "bag-only",
-    "note": "BAG winkelfunctie at 18; no OSM business; the window lettering is not legible on 2022-03-21.",
     "bag": [
      "winkelfunctie"
     ],
-    "category": "shop"
+    "photoDate": "2022-03-21",
+    "agreement": "bag-only"
    },
    "rhythm": {
     "bays": "2 axes",
-    "windowsPerStorey": "ground: shop | first: 2 | second: 2 | roof: 1 pediment dormer",
+    "windowsPerStorey": "ground: shop | first: 2 | second: 2 | roof: stone dormer",
     "symmetry": "symmetric",
-    "groundFloor": "grey pui",
-    "signage": "window lettering, not legible",
-    "roofline": "white bracketed cornice on consoles, slate mansard with a white pediment dormer",
+    "groundFloor": "shopfront under white fascia",
+    "signage": "small fascia sign",
+    "roofline": "cornice with an ornate stone dormer",
+    "citation": "strip.jpg 2022-03-21 plot 7 (lean pipeline)",
     "photoRows": [
-     2,
+     1,
      2,
      2,
      1
     ],
-    "photoGables": 0,
-    "schemaLimits": [
-     "the paired lights of the left axis are drawn as one window",
-     "brick set by judgement to #a87a5a: the strip (low March sun) measures a pale tan that drew beige in the game; the 2016-2022 panoramas read orange-red brick"
-    ],
-    "citation": "schuyt-18-34 strip.jpg (2022-03-21) x 1791-1971 px"
+    "photoGables": 0
    }
   }
- ]
+ ],
+ "schemaLimits": [
+  {
+   "component": "shopfront",
+   "what": "plot 1 is several shop units with different fronts (awnings, dark shopfronts, arched door) side by side (plots 1)"
+  },
+  {
+   "component": "crown",
+   "what": "plot 1 left corner house rises a storey higher with its own bracketed eaves (plots 1)"
+  },
+  {
+   "component": "crownStepCap",
+   "what": "stepped gable ends in a flat crest, not a point (plots 2, 5) (plots 2, 5)"
+  },
+  {
+   "component": "balconies",
+   "what": "plot 6 balconies carry a stone balustrade, not an iron rail; plot 4 has curved iron basket balconies; plot 3 white railings (plots 3, 4, 6)"
+  },
+  {
+   "component": "dormer",
+   "what": "ornate stone dormer crest with finial sculpture (plots 3,4,6) (plots 3, 4, 6)"
+  },
+  {
+   "component": "shopfront.sign.text",
+   "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space (plots 3, 4, 6)"
+  },
+  {
+   "component": "shopfront.sign",
+   "what": "read but refused by the kit after repair, not drawn: an awning-mounted sign needs a fabric awning (fabric-straight or fabric-dutch) (plots 3, 4, 6)"
+  },
+  {
+   "component": "dormer",
+   "what": "ornate stone dormer crest on plot 7 (plots 7)"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012157345",
+    "stripRow": 315,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 11 m (median of the face; skyline 12.07 m and 3DBAG 11.93 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012235947",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 2 plots of this run; 3DBAG 14.34 m)"
+   },
+   {
+    "pand": "0363100012166878",
+    "stripRow": 315,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 11 m (median of the face; skyline 12 m and 3DBAG 13.4 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012158893",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 1 plots of this run; 3DBAG 13.41 m)"
+   },
+   {
+    "pand": "0363100012236596",
+    "stripRow": 315,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 11 m (median of 1 plots of this run; 3DBAG 13.46 m)"
+   },
+   {
+    "pand": "0363100012237370",
+    "stripRow": 315,
+    "evidence": "face-restage round 3: the strip's cornice line over plot 1 is the row line (strip eaves 11.1 m, 3DBAG eaves 11.29 m); without it the compile fitted front h0 to the 3DBAG roof max (13.83 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012157345",
+     "0363100012166878"
+    ],
+    "evidence": "lean pipeline: design d2, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   },
+   {
+    "pands": [
+     "0363100012160258",
+     "0363100012235947",
+     "0363100012158893"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2022-03-21"
+   }
+  ]
+ }
 }

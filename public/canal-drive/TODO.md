@@ -77,6 +77,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
         - Windows read 0.70–0.74 of the storey against 0.52–0.58 drawn. `windowSize.ts` pooled gives 0.81 with heads too high, so it was not applied; a series window-cell settle is next.
         - Detector gap: pale zinc reads as sky on the strip.
       - **Unblock lane:** fix the install audits on the 5 David-approved held faces (hals-69-79, ruysch-307-393, schuyt-18-34, helmers-2-10, lennepkade-1-17). Install is the integrator's, after David approves the batch.
+    - **E-2 merged (HISTORY):** roofline inventory read (`rooflineRead.ts`, two `claude -p` sonnet calls, 12–29k tokens a face, over the 5–8k target), roofline claim hold, and series window cell (`seriesWindow.ts`). Better and recorded: hasebroek-90-98, heije-41-53. Not better: heije-40-56 (held, 2 unclaimed bumps), hasebroek-105-115, bellamy-127-141, all because narrow steep gables came out too narrow. mieris-14-22's automatic read drew a tip on every tread, which reads as a sawtooth; E-1's shoulder claws stay. Next (E-3):
+      - a gable width rule (keep the stated crownAt when the read's span sits inside it, or widen to the full base);
+      - the mapping prefers shoulder claws to tips on every tread;
+      - a plain apex tip or knob as a kit piece (7 reads on 3 faces, so it passes the field rule);
+      - pale-stone crest tips (`crestFill: stone`);
+      - cut the read to one call.
     - Queued from the consult:
       - a roofline inventory read (closed list, modelled on `door-read.ts`, about 5–8k subscription tokens a face) mapped to existing fields, with unclaimed skyline bumps held ("no silent drops at the roofline"); the vocabulary exists but goes unused (`crownStepCap` 0 uses, `finial` 1);
       - one component per family: steep wall gables with no cornice under them (hasebroek-105-115, hasebroek-90-98, heije-40-56, heije-41-53, bellamy-127-141) and bargeboard wall dormers (baerle-136-146);

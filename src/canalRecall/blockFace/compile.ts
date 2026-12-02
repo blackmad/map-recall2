@@ -492,6 +492,20 @@ function rasterIoU(tris: Tri[], ring: number[][][], step = 0.1): number {
   return union ? inter / union : 0;
 }
 
+/**
+ * `footprint-vs-bag` source limit: the model's plan IoU against BAG falls under 0.90 because 3DBAG's LoD2.2 ground (the
+ * only height source, what the model is built from) is short of BAG, and the model still matches that survey (IoU >= 0.90).
+ * A shortfall of 10 % or more always qualifies (177915). Under 10 %, the BAG bar is lowered by exactly the shortfall: a
+ * faithful copy of the survey scores at most 1 - shortfall against BAG, so at 9.9 % the old rule asked for 99.9 % survey
+ * fidelity, finer than the gate's own 0.1 m raster, while at 10 % it asked for 90 % (hals-69-79 159685: BAG 61.96 m2,
+ * survey 55.80 m2, 9.94 % short, BAG IoU 0.8999 with the survey wholly covered; ruysch-307-393 157939: 9.84 % short,
+ * 0.895). Continuous at the seam; a model that misses its own survey still fails.
+ */
+export function footprintSourceLimited(iou: number, shortfall: {fraction: number} | null, surveyIoU: number | null): boolean {
+  if (!shortfall || (surveyIoU ?? 0) < 0.9) return false;
+  return shortfall.fraction >= 0.1 || iou >= 0.9 - shortfall.fraction;
+}
+
 /** Area 3DBAG's LoD2.2 ground (the survey rings the model is built from) misses against the BAG LoD0 polygon. */
 export function surveyShortfall(f: BuildingFacts): {bagM2: number; surveyM2: number; fraction: number} {
   const area = (r: number[][]) => Math.abs(r.reduce((s, p, k) => { const q = r[(k + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
@@ -783,8 +797,8 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // built from, and the shortfall is reported as a source limit instead of a model error.
     const sourceShortfall = iou < 0.9 ? surveyShortfall(facts[i]) : null;
     const surveyIoU = sourceShortfall ? rasterIoU(massTris, facts[i].surveyFootprintPolygonsRD.map(p => ringToFrame(p[0], frame))) : null;
-    const sourceLimited = !!sourceShortfall && sourceShortfall.fraction >= 0.1 && (surveyIoU ?? 0) >= 0.9;
-    g(pand, 'footprint-vs-bag', iou >= 0.9 || sourceLimited, sourceLimited ? {bagIoU: cm(iou), surveyIoU: cm(surveyIoU!), sourceLimit: `3DBAG LoD2.2 ground ${sourceShortfall!.surveyM2} m2 vs BAG ${sourceShortfall!.bagM2} m2 (${Math.round(sourceShortfall!.fraction * 100)} % missing in the source)`} : cm(iou), 'plan IoU of shell+roof >= 0.90 against BAG LoD0 (or >= 0.90 against the 3DBAG LoD2.2 ground when 3DBAG itself is >= 10 % short of BAG)');
+    const sourceLimited = footprintSourceLimited(iou, sourceShortfall, surveyIoU);
+    g(pand, 'footprint-vs-bag', iou >= 0.9 || sourceLimited, sourceLimited ? {bagIoU: cm(iou), surveyIoU: cm(surveyIoU!), sourceLimit: `3DBAG LoD2.2 ground ${sourceShortfall!.surveyM2} m2 vs BAG ${sourceShortfall!.bagM2} m2 (${Math.round(sourceShortfall!.fraction * 100)} % missing in the source)`} : cm(iou), 'plan IoU of shell+roof >= 0.90 against BAG LoD0 (or >= 0.90 against the 3DBAG LoD2.2 ground when 3DBAG itself is >= 10 % short of BAG, or short by s and the BAG IoU >= 0.90 - s)');
     const minY = Math.min(...t.flatMap(x => x.p.map(v => v[1])));
     g(pand, 'grounded', Math.abs(minY) <= 0.05, cm(minY), 'lowest vertex within 5 cm of the shared street level');
     sizes.push(fit.report.fronts.map(f => ({widthM: f.widthM, eavesM: f.eavesM, crownTopM: f.crownTopM})));

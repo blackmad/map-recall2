@@ -31,7 +31,9 @@ export function exemplars(exclude?: string): string {
 }
 function exemplarList(list: [string, number][]): string {
   return list.map(([face, i]) => {
-    const f: BlockFaceIntent = JSON.parse(fs.readFileSync(`scripts/block-face/faces/${face}/intent.json`, 'utf8')), h = f.houses[i];
+    // A frozen exemplar (lean/exemplars/<face>.json) outlives a re-authored face record, so prompts stay put.
+    const frozen = `scripts/block-face/lean/exemplars/${face}.json`;
+    const h: BlockFaceIntent['houses'][number] = fs.existsSync(frozen) ? JSON.parse(fs.readFileSync(frozen, 'utf8')).house : (JSON.parse(fs.readFileSync(`scripts/block-face/faces/${face}/intent.json`, 'utf8')) as BlockFaceIntent).houses[i];
     const {citation: _c, schemaLimits: _s, ...rhythm} = h.rhythm;
     const design = JSON.parse(JSON.stringify(h.design, (k, v) => k === 'notes' || k === 'evidence' ? undefined : v));
     return `${h.address} (${face}):\n${JSON.stringify({design, rhythm})}`;

@@ -56,7 +56,9 @@ test('the read cornice replaces a skyline that read the roof, within bounds; a r
   assert.equal(eavesWithRead({bagM: 15, skylineM: null, useM: 15, why: '3DBAG'}, undefined).useM, 15);
 });
 
-const schuyt = (): BlockFaceIntent => JSON.parse(fs.readFileSync(new URL('../../../../scripts/block-face/faces/schuyt-18-34/intent.json', import.meta.url), 'utf8'));
+// The round-3 record these patch tests were written on (own designs per plot); the face record was re-authored onto
+// shared types for David's 2026-12-02 approval, which these tests do not describe.
+const schuyt = (): BlockFaceIntent => JSON.parse(fs.readFileSync(new URL('./fixtures/schuyt-18-34-round3.json', import.meta.url), 'utf8'));
 
 test('setPath sets nested values and removes with null', () => {
   const o: Record<string, unknown> = {a: {b: 1}};
@@ -146,4 +148,19 @@ test('crowns.<variant> paths are refused on one plot and for unknown variants', 
   const r = applyPatches(fd, [{op: 'set', plot: 1, design: null, front: null, scope: 'front', field: 'crowns.big-gable.gable', valueJson: '"point"', why: 'x'} as Patch]);
   assert.equal(r.outcomes[0].applied, false);
   assert.match(r.outcomes[0].why!, /named variant|variant/);
+});
+
+test('a body field on one plot of a shared type overrides with its coupled fields (schuyt-18-34 approved record, plot 5 on type d2)', () => {
+  const live: BlockFaceIntent = JSON.parse(fs.readFileSync(new URL('../../../../scripts/block-face/faces/schuyt-18-34/intent.json', import.meta.url), 'utf8'));
+  const fd = designsFromIntent(live);
+  assert.ok(fd.designs.find(d => d.id === fd.plots[4].design)!.type, 'plot 5 stands on a shared type');
+  const five = {op: 'set', plot: 5, design: null, front: null, scope: 'front', field: 'storeys', valueJson: '5', why: 'one storey more', newEvidence: 'a fifth window row over the cornice the eaves read missed'} as Patch;
+  const {fd: out, outcomes} = applyPatches(fd, [five]);
+  assert.deepEqual(outcomes.map(o => o.applied), [true], JSON.stringify(outcomes));
+  const o = out.plots[4].placement!.overrides as Record<string, unknown>;
+  assert.equal(o.storeys, 5);
+  for (const k of ['storeyHeights', 'windowHeights', 'headLines']) assert.equal((o[k] as number[]).length, 5, k);
+  // A field with nothing coupled still overrides alone.
+  const plain = applyPatches(fd, [{...five, field: 'windows', valueJson: '"sash"', newEvidence: undefined} as Patch]);
+  assert.deepEqual(Object.keys(plain.fd.plots[4].placement!.overrides as object), ['windows']);
 });

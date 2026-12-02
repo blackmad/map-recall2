@@ -933,3 +933,26 @@ test('within-walls: a raking trim bar on a gable edge is a board, not an opening
   const square = withFaces(boxes(), ...bar([3, 3, 8.05], 1.2, 1.2, 0.04, 30)), sq = Array.from({length: square.indices.length / 3}, (_, i) => i);
   assert.equal(nonOpeningShape(square, sq, [0, 1]), undefined);
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// openingsWithinWalls on two crops of first-batch face chunks (2026-12-02, fixtures/within-walls-*.json, cut from the
+// dry-run compiles; every other part in a crop is judged as before, so a cut wall's edge may still fail there).
+function fixtureSoup(name: string): MaterialSoup & {note: string} {
+  const f = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8'));
+  const b = (s: string) => Buffer.from(s, 'base64');
+  const pos = b(f.positionsF32), idx = b(f.indicesU32);
+  return {note: f.note, positions: Array.from(new Float32Array(pos.buffer, pos.byteOffset, pos.length / 4)), indices: Array.from(new Uint32Array(idx.buffer, idx.byteOffset, idx.length / 4)), triMaterial: f.triMaterial, materials: f.materials};
+}
+const failingNear = (r: ReturnType<typeof openingsWithinWalls>, x: number, y: number) => r.failing.filter(o => Math.hypot(o.centre[0] - x, o.centre[1] - y) < 0.6);
+
+test('within-walls: a sparse plane of fragments (a pediment over door reveals 15 m below) does not host a dormer pane (ruysch-307-393 162696)', () => {
+  const s = fixtureSoup('within-walls-ruysch-dormer.json'), r = openingsWithinWalls(s);
+  assert.deepEqual(failingNear(r, -21.93, 15.69), [], s.note);
+  assert.ok(r.judged >= 60, `the crop's other openings are still judged (${r.judged})`);
+});
+
+test('within-walls: a canted erker return light at a corner is read facing as its pane, not judged by the side wall (schuyt-18-34 237370)', () => {
+  const s = fixtureSoup('within-walls-schuyt-erker.json'), r = openingsWithinWalls(s);
+  assert.deepEqual(failingNear(r, -29.66, 4.67), [], s.note);
+  assert.ok(r.judged >= 30, `the crop's other openings are still judged (${r.judged})`);
+});
