@@ -1,0 +1,157 @@
+{
+ "street": "Van Speijkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123417",
+   "addresses": [
+    "Van Speijkstraat 30",
+    "Van Speijkstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846260"
+    },
+    {
+     "address": "Van Speijkstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846268"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132555",
+   "addresses": [
+    "Van Speijkstraat 26",
+    "Van Speijkstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846255"
+    },
+    {
+     "address": "Van Speijkstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000846250"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112974",
+   "addresses": [
+    "Van Speijkstraat 22",
+    "Van Speijkstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000846241"
+    },
+    {
+     "address": "Van Speijkstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846245"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108289",
+   "addresses": [
+    "Van Speijkstraat 18",
+    "Van Speijkstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846232"
+    },
+    {
+     "address": "Van Speijkstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846236"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146270",
+   "addresses": [
+    "Van Speijkstraat 14",
+    "Van Speijkstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846224"
+    },
+    {
+     "address": "Van Speijkstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000846228"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114520",
+   "addresses": [
+    "Van Speijkstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000846220"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126566",
+   "addresses": [
+    "Van Speijkstraat 8",
+    "Van Speijkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Speijkstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000846216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

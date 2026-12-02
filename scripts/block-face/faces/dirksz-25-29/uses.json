@@ -1,0 +1,89 @@
+{
+ "street": "Cornelis Dirkszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133793",
+   "addresses": [
+    "Cornelis Dirkszstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000609282"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812154188,
+     "lngLat": [
+      4.8585625,
+      52.3720893
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-3",
+      "addr:postcode": "1056TP",
+      "addr:street": "Cornelis Dirkszstraat",
+      "amenity": "music_school",
+      "name": "Use Your Voice",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128218",
+   "addresses": [
+    "Cornelis Dirkszstraat 27",
+    "Cornelis Dirkszstraat 29",
+    "Cornelis Dirkszstraat 29A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 27-1",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 450,
+     "bagId": "0363010001045828"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 27-2",
+     "use": "kantoorfunctie",
+     "areaM2": 450,
+     "bagId": "0363010001045829"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 27-3",
+     "use": "kantoorfunctie",
+     "areaM2": 582,
+     "bagId": "0363010001045830"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 29",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 402,
+     "bagId": "0363010001045831"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 29A",
+     "use": "kantoorfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012583082"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

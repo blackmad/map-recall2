@@ -1,0 +1,58 @@
+{
+ "street": "Krommertstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012102503",
+   "addresses": [
+    "Krommertstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Krommertstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000981714"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104601",
+   "addresses": [
+    "Krommertstraat 16",
+    "Krommertstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Krommertstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000994493"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149028",
+   "addresses": [
+    "Krommertstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Krommertstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000713659"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "street": "Henrick de Keijserstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159053",
+   "addresses": [
+    "Henrick de Keijserstraat 14",
+    "Henrick de Keijserstraat 14A",
+    "Henrick de Keijserstraat 14D",
+    "Henrick de Keijserstraat 14F",
+    "Henrick de Keijserstraat 14E",
+    "Henrick de Keijserstraat 14B",
+    "Henrick de Keijserstraat 14C",
+    "Henrick de Keijserstraat 16A",
+    "Henrick de Keijserstraat 16B",
+    "Henrick de Keijserstraat 16D",
+    "Henrick de Keijserstraat 16E",
+    "Henrick de Keijserstraat 16G",
+    "Henrick de Keijserstraat 16C",
+    "Henrick de Keijserstraat 16F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 14",
+     "use": "kantoorfunctie",
+     "areaM2": 511,
+     "bagId": "0363010000663525"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012137711"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012137714"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012137716"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012137717"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012137718"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012137720"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012137721"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16G",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012137723"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012137715"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012137712"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012137719"
+    },
+    {
+     "address": "Henrick de Keijserstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012137713"
+    },
+    {
+     "address": "Henrick de Keijserstraat 16F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012137722"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925717354,
+     "lngLat": [
+      4.8972294,
+      52.3522887
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012089723",
+   "addresses": [
+    "Henrick de Keijserstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000663520"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077319,
+     "lngLat": [
+      4.8972847,
+      52.3526252
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "way",
+     "id": 1155077319,
+     "lngLat": [
+      4.8972847,
+      52.3526252
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012080041",
+   "addresses": [
+    "Henrick de Keijserstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000663515"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087390",
+   "addresses": [
+    "Henrick de Keijserstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000663509"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150916",
+   "addresses": [
+    "Henrick de Keijserstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000663504"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080343",
+   "addresses": [
+    "Henrick de Keijserstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000663500"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

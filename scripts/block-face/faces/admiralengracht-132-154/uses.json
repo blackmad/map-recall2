@@ -1,0 +1,177 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150339",
+   "addresses": [
+    "Admiralengracht 152",
+    "Admiralengracht 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 154",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000561226"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139260",
+   "addresses": [
+    "Admiralengracht 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 150-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561219"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142326",
+   "addresses": [
+    "Admiralengracht 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 148-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561215"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113783",
+   "addresses": [
+    "Admiralengracht 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 146-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561211"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087248",
+   "addresses": [
+    "Admiralengracht 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 144-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561207"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146926",
+   "addresses": [
+    "Admiralengracht 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 142-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561203"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129472",
+   "addresses": [
+    "Admiralengracht 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 140-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561199"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123141",
+   "addresses": [
+    "Admiralengracht 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 138-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561195"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081676",
+   "addresses": [
+    "Admiralengracht 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 136-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000561191"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130984",
+   "addresses": [
+    "Admiralengracht 132",
+    "Admiralengracht 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 132",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000561187"
+    },
+    {
+     "address": "Lodewijk Boisotstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000726891"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

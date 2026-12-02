@@ -1,0 +1,452 @@
+{
+ "street": "Sint Willibrordusstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164093",
+   "addresses": [
+    "Sint Willibrordusstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 70",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000818079"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237798",
+   "addresses": [
+    "Sint Willibrordusstraat 62A",
+    "Sint Willibrordusstraat 62E",
+    "Sint Willibrordusstraat 62B",
+    "Sint Willibrordusstraat 62C",
+    "Sint Willibrordusstraat 62D",
+    "Sint Willibrordusstraat 62F",
+    "Sint Willibrordusstraat 64A",
+    "Sint Willibrordusstraat 64B",
+    "Sint Willibrordusstraat 64D",
+    "Sint Willibrordusstraat 64C",
+    "Sint Willibrordusstraat 66C",
+    "Sint Willibrordusstraat 66D",
+    "Sint Willibrordusstraat 66F",
+    "Sint Willibrordusstraat 66A",
+    "Sint Willibrordusstraat 66G",
+    "Sint Willibrordusstraat 66B",
+    "Sint Willibrordusstraat 66E",
+    "Sint Willibrordusstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010011211646"
+    },
+    {
+     "address": "Sint Willibrordusstraat 62E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010011211647"
+    },
+    {
+     "address": "Sint Willibrordusstraat 62B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011211648"
+    },
+    {
+     "address": "Sint Willibrordusstraat 62C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211649"
+    },
+    {
+     "address": "Sint Willibrordusstraat 62D",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010011211650"
+    },
+    {
+     "address": "Sint Willibrordusstraat 62F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010011211651"
+    },
+    {
+     "address": "Sint Willibrordusstraat 64A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211652"
+    },
+    {
+     "address": "Sint Willibrordusstraat 64B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010011211653"
+    },
+    {
+     "address": "Sint Willibrordusstraat 64D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010011211654"
+    },
+    {
+     "address": "Sint Willibrordusstraat 64C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010011211655"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010011211656"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010011211657"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010011211658"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211659"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66G",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011211660"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010011211661"
+    },
+    {
+     "address": "Sint Willibrordusstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011211664"
+    },
+    {
+     "address": "Sint Willibrordusstraat 66E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011211662"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738460,
+     "lngLat": [
+      4.9003984,
+      52.3539853
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738462,
+     "lngLat": [
+      4.9001879,
+      52.3539387
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738460,
+     "lngLat": [
+      4.9003984,
+      52.3539853
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738462,
+     "lngLat": [
+      4.9001879,
+      52.3539387
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012072829",
+   "addresses": [
+    "Sint Willibrordusstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 60-2",
+     "use": "industriefunctie",
+     "areaM2": 104,
+     "bagId": "0363010000992150"
+    },
+    {
+     "address": "Sint Willibrordusstraat 60-2",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010012062802"
+    },
+    {
+     "address": "Sint Willibrordusstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000992148"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078664",
+   "addresses": [
+    "Sint Willibrordusstraat 58M",
+    "Sint Willibrordusstraat 58F",
+    "Sint Willibrordusstraat 58G",
+    "Sint Willibrordusstraat 58K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 58M",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010001165785"
+    },
+    {
+     "address": "Sint Willibrordusstraat 58F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165786"
+    },
+    {
+     "address": "Sint Willibrordusstraat 58G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165787"
+    },
+    {
+     "address": "Sint Willibrordusstraat 58K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001165788"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133755",
+   "addresses": [
+    "Sint Willibrordusstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 58-H",
+     "use": "industriefunctie",
+     "areaM2": 74,
+     "bagId": "0363010000818047"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817784312,
+     "lngLat": [
+      4.9006527,
+      52.3540897
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1073VD",
+      "addr:street": "Sint Willibrordusstraat",
+      "name": "Sea Salt & Chocolate",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://seasaltandchocolate.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012233607",
+   "addresses": [
+    "Sint Willibrordusstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000818039"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142954",
+   "addresses": [
+    "Sint Willibrordusstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 54-H",
+     "use": "industriefunctie",
+     "areaM2": 79,
+     "bagId": "0363010000818035"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115498",
+   "addresses": [
+    "Sint Willibrordusstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000818030"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233515",
+   "addresses": [
+    "Sint Willibrordusstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 50-H",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000818020"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738457,
+     "lngLat": [
+      4.9010377,
+      52.3541269
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1154738457,
+     "lngLat": [
+      4.9010377,
+      52.3541269
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237110",
+   "addresses": [
+    "Sint Willibrordusstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000818010"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154491",
+   "addresses": [
+    "Sint Willibrordusstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Willibrordusstraat 46-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000818003"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

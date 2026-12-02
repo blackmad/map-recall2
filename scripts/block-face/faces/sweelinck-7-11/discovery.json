@@ -1,0 +1,570 @@
+{
+ "street": "Tweede Sweelinckstraat",
+ "seed": "0363100012161058",
+ "members": [
+  "0363100012161058",
+  "0363100012160105",
+  "0363100012156557"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012113128 21.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012156557 (face continues: 063859)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012072829",
+   "reason": "frontage 72.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012073674",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012073824",
+   "reason": "frontage 33.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012074499",
+   "reason": "frontage 60.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012076010",
+   "reason": "frontage 32.5 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012078431",
+   "reason": "frontage 35.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012078664",
+   "reason": "frontage 77.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012087904",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012148284"
+  },
+  {
+   "pandId": "0363100012088211",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012090363",
+   "reason": "frontage 51.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012093120",
+   "reason": "frontage 40.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012093583",
+   "reason": "frontage 88.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012095877",
+   "reason": "frontage 85.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012100383",
+   "reason": "frontage 80.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012103310",
+   "reason": "frontage 75.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012106338",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012108702",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012106338"
+  },
+  {
+   "pandId": "0363100012113594",
+   "reason": "frontage 42.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012115498",
+   "reason": "frontage 100.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012115872",
+   "reason": "frontage 32.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012116483",
+   "reason": "frontage 69.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012116942",
+   "reason": "frontage 90.7 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012120514",
+   "reason": "frontage 45.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012128118",
+   "reason": "frontage 77.5 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012130471",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012126512"
+  },
+  {
+   "pandId": "0363100012130896",
+   "reason": "frontage 65.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012131238",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012106338"
+  },
+  {
+   "pandId": "0363100012131359",
+   "reason": "frontage 83.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012133755",
+   "reason": "frontage 83.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012134455",
+   "reason": "frontage 36.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012134535",
+   "reason": "frontage 70.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012134605",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012069207"
+  },
+  {
+   "pandId": "0363100012135530",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012112991"
+  },
+  {
+   "pandId": "0363100012135568",
+   "reason": "frontage 78.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012140016",
+   "reason": "frontage 77.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012142954",
+   "reason": "frontage 95.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012144048",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012145496",
+   "reason": "frontage 88.3 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012145884",
+   "reason": "frontage 82.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012146478",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012161058"
+  },
+  {
+   "pandId": "0363100012147139",
+   "reason": "frontage 90.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012148284",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012148828",
+   "reason": "frontage 55.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012151802",
+   "reason": "frontage 54.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012152769",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012152989",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012156615"
+  },
+  {
+   "pandId": "0363100012154139",
+   "reason": "frontage 33.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012154321",
+   "reason": "frontage 48.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012156193",
+   "reason": "frontage 57.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012157296",
+   "reason": "frontage 42.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012157578",
+   "reason": "frontage 49.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012158074",
+   "reason": "frontage 39.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012158114",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012236440"
+  },
+  {
+   "pandId": "0363100012158147",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012155743"
+  },
+  {
+   "pandId": "0363100012158396",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012158457",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012158646",
+   "reason": "frontage 61.7 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012158801",
+   "reason": "frontage 39.3 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012159162",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012159213",
+   "reason": "frontage 45.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012159861",
+   "reason": "frontage 117.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012160287",
+   "reason": "frontage 58.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012160368",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012166123"
+  },
+  {
+   "pandId": "0363100012160466",
+   "reason": "frontage 93.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012160522",
+   "reason": "frontage 52.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012160626",
+   "reason": "frontage 35.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012161314",
+   "reason": "frontage 53.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012161329",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012161354",
+   "reason": "frontage 93.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012161742",
+   "reason": "frontage 45.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012161896",
+   "reason": "frontage 103.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162109",
+   "reason": "frontage 71.5 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162335",
+   "reason": "frontage 98.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162343",
+   "reason": "frontage 97.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162521",
+   "reason": "frontage 64.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162830",
+   "reason": "frontage 39.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162941",
+   "reason": "frontage 44.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162987",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012162992",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012163961",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012164093",
+   "reason": "frontage 42.9 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012164163",
+   "reason": "frontage 36.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012164537",
+   "reason": "frontage 58.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012164626",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012165870",
+   "reason": "frontage 46.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166129",
+   "reason": "frontage 88.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166175",
+   "reason": "frontage 50.2 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166265",
+   "reason": "frontage 38.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166438",
+   "reason": "frontage 33.7 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166781",
+   "reason": "frontage 59.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166869",
+   "reason": "frontage 100.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012166925",
+   "reason": "frontage 34.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012167074",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012063859"
+  },
+  {
+   "pandId": "0363100012167266",
+   "reason": "frontage 45.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012196659",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012196826",
+   "reason": "frontage 83.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012212767",
+   "reason": "frontage 41.7 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012223892",
+   "reason": "frontage 48.0 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012225406",
+   "reason": "frontage 107.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012233515",
+   "reason": "frontage 107.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012233520",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012106338"
+  },
+  {
+   "pandId": "0363100012233607",
+   "reason": "frontage 89.3 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012233700",
+   "reason": "frontage 106.3 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012236366",
+   "reason": "frontage 30.6 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012236409",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012160368"
+  },
+  {
+   "pandId": "0363100012236621",
+   "reason": "sightline to Tweede Sweelinckstraat crosses 0363100012160368"
+  },
+  {
+   "pandId": "0363100012236920",
+   "reason": "frontage 123.8 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012237019",
+   "reason": "frontage 65.4 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012237020",
+   "reason": "frontage 32.3 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012237110",
+   "reason": "frontage 113.5 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012237359",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012237798",
+   "reason": "frontage 50.5 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012240937",
+   "reason": "frontage 53.7 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012243272",
+   "reason": "no frontage on Tweede Sweelinckstraat: No footprint edge faces Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012249797",
+   "reason": "frontage 30.1 m from Tweede Sweelinckstraat"
+  },
+  {
+   "pandId": "0363100012069207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012072825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126512",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148417",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155743",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163019",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165529",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236828",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012161058",
+   "alongM": 0,
+   "widthM": 4.32,
+   "eavesM": 10.89,
+   "roofMaxM": 14.01,
+   "storeys3dbag": 4,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160105",
+   "alongM": 4.61,
+   "widthM": 4.9,
+   "eavesM": 11.29,
+   "roofMaxM": 13.58,
+   "storeys3dbag": 4,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156557",
+   "alongM": 9.49,
+   "widthM": 4.87,
+   "eavesM": 11.34,
+   "roofMaxM": 13.54,
+   "storeys3dbag": 4,
+   "builtYear": 1890,
+   "uncertainty": []
+  }
+ ]
+}

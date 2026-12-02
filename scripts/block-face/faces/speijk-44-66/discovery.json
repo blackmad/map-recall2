@@ -1,0 +1,501 @@
+{
+ "street": "Van Speijkstraat",
+ "seed": "0363100012135193",
+ "members": [
+  "0363100012076049",
+  "0363100012086772",
+  "0363100012116316",
+  "0363100012146591",
+  "0363100012086338",
+  "0363100012144697",
+  "0363100012094504",
+  "0363100012135193"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012076049 (face continues: 132706)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012135193 (face continues: 194309 077545 073544 152120 123417 132555 112974 108289)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012073330",
+   "reason": "frontage 101.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012076325",
+   "reason": "frontage 108.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012102475",
+   "reason": "frontage 89.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012061956",
+   "reason": "frontage 92.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012062840",
+   "reason": "frontage 67.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012063272",
+   "reason": "frontage 64.4 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012063930",
+   "reason": "frontage 67.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012067540",
+   "reason": "frontage 94.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012073689",
+   "reason": "frontage 63.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012075781",
+   "reason": "frontage 41.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012080099",
+   "reason": "frontage 91.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012084183",
+   "reason": "frontage 36.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012088315",
+   "reason": "frontage 63.5 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012093315",
+   "reason": "frontage 30.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012093819",
+   "reason": "frontage 91.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012094668",
+   "reason": "frontage 63.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012095872",
+   "reason": "frontage 54.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012097972",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012132706"
+  },
+  {
+   "pandId": "0363100012100711",
+   "reason": "frontage 65.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012102177",
+   "reason": "frontage 48.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012108037",
+   "reason": "frontage 108.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012110717",
+   "reason": "frontage 66.5 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012069857",
+   "reason": "frontage 54.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012070486",
+   "reason": "frontage 47.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012077815",
+   "reason": "frontage 74.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012078620",
+   "reason": "frontage 40.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012081586",
+   "reason": "frontage 77.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012092623",
+   "reason": "frontage 76.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012093672",
+   "reason": "frontage 77.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012096728",
+   "reason": "frontage 78.4 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012099311",
+   "reason": "frontage 79.5 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012103001",
+   "reason": "frontage 61.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012107220",
+   "reason": "frontage 34.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012108972",
+   "reason": "frontage 67.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012113271",
+   "reason": "frontage 76.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012114420",
+   "reason": "frontage 62.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012119055",
+   "reason": "frontage 66.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012122636",
+   "reason": "frontage 65.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012123382",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012091355"
+  },
+  {
+   "pandId": "0363100012124224",
+   "reason": "frontage 35.8 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012126296",
+   "reason": "frontage 101.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012128689",
+   "reason": "frontage 89.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012129282",
+   "reason": "frontage 91.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012130892",
+   "reason": "frontage 92.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012133638",
+   "reason": "frontage 90.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012134368",
+   "reason": "frontage 90.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012135260",
+   "reason": "frontage 90.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012138782",
+   "reason": "frontage 99.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012146548",
+   "reason": "frontage 63.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012150110",
+   "reason": "frontage 92.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012151479",
+   "reason": "frontage 92.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012154970",
+   "reason": "frontage 64.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012184219",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012112974"
+  },
+  {
+   "pandId": "0363100012184658",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012123417"
+  },
+  {
+   "pandId": "0363100012189049",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012152120"
+  },
+  {
+   "pandId": "0363100012190886",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012112974"
+  },
+  {
+   "pandId": "0363100012191529",
+   "reason": "frontage 64.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012191530",
+   "reason": "frontage 57.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012192309",
+   "reason": "frontage 59.5 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012193033",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012123417"
+  },
+  {
+   "pandId": "0363100012194310",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012077545"
+  },
+  {
+   "pandId": "0363100012194324",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012103739"
+  },
+  {
+   "pandId": "0363100012200147",
+   "reason": "frontage 58.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012116948",
+   "reason": "frontage 77.0 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012136221",
+   "reason": "frontage 79.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012139130",
+   "reason": "frontage 75.4 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012139170",
+   "reason": "frontage 75.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012142259",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012091355"
+  },
+  {
+   "pandId": "0363100012150479",
+   "reason": "frontage 76.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012155162",
+   "reason": "frontage 78.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012203094",
+   "reason": "frontage 54.3 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012203707",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012073544"
+  },
+  {
+   "pandId": "0363100012207003",
+   "reason": "frontage 58.2 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012208462",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012132555"
+  },
+  {
+   "pandId": "0363100012209140",
+   "reason": "no frontage on Van Speijkstraat: No footprint edge faces Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012211107",
+   "reason": "frontage 58.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012213645",
+   "reason": "frontage 57.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012216509",
+   "reason": "frontage 59.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012221316",
+   "reason": "frontage 57.7 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012222966",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012135193"
+  },
+  {
+   "pandId": "0363100012223313",
+   "reason": "frontage 59.6 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012226381",
+   "reason": "frontage 57.4 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012231841",
+   "reason": "sightline to Van Speijkstraat crosses 0363100012152120"
+  },
+  {
+   "pandId": "0363100012232373",
+   "reason": "frontage 59.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012235685",
+   "reason": "frontage 58.1 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012237766",
+   "reason": "frontage 35.9 m from Van Speijkstraat"
+  },
+  {
+   "pandId": "0363100012071551",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099142",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100603",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103739",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108130",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012115293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150475",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012076049",
+   "alongM": -63.7,
+   "widthM": 11.86,
+   "eavesM": 14.47,
+   "roofMaxM": 14.48,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086772",
+   "alongM": -51.84,
+   "widthM": 11.86,
+   "eavesM": 14.51,
+   "roofMaxM": 14.55,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116316",
+   "alongM": -39.98,
+   "widthM": 11.86,
+   "eavesM": 14.54,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146591",
+   "alongM": -29.99,
+   "widthM": 8.11,
+   "eavesM": 15.89,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086338",
+   "alongM": -22.01,
+   "widthM": 7.86,
+   "eavesM": 15.94,
+   "roofMaxM": 16.42,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144697",
+   "alongM": -14.05,
+   "widthM": 8.05,
+   "eavesM": 15.87,
+   "roofMaxM": 15.95,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012094504",
+   "alongM": -5.98,
+   "widthM": 8.1,
+   "eavesM": 15.89,
+   "roofMaxM": 15.93,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012135193",
+   "alongM": 0,
+   "widthM": 3.92,
+   "eavesM": 14.99,
+   "roofMaxM": 15.01,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

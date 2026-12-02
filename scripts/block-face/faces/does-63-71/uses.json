@@ -1,0 +1,80 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012132888",
+   "addresses": [
+    "Pieter van der Doesstraat 63",
+    "Pieter van der Doesstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000695385"
+    },
+    {
+     "address": "Pieter van der Doesstraat 63",
+     "use": "kantoorfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000776166"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130439",
+   "addresses": [
+    "Pieter van der Doesstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 67-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000776176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096085",
+   "addresses": [
+    "Pieter van der Doesstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 69-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000776183"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110751",
+   "addresses": [
+    "Pieter van der Doesstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 71-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000776190"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

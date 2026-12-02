@@ -1,0 +1,211 @@
+{
+ "street": "Tweede Sweelinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167073",
+   "addresses": [
+    "Tweede Sweelinckstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000553825"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738466,
+     "lngLat": [
+      4.8993911,
+      52.3539514
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 1154738466,
+     "lngLat": [
+      4.8993911,
+      52.3539514
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113128",
+   "addresses": [
+    "Tweede Sweelinckstraat 3",
+    "Tweede Sweelinckstraat 5A",
+    "Tweede Sweelinckstraat 5B",
+    "Tweede Sweelinckstraat 5C",
+    "Tweede Sweelinckstraat 5D",
+    "Tweede Sweelinckstraat 5E",
+    "Tweede Sweelinckstraat 5F",
+    "Tweede Sweelinckstraat 5G",
+    "Tweede Sweelinckstraat 5H",
+    "Tweede Sweelinckstraat 5K",
+    "Tweede Sweelinckstraat 5L",
+    "Tweede Sweelinckstraat 5M",
+    "Tweede Sweelinckstraat 5N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001171359"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001171360"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001171361"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001171362"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001171363"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001171364"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001171365"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001171366"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5K",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001171367"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5L",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001171368"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001171370"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5M",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001171371"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 5N",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001171373"
+    },
+    {
+     "address": "Sint Willibrordusstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001171374"
+    },
+    {
+     "address": "Sint Willibrordusstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001171375"
+    },
+    {
+     "address": "Sint Willibrordusstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001171376"
+    },
+    {
+     "address": "Sint Willibrordusstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001171377"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738464,
+     "lngLat": [
+      4.8996668,
+      52.3538245
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "way",
+     "id": 1154738464,
+     "lngLat": [
+      4.8996668,
+      52.3538245
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159190",
+   "addresses": [
+    "Pieter Aertszstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000773976"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069793",
+   "addresses": [
+    "Pieter Aertszstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000773968"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116056,
+     "lngLat": [
+      4.9005886,
+      52.3522824
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "way",
+     "id": 1155116056,
+     "lngLat": [
+      4.9005886,
+      52.3522824
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012082866",
+   "addresses": [
+    "Pieter Aertszstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000773960"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116056,
+     "lngLat": [
+      4.9005886,
+      52.3522824
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "way",
+     "id": 1155116056,
+     "lngLat": [
+      4.9005886,
+      52.3522824
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012133402",
+   "addresses": [
+    "Pieter Aertszstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000773956"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154508",
+   "addresses": [
+    "Pieter Aertszstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773952"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118715",
+   "addresses": [
+    "Pieter Aertszstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000773943"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117195",
+   "addresses": [
+    "Pieter Aertszstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071989",
+   "addresses": [
+    "Pieter Aertszstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000773925"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129418",
+   "addresses": [
+    "Pieter Aertszstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773914"
+    },
+    {
+     "address": "Pieter Aertszstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012581395"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122761",
+   "addresses": [
+    "Pieter Aertszstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000773905"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116052,
+     "lngLat": [
+      4.8997339,
+      52.3521421
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "way",
+     "id": 1155116052,
+     "lngLat": [
+      4.8997339,
+      52.3521421
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012081252",
+   "addresses": [
+    "Pieter Aertszstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000773897"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236790",
+   "addresses": [
+    "Pieter Aertszstraat 26A",
+    "Pieter Aertszstraat 26B",
+    "Pieter Aertszstraat 26C",
+    "Pieter Aertszstraat 26D",
+    "Pieter Aertszstraat 28A",
+    "Pieter Aertszstraat 28B",
+    "Pieter Aertszstraat 28C",
+    "Pieter Aertszstraat 28D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000773876"
+    },
+    {
+     "address": "Pieter Aertszstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773877"
+    },
+    {
+     "address": "Pieter Aertszstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773878"
+    },
+    {
+     "address": "Pieter Aertszstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773879"
+    },
+    {
+     "address": "Pieter Aertszstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000773885"
+    },
+    {
+     "address": "Pieter Aertszstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000773886"
+    },
+    {
+     "address": "Pieter Aertszstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000773887"
+    },
+    {
+     "address": "Pieter Aertszstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000773888"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

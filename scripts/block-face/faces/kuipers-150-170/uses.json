@@ -1,0 +1,349 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162987",
+   "addresses": [
+    "Kuipersstraat 170",
+    "Kuipersstraat 170A",
+    "Kuipersstraat 170B",
+    "Kuipersstraat 170C",
+    "Kuipersstraat 170D",
+    "Kuipersstraat 170E",
+    "Kuipersstraat 170F",
+    "Kuipersstraat 170G",
+    "Kuipersstraat 170H",
+    "Kuipersstraat 170K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 170-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000716325"
+    },
+    {
+     "address": "Kuipersstraat 170-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010002002039"
+    },
+    {
+     "address": "Kuipersstraat 170A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012135560"
+    },
+    {
+     "address": "Kuipersstraat 170B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012135561"
+    },
+    {
+     "address": "Kuipersstraat 170C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012135562"
+    },
+    {
+     "address": "Kuipersstraat 170D",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012135563"
+    },
+    {
+     "address": "Kuipersstraat 170E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012135564"
+    },
+    {
+     "address": "Kuipersstraat 170F",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012135565"
+    },
+    {
+     "address": "Kuipersstraat 170G",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012135566"
+    },
+    {
+     "address": "Kuipersstraat 170H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012135567"
+    },
+    {
+     "address": "Kuipersstraat 170K",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012135568"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237020",
+   "addresses": [
+    "Kuipersstraat 166",
+    "Kuipersstraat 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 278-H",
+     "use": "industriefunctie",
+     "areaM2": 312,
+     "bagId": "0363010001006480"
+    },
+    {
+     "address": "Kuipersstraat 166-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000716320"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507144205,
+     "lngLat": [
+      4.8992394,
+      52.3532557
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "278-280",
+      "addr:postcode": "1073TW",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "car_rental",
+      "email": "ostade@diks.net",
+      "name": "Diks",
+      "operator": "Diks",
+      "phone": "+31 20 662 3366",
+      "website": "https://diks.net/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012073824",
+   "addresses": [
+    "Kuipersstraat 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 164-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000716317"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738437,
+     "lngLat": [
+      4.899567,
+      52.3529638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    },
+    {
+     "type": "way",
+     "id": 1154738437,
+     "lngLat": [
+      4.899567,
+      52.3529638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012076010",
+   "addresses": [
+    "Kuipersstraat 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 162-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000716314"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108702",
+   "addresses": [
+    "Kuipersstraat 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 160-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000716311"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130471",
+   "addresses": [
+    "Kuipersstraat 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 158-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000716303"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134605",
+   "addresses": [
+    "Kuipersstraat 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 156-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000716298"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738438,
+     "lngLat": [
+      4.8998962,
+      52.3530554
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "way",
+     "id": 1154738438,
+     "lngLat": [
+      4.8998962,
+      52.3530554
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148284",
+   "addresses": [
+    "Kuipersstraat 150",
+    "Kuipersstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 152-H",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011117229"
+    },
+    {
+     "address": "Kuipersstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012101492"
+    },
+    {
+     "address": "Kuipersstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012102016"
+    },
+    {
+     "address": "Van Ostadestraat 296-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010011117230"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738438,
+     "lngLat": [
+      4.8998962,
+      52.3530554
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "way",
+     "id": 1154738438,
+     "lngLat": [
+      4.8998962,
+      52.3530554
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "street": "Filips van Almondestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012101115",
+   "addresses": [
+    "Filips van Almondestraat 30",
+    "Filips van Almondestraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 32",
+     "use": "kantoorfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000636324"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104469",
+   "addresses": [
+    "Filips van Almondestraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000636314"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128973",
+   "addresses": [
+    "Filips van Almondestraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000636306"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068378",
+   "addresses": [
+    "Filips van Almondestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000636298"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147848",
+   "addresses": [
+    "Filips van Almondestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001994444"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012097074",
+   "addresses": [
+    "Filips van Almondestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000636282"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147866",
+   "addresses": [
+    "Filips van Almondestraat 18A",
+    "Filips van Almondestraat 18B",
+    "Filips van Almondestraat 18C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009382"
+    },
+    {
+     "address": "Filips van Almondestraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001009383"
+    },
+    {
+     "address": "Filips van Almondestraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009384"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139304",
+   "addresses": [
+    "Filips van Almondestraat 16D",
+    "Filips van Almondestraat 16A",
+    "Filips van Almondestraat 16B",
+    "Filips van Almondestraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009380"
+    },
+    {
+     "address": "Filips van Almondestraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009377"
+    },
+    {
+     "address": "Filips van Almondestraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009378"
+    },
+    {
+     "address": "Filips van Almondestraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009379"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100578",
+   "addresses": [
+    "Filips van Almondestraat 14A",
+    "Filips van Almondestraat 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009375"
+    },
+    {
+     "address": "Filips van Almondestraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009376"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154830",
+   "addresses": [
+    "Filips van Almondestraat 10A",
+    "Filips van Almondestraat 10B",
+    "Filips van Almondestraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009366"
+    },
+    {
+     "address": "Filips van Almondestraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009367"
+    },
+    {
+     "address": "Filips van Almondestraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001009368"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075437",
+   "addresses": [
+    "Filips van Almondestraat 8A",
+    "Filips van Almondestraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009364"
+    },
+    {
+     "address": "Filips van Almondestraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009365"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150985",
+   "addresses": [
+    "Filips van Almondestraat 6A",
+    "Filips van Almondestraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009361"
+    },
+    {
+     "address": "Filips van Almondestraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001009362"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120555",
+   "addresses": [
+    "Filips van Almondestraat 4A",
+    "Filips van Almondestraat 4B",
+    "Filips van Almondestraat 4C",
+    "Filips van Almondestraat 4D",
+    "Filips van Almondestraat 4E",
+    "Filips van Almondestraat 12A",
+    "Filips van Almondestraat 12E",
+    "Filips van Almondestraat 12D",
+    "Filips van Almondestraat 12C",
+    "Filips van Almondestraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 4A",
+     "use": "industriefunctie",
+     "areaM2": 192,
+     "bagId": "0363010001009356"
+    },
+    {
+     "address": "Filips van Almondestraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009357"
+    },
+    {
+     "address": "Filips van Almondestraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009358"
+    },
+    {
+     "address": "Filips van Almondestraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001009359"
+    },
+    {
+     "address": "Filips van Almondestraat 12A",
+     "use": "industriefunctie",
+     "areaM2": 192,
+     "bagId": "0363010001009369"
+    },
+    {
+     "address": "Filips van Almondestraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001009373"
+    },
+    {
+     "address": "Filips van Almondestraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001009372"
+    },
+    {
+     "address": "Filips van Almondestraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001009371"
+    },
+    {
+     "address": "Filips van Almondestraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001009360"
+    },
+    {
+     "address": "Filips van Almondestraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001009370"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162441",
+   "addresses": [
+    "Filips van Almondestraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Filips van Almondestraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000636219"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

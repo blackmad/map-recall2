@@ -1,0 +1,505 @@
+{
+ "street": "Ceintuurbaan",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012233700",
+   "addresses": [
+    "Ceintuurbaan 388",
+    "Ceintuurbaan 390"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 390-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 265,
+     "bagId": "0363010001026036"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166869",
+   "addresses": [
+    "Ceintuurbaan 386"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 386-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000603050"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5968474598,
+     "lngLat": [
+      4.9006571,
+      52.3544676
+     ],
+     "tags": {
+      "female": "yes",
+      "male": "yes",
+      "name": "Kapsalon Straal",
+      "shop": "hairdresser",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012237019",
+   "addresses": [
+    "Ceintuurbaan 376G",
+    "Ceintuurbaan 376H",
+    "Ceintuurbaan 376I",
+    "Ceintuurbaan 376B",
+    "Ceintuurbaan 376C",
+    "Ceintuurbaan 376D",
+    "Ceintuurbaan 376E",
+    "Ceintuurbaan 376J",
+    "Ceintuurbaan 376A",
+    "Ceintuurbaan 376F",
+    "Ceintuurbaan 378",
+    "Ceintuurbaan 380A",
+    "Ceintuurbaan 380B",
+    "Ceintuurbaan 380C",
+    "Ceintuurbaan 380D",
+    "Ceintuurbaan 382A",
+    "Ceintuurbaan 382B",
+    "Ceintuurbaan 382C",
+    "Ceintuurbaan 382D",
+    "Ceintuurbaan 384"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 376G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891308"
+    },
+    {
+     "address": "Ceintuurbaan 376H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891309"
+    },
+    {
+     "address": "Ceintuurbaan 376I",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891310"
+    },
+    {
+     "address": "Ceintuurbaan 382A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891311"
+    },
+    {
+     "address": "Ceintuurbaan 382B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891312"
+    },
+    {
+     "address": "Ceintuurbaan 382C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891313"
+    },
+    {
+     "address": "Ceintuurbaan 376B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891314"
+    },
+    {
+     "address": "Ceintuurbaan 376C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891315"
+    },
+    {
+     "address": "Ceintuurbaan 376D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891316"
+    },
+    {
+     "address": "Ceintuurbaan 380A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891317"
+    },
+    {
+     "address": "Ceintuurbaan 380B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891318"
+    },
+    {
+     "address": "Ceintuurbaan 380C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000891319"
+    },
+    {
+     "address": "Ceintuurbaan 380D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000891320"
+    },
+    {
+     "address": "Ceintuurbaan 382D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000891321"
+    },
+    {
+     "address": "Ceintuurbaan 376E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000891322"
+    },
+    {
+     "address": "Ceintuurbaan 376J",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000891323"
+    },
+    {
+     "address": "Ceintuurbaan 376A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000891324"
+    },
+    {
+     "address": "Ceintuurbaan 376F",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000891325"
+    },
+    {
+     "address": "Ceintuurbaan 378",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000891330"
+    },
+    {
+     "address": "Ceintuurbaan 384",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000891331"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11164835871,
+     "lngLat": [
+      4.9002691,
+      52.3543472
+     ],
+     "tags": {
+      "addr:housenumber": "378",
+      "addr:street": "Ceintuurbaan",
+      "check_date": "2025-02-20",
+      "description": "Vintage clothing store",
+      "name": "Vintage Ink",
+      "opening_hours": "We-Sa 12:00-19:00; Su 13:00-17:00",
+      "shop": "second_hand",
+      "website": "https://www.instagram.com/INK_Vintage",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166781",
+   "addresses": [
+    "Ceintuurbaan 374"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 374-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000603033"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161314",
+   "addresses": [
+    "Ceintuurbaan 372"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 372-H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000603030"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738423,
+     "lngLat": [
+      4.8999954,
+      52.354347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "way",
+     "id": 1154738423,
+     "lngLat": [
+      4.8999954,
+      52.354347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154321",
+   "addresses": [
+    "Ceintuurbaan 370"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 370-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000603027"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157296",
+   "addresses": [
+    "Ceintuurbaan 368"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 368-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000603024"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164163",
+   "addresses": [
+    "Ceintuurbaan 366"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 366-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000603019"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738422,
+     "lngLat": [
+      4.8997524,
+      52.3542723
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "way",
+     "id": 1154738422,
+     "lngLat": [
+      4.8997524,
+      52.3542723
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236366",
+   "addresses": [
+    "Ceintuurbaan 362",
+    "Ceintuurbaan 364"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 362-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001170269"
+    },
+    {
+     "address": "Ceintuurbaan 364-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001170815"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236409",
+   "addresses": [
+    "Ceintuurbaan 362"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236621",
+   "addresses": [
+    "Ceintuurbaan 360"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 360-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000603009"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738421,
+     "lngLat": [
+      4.899538,
+      52.3542051
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1154738421,
+     "lngLat": [
+      4.899538,
+      52.3542051
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160368",
+   "addresses": [
+    "Ceintuurbaan 358"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 358-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001170810"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166123",
+   "addresses": [
+    "Ceintuurbaan 356"
+   ],
+   "groundUnits": [
+    {
+     "address": "Ceintuurbaan 356-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000603002"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4593467889,
+     "lngLat": [
+      4.8994261,
+      52.3540812
+     ],
+     "tags": {
+      "check_date": "2025-09-06",
+      "name": "Puur Makelaars",
+      "name:nl": "Puur Makelaars",
+      "office": "estate_agent",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

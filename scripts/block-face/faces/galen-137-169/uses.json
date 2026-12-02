@@ -1,0 +1,472 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066342",
+   "addresses": [
+    "Jan van Galenstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687382"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812152045,
+     "lngLat": [
+      4.8576088,
+      52.374436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "135-H",
+      "addr:postcode": "1056BM",
+      "addr:street": "Jan van Galenstraat",
+      "name": "Skate Dokter",
+      "opening_hours": "Tu-Fr 10:00-17:30; Mo 13:00-17:30; Sa 10:00-17:00",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012125363",
+   "addresses": [
+    "Jan van Galenstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 139-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687386"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205050,
+     "lngLat": [
+      4.8574182,
+      52.3743939
+     ],
+     "tags": {
+      "check_date": "2023-04-26",
+      "name": "L'equipage",
+      "panoramax": "30fabe42-93f4-4258-8334-2c8ffc4cf7aa",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012137871",
+   "addresses": [
+    "Jan van Galenstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 141-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687390"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115534",
+   "addresses": [
+    "Jan van Galenstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 143-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687394"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205048,
+     "lngLat": [
+      4.857236,
+      52.3743779
+     ],
+     "tags": {
+      "name": "ted.",
+      "shop": "art",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012086700",
+   "addresses": [
+    "Jan van Galenstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 145-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687398"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121679",
+   "addresses": [
+    "Jan van Galenstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 147-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687402"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925558933,
+     "lngLat": [
+      4.8570489,
+      52.3743578
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-06-19"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090084",
+   "addresses": [
+    "Jan van Galenstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 149-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687406"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205053,
+     "lngLat": [
+      4.8569629,
+      52.3743487
+     ],
+     "tags": {
+      "name": "de zuivere naald",
+      "shop": "tailor",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012139283",
+   "addresses": [
+    "Jan van Galenstraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 151-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687410"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012101504",
+   "addresses": [
+    "Jan van Galenstraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 153-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687414"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205046,
+     "lngLat": [
+      4.8567814,
+      52.3743179
+     ],
+     "tags": {
+      "name": "Boeken Ruilbeurs",
+      "panoramax": "55ec1b68-7671-47f3-b219-265bb5dc77f8",
+      "shop": "books",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012139372",
+   "addresses": [
+    "Jan van Galenstraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 155-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687418"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123861",
+   "addresses": [
+    "Jan van Galenstraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 157-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000687422"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205049,
+     "lngLat": [
+      4.8566049,
+      52.3742988
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Waroeng Soerabaja",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012144750",
+   "addresses": [
+    "Jan van Galenstraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 159-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000687426"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105273",
+   "addresses": [
+    "Jan van Galenstraat 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 161-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000687430"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205052,
+     "lngLat": [
+      4.856424,
+      52.3742737
+     ],
+     "tags": {
+      "check_date": "2025-06-19",
+      "name": "Ensō",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012143255",
+   "addresses": [
+    "Jan van Galenstraat 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 163-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000687437"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812152691,
+     "lngLat": [
+      4.8563187,
+      52.3742897
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "163-H",
+      "addr:postcode": "1056BR",
+      "addr:street": "Jan van Galenstraat",
+      "name": "De Stofzuiger Koning",
+      "opening_hours": "Mo-Fr 10:00-17:00; Sa 10:00-16:30",
+      "phone": "+31 20 618 2181",
+      "shop": "appliance",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://destofzuigerkoning.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012073123",
+   "addresses": [
+    "Jan van Galenstraat 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 165-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000687444"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205047,
+     "lngLat": [
+      4.8562458,
+      52.3742509
+     ],
+     "tags": {
+      "check_date": "2023-04-26",
+      "name": "De gouden schaar",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012143309",
+   "addresses": [
+    "Jan van Galenstraat 167",
+    "Jan van Galenstraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 169",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000687453"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4272205054,
+     "lngLat": [
+      4.8561329,
+      52.3742376
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "169",
+      "addr:postcode": "1056BR",
+      "addr:street": "Jan van Galenstraat",
+      "amenity": "pub"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

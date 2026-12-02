@@ -1,0 +1,53 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074514",
+   "addresses": [
+    "Pieter Aertszstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 25-O",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010001005123"
+    },
+    {
+     "address": "Pieter Aertszstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001005122"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096633",
+   "addresses": [
+    "Pieter Aertszstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000773880"
+    },
+    {
+     "address": "Pieter Aertszstraat 27-O",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000773881"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

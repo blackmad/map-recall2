@@ -1,0 +1,258 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167315",
+   "addresses": [
+    "Van Woustraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 118-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000849025"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817776642,
+     "lngLat": [
+      4.9017856,
+      52.3538854
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "118-H",
+      "addr:postcode": "1073LS",
+      "addr:street": "Van Woustraat",
+      "check_date": "2025-08-09",
+      "laundry_service": "no",
+      "name": "wasserette van wou",
+      "opening_hours": "Mo-Sa 09:00-18:00",
+      "self_service": "yes",
+      "shop": "laundry",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163043",
+   "addresses": [
+    "Van Woustraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 116-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000849017"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163044",
+   "addresses": [
+    "Van Woustraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 114-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000849009"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13063434312,
+     "lngLat": [
+      4.9017253,
+      52.3539734
+     ],
+     "tags": {
+      "check_date": "2025-08-09",
+      "contact:instagram": "https://www.instagram.com/bakeryvanwou",
+      "name": "Bakery Van Wou",
+      "opening_hours": "Mo-Sa 07:30-17:00; Su off",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1154738425,
+     "lngLat": [
+      4.9017955,
+      52.3540165
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738425,
+     "lngLat": [
+      4.9017955,
+      52.3540165
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162104",
+   "addresses": [
+    "Van Woustraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 112-H",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000849001"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738425,
+     "lngLat": [
+      4.9017955,
+      52.3540165
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738425,
+     "lngLat": [
+      4.9017955,
+      52.3540165
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153036",
+   "addresses": [
+    "Van Woustraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 110-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000945339"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161585",
+   "addresses": [
+    "Van Woustraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 108-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000848987"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738424,
+     "lngLat": [
+      4.9016935,
+      52.3541352
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1154738424,
+     "lngLat": [
+      4.9016935,
+      52.3541352
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161510",
+   "addresses": [
+    "Van Woustraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 106-H",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000945338"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

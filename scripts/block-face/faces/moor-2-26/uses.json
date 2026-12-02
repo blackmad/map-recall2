@@ -1,0 +1,217 @@
+{
+ "street": "Joos de Moorstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012084690",
+   "addresses": [
+    "Joos de Moorstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695364"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012109241",
+   "addresses": [
+    "Joos de Moorstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695358"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139918",
+   "addresses": [
+    "Joos de Moorstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000695352"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108501",
+   "addresses": [
+    "Joos de Moorstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695346"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085807",
+   "addresses": [
+    "Joos de Moorstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695340"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151714",
+   "addresses": [
+    "Joos de Moorstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000695334"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152012",
+   "addresses": [
+    "Joos de Moorstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695328"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146166",
+   "addresses": [
+    "Joos de Moorstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695322"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105344",
+   "addresses": [
+    "Joos de Moorstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695316"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085502",
+   "addresses": [
+    "Joos de Moorstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695310"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087404",
+   "addresses": [
+    "Joos de Moorstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695304"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128871",
+   "addresses": [
+    "Joos de Moorstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000695297"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087188",
+   "addresses": [
+    "Joos de Moorstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695290"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

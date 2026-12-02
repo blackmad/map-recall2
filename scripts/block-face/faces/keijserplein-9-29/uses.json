@@ -1,0 +1,310 @@
+{
+ "street": "Henrick de Keijserplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236926",
+   "addresses": [
+    "Henrick de Keijserplein 9D",
+    "Henrick de Keijserplein 9F",
+    "Henrick de Keijserplein 9H",
+    "Henrick de Keijserplein 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 9D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001041898"
+    },
+    {
+     "address": "Henrick de Keijserplein 9F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001041899"
+    },
+    {
+     "address": "Henrick de Keijserplein 9H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001041900"
+    },
+    {
+     "address": "Henrick de Keijserplein 11",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001041901"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012065289",
+   "addresses": [
+    "Henrick de Keijserplein 13",
+    "Henrick de Keijserplein 15",
+    "Henrick de Keijserplein 17",
+    "Henrick de Keijserplein 19",
+    "Henrick de Keijserplein 21A",
+    "Henrick de Keijserplein 21B",
+    "Henrick de Keijserplein 21C",
+    "Henrick de Keijserplein 21D",
+    "Henrick de Keijserplein 21E",
+    "Henrick de Keijserplein 21F",
+    "Henrick de Keijserplein 23A",
+    "Henrick de Keijserplein 23B",
+    "Henrick de Keijserplein 23C",
+    "Henrick de Keijserplein 23D",
+    "Henrick de Keijserplein 23E",
+    "Henrick de Keijserplein 23F",
+    "Henrick de Keijserplein 25A",
+    "Henrick de Keijserplein 25B",
+    "Henrick de Keijserplein 25C",
+    "Henrick de Keijserplein 25D",
+    "Henrick de Keijserplein 25E",
+    "Henrick de Keijserplein 25F",
+    "Henrick de Keijserplein 27D",
+    "Henrick de Keijserplein 27E",
+    "Henrick de Keijserplein 27F",
+    "Henrick de Keijserplein 27A",
+    "Henrick de Keijserplein 27B",
+    "Henrick de Keijserplein 27C",
+    "Henrick de Keijserplein 29A",
+    "Henrick de Keijserplein 29B",
+    "Henrick de Keijserplein 29C",
+    "Henrick de Keijserplein 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserplein 13",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001026589"
+    },
+    {
+     "address": "Henrick de Keijserplein 15",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001026591"
+    },
+    {
+     "address": "Henrick de Keijserplein 17",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001026592"
+    },
+    {
+     "address": "Henrick de Keijserplein 19",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001026593"
+    },
+    {
+     "address": "Henrick de Keijserplein 21A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026594"
+    },
+    {
+     "address": "Henrick de Keijserplein 21B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026596"
+    },
+    {
+     "address": "Henrick de Keijserplein 21C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026597"
+    },
+    {
+     "address": "Henrick de Keijserplein 21D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026599"
+    },
+    {
+     "address": "Henrick de Keijserplein 21E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001026600"
+    },
+    {
+     "address": "Henrick de Keijserplein 21F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001026601"
+    },
+    {
+     "address": "Henrick de Keijserplein 23A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026602"
+    },
+    {
+     "address": "Henrick de Keijserplein 23B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026603"
+    },
+    {
+     "address": "Henrick de Keijserplein 23C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026604"
+    },
+    {
+     "address": "Henrick de Keijserplein 23D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026605"
+    },
+    {
+     "address": "Henrick de Keijserplein 23E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001026606"
+    },
+    {
+     "address": "Henrick de Keijserplein 23F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001026607"
+    },
+    {
+     "address": "Henrick de Keijserplein 25A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026608"
+    },
+    {
+     "address": "Henrick de Keijserplein 25B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026609"
+    },
+    {
+     "address": "Henrick de Keijserplein 25C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026610"
+    },
+    {
+     "address": "Henrick de Keijserplein 25D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026611"
+    },
+    {
+     "address": "Henrick de Keijserplein 25E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001026612"
+    },
+    {
+     "address": "Henrick de Keijserplein 25F",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001026613"
+    },
+    {
+     "address": "Henrick de Keijserplein 27D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026614"
+    },
+    {
+     "address": "Henrick de Keijserplein 27E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001026615"
+    },
+    {
+     "address": "Henrick de Keijserplein 27F",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001026616"
+    },
+    {
+     "address": "Henrick de Keijserplein 27A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026617"
+    },
+    {
+     "address": "Henrick de Keijserplein 27B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026618"
+    },
+    {
+     "address": "Henrick de Keijserplein 27C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001026619"
+    },
+    {
+     "address": "Henrick de Keijserplein 29A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001026620"
+    },
+    {
+     "address": "Henrick de Keijserplein 29B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001026621"
+    },
+    {
+     "address": "Henrick de Keijserplein 29C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001026622"
+    },
+    {
+     "address": "Henrick de Keijserplein 29D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001026623"
+    }
+   ],
+   "units": 32,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405523,
+     "lngLat": [
+      4.8985356,
+      52.3517098
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1157405523,
+     "lngLat": [
+      4.8985356,
+      52.3517098
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  }
+ ]
+}

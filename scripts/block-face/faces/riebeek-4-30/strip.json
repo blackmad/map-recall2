@@ -1,0 +1,298 @@
+{
+ "face": "riebeek-4-30",
+ "image": "staging/block-face/riebeek-4-30/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 3775,
+ "height": 827,
+ "groundNAP": 0.149,
+ "heightM": 20.67,
+ "frame": {
+  "midRD": [
+   118957.975,
+   487118.49818750005
+  ],
+  "uRD": [
+   0.9899230973721299,
+   0.14160600724958203
+  ],
+  "nRD": [
+   0.14160600724958203,
+   -0.9899230973721299
+  ]
+ },
+ "x0M": -47.99,
+ "x1M": 46.38,
+ "date": "2024-12-11",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012082283",
+   "x0M": -47.99,
+   "x1M": -37.69,
+   "px": [
+    0,
+    412
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00291",
+     "timestamp": "2024-12-11T12:31:25Z",
+     "distanceM": 6.3,
+     "obliquityDeg": 19.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00290",
+     "timestamp": "2024-12-11T12:31:24Z",
+     "distanceM": 6.8,
+     "obliquityDeg": 26.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012102851",
+   "x0M": -37.69,
+   "x1M": -25.09,
+   "px": [
+    412,
+    916
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00288",
+     "timestamp": "2024-12-11T12:31:22Z",
+     "distanceM": 6.3,
+     "obliquityDeg": 16.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00289",
+     "timestamp": "2024-12-11T12:31:23Z",
+     "distanceM": 6.9,
+     "obliquityDeg": 27.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113971",
+   "x0M": -25.09,
+   "x1M": -12.49,
+   "px": [
+    916,
+    1420
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00286",
+     "timestamp": "2024-12-11T12:31:21Z",
+     "distanceM": 5.8,
+     "obliquityDeg": 9.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00285",
+     "timestamp": "2024-12-11T12:31:20Z",
+     "distanceM": 6.9,
+     "obliquityDeg": 36.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00287",
+     "timestamp": "2024-12-11T12:31:22Z",
+     "distanceM": 8.2,
+     "obliquityDeg": 44.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012154607",
+   "x0M": -12.49,
+   "x1M": 0.11,
+   "px": [
+    1420,
+    1924
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00283",
+     "timestamp": "2024-12-11T12:31:18Z",
+     "distanceM": 5.8,
+     "obliquityDeg": 13.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00284",
+     "timestamp": "2024-12-11T12:31:19Z",
+     "distanceM": 6.6,
+     "obliquityDeg": 32.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012120598",
+   "x0M": 0.11,
+   "x1M": 12.72,
+   "px": [
+    1924,
+    2428
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00281",
+     "timestamp": "2024-12-11T12:31:16Z",
+     "distanceM": 5.9,
+     "obliquityDeg": 13.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00280",
+     "timestamp": "2024-12-11T12:31:15Z",
+     "distanceM": 6.8,
+     "obliquityDeg": 31.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012122534",
+   "x0M": 12.72,
+   "x1M": 25.31,
+   "px": [
+    2428,
+    2932
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00278",
+     "timestamp": "2024-12-11T12:31:13Z",
+     "distanceM": 6.1,
+     "obliquityDeg": 12.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00279",
+     "timestamp": "2024-12-11T12:31:14Z",
+     "distanceM": 7,
+     "obliquityDeg": 33,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012061311",
+   "x0M": 25.31,
+   "x1M": 37.92,
+   "px": [
+    2932,
+    3436
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00276",
+     "timestamp": "2024-12-11T12:31:12Z",
+     "distanceM": 6.3,
+     "obliquityDeg": 12.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00275",
+     "timestamp": "2024-12-11T12:31:11Z",
+     "distanceM": 7.1,
+     "obliquityDeg": 30.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152365",
+   "x0M": 37.92,
+   "x1M": 46.38,
+   "px": [
+    3436,
+    3775
+   ],
+   "date": "2024-12-11",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00274",
+     "timestamp": "2024-12-11T12:31:10Z",
+     "distanceM": 6.5,
+     "obliquityDeg": 18.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track67_Sphere_00273",
+     "timestamp": "2024-12-11T12:31:09Z",
+     "distanceM": 6.7,
+     "obliquityDeg": 25.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-05-11": 6,
+  "2017-04-20": 6,
+  "2016-08-12": 8,
+  "2024-12-11": 8,
+  "2019-01-09": 8,
+  "2019-04-30": 8,
+  "2018-11-19": 8,
+  "2025-07-31": 8,
+  "2022-12-14": 8,
+  "2022-05-02": 8,
+  "2021-03-26": 8,
+  "2020-05-08": 0,
+  "2021-02-22": 0,
+  "2025-09-26": 0,
+  "2019-04-18": 0,
+  "2022-01-03": 0,
+  "2019-12-09": 0,
+  "2020-08-18": 0,
+  "2022-12-12": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

@@ -1,0 +1,72 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012066781",
+   "addresses": [
+    "Pieter Aertszstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 3",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010001026624"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012077304",
+   "addresses": [
+    "Pieter Aertszstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 740,
+     "bagId": "0363010000946970"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405534,
+     "lngLat": [
+      4.8991255,
+      52.3517835
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1157405534,
+     "lngLat": [
+      4.8991255,
+      52.3517835
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

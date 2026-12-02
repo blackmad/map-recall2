@@ -1,0 +1,128 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124828",
+   "addresses": [
+    "Pieter van der Doesstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000776031"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144121",
+   "addresses": [
+    "Pieter van der Doesstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000776026"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139695",
+   "addresses": [
+    "Pieter van der Doesstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000776021"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083157",
+   "addresses": [
+    "Pieter van der Doesstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000776013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061790",
+   "addresses": [
+    "Pieter van der Doesstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000776005"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078270",
+   "addresses": [
+    "Pieter van der Doesstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000775997"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098581",
+   "addresses": [
+    "Pieter van der Doesstraat 2",
+    "Pieter van der Doesstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000775986"
+    },
+    {
+     "address": "Pieter van der Doesstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000981701"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

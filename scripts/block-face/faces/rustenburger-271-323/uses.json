@@ -1,0 +1,525 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012107671",
+   "addresses": [
+    "Rustenburgerstraat 271"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 271-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000799572"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077325,
+     "lngLat": [
+      4.8971904,
+      52.3522396
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1155077325,
+     "lngLat": [
+      4.8971904,
+      52.3522396
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157115",
+   "addresses": [
+    "Rustenburgerstraat 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 273-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001994086"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152749",
+   "addresses": [
+    "Rustenburgerstraat 275"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 275-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000799588"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077326,
+     "lngLat": [
+      4.8969893,
+      52.3522104
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1155077326,
+     "lngLat": [
+      4.8969893,
+      52.3522104
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157351",
+   "addresses": [
+    "Rustenburgerstraat 277"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 277-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001172168"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161693",
+   "addresses": [
+    "Rustenburgerstraat 279"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 279-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000799604"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166035",
+   "addresses": [
+    "Rustenburgerstraat 281"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 281-H",
+     "use": "industriefunctie",
+     "areaM2": 262,
+     "bagId": "0363010000799615"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11122045951,
+     "lngLat": [
+      4.8966887,
+      52.3521143
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "283",
+      "addr:postcode": "1073GD",
+      "addr:street": "Rustenburgerstraat",
+      "antiques:repair": "yes",
+      "contact:instagram": "https://www.instagram.com/philippe_visser/",
+      "furniture:repair": "yes",
+      "name": "Philippe Visser Meubelrestauratie",
+      "shop": "repair",
+      "website": "https://www.visser-meubelrestauratie.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159007",
+   "addresses": [
+    "Rustenburgerstraat 285",
+    "Rustenburgerstraat 287"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 287-H",
+     "use": "industriefunctie",
+     "areaM2": 87,
+     "bagId": "0363010000799638"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119632",
+   "addresses": [
+    "Rustenburgerstraat 289A",
+    "Rustenburgerstraat 289B",
+    "Rustenburgerstraat 289C",
+    "Rustenburgerstraat 289D",
+    "Rustenburgerstraat 289E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 289A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001026514"
+    },
+    {
+     "address": "Rustenburgerstraat 289B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001026515"
+    },
+    {
+     "address": "Rustenburgerstraat 289C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001026516"
+    },
+    {
+     "address": "Rustenburgerstraat 289D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001026517"
+    },
+    {
+     "address": "Rustenburgerstraat 289E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001026518"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166734",
+   "addresses": [
+    "Rustenburgerstraat 291"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 291-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000799656"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925753466,
+     "lngLat": [
+      4.8963868,
+      52.3521207
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "18",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157322",
+   "addresses": [
+    "Rustenburgerstraat 293"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 293-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000799664"
+    },
+    {
+     "address": "Rustenburgerstraat 293-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012135372"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925753466,
+     "lngLat": [
+      4.8963868,
+      52.3521207
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "18",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159752",
+   "addresses": [
+    "Rustenburgerstraat 295"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 295-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799672"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077327,
+     "lngLat": [
+      4.8962701,
+      52.3521073
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 1155077327,
+     "lngLat": [
+      4.8962701,
+      52.3521073
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236414",
+   "addresses": [
+    "Rustenburgerstraat 297",
+    "Rustenburgerstraat 299"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 297-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000799680"
+    },
+    {
+     "address": "Rustenburgerstraat 299-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799687"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156003",
+   "addresses": [
+    "Rustenburgerstraat 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 301-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000799695"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157523",
+   "addresses": [
+    "Rustenburgerstraat 303"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 303-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000799702"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925735525,
+     "lngLat": [
+      4.8959942,
+      52.3520589
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "safe_loops",
+      "capacity": "18",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165571",
+   "addresses": [
+    "Rustenburgerstraat 305"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 305-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000799706"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155077328,
+     "lngLat": [
+      4.8958947,
+      52.3520544
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "way",
+     "id": 1155077328,
+     "lngLat": [
+      4.8958947,
+      52.3520544
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165889",
+   "addresses": [
+    "Rustenburgerstraat 307"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 307-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000799710"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163434",
+   "addresses": [
+    "Rustenburgerstraat 309"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 309-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000988393"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

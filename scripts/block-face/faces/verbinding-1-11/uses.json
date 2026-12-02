@@ -1,0 +1,192 @@
+{
+ "street": "Verbindingstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158074",
+   "addresses": [
+    "Verbindingstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 274",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845202"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162941",
+   "addresses": [
+    "Verbindingstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Verbindingstraat 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000853180"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13135693498,
+     "lngLat": [
+      4.8989844,
+      52.3531561
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-09-06",
+      "contact:instagram": "https://www.instagram.com/woof.and.me",
+      "name": "Woof & Me Dog Cafe",
+      "website": "https://woofandme.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165870",
+   "addresses": [
+    "Verbindingstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Verbindingstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001164765"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738479,
+     "lngLat": [
+      4.898953,
+      52.3530743
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "way",
+     "id": 1154738479,
+     "lngLat": [
+      4.898953,
+      52.3530743
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157578",
+   "addresses": [
+    "Verbindingstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Verbindingstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000853188"
+    },
+    {
+     "address": "Verbindingstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010003713988"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738479,
+     "lngLat": [
+      4.898953,
+      52.3530743
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "way",
+     "id": 1154738479,
+     "lngLat": [
+      4.898953,
+      52.3530743
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162992",
+   "addresses": [
+    "Verbindingstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Verbindingstraat 9-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000853192"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152769",
+   "addresses": [
+    "Verbindingstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Verbindingstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000716327"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

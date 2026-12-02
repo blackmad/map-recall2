@@ -1,0 +1,194 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012134455",
+   "addresses": [
+    "Van Ostadestraat 233E",
+    "Van Ostadestraat 233A",
+    "Van Ostadestraat 233B",
+    "Van Ostadestraat 233C",
+    "Van Ostadestraat 233D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 233E",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003761655"
+    },
+    {
+     "address": "Van Ostadestraat 233A",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010003761656"
+    },
+    {
+     "address": "Van Ostadestraat 233B",
+     "use": "industriefunctie",
+     "areaM2": 1150,
+     "bagId": "0363010003761657"
+    },
+    {
+     "address": "Van Ostadestraat 233C",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010003761658"
+    },
+    {
+     "address": "Van Ostadestraat 233D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 202,
+     "bagId": "0363010003761659"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738480,
+     "lngLat": [
+      4.8985381,
+      52.3532309
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    },
+    {
+     "type": "way",
+     "id": 1154738480,
+     "lngLat": [
+      4.8985381,
+      52.3532309
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012135530",
+   "addresses": [
+    "Van Ostadestraat 241A",
+    "Van Ostadestraat 241B",
+    "Van Ostadestraat 241C",
+    "Van Ostadestraat 241D",
+    "Van Ostadestraat 241E",
+    "Van Ostadestraat 241F",
+    "Van Ostadestraat 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 241A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845154"
+    },
+    {
+     "address": "Van Ostadestraat 241B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000845155"
+    },
+    {
+     "address": "Van Ostadestraat 241C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000845156"
+    },
+    {
+     "address": "Van Ostadestraat 241D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000845157"
+    },
+    {
+     "address": "Van Ostadestraat 241E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000845158"
+    },
+    {
+     "address": "Van Ostadestraat 241F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000845159"
+    },
+    {
+     "address": "Van Ostadestraat 243",
+     "use": "woonfunctie",
+     "areaM2": 347,
+     "bagId": "0363010000845160"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6903369319,
+     "lngLat": [
+      4.8991809,
+      52.3534326
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "233E",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "bicycle_repair_station",
+      "name": "Fietsenwerkplaats Smerig",
+      "opening_hours": "Mo-Fr 11:15-17:00",
+      "phone": "+31 20 676 1944",
+      "website": "https://ostade233.nl/smerig/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1154738471,
+     "lngLat": [
+      4.8991832,
+      52.3533508
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "way",
+     "id": 1154738471,
+     "lngLat": [
+      4.8991832,
+      52.3533508
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  }
+ ]
+}

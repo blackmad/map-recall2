@@ -1,0 +1,231 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012156410",
+   "addresses": [
+    "Rustenburgerstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 154-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799371"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738434,
+     "lngLat": [
+      4.8994868,
+      52.3526413
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1154738434,
+     "lngLat": [
+      4.8994868,
+      52.3526413
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165461",
+   "addresses": [
+    "Rustenburgerstraat 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 152-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000799363"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163300",
+   "addresses": [
+    "Rustenburgerstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 150-H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000799356"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012148828",
+   "addresses": [
+    "Rustenburgerstraat 142B",
+    "Rustenburgerstraat 144A",
+    "Rustenburgerstraat 144D",
+    "Rustenburgerstraat 146A",
+    "Rustenburgerstraat 148B",
+    "Rustenburgerstraat 148C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 147B",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001032974"
+    },
+    {
+     "address": "Kuipersstraat 151A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001033084"
+    },
+    {
+     "address": "Kuipersstraat 145C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001033085"
+    },
+    {
+     "address": "Kuipersstraat 145A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 192,
+     "bagId": "0363010001033088"
+    },
+    {
+     "address": "Rustenburgerstraat 144D",
+     "use": "kantoorfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001033140"
+    },
+    {
+     "address": "Rustenburgerstraat 142B",
+     "use": "kantoorfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001033142"
+    },
+    {
+     "address": "Rustenburgerstraat 148B",
+     "use": "kantoorfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001033143"
+    },
+    {
+     "address": "Rustenburgerstraat 148C",
+     "use": "kantoorfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001033144"
+    }
+   ],
+   "units": 95,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4580313502,
+     "lngLat": [
+      4.9001282,
+      52.3529906
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "151A",
+      "addr:postcode": "1073ER",
+      "addr:street": "Kuipersstraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Ubbens & Statius Muller, huisartsen",
+      "opening_hours": "Mo-Fr 08:00-17:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10739156096,
+     "lngLat": [
+      4.9007556,
+      52.3528392
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    },
+    {
+     "type": "node",
+     "id": 10739156097,
+     "lngLat": [
+      4.9007848,
+      52.3528445
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "way",
+     "id": 1154738433,
+     "lngLat": [
+      4.9003349,
+      52.3527674
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738433,
+     "lngLat": [
+      4.9003349,
+      52.3527674
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  }
+ ]
+}

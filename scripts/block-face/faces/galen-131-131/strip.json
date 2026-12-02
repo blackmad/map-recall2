@@ -1,0 +1,91 @@
+{
+ "face": "galen-131-131",
+ "image": "staging/block-face/galen-131-131/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 559,
+ "height": 584,
+ "groundNAP": 0.27,
+ "heightM": 14.61,
+ "frame": {
+  "midRD": [
+   118943.5134375,
+   487505.426
+  ],
+  "uRD": [
+   -0.1365828806579579,
+   0.9906286472292096
+  ],
+  "nRD": [
+   0.9906286472292096,
+   0.1365828806579579
+  ]
+ },
+ "x0M": -6.67,
+ "x1M": 7.31,
+ "date": "2024-12-06",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012075353",
+   "x0M": -6.67,
+   "x1M": -0.32,
+   "px": [
+    0,
+    254
+   ],
+   "date": "2024-12-06",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012150748",
+   "x0M": -0.32,
+   "x1M": 7.31,
+   "px": [
+    254,
+    559
+   ],
+   "date": "2024-12-06",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2017-04-20": 0,
+  "2021-03-26": 0,
+  "2016-08-12": 0,
+  "2019-04-18": 0,
+  "2024-12-06": 0,
+  "2022-04-29": 0,
+  "2018-11-19": 0,
+  "2025-09-26": 0,
+  "2022-12-14": 0,
+  "2022-05-02": 0,
+  "2020-05-11": 0,
+  "2024-11-21": 0,
+  "2025-06-16": 0,
+  "2019-12-09": 0,
+  "2016-06-22": 0,
+  "2019-12-10": 0,
+  "2020-08-17": 0,
+  "2018-11-21": 0,
+  "2019-04-30": 0,
+  "2020-08-27": 0,
+  "2025-06-18": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012075353",
+   "0363100012150748"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 075353, 150748"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

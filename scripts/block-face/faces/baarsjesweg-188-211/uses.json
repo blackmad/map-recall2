@@ -1,0 +1,577 @@
+{
+ "street": "Baarsjesweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133642",
+   "addresses": [
+    "Baarsjesweg 206",
+    "Baarsjesweg 207",
+    "Baarsjesweg 208",
+    "Baarsjesweg 209",
+    "Baarsjesweg 210",
+    "Baarsjesweg 210G",
+    "Baarsjesweg 210F",
+    "Baarsjesweg 210K",
+    "Baarsjesweg 210H",
+    "Baarsjesweg 210E",
+    "Baarsjesweg 210B",
+    "Baarsjesweg 210A",
+    "Baarsjesweg 210D",
+    "Baarsjesweg 210C",
+    "Baarsjesweg 211"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 206-H",
+     "use": "industriefunctie",
+     "areaM2": 308,
+     "bagId": "0363010000574018"
+    },
+    {
+     "address": "Baarsjesweg 208-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000574026"
+    },
+    {
+     "address": "Baarsjesweg 207-H",
+     "use": "industriefunctie",
+     "areaM2": 149,
+     "bagId": "0363010001005370"
+    },
+    {
+     "address": "Baarsjesweg 210G",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012072288"
+    },
+    {
+     "address": "Baarsjesweg 210F",
+     "use": "woonfunctie",
+     "areaM2": 14,
+     "bagId": "0363010012072289"
+    },
+    {
+     "address": "Baarsjesweg 210K",
+     "use": "woonfunctie",
+     "areaM2": 14,
+     "bagId": "0363010012072290"
+    },
+    {
+     "address": "Baarsjesweg 210H",
+     "use": "woonfunctie",
+     "areaM2": 13,
+     "bagId": "0363010012072291"
+    },
+    {
+     "address": "Baarsjesweg 210E",
+     "use": "woonfunctie",
+     "areaM2": 15,
+     "bagId": "0363010012072292"
+    },
+    {
+     "address": "Baarsjesweg 210D",
+     "use": "woonfunctie",
+     "areaM2": 11,
+     "bagId": "0363010012072295"
+    },
+    {
+     "address": "Baarsjesweg 210C",
+     "use": "woonfunctie",
+     "areaM2": 14,
+     "bagId": "0363010012072296"
+    },
+    {
+     "address": "Baarsjesweg 208-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010012086365"
+    },
+    {
+     "address": "Baarsjesweg 211",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012086366"
+    }
+   ],
+   "units": 33,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4738625221,
+     "lngLat": [
+      4.8597485,
+      52.3649075
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "The Coffee Bridge",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9011459568,
+     "lngLat": [
+      4.859945,
+      52.3650963
+     ],
+     "tags": {
+      "name": "Kanaal Garage",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9039148482,
+     "lngLat": [
+      4.8598247,
+      52.3648883
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "211",
+      "addr:postcode": "1057HT",
+      "addr:street": "Baarsjesweg",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name": "The Coffee Bridge",
+      "opening_hours": "Sa-Su 10:00-17:00; Mo-Fr 08:00-18:00",
+      "source": "BAG",
+      "source:date": "2021-08-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012131214",
+   "addresses": [
+    "Baarsjesweg 200",
+    "Baarsjesweg 201",
+    "Baarsjesweg 202",
+    "Baarsjesweg 203",
+    "Baarsjesweg 204",
+    "Baarsjesweg 205"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 200-H",
+     "use": "industriefunctie",
+     "areaM2": 262,
+     "bagId": "0363010000573995"
+    },
+    {
+     "address": "Baarsjesweg 200-1",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000573996"
+    },
+    {
+     "address": "Baarsjesweg 201-1",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000574000"
+    },
+    {
+     "address": "Baarsjesweg 202-H",
+     "use": "industriefunctie",
+     "areaM2": 396,
+     "bagId": "0363010000574003"
+    },
+    {
+     "address": "Baarsjesweg 205-H",
+     "use": "industriefunctie",
+     "areaM2": 111,
+     "bagId": "0363010000574014"
+    },
+    {
+     "address": "Baarsjesweg 201-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000573999"
+    },
+    {
+     "address": "Baarsjesweg 203-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000574007"
+    }
+   ],
+   "units": 23,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6752688611,
+     "lngLat": [
+      4.8601406,
+      52.3653183
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "203hs",
+      "addr:street": "Baarsjesweg",
+      "name": "Boycott Books",
+      "opening_hours": "Tu-Sa 11:00-18:00",
+      "shop": "books"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012238347",
+   "addresses": [
+    "Baarsjesweg 188",
+    "Baarsjesweg 189A",
+    "Baarsjesweg 189C",
+    "Baarsjesweg 189D",
+    "Baarsjesweg 189G",
+    "Baarsjesweg 189H",
+    "Baarsjesweg 189B",
+    "Baarsjesweg 189E",
+    "Baarsjesweg 189F",
+    "Baarsjesweg 190C",
+    "Baarsjesweg 190D",
+    "Baarsjesweg 190A",
+    "Baarsjesweg 190B",
+    "Baarsjesweg 191A",
+    "Baarsjesweg 191B",
+    "Baarsjesweg 191C",
+    "Baarsjesweg 191D",
+    "Baarsjesweg 192A",
+    "Baarsjesweg 192B",
+    "Baarsjesweg 192C",
+    "Baarsjesweg 192D",
+    "Baarsjesweg 193D",
+    "Baarsjesweg 193B",
+    "Baarsjesweg 193A",
+    "Baarsjesweg 193C",
+    "Baarsjesweg 194C",
+    "Baarsjesweg 194D",
+    "Baarsjesweg 194A",
+    "Baarsjesweg 194B",
+    "Baarsjesweg 195C",
+    "Baarsjesweg 195A",
+    "Baarsjesweg 195B",
+    "Baarsjesweg 196C",
+    "Baarsjesweg 196A",
+    "Baarsjesweg 196B",
+    "Baarsjesweg 197A",
+    "Baarsjesweg 197C",
+    "Baarsjesweg 197B",
+    "Baarsjesweg 198",
+    "Baarsjesweg 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 188",
+     "use": "kantoorfunctie",
+     "areaM2": 179,
+     "bagId": "0363010011909920"
+    },
+    {
+     "address": "Baarsjesweg 190C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909921"
+    },
+    {
+     "address": "Baarsjesweg 190D",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010011909922"
+    },
+    {
+     "address": "Baarsjesweg 190A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909923"
+    },
+    {
+     "address": "Baarsjesweg 190B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909924"
+    },
+    {
+     "address": "Baarsjesweg 192A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011909925"
+    },
+    {
+     "address": "Baarsjesweg 192B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011909926"
+    },
+    {
+     "address": "Baarsjesweg 192C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011909927"
+    },
+    {
+     "address": "Baarsjesweg 192D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011909928"
+    },
+    {
+     "address": "Baarsjesweg 194C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011909929"
+    },
+    {
+     "address": "Baarsjesweg 194D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011909930"
+    },
+    {
+     "address": "Baarsjesweg 194A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011909931"
+    },
+    {
+     "address": "Baarsjesweg 194B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011909932"
+    },
+    {
+     "address": "Baarsjesweg 196C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010011909933"
+    },
+    {
+     "address": "Baarsjesweg 196A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010011909934"
+    },
+    {
+     "address": "Baarsjesweg 196B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909935"
+    },
+    {
+     "address": "Baarsjesweg 198",
+     "use": "sportfunctie",
+     "areaM2": 1167,
+     "bagId": "0363010011909936"
+    },
+    {
+     "address": "Baarsjesweg 189A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011909937"
+    },
+    {
+     "address": "Baarsjesweg 189C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011909938"
+    },
+    {
+     "address": "Baarsjesweg 189D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010011909939"
+    },
+    {
+     "address": "Baarsjesweg 189G",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909940"
+    },
+    {
+     "address": "Baarsjesweg 189H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010011909941"
+    },
+    {
+     "address": "Baarsjesweg 189B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010011909942"
+    },
+    {
+     "address": "Baarsjesweg 189E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909943"
+    },
+    {
+     "address": "Baarsjesweg 189F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010011909944"
+    },
+    {
+     "address": "Baarsjesweg 191A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011909945"
+    },
+    {
+     "address": "Baarsjesweg 191B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011909946"
+    },
+    {
+     "address": "Baarsjesweg 191C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011909947"
+    },
+    {
+     "address": "Baarsjesweg 191D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011909948"
+    },
+    {
+     "address": "Baarsjesweg 193D",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010011909949"
+    },
+    {
+     "address": "Baarsjesweg 193B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011909950"
+    },
+    {
+     "address": "Baarsjesweg 193A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011909951"
+    },
+    {
+     "address": "Baarsjesweg 193C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010011909952"
+    },
+    {
+     "address": "Baarsjesweg 195C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010011909953"
+    },
+    {
+     "address": "Baarsjesweg 195A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010011909954"
+    },
+    {
+     "address": "Baarsjesweg 195B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909955"
+    },
+    {
+     "address": "Baarsjesweg 197A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010011909956"
+    },
+    {
+     "address": "Baarsjesweg 197C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010011909957"
+    },
+    {
+     "address": "Baarsjesweg 197B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011909958"
+    },
+    {
+     "address": "Baarsjesweg 199",
+     "use": "kantoorfunctie",
+     "areaM2": 200,
+     "bagId": "0363010011909959"
+    },
+    {
+     "address": "Piri Reisplein 74",
+     "use": "kantoorfunctie",
+     "areaM2": 245,
+     "bagId": "0363010011910033"
+    },
+    {
+     "address": "Piri Reisplein 75",
+     "use": "kantoorfunctie",
+     "areaM2": 136,
+     "bagId": "0363010011910034"
+    },
+    {
+     "address": "Piri Reisplein 76",
+     "use": "kantoorfunctie",
+     "areaM2": 142,
+     "bagId": "0363010011910035"
+    },
+    {
+     "address": "Baarsjesweg 198",
+     "use": "kantoorfunctie",
+     "areaM2": 1168,
+     "bagId": "0363010012130739"
+    }
+   ],
+   "units": 44,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2455859843,
+     "lngLat": [
+      4.8604681,
+      52.3657852
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "188",
+      "addr:postcode": "1057HR",
+      "addr:street": "Baarsjesweg",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Benji's",
+      "old_name": "Grand-cafe Patisserie Piri Reis",
+      "opening_hours": "Mo-Fr 10:00-17:00; Sa,Su 09:00-17:00",
+      "outdoor_seating": "yes",
+      "website": "https://www.benjis.amsterdam/west-baarsjesweg",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

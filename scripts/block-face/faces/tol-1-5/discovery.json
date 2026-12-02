@@ -1,0 +1,802 @@
+{
+ "street": "Korte Tolstraat",
+ "seed": "0363100012082967",
+ "members": [
+  "0363100012082967",
+  "0363100012114849",
+  "0363100012099319"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012082967 (face continues: 122685)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012099319 (face continues: 092187)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061752",
+   "reason": "frontage 60.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012062117",
+   "reason": "frontage 34.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012063059",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012066568",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012114835"
+  },
+  {
+   "pandId": "0363100012066781",
+   "reason": "frontage 100.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012068027",
+   "reason": "frontage 51.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012068854",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012069207",
+   "reason": "frontage 64.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012069390",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012069793",
+   "reason": "frontage 36.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012071427",
+   "reason": "frontage 46.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012071989",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012073674",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012073824",
+   "reason": "frontage 44.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012074514",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012075225",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012075307",
+   "reason": "frontage 91.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012075721",
+   "reason": "frontage 50.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012076010",
+   "reason": "frontage 43.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012076016",
+   "reason": "frontage 55.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012077304",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012078431",
+   "reason": "frontage 80.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012078914",
+   "reason": "frontage 63.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012079789",
+   "reason": "frontage 96.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012080698",
+   "reason": "frontage 61.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012081252",
+   "reason": "frontage 31.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012082866",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012133402"
+  },
+  {
+   "pandId": "0363100012082996",
+   "reason": "frontage 115.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012084312",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012084692",
+   "reason": "frontage 34.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012084891",
+   "reason": "frontage 40.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012085646",
+   "reason": "frontage 58.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012087904",
+   "reason": "frontage 73.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012088211",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012090363",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012090796",
+   "reason": "frontage 81.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012092241",
+   "reason": "frontage 56.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012093120",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012096633",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012096753",
+   "reason": "frontage 69.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012097500",
+   "reason": "frontage 36.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012099494",
+   "reason": "frontage 37.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012099719",
+   "reason": "frontage 58.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012100059",
+   "reason": "frontage 101.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012101268",
+   "reason": "frontage 35.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012103395",
+   "reason": "frontage 78.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012103998",
+   "reason": "frontage 87.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012104777",
+   "reason": "frontage 70.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012104815",
+   "reason": "frontage 56.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012105082",
+   "reason": "frontage 44.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012105086",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012105122",
+   "reason": "frontage 62.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012106338",
+   "reason": "frontage 59.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012108627",
+   "reason": "frontage 45.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012108702",
+   "reason": "frontage 43.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012110389",
+   "reason": "frontage 94.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012111119",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012092187"
+  },
+  {
+   "pandId": "0363100012112288",
+   "reason": "frontage 38.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012114835",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012122685"
+  },
+  {
+   "pandId": "0363100012115372",
+   "reason": "frontage 92.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012115872",
+   "reason": "frontage 73.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012116133",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012116483",
+   "reason": "frontage 61.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012116942",
+   "reason": "frontage 102.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012117346",
+   "reason": "frontage 110.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012117536",
+   "reason": "frontage 50.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012118070",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012085981"
+  },
+  {
+   "pandId": "0363100012118715",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012122683",
+   "reason": "frontage 67.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012122761",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012071989"
+  },
+  {
+   "pandId": "0363100012123695",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012124846",
+   "reason": "frontage 65.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012124961",
+   "reason": "frontage 50.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012126256",
+   "reason": "frontage 65.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012126512",
+   "reason": "frontage 62.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012127834",
+   "reason": "frontage 38.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012129418",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012071989"
+  },
+  {
+   "pandId": "0363100012130222",
+   "reason": "frontage 40.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012130471",
+   "reason": "frontage 43.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012131238",
+   "reason": "frontage 62.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012131616",
+   "reason": "frontage 70.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012132922",
+   "reason": "frontage 35.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012133402",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012118715"
+  },
+  {
+   "pandId": "0363100012133439",
+   "reason": "frontage 84.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012134384",
+   "reason": "frontage 60.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012134455",
+   "reason": "frontage 102.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012134605",
+   "reason": "frontage 44.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012135568",
+   "reason": "frontage 89.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012135645",
+   "reason": "frontage 86.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012137680",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012092187"
+  },
+  {
+   "pandId": "0363100012138528",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012084086"
+  },
+  {
+   "pandId": "0363100012140811",
+   "reason": "frontage 56.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012140991",
+   "reason": "frontage 31.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012141709",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012092187"
+  },
+  {
+   "pandId": "0363100012142679",
+   "reason": "frontage 81.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012143087",
+   "reason": "frontage 54.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012144048",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012144560",
+   "reason": "frontage 60.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012148174",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012066568"
+  },
+  {
+   "pandId": "0363100012148284",
+   "reason": "frontage 47.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012148307",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012114835"
+  },
+  {
+   "pandId": "0363100012148828",
+   "reason": "frontage 30.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012149574",
+   "reason": "frontage 43.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012150505",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012150662",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012151074",
+   "reason": "frontage 75.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012151420",
+   "reason": "frontage 76.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012151802",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012148828"
+  },
+  {
+   "pandId": "0363100012151904",
+   "reason": "frontage 63.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012152364",
+   "reason": "frontage 51.6 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012152769",
+   "reason": "frontage 55.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012153769",
+   "reason": "frontage 97.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012154508",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012154978",
+   "reason": "frontage 34.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012156193",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012156410",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012156783",
+   "reason": "frontage 112.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012157288",
+   "reason": "frontage 35.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012157578",
+   "reason": "frontage 66.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158074",
+   "reason": "frontage 79.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158079",
+   "reason": "frontage 106.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158396",
+   "reason": "frontage 85.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158457",
+   "reason": "frontage 79.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158506",
+   "reason": "frontage 104.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012158988",
+   "reason": "frontage 94.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012159162",
+   "reason": "frontage 83.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012159190",
+   "reason": "frontage 44.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012159805",
+   "reason": "frontage 99.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012160154",
+   "reason": "frontage 56.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012160626",
+   "reason": "frontage 69.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012161329",
+   "reason": "frontage 90.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012161740",
+   "reason": "frontage 41.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012162409",
+   "reason": "frontage 95.1 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012162941",
+   "reason": "frontage 75.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012162987",
+   "reason": "frontage 50.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012162992",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012163051",
+   "reason": "frontage 104.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012163300",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012163404",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012163538",
+   "reason": "frontage 46.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012163801",
+   "reason": "frontage 67.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012164903",
+   "reason": "frontage 62.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012165461",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012165870",
+   "reason": "frontage 70.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012166751",
+   "reason": "frontage 72.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012167175",
+   "reason": "frontage 90.8 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012185047",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012191445",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012192978",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012117195"
+  },
+  {
+   "pandId": "0363100012193106",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012118715"
+  },
+  {
+   "pandId": "0363100012195391",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012195916",
+   "reason": "frontage 50.0 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012197636",
+   "reason": "frontage 48.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012197637",
+   "reason": "frontage 47.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012197638",
+   "reason": "frontage 46.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012197640",
+   "reason": "frontage 51.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012199162",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012200167",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012203120",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012118715"
+  },
+  {
+   "pandId": "0363100012208282",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012117195"
+  },
+  {
+   "pandId": "0363100012209203",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012117195"
+  },
+  {
+   "pandId": "0363100012211072",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012211073",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012216597",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012217915",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012218912",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012117195"
+  },
+  {
+   "pandId": "0363100012220271",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012071989"
+  },
+  {
+   "pandId": "0363100012222768",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012224752",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012071989"
+  },
+  {
+   "pandId": "0363100012225762",
+   "reason": "frontage 42.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012227543",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012117195"
+  },
+  {
+   "pandId": "0363100012228729",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012229511",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012232692",
+   "reason": "no frontage on Korte Tolstraat: No footprint edge faces Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012233433",
+   "reason": "frontage 59.5 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012233520",
+   "reason": "frontage 63.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012236790",
+   "reason": "frontage 39.4 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012236857",
+   "reason": "frontage 100.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012236864",
+   "reason": "frontage 49.2 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012237020",
+   "reason": "frontage 46.9 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012237359",
+   "reason": "frontage 51.3 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012240921",
+   "reason": "sightline to Korte Tolstraat crosses 0363100012156410"
+  },
+  {
+   "pandId": "0363100012243272",
+   "reason": "frontage 69.7 m from Korte Tolstraat"
+  },
+  {
+   "pandId": "0363100012082359",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084086",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085981",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012117195",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012082967",
+   "alongM": 0,
+   "widthM": 5.54,
+   "eavesM": 11.51,
+   "roofMaxM": 15.47,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114849",
+   "alongM": 5.78,
+   "widthM": 6.02,
+   "eavesM": 11.45,
+   "roofMaxM": 15.75,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012099319",
+   "alongM": 12.09,
+   "widthM": 6.6,
+   "eavesM": 15.27,
+   "roofMaxM": 15.55,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  }
+ ]
+}

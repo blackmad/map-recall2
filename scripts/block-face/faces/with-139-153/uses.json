@@ -1,0 +1,144 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165712",
+   "addresses": [
+    "Witte de Withstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 2",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000687802"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8986588661,
+     "lngLat": [
+      4.858805,
+      52.3708755
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139",
+      "addr:postcode": "1057XS",
+      "addr:street": "Witte de Withstraat",
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "Dental Center Fitgebit",
+      "website": "https://dentalcenterfitgebit.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157853",
+   "addresses": [
+    "Witte de Withstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 141-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000874888"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165808",
+   "addresses": [
+    "Witte de Withstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 143-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000874896"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165511",
+   "addresses": [
+    "Witte de Withstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 145-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000874904"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159375",
+   "addresses": [
+    "Witte de Withstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 147-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000874912"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166604",
+   "addresses": [
+    "Witte de Withstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 149-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000874920"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158391",
+   "addresses": [
+    "Witte de Withstraat 151",
+    "Witte de Withstraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 153",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000874933"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

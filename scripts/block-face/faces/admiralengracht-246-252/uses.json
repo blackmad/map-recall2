@@ -1,0 +1,73 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012117325",
+   "addresses": [
+    "Admiralengracht 252"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 252-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000561523"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091896",
+   "addresses": [
+    "Admiralengracht 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 250-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000561516"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121877",
+   "addresses": [
+    "Admiralengracht 248"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 248-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000561509"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130175",
+   "addresses": [
+    "Admiralengracht 246"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 246-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000561504"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

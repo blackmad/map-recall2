@@ -1,0 +1,201 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012136221",
+   "addresses": [
+    "Witte de Withstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 62-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874606"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099311",
+   "addresses": [
+    "Witte de Withstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874598"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106132",
+   "addresses": [
+    "Witte de Withstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874590"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130943",
+   "addresses": [
+    "Witte de Withstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874582"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078826",
+   "addresses": [
+    "Witte de Withstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 54-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874574"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095713",
+   "addresses": [
+    "Witte de Withstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 52-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874566"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069438",
+   "addresses": [
+    "Witte de Withstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000874558"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095589",
+   "addresses": [
+    "Witte de Withstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874550"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133062",
+   "addresses": [
+    "Witte de Withstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874542"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131998",
+   "addresses": [
+    "Witte de Withstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874534"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080642",
+   "addresses": [
+    "Witte de Withstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000874526"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062365",
+   "addresses": [
+    "Witte de Withstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000874518"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

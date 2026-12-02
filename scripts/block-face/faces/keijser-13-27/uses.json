@@ -1,0 +1,200 @@
+{
+ "street": "Henrick de Keijserstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012093190",
+   "addresses": [
+    "Henrick de Keijserstraat 13",
+    "Henrick de Keijserstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000663524"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138376",
+   "addresses": [
+    "Henrick de Keijserstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000663529"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085892,
+     "lngLat": [
+      4.8975076,
+      52.3521152
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1155085892,
+     "lngLat": [
+      4.8975076,
+      52.3521152
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012087509",
+   "addresses": [
+    "Henrick de Keijserstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663533"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012141634",
+   "addresses": [
+    "Henrick de Keijserstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000663541"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085891,
+     "lngLat": [
+      4.8975582,
+      52.351984
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1155085891,
+     "lngLat": [
+      4.8975582,
+      52.351984
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118719",
+   "addresses": [
+    "Henrick de Keijserstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000663549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110935",
+   "addresses": [
+    "Henrick de Keijserstraat 25",
+    "Henrick de Keijserstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 27",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000663564"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085890,
+     "lngLat": [
+      4.8975922,
+      52.3518925
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1155085890,
+     "lngLat": [
+      4.8975922,
+      52.3518925
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  }
+ ]
+}

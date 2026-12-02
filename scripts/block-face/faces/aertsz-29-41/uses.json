@@ -1,0 +1,258 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236864",
+   "addresses": [
+    "Pieter Aertszstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000773892"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149574",
+   "addresses": [
+    "Pieter Aertszstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000773901"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012099494",
+   "addresses": [
+    "Pieter Aertszstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000773909"
+    },
+    {
+     "address": "Pieter Aertszstraat 33-O",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000773910"
+    },
+    {
+     "address": "Pieter Aertszstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012077381"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118070",
+   "addresses": [
+    "Pieter Aertszstraat 35A",
+    "Pieter Aertszstraat 35B",
+    "Pieter Aertszstraat 35D",
+    "Pieter Aertszstraat 35E",
+    "Pieter Aertszstraat 35C",
+    "Pieter Aertszstraat 37A",
+    "Pieter Aertszstraat 37D",
+    "Pieter Aertszstraat 37B",
+    "Pieter Aertszstraat 37E",
+    "Pieter Aertszstraat 37C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000773918"
+    },
+    {
+     "address": "Pieter Aertszstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000773929"
+    },
+    {
+     "address": "Pieter Aertszstraat 37D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000773932"
+    },
+    {
+     "address": "Pieter Aertszstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000773930"
+    },
+    {
+     "address": "Pieter Aertszstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000773919"
+    },
+    {
+     "address": "Pieter Aertszstraat 37E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000773933"
+    },
+    {
+     "address": "Pieter Aertszstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000773923"
+    },
+    {
+     "address": "Pieter Aertszstraat 35E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000773924"
+    },
+    {
+     "address": "Pieter Aertszstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000773931"
+    },
+    {
+     "address": "Pieter Aertszstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000773920"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116051,
+     "lngLat": [
+      4.8997611,
+      52.3521893
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "way",
+     "id": 1155116051,
+     "lngLat": [
+      4.8997611,
+      52.3521893
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012085981",
+   "addresses": [
+    "Pieter Aertszstraat 39A",
+    "Pieter Aertszstraat 39B",
+    "Pieter Aertszstraat 39C",
+    "Pieter Aertszstraat 39D",
+    "Pieter Aertszstraat 39E",
+    "Pieter Aertszstraat 41A",
+    "Pieter Aertszstraat 41B",
+    "Pieter Aertszstraat 41C",
+    "Pieter Aertszstraat 41D",
+    "Pieter Aertszstraat 41E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000773938"
+    },
+    {
+     "address": "Pieter Aertszstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000773939"
+    },
+    {
+     "address": "Pieter Aertszstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000773940"
+    },
+    {
+     "address": "Pieter Aertszstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000773941"
+    },
+    {
+     "address": "Pieter Aertszstraat 41A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773947"
+    },
+    {
+     "address": "Pieter Aertszstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773948"
+    },
+    {
+     "address": "Pieter Aertszstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773949"
+    },
+    {
+     "address": "Pieter Aertszstraat 41D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000773950"
+    },
+    {
+     "address": "Pieter Aertszstraat 41E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000773951"
+    },
+    {
+     "address": "Pieter Aertszstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000773942"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012063930",
+   "addresses": [
+    "Chasséstraat 5",
+    "Chasséstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604180"
+    },
+    {
+     "address": "Chasséstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604187"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119055",
+   "addresses": [
+    "Chasséstraat 9",
+    "Chasséstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000604202"
+    },
+    {
+     "address": "Chasséstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000981719"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110717",
+   "addresses": [
+    "Chasséstraat 13",
+    "Chasséstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604209"
+    },
+    {
+     "address": "Chasséstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604217"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100711",
+   "addresses": [
+    "Chasséstraat 17",
+    "Chasséstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604225"
+    },
+    {
+     "address": "Chasséstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000604234"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063272",
+   "addresses": [
+    "Chasséstraat 21",
+    "Chasséstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000604248"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

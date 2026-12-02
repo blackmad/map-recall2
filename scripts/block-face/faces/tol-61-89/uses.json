@@ -1,0 +1,488 @@
+{
+ "street": "Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012130592",
+   "addresses": [
+    "Tolstraat 61C",
+    "Tolstraat 61D",
+    "Tolstraat 61A",
+    "Tolstraat 61B",
+    "Tolstraat 63A",
+    "Tolstraat 63C",
+    "Tolstraat 63B",
+    "Tolstraat 63D",
+    "Tolstraat 65A",
+    "Tolstraat 65C",
+    "Tolstraat 65B",
+    "Tolstraat 65D",
+    "Tolstraat 67C",
+    "Tolstraat 67D",
+    "Tolstraat 67A",
+    "Tolstraat 67B",
+    "Tolstraat 69",
+    "Tolstraat 71A",
+    "Tolstraat 71",
+    "Tolstraat 73",
+    "Tolstraat 75",
+    "Tolstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 71A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000829113"
+    },
+    {
+     "address": "Tolstraat 75",
+     "use": "logiesfunctie",
+     "areaM2": 735,
+     "bagId": "0363010000829123"
+    },
+    {
+     "address": "Tolstraat 77",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000829128"
+    },
+    {
+     "address": "Tolstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000980853"
+    },
+    {
+     "address": "Tolstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000980854"
+    },
+    {
+     "address": "Tolstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000980855"
+    },
+    {
+     "address": "Tolstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000981495"
+    },
+    {
+     "address": "Tolstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000981035"
+    },
+    {
+     "address": "Tolstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000981036"
+    },
+    {
+     "address": "Tolstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000980651"
+    },
+    {
+     "address": "Tolstraat 61D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000987781"
+    },
+    {
+     "address": "Tolstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000987783"
+    },
+    {
+     "address": "Tolstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000987820"
+    },
+    {
+     "address": "Tolstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000987821"
+    },
+    {
+     "address": "Tolstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000987822"
+    },
+    {
+     "address": "Tolstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000987823"
+    },
+    {
+     "address": "Tolstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000987824"
+    },
+    {
+     "address": "Tolstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000991536"
+    },
+    {
+     "address": "Tolstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000991537"
+    },
+    {
+     "address": "Tolstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000991538"
+    },
+    {
+     "address": "Tolstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000991539"
+    },
+    {
+     "address": "Tolstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000992314"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405547,
+     "lngLat": [
+      4.9017043,
+      52.3520041
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1157405548,
+     "lngLat": [
+      4.9019136,
+      52.352034
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "way",
+     "id": 1157405547,
+     "lngLat": [
+      4.9017043,
+      52.3520041
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1157405548,
+     "lngLat": [
+      4.9019136,
+      52.352034
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012063892",
+   "addresses": [
+    "Tolstraat 79",
+    "Tolstraat 79A",
+    "Tolstraat 79B",
+    "Tolstraat 79C",
+    "Tolstraat 79D",
+    "Tolstraat 79E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 79-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001975866"
+    },
+    {
+     "address": "Tolstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012102752"
+    },
+    {
+     "address": "Tolstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012102753"
+    },
+    {
+     "address": "Tolstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012102754"
+    },
+    {
+     "address": "Tolstraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012102755"
+    },
+    {
+     "address": "Tolstraat 79E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012102756"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134098",
+   "addresses": [
+    "Tolstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000829141"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405550,
+     "lngLat": [
+      4.9021134,
+      52.3520625
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1157405550,
+     "lngLat": [
+      4.9021134,
+      52.3520625
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012077800",
+   "addresses": [
+    "Tolstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000829149"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405551,
+     "lngLat": [
+      4.9023037,
+      52.352089
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1157405551,
+     "lngLat": [
+      4.9023037,
+      52.352089
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012118233",
+   "addresses": [
+    "Tolstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000829154"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405551,
+     "lngLat": [
+      4.9023037,
+      52.352089
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "way",
+     "id": 1157405551,
+     "lngLat": [
+      4.9023037,
+      52.352089
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012108704",
+   "addresses": [
+    "Tolstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 87-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000829159"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1157405552,
+     "lngLat": [
+      4.9025037,
+      52.3521166
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "way",
+     "id": 1157405552,
+     "lngLat": [
+      4.9025037,
+      52.3521166
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236931",
+   "addresses": [
+    "Tolstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tolstraat 89-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000829168"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

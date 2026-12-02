@@ -1,0 +1,294 @@
+{
+ "street": "Tweede Van der Helststraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160197",
+   "addresses": [
+    "Tweede Van der Helststraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 3-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000553960"
+    },
+    {
+     "address": "Van Ostadestraat 194-H",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000845021"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5060913712,
+     "lngLat": [
+      4.8950603,
+      52.3525122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1073AE",
+      "addr:street": "Tweede Van der Helststraat",
+      "amenity": "bar",
+      "changing_table": "no",
+      "check_date": "2025-12-15",
+      "contact:instagram": "glouglouamsterdam",
+      "drink:wine": "yes",
+      "email": "info@glouglou.nl",
+      "name": "GlouGlou",
+      "opening_hours": "Mo-Fr 15:00-24:00; Sa-Su 14:00-24:00",
+      "outdoor_seating": "yes",
+      "toilets": "yes",
+      "toilets:menstrual_products": "no",
+      "toilets:wheelchair": "no",
+      "website": "https://glouglou.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159118",
+   "addresses": [
+    "Tweede Van der Helststraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000553968"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12070318554,
+     "lngLat": [
+      4.8950227,
+      52.35245
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "name": "Barbershop De Pijp",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155822",
+   "addresses": [
+    "Tweede Van der Helststraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000553975"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236365",
+   "addresses": [
+    "Tweede Van der Helststraat 9",
+    "Tweede Van der Helststraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012581543"
+    },
+    {
+     "address": "Tweede Van der Helststraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000994512"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162785",
+   "addresses": [
+    "Tweede Van der Helststraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001009641"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155324",
+   "addresses": [
+    "Tweede Van der Helststraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000554008"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12070318552,
+     "lngLat": [
+      4.8950345,
+      52.3522173
+     ],
+     "tags": {
+      "check_date": "2024-07-23",
+      "name": "Super Fresh",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165394",
+   "addresses": [
+    "Tweede Van der Helststraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 17-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000937395"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12070318551,
+     "lngLat": [
+      4.8950366,
+      52.3521668
+     ],
+     "tags": {
+      "name": "Peppi",
+      "shop": "deli"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012152286",
+   "addresses": [
+    "Tweede Van der Helststraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000554021"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160764",
+   "addresses": [
+    "Tweede Van der Helststraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Van der Helststraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000554030"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2506658547,
+     "lngLat": [
+      4.8950415,
+      52.3520389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1073AE",
+      "addr:street": "Tweede Van der Helststraat",
+      "amenity": "fast_food",
+      "check_date": "2025-11-08",
+      "contact:instagram": "sjiek.amsterdam",
+      "contact:tiktok": "@sjiekamsterdam",
+      "cuisine": "friture",
+      "indoor_seating": "yes",
+      "name": "Sjiek",
+      "opening_hours": "Mo 16:00-21:00; Tu-Su 12:00-21:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://sjiekamsterdam.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13306024592,
+     "lngLat": [
+      4.8950374,
+      52.3519922
+     ],
+     "tags": {
+      "amenity": "waste_disposal",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  }
+ ]
+}

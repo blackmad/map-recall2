@@ -1,0 +1,338 @@
+{
+ "street": "Sarphatipark",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012158119",
+   "addresses": [
+    "Sarphatipark 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 72-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000804290"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165852",
+   "addresses": [
+    "Sarphatipark 70"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153194",
+   "addresses": [
+    "Sarphatipark 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 68-H",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010012119387"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163015",
+   "addresses": [
+    "Sarphatipark 66A",
+    "Sarphatipark 66B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 66B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000804277"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153136",
+   "addresses": [
+    "Sarphatipark 64",
+    "Sarphatipark 64B",
+    "Sarphatipark 64A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 64",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000804273"
+    },
+    {
+     "address": "Sarphatipark 64B",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010001170366"
+    },
+    {
+     "address": "Sarphatipark 64A",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001170367"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166535",
+   "addresses": [
+    "Sarphatipark 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 62-H",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000982304"
+    },
+    {
+     "address": "Sarphatipark 62-H",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012062108"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 249628971,
+     "lngLat": [
+      4.8956968,
+      52.3532543
+     ],
+     "tags": {
+      "note": "Sarphati Hotel",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164301",
+   "addresses": [
+    "Sarphatipark 60A",
+    "Sarphatipark 60B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 60A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000804262"
+    },
+    {
+     "address": "Sarphatipark 60B",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000804263"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161136",
+   "addresses": [
+    "Sarphatipark 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 58",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000804258"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152901",
+   "addresses": [
+    "Sarphatipark 56A",
+    "Sarphatipark 56B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 56A",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000980371"
+    },
+    {
+     "address": "Sarphatipark 56B",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010000804254"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157175",
+   "addresses": [
+    "Sarphatipark 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 54-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000991820"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166297",
+   "addresses": [
+    "Sarphatipark 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 52-H",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010000991818"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163443",
+   "addresses": [
+    "Sarphatipark 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 50-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000804233"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160734",
+   "addresses": [
+    "Sarphatipark 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000804226"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161961",
+   "addresses": [
+    "Sarphatipark 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001167756"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153326",
+   "addresses": [
+    "Sarphatipark 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 44-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012103257"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156994",
+   "addresses": [
+    "Sarphatipark 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 42-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001014877"
+    },
+    {
+     "address": "Sarphatipark 42-H",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012103256"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114829",
+   "addresses": [
+    "Sarphatipark 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sarphatipark 40-H",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010012566190"
+    },
+    {
+     "address": "Sarphatipark 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010011122762"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

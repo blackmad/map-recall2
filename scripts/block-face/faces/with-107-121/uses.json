@@ -1,0 +1,149 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114262",
+   "addresses": [
+    "Witte de Withstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 107-H",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984300"
+    },
+    {
+     "address": "Lodewijk Boisotstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012063393"
+    },
+    {
+     "address": "Witte de Withstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012063394"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079709",
+   "addresses": [
+    "Witte de Withstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000874773"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090028",
+   "addresses": [
+    "Witte de Withstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000874781"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083064",
+   "addresses": [
+    "Witte de Withstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000874789"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146334",
+   "addresses": [
+    "Witte de Withstraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 115-H",
+     "use": "woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000874797"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157159",
+   "addresses": [
+    "Witte de Withstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000874802"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167453",
+   "addresses": [
+    "Witte de Withstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000874808"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156471",
+   "addresses": [
+    "Witte de Withstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000874815"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

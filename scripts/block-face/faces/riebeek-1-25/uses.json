@@ -1,0 +1,187 @@
+{
+ "street": "Jan van Riebeekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012166886",
+   "addresses": [
+    "Jan van Riebeekstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 137",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000874876"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162723",
+   "addresses": [
+    "Jan van Riebeekstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000687803"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080101",
+   "addresses": [
+    "Jan van Riebeekstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000687811"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137595",
+   "addresses": [
+    "Jan van Riebeekstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 7-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000687819"
+    },
+    {
+     "address": "Jan van Riebeekstraat 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 295,
+     "bagId": "0363010012102175"
+    },
+    {
+     "address": "Jan van Riebeekstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010012107542"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012066038",
+   "addresses": [
+    "Jan van Riebeekstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 9-H",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000687827"
+    },
+    {
+     "address": "Jan van Riebeekstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010012107543"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118525",
+   "addresses": [
+    "Jan van Riebeekstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 11",
+     "use": "onderwijsfunctie",
+     "areaM2": 1700,
+     "bagId": "0363010000687835"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088641",
+   "addresses": [
+    "Jan van Riebeekstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 13",
+     "use": "onderwijsfunctie",
+     "areaM2": 1522,
+     "bagId": "0363010000687840"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012116792",
+   "addresses": [
+    "Jan van Riebeekstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000687845"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123291",
+   "addresses": [
+    "Jan van Riebeekstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000687853"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086205",
+   "addresses": [
+    "Jan van Riebeekstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Riebeekstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000687861"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

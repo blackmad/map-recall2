@@ -1,0 +1,219 @@
+{
+ "street": "Chasséstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012133638",
+   "addresses": [
+    "Chasséstraat 34",
+    "Chasséstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 36-H",
+     "use": "industriefunctie",
+     "areaM2": 88,
+     "bagId": "0363010000604292"
+    },
+    {
+     "address": "Chasséstraat 34-H",
+     "use": "winkelfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001019599"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134368",
+   "addresses": [
+    "Chasséstraat 30",
+    "Chasséstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000984332"
+    },
+    {
+     "address": "Chasséstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000604277"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080099",
+   "addresses": [
+    "Chasséstraat 26",
+    "Chasséstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 26-H",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000604254"
+    },
+    {
+     "address": "Chasséstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000604261"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012129282",
+   "addresses": [
+    "Chasséstraat 22",
+    "Chasséstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 22-H",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000604244"
+    },
+    {
+     "address": "Chasséstraat 24-H",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000604249"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093819",
+   "addresses": [
+    "Chasséstraat 18",
+    "Chasséstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000604229"
+    },
+    {
+     "address": "Chasséstraat 20-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000700043"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151479",
+   "addresses": [
+    "Chasséstraat 14",
+    "Chasséstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000604213"
+    },
+    {
+     "address": "Chasséstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000604221"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150110",
+   "addresses": [
+    "Chasséstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 12-H",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010001005396"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130892",
+   "addresses": [
+    "Chasséstraat 8",
+    "Chasséstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000604191"
+    },
+    {
+     "address": "Chasséstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 156,
+     "bagId": "0363010001005394"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061956",
+   "addresses": [
+    "Chasséstraat 4",
+    "Chasséstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Chasséstraat 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000604179"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9011995709,
+     "lngLat": [
+      4.8620094,
+      52.3674747
+     ],
+     "tags": {
+      "name": "Coffeeshop Massawa",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

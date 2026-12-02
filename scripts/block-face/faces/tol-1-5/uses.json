@@ -1,0 +1,119 @@
+{
+ "street": "Korte Tolstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082967",
+   "addresses": [
+    "Korte Tolstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Tolstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000714560"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114849",
+   "addresses": [
+    "Korte Tolstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Tolstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001166670"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116054,
+     "lngLat": [
+      4.9000187,
+      52.3524347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1155116054,
+     "lngLat": [
+      4.9000187,
+      52.3524347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012099319",
+   "addresses": [
+    "Korte Tolstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Tolstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001036354"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116054,
+     "lngLat": [
+      4.9000187,
+      52.3524347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "way",
+     "id": 1155116054,
+     "lngLat": [
+      4.9000187,
+      52.3524347
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012074601",
+   "addresses": [
+    "Pieter van der Doesstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776293"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067899",
+   "addresses": [
+    "Pieter van der Doesstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776289"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090412",
+   "addresses": [
+    "Pieter van der Doesstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 122-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776285"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110930",
+   "addresses": [
+    "Pieter van der Doesstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 120-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776281"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143068",
+   "addresses": [
+    "Pieter van der Doesstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 118-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000776277"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135920",
+   "addresses": [
+    "Pieter van der Doesstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 116-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776273"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127646",
+   "addresses": [
+    "Pieter van der Doesstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 114-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776269"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012081797",
+   "addresses": [
+    "Pieter van der Doesstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776265"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098363",
+   "addresses": [
+    "Pieter van der Doesstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 110-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776261"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012132620",
+   "addresses": [
+    "Pieter van der Doesstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 108-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776257"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084741",
+   "addresses": [
+    "Pieter van der Doesstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776253"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096923",
+   "addresses": [
+    "Pieter van der Doesstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776249"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012147103",
+   "addresses": [
+    "Pieter van der Doesstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776245"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120292",
+   "addresses": [
+    "Pieter van der Doesstraat 96",
+    "Pieter van der Doesstraat 98",
+    "Pieter van der Doesstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 96-H",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001005462"
+    },
+    {
+     "address": "Pieter van der Doesstraat 98-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010001005464"
+    },
+    {
+     "address": "Pieter van der Doesstraat 100-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000776241"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

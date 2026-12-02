@@ -1,0 +1,90 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157157",
+   "addresses": [
+    "Jan van Galenstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000687330"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160670",
+   "addresses": [
+    "Jan van Galenstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000687335"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076856",
+   "addresses": [
+    "Jan van Galenstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 125-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000687341"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143513",
+   "addresses": [
+    "Jan van Galenstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 127-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000687349"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4270404064,
+     "lngLat": [
+      4.857951,
+      52.374453
+     ],
+     "tags": {
+      "name": "Satellite World Communications",
+      "opening_hours": "Mo-Sa 12:00-20:00",
+      "shop": "hifi"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

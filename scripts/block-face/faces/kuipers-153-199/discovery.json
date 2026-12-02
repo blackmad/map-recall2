@@ -1,0 +1,596 @@
+{
+ "street": "Kuipersstraat",
+ "seed": "0363100012151802",
+ "members": [
+  "0363100012151802",
+  "0363100012156193",
+  "0363100012240921"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012151802 (face continues: 148828)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012063859",
+   "reason": "frontage 52.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012066568",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012068027",
+   "reason": "frontage 95.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012069207",
+   "reason": "sightline to Kuipersstraat crosses 0363100012134605"
+  },
+  {
+   "pandId": "0363100012069793",
+   "reason": "frontage 95.7 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012071989",
+   "reason": "frontage 97.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012072825",
+   "reason": "frontage 56.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012074499",
+   "reason": "sightline to Kuipersstraat crosses 0363100012088211"
+  },
+  {
+   "pandId": "0363100012074514",
+   "reason": "frontage 85.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012075721",
+   "reason": "frontage 67.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012076016",
+   "reason": "frontage 43.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012078431",
+   "reason": "sightline to Kuipersstraat crosses 0363100012144048"
+  },
+  {
+   "pandId": "0363100012081252",
+   "reason": "frontage 97.7 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012082359",
+   "reason": "frontage 53.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012082866",
+   "reason": "frontage 96.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012082967",
+   "reason": "frontage 54.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012084086",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012084692",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012084891",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012085981",
+   "reason": "frontage 72.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012086910",
+   "reason": "frontage 82.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012087904",
+   "reason": "sightline to Kuipersstraat crosses 0363100012144048"
+  },
+  {
+   "pandId": "0363100012090363",
+   "reason": "sightline to Kuipersstraat crosses 0363100012088211"
+  },
+  {
+   "pandId": "0363100012092187",
+   "reason": "frontage 72.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012093120",
+   "reason": "sightline to Kuipersstraat crosses 0363100012073674"
+  },
+  {
+   "pandId": "0363100012095877",
+   "reason": "frontage 30.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012096633",
+   "reason": "frontage 79.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012099319",
+   "reason": "frontage 65.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012099494",
+   "reason": "frontage 69.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012100383",
+   "reason": "frontage 30.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012103310",
+   "reason": "frontage 30.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012105082",
+   "reason": "frontage 67.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012106338",
+   "reason": "sightline to Kuipersstraat crosses 0363100012108702"
+  },
+  {
+   "pandId": "0363100012108180",
+   "reason": "frontage 53.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012108627",
+   "reason": "frontage 44.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012111119",
+   "reason": "frontage 72.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012112991",
+   "reason": "frontage 50.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012113594",
+   "reason": "frontage 55.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012114835",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012114849",
+   "reason": "frontage 59.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012115872",
+   "reason": "sightline to Kuipersstraat crosses 0363100012144048"
+  },
+  {
+   "pandId": "0363100012117195",
+   "reason": "frontage 97.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012117536",
+   "reason": "frontage 43.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012118070",
+   "reason": "frontage 70.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012118715",
+   "reason": "frontage 97.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012120514",
+   "reason": "sightline to Kuipersstraat crosses 0363100012088211"
+  },
+  {
+   "pandId": "0363100012122685",
+   "reason": "frontage 44.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012122761",
+   "reason": "frontage 97.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012124846",
+   "reason": "frontage 42.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012126512",
+   "reason": "sightline to Kuipersstraat crosses 0363100012130471"
+  },
+  {
+   "pandId": "0363100012127834",
+   "reason": "frontage 67.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012128118",
+   "reason": "frontage 55.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012129418",
+   "reason": "frontage 97.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012130896",
+   "reason": "frontage 30.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012131238",
+   "reason": "sightline to Kuipersstraat crosses 0363100012076010"
+  },
+  {
+   "pandId": "0363100012131359",
+   "reason": "frontage 55.7 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012133402",
+   "reason": "frontage 96.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012134384",
+   "reason": "frontage 43.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012134455",
+   "reason": "frontage 49.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012134535",
+   "reason": "frontage 30.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012135530",
+   "reason": "frontage 50.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012137680",
+   "reason": "frontage 67.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012138528",
+   "reason": "frontage 43.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012140811",
+   "reason": "frontage 66.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012140991",
+   "reason": "frontage 67.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012141709",
+   "reason": "frontage 68.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012143087",
+   "reason": "frontage 100.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012145496",
+   "reason": "frontage 55.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012148174",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012148307",
+   "reason": "frontage 44.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012148417",
+   "reason": "frontage 68.7 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012149574",
+   "reason": "frontage 69.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012152364",
+   "reason": "frontage 43.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012154146",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012154508",
+   "reason": "frontage 96.7 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012156410",
+   "reason": "sightline to Kuipersstraat crosses 0363100012156193"
+  },
+  {
+   "pandId": "0363100012156557",
+   "reason": "frontage 65.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012157288",
+   "reason": "frontage 43.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012157567",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012157578",
+   "reason": "sightline to Kuipersstraat crosses 0363100012152769"
+  },
+  {
+   "pandId": "0363100012157888",
+   "reason": "frontage 84.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012157950",
+   "reason": "frontage 102.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012158074",
+   "reason": "frontage 31.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012158123",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012158225",
+   "reason": "frontage 79.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012158494",
+   "reason": "frontage 73.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012159190",
+   "reason": "frontage 95.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012159411",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012159451",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012160105",
+   "reason": "frontage 70.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012160154",
+   "reason": "frontage 44.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012160626",
+   "reason": "sightline to Kuipersstraat crosses 0363100012162987"
+  },
+  {
+   "pandId": "0363100012161058",
+   "reason": "frontage 75.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012161740",
+   "reason": "frontage 43.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012162842",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012162941",
+   "reason": "sightline to Kuipersstraat crosses 0363100012152769"
+  },
+  {
+   "pandId": "0363100012162992",
+   "reason": "sightline to Kuipersstraat crosses 0363100012152769"
+  },
+  {
+   "pandId": "0363100012163019",
+   "reason": "frontage 63.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012163300",
+   "reason": "sightline to Kuipersstraat crosses 0363100012151802"
+  },
+  {
+   "pandId": "0363100012163455",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012163538",
+   "reason": "frontage 43.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012163801",
+   "reason": "frontage 48.1 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012164903",
+   "reason": "frontage 46.2 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012165461",
+   "reason": "sightline to Kuipersstraat crosses 0363100012156193"
+  },
+  {
+   "pandId": "0363100012165870",
+   "reason": "sightline to Kuipersstraat crosses 0363100012152769"
+  },
+  {
+   "pandId": "0363100012166129",
+   "reason": "frontage 58.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012166265",
+   "reason": "frontage 53.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012166751",
+   "reason": "frontage 51.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012166925",
+   "reason": "frontage 53.6 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012167074",
+   "reason": "frontage 53.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012167108",
+   "reason": "no frontage on Kuipersstraat: No footprint edge faces Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012192811",
+   "reason": "frontage 87.0 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012195391",
+   "reason": "frontage 114.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012212767",
+   "reason": "frontage 88.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012217915",
+   "reason": "frontage 112.5 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012223892",
+   "reason": "frontage 87.8 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012225762",
+   "reason": "frontage 112.3 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012233520",
+   "reason": "sightline to Kuipersstraat crosses 0363100012073824"
+  },
+  {
+   "pandId": "0363100012236864",
+   "reason": "frontage 65.9 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012249797",
+   "reason": "frontage 73.4 m from Kuipersstraat"
+  },
+  {
+   "pandId": "0363100012073674",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073824",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088211",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108702",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012116483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134605",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012148284",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152769",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237020",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237359",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012151802",
+   "alongM": 0,
+   "widthM": 6.26,
+   "eavesM": 12.1,
+   "roofMaxM": 14.97,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012156193",
+   "alongM": 6.51,
+   "widthM": 6.75,
+   "eavesM": 12.11,
+   "roofMaxM": 14.94,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012240921",
+   "alongM": 19.99,
+   "widthM": 20.21,
+   "eavesM": 15.38,
+   "roofMaxM": 16.16,
+   "storeys3dbag": 5,
+   "builtYear": 2012,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "street": "Tweede Sweelinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012161058",
+   "addresses": [
+    "Tweede Sweelinckstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001171212"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160105",
+   "addresses": [
+    "Tweede Sweelinckstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553876"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156557",
+   "addresses": [
+    "Tweede Sweelinckstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000996119"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738469,
+     "lngLat": [
+      4.8995899,
+      52.3536102
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    },
+    {
+     "type": "way",
+     "id": 1154738469,
+     "lngLat": [
+      4.8995899,
+      52.3536102
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  }
+ ]
+}

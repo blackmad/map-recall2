@@ -1,0 +1,364 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012080079",
+   "addresses": [
+    "Pieter van der Doesstraat 15C",
+    "Pieter van der Doesstraat 15B",
+    "Pieter van der Doesstraat 15A",
+    "Pieter van der Doesstraat 17H",
+    "Pieter van der Doesstraat 17K",
+    "Pieter van der Doesstraat 17N",
+    "Pieter van der Doesstraat 17R",
+    "Pieter van der Doesstraat 17S",
+    "Pieter van der Doesstraat 17V",
+    "Pieter van der Doesstraat 17B",
+    "Pieter van der Doesstraat 17C",
+    "Pieter van der Doesstraat 17E",
+    "Pieter van der Doesstraat 17F",
+    "Pieter van der Doesstraat 17D",
+    "Pieter van der Doesstraat 17G",
+    "Pieter van der Doesstraat 17L",
+    "Pieter van der Doesstraat 17M",
+    "Pieter van der Doesstraat 17P",
+    "Pieter van der Doesstraat 17T",
+    "Pieter van der Doesstraat 17W",
+    "Pieter van der Doesstraat 17A",
+    "Pieter van der Doesstraat 17U"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 17H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000940166"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17K",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000940167"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17N",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000940168"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17R",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000940193"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17S",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000940206"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17V",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000940217"
+    },
+    {
+     "address": "Pieter van der Doesstraat 15C",
+     "use": "sportfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000940125"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000940148"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000940159"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000940160"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000940165"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000985095"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000985096"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17L",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000985097"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17M",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000985098"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17P",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000985099"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17T",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000985100"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17W",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000985101"
+    },
+    {
+     "address": "Pieter van der Doesstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000940124"
+    },
+    {
+     "address": "Pieter van der Doesstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000721181"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000940139"
+    },
+    {
+     "address": "Pieter van der Doesstraat 17U",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000940211"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126903",
+   "addresses": [
+    "Pieter van der Doesstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776035"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067055",
+   "addresses": [
+    "Pieter van der Doesstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776038"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012074123",
+   "addresses": [
+    "Pieter van der Doesstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000776041"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134087",
+   "addresses": [
+    "Pieter van der Doesstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776044"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149361",
+   "addresses": [
+    "Pieter van der Doesstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776050"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105205",
+   "addresses": [
+    "Pieter van der Doesstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776057"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061580",
+   "addresses": [
+    "Pieter van der Doesstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776064"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012089259",
+   "addresses": [
+    "Pieter van der Doesstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 33-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000776071"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012103935",
+   "addresses": [
+    "Pieter van der Doesstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 35-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000776077"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124695",
+   "addresses": [
+    "Pieter van der Doesstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 37-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776084"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012137403",
+   "addresses": [
+    "Pieter van der Doesstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 39-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000776091"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012071096",
+   "addresses": [
+    "Pieter van der Doesstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 41-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000776098"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

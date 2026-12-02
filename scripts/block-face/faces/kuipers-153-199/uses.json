@@ -1,0 +1,278 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151802",
+   "addresses": [
+    "Kuipersstraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 153-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000716292"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738437,
+     "lngLat": [
+      4.899567,
+      52.3529638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    },
+    {
+     "type": "way",
+     "id": 1154738437,
+     "lngLat": [
+      4.899567,
+      52.3529638
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156193",
+   "addresses": [
+    "Kuipersstraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 155-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000716295"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240921",
+   "addresses": [
+    "Kuipersstraat 157",
+    "Kuipersstraat 159",
+    "Kuipersstraat 161",
+    "Kuipersstraat 163",
+    "Kuipersstraat 165",
+    "Kuipersstraat 167",
+    "Kuipersstraat 169",
+    "Kuipersstraat 171",
+    "Kuipersstraat 173",
+    "Kuipersstraat 175",
+    "Kuipersstraat 177",
+    "Kuipersstraat 179",
+    "Kuipersstraat 181",
+    "Kuipersstraat 183",
+    "Kuipersstraat 185",
+    "Kuipersstraat 187",
+    "Kuipersstraat 189",
+    "Kuipersstraat 191",
+    "Kuipersstraat 193",
+    "Kuipersstraat 195",
+    "Kuipersstraat 197",
+    "Kuipersstraat 199"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 157",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701523"
+    },
+    {
+     "address": "Kuipersstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003701524"
+    },
+    {
+     "address": "Kuipersstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701525"
+    },
+    {
+     "address": "Kuipersstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003701526"
+    },
+    {
+     "address": "Kuipersstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003701527"
+    },
+    {
+     "address": "Kuipersstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701528"
+    },
+    {
+     "address": "Kuipersstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003701529"
+    },
+    {
+     "address": "Kuipersstraat 171",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003701530"
+    },
+    {
+     "address": "Kuipersstraat 173",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003701531"
+    },
+    {
+     "address": "Kuipersstraat 175",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701532"
+    },
+    {
+     "address": "Kuipersstraat 177",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701533"
+    },
+    {
+     "address": "Kuipersstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010003701534"
+    },
+    {
+     "address": "Kuipersstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701535"
+    },
+    {
+     "address": "Kuipersstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003701536"
+    },
+    {
+     "address": "Kuipersstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003701537"
+    },
+    {
+     "address": "Kuipersstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010003701538"
+    },
+    {
+     "address": "Kuipersstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010003701539"
+    },
+    {
+     "address": "Kuipersstraat 191",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003701540"
+    },
+    {
+     "address": "Kuipersstraat 193",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010003701541"
+    },
+    {
+     "address": "Kuipersstraat 195",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003701542"
+    },
+    {
+     "address": "Kuipersstraat 197",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010003701543"
+    },
+    {
+     "address": "Rustenburgerstraat 156",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003701545"
+    },
+    {
+     "address": "Kuipersstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010003701544"
+    },
+    {
+     "address": "Rustenburgerstraat 158",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010003701546"
+    }
+   ],
+   "units": 24,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738436,
+     "lngLat": [
+      4.8992729,
+      52.3529159
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    },
+    {
+     "type": "way",
+     "id": 1154738436,
+     "lngLat": [
+      4.8992729,
+      52.3529159
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    }
+   ]
+  }
+ ]
+}

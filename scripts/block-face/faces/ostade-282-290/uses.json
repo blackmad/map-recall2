@@ -1,0 +1,144 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012069207",
+   "addresses": [
+    "Van Ostadestraat 290"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 290-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000845256"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507144203,
+     "lngLat": [
+      4.899703,
+      52.3533323
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "290",
+      "addr:postcode": "1073TW",
+      "addr:street": "Van Ostadestraat",
+      "check_date": "2025-08-09",
+      "cuisine": "cannabis_coffee_shop",
+      "name": "Coffeeshop Nice Place",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.coffeeshop.tours/coffeeshops/nice-place/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1154738470,
+     "lngLat": [
+      4.8996883,
+      52.3534007
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "way",
+     "id": 1154738470,
+     "lngLat": [
+      4.8996883,
+      52.3534007
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012126512",
+   "addresses": [
+    "Van Ostadestraat 288"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 288-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000845248"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012106338",
+   "addresses": [
+    "Van Ostadestraat 286"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 286-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845238"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131238",
+   "addresses": [
+    "Van Ostadestraat 284"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 284-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000845230"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012233520",
+   "addresses": [
+    "Van Ostadestraat 282"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 282-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000845222"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

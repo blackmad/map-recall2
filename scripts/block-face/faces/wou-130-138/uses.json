@@ -1,0 +1,198 @@
+{
+ "street": "Van Woustraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162524",
+   "addresses": [
+    "Van Woustraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 102",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010000799221"
+    },
+    {
+     "address": "Van Woustraat 138-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001006363"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166407",
+   "addresses": [
+    "Van Woustraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 136-H",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000849072"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738427,
+     "lngLat": [
+      4.9024417,
+      52.3532466
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.8
+    },
+    {
+     "type": "way",
+     "id": 1154738427,
+     "lngLat": [
+      4.9024417,
+      52.3532466
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155420",
+   "addresses": [
+    "Van Woustraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 134-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000849068"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157694",
+   "addresses": [
+    "Van Woustraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 132-H",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000849064"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817777092,
+     "lngLat": [
+      4.9023062,
+      52.3533124
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "132",
+      "addr:postcode": "1073LT",
+      "addr:street": "Van Woustraat",
+      "amenity": "cafe",
+      "check_date": "2025-08-09",
+      "cuisine": "bubble_tea",
+      "name": "WOW",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236395",
+   "addresses": [
+    "Van Woustraat 130A",
+    "Van Woustraat 130B",
+    "Van Woustraat 130C",
+    "Van Woustraat 130D",
+    "Van Woustraat 130E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Woustraat 130A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000849060"
+    },
+    {
+     "address": "Van Woustraat 130B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000849061"
+    },
+    {
+     "address": "Van Woustraat 130C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000849062"
+    },
+    {
+     "address": "Van Woustraat 130E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012061503"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507159712,
+     "lngLat": [
+      4.9022117,
+      52.3533576
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "130",
+      "addr:postcode": "1073LT",
+      "addr:street": "Van Woustraat",
+      "amenity": "pub",
+      "check_date": "2025-08-09",
+      "contact:facebook": "https://www.facebook.com/tapmarinamsterdam/",
+      "contact:instagram": "https://www.instagram.com/cafe_tapmarin/",
+      "name": "Tapmarin",
+      "opening_hours": "Mo-Th 16:00-01:00, Fr,Sa 16:00-03:00",
+      "website": "https://cafetapmarin.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

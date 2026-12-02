@@ -1,0 +1,265 @@
+{
+ "street": "Joos de Moorstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096977",
+   "addresses": [
+    "Joos de Moorstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 13",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000776025"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140955",
+   "addresses": [
+    "Joos de Moorstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000695293"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079170",
+   "addresses": [
+    "Joos de Moorstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000695300"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012096951",
+   "addresses": [
+    "Joos de Moorstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695307"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117256",
+   "addresses": [
+    "Joos de Moorstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695313"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087504",
+   "addresses": [
+    "Joos de Moorstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695319"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012105801",
+   "addresses": [
+    "Joos de Moorstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695325"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012114663",
+   "addresses": [
+    "Joos de Moorstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695331"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108271",
+   "addresses": [
+    "Joos de Moorstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000695337"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138520",
+   "addresses": [
+    "Joos de Moorstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695343"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110447",
+   "addresses": [
+    "Joos de Moorstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 21-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000695349"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068992",
+   "addresses": [
+    "Joos de Moorstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695355"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012084879",
+   "addresses": [
+    "Joos de Moorstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695361"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133340",
+   "addresses": [
+    "Joos de Moorstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695367"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012087067",
+   "addresses": [
+    "Joos de Moorstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 29-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695373"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142226",
+   "addresses": [
+    "Joos de Moorstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Joos de Moorstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000695376"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

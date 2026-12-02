@@ -1,0 +1,396 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012152386",
+   "addresses": [
+    "Rustenburgerstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 117-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000799241"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162241",
+   "addresses": [
+    "Rustenburgerstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000799247"
+    },
+    {
+     "address": "Rustenburgerstraat 119-H",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012118858"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158127",
+   "addresses": [
+    "Rustenburgerstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 121-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799253"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158743",
+   "addresses": [
+    "Rustenburgerstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799259"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156938",
+   "addresses": [
+    "Rustenburgerstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 125-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000799266"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156010",
+   "addresses": [
+    "Rustenburgerstraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 127-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000799273"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012152354",
+   "addresses": [
+    "Rustenburgerstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 129-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158079",
+   "addresses": [
+    "Rustenburgerstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 131-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799290"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100059",
+   "addresses": [
+    "Rustenburgerstraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 133-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000799297"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079789",
+   "addresses": [
+    "Rustenburgerstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 135-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000799304"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012075307",
+   "addresses": [
+    "Rustenburgerstraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001011849"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135645",
+   "addresses": [
+    "Rustenburgerstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 139-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000799324"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738430,
+     "lngLat": [
+      4.9011559,
+      52.3528574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738430,
+     "lngLat": [
+      4.9011559,
+      52.3528574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012090796",
+   "addresses": [
+    "Rustenburgerstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 141-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000799336"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012151420",
+   "addresses": [
+    "Rustenburgerstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 143-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001166008"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012104777",
+   "addresses": [
+    "Rustenburgerstraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 145-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000799344"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012124846",
+   "addresses": [
+    "Rustenburgerstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 147-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000799348"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012134384",
+   "addresses": [
+    "Rustenburgerstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 149-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000799352"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076016",
+   "addresses": [
+    "Rustenburgerstraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 151-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000799359"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

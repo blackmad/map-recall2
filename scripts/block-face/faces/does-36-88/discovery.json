@@ -1,0 +1,2297 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "seed": "0363100012135134",
+ "members": [
+  "0363100012092985",
+  "0363100012104500",
+  "0363100012114913",
+  "0363100012130253",
+  "0363100012128288",
+  "0363100012125038",
+  "0363100012112987",
+  "0363100012061901",
+  "0363100012118173",
+  "0363100012106800",
+  "0363100012064366",
+  "0363100012118193",
+  "0363100012064880",
+  "0363100012079536",
+  "0363100012105518",
+  "0363100012135134"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012092985 (face continues: 111615 108361 131321 103330 119793 143100 098193 117651 136155 099592 070138)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061311",
+   "reason": "frontage 180.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012061574",
+   "reason": "frontage 141.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012061952",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012098581"
+  },
+  {
+   "pandId": "0363100012062355",
+   "reason": "frontage 93.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012063108",
+   "reason": "frontage 114.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 144.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012063976",
+   "reason": "frontage 217.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012064869",
+   "reason": "frontage 45.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012065572",
+   "reason": "frontage 187.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012065741",
+   "reason": "frontage 114.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012065747",
+   "reason": "frontage 141.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012066072",
+   "reason": "frontage 226.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 76.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012067636",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "frontage 35.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012068749",
+   "reason": "frontage 141.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012068815",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012125148"
+  },
+  {
+   "pandId": "0363100012068992",
+   "reason": "frontage 58.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012069690",
+   "reason": "frontage 183.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012070126",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012070437",
+   "reason": "frontage 93.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 108.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012070977",
+   "reason": "frontage 51.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012071102",
+   "reason": "frontage 74.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012071163",
+   "reason": "frontage 142.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 145.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "frontage 142.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012072504",
+   "reason": "frontage 197.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012073009",
+   "reason": "frontage 141.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012073107",
+   "reason": "frontage 205.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012074561",
+   "reason": "frontage 72.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012074920",
+   "reason": "frontage 218.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012076832",
+   "reason": "frontage 213.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "frontage 170.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012078904",
+   "reason": "frontage 59.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012078992",
+   "reason": "frontage 182.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012079045",
+   "reason": "frontage 38.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012079170",
+   "reason": "frontage 33.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 76.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 45.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012080163",
+   "reason": "frontage 141.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012080640",
+   "reason": "frontage 183.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 45.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012081021",
+   "reason": "frontage 114.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012081449",
+   "reason": "frontage 144.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012081651",
+   "reason": "frontage 177.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "frontage 39.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 102.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012082411",
+   "reason": "frontage 114.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012082665",
+   "reason": "frontage 114.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012083434",
+   "reason": "frontage 114.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 90.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012083874",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012084690",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012089914"
+  },
+  {
+   "pandId": "0363100012084879",
+   "reason": "frontage 51.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "frontage 41.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "frontage 75.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085378",
+   "reason": "frontage 115.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085502",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085807",
+   "reason": "frontage 43.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085888",
+   "reason": "frontage 99.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012085994",
+   "reason": "frontage 141.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012086057",
+   "reason": "frontage 190.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012086105",
+   "reason": "frontage 75.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012086547",
+   "reason": "frontage 215.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012087067",
+   "reason": "frontage 39.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012087188",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012087404",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012087504",
+   "reason": "frontage 52.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "frontage 39.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012088285",
+   "reason": "frontage 115.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 107.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012089939",
+   "reason": "frontage 214.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012090233",
+   "reason": "frontage 186.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "frontage 142.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 96.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 45.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012090899",
+   "reason": "frontage 114.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012091079",
+   "reason": "frontage 163.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "frontage 70.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012091760",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012091896",
+   "reason": "frontage 39.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "frontage 147.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012092783",
+   "reason": "frontage 186.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012093910",
+   "reason": "frontage 183.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012094606",
+   "reason": "frontage 66.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012094754",
+   "reason": "frontage 141.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012095340",
+   "reason": "frontage 186.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012096951",
+   "reason": "frontage 40.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "frontage 39.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097234",
+   "reason": "frontage 182.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097293",
+   "reason": "frontage 141.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097383",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097706",
+   "reason": "frontage 212.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "frontage 98.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012098959",
+   "reason": "frontage 94.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012099572",
+   "reason": "frontage 53.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012099808",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100017",
+   "reason": "frontage 114.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100085",
+   "reason": "frontage 114.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100158",
+   "reason": "frontage 188.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100276",
+   "reason": "frontage 34.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100444",
+   "reason": "frontage 183.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100931",
+   "reason": "frontage 184.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "frontage 39.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012101456",
+   "reason": "frontage 32.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012101513",
+   "reason": "frontage 252.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012102124",
+   "reason": "frontage 85.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012102503",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012095939"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "frontage 233.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012102963",
+   "reason": "frontage 115.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012103282",
+   "reason": "frontage 141.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012095939"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012062097"
+  },
+  {
+   "pandId": "0363100012105344",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012105801",
+   "reason": "frontage 59.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "frontage 95.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012106126",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012106907",
+   "reason": "frontage 115.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012107471",
+   "reason": "frontage 184.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012107621",
+   "reason": "frontage 146.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012107961",
+   "reason": "frontage 57.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012108128",
+   "reason": "frontage 115.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012108271",
+   "reason": "frontage 71.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012108466",
+   "reason": "frontage 187.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012108501",
+   "reason": "frontage 39.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012109241",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012084690"
+  },
+  {
+   "pandId": "0363100012110447",
+   "reason": "frontage 64.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "frontage 45.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012110909",
+   "reason": "frontage 141.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012112210",
+   "reason": "frontage 47.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012112358",
+   "reason": "frontage 149.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012112725",
+   "reason": "frontage 140.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012113176",
+   "reason": "frontage 117.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 108.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012113571",
+   "reason": "frontage 184.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012114373",
+   "reason": "frontage 114.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012114663",
+   "reason": "frontage 65.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "frontage 41.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012117178",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012132888"
+  },
+  {
+   "pandId": "0363100012117256",
+   "reason": "frontage 46.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012117325",
+   "reason": "frontage 45.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012117400",
+   "reason": "frontage 119.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 108.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 101.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 143.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012120299",
+   "reason": "frontage 186.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "frontage 165.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 45.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012121877",
+   "reason": "frontage 33.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012122230",
+   "reason": "frontage 109.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012122266",
+   "reason": "frontage 141.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 84.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012123335",
+   "reason": "frontage 213.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012124040",
+   "reason": "frontage 183.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 145.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012125198",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012125587",
+   "reason": "frontage 144.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012126159",
+   "reason": "frontage 143.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "frontage 52.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012062097"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 159.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012128218",
+   "reason": "frontage 65.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 102.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 101.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 143.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012128871",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 102.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012129071",
+   "reason": "frontage 141.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012129570",
+   "reason": "frontage 187.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012130146",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012103993"
+  },
+  {
+   "pandId": "0363100012130175",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012068343"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 45.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012130787",
+   "reason": "frontage 186.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "frontage 143.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012133340",
+   "reason": "frontage 45.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012133485",
+   "reason": "frontage 114.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012133699",
+   "reason": "frontage 141.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012133758",
+   "reason": "frontage 186.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012133793",
+   "reason": "frontage 59.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012134101",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012136049",
+   "reason": "frontage 114.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012136225",
+   "reason": "frontage 115.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012136329",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012136734",
+   "reason": "frontage 143.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012137731",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012103993"
+  },
+  {
+   "pandId": "0363100012137750",
+   "reason": "frontage 115.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012138520",
+   "reason": "frontage 70.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "frontage 148.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "frontage 111.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012139273",
+   "reason": "frontage 214.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012139918",
+   "reason": "frontage 33.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012140955",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012096977"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 145.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012141423",
+   "reason": "frontage 70.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012142226",
+   "reason": "frontage 33.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012142454",
+   "reason": "frontage 114.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012144056",
+   "reason": "frontage 224.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012144187",
+   "reason": "frontage 104.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012144391",
+   "reason": "frontage 41.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012144841",
+   "reason": "frontage 143.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012145093",
+   "reason": "frontage 63.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 102.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012145618",
+   "reason": "frontage 144.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012146032",
+   "reason": "frontage 114.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012146100",
+   "reason": "frontage 210.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012146166",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012146450",
+   "reason": "frontage 185.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012146475",
+   "reason": "frontage 41.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012147483",
+   "reason": "frontage 125.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 142.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012148008",
+   "reason": "frontage 141.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012148521",
+   "reason": "frontage 74.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012148902",
+   "reason": "frontage 141.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "frontage 96.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012149236",
+   "reason": "frontage 115.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012149270",
+   "reason": "frontage 141.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 147.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012150749",
+   "reason": "frontage 179.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012150761",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012117178"
+  },
+  {
+   "pandId": "0363100012151408",
+   "reason": "frontage 185.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012151714",
+   "reason": "frontage 43.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012152012",
+   "reason": "frontage 43.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012152292",
+   "reason": "frontage 37.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "frontage 181.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012152459",
+   "reason": "frontage 74.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153020",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153045",
+   "reason": "frontage 220.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153250",
+   "reason": "frontage 112.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153257",
+   "reason": "frontage 39.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153312",
+   "reason": "frontage 74.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153384",
+   "reason": "frontage 38.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153490",
+   "reason": "frontage 195.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153515",
+   "reason": "frontage 37.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153580",
+   "reason": "frontage 43.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153629",
+   "reason": "frontage 80.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153673",
+   "reason": "frontage 157.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153694",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012153738",
+   "reason": "frontage 74.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012154409",
+   "reason": "frontage 123.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155360",
+   "reason": "frontage 74.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155747",
+   "reason": "frontage 50.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155829",
+   "reason": "frontage 151.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155846",
+   "reason": "frontage 74.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155963",
+   "reason": "frontage 109.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012155978",
+   "reason": "frontage 168.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "frontage 145.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156318",
+   "reason": "frontage 190.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156325",
+   "reason": "frontage 178.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156376",
+   "reason": "frontage 198.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156407",
+   "reason": "frontage 117.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156455",
+   "reason": "frontage 165.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156637",
+   "reason": "frontage 74.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012156919",
+   "reason": "frontage 107.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157149",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157177",
+   "reason": "frontage 38.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157209",
+   "reason": "frontage 181.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157379",
+   "reason": "frontage 74.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157432",
+   "reason": "frontage 38.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157646",
+   "reason": "frontage 122.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "frontage 176.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158282",
+   "reason": "frontage 38.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "frontage 135.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158399",
+   "reason": "frontage 119.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158430",
+   "reason": "frontage 238.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158456",
+   "reason": "frontage 38.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158510",
+   "reason": "frontage 76.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158644",
+   "reason": "frontage 37.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158688",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158783",
+   "reason": "frontage 36.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158891",
+   "reason": "frontage 39.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012158914",
+   "reason": "frontage 39.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012159145",
+   "reason": "frontage 36.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012159375",
+   "reason": "frontage 151.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012159453",
+   "reason": "frontage 196.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "frontage 135.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160049",
+   "reason": "frontage 180.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160184",
+   "reason": "frontage 38.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160440",
+   "reason": "frontage 172.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160493",
+   "reason": "frontage 74.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160579",
+   "reason": "frontage 205.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160720",
+   "reason": "frontage 74.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160748",
+   "reason": "frontage 160.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160841",
+   "reason": "frontage 213.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012160851",
+   "reason": "frontage 75.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161059",
+   "reason": "frontage 78.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161067",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161161",
+   "reason": "frontage 38.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161328",
+   "reason": "frontage 93.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161363",
+   "reason": "frontage 159.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161815",
+   "reason": "frontage 74.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012161979",
+   "reason": "frontage 116.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012162059",
+   "reason": "frontage 210.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012162226",
+   "reason": "frontage 206.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012162477",
+   "reason": "frontage 74.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012162568",
+   "reason": "frontage 39.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163084",
+   "reason": "frontage 202.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163115",
+   "reason": "frontage 74.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163410",
+   "reason": "frontage 107.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163479",
+   "reason": "frontage 150.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163598",
+   "reason": "frontage 74.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163620",
+   "reason": "frontage 74.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163691",
+   "reason": "frontage 37.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163911",
+   "reason": "frontage 74.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012163938",
+   "reason": "frontage 188.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164107",
+   "reason": "frontage 117.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164115",
+   "reason": "frontage 187.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164154",
+   "reason": "frontage 74.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164313",
+   "reason": "frontage 74.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164543",
+   "reason": "frontage 191.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164622",
+   "reason": "frontage 154.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164724",
+   "reason": "frontage 169.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164732",
+   "reason": "frontage 187.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164801",
+   "reason": "frontage 74.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164803",
+   "reason": "frontage 176.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012164924",
+   "reason": "frontage 102.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165302",
+   "reason": "frontage 38.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165511",
+   "reason": "frontage 159.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165566",
+   "reason": "frontage 31.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "frontage 184.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "frontage 168.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165933",
+   "reason": "frontage 39.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012165965",
+   "reason": "frontage 228.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166114",
+   "reason": "frontage 141.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166184",
+   "reason": "frontage 35.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166491",
+   "reason": "frontage 82.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166513",
+   "reason": "frontage 125.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166595",
+   "reason": "frontage 236.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 143.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166715",
+   "reason": "frontage 133.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166785",
+   "reason": "frontage 100.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012166820",
+   "reason": "frontage 157.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012167000",
+   "reason": "frontage 74.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012167083",
+   "reason": "frontage 197.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012167095",
+   "reason": "frontage 37.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012184013",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012118193"
+  },
+  {
+   "pandId": "0363100012184014",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012064880"
+  },
+  {
+   "pandId": "0363100012184015",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012079536"
+  },
+  {
+   "pandId": "0363100012184978",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012130253"
+  },
+  {
+   "pandId": "0363100012187018",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "frontage 61.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191428",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012114913"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 36.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012083157"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012124828"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012144121"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 36.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "frontage 31.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "frontage 31.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012139695"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 36.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012192108",
+   "reason": "frontage 56.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012192109",
+   "reason": "frontage 46.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012192326",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012096085"
+  },
+  {
+   "pandId": "0363100012194165",
+   "reason": "frontage 40.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012195412",
+   "reason": "frontage 45.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012197303",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012197304",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012197949",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012098193"
+  },
+  {
+   "pandId": "0363100012198046",
+   "reason": "frontage 68.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012200050",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012200681",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012201169",
+   "reason": "frontage 37.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012201170",
+   "reason": "frontage 37.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012201469",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012064366"
+  },
+  {
+   "pandId": "0363100012201470",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012106800"
+  },
+  {
+   "pandId": "0363100012201471",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012061901"
+  },
+  {
+   "pandId": "0363100012201472",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012118173"
+  },
+  {
+   "pandId": "0363100012202052",
+   "reason": "frontage 58.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012202542",
+   "reason": "frontage 44.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012202683",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012203076",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "frontage 63.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012206185",
+   "reason": "frontage 56.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012206199",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012096085"
+  },
+  {
+   "pandId": "0363100012207580",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012209217",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012210337",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012210995",
+   "reason": "frontage 70.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012212119",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012125038"
+  },
+  {
+   "pandId": "0363100012213088",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012096085"
+  },
+  {
+   "pandId": "0363100012213089",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012096085"
+  },
+  {
+   "pandId": "0363100012213090",
+   "reason": "frontage 32.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012213091",
+   "reason": "frontage 51.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012213092",
+   "reason": "frontage 38.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012213093",
+   "reason": "frontage 40.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012213221",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214062",
+   "reason": "frontage 71.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214072",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214073",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214506",
+   "reason": "frontage 43.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214830",
+   "reason": "frontage 65.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214831",
+   "reason": "frontage 63.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012214832",
+   "reason": "frontage 53.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012215992",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012117651"
+  },
+  {
+   "pandId": "0363100012217254",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012217507",
+   "reason": "frontage 69.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012217594",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012086477"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012086477"
+  },
+  {
+   "pandId": "0363100012217927",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012217928",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012218145",
+   "reason": "frontage 35.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012219519",
+   "reason": "frontage 37.8 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012220273",
+   "reason": "frontage 49.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012221414",
+   "reason": "frontage 99.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012221650",
+   "reason": "no frontage on Pieter van der Doesstraat: No footprint edge faces Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012222116",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012131321"
+  },
+  {
+   "pandId": "0363100012222117",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012103330"
+  },
+  {
+   "pandId": "0363100012222118",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012108361"
+  },
+  {
+   "pandId": "0363100012222119",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012111615"
+  },
+  {
+   "pandId": "0363100012222838",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012119793"
+  },
+  {
+   "pandId": "0363100012224017",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226265",
+   "reason": "frontage 36.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226266",
+   "reason": "frontage 37.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226267",
+   "reason": "frontage 37.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226268",
+   "reason": "frontage 37.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226269",
+   "reason": "frontage 37.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226975",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226976",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012226977",
+   "reason": "frontage 33.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012122245"
+  },
+  {
+   "pandId": "0363100012227842",
+   "reason": "frontage 59.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012228026",
+   "reason": "frontage 32.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012228477",
+   "reason": "frontage 33.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012229037",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012143100"
+  },
+  {
+   "pandId": "0363100012229091",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012122245"
+  },
+  {
+   "pandId": "0363100012229167",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012086477"
+  },
+  {
+   "pandId": "0363100012229695",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012092985"
+  },
+  {
+   "pandId": "0363100012229919",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012128288"
+  },
+  {
+   "pandId": "0363100012230384",
+   "reason": "frontage 40.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012230385",
+   "reason": "frontage 40.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012230386",
+   "reason": "frontage 40.2 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012230387",
+   "reason": "frontage 39.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012230636",
+   "reason": "frontage 30.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012231209",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012104500"
+  },
+  {
+   "pandId": "0363100012231572",
+   "reason": "frontage 37.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 30.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232465",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012061952"
+  },
+  {
+   "pandId": "0363100012232617",
+   "reason": "frontage 51.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232618",
+   "reason": "frontage 61.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232619",
+   "reason": "frontage 64.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232620",
+   "reason": "frontage 74.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232621",
+   "reason": "frontage 76.1 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012232794",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 95.5 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012234769",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012061952"
+  },
+  {
+   "pandId": "0363100012235687",
+   "reason": "frontage 30.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012235827",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012086477"
+  },
+  {
+   "pandId": "0363100012235903",
+   "reason": "frontage 89.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012236160",
+   "reason": "frontage 163.7 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012236278",
+   "reason": "frontage 125.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012236352",
+   "reason": "frontage 126.9 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012236494",
+   "reason": "frontage 172.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012236763",
+   "reason": "frontage 154.6 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012237220",
+   "reason": "frontage 181.3 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012237351",
+   "reason": "frontage 190.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 146.0 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "frontage 75.4 m from Pieter van der Doesstraat"
+  },
+  {
+   "pandId": "0363100012571431",
+   "reason": "sightline to Pieter van der Doesstraat crosses 0363100012070138"
+  },
+  {
+   "pandId": "0363100012061580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012061790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012063628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012065634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067055",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012067899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068343",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012073356",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074601",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081797",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084741",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012088970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090412",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096085",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096923",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012096977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098004",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098363",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103935",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012103993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105205",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122077",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122245",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012125148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126903",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132620",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132888",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012133695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012134087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012137403",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149361",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012224862",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012092985",
+   "alongM": -93.83,
+   "widthM": 6.25,
+   "eavesM": 11.18,
+   "roofMaxM": 14.47,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012104500",
+   "alongM": -87.59,
+   "widthM": 6.25,
+   "eavesM": 11.23,
+   "roofMaxM": 14.45,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114913",
+   "alongM": -81.34,
+   "widthM": 6.25,
+   "eavesM": 11.23,
+   "roofMaxM": 14.42,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012130253",
+   "alongM": -75.09,
+   "widthM": 6.25,
+   "eavesM": 11.33,
+   "roofMaxM": 14.52,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128288",
+   "alongM": -68.84,
+   "widthM": 6.25,
+   "eavesM": 11.35,
+   "roofMaxM": 14.59,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012125038",
+   "alongM": -62.59,
+   "widthM": 6.25,
+   "eavesM": 11.42,
+   "roofMaxM": 14.63,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012112987",
+   "alongM": -56.34,
+   "widthM": 6.25,
+   "eavesM": 11.48,
+   "roofMaxM": 14.71,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012061901",
+   "alongM": -50.09,
+   "widthM": 6.25,
+   "eavesM": 11.46,
+   "roofMaxM": 14.66,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118173",
+   "alongM": -43.84,
+   "widthM": 6.25,
+   "eavesM": 14.71,
+   "roofMaxM": 17.73,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012106800",
+   "alongM": -37.59,
+   "widthM": 6.25,
+   "eavesM": 14.73,
+   "roofMaxM": 17.75,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064366",
+   "alongM": -31.34,
+   "widthM": 6.25,
+   "eavesM": 14.74,
+   "roofMaxM": 17.8,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118193",
+   "alongM": -25.09,
+   "widthM": 6.25,
+   "eavesM": 14.76,
+   "roofMaxM": 17.77,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064880",
+   "alongM": -18.84,
+   "widthM": 6.25,
+   "eavesM": 14.85,
+   "roofMaxM": 17.85,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079536",
+   "alongM": -12.59,
+   "widthM": 6.25,
+   "eavesM": 14.5,
+   "roofMaxM": 17.36,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105518",
+   "alongM": -6.34,
+   "widthM": 6.25,
+   "eavesM": 14.49,
+   "roofMaxM": 17.39,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012135134",
+   "alongM": 0,
+   "widthM": 6.42,
+   "eavesM": 14.51,
+   "roofMaxM": 17.53,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012124961",
+   "addresses": [
+    "Pieter Aertszstraat 24A",
+    "Pieter Aertszstraat 24B",
+    "Pieter Aertszstraat 24C",
+    "Pieter Aertszstraat 24D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773869"
+    },
+    {
+     "address": "Pieter Aertszstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000773870"
+    },
+    {
+     "address": "Pieter Aertszstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000773871"
+    },
+    {
+     "address": "Pieter Aertszstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000773872"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116050,
+     "lngLat": [
+      4.8993429,
+      52.351995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "way",
+     "id": 1155116050,
+     "lngLat": [
+      4.8993429,
+      52.351995
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012104815",
+   "addresses": [
+    "Pieter Aertszstraat 22A",
+    "Pieter Aertszstraat 22B",
+    "Pieter Aertszstraat 22C",
+    "Pieter Aertszstraat 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773865"
+    },
+    {
+     "address": "Pieter Aertszstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000773866"
+    },
+    {
+     "address": "Pieter Aertszstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000773867"
+    },
+    {
+     "address": "Pieter Aertszstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000773868"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

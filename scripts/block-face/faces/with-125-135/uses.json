@@ -1,0 +1,152 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012164555",
+   "addresses": [
+    "Witte de Withstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 125-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000874828"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2814123273,
+     "lngLat": [
+      4.8589337,
+      52.3702136
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125-H",
+      "addr:postcode": "1057XR",
+      "addr:street": "Witte de Withstraat",
+      "amenity": "restaurant",
+      "name": "Sham",
+      "phone": "+31 20 221 5202",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.restaurantsham.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163618",
+   "addresses": [
+    "Witte de Withstraat 127",
+    "Witte de Withstraat 127A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 127A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010003696831"
+    },
+    {
+     "address": "Witte de Withstraat 127-H",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010003696828"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13982736178,
+     "lngLat": [
+      4.8589149,
+      52.3703346
+     ],
+     "tags": {
+      "name": "Yetkin",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163501",
+   "addresses": [
+    "Witte de Withstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 129-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000874844"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163634",
+   "addresses": [
+    "Witte de Withstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 131-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000874852"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155625",
+   "addresses": [
+    "Witte de Withstraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 133-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000874860"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164524",
+   "addresses": [
+    "Witte de Withstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 135-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000874868"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

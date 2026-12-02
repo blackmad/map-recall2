@@ -1,0 +1,561 @@
+{
+ "street": "Rustenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012243272",
+   "addresses": [
+    "Rustenburgerstraat 140",
+    "Rustenburgerstraat 140A",
+    "Rustenburgerstraat 140B",
+    "Rustenburgerstraat 140C",
+    "Rustenburgerstraat 140D",
+    "Rustenburgerstraat 140E",
+    "Rustenburgerstraat 140F",
+    "Rustenburgerstraat 140G",
+    "Rustenburgerstraat 140H",
+    "Rustenburgerstraat 140K",
+    "Rustenburgerstraat 140L",
+    "Rustenburgerstraat 140M",
+    "Rustenburgerstraat 140N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 140-HR",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010000799329"
+    },
+    {
+     "address": "Kuipersstraat 143A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012085213"
+    },
+    {
+     "address": "Kuipersstraat 143B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012085214"
+    },
+    {
+     "address": "Rustenburgerstraat 140A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012085215"
+    },
+    {
+     "address": "Rustenburgerstraat 140B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085216"
+    },
+    {
+     "address": "Rustenburgerstraat 140C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012085217"
+    },
+    {
+     "address": "Rustenburgerstraat 140D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012085218"
+    },
+    {
+     "address": "Rustenburgerstraat 140E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012085219"
+    },
+    {
+     "address": "Rustenburgerstraat 140F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012085220"
+    },
+    {
+     "address": "Rustenburgerstraat 140G",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012085221"
+    },
+    {
+     "address": "Rustenburgerstraat 140H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012085222"
+    },
+    {
+     "address": "Rustenburgerstraat 140K",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012085223"
+    },
+    {
+     "address": "Rustenburgerstraat 140L",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012085224"
+    },
+    {
+     "address": "Rustenburgerstraat 140M",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012085225"
+    },
+    {
+     "address": "Rustenburgerstraat 140N",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012085226"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10739156096,
+     "lngLat": [
+      4.9007556,
+      52.3528392
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "node",
+     "id": 10739156097,
+     "lngLat": [
+      4.9007848,
+      52.3528445
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158457",
+   "addresses": [
+    "Rustenburgerstraat 138A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 138A-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000799321"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738431,
+     "lngLat": [
+      4.9010149,
+      52.3528754
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    },
+    {
+     "type": "way",
+     "id": 1154738431,
+     "lngLat": [
+      4.9010149,
+      52.3528754
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158396",
+   "addresses": [
+    "Rustenburgerstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 138-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000799318"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167175",
+   "addresses": [
+    "Rustenburgerstraat 136A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 136A-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000799311"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738430,
+     "lngLat": [
+      4.9011559,
+      52.3528574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 1154738430,
+     "lngLat": [
+      4.9011559,
+      52.3528574
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162409",
+   "addresses": [
+    "Rustenburgerstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 136-H",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010000799308"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159805",
+   "addresses": [
+    "Rustenburgerstraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 134-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000799301"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163051",
+   "addresses": [
+    "Rustenburgerstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 132-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001007549"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117346",
+   "addresses": [
+    "Rustenburgerstraat 130C",
+    "Rustenburgerstraat 130A",
+    "Rustenburgerstraat 130B",
+    "Rustenburgerstraat 130D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 130C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001982875"
+    },
+    {
+     "address": "Rustenburgerstraat 130A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001982877"
+    },
+    {
+     "address": "Rustenburgerstraat 130B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001982878"
+    },
+    {
+     "address": "Rustenburgerstraat 130D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001982876"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160267",
+   "addresses": [
+    "Rustenburgerstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001030198"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738429,
+     "lngLat": [
+      4.901573,
+      52.3529741
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "way",
+     "id": 1154738429,
+     "lngLat": [
+      4.901573,
+      52.3529741
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156056",
+   "addresses": [
+    "Rustenburgerstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000799270"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163412",
+   "addresses": [
+    "Rustenburgerstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000799263"
+    },
+    {
+     "address": "Rustenburgerstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010002005705"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 1154738428,
+     "lngLat": [
+      4.9017357,
+      52.3529563
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012131155",
+   "addresses": [
+    "Rustenburgerstraat 114",
+    "Rustenburgerstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000956218"
+    },
+    {
+     "address": "Rustenburgerstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000956220"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121187",
+   "addresses": [
+    "Rustenburgerstraat 110",
+    "Rustenburgerstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000956215"
+    },
+    {
+     "address": "Rustenburgerstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000956216"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165829",
+   "addresses": [
+    "Rustenburgerstraat 106",
+    "Rustenburgerstraat 108",
+    "Rustenburgerstraat 108B",
+    "Rustenburgerstraat 108C",
+    "Rustenburgerstraat 108A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 106-H",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000799224"
+    },
+    {
+     "address": "Rustenburgerstraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010011910267"
+    },
+    {
+     "address": "Rustenburgerstraat 108C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011910268"
+    },
+    {
+     "address": "Rustenburgerstraat 108A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010011910269"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012236350",
+   "addresses": [
+    "Rustenburgerstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rustenburgerstraat 104-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000943730"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

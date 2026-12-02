@@ -1,0 +1,181 @@
+{
+ "street": "Cornelis Dirkszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114926",
+   "addresses": [
+    "Cornelis Dirkszstraat 1",
+    "Cornelis Dirkszstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000609222"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000609223"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110637",
+   "addresses": [
+    "Cornelis Dirkszstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000609230"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080711",
+   "addresses": [
+    "Cornelis Dirkszstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000609234"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012130574",
+   "addresses": [
+    "Cornelis Dirkszstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000609237"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012080007",
+   "addresses": [
+    "Cornelis Dirkszstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000609244"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012121288",
+   "addresses": [
+    "Cornelis Dirkszstraat 11A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 11A-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000609247"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090895",
+   "addresses": [
+    "Cornelis Dirkszstraat 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 11B-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000609250"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135856",
+   "addresses": [
+    "Cornelis Dirkszstraat 11C",
+    "Cornelis Dirkszstraat 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Krommertstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010003684654"
+    },
+    {
+     "address": "Krommertstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010003684655"
+    },
+    {
+     "address": "Krommertstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010003684656"
+    },
+    {
+     "address": "Krommertstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010003684657"
+    },
+    {
+     "address": "Krommertstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010003684658"
+    },
+    {
+     "address": "Krommertstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010003684659"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010003684661"
+    }
+   ],
+   "units": 35,
+   "osm": []
+  }
+ ]
+}

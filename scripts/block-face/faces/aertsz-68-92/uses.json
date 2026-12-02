@@ -1,0 +1,248 @@
+{
+ "street": "Pieter Aertszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089381",
+   "addresses": [
+    "Pieter Aertszstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000774119"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012133723",
+   "addresses": [
+    "Pieter Aertszstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000774111"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012154627",
+   "addresses": [
+    "Pieter Aertszstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001019679"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012149387",
+   "addresses": [
+    "Pieter Aertszstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000774095"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155125",
+   "addresses": [
+    "Pieter Aertszstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 84-H",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000774087"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123374",
+   "addresses": [
+    "Pieter Aertszstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000774079"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069499",
+   "addresses": [
+    "Pieter Aertszstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 80-H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000774071"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078062",
+   "addresses": [
+    "Pieter Aertszstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000774063"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155116057,
+     "lngLat": [
+      4.9019059,
+      52.3524987
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "way",
+     "id": 1155116057,
+     "lngLat": [
+      4.9019059,
+      52.3524987
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012103109",
+   "addresses": [
+    "Pieter Aertszstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000774055"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122987",
+   "addresses": [
+    "Pieter Aertszstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000774047"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122009",
+   "addresses": [
+    "Pieter Aertszstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 72-H",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000774039"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012063437",
+   "addresses": [
+    "Pieter Aertszstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 70-H",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000774031"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012115372",
+   "addresses": [
+    "Pieter Aertszstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter Aertszstraat 68-H",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000774023"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

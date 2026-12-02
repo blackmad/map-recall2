@@ -1,0 +1,1675 @@
+{
+ "street": "Lodewijk Boisotstraat",
+ "seed": "0363100012136101",
+ "members": [
+  "0363100012086489",
+  "0363100012094093",
+  "0363100012127464",
+  "0363100012146603",
+  "0363100012110242",
+  "0363100012145458",
+  "0363100012117687",
+  "0363100012073359",
+  "0363100012122510",
+  "0363100012136101"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012086489 (face continues: 130984)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012136101 (face continues: 114262)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061311",
+   "reason": "frontage 172.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012061988",
+   "reason": "frontage 161.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 203.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012063786",
+   "reason": "frontage 149.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012063976",
+   "reason": "frontage 193.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012064551",
+   "reason": "frontage 121.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012064647",
+   "reason": "frontage 57.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012065077",
+   "reason": "frontage 110.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012065617",
+   "reason": "frontage 82.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012065752",
+   "reason": "frontage 100.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066038",
+   "reason": "frontage 147.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066053",
+   "reason": "frontage 83.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066228",
+   "reason": "frontage 62.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066773",
+   "reason": "frontage 83.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066820",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012067582",
+   "reason": "frontage 138.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012067968",
+   "reason": "frontage 75.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012068378",
+   "reason": "frontage 101.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012068685",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012069026",
+   "reason": "frontage 56.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012070225",
+   "reason": "frontage 76.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071246",
+   "reason": "frontage 88.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 202.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071695",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012072504",
+   "reason": "frontage 190.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012073107",
+   "reason": "frontage 182.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075116",
+   "reason": "frontage 143.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075270",
+   "reason": "frontage 129.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075437",
+   "reason": "frontage 100.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075573",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075639",
+   "reason": "frontage 109.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012063272",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012073544",
+   "reason": "frontage 191.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012073689",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075781",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012062998",
+   "reason": "frontage 76.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012063711",
+   "reason": "frontage 132.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012065697",
+   "reason": "frontage 151.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066173",
+   "reason": "frontage 103.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012066481",
+   "reason": "frontage 139.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012069857",
+   "reason": "frontage 77.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012070254",
+   "reason": "frontage 127.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012070486",
+   "reason": "frontage 78.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071627",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071934",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012072765",
+   "reason": "frontage 77.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012073442",
+   "reason": "frontage 101.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012075515",
+   "reason": "frontage 84.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012076348",
+   "reason": "frontage 54.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012076734",
+   "reason": "frontage 136.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "frontage 187.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012077755",
+   "reason": "frontage 142.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012077867",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012078910",
+   "reason": "frontage 117.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012079709",
+   "reason": "sightline to Lodewijk Boisotstraat crosses 0363100012114262"
+  },
+  {
+   "pandId": "0363100012080101",
+   "reason": "frontage 147.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012080199",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012080681",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012080771",
+   "reason": "frontage 130.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012080838",
+   "reason": "frontage 162.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012080876",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012081676",
+   "reason": "sightline to Lodewijk Boisotstraat crosses 0363100012130984"
+  },
+  {
+   "pandId": "0363100012081765",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012082038",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012082135",
+   "reason": "frontage 186.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012082283",
+   "reason": "frontage 173.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012083064",
+   "reason": "frontage 33.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012083715",
+   "reason": "frontage 76.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084050",
+   "reason": "frontage 55.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084128",
+   "reason": "frontage 155.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084358",
+   "reason": "frontage 160.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084363",
+   "reason": "frontage 122.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084934",
+   "reason": "frontage 85.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012086205",
+   "reason": "frontage 148.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012086332",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012087248",
+   "reason": "frontage 48.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012087670",
+   "reason": "frontage 99.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012087888",
+   "reason": "frontage 117.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012087939",
+   "reason": "frontage 139.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088641",
+   "reason": "frontage 134.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088663",
+   "reason": "frontage 76.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088929",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088988",
+   "reason": "frontage 59.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012089163",
+   "reason": "frontage 76.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012076049",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012077545",
+   "reason": "frontage 185.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012084183",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012086338",
+   "reason": "frontage 156.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012086772",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088315",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012077815",
+   "reason": "frontage 136.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012078335",
+   "reason": "frontage 93.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012078620",
+   "reason": "frontage 81.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012082403",
+   "reason": "frontage 149.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012083344",
+   "reason": "frontage 120.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088716",
+   "reason": "frontage 94.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012088909",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012089450",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012089973",
+   "reason": "frontage 68.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012090028",
+   "reason": "sightline to Lodewijk Boisotstraat crosses 0363100012079709"
+  },
+  {
+   "pandId": "0363100012090356",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012090484",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012090824",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012090910",
+   "reason": "frontage 155.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012091079",
+   "reason": "frontage 199.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012092871",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012093209",
+   "reason": "frontage 46.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012093640",
+   "reason": "frontage 177.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012093773",
+   "reason": "frontage 127.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012094685",
+   "reason": "frontage 57.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012094873",
+   "reason": "frontage 92.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012095706",
+   "reason": "frontage 60.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012097074",
+   "reason": "frontage 101.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012097319",
+   "reason": "frontage 123.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012099044",
+   "reason": "frontage 93.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012099186",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012099924",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100056",
+   "reason": "frontage 149.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100359",
+   "reason": "frontage 175.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100578",
+   "reason": "frontage 101.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100708",
+   "reason": "frontage 105.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012101099",
+   "reason": "frontage 58.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012101115",
+   "reason": "frontage 101.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012101513",
+   "reason": "frontage 208.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012102216",
+   "reason": "frontage 45.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "frontage 173.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012102945",
+   "reason": "frontage 173.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012091355",
+   "reason": "frontage 97.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012093315",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012094504",
+   "reason": "frontage 169.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012094668",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012095872",
+   "reason": "frontage 152.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012097972",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012099142",
+   "reason": "frontage 180.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100711",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012102177",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012091924",
+   "reason": "frontage 144.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012092623",
+   "reason": "frontage 162.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012093032",
+   "reason": "frontage 78.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012097984",
+   "reason": "frontage 81.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012098828",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012099671",
+   "reason": "frontage 109.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100036",
+   "reason": "frontage 160.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012100782",
+   "reason": "frontage 142.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012101542",
+   "reason": "frontage 153.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012102330",
+   "reason": "frontage 127.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012104200",
+   "reason": "frontage 82.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012104467",
+   "reason": "frontage 107.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012104469",
+   "reason": "frontage 101.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012104856",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012104890",
+   "reason": "frontage 175.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012105105",
+   "reason": "frontage 37.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012105125",
+   "reason": "frontage 103.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012105523",
+   "reason": "frontage 62.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012105588",
+   "reason": "frontage 169.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012106081",
+   "reason": "frontage 152.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012106126",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012108800",
+   "reason": "frontage 180.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012109582",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012109587",
+   "reason": "frontage 111.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012109880",
+   "reason": "frontage 115.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012109892",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012110716",
+   "reason": "frontage 76.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012111522",
+   "reason": "frontage 55.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012111885",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012112293",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012112422",
+   "reason": "frontage 150.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012112944",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012113701",
+   "reason": "frontage 145.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012113783",
+   "reason": "frontage 54.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "frontage 173.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012114420",
+   "reason": "frontage 158.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115059",
+   "reason": "frontage 30.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115380",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115402",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115664",
+   "reason": "frontage 170.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115990",
+   "reason": "frontage 117.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012116196",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012116792",
+   "reason": "frontage 148.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012117512",
+   "reason": "frontage 145.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012117919",
+   "reason": "frontage 168.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012108130",
+   "reason": "frontage 143.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115293",
+   "reason": "frontage 155.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012116280",
+   "reason": "frontage 108.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012116316",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012103001",
+   "reason": "frontage 75.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012105415",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012107220",
+   "reason": "frontage 84.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012108972",
+   "reason": "frontage 75.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012109712",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012111150",
+   "reason": "frontage 119.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012113281",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012115674",
+   "reason": "frontage 107.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012118121",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012118525",
+   "reason": "frontage 134.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012119394",
+   "reason": "frontage 75.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012119878",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120042",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 204.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120342",
+   "reason": "frontage 97.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "frontage 192.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120555",
+   "reason": "frontage 100.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120598",
+   "reason": "frontage 173.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012121136",
+   "reason": "frontage 59.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012121433",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012122261",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012122515",
+   "reason": "frontage 143.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012122534",
+   "reason": "frontage 172.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012123141",
+   "reason": "sightline to Lodewijk Boisotstraat crosses 0363100012081676"
+  },
+  {
+   "pandId": "0363100012123291",
+   "reason": "frontage 148.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 202.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012126287",
+   "reason": "frontage 76.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012126463",
+   "reason": "frontage 188.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012127409",
+   "reason": "frontage 66.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012127657",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 198.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128340",
+   "reason": "frontage 137.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 205.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128679",
+   "reason": "frontage 136.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128948",
+   "reason": "frontage 55.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128973",
+   "reason": "frontage 101.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012129472",
+   "reason": "frontage 35.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012129703",
+   "reason": "frontage 163.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012130048",
+   "reason": "frontage 153.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012122636",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012123382",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012124224",
+   "reason": "frontage 137.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012118093",
+   "reason": "frontage 110.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012118678",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012119851",
+   "reason": "frontage 119.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012120730",
+   "reason": "frontage 114.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012123658",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012123800",
+   "reason": "frontage 111.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012123837",
+   "reason": "frontage 121.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012124380",
+   "reason": "frontage 78.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012125013",
+   "reason": "frontage 135.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012125996",
+   "reason": "frontage 145.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012126616",
+   "reason": "frontage 77.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128079",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012128148",
+   "reason": "frontage 136.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012130111",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012131300",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012131368",
+   "reason": "frontage 140.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012132420",
+   "reason": "frontage 150.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012132495",
+   "reason": "frontage 168.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012132530",
+   "reason": "frontage 182.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012133079",
+   "reason": "frontage 154.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012133758",
+   "reason": "frontage 167.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012133932",
+   "reason": "frontage 50.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012134192",
+   "reason": "frontage 137.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012135203",
+   "reason": "frontage 131.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012135672",
+   "reason": "frontage 90.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012135743",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012136702",
+   "reason": "frontage 84.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012137595",
+   "reason": "frontage 147.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012137798",
+   "reason": "frontage 66.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012138329",
+   "reason": "frontage 141.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139260",
+   "reason": "frontage 67.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139304",
+   "reason": "frontage 101.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139448",
+   "reason": "frontage 86.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139804",
+   "reason": "frontage 87.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012140603",
+   "reason": "frontage 108.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012140909",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012141090",
+   "reason": "frontage 124.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 202.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012141228",
+   "reason": "frontage 95.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012142326",
+   "reason": "frontage 61.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012142843",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012143827",
+   "reason": "frontage 76.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144056",
+   "reason": "frontage 185.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144076",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144120",
+   "reason": "frontage 114.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144473",
+   "reason": "frontage 193.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144757",
+   "reason": "frontage 76.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012145148",
+   "reason": "frontage 75.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012145272",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012145500",
+   "reason": "frontage 41.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012132706",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012134283",
+   "reason": "frontage 120.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012135193",
+   "reason": "frontage 176.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012144697",
+   "reason": "frontage 163.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012130098",
+   "reason": "frontage 78.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139130",
+   "reason": "frontage 153.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139170",
+   "reason": "frontage 145.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012139684",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012142042",
+   "reason": "frontage 77.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012142259",
+   "reason": "frontage 87.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012145862",
+   "reason": "frontage 138.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146100",
+   "reason": "frontage 202.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146334",
+   "reason": "frontage 41.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146500",
+   "reason": "frontage 93.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146926",
+   "reason": "frontage 41.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147097",
+   "reason": "frontage 53.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 204.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147738",
+   "reason": "frontage 53.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147848",
+   "reason": "frontage 101.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147866",
+   "reason": "frontage 101.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012148079",
+   "reason": "frontage 38.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012148250",
+   "reason": "frontage 147.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012149568",
+   "reason": "frontage 32.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012149808",
+   "reason": "frontage 91.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 204.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150339",
+   "reason": "frontage 74.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150395",
+   "reason": "frontage 196.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150577",
+   "reason": "frontage 133.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150985",
+   "reason": "frontage 100.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012151239",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012151244",
+   "reason": "frontage 146.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012152202",
+   "reason": "frontage 82.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "frontage 172.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012153046",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012153612",
+   "reason": "frontage 242.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012154193",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012154607",
+   "reason": "frontage 173.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012154830",
+   "reason": "frontage 100.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012155625",
+   "reason": "frontage 133.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012155930",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012156188",
+   "reason": "frontage 192.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012156471",
+   "reason": "frontage 68.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012156827",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012156931",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012156958",
+   "reason": "frontage 76.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012157159",
+   "reason": "frontage 50.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "frontage 181.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146548",
+   "reason": "frontage 162.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146591",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012150475",
+   "reason": "frontage 131.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012154970",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012145633",
+   "reason": "frontage 129.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012146110",
+   "reason": "frontage 126.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147269",
+   "reason": "frontage 128.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012147285",
+   "reason": "frontage 94.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012148149",
+   "reason": "frontage 100.9 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012148877",
+   "reason": "frontage 161.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012152200",
+   "reason": "frontage 79.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012157991",
+   "reason": "frontage 241.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012158405",
+   "reason": "frontage 129.0 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012158430",
+   "reason": "frontage 222.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012162441",
+   "reason": "frontage 100.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012162723",
+   "reason": "frontage 147.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012163501",
+   "reason": "frontage 117.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012163618",
+   "reason": "frontage 109.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012163634",
+   "reason": "frontage 125.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012163796",
+   "reason": "frontage 74.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012164417",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012164435",
+   "reason": "frontage 239.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012164524",
+   "reason": "frontage 141.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012164555",
+   "reason": "frontage 100.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "frontage 172.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "frontage 189.3 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012166886",
+   "reason": "frontage 148.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012167453",
+   "reason": "frontage 59.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012184927",
+   "reason": "frontage 61.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012185375",
+   "reason": "frontage 35.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012194061",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012195501",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012208049",
+   "reason": "frontage 48.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012209809",
+   "reason": "frontage 58.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012215745",
+   "reason": "frontage 120.4 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012216238",
+   "reason": "frontage 31.8 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012218995",
+   "reason": "frontage 45.1 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012223713",
+   "reason": "frontage 128.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 201.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012191529",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012191530",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012194309",
+   "reason": "frontage 184.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012194310",
+   "reason": "frontage 195.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012203707",
+   "reason": "frontage 197.2 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012213645",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012221316",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012222966",
+   "reason": "frontage 187.6 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012226381",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012237766",
+   "reason": "frontage 159.5 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012191486",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012203094",
+   "reason": "frontage 92.7 m from Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012211770",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012212049",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012212050",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012228991",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012229060",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012229061",
+   "reason": "no frontage on Lodewijk Boisotstraat: No footprint edge faces Lodewijk Boisotstraat"
+  },
+  {
+   "pandId": "0363100012071703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126117",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012239704",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012241752",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012086489",
+   "alongM": -71.2,
+   "widthM": 6.5,
+   "eavesM": 14.98,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012094093",
+   "alongM": -64.7,
+   "widthM": 6.5,
+   "eavesM": 15.14,
+   "roofMaxM": 17.47,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012127464",
+   "alongM": -58.2,
+   "widthM": 6.5,
+   "eavesM": 15.25,
+   "roofMaxM": 17.6,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012146603",
+   "alongM": -51.7,
+   "widthM": 6.5,
+   "eavesM": 14.93,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110242",
+   "alongM": -39.71,
+   "widthM": 17.48,
+   "eavesM": 15.33,
+   "roofMaxM": 17.76,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012145458",
+   "alongM": -27.7,
+   "widthM": 6.54,
+   "eavesM": 15.25,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117687",
+   "alongM": -21.16,
+   "widthM": 6.54,
+   "eavesM": 15.18,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012073359",
+   "alongM": -14.62,
+   "widthM": 6.54,
+   "eavesM": 14.97,
+   "roofMaxM": 15,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012122510",
+   "alongM": -7.95,
+   "widthM": 6.81,
+   "eavesM": 15.19,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 5,
+   "builtYear": 1926,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012136101",
+   "alongM": 0,
+   "widthM": 9.09,
+   "eavesM": 15.54,
+   "roofMaxM": 17.81,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  }
+ ]
+}

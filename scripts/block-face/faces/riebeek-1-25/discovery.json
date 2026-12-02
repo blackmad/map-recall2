@@ -1,0 +1,1767 @@
+{
+ "street": "Jan van Riebeekstraat",
+ "seed": "0363100012166886",
+ "members": [
+  "0363100012166886",
+  "0363100012162723",
+  "0363100012080101",
+  "0363100012137595",
+  "0363100012066038",
+  "0363100012118525",
+  "0363100012088641",
+  "0363100012116792",
+  "0363100012123291",
+  "0363100012086205"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012086205 (face continues: 132420 106081)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061790",
+   "reason": "frontage 179.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012061920",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "frontage 174.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012062355",
+   "reason": "frontage 81.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 37.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012063786",
+   "reason": "frontage 58.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012063976",
+   "reason": "frontage 74.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012064551",
+   "reason": "frontage 38.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012064647",
+   "reason": "frontage 187.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012065077",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012065617",
+   "reason": "frontage 180.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012065752",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012066053",
+   "reason": "frontage 77.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012066072",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012066228",
+   "reason": "frontage 200.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012066773",
+   "reason": "frontage 193.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012066820",
+   "reason": "frontage 126.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 115.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012067582",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012067968",
+   "reason": "frontage 79.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "frontage 155.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012068378",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012068685",
+   "reason": "frontage 103.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012069026",
+   "reason": "frontage 181.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012070225",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012070437",
+   "reason": "frontage 96.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 80.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012071246",
+   "reason": "frontage 151.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 37.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012071703",
+   "reason": "frontage 175.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "frontage 40.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012072504",
+   "reason": "frontage 49.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012073107",
+   "reason": "frontage 46.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012073359",
+   "reason": "frontage 147.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012074920",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012075116",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012084128"
+  },
+  {
+   "pandId": "0363100012075270",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012075437",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012075573",
+   "reason": "frontage 121.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012076734",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012133758"
+  },
+  {
+   "pandId": "0363100012077755",
+   "reason": "frontage 62.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012077867",
+   "reason": "frontage 122.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "frontage 179.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012078910",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012079709",
+   "reason": "frontage 140.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 112.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 142.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080199",
+   "reason": "frontage 153.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080681",
+   "reason": "frontage 129.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 142.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080771",
+   "reason": "frontage 32.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080838",
+   "reason": "frontage 54.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012080876",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012081449",
+   "reason": "frontage 38.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012081676",
+   "reason": "frontage 137.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "frontage 150.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012081765",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012082135",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012102945"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 88.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012083064",
+   "reason": "frontage 123.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "frontage 179.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 101.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012083715",
+   "reason": "frontage 79.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012084050",
+   "reason": "frontage 168.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012084128",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012084358",
+   "reason": "frontage 48.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012084363",
+   "reason": "frontage 38.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012084934",
+   "reason": "frontage 200.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "frontage 150.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "frontage 115.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012085888",
+   "reason": "frontage 85.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012086057",
+   "reason": "frontage 52.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012086105",
+   "reason": "frontage 114.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012086201",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012086489",
+   "reason": "frontage 147.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012087248",
+   "reason": "frontage 111.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "frontage 150.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012087670",
+   "reason": "frontage 61.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012087939",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012088663",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012088929",
+   "reason": "frontage 103.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012088988",
+   "reason": "frontage 149.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012089163",
+   "reason": "frontage 85.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 78.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012089973",
+   "reason": "frontage 93.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090028",
+   "reason": "frontage 131.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "frontage 37.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090356",
+   "reason": "frontage 115.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090484",
+   "reason": "frontage 123.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 94.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090824",
+   "reason": "frontage 124.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 143.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012090910",
+   "reason": "frontage 55.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012091079",
+   "reason": "frontage 62.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "frontage 101.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012091760",
+   "reason": "frontage 78.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "frontage 47.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012092871",
+   "reason": "frontage 129.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012093209",
+   "reason": "frontage 117.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012093640",
+   "reason": "frontage 73.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012093773",
+   "reason": "frontage 32.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012094093",
+   "reason": "frontage 147.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012094685",
+   "reason": "frontage 155.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012094873",
+   "reason": "frontage 145.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012095706",
+   "reason": "frontage 101.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012097074",
+   "reason": "frontage 35.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "frontage 149.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012097319",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012097383",
+   "reason": "frontage 135.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "frontage 81.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "frontage 179.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012098959",
+   "reason": "frontage 152.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012099924",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100056",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100359",
+   "reason": "frontage 46.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100444",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100578",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100708",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "frontage 149.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012101115",
+   "reason": "frontage 57.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012101513",
+   "reason": "frontage 120.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012102124",
+   "reason": "frontage 105.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104200",
+   "reason": "frontage 186.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104467",
+   "reason": "frontage 53.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104469",
+   "reason": "frontage 56.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "frontage 167.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "frontage 167.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104856",
+   "reason": "frontage 116.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012104890",
+   "reason": "frontage 53.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012105125",
+   "reason": "frontage 189.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012105523",
+   "reason": "frontage 143.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012105588",
+   "reason": "frontage 53.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "frontage 80.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012106126",
+   "reason": "frontage 117.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012106998",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012108800",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012102945"
+  },
+  {
+   "pandId": "0363100012109582",
+   "reason": "frontage 110.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012109587",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012109880",
+   "reason": "frontage 46.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012109892",
+   "reason": "frontage 189.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012110242",
+   "reason": "frontage 137.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "frontage 141.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012110716",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012111522",
+   "reason": "frontage 174.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012111885",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012112422",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012112725",
+   "reason": "frontage 109.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012112944",
+   "reason": "frontage 90.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 77.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012113701",
+   "reason": "frontage 55.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012113783",
+   "reason": "frontage 105.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012114262",
+   "reason": "frontage 149.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "frontage 146.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012115059",
+   "reason": "frontage 196.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012115380",
+   "reason": "frontage 141.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012115402",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012115664",
+   "reason": "frontage 75.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012115990",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012116196",
+   "reason": "frontage 85.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012117512",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012117687",
+   "reason": "frontage 147.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012118121",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 77.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012119394",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 84.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012119878",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012120042",
+   "reason": "frontage 136.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 38.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012082135"
+  },
+  {
+   "pandId": "0363100012120555",
+   "reason": "frontage 35.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012121136",
+   "reason": "frontage 193.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 142.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012121433",
+   "reason": "frontage 182.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012122261",
+   "reason": "frontage 109.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012122510",
+   "reason": "frontage 147.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012122515",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 107.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012123141",
+   "reason": "frontage 130.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "frontage 180.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 36.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012125587",
+   "reason": "frontage 38.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012126117",
+   "reason": "frontage 158.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012126159",
+   "reason": "frontage 43.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012126287",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012126463",
+   "reason": "frontage 55.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "frontage 144.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "frontage 161.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012127409",
+   "reason": "frontage 136.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012127464",
+   "reason": "frontage 143.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012127657",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 32.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128218",
+   "reason": "frontage 113.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128340",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012075116"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 83.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 83.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 39.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128679",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128948",
+   "reason": "frontage 162.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012128973",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 82.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012129472",
+   "reason": "frontage 124.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012129703",
+   "reason": "frontage 77.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012130048",
+   "reason": "frontage 51.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012130111",
+   "reason": "frontage 97.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 142.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012130984",
+   "reason": "frontage 144.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012131300",
+   "reason": "frontage 126.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012131368",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012106081"
+  },
+  {
+   "pandId": "0363100012132495",
+   "reason": "frontage 47.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012132530",
+   "reason": "frontage 53.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "frontage 40.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012133079",
+   "reason": "frontage 81.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012133758",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012133793",
+   "reason": "frontage 137.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012134192",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012135203",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012135672",
+   "reason": "frontage 214.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012135743",
+   "reason": "frontage 124.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "frontage 143.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012136101",
+   "reason": "frontage 146.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012136702",
+   "reason": "frontage 165.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012136734",
+   "reason": "frontage 42.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012137798",
+   "reason": "frontage 206.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012138329",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "frontage 56.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "frontage 82.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012139260",
+   "reason": "frontage 92.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012139304",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012139448",
+   "reason": "frontage 158.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "frontage 180.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012139804",
+   "reason": "frontage 207.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012140603",
+   "reason": "frontage 51.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012140909",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012141090",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 36.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012141228",
+   "reason": "frontage 138.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012142326",
+   "reason": "frontage 98.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012142843",
+   "reason": "frontage 149.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012143827",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144056",
+   "reason": "frontage 73.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144076",
+   "reason": "frontage 121.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144120",
+   "reason": "frontage 45.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "frontage 180.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144473",
+   "reason": "frontage 57.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012144757",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012145148",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012145458",
+   "reason": "frontage 147.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012145500",
+   "reason": "frontage 80.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 82.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012145862",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146100",
+   "reason": "frontage 75.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146334",
+   "reason": "frontage 114.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146500",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146603",
+   "reason": "frontage 147.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146800",
+   "reason": "frontage 167.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012146926",
+   "reason": "frontage 118.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012147097",
+   "reason": "frontage 142.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 38.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012147738",
+   "reason": "frontage 109.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012147848",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012147866",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012148079",
+   "reason": "frontage 125.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012148250",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "frontage 80.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "frontage 161.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012149568",
+   "reason": "frontage 133.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012149808",
+   "reason": "frontage 69.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 38.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012150339",
+   "reason": "frontage 79.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012150395",
+   "reason": "frontage 168.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012150577",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012106081"
+  },
+  {
+   "pandId": "0363100012150985",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012151239",
+   "reason": "frontage 132.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012151244",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012106081"
+  },
+  {
+   "pandId": "0363100012152202",
+   "reason": "frontage 172.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153020",
+   "reason": "frontage 147.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153045",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153046",
+   "reason": "frontage 145.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153250",
+   "reason": "frontage 97.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153438",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153490",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153673",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012153694",
+   "reason": "frontage 83.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012154193",
+   "reason": "frontage 137.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012154409",
+   "reason": "frontage 154.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012154830",
+   "reason": "frontage 53.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012155625",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012164524"
+  },
+  {
+   "pandId": "0363100012155829",
+   "reason": "frontage 58.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012155930",
+   "reason": "frontage 145.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012155978",
+   "reason": "frontage 166.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "frontage 54.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156188",
+   "reason": "frontage 155.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156325",
+   "reason": "frontage 170.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156376",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156407",
+   "reason": "frontage 90.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156455",
+   "reason": "frontage 114.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156471",
+   "reason": "frontage 88.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156827",
+   "reason": "frontage 150.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156919",
+   "reason": "frontage 153.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156931",
+   "reason": "frontage 148.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012156958",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157109",
+   "reason": "frontage 146.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157149",
+   "reason": "frontage 144.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157159",
+   "reason": "frontage 105.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157209",
+   "reason": "frontage 88.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157646",
+   "reason": "frontage 84.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012165712"
+  },
+  {
+   "pandId": "0363100012157991",
+   "reason": "frontage 159.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "frontage 57.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012158405",
+   "reason": "frontage 225.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012158430",
+   "reason": "frontage 118.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012158688",
+   "reason": "frontage 163.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012159375",
+   "reason": "frontage 40.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012159453",
+   "reason": "frontage 179.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "frontage 54.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160049",
+   "reason": "frontage 122.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160439",
+   "reason": "frontage 188.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160440",
+   "reason": "frontage 118.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160579",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160748",
+   "reason": "frontage 39.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012160841",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012161067",
+   "reason": "frontage 139.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012161363",
+   "reason": "frontage 163.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012161979",
+   "reason": "frontage 153.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012162059",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012162226",
+   "reason": "frontage 183.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012162441",
+   "reason": "frontage 52.8 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163084",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163410",
+   "reason": "frontage 103.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163479",
+   "reason": "frontage 160.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163501",
+   "reason": "frontage 39.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163618",
+   "reason": "frontage 47.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163634",
+   "reason": "frontage 31.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163796",
+   "reason": "frontage 79.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012163938",
+   "reason": "frontage 126.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164417",
+   "reason": "frontage 146.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164435",
+   "reason": "frontage 150.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164524",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012166886"
+  },
+  {
+   "pandId": "0363100012164543",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164555",
+   "reason": "frontage 55.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164622",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164724",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164732",
+   "reason": "frontage 174.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012164803",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012165511",
+   "reason": "frontage 32.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "sightline to Jan van Riebeekstraat crosses 0363100012157853"
+  },
+  {
+   "pandId": "0363100012165965",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166114",
+   "reason": "frontage 158.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166595",
+   "reason": "frontage 127.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 49.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166715",
+   "reason": "frontage 156.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166785",
+   "reason": "frontage 109.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012166820",
+   "reason": "frontage 111.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012167083",
+   "reason": "frontage 208.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012167453",
+   "reason": "frontage 96.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012184927",
+   "reason": "frontage 101.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012185375",
+   "reason": "frontage 127.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "frontage 145.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 160.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "frontage 166.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "frontage 166.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "frontage 171.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "frontage 171.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 160.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "frontage 164.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "frontage 163.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "frontage 171.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 160.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012194061",
+   "reason": "frontage 130.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "frontage 142.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012208049",
+   "reason": "frontage 114.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "frontage 165.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012209809",
+   "reason": "frontage 104.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "frontage 165.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012215745",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012216238",
+   "reason": "frontage 130.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012217467",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "frontage 168.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012218995",
+   "reason": "frontage 117.5 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "frontage 165.0 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "frontage 169.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 169.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012233643",
+   "reason": "no frontage on Jan van Riebeekstraat: No footprint edge faces Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 99.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012235903",
+   "reason": "frontage 116.7 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012236160",
+   "reason": "frontage 195.6 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012236278",
+   "reason": "frontage 121.4 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012236352",
+   "reason": "frontage 110.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012236494",
+   "reason": "frontage 198.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012236763",
+   "reason": "frontage 193.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012237220",
+   "reason": "frontage 201.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012237351",
+   "reason": "frontage 203.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012239704",
+   "reason": "frontage 172.1 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012241752",
+   "reason": "frontage 172.2 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 35.9 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "frontage 81.3 m from Jan van Riebeekstraat"
+  },
+  {
+   "pandId": "0363100012061311",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012061988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012082283",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012120598",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122534",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154607",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012166886",
+   "alongM": 0,
+   "widthM": 7.05,
+   "eavesM": 13.62,
+   "roofMaxM": 15.99,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162723",
+   "alongM": 7.38,
+   "widthM": 7.7,
+   "eavesM": 14.01,
+   "roofMaxM": 16.28,
+   "storeys3dbag": 5,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080101",
+   "alongM": 14.38,
+   "widthM": 6.3,
+   "eavesM": 15.67,
+   "roofMaxM": 15.68,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012137595",
+   "alongM": 20.68,
+   "widthM": 6.3,
+   "eavesM": 12.88,
+   "roofMaxM": 12.9,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012066038",
+   "alongM": 26.98,
+   "widthM": 6.3,
+   "eavesM": 12.97,
+   "roofMaxM": 13.04,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012118525",
+   "alongM": 41.73,
+   "widthM": 23.2,
+   "eavesM": 11.82,
+   "roofMaxM": 13.4,
+   "storeys3dbag": 0,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012088641",
+   "alongM": 64.93,
+   "widthM": 23.2,
+   "eavesM": 11.96,
+   "roofMaxM": 15.06,
+   "storeys3dbag": 0,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012116792",
+   "alongM": 79.68,
+   "widthM": 6.3,
+   "eavesM": 13.31,
+   "roofMaxM": 15.66,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012123291",
+   "alongM": 85.98,
+   "widthM": 6.3,
+   "eavesM": 13.24,
+   "roofMaxM": 13.25,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012086205",
+   "alongM": 92.28,
+   "widthM": 6.3,
+   "eavesM": 13.18,
+   "roofMaxM": 13.2,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  }
+ ]
+}

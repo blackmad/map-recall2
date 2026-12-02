@@ -1,0 +1,214 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123382",
+   "addresses": [
+    "Van Kinsbergenstraat 43A",
+    "Van Kinsbergenstraat 43B",
+    "Van Kinsbergenstraat 43C",
+    "Van Kinsbergenstraat 43D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000841459"
+    },
+    {
+     "address": "Van Kinsbergenstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000841460"
+    },
+    {
+     "address": "Van Kinsbergenstraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000841461"
+    },
+    {
+     "address": "Van Kinsbergenstraat 43D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000841465"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142259",
+   "addresses": [
+    "Van Kinsbergenstraat 45A",
+    "Van Kinsbergenstraat 45B",
+    "Van Kinsbergenstraat 45C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000841470"
+    },
+    {
+     "address": "Van Kinsbergenstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000942722"
+    },
+    {
+     "address": "Van Kinsbergenstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000841471"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012107220",
+   "addresses": [
+    "Van Kinsbergenstraat 47B",
+    "Van Kinsbergenstraat 47C",
+    "Van Kinsbergenstraat 47A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000841475"
+    },
+    {
+     "address": "Van Kinsbergenstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000841476"
+    },
+    {
+     "address": "Van Kinsbergenstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000942726"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012078620",
+   "addresses": [
+    "Van Kinsbergenstraat 49A",
+    "Van Kinsbergenstraat 49B",
+    "Van Kinsbergenstraat 49C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000841480"
+    },
+    {
+     "address": "Van Kinsbergenstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000841481"
+    },
+    {
+     "address": "Van Kinsbergenstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000841482"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012070486",
+   "addresses": [
+    "Van Kinsbergenstraat 51A",
+    "Van Kinsbergenstraat 51B",
+    "Van Kinsbergenstraat 51C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000841487"
+    },
+    {
+     "address": "Van Kinsbergenstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000841496"
+    },
+    {
+     "address": "Van Kinsbergenstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000841497"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069857",
+   "addresses": [
+    "Van Kinsbergenstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 53-H",
+     "use": "industriefunctie",
+     "areaM2": 114,
+     "bagId": "0363010000841502"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9001905145,
+     "lngLat": [
+      4.8595635,
+      52.3685928
+     ],
+     "tags": {
+      "name": "Centrumkings",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012103001",
+   "addresses": [
+    "Van Kinsbergenstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 55",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000841509"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

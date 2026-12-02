@@ -1,0 +1,2234 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "seed": "0363100012097383",
+ "members": [
+  "0363100012097383",
+  "0363100012153020",
+  "0363100012158688",
+  "0363100012155747",
+  "0363100012153580",
+  "0363100012165566",
+  "0363100012158456",
+  "0363100012166184",
+  "0363100012162568",
+  "0363100012158914",
+  "0363100012160184"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012235903 21.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012160184 (face continues: 165933 161161 158891 157177 153384 165302 157432 153515 167095 159145 158783)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061311",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012061574",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012061580",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012061790",
+   "reason": "frontage 142.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012061901",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012061988",
+   "reason": "frontage 74.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "frontage 159.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012062355",
+   "reason": "frontage 66.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012063108",
+   "reason": "frontage 43.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 109.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012063976",
+   "reason": "frontage 40.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012064366",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012064869",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012064880",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012065747",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012066038",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012066820",
+   "reason": "frontage 63.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 153.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012067055",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "frontage 159.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012068749",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012068815",
+   "reason": "frontage 159.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012068992",
+   "reason": "frontage 127.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012069690",
+   "reason": "frontage 112.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012070138",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012070437",
+   "reason": "frontage 89.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 156.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012070977",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012071096",
+   "reason": "frontage 65.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012071163",
+   "reason": "frontage 69.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 114.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "frontage 73.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012072504",
+   "reason": "frontage 45.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012073009",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012073107",
+   "reason": "frontage 52.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012073356",
+   "reason": "frontage 134.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012074123",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012074561",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012075116",
+   "reason": "frontage 92.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012076832",
+   "reason": "frontage 142.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "frontage 37.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012077653",
+   "reason": "frontage 136.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012077867",
+   "reason": "frontage 48.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "frontage 148.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012078904",
+   "reason": "frontage 158.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012078992",
+   "reason": "frontage 110.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012079045",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012079170",
+   "reason": "frontage 124.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012079536",
+   "reason": "frontage 35.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 157.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012079911",
+   "reason": "frontage 138.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 129.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080079",
+   "reason": "frontage 62.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080101",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080199",
+   "reason": "frontage 62.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080472",
+   "reason": "frontage 137.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080524",
+   "reason": "frontage 136.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080640",
+   "reason": "frontage 109.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080681",
+   "reason": "frontage 71.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 141.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012080771",
+   "reason": "frontage 104.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012081021",
+   "reason": "frontage 44.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012081449",
+   "reason": "frontage 103.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "frontage 56.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012082135",
+   "reason": "frontage 155.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 154.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012082283",
+   "reason": "frontage 151.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012082411",
+   "reason": "frontage 43.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012083013",
+   "reason": "frontage 139.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "frontage 136.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012083434",
+   "reason": "frontage 42.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 154.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012084128",
+   "reason": "frontage 79.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012084358",
+   "reason": "frontage 74.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012084363",
+   "reason": "frontage 110.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012084690",
+   "reason": "frontage 96.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012084879",
+   "reason": "frontage 127.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "frontage 43.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "frontage 100.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085502",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085807",
+   "reason": "frontage 97.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085888",
+   "reason": "frontage 92.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012085994",
+   "reason": "frontage 70.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012086057",
+   "reason": "frontage 37.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012086105",
+   "reason": "frontage 93.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012086205",
+   "reason": "frontage 160.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012086477",
+   "reason": "frontage 56.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012087067",
+   "reason": "frontage 127.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012087188",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012087404",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012087504",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "frontage 49.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012088285",
+   "reason": "frontage 44.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012088641",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012089259",
+   "reason": "frontage 65.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 139.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012089857",
+   "reason": "frontage 138.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012089914",
+   "reason": "frontage 96.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012090233",
+   "reason": "frontage 115.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "frontage 65.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 153.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 117.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012090899",
+   "reason": "frontage 43.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "frontage 108.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012091760",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153694"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012156134"
+  },
+  {
+   "pandId": "0363100012092783",
+   "reason": "frontage 115.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012092985",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012093640",
+   "reason": "frontage 57.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012093910",
+   "reason": "frontage 111.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012094606",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012094754",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012095340",
+   "reason": "frontage 115.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012095939",
+   "reason": "frontage 69.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012096085",
+   "reason": "frontage 145.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012096951",
+   "reason": "frontage 128.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012096977",
+   "reason": "frontage 124.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "frontage 68.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012097234",
+   "reason": "frontage 111.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012097293",
+   "reason": "frontage 69.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012097706",
+   "reason": "frontage 141.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012138628"
+  },
+  {
+   "pandId": "0363100012098004",
+   "reason": "frontage 62.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012098193",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "frontage 154.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012099572",
+   "reason": "frontage 158.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012099592",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100017",
+   "reason": "frontage 43.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100056",
+   "reason": "frontage 86.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100085",
+   "reason": "frontage 44.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100115",
+   "reason": "frontage 65.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100276",
+   "reason": "frontage 158.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100359",
+   "reason": "frontage 59.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100444",
+   "reason": "frontage 30.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100931",
+   "reason": "frontage 113.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "frontage 62.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012101456",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012101513",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012102124",
+   "reason": "frontage 92.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012102503",
+   "reason": "frontage 68.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "frontage 139.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012102945",
+   "reason": "frontage 161.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012103282",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012103935",
+   "reason": "frontage 65.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012103993",
+   "reason": "frontage 158.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012104500",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "frontage 67.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "frontage 159.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012105205",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012105344",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012105518",
+   "reason": "frontage 35.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012105801",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "frontage 48.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012106081",
+   "reason": "frontage 170.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012106126",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012158430"
+  },
+  {
+   "pandId": "0363100012106800",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012106907",
+   "reason": "frontage 42.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012107471",
+   "reason": "frontage 109.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012107621",
+   "reason": "frontage 70.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012107961",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012108128",
+   "reason": "frontage 44.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012108271",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012108501",
+   "reason": "frontage 97.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012108800",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012109241",
+   "reason": "frontage 97.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012110447",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "frontage 148.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012110751",
+   "reason": "frontage 151.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012110909",
+   "reason": "frontage 70.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012112210",
+   "reason": "frontage 158.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012112358",
+   "reason": "frontage 70.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012112987",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012113176",
+   "reason": "frontage 42.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 151.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012113571",
+   "reason": "frontage 113.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012113701",
+   "reason": "frontage 89.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "frontage 128.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012114663",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012114913",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "frontage 153.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012115664",
+   "reason": "frontage 65.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012116196",
+   "reason": "frontage 90.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012116792",
+   "reason": "frontage 149.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012117178",
+   "reason": "frontage 127.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012117256",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012117651",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012118173",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012118193",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012118525",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 144.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 98.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 150.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012120299",
+   "reason": "frontage 109.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "frontage 154.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012120598",
+   "reason": "frontage 106.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 123.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012122077",
+   "reason": "frontage 146.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012122245",
+   "reason": "frontage 50.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012122266",
+   "reason": "frontage 69.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012122534",
+   "reason": "frontage 96.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 156.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012123291",
+   "reason": "frontage 155.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012124040",
+   "reason": "frontage 112.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012124695",
+   "reason": "frontage 65.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "frontage 117.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125038",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 120.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125148",
+   "reason": "frontage 159.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125526",
+   "reason": "frontage 138.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125587",
+   "reason": "frontage 97.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012125670",
+   "reason": "frontage 140.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012126159",
+   "reason": "frontage 85.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012126587",
+   "reason": "frontage 140.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "frontage 35.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012126903",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "frontage 159.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012127849",
+   "reason": "frontage 135.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 154.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128218",
+   "reason": "frontage 36.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128288",
+   "reason": "frontage 34.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128340",
+   "reason": "frontage 97.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128362",
+   "reason": "frontage 137.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 121.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 116.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 144.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012128871",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 133.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012129071",
+   "reason": "frontage 69.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012129703",
+   "reason": "frontage 73.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130048",
+   "reason": "frontage 81.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130146",
+   "reason": "frontage 158.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130253",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130439",
+   "reason": "frontage 138.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 135.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012130787",
+   "reason": "frontage 114.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012132420",
+   "reason": "frontage 165.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012132495",
+   "reason": "frontage 67.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012132611",
+   "reason": "frontage 141.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012132888",
+   "reason": "frontage 127.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "frontage 79.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012133079",
+   "reason": "frontage 82.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012133340",
+   "reason": "frontage 127.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012133695",
+   "reason": "frontage 153.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012133758",
+   "reason": "frontage 56.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012133793",
+   "reason": "frontage 36.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012134087",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012134483",
+   "reason": "frontage 136.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012135134",
+   "reason": "frontage 35.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012135203",
+   "reason": "frontage 103.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012135743",
+   "reason": "frontage 56.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "frontage 93.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012136049",
+   "reason": "frontage 44.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012136155",
+   "reason": "frontage 34.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012136225",
+   "reason": "frontage 44.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012136329",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153580"
+  },
+  {
+   "pandId": "0363100012136734",
+   "reason": "frontage 91.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012137403",
+   "reason": "frontage 65.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012137595",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012137731",
+   "reason": "frontage 158.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012137750",
+   "reason": "frontage 44.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012138520",
+   "reason": "frontage 127.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012156407"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "frontage 130.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012139918",
+   "reason": "frontage 97.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012140955",
+   "reason": "frontage 124.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 126.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012141423",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012141848",
+   "reason": "frontage 96.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012142226",
+   "reason": "frontage 127.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012142454",
+   "reason": "frontage 44.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012143100",
+   "reason": "frontage 34.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012144056",
+   "reason": "frontage 49.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012144076",
+   "reason": "frontage 41.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "frontage 123.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012144841",
+   "reason": "frontage 69.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012145093",
+   "reason": "frontage 158.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 127.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012145618",
+   "reason": "frontage 69.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012145862",
+   "reason": "frontage 96.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012146100",
+   "reason": "frontage 32.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012146166",
+   "reason": "frontage 97.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012146450",
+   "reason": "frontage 114.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012146475",
+   "reason": "frontage 158.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012146904",
+   "reason": "frontage 139.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 138.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012148008",
+   "reason": "frontage 69.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012148902",
+   "reason": "frontage 70.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "frontage 38.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "frontage 67.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012149236",
+   "reason": "frontage 42.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012149270",
+   "reason": "frontage 70.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012149361",
+   "reason": "frontage 65.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 156.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012150395",
+   "reason": "frontage 68.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012150749",
+   "reason": "frontage 107.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012150761",
+   "reason": "frontage 127.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012151000",
+   "reason": "frontage 132.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012151239",
+   "reason": "frontage 79.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012151244",
+   "reason": "frontage 173.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012151408",
+   "reason": "frontage 114.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012151714",
+   "reason": "frontage 97.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012152012",
+   "reason": "frontage 97.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012153046",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012155930"
+  },
+  {
+   "pandId": "0363100012153438",
+   "reason": "frontage 53.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012153694",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012157209"
+  },
+  {
+   "pandId": "0363100012154409",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012156919"
+  },
+  {
+   "pandId": "0363100012154607",
+   "reason": "frontage 117.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012154852",
+   "reason": "frontage 140.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012155625",
+   "reason": "frontage 108.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012155829",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012155930",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012157109"
+  },
+  {
+   "pandId": "0363100012155963",
+   "reason": "frontage 30.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012155978",
+   "reason": "frontage 55.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156188",
+   "reason": "frontage 67.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156318",
+   "reason": "frontage 105.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156325",
+   "reason": "frontage 55.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156453",
+   "reason": "frontage 86.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156827",
+   "reason": "frontage 54.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012156919",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012098959"
+  },
+  {
+   "pandId": "0363100012156931",
+   "reason": "frontage 46.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "frontage 40.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012158399",
+   "reason": "frontage 44.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012158430",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012166595"
+  },
+  {
+   "pandId": "0363100012159375",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012159453",
+   "reason": "frontage 55.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012159584",
+   "reason": "frontage 86.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "frontage 54.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012160439",
+   "reason": "frontage 53.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012160748",
+   "reason": "frontage 31.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012161328",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012166491"
+  },
+  {
+   "pandId": "0363100012161363",
+   "reason": "frontage 55.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012161979",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012098959"
+  },
+  {
+   "pandId": "0363100012162226",
+   "reason": "frontage 55.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012162432",
+   "reason": "frontage 54.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012162723",
+   "reason": "frontage 97.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012163479",
+   "reason": "frontage 54.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012163634",
+   "reason": "frontage 115.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164107",
+   "reason": "frontage 38.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164115",
+   "reason": "frontage 108.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164417",
+   "reason": "frontage 30.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164524",
+   "reason": "frontage 101.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164681",
+   "reason": "frontage 54.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164724",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153673"
+  },
+  {
+   "pandId": "0363100012164732",
+   "reason": "frontage 55.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012164803",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153673"
+  },
+  {
+   "pandId": "0363100012164924",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012161328"
+  },
+  {
+   "pandId": "0363100012165511",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "no frontage on Admiraal De Ruijterweg: No footprint edge faces Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012166114",
+   "reason": "frontage 46.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012166513",
+   "reason": "frontage 46.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 43.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012166715",
+   "reason": "frontage 38.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012166886",
+   "reason": "frontage 93.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012167083",
+   "reason": "frontage 88.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012184013",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012158914"
+  },
+  {
+   "pandId": "0363100012184014",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012162568"
+  },
+  {
+   "pandId": "0363100012184015",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012166184"
+  },
+  {
+   "pandId": "0363100012184978",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153384"
+  },
+  {
+   "pandId": "0363100012187018",
+   "reason": "frontage 150.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153020"
+  },
+  {
+   "pandId": "0363100012191428",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012165302"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 126.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "frontage 140.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "frontage 142.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "frontage 117.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "frontage 127.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 117.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "frontage 139.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "frontage 141.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "frontage 130.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 129.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012192108",
+   "reason": "frontage 146.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012192109",
+   "reason": "frontage 146.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012192326",
+   "reason": "frontage 145.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012194165",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012195412",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012197303",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012197304",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012197949",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012158783"
+  },
+  {
+   "pandId": "0363100012198046",
+   "reason": "frontage 146.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012200050",
+   "reason": "frontage 148.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012200681",
+   "reason": "frontage 84.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012201469",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012160184"
+  },
+  {
+   "pandId": "0363100012201470",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012160184"
+  },
+  {
+   "pandId": "0363100012201471",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012161161"
+  },
+  {
+   "pandId": "0363100012201472",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012165933"
+  },
+  {
+   "pandId": "0363100012202052",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012202542",
+   "reason": "frontage 146.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012202683",
+   "reason": "frontage 84.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012203076",
+   "reason": "frontage 84.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012097383"
+  },
+  {
+   "pandId": "0363100012206185",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012206199",
+   "reason": "frontage 147.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012207580",
+   "reason": "frontage 84.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012209217",
+   "reason": "frontage 145.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "frontage 56.5 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "frontage 61.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012210337",
+   "reason": "frontage 84.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012210995",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012212119",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012158891"
+  },
+  {
+   "pandId": "0363100012213088",
+   "reason": "frontage 149.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213089",
+   "reason": "frontage 148.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213090",
+   "reason": "frontage 148.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213091",
+   "reason": "frontage 148.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213092",
+   "reason": "frontage 148.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213093",
+   "reason": "frontage 148.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012213221",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153580"
+  },
+  {
+   "pandId": "0363100012214062",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214072",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214073",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214506",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214830",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214831",
+   "reason": "frontage 148.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012214832",
+   "reason": "frontage 148.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012215992",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012159145"
+  },
+  {
+   "pandId": "0363100012217254",
+   "reason": "frontage 87.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012217467",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012061920"
+  },
+  {
+   "pandId": "0363100012217507",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012217594",
+   "reason": "frontage 60.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "frontage 56.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012217927",
+   "reason": "frontage 87.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012217928",
+   "reason": "frontage 87.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012218145",
+   "reason": "frontage 146.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012219519",
+   "reason": "frontage 146.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012220273",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "frontage 59.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012221414",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012157379"
+  },
+  {
+   "pandId": "0363100012224017",
+   "reason": "frontage 84.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012224862",
+   "reason": "frontage 104.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012226975",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012226976",
+   "reason": "frontage 87.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012226977",
+   "reason": "frontage 87.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "frontage 50.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012227842",
+   "reason": "frontage 146.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012228026",
+   "reason": "frontage 143.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012228477",
+   "reason": "frontage 145.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012229091",
+   "reason": "frontage 50.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012229167",
+   "reason": "frontage 52.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012229695",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012157432"
+  },
+  {
+   "pandId": "0363100012229919",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012157177"
+  },
+  {
+   "pandId": "0363100012230636",
+   "reason": "frontage 145.6 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012231209",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012165302"
+  },
+  {
+   "pandId": "0363100012231572",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 48.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232617",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232618",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232619",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232620",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232621",
+   "reason": "frontage 149.0 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012232794",
+   "reason": "frontage 84.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 126.3 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012235687",
+   "reason": "frontage 84.1 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012235827",
+   "reason": "frontage 60.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012236160",
+   "reason": "frontage 80.4 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012236494",
+   "reason": "frontage 87.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012236763",
+   "reason": "frontage 72.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012237220",
+   "reason": "frontage 88.2 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012237351",
+   "reason": "frontage 87.8 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 132.7 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "frontage 60.9 m from Admiraal De Ruijterweg"
+  },
+  {
+   "pandId": "0363100012571431",
+   "reason": "sightline to Admiraal De Ruijterweg crosses 0363100012153515"
+  },
+  {
+   "pandId": "0363100012061920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012066072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071102",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012074920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086201",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012098959",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102832",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012112725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152459",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153490",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153673",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012153738",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012155846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012156455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157149",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157209",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157379",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158510",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160493",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160720",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012160851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161067",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161815",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163598",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163911",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012163938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164435",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164543",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164801",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166491",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166595",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166820",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012233643",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236352",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012097383",
+   "alongM": 0,
+   "widthM": 13.22,
+   "eavesM": 14.42,
+   "roofMaxM": 14.53,
+   "storeys3dbag": 5,
+   "builtYear": 1922,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153020",
+   "alongM": 14.68,
+   "widthM": 16.13,
+   "eavesM": 14.3,
+   "roofMaxM": 19.99,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158688",
+   "alongM": 26.94,
+   "widthM": 8.4,
+   "eavesM": 14.25,
+   "roofMaxM": 20.17,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012155747",
+   "alongM": 35.58,
+   "widthM": 8.88,
+   "eavesM": 14.26,
+   "roofMaxM": 17.57,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153580",
+   "alongM": 44.09,
+   "widthM": 8.14,
+   "eavesM": 13.69,
+   "roofMaxM": 16.96,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165566",
+   "alongM": 52.3,
+   "widthM": 8.28,
+   "eavesM": 13.99,
+   "roofMaxM": 17.18,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158456",
+   "alongM": 60.58,
+   "widthM": 8.28,
+   "eavesM": 14.81,
+   "roofMaxM": 20.05,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012166184",
+   "alongM": 68.86,
+   "widthM": 8.28,
+   "eavesM": 14.84,
+   "roofMaxM": 17.49,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012162568",
+   "alongM": 77.14,
+   "widthM": 8.28,
+   "eavesM": 14.78,
+   "roofMaxM": 17.16,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012158914",
+   "alongM": 85.42,
+   "widthM": 8.28,
+   "eavesM": 14.65,
+   "roofMaxM": 19.94,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012160184",
+   "alongM": 93.7,
+   "widthM": 8.28,
+   "eavesM": 14.46,
+   "roofMaxM": 17.55,
+   "storeys3dbag": 5,
+   "builtYear": 1911,
+   "uncertainty": []
+  }
+ ]
+}

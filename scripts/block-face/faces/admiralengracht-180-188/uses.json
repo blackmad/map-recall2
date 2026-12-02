@@ -1,0 +1,75 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012079734",
+   "addresses": [
+    "Admiralengracht 188"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122749",
+   "addresses": [
+    "Admiralengracht 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 186-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000561299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083677",
+   "addresses": [
+    "Admiralengracht 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 184-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000561291"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012090733",
+   "addresses": [
+    "Admiralengracht 182"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 182-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000561283"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082136",
+   "addresses": [
+    "Admiralengracht 180"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

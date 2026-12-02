@@ -1,0 +1,176 @@
+{
+ "street": "Lodewijk Boisotstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086489",
+   "addresses": [
+    "Lodewijk Boisotstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726884"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012094093",
+   "addresses": [
+    "Lodewijk Boisotstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726880"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012127464",
+   "addresses": [
+    "Lodewijk Boisotstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000726875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012146603",
+   "addresses": [
+    "Lodewijk Boisotstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726867"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012110242",
+   "addresses": [
+    "Lodewijk Boisotstraat 12",
+    "Lodewijk Boisotstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000726861"
+    },
+    {
+     "address": "Lodewijk Boisotstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000726211"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145458",
+   "addresses": [
+    "Lodewijk Boisotstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726843"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012117687",
+   "addresses": [
+    "Lodewijk Boisotstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726835"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073359",
+   "addresses": [
+    "Lodewijk Boisotstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000726827"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012122510",
+   "addresses": [
+    "Lodewijk Boisotstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000726819"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012136101",
+   "addresses": [
+    "Lodewijk Boisotstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lodewijk Boisotstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000726811"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

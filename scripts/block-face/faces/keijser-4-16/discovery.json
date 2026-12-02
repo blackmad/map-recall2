@@ -1,0 +1,601 @@
+{
+ "street": "Henrick de Keijserstraat",
+ "seed": "0363100012080343",
+ "members": [
+  "0363100012159053",
+  "0363100012089723",
+  "0363100012080041",
+  "0363100012087390",
+  "0363100012150916",
+  "0363100012080343"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012100288 34.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012076934",
+   "reason": "frontage 30.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012088714",
+   "reason": "frontage 42.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012119632",
+   "reason": "frontage 61.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012131324",
+   "reason": "frontage 93.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012132881",
+   "reason": "frontage 87.5 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012145855",
+   "reason": "frontage 48.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012152731",
+   "reason": "frontage 75.5 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012152800",
+   "reason": "frontage 34.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012153136",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012153194",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012153366",
+   "reason": "frontage 68.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012154250",
+   "reason": "frontage 50.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012154390",
+   "reason": "frontage 55.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012155690",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012155769",
+   "reason": "frontage 40.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012155852",
+   "reason": "frontage 59.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012156003",
+   "reason": "frontage 91.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012156129",
+   "reason": "frontage 70.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012156309",
+   "reason": "frontage 60.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157026",
+   "reason": "frontage 97.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157161",
+   "reason": "frontage 61.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012086162",
+   "reason": "frontage 44.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012086910",
+   "reason": "frontage 50.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012092043",
+   "reason": "frontage 54.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012095610",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012093190"
+  },
+  {
+   "pandId": "0363100012107671",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012100288"
+  },
+  {
+   "pandId": "0363100012116483",
+   "reason": "frontage 44.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012123912",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012080343"
+  },
+  {
+   "pandId": "0363100012134455",
+   "reason": "frontage 90.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012138034",
+   "reason": "frontage 38.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012138409",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012080343"
+  },
+  {
+   "pandId": "0363100012152749",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012100288"
+  },
+  {
+   "pandId": "0363100012153425",
+   "reason": "frontage 56.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012153754",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012155682",
+   "reason": "frontage 58.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157115",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012100288"
+  },
+  {
+   "pandId": "0363100012157322",
+   "reason": "frontage 71.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157854",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012158119",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012158221",
+   "reason": "frontage 81.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012158459",
+   "reason": "frontage 85.5 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012159007",
+   "reason": "frontage 51.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012159641",
+   "reason": "frontage 64.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012159752",
+   "reason": "frontage 76.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012159994",
+   "reason": "frontage 71.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012160959",
+   "reason": "frontage 86.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161115",
+   "reason": "frontage 49.5 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161283",
+   "reason": "frontage 57.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161395",
+   "reason": "frontage 64.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161442",
+   "reason": "frontage 64.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161800",
+   "reason": "frontage 73.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161835",
+   "reason": "frontage 102.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161862",
+   "reason": "frontage 54.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012162327",
+   "reason": "frontage 34.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012162333",
+   "reason": "frontage 59.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012162531",
+   "reason": "frontage 80.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012163015",
+   "reason": "frontage 96.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012163891",
+   "reason": "frontage 70.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012163947",
+   "reason": "frontage 78.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012164600",
+   "reason": "frontage 90.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012164770",
+   "reason": "frontage 75.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012165382",
+   "reason": "frontage 38.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012165398",
+   "reason": "frontage 34.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012165803",
+   "reason": "frontage 68.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157351",
+   "reason": "frontage 32.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157567",
+   "reason": "frontage 72.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012157633",
+   "reason": "frontage 33.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012158123",
+   "reason": "frontage 57.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012158816",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012159093",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012159053"
+  },
+  {
+   "pandId": "0363100012159411",
+   "reason": "frontage 62.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012160402",
+   "reason": "frontage 66.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012160407",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012164213"
+  },
+  {
+   "pandId": "0363100012160873",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012161693",
+   "reason": "frontage 37.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012162218",
+   "reason": "frontage 63.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012163455",
+   "reason": "frontage 75.9 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012163576",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012093190"
+  },
+  {
+   "pandId": "0363100012164213",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012164683",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012160407"
+  },
+  {
+   "pandId": "0363100012165166",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012159053"
+  },
+  {
+   "pandId": "0363100012165222",
+   "reason": "frontage 68.5 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012165535",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012165852",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166035",
+   "reason": "frontage 43.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166240",
+   "reason": "frontage 97.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166451",
+   "reason": "frontage 59.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166535",
+   "reason": "frontage 104.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166734",
+   "reason": "frontage 66.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166799",
+   "reason": "frontage 82.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012167077",
+   "reason": "frontage 45.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012167217",
+   "reason": "frontage 92.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012188190",
+   "reason": "frontage 73.6 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012201242",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012202180",
+   "reason": "frontage 36.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012204226",
+   "reason": "frontage 90.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012207466",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012210174",
+   "reason": "frontage 88.8 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012225582",
+   "reason": "frontage 46.7 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012235943",
+   "reason": "frontage 47.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012236054",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012153754"
+  },
+  {
+   "pandId": "0363100012236414",
+   "reason": "frontage 81.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012236954",
+   "reason": "frontage 63.1 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166049",
+   "reason": "frontage 63.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166129",
+   "reason": "frontage 81.2 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166211",
+   "reason": "frontage 61.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012166319",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012159053"
+  },
+  {
+   "pandId": "0363100012166605",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012093190"
+  },
+  {
+   "pandId": "0363100012166664",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012167108",
+   "reason": "frontage 67.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012167220",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012167374",
+   "reason": "sightline to Henrick de Keijserstraat crosses 0363100012159053"
+  },
+  {
+   "pandId": "0363100012184159",
+   "reason": "frontage 38.0 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012192811",
+   "reason": "frontage 96.4 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012222271",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012225634",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012230975",
+   "reason": "frontage 38.3 m from Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012236463",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012237091",
+   "reason": "no frontage on Henrick de Keijserstraat: No footprint edge faces Henrick de Keijserstraat"
+  },
+  {
+   "pandId": "0363100012087509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093190",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012141748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162745",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235957",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012159053",
+   "alongM": -43.45,
+   "widthM": 26.1,
+   "eavesM": 8.8,
+   "roofMaxM": 17.37,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012089723",
+   "alongM": -26.94,
+   "widthM": 6.93,
+   "eavesM": 13.64,
+   "roofMaxM": 16.18,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080041",
+   "alongM": -20.11,
+   "widthM": 6.73,
+   "eavesM": 13.79,
+   "roofMaxM": 16.2,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087390",
+   "alongM": -13.33,
+   "widthM": 6.83,
+   "eavesM": 13.82,
+   "roofMaxM": 16.22,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012150916",
+   "alongM": -6.18,
+   "widthM": 7.46,
+   "eavesM": 13.84,
+   "roofMaxM": 16.26,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012080343",
+   "alongM": 0,
+   "widthM": 4.9,
+   "eavesM": 13.73,
+   "roofMaxM": 16.19,
+   "storeys3dbag": 5,
+   "builtYear": 1910,
+   "uncertainty": []
+  }
+ ]
+}

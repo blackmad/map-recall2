@@ -1,0 +1,2469 @@
+{
+ "street": "Joos de Moorstraat",
+ "seed": "0363100012096977",
+ "members": [
+  "0363100012096977",
+  "0363100012140955",
+  "0363100012079170",
+  "0363100012096951",
+  "0363100012117256",
+  "0363100012087504",
+  "0363100012105801",
+  "0363100012114663",
+  "0363100012108271",
+  "0363100012138520",
+  "0363100012110447",
+  "0363100012068992",
+  "0363100012084879",
+  "0363100012133340",
+  "0363100012087067",
+  "0363100012142226"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012142226 (face continues: 150761 117178 132888)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061480",
+   "reason": "frontage 187.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012061557",
+   "reason": "frontage 157.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012061580",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012061772",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012061790",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012083157"
+  },
+  {
+   "pandId": "0363100012061901",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012061952",
+   "reason": "frontage 69.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "frontage 48.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012062283",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012062355",
+   "reason": "frontage 102.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012063108",
+   "reason": "frontage 176.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "frontage 144.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012063628",
+   "reason": "frontage 39.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012064366",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012064693",
+   "reason": "frontage 114.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012064777",
+   "reason": "frontage 114.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012064869",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012064880",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012065215",
+   "reason": "frontage 117.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012065225",
+   "reason": "frontage 172.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012065634",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012089914"
+  },
+  {
+   "pandId": "0363100012065741",
+   "reason": "frontage 176.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012066044",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012066335",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 87.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067055",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067268",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067636",
+   "reason": "frontage 124.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067744",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012067899",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012068343",
+   "reason": "frontage 49.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012068815",
+   "reason": "frontage 43.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012068931",
+   "reason": "frontage 134.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070126",
+   "reason": "frontage 71.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070138",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070437",
+   "reason": "frontage 95.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070657",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 120.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012070977",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012071000",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012071096",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012109241"
+  },
+  {
+   "pandId": "0363100012071102",
+   "reason": "frontage 136.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 145.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "frontage 147.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012072504",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012073123",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012073356",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012096977"
+  },
+  {
+   "pandId": "0363100012074123",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012074165",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012074337",
+   "reason": "frontage 168.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012074561",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012074601",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012075353",
+   "reason": "frontage 64.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012075425",
+   "reason": "frontage 176.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012075528",
+   "reason": "frontage 183.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012076337",
+   "reason": "frontage 157.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012077066",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "frontage 192.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012077679",
+   "reason": "frontage 149.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012077974",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "frontage 34.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012078904",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012079045",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012079120",
+   "reason": "frontage 219.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012079536",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 91.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 48.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012080340",
+   "reason": "frontage 75.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 53.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012080829",
+   "reason": "frontage 232.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012081449",
+   "reason": "frontage 144.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012081504",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012065634"
+  },
+  {
+   "pandId": "0363100012081705",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012081797",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012081962",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012065634"
+  },
+  {
+   "pandId": "0363100012082062",
+   "reason": "frontage 227.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 113.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012082665",
+   "reason": "frontage 176.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012082750",
+   "reason": "frontage 148.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012139695"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 102.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012083874",
+   "reason": "frontage 119.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012084741",
+   "reason": "frontage 39.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012084800",
+   "reason": "frontage 114.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "frontage 79.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "frontage 76.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012085378",
+   "reason": "frontage 177.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012085888",
+   "reason": "frontage 101.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012086057",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012086105",
+   "reason": "frontage 78.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012086477",
+   "reason": "frontage 54.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "frontage 74.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012087926",
+   "reason": "frontage 176.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012088285",
+   "reason": "frontage 177.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012088970",
+   "reason": "frontage 34.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012089151",
+   "reason": "frontage 204.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012089259",
+   "reason": "frontage 35.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 113.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012090412",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 108.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 45.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "frontage 70.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012091896",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "frontage 170.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012092274",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012092457",
+   "reason": "frontage 143.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012092556",
+   "reason": "frontage 221.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012092985",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012093102",
+   "reason": "frontage 224.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012094606",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012094743",
+   "reason": "frontage 147.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012094960",
+   "reason": "frontage 231.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012095565",
+   "reason": "frontage 147.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012095939",
+   "reason": "frontage 40.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012096021",
+   "reason": "frontage 182.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012096085",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012130439"
+  },
+  {
+   "pandId": "0363100012096302",
+   "reason": "frontage 226.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012096589",
+   "reason": "frontage 180.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012096923",
+   "reason": "frontage 44.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012096961",
+   "reason": "frontage 215.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012097029",
+   "reason": "frontage 221.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012097383",
+   "reason": "frontage 113.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012097410",
+   "reason": "frontage 189.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012098004",
+   "reason": "frontage 48.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012098193",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012098363",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "frontage 40.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012098959",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012099111",
+   "reason": "frontage 181.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012099572",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012099592",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012099808",
+   "reason": "frontage 131.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012100017",
+   "reason": "frontage 176.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012100115",
+   "reason": "frontage 39.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012100276",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012100444",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "frontage 64.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012101228",
+   "reason": "frontage 248.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012101456",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012101504",
+   "reason": "frontage 50.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012101940",
+   "reason": "frontage 140.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012101993",
+   "reason": "frontage 147.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012102124",
+   "reason": "frontage 87.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012102352",
+   "reason": "frontage 153.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012102503",
+   "reason": "frontage 44.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012102963",
+   "reason": "frontage 177.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012103330",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012103935",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012103993",
+   "reason": "frontage 43.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012104500",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "frontage 50.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012104745",
+   "reason": "frontage 177.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012105152",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012105205",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012105273",
+   "reason": "frontage 57.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012105518",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "frontage 112.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012106524",
+   "reason": "frontage 181.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012106545",
+   "reason": "frontage 119.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012106800",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012107252",
+   "reason": "frontage 208.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012107961",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012108056",
+   "reason": "frontage 114.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012108128",
+   "reason": "frontage 177.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012108361",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012109879",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012110308",
+   "reason": "frontage 146.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012110564",
+   "reason": "frontage 44.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012110751",
+   "reason": "frontage 36.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012111615",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012112210",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012112779",
+   "reason": "frontage 123.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012112987",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012112996",
+   "reason": "frontage 228.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 117.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012114207",
+   "reason": "frontage 148.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012114373",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012114761",
+   "reason": "frontage 211.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012114913",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012115017",
+   "reason": "frontage 187.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012116210",
+   "reason": "frontage 176.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012116729",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012116814",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012117012",
+   "reason": "frontage 193.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012117325",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012117360",
+   "reason": "frontage 150.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012117400",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012117651",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012118094",
+   "reason": "frontage 156.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012118173",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012118193",
+   "reason": "frontage 69.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 115.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012119397",
+   "reason": "frontage 78.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 101.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012119793",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 149.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012120292",
+   "reason": "frontage 55.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012121246",
+   "reason": "frontage 191.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012121280",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 46.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012121877",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012122077",
+   "reason": "frontage 31.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012122230",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012122245",
+   "reason": "frontage 60.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 97.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012123861",
+   "reason": "frontage 52.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012124695",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012124707",
+   "reason": "frontage 201.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012124819",
+   "reason": "frontage 178.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125038",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 146.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125148",
+   "reason": "frontage 43.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125198",
+   "reason": "frontage 138.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125417",
+   "reason": "frontage 242.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012125587",
+   "reason": "frontage 144.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012126159",
+   "reason": "frontage 145.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012126332",
+   "reason": "frontage 114.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012126349",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012126587",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012073356"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012126903",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012127725",
+   "reason": "frontage 161.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128218",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128288",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128349",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 103.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 102.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 148.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012128896",
+   "reason": "frontage 183.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 106.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012130146",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012130175",
+   "reason": "frontage 52.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012130181",
+   "reason": "frontage 114.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012130253",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012130439",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012132888"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 50.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012131019",
+   "reason": "frontage 185.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012131321",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012131472",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012131498",
+   "reason": "frontage 196.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012132109",
+   "reason": "frontage 153.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012132620",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "frontage 146.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012133485",
+   "reason": "frontage 176.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012133695",
+   "reason": "frontage 37.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012133793",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012134087",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012134101",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012134270",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012134709",
+   "reason": "frontage 198.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012134723",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012135134",
+   "reason": "frontage 69.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136049",
+   "reason": "frontage 177.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136155",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136305",
+   "reason": "frontage 195.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136329",
+   "reason": "frontage 67.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136440",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136734",
+   "reason": "frontage 144.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012136971",
+   "reason": "frontage 147.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012137403",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012137692",
+   "reason": "frontage 224.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012137731",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012137823",
+   "reason": "frontage 156.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012138227",
+   "reason": "frontage 169.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012139100",
+   "reason": "frontage 153.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012139372",
+   "reason": "frontage 50.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012139472",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012140017",
+   "reason": "frontage 206.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012140338",
+   "reason": "frontage 231.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012141066",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 147.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012141304",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012141423",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012142480",
+   "reason": "frontage 114.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012143100",
+   "reason": "frontage 69.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012143255",
+   "reason": "frontage 59.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012143309",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144002",
+   "reason": "frontage 156.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144087",
+   "reason": "frontage 239.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144187",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144391",
+   "reason": "frontage 101.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144487",
+   "reason": "frontage 115.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012144750",
+   "reason": "frontage 53.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012145045",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012145093",
+   "reason": "frontage 43.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 104.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012146032",
+   "reason": "frontage 176.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012146411",
+   "reason": "frontage 116.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012146475",
+   "reason": "frontage 43.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012147089",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012147103",
+   "reason": "frontage 50.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012147483",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 146.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012148521",
+   "reason": "frontage 136.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012148579",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012148594",
+   "reason": "frontage 151.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012149361",
+   "reason": "frontage 39.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 155.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012150205",
+   "reason": "frontage 179.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012150748",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012151779",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012152236",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012152292",
+   "reason": "frontage 99.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012152459",
+   "reason": "frontage 136.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153020",
+   "reason": "frontage 106.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153250",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153257",
+   "reason": "frontage 101.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153312",
+   "reason": "frontage 136.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153384",
+   "reason": "frontage 100.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153515",
+   "reason": "frontage 99.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153580",
+   "reason": "frontage 101.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153629",
+   "reason": "frontage 138.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153673",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012153738",
+   "reason": "frontage 136.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012155360",
+   "reason": "frontage 136.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012155572",
+   "reason": "frontage 113.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012155747",
+   "reason": "frontage 105.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012155829",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012155846",
+   "reason": "frontage 136.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "frontage 169.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012156407",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012156637",
+   "reason": "frontage 136.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012156919",
+   "reason": "frontage 159.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012157149",
+   "reason": "frontage 151.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012157177",
+   "reason": "frontage 100.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012157379",
+   "reason": "frontage 136.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012157432",
+   "reason": "frontage 99.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012157646",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158282",
+   "reason": "frontage 101.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "frontage 148.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158456",
+   "reason": "frontage 101.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158510",
+   "reason": "frontage 137.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158644",
+   "reason": "frontage 99.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158688",
+   "reason": "frontage 105.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158783",
+   "reason": "frontage 98.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158891",
+   "reason": "frontage 101.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012158914",
+   "reason": "frontage 101.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012159145",
+   "reason": "frontage 98.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012159375",
+   "reason": "frontage 164.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "frontage 145.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012160184",
+   "reason": "frontage 100.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012160493",
+   "reason": "frontage 136.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012160720",
+   "reason": "frontage 136.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012160748",
+   "reason": "frontage 181.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012160851",
+   "reason": "frontage 136.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161059",
+   "reason": "frontage 137.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161067",
+   "reason": "frontage 155.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161161",
+   "reason": "frontage 100.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161328",
+   "reason": "frontage 151.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161730",
+   "reason": "frontage 138.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012161815",
+   "reason": "frontage 136.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012162477",
+   "reason": "frontage 136.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012162568",
+   "reason": "frontage 101.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163115",
+   "reason": "frontage 136.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163410",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163598",
+   "reason": "frontage 136.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163620",
+   "reason": "frontage 136.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163691",
+   "reason": "frontage 99.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012163911",
+   "reason": "frontage 136.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164154",
+   "reason": "frontage 136.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164313",
+   "reason": "frontage 136.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164622",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164724",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164801",
+   "reason": "frontage 136.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164803",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012164924",
+   "reason": "frontage 160.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012165302",
+   "reason": "frontage 100.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012165511",
+   "reason": "frontage 171.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012165566",
+   "reason": "frontage 90.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "frontage 178.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012165933",
+   "reason": "frontage 101.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012166184",
+   "reason": "frontage 97.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012166491",
+   "reason": "frontage 140.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 156.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012166785",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012166882",
+   "reason": "frontage 104.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012167000",
+   "reason": "frontage 136.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012167095",
+   "reason": "frontage 99.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012183832",
+   "reason": "frontage 150.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012184013",
+   "reason": "frontage 86.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012184014",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012184015",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012184681",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012184978",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012185449",
+   "reason": "frontage 145.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012186031",
+   "reason": "frontage 137.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012187018",
+   "reason": "frontage 34.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012188119",
+   "reason": "frontage 145.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012188289",
+   "reason": "frontage 134.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "frontage 102.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191428",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 38.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012124828"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012124828"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 36.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012124828"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 39.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012192014",
+   "reason": "frontage 203.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012192108",
+   "reason": "frontage 31.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012192109",
+   "reason": "frontage 31.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012192326",
+   "reason": "frontage 30.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012194165",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012195412",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012197303",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012151714"
+  },
+  {
+   "pandId": "0363100012197304",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012152012"
+  },
+  {
+   "pandId": "0363100012197375",
+   "reason": "frontage 202.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012197949",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012198046",
+   "reason": "frontage 31.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012199613",
+   "reason": "frontage 134.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012200050",
+   "reason": "frontage 32.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012200681",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012085502"
+  },
+  {
+   "pandId": "0363100012201163",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201164",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201165",
+   "reason": "frontage 42.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201166",
+   "reason": "frontage 41.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201167",
+   "reason": "frontage 38.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201168",
+   "reason": "frontage 37.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201169",
+   "reason": "frontage 37.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201170",
+   "reason": "frontage 38.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201171",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201244",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201469",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201470",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201471",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201472",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012201602",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012202052",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012202542",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012202683",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012105344"
+  },
+  {
+   "pandId": "0363100012203076",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012087404"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "frontage 103.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012206185",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012206199",
+   "reason": "frontage 32.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012206206",
+   "reason": "frontage 204.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012207580",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012151714"
+  },
+  {
+   "pandId": "0363100012209217",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012079170"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "frontage 66.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "frontage 62.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012210337",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012152012"
+  },
+  {
+   "pandId": "0363100012210995",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012212119",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213088",
+   "reason": "frontage 34.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213089",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213090",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213091",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213092",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213093",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012213221",
+   "reason": "frontage 91.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012214062",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012214072",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012108501"
+  },
+  {
+   "pandId": "0363100012214073",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012085807"
+  },
+  {
+   "pandId": "0363100012214506",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012214830",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012214831",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012214832",
+   "reason": "frontage 33.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012215992",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012216878",
+   "reason": "frontage 133.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012217254",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012087404"
+  },
+  {
+   "pandId": "0363100012217507",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012217594",
+   "reason": "frontage 58.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "frontage 65.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012217927",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012128871"
+  },
+  {
+   "pandId": "0363100012217928",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012087188"
+  },
+  {
+   "pandId": "0363100012218145",
+   "reason": "frontage 30.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012219519",
+   "reason": "frontage 30.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012220273",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "frontage 64.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012221414",
+   "reason": "frontage 161.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012221649",
+   "reason": "frontage 78.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012221650",
+   "reason": "frontage 87.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012222116",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012222117",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012222118",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012222119",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012222838",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012224017",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012128871"
+  },
+  {
+   "pandId": "0363100012224308",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012224311",
+   "reason": "frontage 41.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012224313",
+   "reason": "frontage 40.8 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012224327",
+   "reason": "frontage 41.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012224329",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012225452",
+   "reason": "frontage 167.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226265",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226266",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226267",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226268",
+   "reason": "frontage 41.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226269",
+   "reason": "frontage 42.5 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012226975",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012146166"
+  },
+  {
+   "pandId": "0363100012226976",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012105344"
+  },
+  {
+   "pandId": "0363100012226977",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012085502"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "frontage 70.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012227842",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012228026",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012079170"
+  },
+  {
+   "pandId": "0363100012228477",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012229037",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012229091",
+   "reason": "frontage 69.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012229167",
+   "reason": "frontage 66.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012229695",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012229919",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230383",
+   "reason": "frontage 44.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230384",
+   "reason": "frontage 45.1 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230385",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230386",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230387",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012230636",
+   "reason": "frontage 30.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012231209",
+   "reason": "frontage 85.6 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012231298",
+   "reason": "frontage 169.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012231572",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 72.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232465",
+   "reason": "frontage 86.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232617",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232618",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232619",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232620",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232621",
+   "reason": "frontage 33.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012232794",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012087188"
+  },
+  {
+   "pandId": "0363100012234143",
+   "reason": "frontage 203.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 97.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012234769",
+   "reason": "frontage 86.7 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012235687",
+   "reason": "sightline to Joos de Moorstraat crosses 0363100012146166"
+  },
+  {
+   "pandId": "0363100012235827",
+   "reason": "frontage 59.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012235903",
+   "reason": "no frontage on Joos de Moorstraat: No footprint edge faces Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012236278",
+   "reason": "frontage 169.9 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012236352",
+   "reason": "frontage 170.2 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 148.3 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "frontage 87.4 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012571431",
+   "reason": "frontage 85.0 m from Joos de Moorstraat"
+  },
+  {
+   "pandId": "0363100012080079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012084690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087188",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087404",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012089914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105344",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012108501",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109241",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012110930",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012127646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012128871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012139918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012143068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012146166",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152012",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012224862",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012096977",
+   "alongM": 0,
+   "widthM": 9.74,
+   "eavesM": 14.46,
+   "roofMaxM": 19.28,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140955",
+   "alongM": 8.37,
+   "widthM": 7,
+   "eavesM": 14.57,
+   "roofMaxM": 17.75,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012079170",
+   "alongM": 15.16,
+   "widthM": 6.57,
+   "eavesM": 14.57,
+   "roofMaxM": 18.04,
+   "storeys3dbag": 5,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012096951",
+   "alongM": 21.58,
+   "widthM": 6.28,
+   "eavesM": 11.53,
+   "roofMaxM": 14.67,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012117256",
+   "alongM": 27.85,
+   "widthM": 6.26,
+   "eavesM": 11.4,
+   "roofMaxM": 14.57,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087504",
+   "alongM": 34.11,
+   "widthM": 6.26,
+   "eavesM": 11.52,
+   "roofMaxM": 14.66,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012105801",
+   "alongM": 40.37,
+   "widthM": 6.26,
+   "eavesM": 11.49,
+   "roofMaxM": 14.68,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012114663",
+   "alongM": 46.63,
+   "widthM": 6.26,
+   "eavesM": 11.53,
+   "roofMaxM": 14.71,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012108271",
+   "alongM": 52.89,
+   "widthM": 6.26,
+   "eavesM": 11.51,
+   "roofMaxM": 14.67,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012138520",
+   "alongM": 59.14,
+   "widthM": 6.26,
+   "eavesM": 11.45,
+   "roofMaxM": 14.63,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110447",
+   "alongM": 65.41,
+   "widthM": 6.26,
+   "eavesM": 11.39,
+   "roofMaxM": 14.53,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012068992",
+   "alongM": 71.67,
+   "widthM": 6.26,
+   "eavesM": 11.25,
+   "roofMaxM": 14.24,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012084879",
+   "alongM": 77.93,
+   "widthM": 6.26,
+   "eavesM": 11.41,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012133340",
+   "alongM": 84.19,
+   "widthM": 6.26,
+   "eavesM": 11.44,
+   "roofMaxM": 14.57,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012087067",
+   "alongM": 90.45,
+   "widthM": 6.26,
+   "eavesM": 11.43,
+   "roofMaxM": 14.56,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012142226",
+   "alongM": 96.71,
+   "widthM": 6.26,
+   "eavesM": 11.32,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": []
+  }
+ ]
+}

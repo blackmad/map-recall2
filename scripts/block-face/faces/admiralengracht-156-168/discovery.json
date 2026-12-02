@@ -1,0 +1,474 @@
+{
+ "street": "Admiralengracht",
+ "seed": "0363100012140603",
+ "members": [
+  "0363100012151244",
+  "0363100012131368",
+  "0363100012150577",
+  "0363100012093773",
+  "0363100012064551",
+  "0363100012144120",
+  "0363100012140603"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012151244 (face continues: 106081)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012140603 (face continues: 101115)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061311",
+   "reason": "frontage 90.7 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012061604",
+   "reason": "sightline to Admiralengracht crosses 0363100012091079"
+  },
+  {
+   "pandId": "0363100012066038",
+   "reason": "frontage 88.8 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012066115",
+   "reason": "frontage 38.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012067968",
+   "reason": "sightline to Admiralengracht crosses 0363100012150339"
+  },
+  {
+   "pandId": "0363100012068378",
+   "reason": "sightline to Admiralengracht crosses 0363100012101115"
+  },
+  {
+   "pandId": "0363100012070225",
+   "reason": "frontage 33.2 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012073359",
+   "reason": "frontage 78.0 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012073738",
+   "reason": "frontage 39.6 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012075437",
+   "reason": "frontage 79.1 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012080101",
+   "reason": "frontage 101.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012082283",
+   "reason": "sightline to Admiralengracht crosses 0363100012102945"
+  },
+  {
+   "pandId": "0363100012083715",
+   "reason": "sightline to Admiralengracht crosses 0363100012067968"
+  },
+  {
+   "pandId": "0363100012086205",
+   "reason": "sightline to Admiralengracht crosses 0363100012106081"
+  },
+  {
+   "pandId": "0363100012086489",
+   "reason": "sightline to Admiralengracht crosses 0363100012130984"
+  },
+  {
+   "pandId": "0363100012088641",
+   "reason": "frontage 42.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012088663",
+   "reason": "frontage 69.4 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012090824",
+   "reason": "sightline to Admiralengracht crosses 0363100012075573"
+  },
+  {
+   "pandId": "0363100012094093",
+   "reason": "sightline to Admiralengracht crosses 0363100012086489"
+  },
+  {
+   "pandId": "0363100012097074",
+   "reason": "frontage 37.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012100578",
+   "reason": "frontage 60.6 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "sightline to Admiralengracht crosses 0363100012082283"
+  },
+  {
+   "pandId": "0363100012104469",
+   "reason": "sightline to Admiralengracht crosses 0363100012101115"
+  },
+  {
+   "pandId": "0363100012106998",
+   "reason": "frontage 33.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012110242",
+   "reason": "frontage 47.6 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012110716",
+   "reason": "frontage 88.8 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "frontage 40.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012116792",
+   "reason": "frontage 36.1 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012117687",
+   "reason": "frontage 71.4 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012118525",
+   "reason": "frontage 65.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012119394",
+   "reason": "frontage 82.4 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012120555",
+   "reason": "frontage 62.4 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012120598",
+   "reason": "frontage 65.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012122510",
+   "reason": "frontage 84.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012122534",
+   "reason": "frontage 78.1 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012123291",
+   "reason": "sightline to Admiralengracht crosses 0363100012086205"
+  },
+  {
+   "pandId": "0363100012126093",
+   "reason": "frontage 38.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012126287",
+   "reason": "frontage 39.7 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012127464",
+   "reason": "frontage 34.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012128973",
+   "reason": "sightline to Admiralengracht crosses 0363100012101115"
+  },
+  {
+   "pandId": "0363100012129587",
+   "reason": "frontage 38.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012131300",
+   "reason": "sightline to Admiralengracht crosses 0363100012075573"
+  },
+  {
+   "pandId": "0363100012132420",
+   "reason": "sightline to Admiralengracht crosses 0363100012106081"
+  },
+  {
+   "pandId": "0363100012137595",
+   "reason": "frontage 95.1 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012139304",
+   "reason": "frontage 54.4 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012143827",
+   "reason": "sightline to Admiralengracht crosses 0363100012067968"
+  },
+  {
+   "pandId": "0363100012144757",
+   "reason": "frontage 46.2 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012145148",
+   "reason": "frontage 76.0 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012145458",
+   "reason": "frontage 64.9 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012145500",
+   "reason": "frontage 31.0 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012146500",
+   "reason": "sightline to Admiralengracht crosses 0363100012075573"
+  },
+  {
+   "pandId": "0363100012146603",
+   "reason": "frontage 40.9 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012147848",
+   "reason": "frontage 35.9 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012147866",
+   "reason": "frontage 48.2 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012150985",
+   "reason": "frontage 85.3 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "frontage 103.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012154607",
+   "reason": "frontage 52.9 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012154830",
+   "reason": "frontage 72.9 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "frontage 114.5 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012162441",
+   "reason": "frontage 97.6 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012162723",
+   "reason": "frontage 107.6 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012163796",
+   "reason": "frontage 95.1 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "frontage 111.7 m from Admiralengracht"
+  },
+  {
+   "pandId": "0363100012184927",
+   "reason": "sightline to Admiralengracht crosses 0363100012142326"
+  },
+  {
+   "pandId": "0363100012185035",
+   "reason": "sightline to Admiralengracht crosses 0363100012077755"
+  },
+  {
+   "pandId": "0363100012185375",
+   "reason": "sightline to Admiralengracht crosses 0363100012129472"
+  },
+  {
+   "pandId": "0363100012207352",
+   "reason": "sightline to Admiralengracht crosses 0363100012075270"
+  },
+  {
+   "pandId": "0363100012208049",
+   "reason": "sightline to Admiralengracht crosses 0363100012087248"
+  },
+  {
+   "pandId": "0363100012209809",
+   "reason": "sightline to Admiralengracht crosses 0363100012113783"
+  },
+  {
+   "pandId": "0363100012216238",
+   "reason": "sightline to Admiralengracht crosses 0363100012123141"
+  },
+  {
+   "pandId": "0363100012218995",
+   "reason": "sightline to Admiralengracht crosses 0363100012146926"
+  },
+  {
+   "pandId": "0363100012225330",
+   "reason": "sightline to Admiralengracht crosses 0363100012078910"
+  },
+  {
+   "pandId": "0363100012063786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012068685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012075573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012076734",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012077755",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012078910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090356",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097319",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012099924",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100708",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012105588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012109587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012122261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126463",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012144473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012147097",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012151244",
+   "alongM": -37.98,
+   "widthM": 6.3,
+   "eavesM": 13.23,
+   "roofMaxM": 13.25,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012131368",
+   "alongM": -31.68,
+   "widthM": 6.3,
+   "eavesM": 13.29,
+   "roofMaxM": 13.58,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012150577",
+   "alongM": -25.38,
+   "widthM": 6.3,
+   "eavesM": 13.24,
+   "roofMaxM": 15.68,
+   "storeys3dbag": 5,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012093773",
+   "alongM": -19.05,
+   "widthM": 6.35,
+   "eavesM": 12.97,
+   "roofMaxM": 13.03,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012064551",
+   "alongM": -12.7,
+   "widthM": 6.35,
+   "eavesM": 12.99,
+   "roofMaxM": 13.01,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012144120",
+   "alongM": -6.35,
+   "widthM": 6.35,
+   "eavesM": 12.99,
+   "roofMaxM": 13.03,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012140603",
+   "alongM": 0,
+   "widthM": 6.35,
+   "eavesM": 13.12,
+   "roofMaxM": 15.69,
+   "storeys3dbag": 4,
+   "builtYear": 1925,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012123912",
+   "addresses": [
+    "Van Ostadestraat 240"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 240-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000845150"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154751622,
+     "lngLat": [
+      4.8969561,
+      52.3528961
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "way",
+     "id": 1154751622,
+     "lngLat": [
+      4.8969561,
+      52.3528961
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012138409",
+   "addresses": [
+    "Van Ostadestraat 238"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 238-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000845146"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076934",
+   "addresses": [
+    "Van Ostadestraat 236A",
+    "Van Ostadestraat 236B",
+    "Van Ostadestraat 236C",
+    "Van Ostadestraat 236D",
+    "Van Ostadestraat 236E",
+    "Van Ostadestraat 236F",
+    "Van Ostadestraat 236G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 236A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014991"
+    },
+    {
+     "address": "Van Ostadestraat 236B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014992"
+    },
+    {
+     "address": "Van Ostadestraat 236C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014993"
+    },
+    {
+     "address": "Van Ostadestraat 236D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014994"
+    },
+    {
+     "address": "Van Ostadestraat 236E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014995"
+    },
+    {
+     "address": "Van Ostadestraat 236F",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001014996"
+    },
+    {
+     "address": "Van Ostadestraat 236G",
+     "use": "woonfunctie",
+     "areaM2": 283,
+     "bagId": "0363010001014997"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,579 @@
+{
+ "street": "Krommertstraat",
+ "seed": "0363100012070437",
+ "members": [
+  "0363100012070437",
+  "0363100012102124"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012070437 (face continues: 085888)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012102124 (face continues: 086105)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012061311",
+   "reason": "frontage 52.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012061790",
+   "reason": "frontage 57.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012061988",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012062097",
+   "reason": "frontage 75.3 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012063583",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012067017",
+   "reason": "frontage 68.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012068377",
+   "reason": "frontage 75.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012070963",
+   "reason": "frontage 79.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012071593",
+   "reason": "frontage 42.3 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012077342",
+   "reason": "frontage 72.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012078270",
+   "reason": "frontage 63.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012079734",
+   "reason": "frontage 73.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "frontage 45.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012080711",
+   "reason": "frontage 57.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012081449",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "sightline to Krommertstraat crosses 0363100012097181"
+  },
+  {
+   "pandId": "0363100012082135",
+   "reason": "frontage 83.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012082136",
+   "reason": "frontage 75.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012083157",
+   "reason": "frontage 51.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012083677",
+   "reason": "frontage 73.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "frontage 34.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "sightline to Krommertstraat crosses 0363100012086105"
+  },
+  {
+   "pandId": "0363100012086477",
+   "reason": "sightline to Krommertstraat crosses 0363100012095939"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "sightline to Krommertstraat crosses 0363100012081706"
+  },
+  {
+   "pandId": "0363100012089629",
+   "reason": "frontage 61.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012090733",
+   "reason": "frontage 73.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "frontage 33.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "sightline to Krommertstraat crosses 0363100012085264"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "frontage 62.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012097383",
+   "reason": "frontage 65.3 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "frontage 44.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012098004",
+   "reason": "sightline to Krommertstraat crosses 0363100012095939"
+  },
+  {
+   "pandId": "0363100012098581",
+   "reason": "frontage 69.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "sightline to Krommertstraat crosses 0363100012097181"
+  },
+  {
+   "pandId": "0363100012102851",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012104714",
+   "reason": "frontage 74.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "sightline to Krommertstraat crosses 0363100012062355"
+  },
+  {
+   "pandId": "0363100012108800",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012110637",
+   "reason": "frontage 64.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012113492",
+   "reason": "frontage 73.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012113971",
+   "reason": "frontage 64.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012114926",
+   "reason": "frontage 69.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012118616",
+   "reason": "frontage 67.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "sightline to Krommertstraat crosses 0363100012062355"
+  },
+  {
+   "pandId": "0363100012120124",
+   "reason": "frontage 73.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012120361",
+   "reason": "frontage 81.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012120598",
+   "reason": "frontage 54.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "frontage 39.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012122245",
+   "reason": "sightline to Krommertstraat crosses 0363100012086477"
+  },
+  {
+   "pandId": "0363100012122534",
+   "reason": "frontage 52.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012122749",
+   "reason": "frontage 73.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "frontage 33.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012125072",
+   "reason": "frontage 47.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012125587",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "frontage 37.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012127168",
+   "reason": "frontage 74.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012127963",
+   "reason": "frontage 80.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012128218",
+   "reason": "sightline to Krommertstraat crosses 0363100012255037"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 43.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 37.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012128604",
+   "reason": "frontage 68.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 55.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012130574",
+   "reason": "frontage 51.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012133758",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012133793",
+   "reason": "frontage 37.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012136329",
+   "reason": "frontage 34.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012136734",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "frontage 74.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "frontage 56.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012139695",
+   "reason": "frontage 45.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012141138",
+   "reason": "frontage 52.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "frontage 39.3 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 49.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012147692",
+   "reason": "frontage 63.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "frontage 32.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012150064",
+   "reason": "frontage 80.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012152365",
+   "reason": "frontage 55.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012153020",
+   "reason": "frontage 65.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012153250",
+   "reason": "frontage 68.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012153580",
+   "reason": "frontage 70.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012154607",
+   "reason": "frontage 58.5 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012155747",
+   "reason": "frontage 70.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "frontage 63.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012156407",
+   "reason": "frontage 63.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012157646",
+   "reason": "frontage 63.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012157853",
+   "reason": "frontage 57.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "sightline to Krommertstraat crosses 0363100012159654"
+  },
+  {
+   "pandId": "0363100012158688",
+   "reason": "frontage 69.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012159375",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "sightline to Krommertstraat crosses 0363100012090327"
+  },
+  {
+   "pandId": "0363100012160748",
+   "reason": "frontage 66.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012163410",
+   "reason": "frontage 68.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012165511",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012165712",
+   "reason": "frontage 64.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012165808",
+   "reason": "no frontage on Krommertstraat: No footprint edge faces Krommertstraat"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 33.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012166785",
+   "reason": "frontage 70.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "frontage 53.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "frontage 42.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191658",
+   "reason": "frontage 55.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191659",
+   "reason": "frontage 57.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "frontage 33.0 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "frontage 42.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "frontage 33.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191751",
+   "reason": "frontage 55.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191752",
+   "reason": "frontage 57.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191753",
+   "reason": "frontage 45.4 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012191754",
+   "reason": "frontage 45.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "frontage 53.9 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "sightline to Krommertstraat crosses 0363100012149028"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "sightline to Krommertstraat crosses 0363100012149028"
+  },
+  {
+   "pandId": "0363100012213221",
+   "reason": "frontage 57.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012217594",
+   "reason": "sightline to Krommertstraat crosses 0363100012102503"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "sightline to Krommertstraat crosses 0363100012104601"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "sightline to Krommertstraat crosses 0363100012149028"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "frontage 31.7 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012229091",
+   "reason": "frontage 31.8 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012229167",
+   "reason": "sightline to Krommertstraat crosses 0363100012104601"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 34.2 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 45.3 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012235827",
+   "reason": "sightline to Krommertstraat crosses 0363100012104601"
+  },
+  {
+   "pandId": "0363100012235903",
+   "reason": "frontage 67.6 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012252159",
+   "reason": "frontage 58.1 m from Krommertstraat"
+  },
+  {
+   "pandId": "0363100012062355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012095939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012102503",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012126159",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012070437",
+   "alongM": 0,
+   "widthM": 8.75,
+   "eavesM": 12.56,
+   "roofMaxM": 13.65,
+   "storeys3dbag": 4,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012102124",
+   "alongM": 8.51,
+   "widthM": 8.26,
+   "eavesM": 12.47,
+   "roofMaxM": 12.57,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "street": "Kuipersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155460",
+   "addresses": [
+    "Kuipersstraat 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 111-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000716184"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163317",
+   "addresses": [
+    "Kuipersstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 113-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000716195"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817776237,
+     "lngLat": [
+      4.9019632,
+      52.3533144
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "113-E",
+      "addr:postcode": "1073ET",
+      "addr:street": "Kuipersstraat",
+      "email": "bertoele@chello.nl",
+      "name": "Amsterdam",
+      "office": "ngo",
+      "opening_hours": "24/7",
+      "phone": "+31 6 39788100",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.atlas2018.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012068000",
+   "addresses": [
+    "Kuipersstraat 115",
+    "Kuipersstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000956221"
+    },
+    {
+     "address": "Kuipersstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000956222"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012119695",
+   "addresses": [
+    "Kuipersstraat 119",
+    "Kuipersstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000956223"
+    },
+    {
+     "address": "Kuipersstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000956224"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738445,
+     "lngLat": [
+      4.9016754,
+      52.3532997
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "way",
+     "id": 1154738445,
+     "lngLat": [
+      4.9016754,
+      52.3532997
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156783",
+   "addresses": [
+    "Kuipersstraat 125",
+    "Kuipersstraat 127A",
+    "Kuipersstraat 127C",
+    "Kuipersstraat 127B",
+    "Kuipersstraat 129A",
+    "Kuipersstraat 129B",
+    "Kuipersstraat 129C",
+    "Kuipersstraat 131A",
+    "Kuipersstraat 131B",
+    "Kuipersstraat 131C",
+    "Kuipersstraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 127A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003702336"
+    },
+    {
+     "address": "Kuipersstraat 127C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003702337"
+    },
+    {
+     "address": "Kuipersstraat 127B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003702338"
+    },
+    {
+     "address": "Kuipersstraat 129A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003702339"
+    },
+    {
+     "address": "Kuipersstraat 129B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003702340"
+    },
+    {
+     "address": "Kuipersstraat 129C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003702341"
+    },
+    {
+     "address": "Kuipersstraat 131A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010003702342"
+    },
+    {
+     "address": "Kuipersstraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010003702343"
+    },
+    {
+     "address": "Kuipersstraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003702344"
+    },
+    {
+     "address": "Kuipersstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003702345"
+    },
+    {
+     "address": "Kuipersstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010003702346"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738444,
+     "lngLat": [
+      4.9015815,
+      52.3533251
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "way",
+     "id": 1154738444,
+     "lngLat": [
+      4.9015815,
+      52.3533251
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158506",
+   "addresses": [
+    "Kuipersstraat 137",
+    "Kuipersstraat 137A",
+    "Kuipersstraat 137B",
+    "Kuipersstraat 137C",
+    "Kuipersstraat 137D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000716263"
+    },
+    {
+     "address": "Kuipersstraat 137-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012063408"
+    },
+    {
+     "address": "Kuipersstraat 137A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012142775"
+    },
+    {
+     "address": "Kuipersstraat 137B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012142776"
+    },
+    {
+     "address": "Kuipersstraat 137C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012142777"
+    },
+    {
+     "address": "Kuipersstraat 137D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012142778"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153769",
+   "addresses": [
+    "Kuipersstraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 139-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000716270"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738442,
+     "lngLat": [
+      4.9010857,
+      52.3531862
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "way",
+     "id": 1154738443,
+     "lngLat": [
+      4.9010781,
+      52.3532281
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 1154738442,
+     "lngLat": [
+      4.9010857,
+      52.3531862
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "way",
+     "id": 1154738443,
+     "lngLat": [
+      4.9010781,
+      52.3532281
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161329",
+   "addresses": [
+    "Kuipersstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 141",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010001007285"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012159162",
+   "addresses": [
+    "Kuipersstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kuipersstraat 143-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000716284"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

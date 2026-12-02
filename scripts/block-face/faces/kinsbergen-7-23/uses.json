@@ -1,0 +1,138 @@
+{
+ "street": "Van Kinsbergenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012114738",
+   "addresses": [
+    "Van Kinsbergenstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 118,
+     "bagId": "0363010000841343"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012111780",
+   "addresses": [
+    "Van Kinsbergenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 9-H",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000841346"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012062008",
+   "addresses": [
+    "Van Kinsbergenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000841354"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067277",
+   "addresses": [
+    "Van Kinsbergenstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000841362"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012112262",
+   "addresses": [
+    "Van Kinsbergenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000841370"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108037",
+   "addresses": [
+    "Van Kinsbergenstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000841378"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012126296",
+   "addresses": [
+    "Van Kinsbergenstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000841386"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067540",
+   "addresses": [
+    "Van Kinsbergenstraat 21",
+    "Van Kinsbergenstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Kinsbergenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000996000"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

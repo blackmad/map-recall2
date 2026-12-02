@@ -1,0 +1,121 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012151244",
+   "addresses": [
+    "Admiralengracht 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 168-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010012079524"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012131368",
+   "addresses": [
+    "Admiralengracht 166"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 166-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000561247"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150577",
+   "addresses": [
+    "Admiralengracht 164"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 164-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000561243"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012093773",
+   "addresses": [
+    "Admiralengracht 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 162-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000561239"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012064551",
+   "addresses": [
+    "Admiralengracht 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 160-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000561235"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012144120",
+   "addresses": [
+    "Admiralengracht 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 158-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000561231"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012140603",
+   "addresses": [
+    "Admiralengracht 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 156-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000561227"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

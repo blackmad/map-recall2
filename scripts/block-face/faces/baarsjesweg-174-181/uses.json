@@ -1,0 +1,95 @@
+{
+ "street": "Baarsjesweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012096973",
+   "addresses": [
+    "Baarsjesweg 180",
+    "Baarsjesweg 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 181",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000573985"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012067190",
+   "addresses": [
+    "Baarsjesweg 178",
+    "Baarsjesweg 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 178-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573974"
+    },
+    {
+     "address": "Baarsjesweg 179-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573978"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012088278",
+   "addresses": [
+    "Baarsjesweg 176",
+    "Baarsjesweg 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 176-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573966"
+    },
+    {
+     "address": "Baarsjesweg 177-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573970"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012069965",
+   "addresses": [
+    "Baarsjesweg 174",
+    "Baarsjesweg 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Baarsjesweg 174-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000573958"
+    },
+    {
+     "address": "Baarsjesweg 175-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000573962"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

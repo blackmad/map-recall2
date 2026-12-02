@@ -1,0 +1,435 @@
+{
+ "street": "Karel du Jardinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012082569",
+   "addresses": [
+    "Karel du Jardinstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 47-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000698384"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085882,
+     "lngLat": [
+      4.8954369,
+      52.3514547
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1155085882,
+     "lngLat": [
+      4.8954369,
+      52.3514547
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012111422",
+   "addresses": [
+    "Karel du Jardinstraat 49A",
+    "Karel du Jardinstraat 49B",
+    "Karel du Jardinstraat 49D",
+    "Karel du Jardinstraat 49E",
+    "Karel du Jardinstraat 49F",
+    "Karel du Jardinstraat 49G",
+    "Karel du Jardinstraat 49H",
+    "Karel du Jardinstraat 49K",
+    "Karel du Jardinstraat 49C",
+    "Karel du Jardinstraat 51A",
+    "Karel du Jardinstraat 51B",
+    "Karel du Jardinstraat 51C",
+    "Karel du Jardinstraat 51D",
+    "Karel du Jardinstraat 51E",
+    "Karel du Jardinstraat 51F",
+    "Karel du Jardinstraat 51G",
+    "Karel du Jardinstraat 51H",
+    "Karel du Jardinstraat 51K",
+    "Karel du Jardinstraat 51L",
+    "Karel du Jardinstraat 51M",
+    "Karel du Jardinstraat 51N",
+    "Karel du Jardinstraat 51P",
+    "Karel du Jardinstraat 51R"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000995861"
+    },
+    {
+     "address": "Karel du Jardinstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995862"
+    },
+    {
+     "address": "Karel du Jardinstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995864"
+    },
+    {
+     "address": "Karel du Jardinstraat 49E",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995865"
+    },
+    {
+     "address": "Karel du Jardinstraat 49F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995867"
+    },
+    {
+     "address": "Karel du Jardinstraat 49G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995869"
+    },
+    {
+     "address": "Karel du Jardinstraat 49H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995870"
+    },
+    {
+     "address": "Karel du Jardinstraat 49K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995871"
+    },
+    {
+     "address": "Karel du Jardinstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000995872"
+    },
+    {
+     "address": "Karel du Jardinstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995874"
+    },
+    {
+     "address": "Karel du Jardinstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995875"
+    },
+    {
+     "address": "Karel du Jardinstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995876"
+    },
+    {
+     "address": "Karel du Jardinstraat 51E",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995877"
+    },
+    {
+     "address": "Karel du Jardinstraat 51F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995878"
+    },
+    {
+     "address": "Karel du Jardinstraat 51G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995879"
+    },
+    {
+     "address": "Karel du Jardinstraat 51H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995880"
+    },
+    {
+     "address": "Karel du Jardinstraat 51K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995881"
+    },
+    {
+     "address": "Karel du Jardinstraat 51L",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000995882"
+    },
+    {
+     "address": "Karel du Jardinstraat 51M",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995883"
+    },
+    {
+     "address": "Karel du Jardinstraat 51N",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995884"
+    },
+    {
+     "address": "Karel du Jardinstraat 51P",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995885"
+    },
+    {
+     "address": "Karel du Jardinstraat 51R",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995886"
+    },
+    {
+     "address": "Karel du Jardinstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000995863"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012128529",
+   "addresses": [
+    "Karel du Jardinstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000995887"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135094",
+   "addresses": [
+    "Karel du Jardinstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995888"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012138313",
+   "addresses": [
+    "Karel du Jardinstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000995889"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012083969",
+   "addresses": [
+    "Karel du Jardinstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000995890"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012142429",
+   "addresses": [
+    "Karel du Jardinstraat 61",
+    "Karel du Jardinstraat 61A",
+    "Karel du Jardinstraat 63A",
+    "Karel du Jardinstraat 63C",
+    "Karel du Jardinstraat 63B",
+    "Karel du Jardinstraat 65",
+    "Karel du Jardinstraat 65A",
+    "Karel du Jardinstraat 65B",
+    "Karel du Jardinstraat 65C",
+    "Karel du Jardinstraat 65D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karel du Jardinstraat 65",
+     "use": "kantoorfunctie",
+     "areaM2": 2400,
+     "bagId": "0363010011117231"
+    },
+    {
+     "address": "Karel du Jardinstraat 61",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 630,
+     "bagId": "0363010012117467"
+    },
+    {
+     "address": "Karel du Jardinstraat 63A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 993,
+     "bagId": "0363010012117468"
+    },
+    {
+     "address": "Karel du Jardinstraat 63C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 348,
+     "bagId": "0363010012117469"
+    },
+    {
+     "address": "Karel du Jardinstraat 63B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 14,
+     "bagId": "0363010012117470"
+    },
+    {
+     "address": "Karel du Jardinstraat 61",
+     "use": "gezondheidszorgfunctie,sportfunctie",
+     "areaM2": 425,
+     "bagId": "0363010012571515"
+    },
+    {
+     "address": "Karel du Jardinstraat 61A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 206,
+     "bagId": "0363010012571516"
+    }
+   ],
+   "units": 60,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5056864649,
+     "lngLat": [
+      4.8960285,
+      52.3516115
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1073TB",
+      "addr:street": "Karel du Jardinstraat",
+      "amenity": "clinic",
+      "healthcare": "clinic",
+      "name": "Cardiologie Centrum Amsterdam Zuid",
+      "opening_hours": "Mo-Th 08:00-21:00; Fr 08:00-18:00",
+      "source": "BAG",
+      "source:date": "2017-08-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1155085884,
+     "lngLat": [
+      4.896044,
+      52.3515378
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1155085885,
+     "lngLat": [
+      4.8965212,
+      52.3516051
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1155085884,
+     "lngLat": [
+      4.896044,
+      52.3515378
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "way",
+     "id": 1155085885,
+     "lngLat": [
+      4.8965212,
+      52.3516051
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

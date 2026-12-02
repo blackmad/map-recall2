@@ -1,0 +1,278 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012157646",
+   "addresses": [
+    "Admiraal De Ruijterweg 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000559214"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812164672,
+     "lngLat": [
+      4.8593165,
+      52.3715714
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85-H",
+      "addr:postcode": "1056ET",
+      "addr:street": "Admiraal De Ruijterweg",
+      "name": "Tommy'z Toko",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156407",
+   "addresses": [
+    "Admiraal De Ruijterweg 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 87-H",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000559221"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2812165211,
+     "lngLat": [
+      4.8592842,
+      52.3716416
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87-H",
+      "addr:postcode": "1056ET",
+      "addr:street": "Admiraal De Ruijterweg",
+      "brand": "Primera",
+      "brand:website": "https://www.primera.nl",
+      "brand:wikidata": "Q2176149",
+      "brand:wikipedia": "nl:Primera (winkelketen)",
+      "name": "Primera",
+      "name:nl": "Primera Admiraal De Ruyterweg",
+      "opening_hours": "Mo-Fr 08:00-18:00",
+      "phone": "+31 20 612 5487",
+      "shop": "newsagent",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.primera.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13075450572,
+     "lngLat": [
+      4.859304,
+      52.371662
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1056ET",
+      "addr:street": "Admiraal de Ruijterweg",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Primera",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00",
+      "ref": "1056005",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1056005"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153250",
+   "addresses": [
+    "Admiraal De Ruijterweg 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 89-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000559225"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163410",
+   "addresses": [
+    "Admiraal De Ruijterweg 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000559230"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5775642775,
+     "lngLat": [
+      4.8592369,
+      52.3717483
+     ],
+     "tags": {
+      "clothes": "children",
+      "name": "Kidswannahaves",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166785",
+   "addresses": [
+    "Admiraal De Ruijterweg 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 93-H",
+     "use": "woonfunctie",
+     "areaM2": 218,
+     "bagId": "0363010001030209"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235903",
+   "addresses": [
+    "Admiraal De Ruijterweg 95A",
+    "Admiraal De Ruijterweg 95L",
+    "Admiraal De Ruijterweg 95",
+    "Admiraal De Ruijterweg 95B",
+    "Admiraal De Ruijterweg 95G",
+    "Admiraal De Ruijterweg 95K",
+    "Admiraal De Ruijterweg 95C",
+    "Admiraal De Ruijterweg 95H",
+    "Admiraal De Ruijterweg 95F",
+    "Admiraal De Ruijterweg 95D",
+    "Admiraal De Ruijterweg 95E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 95A",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012165396"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95L",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012572527"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95-H",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000559247"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012165397"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012165403"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95K",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012165405"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012165398"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012165404"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012165402"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012165399"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 95E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012165400"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

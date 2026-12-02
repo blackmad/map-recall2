@@ -1,0 +1,89 @@
+{
+ "street": "Admiralengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012127963",
+   "addresses": [
+    "Admiralengracht 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 178-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000561272"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012120361",
+   "addresses": [
+    "Admiralengracht 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 176-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000561267"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012082135",
+   "addresses": [
+    "Admiralengracht 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 174-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000561263"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012108800",
+   "addresses": [
+    "Admiralengracht 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 172-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000561259"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012102945",
+   "addresses": [
+    "Admiralengracht 170"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiralengracht 170-H",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010000561255"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "street": "Cornelis Dirkszstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012086105",
+   "addresses": [
+    "Cornelis Dirkszstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000609255"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085264",
+   "addresses": [
+    "Cornelis Dirkszstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000609240"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012091522",
+   "addresses": [
+    "Cornelis Dirkszstraat 6",
+    "Cornelis Dirkszstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 6",
+     "use": "onderwijsfunctie",
+     "areaM2": 1780,
+     "bagId": "0363010000609233"
+    },
+    {
+     "address": "Cornelis Dirkszstraat 8",
+     "use": "onderwijsfunctie",
+     "areaM2": 1570,
+     "bagId": "0363010001005397"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1343137837,
+     "lngLat": [
+      4.8574232,
+      52.3717578
+     ],
+     "tags": {
+      "amenity": "school",
+      "check_date": "2024-06-06",
+      "name": "As-Siddieq"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012067017",
+   "addresses": [
+    "Cornelis Dirkszstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Cornelis Dirkszstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012084521"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

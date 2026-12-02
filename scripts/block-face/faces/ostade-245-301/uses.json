@@ -1,0 +1,696 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012063859",
+   "addresses": [
+    "Van Ostadestraat 245",
+    "Van Ostadestraat 247A",
+    "Van Ostadestraat 247B",
+    "Van Ostadestraat 247C",
+    "Van Ostadestraat 249A",
+    "Van Ostadestraat 249B",
+    "Van Ostadestraat 249C",
+    "Van Ostadestraat 251A",
+    "Van Ostadestraat 251B",
+    "Van Ostadestraat 251C",
+    "Van Ostadestraat 253A",
+    "Van Ostadestraat 253B",
+    "Van Ostadestraat 253C",
+    "Van Ostadestraat 253D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 245",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000845161"
+    },
+    {
+     "address": "Van Ostadestraat 247A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000845162"
+    },
+    {
+     "address": "Van Ostadestraat 247B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000845163"
+    },
+    {
+     "address": "Van Ostadestraat 247C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000845164"
+    },
+    {
+     "address": "Van Ostadestraat 249A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000845165"
+    },
+    {
+     "address": "Van Ostadestraat 249B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000845166"
+    },
+    {
+     "address": "Van Ostadestraat 249C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000845167"
+    },
+    {
+     "address": "Van Ostadestraat 251A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000845168"
+    },
+    {
+     "address": "Van Ostadestraat 251B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000845169"
+    },
+    {
+     "address": "Van Ostadestraat 251C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000845170"
+    },
+    {
+     "address": "Van Ostadestraat 253A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000845171"
+    },
+    {
+     "address": "Van Ostadestraat 253B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000845172"
+    },
+    {
+     "address": "Van Ostadestraat 253C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000845173"
+    },
+    {
+     "address": "Van Ostadestraat 253D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845174"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738454,
+     "lngLat": [
+      4.899984,
+      52.353502
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    },
+    {
+     "type": "way",
+     "id": 1154738454,
+     "lngLat": [
+      4.899984,
+      52.353502
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167074",
+   "addresses": [
+    "Van Ostadestraat 257"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 257-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000845175"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166925",
+   "addresses": [
+    "Van Ostadestraat 259"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 259-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845178"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166265",
+   "addresses": [
+    "Van Ostadestraat 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 261-H",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010000845181"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012113594",
+   "addresses": [
+    "Van Ostadestraat 263",
+    "Van Ostadestraat 265A",
+    "Van Ostadestraat 265B",
+    "Van Ostadestraat 265C",
+    "Van Ostadestraat 267A",
+    "Van Ostadestraat 267B",
+    "Van Ostadestraat 267C",
+    "Van Ostadestraat 269A",
+    "Van Ostadestraat 269B",
+    "Van Ostadestraat 269C",
+    "Van Ostadestraat 271A",
+    "Van Ostadestraat 271B",
+    "Van Ostadestraat 271C",
+    "Van Ostadestraat 271D",
+    "Van Ostadestraat 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 263",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000845184"
+    },
+    {
+     "address": "Van Ostadestraat 265A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845185"
+    },
+    {
+     "address": "Van Ostadestraat 265B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845186"
+    },
+    {
+     "address": "Van Ostadestraat 265C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845187"
+    },
+    {
+     "address": "Van Ostadestraat 267A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845188"
+    },
+    {
+     "address": "Van Ostadestraat 267B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845189"
+    },
+    {
+     "address": "Van Ostadestraat 267C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845190"
+    },
+    {
+     "address": "Van Ostadestraat 269A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845192"
+    },
+    {
+     "address": "Van Ostadestraat 269B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000845193"
+    },
+    {
+     "address": "Van Ostadestraat 269C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000845194"
+    },
+    {
+     "address": "Van Ostadestraat 271A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845196"
+    },
+    {
+     "address": "Van Ostadestraat 271B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000845197"
+    },
+    {
+     "address": "Van Ostadestraat 271C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000845198"
+    },
+    {
+     "address": "Van Ostadestraat 271D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845199"
+    },
+    {
+     "address": "Van Ostadestraat 273",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000845201"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738453,
+     "lngLat": [
+      4.9003243,
+      52.3535569
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738453,
+     "lngLat": [
+      4.9003243,
+      52.3535569
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012128118",
+   "addresses": [
+    "Van Ostadestraat 279",
+    "Van Ostadestraat 279A",
+    "Van Ostadestraat 279B",
+    "Van Ostadestraat 279F",
+    "Van Ostadestraat 279D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 279-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000845210"
+    },
+    {
+     "address": "Van Ostadestraat 279A",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010012076525"
+    },
+    {
+     "address": "Van Ostadestraat 279B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012076533"
+    },
+    {
+     "address": "Van Ostadestraat 279F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012076539"
+    },
+    {
+     "address": "Van Ostadestraat 279D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012076540"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738450,
+     "lngLat": [
+      4.9007763,
+      52.3536381
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 1154738450,
+     "lngLat": [
+      4.9007763,
+      52.3536381
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012131359",
+   "addresses": [
+    "Van Ostadestraat 279C",
+    "Van Ostadestraat 279G",
+    "Van Ostadestraat 279E",
+    "Van Ostadestraat 281"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 281-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000845218"
+    },
+    {
+     "address": "Van Ostadestraat 281",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012076526"
+    },
+    {
+     "address": "Van Ostadestraat 279C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012076534"
+    },
+    {
+     "address": "Van Ostadestraat 279G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012076541"
+    },
+    {
+     "address": "Van Ostadestraat 279E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012076542"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012145496",
+   "addresses": [
+    "Van Ostadestraat 283",
+    "Van Ostadestraat 283A",
+    "Van Ostadestraat 283B",
+    "Van Ostadestraat 283D",
+    "Van Ostadestraat 283C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 283-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000845226"
+    },
+    {
+     "address": "Van Ostadestraat 283-O",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000845227"
+    },
+    {
+     "address": "Van Ostadestraat 283A",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012076527"
+    },
+    {
+     "address": "Van Ostadestraat 283B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012076535"
+    },
+    {
+     "address": "Van Ostadestraat 283D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012076543"
+    },
+    {
+     "address": "Van Ostadestraat 283C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012076544"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161354",
+   "addresses": [
+    "Van Ostadestraat 285",
+    "Van Ostadestraat 287B",
+    "Van Ostadestraat 287D",
+    "Van Ostadestraat 287F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 285-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000845234"
+    },
+    {
+     "address": "Van Ostadestraat 287B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012076536"
+    },
+    {
+     "address": "Van Ostadestraat 287D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012076546"
+    },
+    {
+     "address": "Van Ostadestraat 287F",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012076545"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162343",
+   "addresses": [
+    "Van Ostadestraat 287",
+    "Van Ostadestraat 287A",
+    "Van Ostadestraat 287C",
+    "Van Ostadestraat 287G",
+    "Van Ostadestraat 287E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 287-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000845242"
+    },
+    {
+     "address": "Van Ostadestraat 287A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012076529"
+    },
+    {
+     "address": "Van Ostadestraat 287C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012076537"
+    },
+    {
+     "address": "Van Ostadestraat 287G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012076547"
+    },
+    {
+     "address": "Van Ostadestraat 287E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012076548"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158904",
+   "addresses": [
+    "Van Ostadestraat 289",
+    "Van Ostadestraat 289B",
+    "Van Ostadestraat 289D",
+    "Van Ostadestraat 289C",
+    "Van Ostadestraat 289A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 289-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000845252"
+    },
+    {
+     "address": "Van Ostadestraat 289B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012076538"
+    },
+    {
+     "address": "Van Ostadestraat 289D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012076549"
+    },
+    {
+     "address": "Van Ostadestraat 289C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012076550"
+    },
+    {
+     "address": "Van Ostadestraat 289A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012076530"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166363",
+   "addresses": [
+    "Van Ostadestraat 291"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 291-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845260"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166343",
+   "addresses": [
+    "Van Ostadestraat 293"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 293-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000845264"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738448,
+     "lngLat": [
+      4.9012515,
+      52.3537266
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    },
+    {
+     "type": "way",
+     "id": 1154738448,
+     "lngLat": [
+      4.9012515,
+      52.3537266
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    }
+   ]
+  }
+ ]
+}

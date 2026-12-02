@@ -1,0 +1,443 @@
+{
+ "street": "Van Ostadestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012237071",
+   "addresses": [
+    "Van Ostadestraat 149",
+    "Van Ostadestraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 149",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 283,
+     "bagId": "0363010000844801"
+    },
+    {
+     "address": "Van Ostadestraat 151-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001042116"
+    },
+    {
+     "address": "Tweede Van der Helststraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001042117"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1436385094,
+     "lngLat": [
+      4.8955288,
+      52.352791
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Van den Broek Biljarts",
+      "sport": "billiards"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "relation",
+     "id": 3685999,
+     "lngLat": [
+      4.8952437,
+      52.3528546
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1-3",
+      "addr:postcode": "1073AE",
+      "addr:street": "Tweede Van der Helststraat",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "check_date": "2024-07-23",
+      "denomination": "protestant",
+      "name": "Oranjekerk",
+      "panoramax": "bc2adf46-fd1a-479b-9c99-28ead46cd062",
+      "ref:bag": "0363100012237071",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1903",
+      "website": "http://oranjekerkamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012093572",
+   "addresses": [
+    "Van Ostadestraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 153",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 268,
+     "bagId": "0363010000844819"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2817777592,
+     "lngLat": [
+      4.895604,
+      52.3527994
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "153",
+      "addr:postcode": "1073TK",
+      "addr:street": "Van Ostadestraat",
+      "amenity": "social_facility",
+      "description": "Homeless Day stay and shelter. At first visit, Intake before entry. Artist support-activities  Showering, Changing Clothes in first hours of opening",
+      "internet_access": "yes",
+      "name": "Makom",
+      "opening_hours": "Sa,Su 10:00-16:00; Mo,Tu,We,Fr 12:30-18:30; Th closed",
+      "operator": "de regenboog groep (www.deregenboog.org)",
+      "phone": "+31 20 664 4005",
+      "social_facility": "day_care",
+      "social_facility:for": "homeless",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.deregenboog.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157026",
+   "addresses": [
+    "Van Ostadestraat 155",
+    "Van Ostadestraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 155-H",
+     "use": "industriefunctie",
+     "areaM2": 173,
+     "bagId": "0363010000844828"
+    },
+    {
+     "address": "Van Ostadestraat 157-H",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010001016787"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164600",
+   "addresses": [
+    "Van Ostadestraat 159"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 159-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000844844"
+    },
+    {
+     "address": "Van Ostadestraat 159-O",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000844845"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158459",
+   "addresses": [
+    "Van Ostadestraat 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 161-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000844853"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162531",
+   "addresses": [
+    "Van Ostadestraat 163",
+    "Van Ostadestraat 163A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 163-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000844862"
+    },
+    {
+     "address": "Van Ostadestraat 163A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012122777"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164770",
+   "addresses": [
+    "Van Ostadestraat 165",
+    "Van Ostadestraat 165F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 165-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000844873"
+    },
+    {
+     "address": "Van Ostadestraat 165F",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012122778"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154751617,
+     "lngLat": [
+      4.8961382,
+      52.3528202
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1154751617,
+     "lngLat": [
+      4.8961382,
+      52.3528202
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012163891",
+   "addresses": [
+    "Van Ostadestraat 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 167-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000844885"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161395",
+   "addresses": [
+    "Van Ostadestraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 169-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000844895"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162333",
+   "addresses": [
+    "Van Ostadestraat 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 171-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000844905"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161862",
+   "addresses": [
+    "Van Ostadestraat 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 173-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000844914"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012161115",
+   "addresses": [
+    "Van Ostadestraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 175-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000844923"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012235943",
+   "addresses": [
+    "Van Ostadestraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 177-H",
+     "use": "industriefunctie",
+     "areaM2": 243,
+     "bagId": "0363010000844935"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165382",
+   "addresses": [
+    "Van Ostadestraat 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 179-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000844945"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154751620,
+     "lngLat": [
+      4.8966475,
+      52.3529039
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1154751620,
+     "lngLat": [
+      4.8966475,
+      52.3529039
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165398",
+   "addresses": [
+    "Van Ostadestraat 181"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 181-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000844956"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162327",
+   "addresses": [
+    "Van Ostadestraat 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Van Ostadestraat 183-H",
+     "use": "woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000844968"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

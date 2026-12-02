@@ -1,0 +1,219 @@
+{
+ "street": "Admiraal De Ruijterweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012097383",
+   "addresses": [
+    "Admiraal De Ruijterweg 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 97-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 234,
+     "bagId": "0363010000559255"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153020",
+   "addresses": [
+    "Admiraal De Ruijterweg 99",
+    "Admiraal De Ruijterweg 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 99-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000559260"
+    },
+    {
+     "address": "Admiraal De Ruijterweg 101-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000559268"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158688",
+   "addresses": [
+    "Admiraal De Ruijterweg 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 103-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000559275"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012155747",
+   "addresses": [
+    "Admiraal De Ruijterweg 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 105-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000559283"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012153580",
+   "addresses": [
+    "Admiraal De Ruijterweg 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 107-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000559291"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165566",
+   "addresses": [
+    "Admiraal De Ruijterweg 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 109-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 331,
+     "bagId": "0363010000960361"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5775642774,
+     "lngLat": [
+      4.8589485,
+      52.3725182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "109",
+      "addr:postcode": "1056EV",
+      "addr:street": "Admiraal De Ruijterweg",
+      "amenity": "pharmacy",
+      "branch": "De Krommerdt",
+      "brand": "Benu",
+      "brand:wikidata": "Q62562792",
+      "healthcare": "pharmacy",
+      "name": "Benu",
+      "opening_hours": "Mo-Fr 08:00-17:30",
+      "website": "https://www.benuapotheek.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012158456",
+   "addresses": [
+    "Admiraal De Ruijterweg 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 111-H",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010000987843"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012166184",
+   "addresses": [
+    "Admiraal De Ruijterweg 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 113-H",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000559314"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012162568",
+   "addresses": [
+    "Admiraal De Ruijterweg 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 115-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000559322"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158914",
+   "addresses": [
+    "Admiraal De Ruijterweg 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 117-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000559330"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012160184",
+   "addresses": [
+    "Admiraal De Ruijterweg 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Admiraal De Ruijterweg 119-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000559338"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "street": "Cornelis Dirkszstraat",
+ "seed": "0363100012133793",
+ "members": [
+  "0363100012133793",
+  "0363100012128218"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062355",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012255037"
+  },
+  {
+   "pandId": "0363100012064366",
+   "reason": "frontage 90.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012064880",
+   "reason": "frontage 77.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012070437",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012086105"
+  },
+  {
+   "pandId": "0363100012071876",
+   "reason": "frontage 78.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012079536",
+   "reason": "frontage 71.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012080079",
+   "reason": "frontage 97.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012083434",
+   "reason": "frontage 141.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012085888",
+   "reason": "frontage 35.6 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012086477",
+   "reason": "frontage 46.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012090327",
+   "reason": "frontage 78.3 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012092257",
+   "reason": "frontage 84.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012095939",
+   "reason": "frontage 45.6 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012097383",
+   "reason": "frontage 37.3 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012097978",
+   "reason": "frontage 36.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012098004",
+   "reason": "frontage 46.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012098959",
+   "reason": "frontage 76.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012102124",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012086105"
+  },
+  {
+   "pandId": "0363100012102503",
+   "reason": "frontage 38.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012104601",
+   "reason": "frontage 32.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012105518",
+   "reason": "frontage 65.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012105930",
+   "reason": "frontage 30.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012106800",
+   "reason": "frontage 96.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012112725",
+   "reason": "frontage 98.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012118193",
+   "reason": "frontage 83.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012119468",
+   "reason": "frontage 36.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012122245",
+   "reason": "frontage 46.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012124828",
+   "reason": "frontage 46.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012126877",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012128478",
+   "reason": "frontage 37.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012128497",
+   "reason": "frontage 37.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012129042",
+   "reason": "frontage 38.3 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012132952",
+   "reason": "frontage 79.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012135134",
+   "reason": "frontage 59.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012136329",
+   "reason": "frontage 37.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012137750",
+   "reason": "frontage 135.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012138537",
+   "reason": "frontage 88.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012138628",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012142454",
+   "reason": "frontage 133.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012144121",
+   "reason": "frontage 45.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012145588",
+   "reason": "frontage 38.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012148911",
+   "reason": "frontage 31.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012149028",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012097181"
+  },
+  {
+   "pandId": "0363100012152459",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153020",
+   "reason": "frontage 42.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153250",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153312",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153580",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153629",
+   "reason": "frontage 86.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012153673",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012154409",
+   "reason": "frontage 103.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012155747",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012155829",
+   "reason": "frontage 92.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012155963",
+   "reason": "frontage 107.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012156134",
+   "reason": "frontage 84.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012156407",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012156919",
+   "reason": "frontage 87.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012157149",
+   "reason": "frontage 76.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012157379",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012157646",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012158391",
+   "reason": "frontage 70.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012158456",
+   "reason": "frontage 75.3 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012158510",
+   "reason": "frontage 92.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012158688",
+   "reason": "frontage 49.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012158914",
+   "reason": "frontage 94.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012159654",
+   "reason": "frontage 71.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012160184",
+   "reason": "frontage 102.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012160851",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012161059",
+   "reason": "frontage 89.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012161067",
+   "reason": "frontage 76.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012161328",
+   "reason": "frontage 95.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012161979",
+   "reason": "frontage 96.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012162568",
+   "reason": "frontage 87.6 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012163410",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012164154",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012164622",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012164724",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012164803",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012164924",
+   "reason": "frontage 102.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012165566",
+   "reason": "frontage 63.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012166184",
+   "reason": "frontage 80.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012166491",
+   "reason": "frontage 83.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012166604",
+   "reason": "frontage 78.6 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012166785",
+   "reason": "frontage 47.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012184013",
+   "reason": "frontage 86.6 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012184014",
+   "reason": "frontage 85.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012184015",
+   "reason": "frontage 74.8 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012190499",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012133793"
+  },
+  {
+   "pandId": "0363100012191655",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012121288"
+  },
+  {
+   "pandId": "0363100012191660",
+   "reason": "frontage 37.0 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012191661",
+   "reason": "frontage 36.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012191750",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012090895"
+  },
+  {
+   "pandId": "0363100012201469",
+   "reason": "frontage 95.7 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012204344",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012133793"
+  },
+  {
+   "pandId": "0363100012209798",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012081706"
+  },
+  {
+   "pandId": "0363100012210166",
+   "reason": "frontage 30.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012213221",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012217594",
+   "reason": "frontage 39.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012217634",
+   "reason": "frontage 32.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012221136",
+   "reason": "sightline to Cornelis Dirkszstraat crosses 0363100012081706"
+  },
+  {
+   "pandId": "0363100012221414",
+   "reason": "no frontage on Cornelis Dirkszstraat: No footprint edge faces Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012224862",
+   "reason": "frontage 81.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012227713",
+   "reason": "frontage 34.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012229091",
+   "reason": "frontage 36.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012229167",
+   "reason": "frontage 35.9 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012231960",
+   "reason": "frontage 34.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012234734",
+   "reason": "frontage 31.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012235827",
+   "reason": "frontage 37.5 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012235903",
+   "reason": "frontage 41.1 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012236278",
+   "reason": "frontage 85.4 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012236352",
+   "reason": "frontage 85.2 m from Cornelis Dirkszstraat"
+  },
+  {
+   "pandId": "0363100012080007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012081706",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085099",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085264",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012086105",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012087560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012090895",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012091522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012097181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012100953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012121288",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012255037",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012133793",
+   "alongM": 0,
+   "widthM": 6.48,
+   "eavesM": 14.69,
+   "roofMaxM": 17.66,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012128218",
+   "alongM": 9.38,
+   "widthM": 12.31,
+   "eavesM": 14.6,
+   "roofMaxM": 18.35,
+   "storeys3dbag": 0,
+   "builtYear": 1954,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "street": "Witte de Withstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012089247",
+   "addresses": [
+    "Witte de Withstraat 30",
+    "Witte de Withstraat 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000874470"
+    },
+    {
+     "address": "Witte de Withstraat 30A-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000979990"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012135092",
+   "addresses": [
+    "Witte de Withstraat 28A",
+    "Witte de Withstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 28A-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000874462"
+    },
+    {
+     "address": "Witte de Withstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000984727"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012118037",
+   "addresses": [
+    "Witte de Withstraat 26",
+    "Witte de Withstraat 26A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 26A-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000874450"
+    },
+    {
+     "address": "Witte de Withstraat 26-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 259,
+     "bagId": "0363010000977455"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095534",
+   "addresses": [
+    "Witte de Withstraat 24",
+    "Witte de Withstraat 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 24-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000874435"
+    },
+    {
+     "address": "Witte de Withstraat 24A-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000874439"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086055",
+   "addresses": [
+    "Witte de Withstraat 22",
+    "Witte de Withstraat 22A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 22A-H",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000874427"
+    },
+    {
+     "address": "Witte de Withstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000874423"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012139265",
+   "addresses": [
+    "Witte de Withstraat 20",
+    "Witte de Withstraat 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 20A-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000874415"
+    },
+    {
+     "address": "Witte de Withstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000874411"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012123630",
+   "addresses": [
+    "Witte de Withstraat 12",
+    "Witte de Withstraat 14",
+    "Witte de Withstraat 16",
+    "Witte de Withstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 12",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000874387"
+    },
+    {
+     "address": "Witte de Withstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000874406"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012073539",
+   "addresses": [
+    "Witte de Withstraat 4",
+    "Witte de Withstraat 6",
+    "Witte de Withstraat 8",
+    "Witte de Withstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Witte de Withstraat 4",
+     "use": "winkelfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000865978"
+    },
+    {
+     "address": "Witte de Withstraat 10",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000874383"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4548147149,
+     "lngLat": [
+      4.8596981,
+      52.3651321
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1057XV",
+      "addr:street": "Witte de Withstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Meneer de Wit Heeft Honger",
+      "website": "https://www.meneerdewitheefthonger.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

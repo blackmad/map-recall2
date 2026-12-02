@@ -1,0 +1,480 @@
+{
+ "street": "Chasséstraat",
+ "seed": "0363100012063930",
+ "members": [
+  "0363100012063930",
+  "0363100012119055",
+  "0363100012110717",
+  "0363100012100711",
+  "0363100012063272"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012063272 (face continues: 191529 122636 154970)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062840",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012064390",
+   "reason": "frontage 78.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012066665",
+   "reason": "frontage 68.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012067190",
+   "reason": "frontage 61.3 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012068149",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012069965",
+   "reason": "sightline to Chasséstraat crosses 0363100012062840"
+  },
+  {
+   "pandId": "0363100012070740",
+   "reason": "frontage 67.3 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012071551",
+   "reason": "frontage 94.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012073544",
+   "reason": "frontage 64.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012075898",
+   "reason": "frontage 67.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012077545",
+   "reason": "frontage 62.8 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012077636",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012079204",
+   "reason": "sightline to Chasséstraat crosses 0363100012130892"
+  },
+  {
+   "pandId": "0363100012086338",
+   "reason": "frontage 61.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012086461",
+   "reason": "frontage 30.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012086952",
+   "reason": "frontage 75.4 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012088278",
+   "reason": "frontage 44.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012090534",
+   "reason": "frontage 93.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012092148",
+   "reason": "frontage 67.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012094504",
+   "reason": "frontage 62.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012096973",
+   "reason": "frontage 79.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012099142",
+   "reason": "frontage 91.8 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012100603",
+   "reason": "frontage 92.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012103739",
+   "reason": "frontage 93.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012106856",
+   "reason": "sightline to Chasséstraat crosses 0363100012151479"
+  },
+  {
+   "pandId": "0363100012107279",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012108130",
+   "reason": "frontage 90.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012108289",
+   "reason": "frontage 68.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012112974",
+   "reason": "frontage 65.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012113775",
+   "reason": "sightline to Chasséstraat crosses 0363100012130892"
+  },
+  {
+   "pandId": "0363100012113967",
+   "reason": "frontage 88.8 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012114520",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012115293",
+   "reason": "frontage 91.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012115435",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012116594",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012123417",
+   "reason": "frontage 64.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012126566",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012129342",
+   "reason": "frontage 100.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012130660",
+   "reason": "sightline to Chasséstraat crosses 0363100012150110"
+  },
+  {
+   "pandId": "0363100012132555",
+   "reason": "frontage 64.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012132592",
+   "reason": "frontage 69.2 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012133146",
+   "reason": "frontage 92.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012135193",
+   "reason": "frontage 62.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012136309",
+   "reason": "frontage 70.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012138782",
+   "reason": "sightline to Chasséstraat crosses 0363100012061956"
+  },
+  {
+   "pandId": "0363100012144697",
+   "reason": "frontage 61.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012146270",
+   "reason": "frontage 74.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012147065",
+   "reason": "frontage 49.3 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012149826",
+   "reason": "frontage 72.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012149979",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012152120",
+   "reason": "frontage 63.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012184219",
+   "reason": "frontage 58.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012184658",
+   "reason": "frontage 57.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012186111",
+   "reason": "frontage 89.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012189049",
+   "reason": "frontage 56.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012190886",
+   "reason": "frontage 58.3 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012191530",
+   "reason": "sightline to Chasséstraat crosses 0363100012122636"
+  },
+  {
+   "pandId": "0363100012191544",
+   "reason": "frontage 36.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012192309",
+   "reason": "sightline to Chasséstraat crosses 0363100012062840"
+  },
+  {
+   "pandId": "0363100012192533",
+   "reason": "frontage 61.9 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012193033",
+   "reason": "frontage 57.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012194309",
+   "reason": "frontage 62.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012194310",
+   "reason": "frontage 56.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012200147",
+   "reason": "sightline to Chasséstraat crosses 0363100012119055"
+  },
+  {
+   "pandId": "0363100012201897",
+   "reason": "sightline to Chasséstraat crosses 0363100012093819"
+  },
+  {
+   "pandId": "0363100012203707",
+   "reason": "frontage 56.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012205459",
+   "reason": "frontage 69.4 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012206054",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012207003",
+   "reason": "sightline to Chasséstraat crosses 0363100012110717"
+  },
+  {
+   "pandId": "0363100012207405",
+   "reason": "frontage 90.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012208462",
+   "reason": "frontage 57.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012209140",
+   "reason": "frontage 57.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012211107",
+   "reason": "sightline to Chasséstraat crosses 0363100012119055"
+  },
+  {
+   "pandId": "0363100012213645",
+   "reason": "sightline to Chasséstraat crosses 0363100012100711"
+  },
+  {
+   "pandId": "0363100012214311",
+   "reason": "frontage 93.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012214470",
+   "reason": "frontage 52.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012215627",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012216509",
+   "reason": "sightline to Chasséstraat crosses 0363100012063930"
+  },
+  {
+   "pandId": "0363100012217405",
+   "reason": "frontage 87.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012218126",
+   "reason": "frontage 92.0 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012220122",
+   "reason": "frontage 71.3 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012221316",
+   "reason": "sightline to Chasséstraat crosses 0363100012100711"
+  },
+  {
+   "pandId": "0363100012222511",
+   "reason": "no frontage on Chasséstraat: No footprint edge faces Chasséstraat"
+  },
+  {
+   "pandId": "0363100012222966",
+   "reason": "frontage 55.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012223313",
+   "reason": "sightline to Chasséstraat crosses 0363100012062840"
+  },
+  {
+   "pandId": "0363100012224756",
+   "reason": "frontage 70.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012226381",
+   "reason": "sightline to Chasséstraat crosses 0363100012063272"
+  },
+  {
+   "pandId": "0363100012231496",
+   "reason": "frontage 54.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012231841",
+   "reason": "frontage 56.6 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012232373",
+   "reason": "sightline to Chasséstraat crosses 0363100012063930"
+  },
+  {
+   "pandId": "0363100012233248",
+   "reason": "frontage 62.5 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012235450",
+   "reason": "frontage 38.7 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012235685",
+   "reason": "sightline to Chasséstraat crosses 0363100012110717"
+  },
+  {
+   "pandId": "0363100012238346",
+   "reason": "frontage 113.1 m from Chasséstraat"
+  },
+  {
+   "pandId": "0363100012061956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012080099",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012093819",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012129282",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012130892",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012150110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012151479",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012063930",
+   "alongM": 0,
+   "widthM": 17.17,
+   "eavesM": 14.87,
+   "roofMaxM": 14.88,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012119055",
+   "alongM": 17.12,
+   "widthM": 17.08,
+   "eavesM": 14.9,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012110717",
+   "alongM": 34.16,
+   "widthM": 16.99,
+   "eavesM": 14.93,
+   "roofMaxM": 14.93,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012100711",
+   "alongM": 51.07,
+   "widthM": 16.85,
+   "eavesM": 14.84,
+   "roofMaxM": 15.06,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012063272",
+   "alongM": 61.47,
+   "widthM": 3.96,
+   "eavesM": 15.01,
+   "roofMaxM": 17.51,
+   "storeys3dbag": 5,
+   "builtYear": 1923,
+   "uncertainty": []
+  }
+ ]
+}

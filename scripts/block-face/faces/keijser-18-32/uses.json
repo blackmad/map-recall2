@@ -1,0 +1,188 @@
+{
+ "street": "Henrick de Keijserstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112876",
+   "addresses": [
+    "Henrick de Keijserstraat 30",
+    "Henrick de Keijserstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 32",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000663572"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012076315",
+   "addresses": [
+    "Henrick de Keijserstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663565"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012079501",
+   "addresses": [
+    "Henrick de Keijserstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000663560"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085893,
+     "lngLat": [
+      4.8974578,
+      52.3520128
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1155085893,
+     "lngLat": [
+      4.8974578,
+      52.3520128
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012110471",
+   "addresses": [
+    "Henrick de Keijserstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000663553"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155085893,
+     "lngLat": [
+      4.8974578,
+      52.3520128
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "way",
+     "id": 1155085893,
+     "lngLat": [
+      4.8974578,
+      52.3520128
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012103798",
+   "addresses": [
+    "Henrick de Keijserstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000663545"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012100288",
+   "addresses": [
+    "Henrick de Keijserstraat 18",
+    "Henrick de Keijserstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Henrick de Keijserstraat 18",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012086770"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3922145296,
+     "lngLat": [
+      4.8972987,
+      52.3521741
+     ],
+     "tags": {
+      "name": "Love Cycle",
+      "opening_hours": "Tu,We,Fr 10:00-17:00; Th,Sa 10:00-16:00",
+      "service:bicycle:pump": "yes",
+      "shop": "bicycle",
+      "website": "https://fietsenmakerij-love-cycle.business.site/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

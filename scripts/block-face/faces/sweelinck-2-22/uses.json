@@ -1,0 +1,273 @@
+{
+ "street": "Tweede Sweelinckstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012112991",
+   "addresses": [
+    "Tweede Sweelinckstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 22-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000553903"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012072825",
+   "addresses": [
+    "Tweede Sweelinckstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000553899"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163019",
+   "addresses": [
+    "Tweede Sweelinckstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000553896"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738468,
+     "lngLat": [
+      4.8995229,
+      52.3536003
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "way",
+     "id": 1154738468,
+     "lngLat": [
+      4.8995229,
+      52.3536003
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012148417",
+   "addresses": [
+    "Tweede Sweelinckstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000553893"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158494",
+   "addresses": [
+    "Tweede Sweelinckstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000553890"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012158225",
+   "addresses": [
+    "Tweede Sweelinckstraat 12"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012157888",
+   "addresses": [
+    "Tweede Sweelinckstraat 10"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10865199661,
+     "lngLat": [
+      4.8993719,
+      52.3537503
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "capacity": "50",
+      "noname": "yes",
+      "panoramax": "d48d4ef6-0579-42b8-b9a3-0c1be8cc98e3"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236828",
+   "addresses": [
+    "Tweede Sweelinckstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000991480"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165529",
+   "addresses": [
+    "Tweede Sweelinckstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000553867"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2507144204,
+     "lngLat": [
+      4.899233,
+      52.3538478
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1073EH",
+      "addr:street": "Tweede Sweelinckstraat",
+      "amenity": "cafe",
+      "check_date": "2025-09-06",
+      "contact:instagram": "https://www.instagram.com/sol.coffeebar",
+      "name": "Sol Coffee Bar",
+      "outdoor_seating": "yes",
+      "source": "survey",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155743",
+   "addresses": [
+    "Tweede Sweelinckstraat 2",
+    "Tweede Sweelinckstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Sweelinckstraat 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 233,
+     "bagId": "0363010000553854"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012568053"
+    },
+    {
+     "address": "Tweede Sweelinckstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012568054"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1154738467,
+     "lngLat": [
+      4.8993318,
+      52.3539385
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "way",
+     "id": 1154738467,
+     "lngLat": [
+      4.8993318,
+      52.3539385
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  }
+ ]
+}

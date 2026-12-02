@@ -1,0 +1,41 @@
+{
+ "street": "Jan van Galenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012075353",
+   "addresses": [
+    "Jan van Galenstraat 131D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 131D",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000687370"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012150748",
+   "addresses": [
+    "Jan van Galenstraat 131E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan van Galenstraat 131E",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000687371"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

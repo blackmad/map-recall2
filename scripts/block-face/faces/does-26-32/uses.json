@@ -1,0 +1,73 @@
+{
+ "street": "Pieter van der Doesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012122245",
+   "addresses": [
+    "Pieter van der Doesstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776067"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012086477",
+   "addresses": [
+    "Pieter van der Doesstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000776060"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012098004",
+   "addresses": [
+    "Pieter van der Doesstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Pieter van der Doesstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000776053"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012095939",
+   "addresses": [
+    "Pieter van der Doesstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Krommertstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000713668"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

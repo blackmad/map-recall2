@@ -1,0 +1,167 @@
+{
+ "street": "Toldwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012150662",
+   "addresses": [
+    "Toldwarsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 14-H",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000828739"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12925748631,
+     "lngLat": [
+      4.9011461,
+      52.351919
+     ],
+     "tags": {
+      "amenity": "waste_disposal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012078914",
+   "addresses": [
+    "Toldwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000828735"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012061752",
+   "addresses": [
+    "Toldwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000828731"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012085646",
+   "addresses": [
+    "Toldwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000828726"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 1155120145,
+     "lngLat": [
+      4.9011173,
+      52.3521487
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "way",
+     "id": 1155120145,
+     "lngLat": [
+      4.9011173,
+      52.3521487
+     ],
+     "tags": {
+      "amenity": "parking",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012092241",
+   "addresses": [
+    "Toldwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000828719"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012143087",
+   "addresses": [
+    "Toldwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000828715"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012068027",
+   "addresses": [
+    "Toldwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Toldwarsstraat 2-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000828708"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}
