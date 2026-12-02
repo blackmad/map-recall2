@@ -6,15 +6,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {settleGroundRuns, type GroundPlot, type GroundRead, type Rgb} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
+import {otherFinish, settleGroundRuns, type GroundPlot, type GroundRead, type Rgb} from '../../../src/canalRecall/blockFace/lean/groundRun.ts';
 import type {FaceDesigns} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import {designsFromIntent, expandToIntent} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {readRaw, type Raw} from './windowSize.ts';
 
-const lum = (c: Rgb) => c[0] + c[1] + c[2];
-/** Another finish: a luminance ratio out of `[0.7, 1.5]` (sun and shade on one stucco stay inside) or another hue. */
-const otherFinish = (c: Rgb, band: Rgb) => { const k = lum(c) / Math.max(1, lum(band)); const hue = Math.hypot(...([0, 1, 2] as const).map(j => c[j] / Math.max(1, lum(c)) - band[j] / Math.max(1, lum(band)))); return k < 0.7 || k > 1.5 || hue > 0.06; };
 const med = (v: Rgb[]): Rgb | null => {
   if (!v.length) return null;
   const m = (k: 0 | 1 | 2) => { const s = v.map(x => x[k]).sort((a, b) => a - b); return s[s.length >> 1]; };
@@ -39,7 +36,7 @@ export function groundRead(raw: Raw, px: [number, number], ppm: number, groundTo
   let off = 0;
   for (let y = 0.85 * groundTopM; y <= groundTopM + 1.5; y += 0.05) {
     const c = row(y);
-    if (c && otherFinish(c, colour)) { if (++off === 6) return {colour, topM: Math.round((y - 0.25) * 100) / 100}; }
+    if (c && otherFinish(c, colour, {lo: 0.7, lum: 1.5, hue: 0.06})) { if (++off === 6) return {colour, topM: Math.round((y - 0.25) * 100) / 100}; }
     else off = 0;
   }
   return {colour, topM: null};

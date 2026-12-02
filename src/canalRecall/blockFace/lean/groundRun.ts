@@ -4,8 +4,8 @@
  * drew each plot's ground on its own, so the ground storey tops stepped 3.90 / 3.90 / 4.29 / 4.30 m along the run.
  *
  * As `seriesFamily` keeps one brick and `seriesCell` one window cell, a run keeps one ground: neighbouring plots whose
- * fronts draw a ground front (`groundFront`) and whose strip ground bands read one finish (RGB distance under
- * `colourDelta`) form a run, and the run settles
+ * fronts draw a ground front (`groundFront`) and whose strip ground bands read one finish (`otherFinish`: luminance
+ * ratio and hue) form a run, and the run settles
  *  - one ground storey top: the strip's line where the painted ground band ends (the median over the run's plots, when
  *    they agree within `spread`), else the median of the drawn tops; a plot more than `tol` off moves its ground storey
  *    top there and takes the difference from the storey over it, so the eaves stay where they were;
@@ -16,8 +16,9 @@
 import type {FaceDesigns} from './designs.ts';
 
 export const GROUND_RUN = {
-  /** RGB distance between two plots' strip ground bands that still reads as one finish. */
-  colourDelta: 40,
+  /** Two ground bands are one finish while their luminance ratio stays in `[1 / lum, lum]` (sun and shade on one stucco:
+   *  hals-5-19 plots 2-3 read 303 / 418) and their hue (chromaticity distance) within `hue`. */
+  lum: 1.5, hue: 0.06,
   /** Measured tops of a run that agree within this (m) are the photo's one line. */
   spread: 0.5,
   /** A plot's ground storey top this far (m) from the run's line moves. */
@@ -32,7 +33,13 @@ export interface GroundRead { colour: Rgb | null; topM: number | null }
 /** One plot as drawn: its design and its front 0's storey heights in metres (facade-compare `storeyHeightsM`). */
 export interface GroundPlot { pandId: string; design: string; storeyHeightsM: number[]; groundStoreys: number }
 
-const dist = (a: Rgb, b: Rgb) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const lumOf = (c: Rgb) => c[0] + c[1] + c[2];
+/** Another finish: a luminance ratio out of `[1 / lum, lum]` or another hue. */
+export function otherFinish(c: Rgb, band: Rgb, r: {lum: number; hue: number; lo?: number} = GROUND_RUN): boolean {
+  const lc = Math.max(1, lumOf(c)), lb = Math.max(1, lumOf(band)), k = lc / lb;
+  const hue = Math.hypot(c[0] / lc - band[0] / lb, c[1] / lc - band[1] / lb, c[2] / lc - band[2] / lb);
+  return k < (r.lo ?? 1 / r.lum) || k > r.lum || hue > r.hue;
+}
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
@@ -57,7 +64,7 @@ export function groundRuns(fd: FaceDesigns, reads: (GroundRead | null)[], r = GR
     const g = groundOf(fd, i), c = reads[i]?.colour ?? null;
     if (!g || !c) { close(); return; }
     const prev = cur.length ? reads[cur.at(-1)!]?.colour : null;
-    if (prev && dist(prev, c) > r.colourDelta) close();
+    if (prev && otherFinish(c, prev, r)) close();
     cur.push(i);
   });
   close();
@@ -72,9 +79,12 @@ export function settleGroundRuns(fd: FaceDesigns, plots: GroundPlot[], reads: (G
     const usable = run.filter(i => plots[i] && plots[i].groundStoreys === 1 && plots[i].storeyHeightsM.length >= 2);
     if (usable.length < 2) continue;
     const pands = run.map(i => fd.plots[i].pandId), short = (i: number) => fd.plots[i].pandId.slice(-6);
-    const tops = usable.map(i => reads[i]?.topM).filter((v): v is number => typeof v === 'number');
+    // The strip's line: the measured tops near their median (a plot whose scan ran into a sunlit patch or a sign is an
+    // outlier), when they are at least half the run.
+    const all = usable.map(i => reads[i]?.topM).filter((v): v is number => typeof v === 'number');
+    const mid = all.length ? median(all) : 0, tops = all.filter(v => Math.abs(v - mid) <= r.spread / 2);
     const drawn = usable.map(i => plots[i].storeyHeightsM[0]);
-    const measured = tops.length * 2 >= usable.length && Math.max(...tops) - Math.min(...tops) <= r.spread;
+    const measured = tops.length >= 2 && tops.length * 2 >= usable.length;
     const top = r2(measured ? median(tops) : median(drawn)), notes: string[] = [], moved: string[] = [];
     for (const i of usable) {
       const p = fd.plots[i], h = plots[i].storeyHeightsM, delta = top - h[0];

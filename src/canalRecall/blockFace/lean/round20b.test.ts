@@ -131,7 +131,12 @@ test('ground run (hals-5-19): neighbouring ground fronts reading one finish keep
   assert.equal(fd.designs[2].type.body.storeyHeights[0], 4.25, 'the type body (drawn on p4 too) stays');
   assert.equal(fd.designs[1].design.fronts[0].groundFront.colour, 'cream-painted');
   assert.match(fd.designs[0].design.notes.at(-1), /lean ground run/);
-  // Measured lines that disagree: the median drawn top.
-  const fd2 = JSON.parse(JSON.stringify({...fd, plots: fd.plots}));
-  assert.equal(settleGroundRuns(fd2, plots, [{colour: cream, topM: 3.2}, {colour: cream, topM: 4.55}, {colour: cream, topM: 4.6}, null])[0].source, 'drawn');
+  // One outlier among agreeing lines is dropped; two lines that disagree fall back to the median drawn top.
+  const again = () => JSON.parse(JSON.stringify(fd));
+  assert.equal(settleGroundRuns(again(), plots, [{colour: cream, topM: 3.2}, {colour: cream, topM: 4.55}, {colour: cream, topM: 4.6}, null])[0].topM, 4.57);
+  assert.equal(settleGroundRuns(again(), plots, [{colour: cream, topM: 3.2}, {colour: cream, topM: 4.55}, {colour: cream, topM: null}, null])[0].source, 'drawn');
+  // Sun and shade on one stucco stay one finish; brick under it does not.
+  const {otherFinish} = await import('./groundRun.ts');
+  assert.equal(otherFinish([157, 145, 116], [118, 102, 83]), false);
+  assert.equal(otherFinish([67, 54, 44], [118, 102, 83]), true);
 });
