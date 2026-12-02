@@ -31,6 +31,23 @@ Each was measured on at least two dated panorama frames against a white referenc
 
 The sweep listed 213 landmarks whose brick still draws the default or a near-default orange. It is ranked by distance from the Dam and is in `artifacts/landmark-r6/orange-sweep.tsv` of the landmark-r6 lane. The Beurs van Berlage, Oude Kerk, Walloon Church and Scheltema were tried and had no usable white reference or crop.
 
+## Landmark front pick: the real front, not a neighbour's wall (2026-12-02)
+
+The old pick (front-auto: select.ts `pickWall`, front.ts) went wrong in three places:
+- **Pand:** it took the BAG pand under the catalogue centre. For a church set behind houses, or a multi-pand building, that is often a house or a wing.
+- **Wall:** it ran `pickWall(fp, [])` with no neighbours, so party walls and back-court walls counted as exposed. It also dropped walls under 3 m, which lost the Kleine Trippenhuis front (2.4 m).
+- **Camera:** it ranked panoramas by distance and angle only, with no check for buildings in the way.
+
+`scripts/pand-reference/landmark-front.ts` replaces it:
+- the pand is the one covering most of the catalogue outline;
+- neighbours are obstacles, walls down to 2 m count, and a wall needs at least 6 m of open ground;
+- a camera counts only with a clear line to at least 2 of 3 points on the wall;
+- the score is length × distinct capture days (cap 16) × open ground.
+
+`landmark-front.test.ts` pins six landmarks to the right wall on frozen BAG and panorama fixtures. It is part of `test:landmark-kits`.
+
+Of the ten blocked landmarks, eight now get the right front: Zuiderkerk, Kleine Trippenhuis, Ronde Lutherse Kerk, Oude Kerk, Walloon Church, Amsterdam Museum, Jewish Museum, Montelbaanstoren. Still wrong: Nassaukerk (back-court wall ranked first) and De Hallen (the sawtooth yard). Only the Amsterdam Museum could be tagged: brick `#7a6859`, three dates against white frames. The others lack a white reference or a second clean date.
+
 ## Faces round 14: roofs seen over the eaves, bracketed iron balconies (2026-12-02)
 
 - **Parapet-roof false hold:** any front with a flat gable and no dormers counted as a parapet front, whatever the photo showed. The strip's skyline is the ridge, so nothing looked at the tiles above the drawn eaves. `roofSeen` (faceDefects.ts) now reads a 1 m band from 0.3 m over the eaves. Tile, slate or zinc covering 20 % or more of it means the roof is seen; leaves don't count. This released reij-28-42 plots 1–6, maes-32-42 plots 5–6 and ruysdael-59-99 plot 9. True parapets (0–0.10) still hold.

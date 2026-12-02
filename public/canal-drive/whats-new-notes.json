@@ -3,6 +3,32 @@
   "notes": [
     {
       "date": "2026-12-02",
+      "title": "The Amsterdam Museum takes its real dark brown brick",
+      "text": "The Amsterdam Museum’s long front on the Nieuwezijds Voorburgwal is now the dark brown brick of the old orphanage, measured from street photos, instead of a generic orange.",
+      "where": [
+        4.8899,
+        52.37
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-02-amsterdam-museum.jpg",
+          "alt": "The Amsterdam Museum front, before and after",
+          "caption": "The Amsterdam Museum, before | after.",
+          "guard": {
+            "panels": 2,
+            "gutter": 10,
+            "target": [
+              0.08,
+              0.3,
+              0.15,
+              0.25
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "The Maagdenhuis, the Noorderkerk and the Oude Lutherse Kerk lose the default orange",
       "text": "Three more Amsterdam landmarks lose the default orange brick. The Maagdenhuis on the Spui, the Noorderkerk on the Noordermarkt and the Oude Lutherse Kerk now take brick colours measured from street panoramas: a deep brown for the Maagdenhuis and the Noorderkerk, and a dark purple-brown for the Lutheran church.",
       "where": [
