@@ -638,6 +638,34 @@
     "no. 24's dark hood over its gable window: the kit's hoist is a beam end under the crest, so neither is drawn"
    ],
    "integratorReview": "plots 30/28 and gable placement accepted; crest redrawn as dark brick shoulder claws and a central crest instead of pale tips on every tread; hoist square dropped"
+  },
+  "projectionE1": {
+   "when": "2026-12-02",
+   "code": "717819f68d",
+   "status": "proposed: waits on David (the approved row keeps everything else)",
+   "finding": "the strip is the panorama camera's projection onto the frontage plane (cameras 10.6-11.3 m out, 2.44 m up); the approved mansard (roof.rise 0.38/0.39, 1.28-1.31 m plumb at 70 deg) reads 0.74-0.76 m on it, half the 1.3-1.4 m the strip shows beside the gables (pale zinc, rows ~223-247). Round A's 3DBAG attic (2.51-2.53 m) read 1.39-1.41 m; 3DBAG LoD2.2 2.86-2.91 m. The 1.3 m hand read was a projected height taken as plumb, and Round D's ridge cap (to 1.01 m) fitted the same mismatch plus a strip skyline that reads the pale zinc as sky (-0.19 m).",
+   "edits": [
+    {
+     "at": "types[mieris-24-30-d2].roof.rise",
+     "value": 0.72,
+     "was": 0.38,
+     "why": "plumbRise(1.35 m seen) = 2.42 m over the 14.22 m cornice at 70 deg from 10.8 m (stripProjection.ts); reads 1.36 m rendered from the panorama pose"
+    },
+    {
+     "at": "houses[109538].design.roof.rise",
+     "value": 0.74,
+     "was": 0.39,
+     "why": "the same mansard over no. 28: 2.43 m, reads 1.38 m"
+    }
+   ],
+   "intentSha256": "4505b7732ae8eae5ab610dce667dede8d73f663007cf06275280c39bea7f3028",
+   "out": "artifacts/face-e1/e1/mieris-24-30 (face-e1-20261202 worktree)",
+   "sheets": [
+    "artifacts/face-e1/sheets/mieris-24-30-mansard-pair.png",
+    "artifacts/face-e1/sheets/mieris-24-30-mansard-crop.png",
+    "artifacts/face-e1/sheets/mieris-24-30-e1.png"
+   ],
+   "verdict": "the roof should be taller: at rise 0.72/0.74 the mansard reads 1.36-1.38 m in the panorama view, level with the photo's zinc face; towers, gables, crests and claws unchanged (intent diff: the two rises only). Gates pass."
   }
  },
  "status": "failed",

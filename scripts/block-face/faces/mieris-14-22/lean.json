@@ -824,7 +824,141 @@
     "id": "colour",
     "detail": "unread (4 of 5 plots flagged by exposure: 109324 luma 158 clip 16 %, 142608 luma 167 clip 16 %, 092773 luma 172 clip 18 %, 132153 luma 165 clip 12 %): strip over drawn (linear) median 2.926 (5 plots), bar 0.8-1.25"
    }
-  ]
+  ],
+  "transferE1": {
+   "when": "2026-12-02",
+   "code": "717819f68d",
+   "status": "lane result, not staged",
+   "mode": "Round A + 5 face edits (the approved mieris-24-30 vocabulary), compiled, then anchored settle (resettle.ts --from=--anchor=) with no author and no model calls",
+   "from": "artifacts/face-r4/roundA/mieris-14-22 (face-r4-20261202 worktree)",
+   "edits": [
+    {
+     "at": "houses[109324].design (from type mieris-14-22-d1, crown \"flat\") + fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 2,
+       "to": 2
+      },
+      "cap": "flat",
+      "rise": 0.8,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.46
+     },
+     "why": "raised brick block over no. 22 right axis (strip x 133-240 of the 0-240 span; one light 1.1 m wide over axis 2 from the cornice line to about 15.7 m), meeting no. 20 at the party wall"
+    },
+    {
+     "at": "houses[142608].design (from type mieris-14-22-d1, crown \"flat\") + fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 0,
+       "to": 0
+      },
+      "cap": "flat",
+      "rise": 0.8,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.46
+     },
+     "why": "the same block over no. 20 left axis (strip x 240-340; light over axis 0)"
+    },
+    {
+     "at": "houses[136626].design (from type mieris-14-22-d1, crown \"flat\") + fronts[0].tower",
+     "value": {
+      "bays": {
+       "from": 2,
+       "to": 2
+      },
+      "cap": "flat",
+      "rise": 0.8,
+      "lights": "per-axis",
+      "lightSill": 0,
+      "lightRise": 0.46
+     },
+     "why": "raised brick block over no. 14 right axis (strip x 1127-1241, top about 16.8 m; light over axis 2)"
+    },
+    {
+     "at": "houses[092773].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.3,
+       "rise": 0.85,
+       "steps": 3
+      },
+      "crownEdge": "none",
+      "gableOrnament": {
+       "finial": "crab",
+       "stepPinnacles": "shoulders",
+       "crestFill": "shade"
+      },
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0.58,
+       "to": 1
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.6,
+       "sill": 0
+      }
+     },
+     "why": "gable over no. 18 right part, strip x 630-727: plumb brick block about 2.3 m over the cornice, stepped crest with pinnacles to about 17.6 m"
+    },
+    {
+     "at": "houses[132153].design.fronts[0] crown",
+     "value": {
+      "gable": "shouldered",
+      "shouldered": {
+       "shoulder": 2.3,
+       "rise": 0.85,
+       "steps": 3
+      },
+      "crownEdge": "none",
+      "gableOrnament": {
+       "finial": "crab",
+       "stepPinnacles": "shoulders",
+       "crestFill": "shade"
+      },
+      "cornice": "simple",
+      "crownAt": {
+       "from": 0,
+       "to": 0.42
+      },
+      "atticWindows": 1,
+      "atticSize": {
+       "span": 1.1,
+       "rise": 1.6,
+       "sill": 0
+      }
+     },
+     "why": "twin gable over no. 16 left part, strip x 727-837, the same crest"
+    }
+   ],
+   "automatic": [
+    "lean tower line (towerLine.ts): towers 109324 | 142608 meet on their party wall, strip tops 16.7 | 16.7 m: one raised block at the wall's 16.7 m",
+    "109324 and 142608 tower rise 0.8 -> 0.74 storeys (top 16.7 m)",
+    "136626 tower rise 0.8 -> 0.86 storeys (top 17.1 m)",
+    "mansard: no edit; the slate rise 0.82 (2.4 m plumb, 3DBAG-bounded) reads 0.80-0.85 m in the panorama view against the strip's 0.92-1.01 m; the projected ridge cap leaves it (plumb it read 2.40 against 0.95)"
+   ],
+   "split": "hand: 5 edits (3 plots re-expressed as own designs carrying a tower over the axis the strip shows; 2 gable crowns to the shouldered stepped crest), each from a strip read; automatic: the tower line (eaves, one shared block line across 22|20, three rises) and the roof (kept by the projected ridge cap)",
+   "windows": "read, not drawn: the strip reads windows 0.70-0.74 of the storey (median; heads at 0.68-0.73) against 0.52-0.58 drawn. windowSize.ts settleFaceWindows per own design gives a ragged row (0.54-0.81); pooled over the five-plot series it gives 0.63/0.81/0.81 with headLines 0.89, which draws heads 0.3-0.7 m over the strip's (092773's taller reads win). Not applied; trial sheet artifacts/face-e1/sheets/mieris-14-22-windows-trial.png",
+   "intentSha256": "123794b72a4a7e02121c3865fa69d11b6fb35daa38a42e2cdf6694675c7a2a54",
+   "out": "artifacts/face-e1/e1/mieris-14-22/s1 (face-e1-20261202 worktree)",
+   "sheets": [
+    "artifacts/face-e1/sheets/mieris-14-22-transfer-pair.png",
+    "artifacts/face-e1/sheets/mieris-14-22-transfer.png",
+    "artifacts/face-e1/sheets/mieris-14-22-gables-crop.png"
+   ],
+   "notDrawn": [
+    "no. 22 and no. 14 raised blocks start mid axis 1 on the strip (x 133 of 0-240; x 1127 of 988-1241); the tower covers axis 2 only (0.3 m short): no tower edge off the axis grid without moving the windows (bayWidths)",
+    "the gable and raised-block windows start about 0.6-0.8 m below the cornice, which stops at their sides; the kit runs the cornice under them",
+    "the slate mansard reads 0.95-1.0 m on the strip, 0.8 drawn: a 70 deg face at 3DBAG's 2.4 m cannot reach it (steeper face or no 0.4 m dormer setback)",
+    "dormers read about 0.3 m taller than the strip's white dormers",
+    "no. 22 and no. 14 left axes: a pale glazed roof structure to about +1.0 m"
+   ]
+  }
  },
  "designs": [
   {

@@ -24,7 +24,7 @@ import {settleFrameColours} from '../../../src/canalRecall/blockFace/lean/frameR
 import {archToneReads} from './archTone.ts';
 import {groundReads} from './groundRun.ts';
 import {storeyRowsFromRound} from './storeyRows.ts';
-import {crownSettlesFromRound} from './skyline.ts';
+import {crownSettlesFromRound, stripCameras} from './skyline.ts';
 import {settleTowerLine} from '../../../src/canalRecall/blockFace/lean/towerLine.ts';
 import {photoTopM} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
@@ -46,7 +46,7 @@ export const RESETTLE_HOOKS: ((c: HookContext) => string[] | Promise<string[]>)[
   c => storeyRowsFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, report: JSON.parse(fs.readFileSync(path.join(c.from, 'report.json'), 'utf8'))}).settled.map(x => x.receipt),
   // Round C 2-3 (crownAnchor.ts): the anchor's crowns where the strip shows them, the gable apex and the dormers (no front
   // read here: dormers only from the anchor's).
-  async c => (await crownSettlesFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, runDir: c.from, anchor: c.anchor, roofSeen: () => undefined})).map(x => x.receipt),
+  async c => (await crownSettlesFromRound(c.raw, {plots: plotFacts(c.face, c.strip), ppm: c.strip.pixelsPerMetre, fd: c.fd, runDir: c.from, anchor: c.anchor, roofSeen: () => undefined, cameras: stripCameras(c.strip)})).map(x => x.receipt),
   // Tower plots (towerLine.ts, David on mieris-24-30): eaves beside the tower, one line where two towers meet, the rise.
   c => settleTowerLine(c.fd, plotFacts(c.face, c.strip).map(p => {
     const m = c.fd.continuity.measuredEaves?.find(x => x.pand === p.pandId);
