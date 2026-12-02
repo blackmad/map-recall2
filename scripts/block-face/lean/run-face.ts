@@ -37,7 +37,7 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, flaggedPlots, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
-import {exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {exposureFlagged, exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
@@ -328,7 +328,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
     }
     // Colour patch (round 9, colourPatch.ts): each design scaled by its own plots' strip-over-drawn ratio (a strip that
     // joins a sunlit and a shaded panorama no longer darkens the sunlit plots), then kept in family by hue only.
-    const ratios = designRatios(col.ratios, fd.plots.map(p => ({pandId: p.pandId, design: p.design})), col.median);
+    const expOf = (pand: string) => run.exposure[ff.plots.findIndex(p => p.pandId === pand)];
+    const ratios = designRatios(col.ratios, fd.plots.map(p => ({pandId: p.pandId, design: p.design})), pand => { const e = expOf(pand); return !!e && !exposureFlagged(e); }, STAGE_RULES.colourReadShare);
+    if ([...ratios.values()].every(v => v === 1)) { console.log(`${face}: colour patch skipped: no design reads on a well-exposed strip`); break; }
     for (const d of fd.designs) {
       const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette;
       if (pal?.brick) pal.brick = scaleWall(pal.brick, ratios.get(d.id)!);
