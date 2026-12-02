@@ -5,7 +5,8 @@
  * overexposed strip, the judge flipping on the same misses). The rules:
  *
  *  1. Named visible defects hold: a dormer over its roof (`dormers-on-roof`), a strip gap or an undrawn stretch
- *     (`strip-gaps`, `render-gaps`, `plots-drawn`), roof mass over a parapet front (`parapet-roof`). The kit's own gates
+ *     (`strip-gaps`, `render-gaps`, `plots-drawn`), roof mass over a parapet front (`parapet-roof`), a roof drawn more
+ *     than 0.6 m over the photo's roof top (`roof-over-sky`; 0.45-0.6 m is a repair). The kit's own gates
  *     (interference, storey height, triangle budget) hold as before.
  *  2. The judge's per-plot structural misses go on a repair list; the face holds only when MORE than
  *     `STAGE_RULES.plotMissHoldShare` of its plots miss (he accepted bilder at 3/7, nassau-139 at 2/6, blasius at 4/17).
@@ -154,6 +155,16 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
         if (seen.length) holds.push({id: c.id, rule: '1', plots: seen.map(x => x.n), what: `roof mass over a parapet front on plots ${seen.map(x => x.n).join(', ')} (${c.detail})`});
         if (blind.length) repairs.push({id: c.id, rule: '1', plots: blind.map(x => x.n), what: `roof mass over a parapet front on plots ${blind.map(x => x.n).join(', ')}, unverifiable: the strip is clipped there`});
         if (!bad.length) holds.push({id: c.id, rule: '1', what: c.detail});
+        break;
+      }
+      case 'roof-over-sky': case 'roof-over-sky-near': {
+        // Rule 1 (round 15, faceDefects.ROOF_TOP): a roof drawn taller than the photo's roof top. Over holdM it holds,
+        // in the dead band it is a repair; on a clipped strip a white roof reads as sky, so it is a repair there too.
+        const bad = (c.pands ?? []).map(nOf), seen = bad.filter(n => exposedOk(n)), blind = bad.filter(n => !exposedOk(n));
+        if (c.id === 'roof-over-sky' && seen.length) holds.push({id: c.id, rule: '1', plots: seen, what: c.detail});
+        const soft = c.id === 'roof-over-sky' ? blind : bad;
+        if (soft.length) repairs.push({id: c.id, rule: '1', plots: soft, what: c.detail});
+        if (!bad.length) repairs.push({id: c.id, rule: '1', what: c.detail});
         break;
       }
       case 'souterrain':

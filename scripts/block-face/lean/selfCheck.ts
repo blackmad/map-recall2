@@ -21,7 +21,7 @@ import {windowSizeCheck, type FrontWindowReading} from '../../../src/canalRecall
 import {drawnSouterrains, faceRows, souterrainCheck, type FaceRows} from './openingRows.ts';
 import {isLeaf} from '../../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
-import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, photoTopM, roofOverSkyChecks, roofSeen, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 /**
  * Recalibration (2026-11-30, faceDefects.ts): the named visible defects (strip gaps, undrawn stretches on the render,
@@ -47,6 +47,11 @@ export async function defectChecks(a: {plots: {pandId: string; px: [number, numb
   checks.push(parapetRoofCheck(a.plots.map((p, i) => {
     const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
     return {n: i + 1, pand: p.pandId, parapet: isParapetFront(f) && !shownRoof(p.px, pp), eavesM: pp?.eavesM ?? 0, roofMaxM: pp?.roofMaxM ?? 0};
+  })));
+  // Round 15 (faceDefects.ts roofOverSkyChecks): a roof the strip shows, drawn taller than the photo's roof top.
+  checks.push(...roofOverSkyChecks(a.plots.map((p, i) => {
+    const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
+    return {n: i + 1, pand: p.pandId, gable: f.gable, seen: shownRoof(p.px, pp), roofMaxM: pp?.roofMaxM ?? 0, photoTopM: pp ? photoTopM({rgb, width: info.width, height: H}, p.px, ppm) : null};
   })));
   return {checks, exposure};
 }
