@@ -5317,18 +5317,18 @@
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam": {
-      "updatedAt": "2026-12-01T22:44:05.131Z",
-      "version": "94954a90302e22f0",
+      "updatedAt": "2026-12-01T23:49:47.344Z",
+      "version": "1663994245017436",
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.419Z",
-      "version": "eec547273f5e2dac",
+      "updatedAt": "2026-12-01T23:32:53.754Z",
+      "version": "ee00ee668f8b8945",
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.172Z",
-      "version": "1826b33658afb3f8",
+      "updatedAt": "2026-12-01T23:32:56.876Z",
+      "version": "52add35cc47a46a8",
       "dateSource": "asset-update"
     },
     "museum-amsterdam-noord": {
@@ -5562,18 +5562,18 @@
       "dateSource": "asset-update"
     },
     "nieuwe-kerk": {
-      "updatedAt": "2026-10-24T18:34:03.831Z",
-      "version": "5ee4be33beed348c",
+      "updatedAt": "2026-12-01T23:50:05.192Z",
+      "version": "050b70ce3bc6fcce",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod1": {
-      "updatedAt": "2026-10-24T18:40:08.668Z",
-      "version": "c0a3e7175c634d0b",
+      "updatedAt": "2026-12-01T23:32:53.777Z",
+      "version": "fe3e2ee7185db1d4",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.173Z",
-      "version": "af3557932e885211",
+      "updatedAt": "2026-12-01T23:32:57.524Z",
+      "version": "fddd8cf58a7caa04",
       "dateSource": "asset-update"
     },
     "nieuwendammerkerk": {
@@ -8682,18 +8682,18 @@
       "dateSource": "asset-update"
     },
     "westerkerk": {
-      "updatedAt": "2026-12-01T21:54:25.957Z",
-      "version": "e8ecbba6b515e3fd",
+      "updatedAt": "2026-12-01T22:44:08.396Z",
+      "version": "d31693c109f93a16",
       "dateSource": "asset-update"
     },
     "westerkerk.lod1": {
-      "updatedAt": "2026-12-01T21:54:43.007Z",
-      "version": "a13cec8271a3d847",
+      "updatedAt": "2026-12-01T23:32:53.736Z",
+      "version": "919aee151fe89671",
       "dateSource": "asset-update"
     },
     "westerkerk.lod2": {
-      "updatedAt": "2026-12-01T21:54:44.465Z",
-      "version": "0ce94988e65efdb2",
+      "updatedAt": "2026-12-01T23:32:55.034Z",
+      "version": "7c3f4bb3d7629797",
       "dateSource": "asset-update"
     },
     "westermoskee": {
