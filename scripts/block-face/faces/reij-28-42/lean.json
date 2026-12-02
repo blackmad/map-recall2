@@ -1,6 +1,6 @@
 {
  "face": "reij-28-42",
- "startedAt": "2026-12-02T02:38:22.059Z",
+ "startedAt": "2026-12-02T03:13:07.012Z",
  "models": {
   "author": "claude-opus-5-5",
   "judge": "claude-sonnet-5-5",
@@ -287,12 +287,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 19693,
+     "cacheCreation": 19761,
      "cacheRead": 2028,
-     "output": 4653,
-     "total": 26376
+     "output": 3776,
+     "total": 25567
     },
-    "ms": 43062,
+    "ms": 34566,
     "repair": false
    },
    {
@@ -300,18 +300,135 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 15973,
+     "cacheCreation": 15855,
      "cacheRead": 2028,
-     "output": 2542,
-     "total": 20545
+     "output": 2812,
+     "total": 20697
     },
-    "ms": 17719,
+    "ms": 21029,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 16171,
+     "cacheRead": 2028,
+     "output": 2231,
+     "total": 20432
+    },
+    "ms": 15330,
     "repair": true
    }
   ],
   "reconcile": {
-   "mismatches": [],
-   "receipts": []
+   "mismatches": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 1's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d1",
+     "n": 6,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 6's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 2's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 3's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 4's erker is white: bayWindows.finish \"painted\""
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "fix": "plot 5's erker is white: bayWindows.finish \"painted\""
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    },
+    {
+     "design": "d1",
+     "n": 6,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    },
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    },
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "erker",
+     "read": "white",
+     "drawn": "brick erker",
+     "how": "not-drawn",
+     "why": "bayWindows is a body field; a shared design cannot give one plot its own finish"
+    }
+   ]
   },
   "author": [
    {
@@ -323,10 +440,20 @@
     "firstErrors": [
      "Invalid block face reij-28-42-d1:",
      "Invalid intent reij-132830:",
+     "front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)",
      "front front0.bayWindows.storeys: expected integer 1..1"
     ],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "frontRead.erker",
+      "what": "plot 1: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     },
+     {
+      "component": "frontRead.erker",
+      "what": "plot 6: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     }
+    ]
    },
    {
     "design": "d2",
@@ -339,10 +466,28 @@
     "firstErrors": [
      "Invalid block face reij-28-42-d2:",
      "Invalid intent reij-152175:",
+     "front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)",
      "front front0.bayWindows.storeys: expected integer 1..1"
     ],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "frontRead.erker",
+      "what": "plot 2: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     },
+     {
+      "component": "frontRead.erker",
+      "what": "plot 3: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     },
+     {
+      "component": "frontRead.erker",
+      "what": "plot 4: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     },
+     {
+      "component": "frontRead.erker",
+      "what": "plot 5: read white, drawn brick erker; not drawn: bayWindows is a body field; a shared design cannot give one plot its own finish"
+     }
+    ]
    }
   ],
   "windows": [],
@@ -350,138 +495,68 @@
   "revise": [
    {
     "pass": 2,
-    "tokens": 21303,
-    "note": "The photo alternates door-left and bay-right with the mirror layout from plot to plot, and every bay window runs through both storeys. The patches make all bay windows two storeys tall and mirror plots 3, 5 and 6 to match the photo; the roof skylights are left out because the kit cannot draw them.",
+    "tokens": 19248,
+    "note": "Plots 1, 3 and 5 now have the erker in the right bay as the photo shows, and every erker is a projecting two-storey bay with cream panels; the cream cornice band is measured paint, so it was left unchanged.",
     "applied": [
      {
       "op": "set",
-      "plot": 3,
+      "plot": 1,
       "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1,1.3]",
-      "why": "Plot 3 in the photo has its paired doors on the left and the bay window on the right, mirroring the render. The wide bay is on the right."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWindows.bays",
-      "valueJson": "{\"from\":1,\"to\":1}",
-      "why": "The photo shows plot 3's bay window on the right axis."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "The bay window with sidelights is on the right axis of plot 3."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "0",
-      "why": "Plot 3's doors are on the left in the photo."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1,1.3]",
-      "why": "Plot 5 in the photo has its paired doors on the left and the bay window on the right."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWindows.bays",
-      "valueJson": "{\"from\":1,\"to\":1}",
-      "why": "The photo shows plot 5's bay window on the right axis."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
-      "why": "The bay window with sidelights is on the right axis of plot 5."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "0",
-      "why": "Plot 5's doors are on the left in the photo."
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[1.3,1]",
-      "why": "Plot 6 in the photo has the bay window on the left and the door, with a small window above it, on the right."
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "bayWindows.bays",
-      "valueJson": "{\"from\":0,\"to\":0}",
-      "why": "The photo shows plot 6's bay window on the left axis."
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "axisWindows",
-      "valueJson": "{\"0\":\"casement-sidelights-toplight\"}",
-      "why": "The bay window with sidelights is on the left axis of plot 6."
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "1",
-      "why": "Plot 6's door is on the right in the photo."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
       "front": null,
       "scope": "front",
-      "field": "grounds.erkerLeft.groundFront",
-      "valueJson": "null",
-      "why": "In the photo plot 6's ground storey is the lower half of the bay window plus the door. The groundFront draws a separate wide flat window there instead."
+      "field": "bayWidths",
+      "valueJson": "[1,1.4]",
+      "why": "In the photo plot 1 has its door and small upper window on the left and the wide erker on the right. The render puts the wide window on the left."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "axisWindows",
+      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
+      "why": "The wide window with side lights is in the right bay (the erker), not over the door."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[1,1.3]",
+      "why": "In the photo plot 3 has its double door and small upper window on the left and the erker on the right. The render has the wide window on the left."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "axisWindows",
+      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
+      "why": "The wide window with side lights is in the right bay on plot 3."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[1,1.3]",
+      "why": "In the photo plot 5 has its door and small window on the left and the erker on the right. The render mirrors this."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": null,
+      "front": null,
+      "scope": "front",
+      "field": "axisWindows",
+      "valueJson": "{\"1\":\"casement-sidelights-toplight\"}",
+      "why": "The wide window with side lights is in the right bay on plot 5."
      }
     ],
     "refused": [
@@ -489,38 +564,73 @@
       "patch": {
        "op": "set",
        "plot": null,
-       "design": "d1",
+       "design": "d2",
        "front": null,
        "scope": "front",
-       "field": "bayWindows.storeys",
-       "valueJson": "[0,1]",
-       "why": "In the photo every bay window runs through both storeys, from the ground to just under the cornice, with cream banded panels between the storeys. The render draws the bay on the upper storey only."
+       "field": "bayWindows",
+       "valueJson": "{\"bay\":0,\"storeys\":[0,1],\"cap\":\"flat\",\"finish\":\"painted\"}",
+       "why": "In the photo each erker projects through both storeys, with a cream-painted panelled spandrel between the ground and upper windows. The render shows only flat windows."
       },
-      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-132830: |  - front front0.bayWindows.storeys: expected integer 1..1"
+      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-152175: |  - front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)"
      },
      {
       "patch": {
        "op": "set",
        "plot": null,
-       "design": "d2",
+       "design": "d1",
        "front": null,
        "scope": "front",
-       "field": "bayWindows.storeys",
-       "valueJson": "[0,1]",
-       "why": "In the photo every bay window runs through both storeys, from the ground to just under the cornice, with cream banded panels between the storeys. The render draws the bay on the upper storey only."
+       "field": "bayWindows",
+       "valueJson": "{\"bay\":0,\"storeys\":[0,1],\"cap\":\"flat\",\"finish\":\"painted\"}",
+       "why": "In the photo the erkers on plots 1 and 6 also run through both storeys, with cream-painted panels between the ground and upper windows."
       },
-      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-152175: |  - front front0.bayWindows.storeys: expected integer 1..1"
+      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-132830: |  - front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 1,
+       "design": null,
+       "front": null,
+       "scope": "front",
+       "field": "bayWindows",
+       "valueJson": "{\"bay\":1,\"storeys\":[0,1],\"cap\":\"flat\",\"finish\":\"painted\"}",
+       "why": "Plot 1's erker is in the right-hand bay, beside the door."
+      },
+      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-132830: |  - front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 3,
+       "design": null,
+       "front": null,
+       "scope": "front",
+       "field": "bayWindows",
+       "valueJson": "{\"bay\":1,\"storeys\":[0,1],\"cap\":\"flat\",\"finish\":\"painted\"}",
+       "why": "Plot 3's two-storey erker is in the right bay."
+      },
+      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-154997: |  - front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 5,
+       "design": null,
+       "front": null,
+       "scope": "front",
+       "field": "bayWindows",
+       "valueJson": "{\"bay\":1,\"storeys\":[0,1],\"cap\":\"flat\",\"finish\":\"painted\"}",
+       "why": "Plot 5's two-storey erker is in the right bay."
+      },
+      "why": "Invalid block face reij-28-42: |  - Invalid intent reij-089836: |  - front front0.bayWindows.finish: \"painted\", on a multi-bay erker (bays)"
      }
-    ],
-    "guard": {
-     "kept": [
-      "own-154997",
-      "own-089836",
-      "own-135114",
-      "d1"
-     ],
-     "worse": []
-    }
+    ]
+   },
+   {
+    "pass": 2,
+    "compileError": "0363100012154997: Glazed bay escapes its observed host facade",
+    "rolledBack": 6
    }
   ],
   "selfCheck": [
@@ -529,8 +639,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "154997/roof-under-crown"
      },
      {
       "id": "opening-rows",
@@ -571,7 +681,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 1.944 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.766 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -601,7 +711,7 @@
      {
       "id": "parapet-roof",
       "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (132830) roof 1.92 m over its eaves; plot 2 (152175) roof 1.91 m over its eaves; plot 3 (154997) roof 1.89 m over its eaves; plot 4 (130038) roof 1.91 m over its eaves; plot 5 (089836) roof 1.90 m over its eaves; plot 6 (135114) roof 1.79 m over its eaves"
+      "detail": "roof mass over a parapet front: plot 2 (152175) roof 2.67 m over its eaves; plot 3 (154997) roof 2.65 m over its eaves; plot 5 (089836) roof 2.66 m over its eaves"
      },
      {
       "id": "window-size",
@@ -612,16 +722,16 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (1 storey reading(s))",
+      "detail": "d2: windows not read on the strip; not gated",
       "design": "d2"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "132830 too saturated (+0.11); 152175 hue -13 deg, too saturated (+0.10); 154997 hue -39 deg, too saturated (+0.13), too dark (-0.16); 130038 too saturated (+0.10), too light (+0.10); 089836 hue -34 deg, too saturated (+0.11), too dark (-0.13); 135114 too saturated (+0.17)"
+      "detail": "132830 too saturated (+0.16); 152175 hue -13 deg, too saturated (+0.12); 154997 too saturated (+0.18); 130038 hue -12 deg, too saturated (+0.10), too light (+0.10); 089836 too saturated (+0.15); 135114 hue -12 deg, too saturated (+0.10)"
      }
     ],
-    "triangles": 5223,
+    "triangles": 4625,
     "instancing": {
      "groups": [
       [
@@ -633,7 +743,7 @@
        5
       ]
      ],
-     "savedPercent": 32.2
+     "savedPercent": 31.7
     }
    },
    {
@@ -641,8 +751,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "154997/roof-under-crown"
      },
      {
       "id": "opening-rows",
@@ -682,8 +792,8 @@
      },
      {
       "id": "colour",
-      "pass": true,
-      "detail": "strip over drawn (linear) median 1.061 (6 plots), bar 0.8-1.25"
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.270 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -713,7 +823,7 @@
      {
       "id": "parapet-roof",
       "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (132830) roof 1.92 m over its eaves; plot 2 (152175) roof 1.91 m over its eaves; plot 3 (154997) roof 1.89 m over its eaves; plot 4 (130038) roof 1.91 m over its eaves; plot 5 (089836) roof 1.90 m over its eaves; plot 6 (135114) roof 1.79 m over its eaves"
+      "detail": "roof mass over a parapet front: plot 2 (152175) roof 2.67 m over its eaves; plot 3 (154997) roof 2.65 m over its eaves; plot 5 (089836) roof 2.66 m over its eaves"
      },
      {
       "id": "window-size",
@@ -724,16 +834,16 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (1 storey reading(s))",
+      "detail": "d2: windows not read on the strip; not gated",
       "design": "d2"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "132830 hue -14 deg, too light (+0.11); 152175 hue -13 deg, too light (+0.13); 154997 ok; 130038 too light (+0.18); 089836 hue -37 deg; 135114 ok"
+      "detail": "132830 ok; 152175 too light (+0.11); 154997 too saturated (+0.10); 130038 hue -12 deg, too light (+0.18); 089836 ok; 135114 too light (+0.12)"
      }
     ],
-    "triangles": 5223,
+    "triangles": 4625,
     "instancing": {
      "groups": [
       [
@@ -745,7 +855,7 @@
        5
       ]
      ],
-     "savedPercent": 32.2
+     "savedPercent": 31.7
     }
    },
    {
@@ -753,111 +863,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 1 (100 % of 2 plots) vs model 1",
-      "design": "d1"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 132830 read 2 vs model 2; 135114 read 2 vs model 2",
-      "design": "d1"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null,null,null,null]); not gated",
-      "design": "d2"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: 152175 read 2 vs model 2; 154997 read 2 vs model 2; 130038 read 2 vs model 2; 089836 read 2 vs model 2",
-      "design": "d2"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "souterrain",
-      "pass": true,
-      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
-      "design": "d2"
-     },
-     {
-      "id": "colour",
-      "pass": true,
-      "detail": "strip over drawn (linear) median 1.044 (6 plots), bar 0.8-1.25"
-     },
-     {
-      "id": "eaves",
-      "pass": true,
-      "detail": "every plot within 0.6 m of the strip eaves"
-     },
-     {
-      "id": "dormers-on-roof",
-      "pass": true,
-      "detail": "no dormers drawn"
-     },
-     {
-      "id": "plots-drawn",
-      "pass": true,
-      "detail": "every plot drawn (cover >= 60 %)"
-     },
-     {
-      "id": "strip-gaps",
-      "pass": true,
-      "detail": "spans contiguous"
-     },
-     {
-      "id": "render-gaps",
-      "pass": true,
-      "detail": "no undrawn stretch inside the face"
-     },
-     {
-      "id": "parapet-roof",
       "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (132830) roof 1.92 m over its eaves; plot 2 (152175) roof 1.91 m over its eaves; plot 3 (154997) roof 1.89 m over its eaves; plot 4 (130038) roof 1.91 m over its eaves; plot 5 (089836) roof 1.90 m over its eaves; plot 6 (135114) roof 1.79 m over its eaves"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d1: windows not read on the strip; not gated",
-      "design": "d1"
-     },
-     {
-      "id": "window-size",
-      "pass": true,
-      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (1 storey reading(s))",
-      "design": "d2"
-     },
-     {
-      "id": "wall-colour-photo",
-      "pass": true,
-      "detail": "132830 ok; 152175 ok; 154997 ok; 130038 ok; 089836 ok; 135114 ok"
-     }
-    ],
-    "triangles": 5223,
-    "instancing": {
-     "groups": [],
-     "savedPercent": 0
-    }
-   },
-   {
-    "dir": "artifacts/lean-faces/reij-28-42/p2",
-    "checks": [
-     {
-      "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "detail": "154997/roof-under-crown"
      },
      {
       "id": "opening-rows",
@@ -898,7 +905,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.732 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.334 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -928,7 +935,7 @@
      {
       "id": "parapet-roof",
       "pass": false,
-      "detail": "roof mass over a parapet front: plot 1 (132830) roof 1.92 m over its eaves; plot 2 (152175) roof 1.91 m over its eaves; plot 3 (154997) roof 1.89 m over its eaves; plot 4 (130038) roof 1.91 m over its eaves; plot 5 (089836) roof 1.90 m over its eaves; plot 6 (135114) roof 1.79 m over its eaves"
+      "detail": "roof mass over a parapet front: plot 2 (152175) roof 2.67 m over its eaves; plot 3 (154997) roof 2.65 m over its eaves; plot 5 (089836) roof 2.66 m over its eaves"
      },
      {
       "id": "window-size",
@@ -939,19 +946,28 @@
      {
       "id": "window-size",
       "pass": true,
-      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (1 storey reading(s))",
+      "detail": "d2: windows not read on the strip; not gated",
       "design": "d2"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "132830 ok; 152175 ok; 154997 too light (+0.14); 130038 ok; 089836 too light (+0.12); 135114 hue -12 deg, too light (+0.11)"
+      "detail": "132830 ok; 152175 hue -13 deg, too light (+0.10); 154997 too saturated (+0.09); 130038 hue -14 deg, too light (+0.17); 089836 ok; 135114 too light (+0.12)"
      }
     ],
-    "triangles": 5223,
+    "triangles": 4625,
     "instancing": {
-     "groups": [],
-     "savedPercent": 0
+     "groups": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "savedPercent": 31.7
     }
    }
   ]
@@ -961,7 +977,8 @@
    "id": "d1",
    "kind": "shared",
    "plots": [
-    1
+    1,
+    6
    ]
   },
   {
@@ -969,75 +986,60 @@
    "kind": "shared",
    "plots": [
     2,
-    4
-   ]
-  },
-  {
-   "id": "own-154997",
-   "kind": "own",
-   "plots": [
-    3
-   ]
-  },
-  {
-   "id": "own-089836",
-   "kind": "own",
-   "plots": [
+    3,
+    4,
     5
-   ]
-  },
-  {
-   "id": "own-135114",
-   "kind": "own",
-   "plots": [
-    6
    ]
   }
  ],
  "schemaLimits": [
   {
    "component": "bayWindows",
-   "what": "the cream painted erker rises through two storeys (ground and first); kit draws bayWindows on storey 1 only, so its ground-storey part is missing, plots 1 and 6 (plots 1, 6)"
+   "what": "curved cream erker over ground and first storey with horizontal louvre-like cream boards between the two window tiers (plots 1, 6) (plots 1, 6)"
   },
   {
-   "component": "bayWindows",
-   "what": "ribbed cream horizontal-banded spandrel between the ground and first-floor lights of the two-storey erker, plots 1 and 6 (plots 1, 6)"
+   "component": "bayWindows.storeys",
+   "what": "the erker starts on the ground storey and runs through two storeys; the kit draws it on the first storey only (plots 1, 6) (plots 1, 6)"
   },
   {
-   "component": "roof",
-   "what": "flush roof skylights in the pantile roof instead of dormers, plots 1 and 6 (plots 1, 6)"
-  },
-  {
-   "component": "side wing",
-   "what": "low one-storey side wing with sloping roof and small window at the row end, plots 1 and 6 (plots 1, 6)"
-  },
-  {
-   "component": "chimney",
-   "what": "tall brick end chimney stack rising at the row end, plots 1 and 6 (plots 1, 6)"
-  },
-  {
-   "component": "bayWindows",
-   "what": "erker position mirrored per plot (right on plot 1, left on plot 6); kit has bayWindows on the front only (plots 1, 6)"
-  },
-  {
-   "component": "bayWindows",
-   "what": "the cream painted erker rises through two storeys (ground and first); kit draws bayWindows on storey 1 only, so its ground-storey part is missing, plots 2-5 (plots 2, 3, 4, 5)"
-  },
-  {
-   "component": "bayWindows",
-   "what": "ribbed cream horizontal-banded spandrel between the ground and first-floor lights of the two-storey erker, plots 2-5 (plots 2, 3, 4, 5)"
+   "component": "bayWindows.finish",
+   "what": "the erker is painted cream; finish painted was rejected for this erker, drawn in brick finish (plots 1, 6) (plots 1, 6)"
   },
   {
    "component": "roof",
-   "what": "flush roof skylights in the pantile roof instead of dormers, plots 2-5 (plots 2, 3, 4, 5)"
+   "what": "flush roof lights (skylights) in the tile roof, not dormers (plots 1, 6) (plots 1, 6)"
+  },
+  {
+   "component": "body",
+   "what": "low side wing with a sloping cream-edged roof beside the end house and tall brick chimney at the row end (plots 1, 6) (plots 1, 6)"
+  },
+  {
+   "component": "plots",
+   "what": "erker axis mirrored per plot (erker right on plot 1, left on plot 6); written as a ground variant (plots 1, 6)"
+  },
+  {
+   "component": "bayWindows",
+   "what": "curved cream erker over ground and first storey with horizontal louvre-like cream boards between the two window tiers (plots 2-5) (plots 2, 3, 4, 5)"
+  },
+  {
+   "component": "bayWindows.storeys",
+   "what": "the erker starts on the ground storey and runs through two storeys; the kit draws it on the first storey only (plots 2-5) (plots 2, 3, 4, 5)"
+  },
+  {
+   "component": "bayWindows.finish",
+   "what": "the erker is painted cream; finish painted was rejected for this erker, drawn in brick finish (plots 2-5) (plots 2, 3, 4, 5)"
   },
   {
    "component": "door",
-   "what": "double leaf blue doors under a shared glazed toplight in a cream frame, plots 2-5 (plots 2, 3, 4, 5)"
+   "what": "two side-by-side blue doors under one cream toplight frame for upper and lower flats (plots 2-5) (plots 2, 3, 4, 5)"
   },
   {
-   "component": "bayWindows",
-   "what": "erker position mirrored per plot (left on 2 and 4, right on 3 and 5); kit has bayWindows on the front only (plots 2, 3, 4, 5)"
+   "component": "roof",
+   "what": "flush roof lights (skylights) in the tile roof, not dormers (plots 2-5) (plots 2, 3, 4, 5)"
+  },
+  {
+   "component": "plots",
+   "what": "erker axis mirrored per plot (left on 2 and 4, right on 3 and 5); written as a ground variant (plots 2, 3, 4, 5)"
   }
  ],
  "staged": {
@@ -1046,14 +1048,13 @@
   "sheet": "artifacts/lean-faces/reij-28-42/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 10983,
-  "partition": 3841,
-  "author": 26376,
-  "author-repair": 20545,
-  "revise-p2": 21303
+  "author": 25567,
+  "author-repair": 20697,
+  "author-reconcile": 20432,
+  "revise-p2": 19248
  },
  "status": "held:self-check",
- "why": "colour: strip over drawn (linear) median 0.732 on 5 well-exposed plots of 6 (1 beyond the trust band, authored colour kept), bar 0.8-1.25; parapet-roof: roof mass over a parapet front: plot 1 (132830) roof 1.92 m over its eaves; plot 2 (152175) roof 1.91 m over its eaves; plot 3 (154997) roof 1.89 m over its eaves; plot 4 (130038) roof 1.91 m over its eaves; plot 5 (089836) roof 1.90 m over its eaves; plot 6 (135114) roof 1.79 m over its eaves",
- "tokens": 83048,
- "seconds": 121
+ "why": "compile-gates: 154997/roof-under-crown; colour: strip over drawn (linear) median 1.334 on 5 well-exposed plots of 6 (1 beyond the trust band, authored colour kept), bar 0.8-1.25; parapet-roof: roof mass over a parapet front: plot 2 (152175) roof 2.67 m over its eaves; plot 3 (154997) roof 2.65 m over its eaves; plot 5 (089836) roof 2.66 m over its eaves",
+ "tokens": 85944,
+ "seconds": 112
 }
