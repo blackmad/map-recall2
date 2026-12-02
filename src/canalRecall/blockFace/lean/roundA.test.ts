@@ -72,3 +72,11 @@ test('5 series tint (hasebroek-90-98): plots of one body take the median brick o
   assert.equal(fd.plots[0].placement.paletteOverrides.brick, med);
   assert.equal(fd.designs[4].design.palette.brick, '#c8a070', 'a yellow brick is another family');
 });
+
+test('6 doors: door-leaf panels carry a shadow ring; a pre-1940 front stands its door 0.25 m back', async () => {
+  const {doorLeafOpenings, DOOR_LEAF, PREWAR_DOOR} = await import('../../buildingRecipe/fit.ts');
+  assert.equal(PREWAR_DOOR.deep, 0.25);
+  const door = doorLeafOpenings({leaves: 2, panels: true}, 1, 0.3, 1.2, 2.4).find(o => o.id === 'door')!;
+  assert.ok(door.panels!.length >= 2);
+  for (const p of door.panels!) assert.equal(p.shadow, DOOR_LEAF.panelShadow);
+});

@@ -23,6 +23,9 @@ export interface CanalhouseDoorPanel {
   frameSurface: 'door' | 'trim';
   /** Omit only source-hidden/absent strokes; unspecified retains the complete ring. */
   frameEdges?: ('left' | 'right' | 'top' | 'bottom')[];
+  /** Round A (doorLeaf): the ring drawn at this share (0.3..0.9) of its surface's colour, the shadow line of a recessed
+   * panel (a door-coloured ring on a door-coloured leaf cannot be seen). Absent = byte-identical. */
+  shadow?: number;
 }
 export interface CanalhouseOpening {
   id: string; kind: 'window' | 'door'; leftM: number; bottomM: number; widthM: number; heightM: number;
@@ -594,7 +597,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
           const outer=openingShape(px,py,w,h),inner=openingShape(px+f,py+f,w-2*f,h-2*f);
           outer.holes.push(new T.Path(inner.getPoints()));
           const ring=new T.ExtrudeGeometry(outer,{depth:p.reliefM,bevelEnabled:false});ring.translate(0,0,leafFace);
-          add(ring,p.frameSurface,`${name}/panel/${i}/frame`,facade);
+          const ringMesh=add(ring,p.frameSurface,`${name}/panel/${i}/frame`,facade);
+          if(p.shadow!==undefined){if(!(p.shadow>=.3&&p.shadow<=.9))throw new Error('Unsupported door panel shadow');ringMesh.material=shadedMaterial(ringMesh.material as T.MeshStandardMaterial,p.shadow);}
         }else for(const edge of edges){
           const horizontal=edge==='top'||edge==='bottom';
           box(px+(edge==='right'?w-f:0),py+(edge==='top'?h-f:horizontal?0:insetBottom),horizontal?w:f,horizontal?f:h-insetBottom-insetTop,p.reliefM,leafFace+p.reliefM/2,p.frameSurface,`${name}/panel/${i}/frame/${edge}`);

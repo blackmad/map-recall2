@@ -304,8 +304,16 @@ const SHOP = {pierM: 0.3, glassBottomM: 0.55, fasciaM: 0.62, fasciaGapM: 0.08};
  * A stated frame, a later or unknown year: unchanged.
  */
 export const PREWAR_JOINERY = {beforeYear: 1940, frameM: 0.115, barM: 0.06} as const;
+/** Every point `depth` behind the front (sampled every 0.25 m, 0.3 m in from both ends) lies inside the footprint ring. */
+function behindFrontInside(ring: CanalhousePoint[], a: CanalhousePoint, ux: number, uz: number, nx: number, nz: number, width: number, depth: number): boolean {
+  const inside = (x: number, z: number) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+  for (let t = 0.3; t <= width - 0.3; t += 0.25) for (const d of [0.05, depth / 2, depth]) if (!inside(a[0] + ux * t - nx * d, a[1] + uz * t - nz * d)) return false;
+  return true;
+}
+/** Round A item 6: the default house-door reveal of a pre-1940 front (doorReveal.ts, brick jambs, a stone threshold). */
+export const PREWAR_DOOR = {deep: 0.25} as const;
 export const isPreWar = (builtYear: number | null | undefined) => typeof builtYear === 'number' && builtYear > 0 && builtYear < PREWAR_JOINERY.beforeYear;
-function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean} = {preWar: false}): Layout {
+function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean; doorRecess?: boolean} = {preWar: false}): Layout {
   const kitFrame = era.preWar && f.windowFrames?.frame === undefined, frameM = f.windowFrames?.frame ?? (kitFrame ? PREWAR_JOINERY.frameM : 0.07);
   // A souterrain (half-sunk storey under a bel-etage) is a full storey, not a 0.7-1.2 m plinth: one more storey unit.
   const souterrain = f.souterrain === true && f.basement !== 'none';
@@ -481,6 +489,15 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
         if (f.doorReveal) {
           const made = doorRevealOpenings(f.doorReveal, doorLeft, y, doorWidth, doorH, transomH);
           openings.push(...(fanBars.verticalBars ? made.map(o => o.id === 'door-transom' ? {...o, ...fanBars} : o) : made));
+          continue;
+        }
+        // Round A item 6: a pre-war front's plain house door (no reveal, arch or glazed upper leaf stated) stands at the back
+        // of a PREWAR_DOOR.deep reveal in the wall brick, the leaf's panels and bars kept (the flush slab read as a painted door).
+        // Not on a bent frontage (frontagePlan): its cavity would not reach the wall behind the chord (blasius-74-110).
+        if (era.preWar && era.doorRecess && !sf && (!f.doorLeaf || !f.doorLeaf.glazedUpper)) {
+          const made = doorRevealOpenings({form: 'reveal', deep: PREWAR_DOOR.deep}, doorLeft, y, doorWidth, doorH, transomH);
+          const leaf = f.doorLeaf ? doorLeafOpenings(f.doorLeaf, doorLeft, y, doorWidth, doorH)[0] : undefined;
+          openings.push(...made.map(o => o.id === 'door' && leaf ? {...o, verticalBars: leaf.verticalBars, ...(leaf.panels ? {panels: leaf.panels} : {})} : o.id === 'door-transom' && fanBars.verticalBars ? {...o, ...fanBars} : o));
           continue;
         }
         if (f.doorLeaf) { openings.push(...doorLeafOpenings(f.doorLeaf, doorLeft, y, doorWidth, doorH)); }
@@ -920,7 +937,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const corniceH = front.entablature && front.cornice !== 'none' ? front.entablature.rise : {none: 0, simple: 0.35, bracketed: 0.55, heavy: 0.8, frieze: 1.6}[front.cornice];
     // A tall plain parapet (`parapet`, De Baarsjes): the full storeys end `courses` brick courses under the eaves.
     const parapetM = front.parapet && !gabled ? round(front.parapet.courses * COURSE_M) : null;
-    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear)});
+    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear), doorRecess: deviation <= .3 && isPreWar(facts.heights.builtYear) && behindFrontInside(polygons[polygonIndex].outer, a, ux, uz, nx, nz, width, PREWAR_DOOR.deep + 0.3)});
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;
     if (rosetteCut) { layout.openings = rosetteCut.openings; warnings.push(...rosetteCut.missing.map(m => `${front.id}: rosette ${m}`)); }
@@ -1768,14 +1785,15 @@ export function paletteFor(intent: CanalHouseIntent, front?: FrontIntent) {
 }
 
 /** `doorLeaf` (mieris-14-22): the door's leaves, raised panels and glazed upper part. */
-export const DOOR_LEAF = {archRise: 0.15, panelFrameM: 0.035, panelReliefM: 0.02, panelFieldM: 0.008, glassGapM: 0.02} as const;
+/** `panelShadow` (Round A item 6): the panel ring drawn at this share of the door colour, the recessed panel's shadow line. */
+export const DOOR_LEAF = {archRise: 0.15, panelFrameM: 0.035, panelReliefM: 0.02, panelFieldM: 0.008, glassGapM: 0.02, panelShadow: 0.55} as const;
 export function doorLeafOpenings(d: NonNullable<FrontIntent['doorLeaf']>, left: number, y: number, w: number, doorH: number): CanalhouseOpening[] {
   const two = d.leaves !== 1, bars = two ? [.5] : [];
   const lowH = d.glazedUpper ? round(doorH * (1 - d.glazedUpper)) : doorH;
   // Panels on each leaf (normalised to the opening inside its trim): one tall field under a glazed upper, else two stacked.
   const xs: [number, number][] = two ? [[0.07, 0.36], [0.57, 0.36]] : [[0.14, 0.72]];
   const ys: [number, number][] = d.glazedUpper ? [[0.1, 0.78]] : [[0.07, 0.4], [0.53, 0.4]];
-  const panels: CanalhouseDoorPanel[] = d.panels ? xs.flatMap(([px, pw]) => ys.map(([py, ph]) => ({rect: [px, py, pw, ph] as [number, number, number, number], frameWidthM: DOOR_LEAF.panelFrameM, reliefM: DOOR_LEAF.panelReliefM, fieldReliefM: DOOR_LEAF.panelFieldM, frameSurface: 'door' as const}))) : [];
+  const panels: CanalhouseDoorPanel[] = d.panels ? xs.flatMap(([px, pw]) => ys.map(([py, ph]) => ({rect: [px, py, pw, ph] as [number, number, number, number], frameWidthM: DOOR_LEAF.panelFrameM, reliefM: DOOR_LEAF.panelReliefM, fieldReliefM: DOOR_LEAF.panelFieldM, frameSurface: 'door' as const, shadow: DOOR_LEAF.panelShadow}))) : [];
   const out: CanalhouseOpening[] = [{id: 'door', kind: 'door', leftM: left, bottomM: y, widthM: w, heightM: lowH, trimWidthM: 0.08, verticalBars: bars, paneSurface: 'door', frameSurface: 'trim', barSurface: 'trim', ...(panels.length ? {panels} : {})}];
   if (d.glazedUpper) out.push({id: 'door-glass', kind: 'window', leftM: left, bottomM: round(y + lowH + DOOR_LEAF.glassGapM), widthM: w, heightM: round(doorH - lowH - DOOR_LEAF.glassGapM), trimWidthM: 0.06,
     verticalBars: two ? [.25, .5, .75] : [.5], horizontalBars: [.5], frameSurface: 'door', barSurface: 'door'});
