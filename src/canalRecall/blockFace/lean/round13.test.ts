@@ -115,3 +115,12 @@ test('balancedFamily: the eye\'s family yields to the balanced wall only on impo
   assert.deepEqual(run.map(f => f.family), ['yellow', 'yellow', 'yellow', 'brown']);
   assert.match(run[0].why!, /read red-brown, measured yellow/);
 });
+
+test('settleRefusals: a door past the front\'s axes goes to the nearest axis (reij-8-24 d4 held author-invalid)', async () => {
+  const {settleRefusals} = await import('./author.ts');
+  const answer: any = {description: '', design: {fronts: [{id: 'front0', bays: 3, doorBay: 3}], roof: {}, palette: {}}, grounds: {g: {doorBay: 4}}, plots: [{n: 4, doorBay: 3}, {n: 5, doorBay: 1}], rhythm: {}, schemaLimits: []};
+  const {answer: a, limits} = settleRefusals(answer, ['front front0.doorBay: expected integer 0..2'], undefined, {drop: false});
+  assert.equal(a.design.fronts[0].doorBay, 2); assert.equal((a.grounds as any).g.doorBay, 2);
+  assert.deepEqual(a.plots.map(p => p.doorBay), [2, 1]);
+  assert.equal(limits.length, 1); assert.match(limits[0].what, /nearest axis \(2\)/);
+});
