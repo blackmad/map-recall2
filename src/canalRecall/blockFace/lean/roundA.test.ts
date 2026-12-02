@@ -47,3 +47,14 @@ test('3 arch rings: a relieving ring is shallow (rise 0.12 x span), 3 cm past th
   settleArchTones(t, [{design: 'd', front: 0, windows: [tw, tw, tw, tw]}]);
   assert.equal(t.designs[0].design.fronts[0].windowHead.tympanum, undefined, 'a tympanum that reads as the wall is dropped');
 });
+
+test('4 cornice shadow: dull or greenish shadow tones go to the frame paint; saturated or near-black paint keeps its tone', async () => {
+  const {keepsCorniceTone, corniceTone, settleCorniceShadows} = await import('./white.ts');
+  for (const h of ['#5a604d', '#4c5647', '#696943', '#a48874']) assert.equal(keepsCorniceTone(h), false, h);
+  for (const h of ['#c7b45c', '#945f43', '#1a2019', '#ea956d']) assert.equal(keepsCorniceTone(h), true, h);
+  assert.equal(corniceTone(['#4a5040'], '#b0b5a0', '#ece9e0')!.cornice, '#ece9e0');
+  const fd = {designs: [{id: 'a', design: {palette: {cornice: '#5a604d', frame: 'white'}}}, {id: 'b', design: {palette: {cornice: '#945f43', frame: 'white'}}}]};
+  assert.equal(settleCorniceShadows(fd).length, 1);
+  assert.equal(fd.designs[0].design.palette.cornice, 'white');
+  assert.equal(fd.designs[1].design.palette.cornice, '#945f43');
+});

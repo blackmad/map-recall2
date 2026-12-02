@@ -54,7 +54,41 @@ export function corniceTone(bands: string[], whitePoint: string | undefined, fra
   if (share >= WHITE.whiteShare) return {cornice: frame, white: true, why: `cornice band ${band} is ${share.toFixed(2)} of the white frames ${whitePoint}: white, drawn in the frame paint`};
   // Carried to the drawn white per channel, never lighter than the frame paint.
   const drawn = toHex(hexToRgb(band).map((v, c) => Math.min(fr[c], v * fr[c] / Math.max(1, wp[c]))));
+  if (!keepsCorniceTone(drawn)) return {cornice: frame, white: true, why: `cornice band ${band} is ${share.toFixed(2)} of the white frames ${whitePoint}: a dull or greenish shadow tone (${drawn}), drawn in the frame paint`};
   return {cornice: drawn, white: false, why: `cornice band ${band} is ${share.toFixed(2)} of the white frames ${whitePoint}: not white, drawn ${drawn}`};
+}
+
+/**
+ * Round A item 4 (Fable critique 7): a white cornice in the shadow under its own overhang measures dull grey-olive, and
+ * twelve faces drew olive/khaki cornices (brouwers-6-18 #5a604d, concertgebouwplein-21-29 #4c5647, reij-8-24 #696943,
+ * lairesse-7-19). A measured cornice tone is kept only for saturated paint (HSV saturation >= `minSat`, hue outside the
+ * olive-green `greenHue` range) or near-black paint (luma < `blackLuma`); anything else is the white in shadow.
+ */
+/** `whiteLuma`: a stated cornice this light is already white paint (the settle leaves it). */
+export const CORNICE_SHADOW = {minSat: 0.3, greenHue: [55, 185] as const, blackLuma: 45, whiteLuma: 190} as const;
+export function keepsCorniceTone(hex: string, c = CORNICE_SHADOW): boolean {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return true;
+  const [r, g, b] = hexToRgb(hex), mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+  if (lumaOf([r, g, b]) < c.blackLuma) return true;
+  const hue = mx === mn ? 0 : mx === r ? (60 * ((g - b) / (mx - mn)) + 360) % 360 : mx === g ? 60 * ((b - r) / (mx - mn)) + 120 : 60 * ((r - g) / (mx - mn)) + 240;
+  return sat >= c.minSat && !(hue >= c.greenHue[0] && hue <= c.greenHue[1]);
+}
+/** The palettes' measured cornices that fail `keepsCorniceTone` take the frame paint (resettle hook); receipts. Pure, mutates. */
+export function settleCorniceShadows(fd: {designs: {id: string; design?: {palette: Record<string, unknown>; notes?: string[]}; type?: {palettes?: Record<string, Record<string, unknown>>; notes?: string[]}}[]}): string[] {
+  const out: string[] = [];
+  for (const d of fd.designs) {
+    const pals = d.design ? [d.design.palette] : Object.values(d.type?.palettes ?? {});
+    for (const p of pals) {
+      const c = p.cornice, f = p.frame;
+      if (typeof c !== 'string' || !/^#[0-9a-f]{6}$/i.test(c) || typeof f !== 'string' || c === f || lumaOf(hexToRgb(c)) >= CORNICE_SHADOW.whiteLuma || keepsCorniceTone(c)) continue;
+      const receipt = `lean cornice shadow (white.ts): ${d.id} cornice ${c} is a dull or greenish shadow tone, drawn in the frame paint ${f}`;
+      p.cornice = f;
+      const host = (d.design ?? d.type)!;
+      host.notes = [...(host.notes ?? []).filter(n => !n.startsWith(`lean cornice shadow (white.ts): ${d.id} `)), receipt];
+      out.push(receipt);
+    }
+  }
+  return out;
 }
 
 /**
