@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Faces Round B: the description says what the photo shows (2026-12-02)
+
+- **Hidden fields surfaced:** the kit digest only listed fields some design already used, so doorPairs, pairTransom, doorSurround, plinth, wideGround and doorLeaf never reached authors. `SURFACED_FIELDS` now shows 48 drawn fields, and a test fails on any field hidden without a reason in `NOT_FOR_AUTHORS`.
+- **New front-read questions, settled into existing fields (`frontAnswers.ts`):**
+  - **door pair and shared fanlight;**
+  - **frame class;**
+  - **roof seen or hidden:** a hidden roof draws the cornice only, with the reason printed and nothing copied from a neighbour;
+  - **ground run;**
+  - **transient states:** these draw the plain period default; a face holds only when more than half its plots are wrapped.
+- **Window settle:**
+  - tighter tolerances, ±6 % width and ±0.04 storey, comparing frame-inclusive openings;
+  - pre-1940 default cell 0.65 × 0.70;
+  - every fallback printed;
+  - a final settle after the revise;
+  - a short misread storey no longer breaks consensus.
+- **New fields under the standing rule:**
+  - `axisSizes`, a stair window per house (heije-40-56, bellamy-127-141, hasebroek-105-115);
+  - `mullionWidth` (hooch-8-22, bellamy-113-121, obrecht-75-81).
+  - Fronts without them compile byte-identical; fit-golden did not move.
+- **Glass guard:** a glassTone within ΔE 6 of the wall is refused (miereveld-1-13).
+- **The pilot re-author of 8 faces was not kept, and its run records were not merged.**
+  - None staged.
+  - Better: door pairs (heije, honthorst, bellamy, hooch), erkers (maes) and scaffold handling (ruysdael-59-99).
+  - Worse: van der Heijdenstraat's steep gables came out low; mieris-24-30 and maes-106-114 each gained a storey from the plot facts; mieris lost its tower; dormers were dropped on several faces.
+  - The 130k cap cut the compare round that used to fix storey counts.
+  - Lesson: re-authoring at this cap loses what earlier rounds settled. Gable height and storey count need strip settles, not author judgement.
+
 ## Faces Round A: render and settle fixes from the critique (2026-12-02)
 
 David approved Round A after the independent critique. It adds no new description fields and makes no model calls. The kit runs at compile time, so the game changes only when a face is reinstalled.

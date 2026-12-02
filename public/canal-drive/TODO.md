@@ -68,7 +68,13 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - David's call on the Ruysch cornice reversal;
     - a guard against glassTone equal to the wall (miereveld);
     - lennepkade-19-43 segmental heads have no ring.
-  - Round B (description) approved by David 2026-12-02 and running in lane face-r4. It pilots on heije-40-56, bast-18-30, mieris-24-30, maes-106-114, ruysdael-59-99, honthorst-42-50, bellamy-113-121 and hooch-8-22. Scope: show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first).
+  - **Round B code merged 2026-12-02 (HISTORY); its pilot re-author regressed and was not kept.** Before any re-author:
+    - settle storey count from the strip's window rows (not plot facts alone);
+    - keep the measured gable height and crown kind from the strip across a re-author;
+    - keep dormers when the front read says the roof is visible and the strip shows dormer tops;
+    - a prompt nudge or strip settle so authors use axisSizes and mullionWidth;
+    - then re-run the 8 pilots.
+  - Round B as briefed: It pilots on heije-40-56, bast-18-30, mieris-24-30, maes-106-114, ruysdael-59-99, honthorst-42-50, bellamy-113-121 and hooch-8-22. Scope: show door/plinth fields to authors; front-read questions for frame colour, door kind, roof visible, ground run, transient states; tighter window-size settle and per-axis windows. Then reinstall the four installed faces on the new kit (it changes them on purpose; crops first).
   - **The next tile/world recompile carries Round A to every recipe house** (frames, door reveals, cornice shadow band; the pilot golden moved by +12 triangles per Bilderdijkstraat face house). Before that recompile, ride or frame a sample of ordinary recipe houses outside the faces. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
   - **Round 20b leftovers (lane face-r4):**
     - run `crownHalves` after the revise;
