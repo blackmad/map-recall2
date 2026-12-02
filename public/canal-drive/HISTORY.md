@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Faces round 18: audit narrowed, photo roof tops, one window cell per series (2026-12-02)
+
+- **geometryAudit beside-a-wall skip narrowed.** Round 17 skipped every part standing wholly beside a wall. A diff over all 629 landmark and 646 kit GLBs showed that this also passed real defects: windows past a wall's end with nothing behind them (wou-12-22), and ground-floor glass (apollolaan-4, evertsen-91-135).
+  - A part now skips a beside wall only in two cases: a same-facing front stands under it with its top below the part's foot (a dormer), or it faces more than about 10° off that wall (a canted bay's side light).
+  - Net verdict change against main is one GLB: a bilder dormer pane goes FAIL to pass.
+  - Tests pin both cases and the hostless counts. List: `artifacts/face-r4/audit-r18.txt` in the face-r4 lane.
+- **New intent field `continuity.photoTops [{pand, front?, row, evidence}]`.** It is the first field under David's standing rule of 2026-12-02: at least 3 faces, the kit draws it, absent is byte-identical.
+  - Compile turns it into `facts.photoTopM`. `fit.ts` cuts any dormer drawn above it, keeping the body at least 0.6 m.
+  - The lean settle `dormerTop.ts` writes it.
+  - Faces checked on photos: hooch-30-48 plots 1–9, maes-113-121 plots 1–3, hondecoeter-18-30 plots 4–6.
+  - It is a list of its own rather than `measuredEaves[].photoTopRow`, because most dormered plots have no measuredEaves entry.
+  - Beets turned out not to need it: its dormers stand above the mansard top the roof gate had read.
+- **Kit: dormer glass kept clear of a mansard face.** When a 72° mansard face crosses a dormer front, the glass starts above the crossing (brouwers-6-18).
+- **`seriesCell.ts`:** a series keeps one window cell. A member too narrow for the design's bay count draws the bays its width holds at the design spacing, which fixes the cronj slit windows.
+- **Still held:**
+  - beets-42-48 on install-audit dormer frames;
+  - brouwers-6-18 on a stucco/stone overlap and roof-over-sky;
+  - cronj-1-17 on storey height.
+
 ## Four more landmark bricks, and a duplicate-key guard (2026-12-02)
 
 Bricks measured against an in-frame white:
