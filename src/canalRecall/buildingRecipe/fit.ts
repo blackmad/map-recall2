@@ -939,7 +939,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     const corniceH = front.entablature && front.cornice !== 'none' ? front.entablature.rise : {none: 0, simple: 0.35, bracketed: 0.55, heavy: 0.8, frieze: 1.6}[front.cornice];
     // A tall plain parapet (`parapet`, De Baarsjes): the full storeys end `courses` brick courses under the eaves.
     const parapetM = front.parapet && !gabled ? round(front.parapet.courses * COURSE_M) : null;
-    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear), doorRecess: deviation <= .3 && isPreWar(facts.heights.builtYear) && behindFrontInside(polygons[polygonIndex].outer, a, ux, uz, nx, nz, width, PREWAR_DOOR.deep + 0.3)});
+    const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear), doorRecess: deviation <= .3 && maxOut + 0.1 <= PREWAR_DOOR.deep && isPreWar(facts.heights.builtYear) && behindFrontInside(polygons[polygonIndex].outer, a, ux, uz, nx, nz, width, PREWAR_DOOR.deep + 0.3)});
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;
     if (rosetteCut) { layout.openings = rosetteCut.openings; warnings.push(...rosetteCut.missing.map(m => `${front.id}: rosette ${m}`)); }
