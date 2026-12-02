@@ -61,7 +61,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     10. balcony span and consoles;
     11. stucco surrounds and pilasters;
     12. transient states.
-    Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. Waiting on David's go for the order. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
+    Proposed order: Round A render+settle (1, 8, 5, 7, 6, 2-leaf, 9), then re-render all 46 under one code version; Round B description; Round C kit parts. David approved Round A on 2026-12-02; it is running in lane face-r4, with the installed faces' before/after as a blocking check. Pairs and crops are kept in `_pruned-sheets/fable-critique-20261202/`.
   - **Round 20b leftovers (lane face-r4):**
     - run `crownHalves` after the revise;
     - find the 1.2 m² coplanar overlap on hals/reij (door-leaf geometry?);
