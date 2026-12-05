@@ -4,6 +4,9 @@
  * second time by build-manual-landmarks.ts in a cheap form (openings as flat glass quads), and build-landmark-lods.ts
  * simplifies that file instead of the full GLB. The lod1 record still carries the FULL GLB's hash, so lod1 goes stale
  * with the model, exactly as before. Models without a file here are unchanged.
+ * lod2 is baked from the same file (its record, too, keeps the full GLB's hash): from the full Stopera every wall went
+ * blank at any bound that kept lod2 small (the reveals fold away first); from the flat source at 0.3 m
+ * (LOD2_MAX_ERROR_M_BY_ID) the grid reads for 3.8k triangles / 50 KB.
  */
 import fs from 'node:fs';
 import path from 'node:path';

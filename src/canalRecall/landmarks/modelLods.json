@@ -529,15 +529,15 @@
   }
  },
  "stadhuis": {
-  "sourceHash": "fcab98ec0d064075",
+  "sourceHash": "9c2dbf672421e4d3",
   "buildVersion": 2,
   "bytes": 78376,
   "triangles": 5663,
   "lod2": {
-   "sourceHash": "fcab98ec0d064075",
+   "sourceHash": "9c2dbf672421e4d3",
    "buildVersion": 6,
-   "bytes": 37940,
-   "triangles": 2189
+   "bytes": 50064,
+   "triangles": 3773
   }
  },
  "teun-de-jager": {
