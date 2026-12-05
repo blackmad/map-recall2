@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {gridResiduals, isGlassMaterial, runDrift, windowGridScore} from './windowGridAudit';
+
+const grid = (us: number[], rows: number, w = 1.5) => rows > 0 ? Array.from({length: rows}, (_, k) => us.map(u => ({u, y: 2 + 3.4 * k, w}))).flat() : [];
+
+test('a regular grid has no breaks, steps or misstacks', () => {
+  const r = runDrift(grid(Array.from({length: 12}, (_, i) => i * 3.6), 4));
+  assert.equal(r.offGrid, 0);
+  assert.equal(r.pitch!.toFixed(1), '3.6');
+});
+
+test('paired windows (two repeating gaps) are a rhythm, not drift', () => {
+  const us: number[] = [];
+  for (let b = 0; b < 8; b++) us.push(b * 4, b * 4 + 1.2);
+  const r = runDrift(grid(us, 3, 0.9));
+  assert.equal(r.offGrid, 0);
+});
+
+test('per-edge grids along one wall are pitch steps', () => {
+  const us: number[] = [];
+  for (const [x0, x1] of [[0, 13.5], [13.5, 37], [37, 60]]) { const n = Math.floor((x1 - x0) / 3.6); for (let j = 0; j < n; j++) us.push(x0 + (x1 - x0) * (j + 0.5) / n); }
+  const r = runDrift(grid(us, 4));
+  assert.ok((r.pitchSteps ?? 0) + (r.breaks ?? 0) >= 2, JSON.stringify(r));
+  assert.ok(r.offGrid! > 0.2);
+});
+
+test('a storey shifted sideways by 0.4 m is misstacked', () => {
+  const us = Array.from({length: 10}, (_, i) => i * 3.6);
+  const panes = [...grid(us, 2), ...us.map(u => ({u: u + 0.4, y: 2 + 3.4 * 2, w: 1.5}))];
+  const r = runDrift(panes);
+  assert.ok(r.misstacked! >= 10);
+});
+
+test('gridResiduals, glass material and score', () => {
+  assert.deepEqual(gridResiduals([0, 2, 4], 2).map(x => Math.abs(Math.round(x * 100))), [0, 0, 0]);
+  assert.equal(isGlassMaterial({name: 'glass'}), true);
+  assert.equal(isGlassMaterial({name: 'x_frame', slot: 'frame'}), false);
+  assert.equal(isGlassMaterial({name: 'glass', unlit: true}), false);
+  assert.equal(windowGridScore(0, 0), 0);
+  assert.equal(windowGridScore(1, 1), 1);
+});

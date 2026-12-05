@@ -28,7 +28,8 @@ import path from 'node:path';
 
 import { Document, NodeIO, type Material } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { meshopt, normals, prune, simplify, textureCompress, unweld, weld } from '@gltf-transform/functions';
+import { createTransform, meshopt, normals, prune, simplify, simplifyPrimitive, textureCompress, unweld, weld } from '@gltf-transform/functions';
+import { lod1SimplifySource } from './lod1-sources';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 
@@ -442,7 +443,8 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     if (!force && fs.existsSync(output) && lod1IsCurrent(entry.lod1, hash)) {
       skipped++; addedBytes += entry.lod1.bytes; continue;
     }
-    const document = await io.read(source);
+    const lodSource = lod1SimplifySource(id, source);
+    const document = await io.read(lodSource);
     const sourceTriangles = triangles(document);
     if (sourceTriangles < LOD1_MIN_SOURCE_TRIANGLES) {
       tiny++; delete entry.lod1; if (fs.existsSync(output)) fs.unlinkSync(output); continue;
@@ -454,7 +456,14 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) primitive.setAttribute('NORMAL', null);
     await document.transform(
       weld(),
-      simplify({ simplifier: MeshoptSimplifier, ...lod1SimplifyOptions(id) }),
+      // A lod1 source (lod1-sources.ts) already is the distant form: its glass quads are the window grid and are kept whole;
+      // everything else is simplified as usual. Full GLBs take the plain path (byte-identical).
+      lodSource === source
+        ? simplify({ simplifier: MeshoptSimplifier, ...lod1SimplifyOptions(id) })
+        : createTransform('simplify-keep-glass', async doc => {
+          await MeshoptSimplifier.ready;
+          for (const mesh of doc.getRoot().listMeshes()) for (const prim of mesh.listPrimitives()) if (prim.getMaterial()?.getName() !== 'glass') simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ...lod1SimplifyOptions(id) });
+        }),
       unweld(),
       normals({ overwrite: true }),
       weld(),

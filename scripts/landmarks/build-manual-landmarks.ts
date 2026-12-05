@@ -202,7 +202,8 @@ import {openTopPrism, upwardRoofPlane} from './house-geometry';
 import {fittedSignLayout} from './sign-layout';
 import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
-import {buildStadhuis} from './stadhuis-builder';
+import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
+import {lod1SourcePath} from './lod1-sources';
 import {buildHeinekenExperience} from './heineken-builder';
 import {buildFaralda} from './faralda-builder';
 import {buildIngHouse} from './ing-house-builder';
@@ -708,9 +709,9 @@ function snapPartOpenings(id:string){
  if(report.droppedAt.length)console.log(id,'dropped straddling openings at',JSON.stringify(report.droppedAt.map(c=>c.map(v=>+v.toFixed(1)))));
  console.log(id,'snapOpenings',JSON.stringify({detached,...report,dropped:report.dropped.length,slivers,droppedAt:undefined}));
 }
-async function save(id:string){
+async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true){
  triReport(id);
- snapPartOpenings(id);
+ if(snap)snapPartOpenings(id);
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
   if(!Object.hasOwn(palette,name)||!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid ${id} material override: ${name}`);
@@ -754,7 +755,6 @@ async function save(id:string){
  const ordinaryNode=doc.createNode(id).setMesh(mesh);scene.addChild(ordinaryNode);
  if(preciseMesh?.listPrimitives().length)scene.addChild(doc.createNode(`${id}-precise`).setMesh(preciseMesh));
  await doc.transform(weld(),dedup(),prune());
- const dest=path.join(out,`${id}.glb`);
  // Printed paint on folded cladding must retain the shared fold boundaries.
  if(spec.preservePositionPrecision){
   await doc.transform(reorder({encoder:MeshoptEncoder,target:'size'}));
@@ -1419,6 +1419,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);
   // build:landmark-lods / check:landmark-lods catch either going stale.
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
+  // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
+  if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.
 {
