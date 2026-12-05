@@ -32,14 +32,15 @@ export interface WallRun {
 export interface RunOptions {
   /** Edges whose directions differ by less than this (degrees) may merge. */
   tolDeg: number;
-  /** A merged run never strays further than this (m) from a source vertex. */
+  /** A merged run never strays further than this (m) from a source vertex. Keep it small: roofs, copings and neighbours
+   *  built on the source ring must meet the skin (0.15 m left a 66 m open loop on the Stopera, 2026-12-05). */
   maxSagitta: number;
   /** Interior vertices further than this (m) from the chord are kinks that columns avoid. */
   kinkTol: number;
   /** Edges shorter than this (m) are dropped (duplicate points). */
   minEdge: number;
 }
-export const RUN_OPTIONS: RunOptions = {tolDeg: 2, maxSagitta: 0.15, kinkTol: 0.03, minEdge: 0.06};
+export const RUN_OPTIONS: RunOptions = {tolDeg: 2, maxSagitta: 0.02, kinkTol: 0.01, minEdge: 0.06};
 
 const sub = (p: XZ, q: XZ): XZ => [p[0] - q[0], p[1] - q[1]];
 const len = (v: XZ) => Math.hypot(v[0], v[1]);
@@ -203,10 +204,10 @@ function runBox(dst: number[], at: (t: number, y: number, s: number) => V3, t0: 
 
 /**
  * Skin, openings, glass, bars and sills for every run of `ring` between `base` and `top`.
- * `skip(x, z, y)` drops an opening (e.g. another building part stands in front of it); its wall stays closed.
+ * `skip(x, z, sill, head, nx, nz)` (the column's point on the facade line, the row, and the outward normal) drops an opening (e.g. another building part stands in front of it); its wall stays closed.
  */
 export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: WallRunOpeningsSpec,
-  options: {skip?: (x: number, z: number, y: number) => boolean; run?: Partial<RunOptions>} = {}): WallRunOpeningsResult {
+  options: {skip?: (x: number, z: number, sill: number, head: number, nx: number, nz: number) => boolean; run?: Partial<RunOptions>} = {}): WallRunOpeningsResult {
   const runs = wallRuns(ring, options.run);
   const r = spec.reveal, gg = spec.glassGap ?? 0.02;
   const merged = mergedRing(runs), back = insetRing(merged, r);
@@ -231,7 +232,7 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
       out.skipped += dropped;
       const keep = centres.filter(t => {
         const p = at(t, 0, 0);
-        const drop = options.skip?.(p[0], p[2], row.sill) ?? false;
+        const drop = options.skip?.(p[0], p[2], row.sill, row.head, n[0], n[1]) ?? false;
         if (drop) out.skipped++;
         return !drop;
       });
@@ -266,9 +267,9 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
       if (above && above.row >= 0 && band.row < 0 && !spec.sill) for (const [h0, h1] of holes[above.row]) quad(W, at(h0, band.y1, -r), at(h1, band.y1, -r), at(h1, band.y1, 0), at(h0, band.y1, 0), [0, 1, 0]);
       // opening rows touching another opening row directly: head and sill faces on the shared line are not drawn (no wall)
     });
-    // cap on top and, when the wall stands clear of the ground, underneath
+    // caps on top and underneath
     quad(W, at(0, top, -r), at(L, top, -r), at(L, top, 0), at(0, top, 0), [0, 1, 0]);
-    if (base > 0.05) quad(W, at(0, base, -r), at(L, base, -r), at(L, base, 0), at(0, base, 0), [0, -1, 0]);
+    quad(W, at(0, base, -r), at(L, base, -r), at(L, base, 0), at(0, base, 0), [0, -1, 0]); // closed underneath (no open loop at the foot)
     // glass, bars, sills
     rows.forEach((row, k) => {
       for (const [h0, h1] of holes[k]) {

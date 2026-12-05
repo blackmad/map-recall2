@@ -23,7 +23,7 @@ test('wallRuns keeps a bump larger than maxSagitta as its own corner', () => {
   const bump: XZ[] = [[0, 0], [60, 0], [60, 20], [30, 20.5], [0, 20]];
   assert.equal(wallRuns(bump).length, 5);
   const slight: XZ[] = [[0, 0], [60, 0], [60, 20], [30, 20.1], [0, 20]];
-  const runs = wallRuns(slight, {tolDeg: 1});
+  const runs = wallRuns(slight, {tolDeg: 1, maxSagitta: 0.15, kinkTol: 0.03});
   assert.equal(runs.length, 4, 'a 0.1 m sag within 1 degree merges');
   assert.equal(runs.find(r => r.length > 59 && Math.abs(r.normal[1]) > 0.99 && r.a[1] > 10)!.kinks.length, 1, 'and is remembered as a kink');
 });
