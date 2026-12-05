@@ -2,6 +2,38 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-05",
+      "title": "The Stopera windows line up and sit in the wall",
+      "text": "The city hall wing of the Stopera on the Amstel and Waterlooplein used to have square windows stuck on the face of the wall, with columns that jumped wherever the map split a wall. Each long wall now has one window grid, and the glass is set back into the stone with real frames around it. The brick upper storeys and the tall wing keep their windows.",
+      "where": [
+        4.9013,
+        52.3675
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-05-stopera-windows.jpg",
+          "alt": "The Stopera city hall wing before and after, seen from above the Zwanenburgwal",
+          "caption": "Before | after: the Stopera from the Zwanenburgwal."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": "The Academie voor Theater en Dans gets its real front",
+      "text": "The theatre and dance school on Jodenbreestraat was a plain white box. It now has its colonnade with the school name above it, the glass block wrapping the rounded corner by the lock, the white wing over a brick base, and the brick canal side, in colours taken from street photos.",
+      "where": [
+        4.902,
+        52.3697
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-05-academie-theater-dans.jpg",
+          "alt": "The Academie voor Theater en Dans before and after, seen from above",
+          "caption": "Before | after: the Academie voor Theater en Dans."
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "title": "Five more streets get their real house rows",
       "text": "Five more rows are now drawn from their street photos: Frans Halsstraat 69–79, Ruyschstraat 307–393, Schuytstraat 18–34, Tweede Helmersstraat 2–10 and Jacob van Lennepkade 1–17. Each row's houses share one set of lines, so cornices, window rows, stone bands and dormers line up the way they do on the street. That makes nine rows in all.",
@@ -120,7 +152,7 @@
             "gutter": 10,
             "target": [
               0.3,
-              0.0,
+              0,
               0.4,
               0.3
             ]
@@ -226,7 +258,7 @@
             "gutter": 10,
             "target": [
               0.27,
-              0.0,
+              0,
               0.06,
               0.15
             ]

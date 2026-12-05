@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Academie voor Theater en Dans rebuilt; window-grid audit and the Stopera on one grid per wall (2026-12-05)
+
+- **Why:** David sent two ride shots on 2026-12-05 (screenshots repo `user-shots/2026-12-05/`): ATD "needs some help", and the Stopera's "flat weird windows that aren't quite aligned. do we need to do a systemic pass?"
+- **ATD (lane/atd-rebuild-20261205):**
+  - rebuilt from 3 Commons photos and 15 panoramas (archived in source-data);
+  - new typed kit `scripts/landmarks/glazing-systems-kit.ts` (ribbon storeys, curtain grid, two-tier shopfront, punched windows, round columns);
+  - shell painted per BAG edge: z-fight 488 → 23 m²;
+  - audit holes 688 (main 611; the extra ~130 sit behind the curved glazing and the rooftop pavilion);
+  - triangles lod0 18.6k, lod1 4.0k, lod2 1.3k.
+  - Kit still cannot say: serif mixed-case lettering, true curved glazing, the barrel roof.
+- **Window-grid audit (`npm run audit:window-grid`, `src/canalRecall/landmarks/windowGridAudit.ts`, report `docs/reports/window-grid-audit-20261205.md`):**
+  - 425 GLBs with glass: 25 good, 40 fair, 128 poor, 232 bad;
+  - 326 models have ≥ 50 % "sticker" panes (median 0.10 m proud of the wall);
+  - 214 have an off-grid share ≥ 0.2.
+  - Drift on small historic facades is often real irregularity, so it is not gated.
+- **Helper `src/canalRecall/landmarks/wallRunOpenings.ts`:**
+  - merges collinear edges into one run with one bay grid;
+  - insets openings with jambs, soffits and sills;
+  - `openingBlocked` samples each opening against neighbouring parts' walls; point probes blanked whole walls;
+  - `mode: 'flat'` makes a cheap lod1 source (`scripts/landmarks/lod1-sources/`), because meshopt cannot collapse the unwelded reveal quads (lod1 was 28.7k triangles);
+  - byte-identical for builders that do not call it.
+- **Stopera pilot:**
+  - window-grid score 0.60 → 0.04, stickers 98 % → 4 %;
+  - SE wall 17 pitch steps → 0;
+  - lod0 58.4k (cap 60k), lod1 5.7k / 78 KB (main 4.6k / 85 KB), lod2 2.2k;
+  - openings allow-list outside 180 → 2.
+
 ## Five approved faces installed (2026-12-02)
 
 - hals-69-79, ruysch-307-393, schuyt-18-34, helmers-2-10 and lennepkade-1-17, approved by David for the first batch, were held by install audits.
