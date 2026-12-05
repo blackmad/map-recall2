@@ -19,6 +19,9 @@ function stoperaRows(stone:boolean,base:number,top:number):OpeningRow[]{
  for(;s+1.5<=top-.6;s+=3.4)rows.push({sill:s,head:s+1.5,bay:1.4,width:.95});
  return rows;
 }
+/** 'flat' builds the lod1 source (build-manual-landmarks LOD1_SOURCE_IDS): openings as glass quads, no reveals. */
+let openingsMode:'reveal'|'flat'='reveal';
+export function setStoperaOpeningsMode(mode:'reveal'|'flat'){openingsMode=mode;}
 /** Original native Stopera. Recorded part footprints own all roofs and raised volumes. */
 export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -40,7 +43,7 @@ export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
     const underCanopy=(o:{p0:XZ;p1:XZ;sill:number;head:number;normal:XZ})=>parts.some(c=>{const q=c.properties as Record<string,string>;if(q['building:part']!=='roof')return false;
      const low=q['roof:shape']==='gabled'?4.8:Number(q.height)-.3,high=q['roof:shape']==='gabled'?7:Number(q.height);if(!(o.head>low&&o.sill<high+.3))return false;
      return [o.p0,o.p1].some(p=>c.localPolygons.some(pl=>inside(p[0]+o.normal[0]*.5,p[1]+o.normal[1]*.5,pl[0])));});
-    const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05}},
+    const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),mode:openingsMode,flatOffset:.05,flatGroup:2,reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05}},
      {skip:o=>underCanopy(o)||openingBlocked(o,(x,z,y)=>parts.some(q=>q!==part&&occupies(q,x,z,y)))});
     // (a part standing in front of any height of the opening would cover the glass)
     const mass=[res.massRing.map(p=>[p[0],p[1]])];

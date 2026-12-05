@@ -160,6 +160,17 @@ export interface WallRunOpeningsSpec {
   bar?: {width: number; depth: number};
   /** Glass offset in front of the mass (m), so the glass never kisses it. */
   glassGap?: number;
+  /**
+   * 'reveal' (default): skin with real openings. 'flat': the distant-LOD form, no skin, no bars, no sills: the mass stands
+   * on the merged ring itself and each opening is one glass quad `flatOffset` in front of it (2 triangles), so a
+   * simplifier has nothing to keep but the grid.
+   */
+  mode?: 'reveal' | 'flat';
+  /** Glass offset in front of the wall in 'flat' mode (m; default 0.04, clear of distant z-fighting). */
+  flatOffset?: number;
+  /** 'flat' mode: neighbouring openings of a row drawn as one quad per this many (default 1). At lod1 distance a bay is a
+   *  pixel or two, so pairs read as the same grid at half the triangles. */
+  flatGroup?: number;
 }
 
 export interface Soup { wall: number[]; glass: number[]; frame: number[]; sill: number[] }
@@ -233,7 +244,7 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
   options: {skip?: (opening: OpeningRect) => boolean; run?: Partial<RunOptions>} = {}): WallRunOpeningsResult {
   const runs = wallRuns(ring, options.run);
   const r = spec.reveal, gg = spec.glassGap ?? 0.02;
-  const merged = mergedRing(runs), back = insetRing(merged, r);
+  const merged = mergedRing(runs), flat = spec.mode === 'flat', back = flat ? merged : insetRing(merged, r);
   const out: WallRunOpeningsResult = {wall: [], glass: [], frame: [], sill: [], runs, massRing: back, openings: 0, skipped: 0};
   const rows = spec.rows.filter(w => w.sill >= base - 1e-9 && w.head <= top + 1e-9 && w.head > w.sill).sort((a, b) => a.sill - b.sill);
   runs.forEach((run, i) => {
@@ -270,6 +281,23 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
       y = row.head;
     });
     if (top > y + 1e-6) cuts.push({y0: y, y1: top, row: -1});
+    if (flat) {
+      const so = spec.flatOffset ?? 0.04;
+      const g = Math.max(1, Math.round(spec.flatGroup ?? 1));
+      rows.forEach((row, k) => {
+        const hs = holes[k];
+        out.openings += hs.length;
+        for (let i = 0; i < hs.length; i += g) {
+          // a group never spans a gap wider than one bay (a dropped column stays wall)
+          let j = i;
+          while (j + 1 < Math.min(hs.length, i + g) && hs[j + 1][0] - hs[j][1] <= row.bay - row.width + 1e-6) j++;
+          const h0 = hs[i][0], h1 = hs[j][1];
+          quad(out.glass, at(h0, row.sill, so), at(h1, row.sill, so), at(h1, row.head, so), at(h0, row.head, so), N);
+          i = j + 1 - g; // the next group starts right after this one (after a gap, too)
+        }
+      });
+      return;
+    }
     const W = out.wall;
     cuts.forEach((band, bi) => {
       const hs = band.row >= 0 ? holes[band.row] : [];

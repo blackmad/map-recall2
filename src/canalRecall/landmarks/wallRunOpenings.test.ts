@@ -128,3 +128,21 @@ test('openingBlocked: an open wall keeps its windows, also above a lower neighbo
   // a neighbour whose wall lies on the facade line within 5 cm blocks (shared party wall)
   assert.equal(openingBlocked(at(0, 1, 2.9, 1), solid([box2(0.03, 10, 0, 10)])), true);
 });
+
+test("'flat' mode (lod1 source): no skin, mass on the merged ring, one glass quad per group, a skipped column breaks a group", () => {
+  const flat = wallRunOpenings(SPLIT, 0, 14, {...SPEC, mode: 'flat', flatGroup: 2});
+  const full = wallRunOpenings(SPLIT, 0, 14, SPEC);
+  assert.equal(flat.wall.length, 0);
+  assert.equal(flat.frame.length + flat.sill.length, 0);
+  assert.equal(flat.openings, full.openings);
+  assert.deepEqual(flat.massRing, wallRuns(SPLIT).map(r => r.a));
+  const quads = flat.glass.length / 18;
+  assert.ok(quads < full.openings * 0.6 && quads >= full.openings / 2, `${quads} of ${full.openings}`);
+  // drop every third column of the south wall: groups never bridge the gap
+  let n = 0;
+  const gapped = wallRunOpenings(SPLIT, 0, 14, {...SPEC, mode: 'flat', flatGroup: 2}, {skip: o => o.normal[1] > 0.99 && (n++ % 3 === 2)});
+  for (let i = 0; i < gapped.glass.length; i += 18) {
+    const xs = [gapped.glass[i], gapped.glass[i + 3], gapped.glass[i + 6]];
+    assert.ok(Math.max(...xs) - Math.min(...xs) <= 2 * 3.6, 'a group spans at most two bays');
+  }
+});
