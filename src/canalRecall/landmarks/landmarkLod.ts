@@ -59,6 +59,13 @@ export interface LandmarkLodRecord {
   texelsPerMetre?: number;
   /** An ordinary install's record (lane R4-H): versioned by ORDINARY_LOD1/LOD2_BUILD_VERSION, `sourceHash` is the catalogue sha256. */
   ordinary?: true;
+  /**
+   * Fingerprint of the lod1 source this level was simplified from (scripts/landmarks/lod1-sources/<id>.glb), when there is one.
+   * `sourceHash` stays the full GLB's; a changed (or added, or removed) lod1 source makes the level stale too. The build and
+   * check scripts pass the current source's hash (null without one) to lod1IsCurrent / lod2IsCurrent; the runtime passes nothing
+   * and judges by the GLB alone, since it cannot see the sources.
+   */
+  lod1SourceHash?: string;
 }
 
 /**
@@ -167,8 +174,9 @@ export function lod2Url(modelUrl: string): string {
 }
 
 /** Whether a stored lod2 is still the output of this source and the current lod2 parameters. */
-export function lod2IsCurrent(record: LandmarkLodRecord | undefined, sourceHash: string | undefined): boolean {
-  return !!record && !!sourceHash && record.sourceHash === sourceHash && record.buildVersion === (record.ordinary ? ORDINARY_LOD2_BUILD_VERSION : LOD2_BUILD_VERSION);
+export function lod2IsCurrent(record: LandmarkLodRecord | undefined, sourceHash: string | undefined, lod1SourceHash?: string | null): boolean {
+  return !!record && !!sourceHash && record.sourceHash === sourceHash && record.buildVersion === (record.ordinary ? ORDINARY_LOD2_BUILD_VERSION : LOD2_BUILD_VERSION)
+    && (lod1SourceHash === undefined || (record.lod1SourceHash ?? null) === lod1SourceHash);
 }
 
 /**
@@ -233,8 +241,9 @@ export function lod1Url(modelUrl: string): string {
 }
 
 /** Whether the stored lod1 is still the output of this source and these parameters. */
-export function lod1IsCurrent(record: LandmarkLodRecord | undefined, sourceHash: string | undefined): boolean {
-  return !!record && !!sourceHash && record.sourceHash === sourceHash && record.buildVersion === (record.ordinary ? ORDINARY_LOD1_BUILD_VERSION : LOD1_BUILD_VERSION);
+export function lod1IsCurrent(record: LandmarkLodRecord | undefined, sourceHash: string | undefined, lod1SourceHash?: string | null): boolean {
+  return !!record && !!sourceHash && record.sourceHash === sourceHash && record.buildVersion === (record.ordinary ? ORDINARY_LOD1_BUILD_VERSION : LOD1_BUILD_VERSION)
+    && (lod1SourceHash === undefined || (record.lod1SourceHash ?? null) === lod1SourceHash);
 }
 
 /** Ground metres per CSS pixel at a MapLibre zoom (512 px tiles) and latitude. */

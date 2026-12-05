@@ -533,11 +533,13 @@
   "buildVersion": 2,
   "bytes": 78376,
   "triangles": 5663,
+  "lod1SourceHash": "496ec9570d8bbc8d",
   "lod2": {
    "sourceHash": "9c2dbf672421e4d3",
    "buildVersion": 6,
    "bytes": 50064,
-   "triangles": 3773
+   "triangles": 3773,
+   "lod1SourceHash": "496ec9570d8bbc8d"
   }
  },
  "teun-de-jager": {
@@ -1257,15 +1259,17 @@
   }
  },
  "ons-lieve-heer-op-solder": {
-  "sourceHash": "9ca90b2f4d03a037",
+  "sourceHash": "25a348bec1fd023e",
   "buildVersion": 2,
-  "bytes": 36420,
-  "triangles": 1432,
+  "bytes": 40484,
+  "triangles": 1816,
+  "lod1SourceHash": "9ca90b2f4d03a037",
   "lod2": {
-   "sourceHash": "9ca90b2f4d03a037",
+   "sourceHash": "25a348bec1fd023e",
    "buildVersion": 6,
    "bytes": 7432,
-   "triangles": 149
+   "triangles": 149,
+   "lod1SourceHash": "9ca90b2f4d03a037"
   }
  },
  "agnietenkapel": {
@@ -1333,15 +1337,17 @@
   }
  },
  "allard-pierson": {
-  "sourceHash": "52d3c2299be77259",
+  "sourceHash": "e7fae78f67bcfbc0",
   "buildVersion": 2,
-  "bytes": 48288,
-  "triangles": 2904,
+  "bytes": 48524,
+  "triangles": 2924,
+  "lod1SourceHash": "52d3c2299be77259",
   "lod2": {
-   "sourceHash": "52d3c2299be77259",
+   "sourceHash": "e7fae78f67bcfbc0",
    "buildVersion": 6,
    "bytes": 23716,
-   "triangles": 1490
+   "triangles": 1490,
+   "lod1SourceHash": "52d3c2299be77259"
   }
  },
  "dominicuskerk": {
@@ -1489,15 +1495,17 @@
   }
  },
  "scheltema": {
-  "sourceHash": "d2af22de8199d63b",
+  "sourceHash": "1cb363c10d6c9245",
   "buildVersion": 2,
-  "bytes": 41340,
-  "triangles": 1774,
+  "bytes": 51308,
+  "triangles": 2619,
+  "lod1SourceHash": "d2af22de8199d63b",
   "lod2": {
-   "sourceHash": "d2af22de8199d63b",
+   "sourceHash": "1cb363c10d6c9245",
    "buildVersion": 6,
    "bytes": 7424,
-   "triangles": 194
+   "triangles": 194,
+   "lod1SourceHash": "d2af22de8199d63b"
   }
  },
  "haarlemmermeerstation": {
@@ -1613,15 +1621,17 @@
   }
  },
  "de-dolphijn": {
-  "sourceHash": "a6d0c64c28399ea8",
+  "sourceHash": "bd7b00d0b50e3f65",
   "buildVersion": 2,
   "bytes": 26988,
   "triangles": 1216,
+  "lod1SourceHash": "a6d0c64c28399ea8",
   "lod2": {
-   "sourceHash": "a6d0c64c28399ea8",
+   "sourceHash": "bd7b00d0b50e3f65",
    "buildVersion": 6,
    "bytes": 5028,
-   "triangles": 130
+   "triangles": 130,
+   "lod1SourceHash": "a6d0c64c28399ea8"
   }
  },
  "rode-hoed": {
@@ -1669,15 +1679,17 @@
   }
  },
  "oost-indisch-huis": {
-  "sourceHash": "7a1f44177df14359",
+  "sourceHash": "f75e9fa4c4661df8",
   "buildVersion": 2,
   "bytes": 70040,
   "triangles": 4000,
+  "lod1SourceHash": "7a1f44177df14359",
   "lod2": {
-   "sourceHash": "7a1f44177df14359",
+   "sourceHash": "f75e9fa4c4661df8",
    "buildVersion": 6,
    "bytes": 18852,
-   "triangles": 1097
+   "triangles": 1097,
+   "lod1SourceHash": "7a1f44177df14359"
   }
  },
  "het-veem": {
@@ -1717,39 +1729,45 @@
   }
  },
  "hash-marihuana-hemp-museum": {
-  "sourceHash": "24e4c652d7cdd3b2",
+  "sourceHash": "ea7a755363f400db",
   "buildVersion": 2,
   "bytes": 31956,
   "triangles": 1421,
+  "lod1SourceHash": "24e4c652d7cdd3b2",
   "lod2": {
-   "sourceHash": "24e4c652d7cdd3b2",
+   "sourceHash": "ea7a755363f400db",
    "buildVersion": 6,
    "bytes": 5720,
-   "triangles": 141
+   "triangles": 141,
+   "lod1SourceHash": "24e4c652d7cdd3b2"
   }
  },
  "hemp-gallery": {
-  "sourceHash": "32c4b47ae1eabefc",
+  "sourceHash": "74704ca1bb0a340f",
   "buildVersion": 2,
-  "bytes": 43676,
-  "triangles": 2107,
+  "bytes": 44088,
+  "triangles": 2139,
+  "lod1SourceHash": "32c4b47ae1eabefc",
   "lod2": {
-   "sourceHash": "32c4b47ae1eabefc",
+   "sourceHash": "74704ca1bb0a340f",
    "buildVersion": 6,
    "bytes": 6564,
-   "triangles": 218
+   "triangles": 218,
+   "lod1SourceHash": "32c4b47ae1eabefc"
   }
  },
  "madame-tussauds": {
-  "sourceHash": "42e701da9501a422",
+  "sourceHash": "504cc2830b316cda",
   "buildVersion": 2,
-  "bytes": 48940,
-  "triangles": 2788,
+  "bytes": 49660,
+  "triangles": 2857,
+  "lod1SourceHash": "42e701da9501a422",
   "lod2": {
-   "sourceHash": "42e701da9501a422",
+   "sourceHash": "504cc2830b316cda",
    "buildVersion": 6,
    "bytes": 12612,
-   "triangles": 700
+   "triangles": 700,
+   "lod1SourceHash": "42e701da9501a422"
   }
  },
  "amsterdam-dungeon": {
@@ -3511,15 +3529,17 @@
   }
  },
  "trippenhuis": {
-  "sourceHash": "024a2d2281fa087b",
+  "sourceHash": "f4307ae9b3e027d6",
   "buildVersion": 2,
-  "bytes": 52528,
-  "triangles": 2338,
+  "bytes": 58344,
+  "triangles": 2890,
+  "lod1SourceHash": "024a2d2281fa087b",
   "lod2": {
-   "sourceHash": "024a2d2281fa087b",
+   "sourceHash": "f4307ae9b3e027d6",
    "buildVersion": 6,
    "bytes": 9248,
-   "triangles": 270
+   "triangles": 270,
+   "lod1SourceHash": "024a2d2281fa087b"
   }
  },
  "hotel-okura": {
@@ -4683,15 +4703,17 @@
   }
  },
  "cromhouthuizen": {
-  "sourceHash": "7bc87d5fa8600fd2",
+  "sourceHash": "a998a0ec34f837ca",
   "buildVersion": 2,
-  "bytes": 65408,
-  "triangles": 3130,
+  "bytes": 75104,
+  "triangles": 3926,
+  "lod1SourceHash": "7bc87d5fa8600fd2",
   "lod2": {
-   "sourceHash": "7bc87d5fa8600fd2",
+   "sourceHash": "a998a0ec34f837ca",
    "buildVersion": 6,
    "bytes": 10256,
-   "triangles": 378
+   "triangles": 378,
+   "lod1SourceHash": "7bc87d5fa8600fd2"
   }
  },
  "waldorf-astoria-herengracht": {
@@ -6463,15 +6485,15 @@
   }
  },
  "roode-leeuw-damrak": {
-  "sourceHash": "196a5b81db5a0303",
+  "sourceHash": "e99527e67cb98628",
   "buildVersion": 2,
-  "bytes": 66324,
-  "triangles": 2825,
+  "bytes": 70920,
+  "triangles": 3155,
   "lod2": {
-   "sourceHash": "196a5b81db5a0303",
+   "sourceHash": "e99527e67cb98628",
    "buildVersion": 6,
-   "bytes": 10360,
-   "triangles": 261
+   "bytes": 11532,
+   "triangles": 442
   }
  },
  "de-kroon-rembrandtplein": {
@@ -7223,15 +7245,17 @@
   }
  },
  "sofitel-the-grand-1926": {
-  "sourceHash": "881bf570171030d9",
+  "sourceHash": "df6cf5d018565724",
   "buildVersion": 2,
-  "bytes": 70756,
-  "triangles": 3171,
+  "bytes": 86608,
+  "triangles": 4651,
+  "lod1SourceHash": "881bf570171030d9",
   "lod2": {
-   "sourceHash": "881bf570171030d9",
+   "sourceHash": "df6cf5d018565724",
    "buildVersion": 6,
    "bytes": 13212,
-   "triangles": 428
+   "triangles": 428,
+   "lod1SourceHash": "881bf570171030d9"
   }
  },
  "sweederijck": {

@@ -8,6 +8,7 @@
  * blank at any bound that kept lod2 small (the reveals fold away first); from the flat source at 0.3 m
  * (LOD2_MAX_ERROR_M_BY_ID) the grid reads for 3.8k triangles / 50 KB.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -15,3 +16,11 @@ export const LOD1_SOURCE_DIR = path.resolve(import.meta.dirname, 'lod1-sources')
 export const lod1SourcePath = (id: string) => path.join(LOD1_SOURCE_DIR, `${id}.glb`);
 /** The file build-landmark-lods should simplify for `id`'s lod1. */
 export const lod1SimplifySource = (id: string, fullGlb: string) => fs.existsSync(lod1SourcePath(id)) ? lod1SourcePath(id) : fullGlb;
+/**
+ * Fingerprint of `id`'s lod1 source (sha256, 16 hex, as the LOD records' `sourceHash`), or null without one. Recorded as
+ * `lod1SourceHash` on the lod1 and lod2 records so a changed source rebuilds them (lod1IsCurrent / lod2IsCurrent).
+ */
+export function lod1SourceHash(id: string, dir = LOD1_SOURCE_DIR): string | null {
+  const file = path.join(dir, `${id}.glb`);
+  return fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 16) : null;
+}

@@ -1,3 +1,4 @@
+import os from 'node:os';
 import {buildRadion} from './radion-builder';
 import {buildLofi} from './lofi-builder';
 import {buildTheOtherSide} from './the-other-side-builder';
@@ -204,6 +205,7 @@ import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
 import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
+import {SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
 import {buildFaralda} from './faralda-builder';
 import {buildIngHouse} from './ing-house-builder';
@@ -712,10 +714,16 @@ function snapPartOpenings(id:string){
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
 const NORMAL8_IDS=new Set(['stadhuis']);
-async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true){
+async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true){
  triReport(id);
  if(snap)snapPartOpenings(id);
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
+ // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
+ if(setIn&&SET_IN_IDS.has(id)){const slotOf=(name:Colour)=>{const hex=spec.materialOverrides?.[name]??palette[name],tag=slotTagFor(id,name);return (tag?tagExtras(inferredSlotExtras(name,hex),tag):inferredSlotExtras(name,hex)).materialSlot;};
+   // held to the gates on the exported bytes: each trial is written to a scratch GLB and read as audit:glb and check-glb-openings do
+   const {setInGateReading}=await import('./set-in-gate'),scratch=path.join(os.tmpdir(),`set-in-${process.pid}-${id}.glb`),kept=parts;
+   const gate=async(trial:typeof parts)=>{parts=trial;try{await save(id,scratch,false,false);return await setInGateReading(id,scratch);}finally{parts=kept;fs.rmSync(scratch,{force:true});}};
+   console.log(id,'setIn',JSON.stringify(await setInPartsGated(parts,slotOf,SET_IN_IDS.get(id)!,gate)));}
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
   if(!Object.hasOwn(palette,name)||!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid ${id} material override: ${name}`);
  }
@@ -1421,7 +1429,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   {const swap=await applyInstalledFigures(id,parts);if(swap)console.log(id,'installed figures',JSON.stringify(swap));}
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);
   // build:landmark-lods / check:landmark-lods catch either going stale.
+  // Set-in models whose lod1/lod2 would grow or blank from the cut walls simplify the model as it was without the pass (lod1-sources.ts).
+  const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)?parts.map(p=>({...p,g:p.g.clone()})):null;
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
+  if(preSetIn){parts=preSetIn;await save(id,lod1SourcePath(id),true,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
   if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }

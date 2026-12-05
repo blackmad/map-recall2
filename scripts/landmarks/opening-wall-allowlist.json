@@ -332,7 +332,7 @@
   },
   "hemp-gallery": {
    "poke": 2,
-   "outside": 6
+   "outside": 4
   },
   "herepoort-bergpoort": {
    "outside": 2
@@ -459,7 +459,7 @@
    "outside": 8
   },
   "madame-tussauds": {
-   "outside": 5
+   "outside": 4
   },
   "max-euwe-centrum": {
    "outside": 20
@@ -794,9 +794,6 @@
   "treehouse-ndsm": {
    "float": 5,
    "poke": 2
-  },
-  "trippenhuis": {
-   "poke": 1
   },
   "tropenmuseum": {
    "outside": 21

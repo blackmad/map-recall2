@@ -209,10 +209,26 @@ export function runDrift(panes: (Pick<PaneMeasure, 'u' | 'y'> & {w?: number})[],
     stackDrift: stack.length ? stack.reduce((a, b) => a + b, 0) / stack.length : undefined};
 }
 
-interface WallPlane { nx: number; nz: number; d: number; tris: number[]; area: number }
-interface Run { plane: WallPlane; u0: number; u1: number; y0: number; y1: number; tris: number[]; nu: number; ny: number; cov: Uint8Array }
+export interface WallPlane { nx: number; nz: number; d: number; tris: number[]; area: number }
+/** A wall plane's stretch between coverage gaps, with its coverage raster (cells of `cell` m, u along -nz,nx; y up). */
+export interface Run { plane: WallPlane; u0: number; u1: number; y0: number; y1: number; tris: number[]; nu: number; ny: number; cov: Uint8Array }
 
-export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGridOptions> = {}): WindowGridReport {
+/** One glass component attached to the wall run it sits on (the audit's pane-to-wall association, shared with windowSetIn). */
+export interface AttachedPane {
+  run: Run;
+  /** Glass triangles and their vertex indices. */
+  tris: number[];
+  verts: number[];
+  /** Front face minus wall plane along the run's outward normal (m). */
+  reveal: number;
+  /** Extent in the run's frame (u along the wall, y up). */
+  u0: number; u1: number; y0: number; y1: number;
+  /** Mean vertex position (x, z). */
+  x: number; z: number;
+}
+
+/** Wall planes, runs and glass panes of a material soup, each pane attached to the outermost wall run surrounding it. */
+export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGridOptions> = {}): {runs: Run[]; panes: AttachedPane[]; glassPanes: number} {
   const o = {...WINDOW_GRID_OPTIONS, ...options};
   const P = soup.positions, I = soup.indices, nTri = I.length / 3;
   const vtx = (i: number): V3 => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
@@ -307,8 +323,8 @@ export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGri
   const comps = new Map<string, number[]>();
   for (const t of glassTris) { const r = find(key(I[t * 3])); const c = comps.get(r) ?? []; c.push(t); comps.set(r, c); }
 
-  const attachedByRun = new Map<Run, (PaneMeasure & {x: number; z: number})[]>();
-  let glassPanes = 0, attached = 0;
+  const attachedPanes: AttachedPane[] = [];
+  let glassPanes = 0;
   const runAt = (r: Run, u: number, y: number) => {
     const i = Math.floor((u - r.u0) / o.cell), j = Math.floor((y - r.y0) / o.cell);
     return i >= 0 && j >= 0 && i < r.nu && j < r.ny && r.cov[j * r.nu + i] === 1;
@@ -364,13 +380,24 @@ export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGri
     }
     const best = bySide[0] && bySide[1] ? (Math.abs(bySide[0].reveal) <= Math.abs(bySide[1].reveal) ? bySide[0] : bySide[1]) : bySide[0] ?? bySide[1];
     if (!best) continue;
-    attached++;
-    const list = attachedByRun.get(best.run) ?? [];
     const rtx = -best.run.plane.nz, rtz = best.run.plane.nx;
     let ru0 = Infinity, ru1 = -Infinity, sx = 0, sz = 0;
     for (const v of vs) { const p = vtx(v), u = p[0] * rtx + p[2] * rtz; ru0 = Math.min(ru0, u); ru1 = Math.max(ru1, u); sx += p[0]; sz += p[2]; }
-    list.push({u: (ru0 + ru1) / 2, y: yc, w: ru1 - ru0, h, reveal: best.reveal, x: sx / vs.size, z: sz / vs.size});
-    attachedByRun.set(best.run, list);
+    attachedPanes.push({run: best.run, tris, verts: [...vs], reveal: best.reveal, u0: ru0, u1: ru1, y0, y1, x: sx / vs.size, z: sz / vs.size});
+  }
+  return {runs, panes: attachedPanes, glassPanes};
+}
+
+export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGridOptions> = {}): WindowGridReport {
+  const o = {...WINDOW_GRID_OPTIONS, ...options};
+  const cosTol = Math.cos(o.normalTolDeg * Math.PI / 180);
+  const {panes: attachedPanes, glassPanes} = attachGlassPanes(soup, o);
+  const attached = attachedPanes.length;
+  const attachedByRun = new Map<Run, (PaneMeasure & {x: number; z: number})[]>();
+  for (const a of attachedPanes) {
+    const list = attachedByRun.get(a.run) ?? [];
+    list.push({u: (a.u0 + a.u1) / 2, y: (a.y0 + a.y1) / 2, w: a.u1 - a.u0, h: a.y1 - a.y0, reveal: a.reveal, x: a.x, z: a.z});
+    attachedByRun.set(a.run, list);
   }
 
   // --- facades: runs of near-coincident planes (two building parts' skins a few cm apart, a wall split by a notch shallower

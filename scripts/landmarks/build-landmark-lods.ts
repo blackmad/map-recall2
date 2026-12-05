@@ -29,7 +29,7 @@ import path from 'node:path';
 import { Document, NodeIO, type Material } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { createTransform, meshopt, normals, prune, simplify, simplifyPrimitive, textureCompress, unweld, weld } from '@gltf-transform/functions';
-import { lod1SimplifySource } from './lod1-sources';
+import { lod1SimplifySource, lod1SourceHash } from './lod1-sources';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 
@@ -439,8 +439,8 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     const source = path.join(MODELS, `${id}.glb`);
     if (!fs.existsSync(source) || (only && !only.includes(id))) continue;
     const output = path.join(MODELS, path.basename(lod1Url(`${id}.glb`)));
-    const hash = sha(source);
-    if (!force && fs.existsSync(output) && lod1IsCurrent(entry.lod1, hash)) {
+    const hash = sha(source), srcHash = lod1SourceHash(id);
+    if (!force && fs.existsSync(output) && lod1IsCurrent(entry.lod1, hash, srcHash)) {
       skipped++; addedBytes += entry.lod1.bytes; continue;
     }
     const lodSource = lod1SimplifySource(id, source);
@@ -474,7 +474,7 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     await io.write(output, document);
     const record: LandmarkLodRecord = {
       sourceHash: hash, buildVersion: LOD1_BUILD_VERSION,
-      bytes: fs.statSync(output).size, triangles: triangles(document),
+      bytes: fs.statSync(output).size, triangles: triangles(document), ...(srcHash ? { lod1SourceHash: srcHash } : {}),
     };
     entry.lod1 = record; built++; addedBytes += record.bytes;
     console.log(`${id}: ${sourceTriangles} -> ${record.triangles} triangles, ${record.bytes} B`);
@@ -495,8 +495,8 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
     const source = path.join(MODELS, `${id}.glb`);
     if (!fs.existsSync(source) || (only && !only.includes(id))) continue;
     const output = path.join(stage ?? MODELS, path.basename(lod2Url(`${id}.glb`)));
-    const hash = sha(source);
-    if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash)) {
+    const hash = sha(source), srcHash = lod1SourceHash(id);
+    if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash, srcHash)) {
       skipped++; bytes.push(entry.lod2.bytes); continue;
     }
     // a lod1 source (lod1-sources.ts) is the cheap form of the same model: lod2 is baked from it too
@@ -508,7 +508,7 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
     }
     built++; bytes.push(result.bytes); ratios.push(result.triangles / Math.max(1, result.sourceTriangles));
     if (!stage) {
-      entry.lod2 = { sourceHash: hash, buildVersion: LOD2_BUILD_VERSION, bytes: result.bytes, triangles: result.triangles } satisfies LandmarkLodRecord;
+      entry.lod2 = { sourceHash: hash, buildVersion: LOD2_BUILD_VERSION, bytes: result.bytes, triangles: result.triangles, ...(srcHash ? { lod1SourceHash: srcHash } : {}) } satisfies LandmarkLodRecord;
       fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`); // resumable after each model
     }
     if (only || process.argv.includes('--verbose')) console.log(`${id}: ${result.sourceTriangles} -> ${result.triangles} triangles, ${result.bytes} B`);

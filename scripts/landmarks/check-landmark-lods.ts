@@ -16,6 +16,7 @@ import catalogue from '../../public/canal-drive/ordinary-buildings-data/catalogu
 import versions from '../../src/canalRecall/landmarks/modelAssetVersions.json';
 import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryModels';
 import lods from '../../src/canalRecall/landmarks/modelLods.json';
+import { lod1SourceHash } from './lod1-sources';
 import {
   ORDINARY_LOD1_MIN_ATLAS_PX, lod1Url,
   CHUNK_LOD2_BUILD_VERSION, chunkLod2IsCurrent, LOD2_MAX_TRIANGLES, lod2Url, LOD1_BUILD_VERSION, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, lod1IsCurrent, lod2IsCurrent,
@@ -77,12 +78,12 @@ for (const [id, entry] of Object.entries(table)) {
   }
   if ('sourceHash' in entry && entry.sourceHash) {
     lod1Count++;
-    if (!lod1IsCurrent(entry as LandmarkLodRecord, asset[id])) problems.push(`${id}: lod1 built from ${entry.sourceHash} (v${entry.buildVersion}), GLB is ${asset[id]} (lod build v${LOD1_BUILD_VERSION})`);
+    if (!lod1IsCurrent(entry as LandmarkLodRecord, asset[id], lod1SourceHash(id))) problems.push(`${id}: lod1 built from ${entry.sourceHash}${(entry as LandmarkLodRecord).lod1SourceHash ? ` + lod1 source ${(entry as LandmarkLodRecord).lod1SourceHash}` : ''} (v${entry.buildVersion}), GLB is ${asset[id]}${lod1SourceHash(id) ? ` + lod1 source ${lod1SourceHash(id)}` : ''} (lod build v${LOD1_BUILD_VERSION})`);
     if (!fs.existsSync(`public/canal-drive/models/${id}.lod1.glb`)) problems.push(`${id}: ${id}.lod1.glb missing`);
   }
   if (entry.lod2) {
     lod2Count++; lod2Bytes += entry.lod2.bytes;
-    if (!lod2IsCurrent(entry.lod2, asset[id])) problems.push(`${id}: lod2 built from ${entry.lod2.sourceHash} (v${entry.lod2.buildVersion}), GLB is ${asset[id]} (lod2 build v${LOD2_BUILD_VERSION})`);
+    if (!lod2IsCurrent(entry.lod2, asset[id], lod1SourceHash(id))) problems.push(`${id}: lod2 built from ${entry.lod2.sourceHash} (v${entry.lod2.buildVersion}), GLB is ${asset[id]} (lod2 build v${LOD2_BUILD_VERSION})`);
     const file = `public/canal-drive/models/${id}.lod2.glb`;
     if (!fs.existsSync(file)) problems.push(`${id}: ${id}.lod2.glb missing`);
     else if (fs.statSync(file).size !== entry.lod2.bytes) problems.push(`${id}: ${id}.lod2.glb is ${fs.statSync(file).size} B, record says ${entry.lod2.bytes}`);
