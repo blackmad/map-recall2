@@ -1,0 +1,388 @@
+{
+ "schemaVersion": 1,
+ "id": "academie-theater-dans",
+ "pand": "0363100012185844",
+ "signature": [
+  "f-lettering",
+  "f-colonnade",
+  "f-corner-glass-box",
+  "f-foyer-glazing",
+  "f-curtain-grid",
+  "c-brick-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-214",
+   "bearing": 214,
+   "lengthM": 24.5,
+   "centre": [
+    4.9017552,
+    52.3695196
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03573",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-colonnade",
+     "kind": "colonnade",
+     "where": "ground storey of the west half of the front and the rounded west end: round light-grey pilotis about 4.8 m apart under the cantilevered slab, the foyer glazed about 1.5 m behind them",
+     "approxSizeM": [
+      24.5,
+      6.0
+     ],
+     "plan": "modelled",
+     "how": "colonnade(): 0.27 m round columns on the front line, ground shell inset 1.45 m, soffit at 6.0 m",
+     "seenIn": "recording_2025-06-17_08-04-10_03573"
+    },
+    {
+     "id": "f-foyer-glazing",
+     "kind": "window-shape",
+     "where": "behind the pilotis: two tiers of dark-framed glazing (doors and the cafe-restaurant ORFF windows below, a mullioned clerestory above) split by a mahogany band, mahogany plinth",
+     "approxSizeM": [
+      24.5,
+      5.8
+     ],
+     "plan": "modelled",
+     "how": "twoTierShopfront() on the inset line and on the inset arc chords; bronze slot (#6a3727) for the mahogany band and plinth",
+     "seenIn": "recording_2025-07-03_04-36-25_00407"
+    },
+    {
+     "id": "f-lettering",
+     "kind": "lettering",
+     "where": "white fascia over the colonnade, from the west corner: a black round logo then \"Academie voor Theater en Dans\" in black serif letters about 0.8 m tall",
+     "approxSizeM": [
+      19,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "raisedLettering() ACADEMIE VOOR THEATER EN DANS (stroke capitals, 0.78 m) and a 0.3 m disc, slate slot #262626",
+     "seenIn": "recording_2025-06-17_08-04-10_03573"
+    },
+    {
+     "id": "f-corner-glass-box",
+     "kind": "window-shape",
+     "where": "west end of the slab, storeys 2-7: a glass box of storey ribbons with thin pale metal bands and light mullions, dark-framed casements scattered in it, wrapping round the rounded west end",
+     "approxSizeM": [
+      10,
+      18
+     ],
+     "plan": "modelled",
+     "how": "cornerGlassBox(): ribbonStoreys() 3.1 m storeys, 0.5 m stone spandrels, mullions at 2.45 m, casement frames every third bay; also on every arc chord",
+     "seenIn": "commons:File:Academie_voor_Theater_en_Dans.jpg"
+    },
+    {
+     "id": "f-curtain-grid",
+     "kind": "window-shape",
+     "where": "east of a white pier: a framed curtain grid of six storeys, light frames about 1.55 m apart and a white floor band per storey",
+     "approxSizeM": [
+      11,
+      17
+     ],
+     "plan": "modelled",
+     "how": "curtainGrid() 13-24 m along the face, stone frames, white floor bands",
+     "seenIn": "TMX7316010203-001658_pano_0000_000887"
+    }
+   ]
+  },
+  {
+   "tag": "w02-214",
+   "bearing": 214,
+   "lengthM": 30.1,
+   "centre": [
+    4.9020803,
+    52.3693751
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03563",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-white-wing",
+     "kind": "window-shape",
+     "where": "white rendered wing east of the grid: a column of wide ribbon windows by the grid, then rows of small punched windows over four storeys, a recessed top storey behind the terrace",
+     "approxSizeM": [
+      30,
+      13.6
+     ],
+     "plan": "modelled",
+     "how": "whiteWing(): ribbon 4 x 1.45 m windows, punched 1.3 x 1.5 m at 2.7 m with stone sills",
+     "seenIn": "recording_2025-06-17_08-04-10_03563"
+    },
+    {
+     "id": "f-brick-base",
+     "kind": "window-shape",
+     "where": "two-storey orange-red brick base under the white wing: large dark-framed shop windows below, smaller paired windows above",
+     "approxSizeM": [
+      30,
+      7.8
+     ],
+     "plan": "modelled",
+     "how": "shell walls painted brick to 7.8 m, 3.0 x 2.75 m shop windows with transoms, 1.9 x 1.75 m first-floor windows",
+     "seenIn": "recording_2025-06-17_08-04-10_03563"
+    }
+   ]
+  },
+  {
+   "tag": "w03-214",
+   "bearing": 214,
+   "lengthM": 3.3,
+   "centre": [
+    4.9022889,
+    52.3692954
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03557",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-stair-slot",
+     "kind": "window-shape",
+     "where": "a recessed full-height dark glazed stair slot between the white wing and the brick corner block",
+     "approxSizeM": [
+      3.3,
+      21
+     ],
+     "plan": "modelled",
+     "how": "curtainGrid() with dark frames at 1.55 m rows in the notch",
+     "seenIn": "recording_2025-06-17_08-04-10_03557"
+    }
+   ]
+  },
+  {
+   "tag": "w04-214",
+   "bearing": 214,
+   "lengthM": 11.2,
+   "centre": [
+    4.9023725,
+    52.3692544
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03557",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-brick-block",
+     "kind": "window-shape",
+     "where": "brick corner block at the east end of the front: three dark-framed windows per storey over six storeys",
+     "approxSizeM": [
+      11.2,
+      21
+     ],
+     "plan": "modelled",
+     "how": "brickBlock(): brick shell, 1.7 x 1.9 m split windows",
+     "seenIn": "recording_2025-06-17_08-04-10_03557"
+    }
+   ]
+  },
+  {
+   "tag": "w05-124",
+   "bearing": 124,
+   "lengthM": 45.3,
+   "centre": [
+    4.9026269,
+    52.369395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03779",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-brick-flank",
+     "kind": "window-shape",
+     "where": "brick flank on the side street: rows of dark-framed punched windows, a glazed stair strip with white spandrel panels",
+     "approxSizeM": [
+      45,
+      20
+     ],
+     "plan": "modelled",
+     "how": "southeastFlank(): brick shell, 1.75 x 1.6 m windows, ribbonStoreys() strip with white spandrels",
+     "seenIn": "recording_2025-06-19_03-28-47_03779"
+    },
+    {
+     "id": "s-service-doors",
+     "kind": "other",
+     "where": "ground storey near the front corner: a row of grey metal service doors and a loading door on a rough granite plinth",
+     "approxSizeM": [
+      14,
+      3.6
+     ],
+     "plan": "simplified",
+     "how": "stone slab with frame joints at 1.75 m over a concrete plinth",
+     "seenIn": "recording_2025-06-19_03-28-47_03779"
+    }
+   ]
+  },
+  {
+   "tag": "w06-34",
+   "bearing": 34,
+   "lengthM": 64.5,
+   "centre": [
+    4.90242,
+    52.3697261
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03936",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-brick-bays",
+     "kind": "window-shape",
+     "where": "canal elevation: brick piers framing five bays, in each a white concrete grid of three tall windows per storey over four storeys, a white cornice under the roof",
+     "approxSizeM": [
+      65,
+      17
+     ],
+     "plan": "modelled",
+     "how": "canalBay(): white posts and sill bands, 3 windows per storey with transoms, cornice band",
+     "seenIn": "recording_2025-06-19_03-28-47_03936"
+    },
+    {
+     "id": "c-granite-plinth",
+     "kind": "other",
+     "where": "granite plinth standing in the canal up to about 3 m, with a row of dark louvres",
+     "approxSizeM": [
+      65,
+      3.2
+     ],
+     "plan": "modelled",
+     "how": "concrete slot (#8a8b87) plinth, dark louvre slabs every 2.8 m",
+     "seenIn": "TMX7316010203-001981_pano_0000_000804"
+    },
+    {
+     "id": "c-french-balconies",
+     "kind": "balcony-ironwork",
+     "where": "black French-balcony rails across the lower part of the middle storeys windows",
+     "approxSizeM": [
+      2.5,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "two dark rails per window on storeys 2 and 3",
+     "seenIn": "TMX7316010203-001981_pano_0000_000804"
+    },
+    {
+     "id": "c-barrel-roof",
+     "kind": "other",
+     "where": "curved grey-blue metal barrel roof over the canal wing with a strip of dormer windows",
+     "approxSizeM": [
+      65,
+      8
+     ],
+     "plan": "simplified",
+     "how": "measured roof planes 12 and 13 in a grey metal slot (copper #7c8791); the dormer strip is not drawn",
+     "seenIn": "commons:File:Amsterdam_4.JPG"
+    }
+   ]
+  },
+  {
+   "tag": "w07-304",
+   "bearing": 304,
+   "lengthM": 12.9,
+   "centre": [
+    4.9019741,
+    52.3698406
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000796",
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "n-brick-end",
+     "kind": "window-shape",
+     "where": "brick north end of the canal wing on the quay: three recessed bays with glazed doors and black louvres over them, blank brick above",
+     "approxSizeM": [
+      14,
+      20
+     ],
+     "plan": "modelled",
+     "how": "northwestSide(): brick shell, 1.5 x 2.4 m glazed doors, dark louvre panels",
+     "seenIn": "TMX7316010203-001981_pano_0000_000796"
+    }
+   ]
+  },
+  {
+   "tag": "w08-304",
+   "bearing": 304,
+   "lengthM": 4.9,
+   "centre": [
+    4.9018723,
+    52.3697862
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000796",
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "n-stair-tower",
+     "kind": "tower",
+     "where": "dark glazed stair tower with a glazed rooftop pavilion",
+     "approxSizeM": [
+      4.9,
+      25
+     ],
+     "plan": "modelled",
+     "how": "curtainGrid() on the tower faces to the wall top, pavilion() framed glass 21.4-25 m",
+     "seenIn": "commons:File:Academie_voor_Theater_en_Dans_Amsterdam_2018.jpg"
+    }
+   ]
+  },
+  {
+   "tag": "w09-323",
+   "bearing": 323,
+   "lengthM": 21.4,
+   "centre": [
+    4.9017272,
+    52.3697096
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000796",
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "n-ribbon-wall",
+     "kind": "window-shape",
+     "where": "grey glass ribbon wall on the northwest face: dark horizontal spandrel bands per storey and thin mullions, a glazed ground storey",
+     "approxSizeM": [
+      21,
+      19
+     ],
+     "plan": "modelled",
+     "how": "ribbonStoreys() with dark spandrels and mullions at 1.5 m, twoTierShopfront() ground",
+     "seenIn": "TMX7316010203-001981_pano_0000_000796"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Academie voor Theater en Dans (Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Academie_voor_Theater_en_Dans.jpg",
+   "licence": "CC BY-SA (see file page)"
+  },
+  {
+   "name": "Academie voor Theater en Dans Amsterdam 2018 (Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Academie_voor_Theater_en_Dans_Amsterdam_2018.jpg",
+   "licence": "CC BY-SA (see file page)"
+  },
+  {
+   "name": "Amsterdam 4 (Commons, canal wing)",
+   "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_4.JPG",
+   "licence": "see file page"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

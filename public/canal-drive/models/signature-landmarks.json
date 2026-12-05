@@ -49737,16 +49737,17 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "white": "#d7d3c6",
-        "brick": "#884c32",
-        "glass": "#7598a6",
-        "stone": "#bcbfb9",
-        "frame": "#424743",
+        "white": "#dedad0",
+        "brick": "#83503f",
+        "glass": "#6f8a9c",
+        "stone": "#c3c5c1",
+        "frame": "#3d4245",
         "blue": "#253b50",
         "dark": "#3b4141",
-        "bronze": "#95532e",
-        "ochre": "#a97451",
-        "slate": "#514f48"
+        "bronze": "#6a3727",
+        "slate": "#262626",
+        "copper": "#7c8791",
+        "concrete": "#8a8b87"
       },
       "attribution": {
         "title": "Academie voor Theater en Dans native1996 building",
@@ -49754,7 +49755,7 @@
         "sourceUrl": "https://www.atd.ahk.nl/de-atd/voorzieningen/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free current native BAG perimeter and roof regions. Source-guided differentiated curtainwall/ribbon windows, recessed curved two-level foyer, open terrace/glazed pavilion, local tall white corner brow, supported rooftop equipment and current-aerial solar field. Independent source/CPU review c0d686cd passes; actual native/game/POI/performance pending. No imported mesh or photo pixels."
+        "modifications": "Original texture-free native BAG perimeter and AHN roof regions. Rebuilt 2026-12-05 against Commons photos and Amsterdam panoramas: round pilotis and an inset two-tier mahogany foyer under the 6 m cantilever, fascia lettering and logo, glass ribbon box wrapping the rounded west end, framed curtain grid, white wing with punched windows on a two-storey brick base, brick corner block, brick canal bays with white concrete window grids on a granite plinth, NW brick wing end, dark stair tower and grey ribbon wall; colours sampled from the photos. No imported mesh or photo pixels."
       },
       "relatedLandmarkIds": [
         "extract_landmarks_1383482004"
@@ -50115,14 +50116,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -29.788684844970703,
-          4.7683716530855236e-8,
-          -27.106740951538086
+          -29.812623977661133,
+          -2.3841858265427618e-8,
+          -26.478378295898438
         ],
         "max": [
-          55.09457778930664,
+          54.72235107421875,
           28.29090690612793,
-          47.34355926513672
+          47.4102783203125
         ]
       },
       "placement": {
@@ -50136,25 +50137,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 84.88326263427734,
-        "heightMetres": 28.290906858444213,
-        "depthMetres": 74.4503002166748,
-        "depthCoverage": 1.0098763957497998
+        "widthMetres": 84.53497505187988,
+        "heightMetres": 28.290906929969786,
+        "depthMetres": 73.88865661621094,
+        "depthCoverage": 1.0022580165991224
       },
-      "triangles": 12826,
-      "bytes": 185688,
+      "triangles": 14206,
+      "bytes": 212612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d8abfa92db6923d7",
+        "sourceHash": "a1a35f2885ff44bb",
         "buildVersion": 2,
-        "bytes": 65032,
-        "triangles": 3386
+        "bytes": 71604,
+        "triangles": 3750
       },
       "lod2": {
-        "sourceHash": "d8abfa92db6923d7",
+        "sourceHash": "a1a35f2885ff44bb",
         "buildVersion": 6,
-        "bytes": 17588,
-        "triangles": 901
+        "bytes": 20420,
+        "triangles": 1039
       }
     },
     "jodenbreestraat-11": {
