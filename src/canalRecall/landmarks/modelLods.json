@@ -4047,15 +4047,15 @@
   }
  },
  "academie-theater-dans": {
-  "sourceHash": "d8abfa92db6923d7",
+  "sourceHash": "b2d1b8d2d64be3d0",
   "buildVersion": 2,
-  "bytes": 65032,
-  "triangles": 3386,
+  "bytes": 79212,
+  "triangles": 3987,
   "lod2": {
-   "sourceHash": "d8abfa92db6923d7",
+   "sourceHash": "b2d1b8d2d64be3d0",
    "buildVersion": 6,
-   "bytes": 17588,
-   "triangles": 901
+   "bytes": 23436,
+   "triangles": 1254
   }
  },
  "jodenbreestraat-11": {
