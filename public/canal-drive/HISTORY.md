@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Window set-in pass, batch 1: 12 landmarks (2026-12-05)
+
+- **What:** `src/canalRecall/landmarks/windowSetIn.ts` sets existing proud glass into the wall, keeping the grid. Each move is rounded to the export quantisation, and the reveal strips are drawn in the wall's own colour; a dark lining counted as glass outside its wall. A trial build checks each move against the openings gate, the geometry-audit baseline and the glbQuality fail findings, then excludes the offending openings and re-runs, up to 4 rounds.
+- **Ratchet:** `npm run check:window-stickers` is in check:canal. Each model's sticker share may only go down, and a new model may have at most 20 %.
+- **Batch:** 12 of 36 candidates were kept. Sticker shares dropped from about 0.95–1.0 to 0.14–0.53, and lod0 grew about 10–15 % in bytes.
+  - Kept: allard-pierson, oost-indisch-huis, scheltema, madame-tussauds, de-dolphijn, hemp-gallery, sofitel-the-grand-1926, trippenhuis, hash-marihuana-hemp-museum, ons-lieve-heer-op-solder, cromhouthuizen, roode-leeuw-damrak.
+  - victoria-hotel was dropped: worst overhang 51 → 59 % and z-fight +0.4 m², with no visible change. Its stale allow-list entry was lowered from 12 to 9, which is main's own measure.
+- **LODs:** `build-landmark-lods` now hashes `lod1-sources/<id>.glb` (`lod1SourceHash`), so a changed source makes both LOD levels stale.
+- **Verdict:** at close range the change is real but subtle, and mostly invisible at riding distance. Bulk batches are paused pending David's choice. The alternative is re-gridding the ten long modern fronts.
+
 ## Academie voor Theater en Dans rebuilt; window-grid audit and the Stopera on one grid per wall (2026-12-05)
 
 - **Why:** David sent two ride shots on 2026-12-05 (screenshots repo `user-shots/2026-12-05/`): ATD "needs some help", and the Stopera's "flat weird windows that aren't quite aligned. do we need to do a systemic pass?"

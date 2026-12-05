@@ -367,7 +367,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
-## Window set-in pass (P1, David: "your call" 2026-12-05; started after the 2026-12-05 merge)
+## Window set-in pass (P1; batch 1 merged 2026-12-05, 12 models; further batches wait on David: set-in yield 12/36 and a subtle gain, against re-gridding the ten long modern fronts)
 
 - **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
   - Use `wallRunOpenings`' `openingBlocked` rule.
