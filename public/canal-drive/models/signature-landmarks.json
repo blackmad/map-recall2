@@ -1474,13 +1474,15 @@
         "sourceHash": "9c2dbf672421e4d3",
         "buildVersion": 2,
         "bytes": 78376,
-        "triangles": 5663
+        "triangles": 5663,
+        "lod1SourceHash": "496ec9570d8bbc8d"
       },
       "lod2": {
         "sourceHash": "9c2dbf672421e4d3",
         "buildVersion": 6,
         "bytes": 50064,
-        "triangles": 3773
+        "triangles": 3773,
+        "lod1SourceHash": "496ec9570d8bbc8d"
       }
     },
     "teun-de-jager": {
@@ -7388,13 +7390,15 @@
         "sourceHash": "25a348bec1fd023e",
         "buildVersion": 2,
         "bytes": 40484,
-        "triangles": 1816
+        "triangles": 1816,
+        "lod1SourceHash": "9ca90b2f4d03a037"
       },
       "lod2": {
         "sourceHash": "25a348bec1fd023e",
         "buildVersion": 6,
         "bytes": 7432,
-        "triangles": 149
+        "triangles": 149,
+        "lod1SourceHash": "9ca90b2f4d03a037"
       }
     },
     "agnietenkapel": {
@@ -7993,13 +7997,15 @@
         "sourceHash": "e7fae78f67bcfbc0",
         "buildVersion": 2,
         "bytes": 48524,
-        "triangles": 2924
+        "triangles": 2924,
+        "lod1SourceHash": "52d3c2299be77259"
       },
       "lod2": {
         "sourceHash": "e7fae78f67bcfbc0",
         "buildVersion": 6,
         "bytes": 23716,
-        "triangles": 1490
+        "triangles": 1490,
+        "lod1SourceHash": "52d3c2299be77259"
       }
     },
     "dominicuskerk": {
@@ -9354,13 +9360,15 @@
         "sourceHash": "1cb363c10d6c9245",
         "buildVersion": 2,
         "bytes": 51308,
-        "triangles": 2619
+        "triangles": 2619,
+        "lod1SourceHash": "d2af22de8199d63b"
       },
       "lod2": {
         "sourceHash": "1cb363c10d6c9245",
         "buildVersion": 6,
         "bytes": 7424,
-        "triangles": 194
+        "triangles": 194,
+        "lod1SourceHash": "d2af22de8199d63b"
       }
     },
     "haarlemmermeerstation": {
@@ -10255,13 +10263,15 @@
         "sourceHash": "bd7b00d0b50e3f65",
         "buildVersion": 2,
         "bytes": 26988,
-        "triangles": 1216
+        "triangles": 1216,
+        "lod1SourceHash": "a6d0c64c28399ea8"
       },
       "lod2": {
         "sourceHash": "bd7b00d0b50e3f65",
         "buildVersion": 6,
         "bytes": 5028,
-        "triangles": 130
+        "triangles": 130,
+        "lod1SourceHash": "a6d0c64c28399ea8"
       }
     },
     "rode-hoed": {
@@ -10657,13 +10667,15 @@
         "sourceHash": "f75e9fa4c4661df8",
         "buildVersion": 2,
         "bytes": 70040,
-        "triangles": 4000
+        "triangles": 4000,
+        "lod1SourceHash": "7a1f44177df14359"
       },
       "lod2": {
         "sourceHash": "f75e9fa4c4661df8",
         "buildVersion": 6,
         "bytes": 18852,
-        "triangles": 1097
+        "triangles": 1097,
+        "lod1SourceHash": "7a1f44177df14359"
       }
     },
     "het-veem": {
@@ -10988,13 +11000,15 @@
         "sourceHash": "ea7a755363f400db",
         "buildVersion": 2,
         "bytes": 31956,
-        "triangles": 1421
+        "triangles": 1421,
+        "lod1SourceHash": "24e4c652d7cdd3b2"
       },
       "lod2": {
         "sourceHash": "ea7a755363f400db",
         "buildVersion": 6,
         "bytes": 5720,
-        "triangles": 141
+        "triangles": 141,
+        "lod1SourceHash": "24e4c652d7cdd3b2"
       }
     },
     "hemp-gallery": {
@@ -11070,13 +11084,15 @@
         "sourceHash": "74704ca1bb0a340f",
         "buildVersion": 2,
         "bytes": 44088,
-        "triangles": 2139
+        "triangles": 2139,
+        "lod1SourceHash": "32c4b47ae1eabefc"
       },
       "lod2": {
         "sourceHash": "74704ca1bb0a340f",
         "buildVersion": 6,
         "bytes": 6564,
-        "triangles": 218
+        "triangles": 218,
+        "lod1SourceHash": "32c4b47ae1eabefc"
       }
     },
     "madame-tussauds": {
@@ -11152,13 +11168,15 @@
         "sourceHash": "504cc2830b316cda",
         "buildVersion": 2,
         "bytes": 49660,
-        "triangles": 2857
+        "triangles": 2857,
+        "lod1SourceHash": "42e701da9501a422"
       },
       "lod2": {
         "sourceHash": "504cc2830b316cda",
         "buildVersion": 6,
         "bytes": 12612,
-        "triangles": 700
+        "triangles": 700,
+        "lod1SourceHash": "42e701da9501a422"
       }
     },
     "amsterdam-dungeon": {
@@ -35380,13 +35398,15 @@
         "sourceHash": "f4307ae9b3e027d6",
         "buildVersion": 2,
         "bytes": 58344,
-        "triangles": 2890
+        "triangles": 2890,
+        "lod1SourceHash": "024a2d2281fa087b"
       },
       "lod2": {
         "sourceHash": "f4307ae9b3e027d6",
         "buildVersion": 6,
         "bytes": 9248,
-        "triangles": 270
+        "triangles": 270,
+        "lod1SourceHash": "024a2d2281fa087b"
       }
     },
     "hotel-okura": {
@@ -38724,20 +38744,20 @@
         "depthMetres": 53.959999084472656,
         "depthCoverage": 1.3160975386456746
       },
-      "triangles": 26171,
-      "bytes": 331428,
+      "triangles": 24677,
+      "bytes": 309984,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d60bd33a00de66df",
+        "sourceHash": "b042ae725fb5ece8",
         "buildVersion": 2,
-        "bytes": 109632,
-        "triangles": 6031
+        "bytes": 97192,
+        "triangles": 5171
       },
       "lod2": {
-        "sourceHash": "d60bd33a00de66df",
+        "sourceHash": "b042ae725fb5ece8",
         "buildVersion": 6,
-        "bytes": 28252,
-        "triangles": 1433
+        "bytes": 17864,
+        "triangles": 693
       }
     },
     "woongebouw-wladiwostok": {
@@ -65883,13 +65903,15 @@
         "sourceHash": "a998a0ec34f837ca",
         "buildVersion": 2,
         "bytes": 75104,
-        "triangles": 3926
+        "triangles": 3926,
+        "lod1SourceHash": "7bc87d5fa8600fd2"
       },
       "lod2": {
         "sourceHash": "a998a0ec34f837ca",
         "buildVersion": 6,
         "bytes": 10256,
-        "triangles": 378
+        "triangles": 378,
+        "lod1SourceHash": "7bc87d5fa8600fd2"
       }
     },
     "waldorf-astoria-herengracht": {
@@ -135777,13 +135799,15 @@
         "sourceHash": "df6cf5d018565724",
         "buildVersion": 2,
         "bytes": 86608,
-        "triangles": 4651
+        "triangles": 4651,
+        "lod1SourceHash": "881bf570171030d9"
       },
       "lod2": {
         "sourceHash": "df6cf5d018565724",
         "buildVersion": 6,
         "bytes": 13212,
-        "triangles": 428
+        "triangles": 428,
+        "lod1SourceHash": "881bf570171030d9"
       }
     },
     "sweederijck": {

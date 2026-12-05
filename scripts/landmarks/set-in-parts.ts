@@ -14,7 +14,7 @@ import {setInWindows, type SetInOptions, type SetInReport} from '../../src/canal
  */
 export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['allard-pierson', {}], ['oost-indisch-huis', {}], ['scheltema', {}],
-  ['madame-tussauds', {}], ['victoria-hotel', {}], ['de-dolphijn', {}], ['hemp-gallery', {}],
+  ['madame-tussauds', {}], ['de-dolphijn', {}], ['hemp-gallery', {}],
   ['sofitel-the-grand-1926', {}], ['trippenhuis', {}], ['hash-marihuana-hemp-museum', {}], ['ons-lieve-heer-op-solder', {}],
   ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}],
 ]);
@@ -27,8 +27,7 @@ export const SET_IN_DEFAULTS: Partial<SetInOptions> = {style: 'wall'};
 /**
  * Set-in ids whose lod1/lod2 are simplified from the model without the pass (exported to lod1-sources/<id>.glb): the reveal is not
  * read at lod distance, and the cut walls' hole edges held the simplifier up (lod2 2-6x the triangles). Per id the smaller lod1+lod2
- * of the two sources (2026-12-05): flat for all but roode-leeuw-damrak and victoria-hotel, which simplify smaller from the cut model
- * (victoria-hotel's flat lod1 was 12.9 k triangles / 209 KB against 6.0 k / 110 KB).
+ * of the two sources (2026-12-05): flat for all but roode-leeuw-damrak, which simplifies smaller from the cut model.
  */
 export const SET_IN_FLAT_LOD1_IDS = new Set<string>([
   'allard-pierson', 'oost-indisch-huis', 'scheltema', 'madame-tussauds',
