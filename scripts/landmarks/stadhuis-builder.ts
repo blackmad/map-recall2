@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './stadhuis-footprints.json';
 import {openTopPrism,upwardRoofPlane} from './house-geometry';
-import {wallRunOpenings,type OpeningRow,type XZ} from '../../src/canalRecall/landmarks/wallRunOpenings';
+import {openingBlocked,wallRunOpenings,type OpeningRow,type XZ} from '../../src/canalRecall/landmarks/wallRunOpenings';
 type Colour=Parameters<BuildingTools['add']>[1];
 /**
  * Stopera storey and bay rhythm (2026-12-05, from Commons photos: Zwanenburgwal/Staalstraat view ESE, Waterlooplein view W,
@@ -13,9 +13,10 @@ type Colour=Parameters<BuildingTools['add']>[1];
 function stoperaRows(stone:boolean,base:number,top:number):OpeningRow[]{
  const rows:OpeningRow[]=[];
  if(stone){for(let s=base+1;s+1.9<=top-1.1;s+=3.3)rows.push({sill:s,head:s+1.9,bay:2.6,width:1.9,mullions:1});return rows;}
- let s=base+1;
+ // raised brick parts of only 3 m (the stepped rings round the auditorium) keep one row, as the photos show
+ let s=base+.9;
  if(base<.5&&top>=4.8){rows.push({sill:.9,head:3.3,bay:2.8,width:2.3,mullions:2,transom:.72});s=4.4+1;}
- for(;s+1.5<=top-1;s+=3.4)rows.push({sill:s,head:s+1.5,bay:1.4,width:.95});
+ for(;s+1.5<=top-.6;s+=3.4)rows.push({sill:s,head:s+1.5,bay:1.4,width:.95});
  return rows;
 }
 /** Original native Stopera. Recorded part footprints own all roofs and raised volumes. */
@@ -36,10 +37,11 @@ export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
   if(!roofOnly&&colour!=='glass'&&part.osmId!=='w751573304'){
    for(const poly of part.localPolygons){const ring=poly[0] as XZ[];
     // the glazed internal street and the flat glass canopy: no opening reaching up into their roof (it would read as buried glass)
-    const underCanopy=(x:number,z:number,sill:number,head:number,nx:number,nz:number)=>parts.some(o=>{const q=o.properties as Record<string,string>;if(q['building:part']!=='roof'||!o.localPolygons.some(pl=>inside(x+nx*.5,z+nz*.5,pl[0])))return false;
-     const low=q['roof:shape']==='gabled'?4.8:Number(q.height)-.3,high=q['roof:shape']==='gabled'?7:Number(q.height);return head>low&&sill<high+.3;});
+    const underCanopy=(o:{p0:XZ;p1:XZ;sill:number;head:number;normal:XZ})=>parts.some(c=>{const q=c.properties as Record<string,string>;if(q['building:part']!=='roof')return false;
+     const low=q['roof:shape']==='gabled'?4.8:Number(q.height)-.3,high=q['roof:shape']==='gabled'?7:Number(q.height);if(!(o.head>low&&o.sill<high+.3))return false;
+     return [o.p0,o.p1].some(p=>c.localPolygons.some(pl=>inside(p[0]+o.normal[0]*.5,p[1]+o.normal[1]*.5,pl[0])));});
     const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05}},
-     {skip:(x,z,sill,head,nx,nz)=>underCanopy(x,z,sill,head,nx,nz)||parts.some(o=>o!==part&&[sill+.1,(sill+head)/2,head-.1].some(y=>occupies(o,x+nx*.5,z+nz*.5,y)||occupies(o,x+nx*.1,z+nz*.1,y)))});
+     {skip:o=>underCanopy(o)||openingBlocked(o,(x,z,y)=>parts.some(q=>q!==part&&occupies(q,x,z,y)))});
     // (a part standing in front of any height of the opening would cover the glass)
     const mass=[res.massRing.map(p=>[p[0],p[1]])];
     solid([mass],base,top,colour);flat([mass],top,'slate');
@@ -63,7 +65,10 @@ export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
     if(length<1.2)return;
     const count=Math.max(1,Math.floor(length/(part.osmId==='w751573304'?3.2:3.6)));
     for(let j=0;j<count;j++){const t=(j+.5)/count,xx=p0[0]+(p1[0]-p0[0])*t,zz=p0[1]+(p1[1]-p0[1])*t;
-     for(let y=Math.max(base+.8,1.2);y<top-1.6;y+=3.4){if(parts.some(o=>o!==part&&occupies(o,xx+nx*.5,zz+nz*.5,y+1)))continue;
+     // a foyer edge 0.5 m from a neighbour's wall is a slot, not a facade: no panes in it at any height (the low brick
+     // block beside the foyer, x -30..-17 z 13..32, 2026-12-05: its 8 upper panes read as hanging past the wall edge)
+     const slot=part.osmId==='w751573304'&&parts.some(o=>o!==part&&(o.properties as Record<string,string>)['building:part']!=='roof'&&o.localPolygons.some(pl=>inside(xx+nx*.8,zz+nz*.8,pl[0])));
+     for(let y=Math.max(base+.8,1.2);y<top-1.6;y+=3.4){if(slot||parts.some(o=>o!==part&&occupies(o,xx+nx*.5,zz+nz*.5,y+1)))continue;
       const foyer=part.osmId==='w751573304';if(foyer&&y>1.3&&y<6)continue; // the foyer's first pane is 4.8 m tall: a second pane from 4.6 m z-fought it
       const h=foyer&&y<6?Math.min(4.8,top-y-1):1.9,w=Math.min(foyer?length/count*.77:2,length/count*.74),paneX=xx+nx*.16,paneZ=zz+nz*.16;
       box(paneX,y,paneZ,w,h,.13,'glass',a);if(foyer||colour==='glass'){box(xx+nx*.27,y,zz+nz*.27,.09,h,.12,'frame',a);box(xx+nx*.27,y+h*.55,zz+nz*.27,w,.09,.12,'frame',a);}
