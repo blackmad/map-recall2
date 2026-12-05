@@ -50142,20 +50142,20 @@
         "depthMetres": 73.88865661621094,
         "depthCoverage": 1.0022580165991224
       },
-      "triangles": 14206,
-      "bytes": 212612,
+      "triangles": 18702,
+      "bytes": 280360,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a1a35f2885ff44bb",
+        "sourceHash": "b2d1b8d2d64be3d0",
         "buildVersion": 2,
-        "bytes": 71604,
-        "triangles": 3750
+        "bytes": 79212,
+        "triangles": 3987
       },
       "lod2": {
-        "sourceHash": "a1a35f2885ff44bb",
+        "sourceHash": "b2d1b8d2d64be3d0",
         "buildVersion": 6,
-        "bytes": 20420,
-        "triangles": 1039
+        "bytes": 23436,
+        "triangles": 1254
       }
     },
     "jodenbreestraat-11": {

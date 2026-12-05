@@ -4,23 +4,37 @@
  * under a cantilever, punched windows on an uncut shell, and free-standing round columns.
  *
  * Conventions are nearbar-kit's: a Frame runs along the wall tangent (viewer's right seen from outside), y is up from
- * the street, `out` is metres out of the wall plane. Every part is a solid or a front-facing panel whose back sits on
+ * the street, `out` is metres out of the wall plane. Every part is a solid or a lean box (no back, no bottom) whose back sits on
  * or behind the wall plane, so nothing floats. Layers stand at least 5 cm apart (glass 8.5 cm out, mullions 15 cm,
  * spandrels 22 cm by default) so the coplanar-overlap audit never sees a 1-3 cm sandwich.
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {facePanel, ledgeStrip, slab, type Frame} from './nearbar-kit';
+import {leanSlab, slab, type Frame} from './nearbar-kit';
 
 export type Col = Parameters<BuildingTools['add']>[1];
 /** Glass sheets stand 8.5 cm out: clear of the wall (audit tight band 2-3 cm, near band to 8 cm) and 6.5 cm behind the bars. */
 const GLASS_OUT = 0.085;
+
+/**
+ * Glass sheet whose front stands `out` metres proud, drawn as a lean box running back to the wall plane (front, top and
+ * sides; no back or bottom). A lone plane on a wall that is not axis-aligned is a thick component with four open edges
+ * to the GLB audit and a see-through slit from oblique views; the box closes both, the sides reading as the reveal.
+ */
+export function glassPane(b: BuildingTools, f: Frame, t: number, y: number, w: number, h: number, col: Col, out = GLASS_OUT): void {
+  leanSlab(b, f, t, y, w, h, out, col);
+}
 
 /** Evenly spaced positions from t0 to t1 inclusive, the span divided into round((t1 - t0) / pitch) equal parts (at least one). */
 export function divisions(t0: number, t1: number, pitch: number): number[] {
   if (!(t1 > t0) || !(pitch > 0)) return [];
   const n = Math.max(1, Math.round((t1 - t0) / pitch));
   return Array.from({length: n + 1}, (_, i) => t0 + (t1 - t0) * i / n);
+}
+
+/** Bar centres from divisions(), the end bars pulled in by half a bar so no member hangs past the span (or its wall's edge). */
+function barsWithin(t0: number, t1: number, pitch: number, bar: number): number[] {
+  return divisions(t0, t1, pitch).map(t => Math.min(t1 - bar / 2, Math.max(t0 + bar / 2, t)));
 }
 
 export type RibbonOpts = {
@@ -46,21 +60,21 @@ export type RibbonOpts = {
 export function ribbonStoreys(b: BuildingTools, f: Frame, o: RibbonOpts): number {
   const w = o.t1 - o.t0, mid = (o.t0 + o.t1) / 2, top = o.topY ?? Infinity;
   const sOut = o.spandrelOut ?? 0.22, mOut = o.mullionOut ?? 0.15;
-  const mullions = divisions(o.t0, o.t1, o.mullionPitch);
+  const mullions = barsWithin(o.t0, o.t1, o.mullionPitch, 0.07);
   let drawn = 0;
   for (let k = 0; k < o.storeys; k++) {
     const y = o.y0 + k * o.storeyH, gy = y + o.spandrelH, gTop = Math.min(y + o.storeyH, top);
     if (gTop - gy < 0.6) break;
     slab(b, f, mid, y, w, o.spandrelH, sOut, o.spandrel);
-    facePanel(b, f, mid, gy, w, gTop - gy, o.glass, GLASS_OUT);
-    for (const t of mullions) ledgeStrip(b, f, t, gy, 0.07, gTop - gy, mOut, o.mullion);
+    glassPane(b, f, mid, gy, w, gTop - gy, o.glass);
+    for (const t of mullions) leanSlab(b, f, t, gy, 0.07, gTop - gy, mOut, o.mullion);
     if (o.casement) {
       const c = o.casement;
       for (let i = (k % 2); i < mullions.length - 1; i += c.every) {
         const ct = (mullions[i] + mullions[i + 1]) / 2, cy = gy + Math.max(0.15, (gTop - gy - c.h) / 2), ch = Math.min(c.h, gTop - gy - 0.3);
         if (ch < 0.4) continue;
-        for (const s of [-1, 1]) ledgeStrip(b, f, ct + s * (c.w / 2 - 0.035), cy, 0.07, ch, mOut, c.col);
-        for (const yy of [cy, cy + ch - 0.07]) ledgeStrip(b, f, ct, yy, c.w, 0.07, mOut, c.col);
+        for (const s of [-1, 1]) leanSlab(b, f, ct + s * (c.w / 2 - 0.035), cy, 0.07, ch, mOut, c.col);
+        for (const yy of [cy, cy + ch - 0.07]) leanSlab(b, f, ct, yy, c.w, 0.07, mOut, c.col);
       }
     }
     drawn++;
@@ -81,11 +95,11 @@ export type GridOpts = {
 /** Framed curtain grid: one glass panel over the whole field, vertical frames at `colPitch`, horizontal frames at `rowYs`. */
 export function curtainGrid(b: BuildingTools, f: Frame, o: GridOpts): void {
   const w = o.t1 - o.t0, mid = (o.t0 + o.t1) / 2, bar = o.bar ?? 0.09, out = o.out ?? 0.15;
-  facePanel(b, f, mid, o.y0, w, o.y1 - o.y0, o.glass, GLASS_OUT);
-  for (const t of divisions(o.t0, o.t1, o.colPitch)) ledgeStrip(b, f, t, o.y0, bar, o.y1 - o.y0, out, o.frame);
+  glassPane(b, f, mid, o.y0, w, o.y1 - o.y0, o.glass);
+  for (const t of barsWithin(o.t0, o.t1, o.colPitch, bar)) leanSlab(b, f, t, o.y0, bar, o.y1 - o.y0, out, o.frame);
   for (const y of [o.y0, ...o.rowYs, o.y1 - bar]) {
     if (o.floorBand && y > o.y0 && y < o.y1 - bar) slab(b, f, mid, y - o.floorBand.h / 2, w, o.floorBand.h, out + 0.06, o.floorBand.col);
-    else ledgeStrip(b, f, mid, y, w, bar, out, o.frame);
+    else leanSlab(b, f, mid, y, w, bar, out, o.frame);
   }
 }
 
@@ -104,12 +118,12 @@ export function twoTierShopfront(b: BuildingTools, f: Frame, o: ShopfrontOpts): 
   const w = o.t1 - o.t0, mid = (o.t0 + o.t1) / 2;
   const yL = o.plinthH, yB = yL + o.lowerH, yU = yB + o.bandH, yTop = yU + o.upperH;
   slab(b, f, mid, 0, w, o.plinthH, 0.12, o.plinth);
-  facePanel(b, f, mid, yL, w, o.lowerH, o.glass, GLASS_OUT);
+  glassPane(b, f, mid, yL, w, o.lowerH, o.glass);
   slab(b, f, mid, yB, w, o.bandH, 0.22, o.band);
-  facePanel(b, f, mid, yU, w, o.upperH, o.glass, GLASS_OUT);
-  for (const t of divisions(o.t0, o.t1, o.lowerPitch)) ledgeStrip(b, f, t, yL, 0.09, o.lowerH, 0.15, o.frame);
-  for (const t of divisions(o.t0, o.t1, o.upperPitch)) ledgeStrip(b, f, t, yU, 0.08, o.upperH, 0.15, o.frame);
-  ledgeStrip(b, f, mid, yU + o.upperH * 0.55, w, 0.07, 0.15, o.frame);
+  glassPane(b, f, mid, yU, w, o.upperH, o.glass);
+  for (const t of barsWithin(o.t0, o.t1, o.lowerPitch, 0.09)) leanSlab(b, f, t, yL, 0.09, o.lowerH, 0.15, o.frame);
+  for (const t of barsWithin(o.t0, o.t1, o.upperPitch, 0.08)) leanSlab(b, f, t, yU, 0.08, o.upperH, 0.15, o.frame);
+  leanSlab(b, f, mid, yU + o.upperH * 0.55, w, 0.07, 0.15, o.frame);
   slab(b, f, mid, yTop, w, 0.18, 0.12, o.frame);
   for (const d of o.doors ?? []) slab(b, f, d.t, yL, d.w, Math.min(2.4, o.lowerH - 0.1), 0.15, d.col);
   return yTop + 0.18;
@@ -122,9 +136,9 @@ export function punchedWindows(b: BuildingTools, f: Frame, o: PunchedOpts): numb
   let n = 0;
   for (const y of o.ys) for (const t of o.ts) {
     slab(b, f, t, y - 0.08, o.w + 0.16, o.h + 0.16, 0.06, o.frame);
-    facePanel(b, f, t, y, o.w, o.h, o.glass, 0.12);
-    if (o.split) ledgeStrip(b, f, t, y, 0.06, o.h, 0.18, o.frame);
-    if (o.transomAt !== undefined) ledgeStrip(b, f, t, y + o.h * o.transomAt, o.w, 0.06, 0.18, o.frame);
+    glassPane(b, f, t, y, o.w, o.h, o.glass, 0.12);
+    if (o.split) leanSlab(b, f, t, y, 0.06, o.h, 0.18, o.frame);
+    if (o.transomAt !== undefined) leanSlab(b, f, t, y + o.h * o.transomAt, o.w, 0.06, 0.18, o.frame);
     if (o.sill) slab(b, f, t, y - 0.16, o.w + 0.3, 0.09, 0.24, o.sill);
     n++;
   }

@@ -18,7 +18,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {openTopPrism} from './house-geometry';
-import {disc, ledgeStrip, poly, slab, type Frame} from './nearbar-kit';
+import {disc, leanSlab, poly, slab, type Frame} from './nearbar-kit';
 import {raisedLettering} from './ornament-kit';
 import {curtainGrid, divisions, punchedWindows, ribbonStoreys, roundColumns, twoTierShopfront, type Col} from './glazing-systems-kit';
 import source from './academie-theater-dans-footprints.json';
@@ -303,18 +303,6 @@ function solarField(add: Add, fits: RoofFit[]) {
   }
 }
 
-/** Low metal balustrade on the 21.4 m front terrace strip. */
-function terraceRail(add: Add) {
-  const tube = (a: T.Vector3, b: T.Vector3, r = .025) => {
-    const d = b.clone().sub(a), g = new T.CylinderGeometry(r, r, d.length(), 8);
-    g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()));
-    const c = a.clone().add(b).multiplyScalar(.5); g.userData.role = 'terrace-rail'; add(g, 'frame', c.x, c.y, c.z);
-  };
-  const railAt = (u: number, y: number) => { const p = STREET_A.clone().addScaledVector(ST, u).addScaledVector(SN, -1); return new T.Vector3(p.x, y, p.y); };
-  for (const y of [21.95, 22.45]) tube(railAt(1, y), railAt(14, y));
-  for (let u = 1; u <= 14; u += 1.3) tube(railAt(u, H.terrace), railAt(u, 22.45));
-}
-
 // ---------------------------------------------------------------- Jodenbreestraat front
 
 /**
@@ -350,7 +338,7 @@ function cornerGlassBox(b: BuildingTools, F: FR, t0: number, t1: number) {
 function colonnade(b: BuildingTools, FA: FR) {
   const shop = {plinthH: .35, lowerH: 2.75, bandH: .7, upperH: 1.85, lowerPitch: 1.7, upperPitch: 1.35,
     glass: 'glass' as Col, frame: 'frame' as Col, band: 'bronze' as Col, plinth: 'bronze' as Col};
-  const insetFront: Frame = {...FA.f, origin: at(FA, 0, -INSET + .06)};
+  const insetFront: Frame = {...FA.f, origin: at(FA, 0, -INSET)};
   twoTierShopfront(b, insetFront, {...shop, t0: .2, t1: COLONNADE_END_U - .1, doors: [{t: 11.5, w: 1.9, col: 'dark'}, {t: 20.5, w: 1.6, col: 'dark'}]});
   for (const C of arcChords(true)) twoTierShopfront(b, C.f, {...shop, t0: 0, t1: C.len, lowerPitch: 9, upperPitch: 9});
   const posts: P2[] = [4.4, 9.2, 14.0, 18.8, 23.6].map(u => at(FA, u, -.35));
@@ -373,7 +361,7 @@ function fasciaLettering(b: BuildingTools, FA: FR) {
 
 /** White rendered wing: ribbon windows by the grid, punched windows beyond, on a two-storey brick base. */
 function whiteWing(b: BuildingTools, F: FR, ribbonT: [number, number] | null, punchedFrom: number) {
-  ledgeStrip(b, F.f, F.len / 2, H.fascia - .12, F.len, .12, .12, 'stone');
+  leanSlab(b, F.f, F.len / 2, H.fascia - .12, F.len, .12, .12, 'stone');
   const shopTs = divisions(1.6, F.len - 1.6, 4.4), firstTs = divisions(1.2, F.len - 1.2, 3.3);
   const shopMids = shopTs.slice(0, -1).map((t, i) => (t + shopTs[i + 1]) / 2);
   punchedWindows(b, F.f, {ts: shopMids, ys: [.45], w: 3.0, h: 2.75, glass: 'glass', frame: 'frame', transomAt: .78});
@@ -424,7 +412,7 @@ function southeastFlank(b: BuildingTools, fits: RoofFit[]) {
   const F = edge(35, 39), slotT: [number, number] = [25.5, 28.3], slotMid = (slotT[0] + slotT[1]) / 2;
   slab(b, F.f, F.len / 2, 0, F.len, .5, .12, 'concrete');
   slab(b, F.f, 8.5, .5, 14, 3.1, .1, 'stone');
-  for (const t of divisions(1.5, 15.5, 1.75)) ledgeStrip(b, F.f, t, .5, .05, 3.1, .14, 'frame');
+  for (const t of divisions(1.5, 15.5, 1.75).slice(1, -1)) leanSlab(b, F.f, t, .5, .05, 3.1, .14, 'frame');
   ribbonStoreys(b, F.f, {t0: slotT[0], t1: slotT[1], y0: 3.6, storeyH: 3.2, storeys: 5, spandrelH: .9, mullionPitch: 3, topY: 19.6,
     glass: 'glass', mullion: 'frame', spandrel: 'white'});
   const ts = [...divisions(2.2, 15.5, 3.3), ...divisions(17.5, F.len - 2, 3.0).filter(t => Math.abs(t - slotMid) > 2.6)];
@@ -444,7 +432,7 @@ function canalBay(b: BuildingTools, F: FR, top: number) {
   for (let k = 0; k < 4; k++) slab(b, F.f, m + post / 2 + k * (winW + post), y0, post, gridTop - y0, .14, 'white');
   punchedWindows(b, F.f, {ts, ys: ys.map(y => y + sill + .08), w: winW - .16, h: storeyH - sill - .2, glass: 'glass', frame: 'frame', split: true, transomAt: .72});
   // French balcony rails on the middle storeys.
-  for (const y of ys.slice(1, 3)) for (const t of ts) for (const ry of [.15, .95]) ledgeStrip(b, F.f, t, y + sill + ry, winW - .3, .05, .22, 'frame');
+  for (const y of ys.slice(1, 3)) for (const t of ts) for (const ry of [.15, .95]) leanSlab(b, F.f, t, y + sill + ry, winW - .3, .05, .22, 'frame');
   slab(b, F.f, F.len / 2, Math.min(gridTop, top - .1) - .45, inner, .45, .22, 'white');
   for (const t of divisions(1.6, F.len - 1.6, 2.8)) slab(b, F.f, t, 1.4, 1.7, .45, .2, 'dark');
 }
@@ -500,7 +488,6 @@ export function buildAcademieTheaterDans(_width: number, _depth: number, b: Buil
   cornerRoofBrow(add, fits);
   equipmentEnclosure(add, fits);
   solarField(add, fits);
-  terraceRail(add);
   jodenbreestraatFront(b, fits);
   westEnd(b);
   pavilion(b);
