@@ -24,7 +24,8 @@
 - **Stopera pilot:**
   - window-grid score 0.60 → 0.04, stickers 98 % → 4 %;
   - SE wall 17 pitch steps → 0;
-  - lod0 58.4k (cap 60k), lod1 5.7k / 78 KB (main 4.6k / 85 KB), lod2 2.2k;
+  - lod0 38.1k / 417 KB (budget 40k / 500 KB; the first pilot was 58.4k / 714 KB and failed check:manual-landmarks); savings came from reveal strips per row, wedge glazing bars and 8-bit normals (`NORMAL8_IDS`);
+  - lod1 5.7k / 78 KB (main 4.6k / 85 KB); lod2 3.8k / 50 KB, baked from the flat source with a 0.3 m error bound (main's lod2 had lost the windows);
   - openings allow-list outside 180 → 2.
 
 ## Five approved faces installed (2026-12-02)
