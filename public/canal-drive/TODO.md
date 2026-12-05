@@ -15,20 +15,6 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
-## Window set-in pass (P1, David: "your call" 2026-12-05; started after the 2026-12-05 merge)
-
-- **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
-  - Use `wallRunOpenings`' `openingBlocked` rule.
-  - Ratchet a per-model sticker baseline that only goes down (proposed: ≤ 20 % for new or rebuilt models).
-  - Give each converted model a flat lod1 source, so lod1 does not balloon.
-- **Re-grid with the helper, per model:** valley, hva-wibautstraat-3, houthavenkade-26, pulitzer-amsterdam, pakhuis-afrika, westerdoksdijk-215, oranje-nassau-kazerne, wiborgeiland-76, rapenburgerstraat-220, valkenburgerstraat-69.
-- **Historic or irregular fronts** (wine-guildhall, de-rede, ljg-synagoge, schreierstoren, trippenhuis, beurs-van-berlage): set-in only; do not re-grid.
-- **ATD leftovers:**
-  - tighten its row in `geometry-audit-baseline.json` (overhang 5 → 3, zfight 488 → 23 m²);
-  - serif lettering and curved glazing are kit gaps.
-- **Stopera leftovers:** the pale wing's shutters and louvres, a pale-panel curtain grid, and the windows under the glass street canopy.
-- **Hash debt:** `modelSourceHashes.json` per-model hashes do not match `computeSourceHashes` on main either (630 of 630 differ), so the next full `build-manual-landmarks` rebuilds every model. Scoping the hash of a shared module to the builders that import it would limit this (see manual-source-hash.ts `sharedNames`).
-
 ## Ring houses as block faces, and a ride that feels smooth (P0, David approved 2026-11-29)
 
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
@@ -380,6 +366,20 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Archive** the seven new strips to `map-recall2-source-data/block-face-strips`.
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
+
+## Window set-in pass (P1, David: "your call" 2026-12-05; started after the 2026-12-05 merge)
+
+- **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
+  - Use `wallRunOpenings`' `openingBlocked` rule.
+  - Ratchet a per-model sticker baseline that only goes down (proposed: ≤ 20 % for new or rebuilt models).
+  - Give each converted model a flat lod1 source, so lod1 does not balloon.
+- **Re-grid with the helper, per model:** valley, hva-wibautstraat-3, houthavenkade-26, pulitzer-amsterdam, pakhuis-afrika, westerdoksdijk-215, oranje-nassau-kazerne, wiborgeiland-76, rapenburgerstraat-220, valkenburgerstraat-69.
+- **Historic or irregular fronts** (wine-guildhall, de-rede, ljg-synagoge, schreierstoren, trippenhuis, beurs-van-berlage): set-in only; do not re-grid.
+- **ATD leftovers:**
+  - tighten its row in `geometry-audit-baseline.json` (overhang 5 → 3, zfight 488 → 23 m²);
+  - serif lettering and curved glazing are kit gaps.
+- **Stopera leftovers:** the pale wing's shutters and louvres, a pale-panel curtain grid, and the windows under the glass street canopy.
+- **Hash debt:** `modelSourceHashes.json` per-model hashes do not match `computeSourceHashes` on main either (630 of 630 differ), so the next full `build-manual-landmarks` rebuilds every model. Scoping the hash of a shared module to the builders that import it would limit this (see manual-source-hash.ts `sharedNames`).
 
 ## Glass leftovers (P2, after city glass 2026-12-02)
 
