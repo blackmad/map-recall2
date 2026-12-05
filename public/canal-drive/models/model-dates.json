@@ -142,13 +142,13 @@
       "dateSource": "asset-update"
     },
     "allard-pierson": {
-      "updatedAt": "2026-12-02T04:44:14.598Z",
-      "version": "52d3c2299be77259",
+      "updatedAt": "2026-12-05T17:29:49.274Z",
+      "version": "e7fae78f67bcfbc0",
       "dateSource": "asset-update"
     },
     "allard-pierson.lod1": {
-      "updatedAt": "2026-12-02T04:44:22.130Z",
-      "version": "7af9e5ee80dfb780",
+      "updatedAt": "2026-12-05T17:33:09.786Z",
+      "version": "1aec779a29ce1844",
       "dateSource": "asset-update"
     },
     "allard-pierson.lod2": {
@@ -1547,13 +1547,13 @@
       "dateSource": "asset-update"
     },
     "cromhouthuizen": {
-      "updatedAt": "2026-11-01T20:52:52.814Z",
-      "version": "7bc87d5fa8600fd2",
+      "updatedAt": "2026-12-05T17:31:21.124Z",
+      "version": "a998a0ec34f837ca",
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod1": {
-      "updatedAt": "2026-11-01T20:52:54.109Z",
-      "version": "57dbd0f58be3afde",
+      "updatedAt": "2026-12-05T17:33:09.947Z",
+      "version": "7f07453047dd6d92",
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod2": {
@@ -1787,8 +1787,8 @@
       "dateSource": "asset-update"
     },
     "de-dolphijn": {
-      "updatedAt": "2026-10-20T10:12:58.167Z",
-      "version": "a6d0c64c28399ea8",
+      "updatedAt": "2026-12-05T17:30:13.672Z",
+      "version": "bd7b00d0b50e3f65",
       "dateSource": "asset-update"
     },
     "de-dolphijn.lod1": {
@@ -3177,8 +3177,8 @@
       "dateSource": "asset-update"
     },
     "hash-marihuana-hemp-museum": {
-      "updatedAt": "2026-12-02T04:23:57.340Z",
-      "version": "24e4c652d7cdd3b2",
+      "updatedAt": "2026-12-05T17:30:20.814Z",
+      "version": "ea7a755363f400db",
       "dateSource": "asset-update"
     },
     "hash-marihuana-hemp-museum.lod1": {
@@ -3252,13 +3252,13 @@
       "dateSource": "asset-update"
     },
     "hemp-gallery": {
-      "updatedAt": "2026-12-02T04:46:22.485Z",
-      "version": "32c4b47ae1eabefc",
+      "updatedAt": "2026-12-05T17:30:28.781Z",
+      "version": "74704ca1bb0a340f",
       "dateSource": "asset-update"
     },
     "hemp-gallery.lod1": {
-      "updatedAt": "2026-12-02T04:49:12.938Z",
-      "version": "d60ffedfb35c8de2",
+      "updatedAt": "2026-12-05T17:33:09.867Z",
+      "version": "862db98954f473c1",
       "dateSource": "asset-update"
     },
     "hemp-gallery.lod2": {
@@ -4847,13 +4847,13 @@
       "dateSource": "asset-update"
     },
     "madame-tussauds": {
-      "updatedAt": "2026-10-24T18:34:40.635Z",
-      "version": "42e701da9501a422",
+      "updatedAt": "2026-12-05T17:30:34.146Z",
+      "version": "504cc2830b316cda",
       "dateSource": "asset-update"
     },
     "madame-tussauds.lod1": {
-      "updatedAt": "2026-10-24T18:40:08.701Z",
-      "version": "26e7b51bf6d57c1f",
+      "updatedAt": "2026-12-05T17:33:09.883Z",
+      "version": "e52a7b9d28e33627",
       "dateSource": "asset-update"
     },
     "madame-tussauds.lod2": {
@@ -5842,13 +5842,13 @@
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder": {
-      "updatedAt": "2026-12-02T04:45:43.034Z",
-      "version": "9ca90b2f4d03a037",
+      "updatedAt": "2026-12-05T17:30:47.981Z",
+      "version": "25a348bec1fd023e",
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder.lod1": {
-      "updatedAt": "2026-12-02T04:44:22.106Z",
-      "version": "48aec05160eb7b10",
+      "updatedAt": "2026-12-05T17:33:09.765Z",
+      "version": "25b08a6ea8f26bf1",
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder.lod2": {
@@ -5857,8 +5857,8 @@
       "dateSource": "asset-update"
     },
     "oost-indisch-huis": {
-      "updatedAt": "2026-12-02T04:44:14.597Z",
-      "version": "7a1f44177df14359",
+      "updatedAt": "2026-12-05T17:30:18.828Z",
+      "version": "f75e9fa4c4661df8",
       "dateSource": "asset-update"
     },
     "oost-indisch-huis.lod1": {
@@ -6917,18 +6917,18 @@
       "dateSource": "asset-update"
     },
     "roode-leeuw-damrak": {
-      "updatedAt": "2026-11-20T08:01:19.151Z",
-      "version": "196a5b81db5a0303",
+      "updatedAt": "2026-12-05T17:31:44.844Z",
+      "version": "e99527e67cb98628",
       "dateSource": "asset-update"
     },
     "roode-leeuw-damrak.lod1": {
-      "updatedAt": "2026-11-20T08:51:00.308Z",
-      "version": "ecb691a6bd6f5784",
+      "updatedAt": "2026-12-05T17:33:09.988Z",
+      "version": "6dac839bea31f461",
       "dateSource": "asset-update"
     },
     "roode-leeuw-damrak.lod2": {
-      "updatedAt": "2026-11-20T08:51:01.083Z",
-      "version": "11f5f7b5fcd90a5f",
+      "updatedAt": "2026-12-05T17:33:12.927Z",
+      "version": "e32a58c74bde9fd3",
       "dateSource": "asset-update"
     },
     "room-mate-aitana": {
@@ -7052,13 +7052,13 @@
       "dateSource": "asset-update"
     },
     "scheltema": {
-      "updatedAt": "2026-10-20T10:12:58.005Z",
-      "version": "d2af22de8199d63b",
+      "updatedAt": "2026-12-05T17:30:09.811Z",
+      "version": "1cb363c10d6c9245",
       "dateSource": "asset-update"
     },
     "scheltema.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.706Z",
-      "version": "155927aae09bf278",
+      "updatedAt": "2026-12-05T17:33:09.803Z",
+      "version": "06b330467ee9f5b8",
       "dateSource": "asset-update"
     },
     "scheltema.lod2": {
@@ -7372,13 +7372,13 @@
       "dateSource": "asset-update"
     },
     "sofitel-the-grand-1926": {
-      "updatedAt": "2026-11-23T02:16:40.325Z",
-      "version": "881bf570171030d9",
+      "updatedAt": "2026-12-05T17:32:01.380Z",
+      "version": "df6cf5d018565724",
       "dateSource": "asset-update"
     },
     "sofitel-the-grand-1926.lod1": {
-      "updatedAt": "2026-11-23T04:02:49.804Z",
-      "version": "e2c5b6a41943eb4a",
+      "updatedAt": "2026-12-05T17:33:10.008Z",
+      "version": "acb8db00d4332a91",
       "dateSource": "asset-update"
     },
     "sofitel-the-grand-1926.lod2": {
@@ -7967,13 +7967,13 @@
       "dateSource": "asset-update"
     },
     "trippenhuis": {
-      "updatedAt": "2026-12-01T12:31:29.258Z",
-      "version": "024a2d2281fa087b",
+      "updatedAt": "2026-12-05T17:30:58.691Z",
+      "version": "f4307ae9b3e027d6",
       "dateSource": "asset-update"
     },
     "trippenhuis.lod1": {
-      "updatedAt": "2026-12-01T12:31:39.540Z",
-      "version": "819d98d30670e134",
+      "updatedAt": "2026-12-05T17:33:09.899Z",
+      "version": "f0517bab3815ad7e",
       "dateSource": "asset-update"
     },
     "trippenhuis.lod2": {
@@ -8172,18 +8172,18 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel": {
-      "updatedAt": "2026-11-30T01:10:33.233Z",
-      "version": "b042ae725fb5ece8",
+      "updatedAt": "2026-12-05T17:31:09.133Z",
+      "version": "d60bd33a00de66df",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
-      "updatedAt": "2026-12-01T06:46:12.203Z",
-      "version": "a460019c6f6ddf20",
+      "updatedAt": "2026-12-05T17:35:04.892Z",
+      "version": "6cd949b187883030",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod2": {
-      "updatedAt": "2026-12-01T06:46:12.203Z",
-      "version": "6198f9d5ef6a8726",
+      "updatedAt": "2026-12-05T17:35:05.659Z",
+      "version": "7bcc9f334c24e594",
       "dateSource": "asset-update"
     },
     "victoriabad": {
