@@ -104,10 +104,21 @@ So on small or historic facades the off-grid half reports *irregularity*, not *e
 - **Stickers**: ratchet, not a hard gate: a newly built or rebuilt landmark should have sticker share ≤ 0.2 (reveal ≤ −4 cm); legacy models get a per-model baseline that may only go down, like `opening-wall-allowlist.json`.
 - **Drift**: gate only facades with ≥ 20 panes in ≥ 3 storey rows: pitch steps = 0 and breaks ≤ 1. Do not gate small or historic facades on drift; report them.
 
-## Stopera pilot (on `lane/window-grid-20261205-stadhuis-wip`, not ready)
+## Stopera pilot (installed on this branch)
 
-Photos (Commons): *Amsterdam - Staalstraat - Zwanenburgwal - View ESE towards the Stopera*, *Waterlooplein - View West along the Stopera*, *Amstel - View East on Stopera Theatre - City Hall*, *Stadhuis Amsterdam (29668542343)*. Pale office wings: dense grid of paired lights (about 2.6 m bays, 1.9 m openings with a central bar, 3.3 m storeys). Brick wings: narrow office windows at about 1.4 m over wide glazed ground bays.
+Photos (Commons): *Amsterdam - Staalstraat - Zwanenburgwal - View ESE towards the Stopera*, *Waterlooplein - View West along the Stopera*, *Amstel - View East on Stopera Theatre - City Hall*, *Stadhuis Amsterdam (29668542343)*. Pale office wings: dense grid of paired lights (2.6 m bays, 1.9 m openings with a central bar, 3.3 m storeys). Brick wings: narrow office windows at 1.4 m over 2.8 m glazed ground bays; raised 3 m brick rings keep one row. Openings sit in a 25 cm reveal, glass 9 cm in front of the mass.
 
-Metric on the WIP GLB: score 0.60 → 0.05, stickers 0.98 → 0.06 (the rest are the untouched foyer and glass parts), off-grid 0.11 → 0.02, reveal median +0.11 → −0.16 m; south-east facade pitch 3.83 m with 17 steps → 2.60 m with 0.
+An opening is dropped only when `openingBlocked` finds another part's solid in front of any part of its rectangle (5 cm: a wall on the same line; 0.6 m: a slot), or when it would reach into the glass canopy roofs. Point probes (the first attempt) either blanked the tall wing's street wall and the brick upper storeys or let windows face a 0.5 m slot. The 8 overhanging panes at y 8.95 (x -30..-17, z 13..32) were legacy foyer panes facing that slot; the foyer drops panes on an edge within 0.8 m of a neighbour.
 
-Blocking: the skip rules (an opening must not be covered by a neighbouring part) are not right yet. With an inward probe the openings gate passes (poke 0, outside 2, allow-list lowered from 180) and audit:glb fails only the pre-existing see-through (25/409, identical to main), but the inward probe blanks the wing wall on the glazed street and most brick upper walls. Without it, 8 openings at y 8.95 near the foyer (x −30..−17, z 13..32) overhang their wall. The fix is a per-opening test against the other parts' actual wall faces, not point probes.
+| | main | pilot |
+|---|---:|---:|
+| window-grid score | 0.60 | 0.04 |
+| sticker share | 0.98 | 0.04 (untouched foyer and glass parts) |
+| off-grid share | 0.11 | 0.02 |
+| reveal median (m) | +0.11 | -0.16 |
+| panes | 1676 | 2395 |
+| SE facade bay / pitch steps | 3.83 m / 17 | 2.60 m / 0 |
+| triangles (lod0 / lod1 / lod2) | 29,627 / 4,631 / 6,950 | 58,413 / 28,688 / 2,189 |
+| bytes (lod0 / lod1 / lod2) | 431,608 / 84,924 / 122,704 | 713,956 / 341,180 / 37,940 |
+| openings gate | poke 1, outside 180 (allow-list) | poke 0, outside 2 (allow-list lowered) |
+| audit:glb | see-through 25/409 FAIL | see-through 25/409 FAIL (unchanged); holes back to the 12.9 m loop on main |

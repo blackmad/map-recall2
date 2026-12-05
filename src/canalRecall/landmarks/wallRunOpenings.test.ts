@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {MaterialSoup} from './facadeCompare';
-import {insetRing, layoutColumns, wallRunOpenings, wallRuns, type XZ} from './wallRunOpenings';
+import {insetRing, layoutColumns, openingBlocked, wallRunOpenings, wallRuns, type OpeningRect, type XZ} from './wallRunOpenings';
 import {measureWindowGrid} from './windowGridAudit';
 
 // 60 x 20 m block whose south wall (z = 20) is split by OSM into three collinear edges of unequal length
@@ -105,4 +105,26 @@ test('audit flags the per-edge layout: pitch steps and stickers', () => {
   const south = m.runs[0];
   assert.ok((south.pitchSteps ?? 0) + (south.breaks ?? 0) > 0, JSON.stringify(south));
   assert.ok(m.offGrid > 0.2, `offGrid ${m.offGrid}`);
+});
+
+// Stopera foyer slot (x -30..-17, z 13..32, 2026-12-05), in a local frame: the low brick block (0-5 m) ends at x = 0,
+// the foyer (0-10 m) starts 0.5 m further at x = 0.5; a tall wing overlaps the low block behind its facade.
+const box2 = (x0: number, x1: number, y0: number, y1: number) => (x: number, _z: number, y: number) => x >= x0 && x < x1 && y >= y0 && y < y1;
+const lowBlock = box2(-20, 0, 0, 5), foyer = box2(0.5, 30, 0, 10), wingBehind = box2(-20, -0.3, 0, 22);
+const solid = (fs: ((x: number, z: number, y: number) => boolean)[]) => (x: number, z: number, y: number) => fs.some(f => f(x, z, y));
+const at = (x: number, sill: number, head: number, nx: number): OpeningRect => ({p0: [x, 0], p1: [x, 1.9], sill, head, normal: [nx, 0]});
+
+test('openingBlocked: an opening facing the foyer across the 0.5 m slot is blocked at every height under the foyer roof', () => {
+  for (const [sill, head] of [[1, 2.9], [4.3, 6.2], [7.6, 9.5]]) assert.equal(openingBlocked(at(0, sill, head, 1), solid([foyer])), true, `${sill}`);
+});
+
+test('openingBlocked: an open wall keeps its windows, also above a lower neighbour and over a part behind the facade', () => {
+  assert.equal(openingBlocked(at(0, 1, 2.9, 1), () => false), false, 'nothing in front');
+  // the foyer's wall facing the low block: blocked below its 5 m roof, open above it (the 8.95 m row)
+  assert.equal(openingBlocked(at(0.5, 1, 2.9, -1), solid([lowBlock])), true);
+  assert.equal(openingBlocked(at(0.5, 7.6, 9.5, -1), solid([lowBlock])), false);
+  // the tall wing standing behind the low block's facade line never blocks the low block's own windows (inner-wall case)
+  assert.equal(openingBlocked(at(0, 1, 2.9, 1), solid([wingBehind])), false);
+  // a neighbour whose wall lies on the facade line within 5 cm blocks (shared party wall)
+  assert.equal(openingBlocked(at(0, 1, 2.9, 1), solid([box2(0.03, 10, 0, 10)])), true);
 });

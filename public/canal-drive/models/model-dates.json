@@ -7517,18 +7517,18 @@
       "dateSource": "asset-update"
     },
     "stadhuis": {
-      "updatedAt": "2026-10-13T19:23:50.441Z",
-      "version": "a3168550ec318afd",
+      "updatedAt": "2026-12-05T15:04:53.618Z",
+      "version": "fcab98ec0d064075",
       "dateSource": "asset-update"
     },
     "stadhuis.lod1": {
-      "updatedAt": "2026-10-13T20:04:36.491Z",
-      "version": "ec6d5635a4d5daa1",
+      "updatedAt": "2026-12-05T15:02:13.438Z",
+      "version": "5d566826e2cb24cc",
       "dateSource": "asset-update"
     },
     "stadhuis.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.189Z",
-      "version": "da2d75e12f6e3b25",
+      "updatedAt": "2026-12-05T15:02:16.722Z",
+      "version": "03d13faf0a5ea0d2",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {

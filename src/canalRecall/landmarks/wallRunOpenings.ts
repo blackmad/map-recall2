@@ -182,6 +182,29 @@ export function layoutColumns(length: number, row: Pick<OpeningRow, 'bay' | 'wid
   return {centres, dropped: all.length - centres.length};
 }
 
+/** An opening on the facade line: its two jamb points, sill and head, and the outward normal. */
+export interface OpeningRect { p0: XZ; p1: XZ; sill: number; head: number; normal: XZ }
+
+/** Sampling of `openingBlocked`: outward depths (m) in front of the facade (5 cm: a wall on this line; 0.6 m: a slot up to 0.6 m wide, like the 0.5 m one beside the Stopera foyer, is not a facade), grid size, and the inset from the opening edges. */
+export const BLOCK_SAMPLES = {depths: [0.05, 0.6], nu: 5, ny: 3, margin: 0.05};
+
+/**
+ * Is the opening covered by something else's solid? Samples the whole opening rectangle (inset by `margin`) at small
+ * outward depths: a neighbouring part whose wall face lies on this facade line (within the first depth) or whose volume
+ * stands in front of any part of the opening blocks it. What lies BEHIND the facade (another part overlapping this one in
+ * plan) never blocks: the wall face is still exposed.
+ */
+export function openingBlocked(o: OpeningRect, solidAt: (x: number, z: number, y: number) => boolean, samples = BLOCK_SAMPLES): boolean {
+  const {depths, nu, ny, margin} = samples;
+  const L = Math.hypot(o.p1[0] - o.p0[0], o.p1[1] - o.p0[1]), H = o.head - o.sill;
+  for (const s of depths) for (let i = 0; i < nu; i++) for (let j = 0; j < ny; j++) {
+    const f = (margin + (L - 2 * margin) * i / (nu - 1)) / L, y = o.sill + margin + (H - 2 * margin) * j / (ny - 1);
+    const x = o.p0[0] + (o.p1[0] - o.p0[0]) * f + o.normal[0] * s, z = o.p0[1] + (o.p1[1] - o.p0[1]) * f + o.normal[1] * s;
+    if (solidAt(x, z, y)) return true;
+  }
+  return false;
+}
+
 type V3 = [number, number, number];
 /** Push a planar quad p0..p3 as two triangles whose winding faces `out`. */
 function quad(dst: number[], p0: V3, p1: V3, p2: V3, p3: V3, out: V3) {
@@ -204,10 +227,10 @@ function runBox(dst: number[], at: (t: number, y: number, s: number) => V3, t0: 
 
 /**
  * Skin, openings, glass, bars and sills for every run of `ring` between `base` and `top`.
- * `skip(x, z, sill, head, nx, nz)` (the column's point on the facade line, the row, and the outward normal) drops an opening (e.g. another building part stands in front of it); its wall stays closed.
+ * `skip(opening)` drops an opening (e.g. `openingBlocked` against the other building parts); its wall stays closed.
  */
 export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: WallRunOpeningsSpec,
-  options: {skip?: (x: number, z: number, sill: number, head: number, nx: number, nz: number) => boolean; run?: Partial<RunOptions>} = {}): WallRunOpeningsResult {
+  options: {skip?: (opening: OpeningRect) => boolean; run?: Partial<RunOptions>} = {}): WallRunOpeningsResult {
   const runs = wallRuns(ring, options.run);
   const r = spec.reveal, gg = spec.glassGap ?? 0.02;
   const merged = mergedRing(runs), back = insetRing(merged, r);
@@ -231,8 +254,8 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
       const {centres, dropped} = layoutColumns(L, row, spec.endClear, run.kinks, spec.kinkClear);
       out.skipped += dropped;
       const keep = centres.filter(t => {
-        const p = at(t, 0, 0);
-        const drop = options.skip?.(p[0], p[2], row.sill, row.head, n[0], n[1]) ?? false;
+        const q0 = at(t - row.width / 2, 0, 0), q1 = at(t + row.width / 2, 0, 0);
+        const drop = options.skip?.({p0: [q0[0], q0[2]], p1: [q1[0], q1[2]], sill: row.sill, head: row.head, normal: n}) ?? false;
         if (drop) out.skipped++;
         return !drop;
       });
