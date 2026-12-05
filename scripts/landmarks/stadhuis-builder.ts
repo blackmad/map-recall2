@@ -2,7 +2,22 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './stadhuis-footprints.json';
 import {openTopPrism,upwardRoofPlane} from './house-geometry';
+import {wallRunOpenings,type OpeningRow,type XZ} from '../../src/canalRecall/landmarks/wallRunOpenings';
 type Colour=Parameters<BuildingTools['add']>[1];
+/**
+ * Stopera storey and bay rhythm (2026-12-05, from Commons photos: Zwanenburgwal/Staalstraat view ESE, Waterlooplein view W,
+ * Amstel view E, Stadhuis Amsterdam 29668542343). The pale office wings carry a dense grid of paired lights (about 2.6 m
+ * bays, 1.9 m openings with a central bar, 3.3 m storeys); the brick wings have narrow office windows at about 1.4 m over
+ * a ground storey of wide glazed bays. One grid per straight wall (wallRunOpenings), openings set 18 cm into the wall.
+ */
+function stoperaRows(stone:boolean,base:number,top:number):OpeningRow[]{
+ const rows:OpeningRow[]=[];
+ if(stone){for(let s=base+1;s+1.9<=top-1.1;s+=3.3)rows.push({sill:s,head:s+1.9,bay:2.6,width:1.9,mullions:1});return rows;}
+ let s=base+1;
+ if(base<.5&&top>=4.8){rows.push({sill:.9,head:3.3,bay:2.8,width:2.3,mullions:2,transom:.72});s=4.4+1;}
+ for(;s+1.5<=top-1;s+=3.4)rows.push({sill:s,head:s+1.5,bay:1.4,width:.95});
+ return rows;
+}
 /** Original native Stopera. Recorded part footprints own all roofs and raised volumes. */
 export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
@@ -17,6 +32,22 @@ export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
  function band(r:number[][],y:number,h:number,depth:number,c:Colour){edges(r,(x,z,l,a)=>box(x,y,z,l,h,depth,c,a));}
  for(const part of parts){const p=part.properties as Record<string,string>,top=Number(p.height),base=Number(p.min_height||0),roofOnly=p['building:part']==='roof';
   const colour:Colour=p['building:material']==='glass'?'glass':['w751559664','w751573304','w751559663','w751567320','w751559654'].includes(part.osmId)?'stone':'brick';
+  // Pale and brick wings: one window grid per straight wall, set in a reveal (the mass stands back by the reveal depth).
+  if(!roofOnly&&colour!=='glass'&&part.osmId!=='w751573304'){
+   for(const poly of part.localPolygons){const ring=poly[0] as XZ[];
+    // the glazed internal street and the flat glass canopy: no opening reaching up into their roof (it would read as buried glass)
+    const underCanopy=(x:number,z:number,sill:number,head:number,nx:number,nz:number)=>parts.some(o=>{const q=o.properties as Record<string,string>;if(q['building:part']!=='roof'||!o.localPolygons.some(pl=>inside(x+nx*.5,z+nz*.5,pl[0])))return false;
+     const low=q['roof:shape']==='gabled'?4.8:Number(q.height)-.3,high=q['roof:shape']==='gabled'?7:Number(q.height);return head>low&&sill<high+.3;});
+    const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05}},
+     {skip:(x,z,sill,head,nx,nz)=>underCanopy(x,z,sill,head,nx,nz)||parts.some(o=>o!==part&&[sill+.1,(sill+head)/2,head-.1].some(y=>occupies(o,x+nx*.5,z+nz*.5,y)||occupies(o,x+nx*.1,z+nz*.1,y)))});
+    // (a part standing in front of any height of the opening would cover the glass)
+    const mass=[res.massRing.map(p=>[p[0],p[1]])];
+    solid([mass],base,top,colour);flat([mass],top,'slate');
+    mesh(res.wall,colour);mesh(res.glass,'glass');mesh(res.frame,'frame');mesh(res.sill,colour==='stone'?'frame':'stone');
+    band(ring,top-.22,.17,.28,'stone'); // coping top 5 cm under the roof plane (zfight-audit 2026-10-13)
+   }
+   continue;
+  }
   if(!roofOnly){solid(part.localPolygons,base,top,colour);flat(part.localPolygons,top,'slate');}
   else if(p['roof:shape']==='gabled'){
    // The narrow surveyed glazed internal street is a canopy, never a solid wall.

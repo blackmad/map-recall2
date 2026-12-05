@@ -1467,20 +1467,20 @@
         "depthMetres": 198.5301742553711,
         "depthCoverage": 1.0019206410497652
       },
-      "triangles": 29627,
-      "bytes": 431608,
+      "triangles": 54713,
+      "bytes": 673916,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a3168550ec318afd",
+        "sourceHash": "bcfccb8b0dd50446",
         "buildVersion": 2,
-        "bytes": 84924,
-        "triangles": 4631
+        "bytes": 253672,
+        "triangles": 21043
       },
       "lod2": {
-        "sourceHash": "a3168550ec318afd",
+        "sourceHash": "bcfccb8b0dd50446",
         "buildVersion": 6,
-        "bytes": 122704,
-        "triangles": 6950
+        "bytes": 28000,
+        "triangles": 1562
       }
     },
     "teun-de-jager": {

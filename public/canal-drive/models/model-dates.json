@@ -1657,13 +1657,13 @@
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-02T07:32:59.973Z",
-      "version": "b8e1bd2226441aab",
+      "updatedAt": "2026-12-05T14:23:04.687Z",
+      "version": "ff3444221efe32b4",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-02T07:33:00.259Z",
-      "version": "78181923dd89d471",
+      "updatedAt": "2026-12-05T14:23:04.688Z",
+      "version": "1faffb464a508f40",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -7517,18 +7517,18 @@
       "dateSource": "asset-update"
     },
     "stadhuis": {
-      "updatedAt": "2026-10-13T19:23:50.441Z",
-      "version": "a3168550ec318afd",
+      "updatedAt": "2026-12-05T14:52:47.425Z",
+      "version": "ce30ec7eee4cd8f3",
       "dateSource": "asset-update"
     },
     "stadhuis.lod1": {
-      "updatedAt": "2026-10-13T20:04:36.491Z",
-      "version": "ec6d5635a4d5daa1",
+      "updatedAt": "2026-12-05T14:50:36.511Z",
+      "version": "11303d121783a61b",
       "dateSource": "asset-update"
     },
     "stadhuis.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.189Z",
-      "version": "da2d75e12f6e3b25",
+      "updatedAt": "2026-12-05T14:50:39.423Z",
+      "version": "b8b6664c665a238d",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {
