@@ -141,6 +141,9 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
   // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
   'felix-meritis': 0.25,
+  // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
+  // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
+  stadhuis: 0.3,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source

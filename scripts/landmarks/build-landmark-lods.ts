@@ -499,7 +499,8 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
     if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash)) {
       skipped++; bytes.push(entry.lod2.bytes); continue;
     }
-    const result = await bakeLod2(io, id, source, output, ratio, errorM, cap);
+    // a lod1 source (lod1-sources.ts) is the cheap form of the same model: lod2 is baked from it too
+    const result = await bakeLod2(io, id, lod1SimplifySource(id, source), output, ratio, errorM, cap);
     if (result === 'recipe' || result === null) {
       if (result === 'recipe') recipe++; else empty++;
       if (!stage) { delete entry.lod2; if (fs.existsSync(output)) fs.unlinkSync(output); }

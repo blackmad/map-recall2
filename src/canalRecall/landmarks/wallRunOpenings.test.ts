@@ -146,3 +146,24 @@ test("'flat' mode (lod1 source): no skin, mass on the merged ring, one glass qua
     assert.ok(Math.max(...xs) - Math.min(...xs) <= 2 * 3.6, 'a group spans at most two bays');
   }
 });
+
+test('lean skin (Stopera lod0 budget): reveal strips and wedge bars cut triangles, the audit reads the same grid', () => {
+  const full = wallRunOpenings(SPLIT, 0, 14, {...SPEC, sill: undefined});
+  const lean = wallRunOpenings(SPLIT, 0, 14, {...SPEC, sill: undefined, revealStrips: true, bars: 'wedge'});
+  assert.equal(lean.openings, full.openings);
+  assert.equal(lean.glass.length, full.glass.length);
+  // one bar per opening: 12 -> 4 triangles; soffit and sill quads: one per row per run instead of one per opening
+  assert.equal(lean.frame.length / 9, full.openings * 4);
+  // a wedge's outer edges lie on the glass (no open boundary): every frame vertex is on the glass plane or on the ridge
+  const depths = new Set<string>(); // the SPLIT south wall (z = 20) faces +z
+  for (let i = 0; i < lean.frame.length; i += 3) if (lean.frame[i + 2] > 19) depths.add((20 - lean.frame[i + 2]).toFixed(3));
+  assert.deepEqual([...depths].sort(), ['0.110', '0.160'], 'south-wall bar vertices on the glass (reveal .18 - gap .02) or the ridge (5 cm proud)');
+  assert.equal(full.frame.length / 9, full.openings * 12);
+  const rowsOnRuns = full.runs.filter(r => r.length >= SPEC.minRun).length * SPEC.rows.length;
+  assert.ok(lean.wall.length / 9 <= full.wall.length / 9 - 4 * (full.openings - rowsOnRuns), `${lean.wall.length / 9} vs ${full.wall.length / 9}`);
+  const m = measureWindowGrid(soupOf({stone: [...lean.wall, ...extrude(lean.massRing, 0, 14)], glass: lean.glass, frame: lean.frame}));
+  assert.equal(m.attached, m.glassPanes);
+  assert.equal(m.stickerFrac, 0);
+  assert.equal(m.offGrid, 0);
+  assert.ok(Math.abs(m.revealMedian + 0.16) < 0.02, `reveal ${m.revealMedian}`);
+});

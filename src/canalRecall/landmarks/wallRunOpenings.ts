@@ -142,6 +142,8 @@ export interface OpeningRow {
   mullions?: number;
   /** A horizontal transom bar at this fraction of the opening height from the sill. */
   transom?: number;
+  /** This row's bar faces (overrides the spec's `bars`). */
+  bars?: 'box' | 'open' | 'wedge';
 }
 
 export interface WallRunOpeningsSpec {
@@ -160,6 +162,14 @@ export interface WallRunOpeningsSpec {
   bar?: {width: number; depth: number};
   /** Glass offset in front of the mass (m), so the glass never kisses it. */
   glassGap?: number;
+  /** 'box' (default): every bar a closed box (12 triangles). 'open': only its faces that can be seen (front and the two
+   *  sides along its length, 6 triangles); its back lies on the glass and its ends on the soffit and sill. 'wedge': two
+   *  faces meeting in a ridge `depth` proud of the glass, their outer edges on the glass (4 triangles, still closed against
+   *  the glass, soffit and sill, so no open boundary; a lone front quad 5 cm proud left 300 open loops in audit:glb). */
+  bars?: 'box' | 'open' | 'wedge';
+  /** Head soffits and sill surfaces drawn as one strip per row per run (first opening to last) instead of one quad per
+   *  opening; the strip crosses the piers inside their closed volume, where it is never seen. Default false. */
+  revealStrips?: boolean;
   /**
    * 'reveal' (default): skin with real openings. 'flat': the distant-LOD form, no skin, no bars, no sills: the mass stands
    * on the merged ring itself and each opening is one glass quad `flatOffset` in front of it (2 triangles), so a
@@ -226,15 +236,18 @@ function quad(dst: number[], p0: V3, p1: V3, p2: V3, p3: V3, out: V3) {
   dst.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]);
 }
 /** Axis box in run space (t along, y up, s outward) mapped by `at`. */
-function runBox(dst: number[], at: (t: number, y: number, s: number) => V3, t0: number, t1: number, y0: number, y1: number, s0: number, s1: number, n: XZ, dir: XZ) {
+/** Faces of `runBox`: front, back, left, right, top, bottom. */
+const ALL_FACES = [true, true, true, true, true, true];
+function runBox(dst: number[], at: (t: number, y: number, s: number) => V3, t0: number, t1: number, y0: number, y1: number, s0: number, s1: number, n: XZ, dir: XZ, faces = ALL_FACES) {
   const N: V3 = [n[0], 0, n[1]], D: V3 = [dir[0], 0, dir[1]];
-  quad(dst, at(t0, y0, s1), at(t1, y0, s1), at(t1, y1, s1), at(t0, y1, s1), N);
-  quad(dst, at(t0, y0, s0), at(t1, y0, s0), at(t1, y1, s0), at(t0, y1, s0), [-N[0], 0, -N[2]]);
-  quad(dst, at(t0, y0, s0), at(t0, y0, s1), at(t0, y1, s1), at(t0, y1, s0), [-D[0], 0, -D[2]]);
-  quad(dst, at(t1, y0, s0), at(t1, y0, s1), at(t1, y1, s1), at(t1, y1, s0), D);
-  quad(dst, at(t0, y1, s0), at(t1, y1, s0), at(t1, y1, s1), at(t0, y1, s1), [0, 1, 0]);
-  quad(dst, at(t0, y0, s0), at(t1, y0, s0), at(t1, y0, s1), at(t0, y0, s1), [0, -1, 0]);
+  if (faces[0]) quad(dst, at(t0, y0, s1), at(t1, y0, s1), at(t1, y1, s1), at(t0, y1, s1), N);
+  if (faces[1]) quad(dst, at(t0, y0, s0), at(t1, y0, s0), at(t1, y1, s0), at(t0, y1, s0), [-N[0], 0, -N[2]]);
+  if (faces[2]) quad(dst, at(t0, y0, s0), at(t0, y0, s1), at(t0, y1, s1), at(t0, y1, s0), [-D[0], 0, -D[2]]);
+  if (faces[3]) quad(dst, at(t1, y0, s0), at(t1, y0, s1), at(t1, y1, s1), at(t1, y1, s0), D);
+  if (faces[4]) quad(dst, at(t0, y1, s0), at(t1, y1, s0), at(t1, y1, s1), at(t0, y1, s1), [0, 1, 0]);
+  if (faces[5]) quad(dst, at(t0, y0, s0), at(t1, y0, s0), at(t1, y0, s1), at(t0, y0, s1), [0, -1, 0]);
 }
+const MULLION_OPEN = [true, false, true, true, false, false], TRANSOM_OPEN = [true, false, false, false, true, true];
 
 /**
  * Skin, openings, glass, bars and sills for every run of `ring` between `base` and `top`.
@@ -314,13 +327,15 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
       }
       // soffits (band above an opening row) and sill surfaces (band below one, unless a sill block covers it)
       const below = bi > 0 ? cuts[bi - 1] : undefined, above = cuts[bi + 1];
-      if (below && below.row >= 0 && band.row < 0) for (const [h0, h1] of holes[below.row]) quad(W, at(h0, band.y0, -r), at(h1, band.y0, -r), at(h1, band.y0, 0), at(h0, band.y0, 0), [0, -1, 0]);
-      if (above && above.row >= 0 && band.row < 0 && !spec.sill) for (const [h0, h1] of holes[above.row]) quad(W, at(h0, band.y1, -r), at(h1, band.y1, -r), at(h1, band.y1, 0), at(h0, band.y1, 0), [0, 1, 0]);
+      const strips = (hs: [number, number][]) => spec.revealStrips && hs.length ? [[hs[0][0], hs[hs.length - 1][1]] as [number, number]] : hs;
+      if (below && below.row >= 0 && band.row < 0) for (const [h0, h1] of strips(holes[below.row])) quad(W, at(h0, band.y0, -r), at(h1, band.y0, -r), at(h1, band.y0, 0), at(h0, band.y0, 0), [0, -1, 0]);
+      if (above && above.row >= 0 && band.row < 0 && !spec.sill) for (const [h0, h1] of strips(holes[above.row])) quad(W, at(h0, band.y1, -r), at(h1, band.y1, -r), at(h1, band.y1, 0), at(h0, band.y1, 0), [0, 1, 0]);
       // opening rows touching another opening row directly: head and sill faces on the shared line are not drawn (no wall)
     });
     // caps on top and underneath
     quad(W, at(0, top, -r), at(L, top, -r), at(L, top, 0), at(0, top, 0), [0, 1, 0]);
-    quad(W, at(0, base, -r), at(L, base, -r), at(L, base, 0), at(0, base, 0), [0, -1, 0]); // closed underneath (no open loop at the foot)
+    // closed underneath on a raised part (no open loop at the foot); on the ground the cap is never seen
+    if (base > 0.01) quad(W, at(0, base, -r), at(L, base, -r), at(L, base, 0), at(0, base, 0), [0, -1, 0]);
     // glass, bars, sills
     rows.forEach((row, k) => {
       for (const [h0, h1] of holes[k]) {
@@ -328,14 +343,22 @@ export function wallRunOpenings(ring: XZ[], base: number, top: number, spec: Wal
         const sg = -r + gg;
         quad(out.glass, at(h0, row.sill, sg), at(h1, row.sill, sg), at(h1, row.head, sg), at(h0, row.head, sg), N);
         const bar = spec.bar ?? {width: 0.07, depth: 0.05};
-        const m = row.mullions ?? 0;
+        const m = row.mullions ?? 0, bars = row.bars ?? spec.bars;
         for (let j = 1; j <= m; j++) {
           const tc = h0 + (h1 - h0) * j / (m + 1);
-          runBox(out.frame, at, tc - bar.width / 2, tc + bar.width / 2, row.sill, row.head, sg, sg + bar.depth, n, d);
+          const t0 = tc - bar.width / 2, t1 = tc + bar.width / 2, sr = sg + bar.depth;
+          if (bars === 'wedge') {
+            quad(out.frame, at(t0, row.sill, sg), at(tc, row.sill, sr), at(tc, row.head, sr), at(t0, row.head, sg), [N[0] - D[0], 0, N[2] - D[2]]);
+            quad(out.frame, at(tc, row.sill, sr), at(t1, row.sill, sg), at(t1, row.head, sg), at(tc, row.head, sr), [N[0] + D[0], 0, N[2] + D[2]]);
+          } else runBox(out.frame, at, t0, t1, row.sill, row.head, sg, sr, n, d, bars === 'open' ? MULLION_OPEN : ALL_FACES);
         }
         if (row.transom !== undefined) {
           const yc = row.sill + (row.head - row.sill) * row.transom;
-          runBox(out.frame, at, h0, h1, yc - bar.width / 2, yc + bar.width / 2, sg, sg + bar.depth, n, d);
+          const y0 = yc - bar.width / 2, y1 = yc + bar.width / 2, sr = sg + bar.depth;
+          if (bars === 'wedge') {
+            quad(out.frame, at(h0, y1, sg), at(h1, y1, sg), at(h1, yc, sr), at(h0, yc, sr), [N[0], 1, N[2]]);
+            quad(out.frame, at(h0, yc, sr), at(h1, yc, sr), at(h1, y0, sg), at(h0, y0, sg), [N[0], -1, N[2]]);
+          } else runBox(out.frame, at, h0, h1, y0, y1, sg, sr, n, d, bars === 'open' ? TRANSOM_OPEN : ALL_FACES);
         }
         if (spec.sill) runBox(out.sill, at, h0, h1, row.sill - spec.sill.height, row.sill, -r, spec.sill.project, n, d);
       }

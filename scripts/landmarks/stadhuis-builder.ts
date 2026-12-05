@@ -8,7 +8,9 @@ type Colour=Parameters<BuildingTools['add']>[1];
  * Stopera storey and bay rhythm (2026-12-05, from Commons photos: Zwanenburgwal/Staalstraat view ESE, Waterlooplein view W,
  * Amstel view E, Stadhuis Amsterdam 29668542343). The pale office wings carry a dense grid of paired lights (about 2.6 m
  * bays, 1.9 m openings with a central bar, 3.3 m storeys); the brick wings have narrow office windows at about 1.4 m over
- * a ground storey of wide glazed bays. One grid per straight wall (wallRunOpenings), openings set 18 cm into the wall.
+ * a ground storey of wide glazed bays. One grid per straight wall (wallRunOpenings), openings set 25 cm into the wall.
+ * Lean skin for the 500 KB / 40k-triangle landmark budget (check-manual-landmarks): head soffits and sills as one strip
+ * per row per run, glazing bars as 4-triangle wedges, 8-bit normals (58.4k -> 38.1k triangles, 714 -> 417 KB, 2026-12-05).
  */
 function stoperaRows(stone:boolean,base:number,top:number):OpeningRow[]{
  const rows:OpeningRow[]=[];
@@ -43,7 +45,7 @@ export function buildStadhuis(_w:number,_d:number,b:BuildingTools){
     const underCanopy=(o:{p0:XZ;p1:XZ;sill:number;head:number;normal:XZ})=>parts.some(c=>{const q=c.properties as Record<string,string>;if(q['building:part']!=='roof')return false;
      const low=q['roof:shape']==='gabled'?4.8:Number(q.height)-.3,high=q['roof:shape']==='gabled'?7:Number(q.height);if(!(o.head>low&&o.sill<high+.3))return false;
      return [o.p0,o.p1].some(p=>c.localPolygons.some(pl=>inside(p[0]+o.normal[0]*.5,p[1]+o.normal[1]*.5,pl[0])));});
-    const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),mode:openingsMode,flatOffset:.05,flatGroup:2,reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05}},
+    const res=wallRunOpenings(ring,base,top,{rows:stoperaRows(colour==='stone',base,top),mode:openingsMode,flatOffset:.05,flatGroup:2,reveal:.25,glassGap:.09,endClear:.45,kinkClear:.3,minRun:1.9,bar:{width:.07,depth:.05},revealStrips:true,bars:"wedge"},
      {skip:o=>underCanopy(o)||openingBlocked(o,(x,z,y)=>parts.some(q=>q!==part&&occupies(q,x,z,y)))});
     // (a part standing in front of any height of the opening would cover the glass)
     const mass=[res.massRing.map(p=>[p[0],p[1]])];
