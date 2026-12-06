@@ -136,14 +136,14 @@
     {
      "id": "schoutenstraat-corner",
      "kind": "tower",
-     "where": "five-storey corner at the Willem Schoutenstraat: plain brick fifth storey with four small windows and a round end, white shop plinth",
+     "where": "Hoofdweg 233-241: no bands; white-framed windows punched into brick on every storey, a fifth storey with small windows, a round end, shopfronts between brick piers under a thin canopy",
      "approxSizeM": [
       18,
       15.6
      ],
      "plan": "modelled",
      "seenIn": "b_20241206_0806_Track35_Sphere_00142",
-     "how": "corner segment with a white plinth band, the fifth storey's windows in the 3DBAG wall, the round end as a brick pier"
+     "how": "corner segment of plain brick with the windows set in, shop openings (dark frames) between brick piers, a dark canopy 0.6 m proud at 2.62-2.74 m, the round end as a brick pier"
     },
     {
      "id": "glazed-loggias",
@@ -155,7 +155,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20241206_0806_Track35_Sphere_00142",
-     "how": "white slab, parapet band and head band 0.9 m proud; the glazing between them is open"
+     "how": "white (#faf9f5) slab, parapet band and head band 0.9 m proud; the glazing between them is open"
     },
     {
      "id": "grey-infill",

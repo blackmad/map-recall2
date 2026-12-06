@@ -122378,12 +122378,12 @@
   },
   "bagYear": 1923,
   "materialOverrides": {
-   "brick": "#8a5a45",
+   "brick": "#96644c",
    "red": "#4f413b",
-   "stone": "#e4dccb",
-   "concrete": "#b8b3a6",
-   "sandstone": "#ece9e1",
-   "frame": "#efede8",
+   "stone": "#f8f6f0",
+   "concrete": "#d2d0c8",
+   "sandstone": "#faf9f5",
+   "frame": "#ffffff",
    "dark": "#2a2e2c",
    "glass": "#47535a",
    "slate": "#55585a"
@@ -122394,7 +122394,7 @@
    "sourceUrl": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/37ce335d-2af4-49d5-b4cd-8f10bf2ebab7?_format=json",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Original texture-free flat-colour geometry on the merged 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of Hoofdweg 143-241: continuous light window bands in grey-brown brick, staircase strips with portiek entrances, coupled doors under white canopies, the six-storey Postjesweg corner and the five-storey Willem Schoutenstraat corner with its glazed loggias, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+   "modifications": "Original texture-free flat-colour geometry on the merged 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of Hoofdweg 143-241: continuous light window bands in grey-brown brick, staircase strips with portiek entrances, coupled doors under white canopies, the six-storey Postjesweg corner and the five-storey Willem Schoutenstraat corner with windows punched into brick, white glazed loggias and shopfronts under a canopy, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
   },
   "buildingFootprint": {
    "type": "MultiPolygon",

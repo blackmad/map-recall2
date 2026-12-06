@@ -7965,14 +7965,14 @@
   }
  },
  "hoofdweg-kramer": {
-  "sourceHash": "e558ea24bb4dd314",
+  "sourceHash": "0b1b69bbc830b6ad",
   "buildVersion": 2,
-  "bytes": 172864,
-  "triangles": 13417,
+  "bytes": 172904,
+  "triangles": 13473,
   "lod2": {
-   "sourceHash": "e558ea24bb4dd314",
+   "sourceHash": "0b1b69bbc830b6ad",
    "buildVersion": 6,
-   "bytes": 30268,
+   "bytes": 29944,
    "triangles": 1500
   }
  },

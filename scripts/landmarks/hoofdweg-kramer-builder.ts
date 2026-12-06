@@ -26,8 +26,9 @@ import source from './hoofdweg-kramer-footprints.json';
  *  - between them, four front doors coupled under one white canopy (luifel) between brick piers, twice per strip;
  *  - the Postjesweg corner: six storeys of dark brown brick (19 m), the bands run on, a blank corner strip, shops with a
  *    dark fascia and a set-back top storey;
- *  - the Willem Schoutenstraat corner: a fifth storey of plain brick with small windows, a round end, two storeys of white
- *    glazed loggias, a white shop plinth.
+ *  - the Willem Schoutenstraat corner (Hoofdweg 233-241): no bands, white-framed windows punched into brick on every
+ *    storey, a fifth storey of plain brick with small windows, a round end, two storeys of white glazed loggias, and
+ *    shopfronts between brick piers under a thin dark canopy.
  * Garden fronts take the inferred window grid (no panorama).
  */
 type Part = 'zuid' | 'noord';
@@ -106,7 +107,7 @@ export function streetFront(part: Part, src: Shell): Front & {span: Map<number, 
         if (loggia && (r === 2 || r === 3)) return;
         wins.push(bandWin(s, k >= GREY_FROM && k < 50 ? 1.3 : 1.25, y));
       });
-      if (corner) wins.push({s, w: 1.6, y: [0.35, 2.6], o: {depth: 0.25, frame: WHITE, edge: 0.08, cols: 2}});
+      if (corner) wins.push({s, w: 1.6, y: [0.3, 2.5], o: {depth: 0.3, frame: BACK, edge: 0.08, cols: 2}});
     }
   }
   // the staircase strips: paired stair windows in plain brick, the portiek below
@@ -149,10 +150,11 @@ export function streetFront(part: Part, src: Shell): Front & {span: Map<number, 
   const cn0 = span.get(CORNER_N[0])?.[0];
   if (part === 'noord' && cn0 !== undefined) {
     plainTo(cn0);
-    // the Willem Schoutenstraat corner: white shop plinth, grey bands, plain brick fifth storey
+    // the Willem Schoutenstraat corner: windows punched into plain brick, shopfronts between brick piers
     const c1 = span.get(CORNER_N[1])![1];
-    cuts.push({s0: cn0, s1: c1, bands: [[2.75, WHITE], ...rowBands(GREY).slice(2)]});
-    s = c1;
+    // (on to the street front's end: the corner's last bay, Hoofdweg 241, is brick with punched windows too)
+    cuts.push({s0: cn0, s1: F.L, bands: [[99, BRICK]]});
+    s = F.L;
   }
   plainTo(F.L);
   for (const c of cuts) segs.push({s: [c.s0, c.s1], bands: c.bands, wins: wins.filter(w => w.s >= c.s0 && w.s < c.s1)});
@@ -188,7 +190,8 @@ export function streetFront(part: Part, src: Shell): Front & {span: Map<number, 
           boxBand(b, R, c49[0] + 1.8, c49[0] + 6.8, y + 1.45, y + 1.75, 0.9, WHITE);
         }
         slab(b, f, c49[1] + 0.3, PARAPET, 1.2, 2.75, 0.45, BRICK);
-        longBand(b, R, cn0, c49[1], 2.75, 3.0, 0.12, WHITE);
+        // the shops' thin canopy
+        longBand(b, R, cn0, c49[1], 2.62, 2.74, 0.6, BACK);
       }
     },
   };
