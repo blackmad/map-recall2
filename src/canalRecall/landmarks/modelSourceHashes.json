@@ -1,5 +1,5 @@
 {
-  "toolchain": "a4029ad4c390d882b935688e8846134e59e667df84078a0e8ca261b85950ef8d",
+  "toolchain": "0452502e5d8fbf595e74b54aeabf3839bd43ae323e915f988ede26e8e2299a93",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -218,6 +218,8 @@
     "haparandaweg-57": "816fed5a9760e3d14dd7e121bf279f459268d31f45e59f8f8f8bf0edfceb9b7c",
     "haparandaweg-8-338": "b3756b3b7661c8f7b1f3cb5a2694462019e392191b3c4a8468222e8463b996c5",
     "haparandaweg-9": "959c06c1e793ff644c3f483b933a4c7e47e0699099114c35346ed525a98ec368",
+    "harmoniehof-noord": "4400e3ea4757f516cb357e4279d1dafc49c04e4ef623678b494aaf12e01e85c8",
+    "harmoniehof-zuid": "47bf0402d24eaeb8a4570aa067826aaa31c55970d1a042400cb9adbb4c187f7e",
     "hart-museum": "37b304c60a208cef56f3b050d1d4feba8bd6c848e0706ab557a7f787a7859e38",
     "hash-marihuana-hemp-museum": "708e38959412e40e0733fed8f18153d7106b28a52dce2276ef00ac7f0d9e5315",
     "havengebouw": "a865c4a615ec22ddcdea28b876c1aa61839dc490408ad99981d0cd64f384f4d2",

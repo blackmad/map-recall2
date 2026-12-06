@@ -1365,6 +1365,28 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'tweede-hugo-de-grootstraat-43': {
     sandstone: {slot: 'stucco', measured: '#b7b2a7', why: 'palette name only: the pale blinds drawn behind the glazed storey (w01-114 2019 #847f76 overcast; 2022 and 2025 curtains), not sandstone (lane hand-blocks-e-20261123)'},
   },
+  // Lane blocks-zuid-hoven-20261206: the Harmoniehof blocks (Van Epen and Lippits, 1920-23). Warm red-brown brick read from the
+  // 2025 court crops (brick and mortar together); white eaves and frames need a stucco/frame slot or the city look greys them.
+  'harmoniehof-noord': {
+    brick: {slot: 'brick', measured: '#8e766c', why: 'the red-brown brick with pale mortar (2025 court crop #a79389 sunlit, #74726f in the eaves shade): a muted mid brown; #806a62 read too dark on the camera-matched sheet'},
+    greyBrick: {slot: 'brick', measured: '#5e4c45', why: 'palette name only: the dark brick plinth (trasraam) and stoops (register: hoog trasraam in donkere baksteen)'},
+    stone: {slot: 'stucco', measured: '#e6e3da', why: 'palette name only: the white eaves soffit, flower shelves, door surrounds and chimney caps (solids, not openings)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#9c4f3a', why: 'palette name only: the red pantiled hipped roof (register: rode pannen)'},
+    slate: {slot: 'paint', measured: '#7d8285', why: 'palette name only: the grey zinc gutter, hoist hoods and tiled sills'},
+    dark: {slot: 'paint', why: 'palette name only: the black panelled doors'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+  'harmoniehof-zuid': {
+    brick: {slot: 'brick', measured: '#8e766c', why: 'the red-brown brick with pale mortar (2025 court crop #a79389 sunlit, #74726f in the eaves shade): a muted mid brown; #806a62 read too dark on the camera-matched sheet'},
+    greyBrick: {slot: 'brick', measured: '#5e4c45', why: 'palette name only: the dark brick plinth (trasraam) and stoops (register: hoog trasraam in donkere baksteen)'},
+    stone: {slot: 'stucco', measured: '#e6e3da', why: 'palette name only: the white eaves soffit, flower shelves, door surrounds and chimney caps (solids, not openings)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#9c4f3a', why: 'palette name only: the red pantiled hipped roof (register: rode pannen)'},
+    slate: {slot: 'paint', measured: '#7d8285', why: 'palette name only: the grey zinc gutter, hoist hoods and tiled sills'},
+    dark: {slot: 'paint', why: 'palette name only: the black panelled doors'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   // Lane big-r3-20261206: the Burgerziekenhuis (Linnaeusstraat 89). The 2025 recording crops are desaturated (brick reads
   // #706d67-#77746f neutral, 2025-06 and 2024-09); the 2022 TMX crop of the south-west front reads #453434 warm in shade. Drawn
   // between: a dull brown brick. Awnings are paint (cover parts: they hide window heads on purpose, as in the photos).

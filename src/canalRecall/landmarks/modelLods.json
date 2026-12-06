@@ -7963,5 +7963,29 @@
    "bytes": 30348,
    "triangles": 1418
   }
+ },
+ "harmoniehof-noord": {
+  "sourceHash": "96ab6a43eefc41c2",
+  "buildVersion": 2,
+  "bytes": 98808,
+  "triangles": 6417,
+  "lod2": {
+   "sourceHash": "96ab6a43eefc41c2",
+   "buildVersion": 6,
+   "bytes": 29320,
+   "triangles": 1491
+  }
+ },
+ "harmoniehof-zuid": {
+  "sourceHash": "9e2c31eb2507db52",
+  "buildVersion": 2,
+  "bytes": 103572,
+  "triangles": 6788,
+  "lod2": {
+   "sourceHash": "9e2c31eb2507db52",
+   "buildVersion": 6,
+   "bytes": 29292,
+   "triangles": 1500
+  }
  }
 }
