@@ -1409,7 +1409,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'harmoniehof-staal': {
     brick: {slot: 'brick', measured: '#8e877a', why: 'the light brown brick of the storeys (hs0 w01-326 2025 medians #8a9498-#8d8c82 in shade, #9ca19b sunlit on the tower; hs1 sunlit buff)'},
-    greyBrick: {slot: 'brick', measured: '#504a46', why: 'palette name only: the dark ground-storey brick (hs0 #4f504f-#514f4d; register: beganegronds donker gekleurd)'},
+    greyBrick: {slot: 'brick', measured: '#6a625c', why: 'palette name only: the dark ground-storey brick (hs0 w01-326 rectified, below the ground-window sills #575353-#665e58 against #7b7669-#7e786a above, about 0.8 of the storey brick; register: beganegronds donker gekleurd)'},
     stone: {slot: 'stucco', measured: '#e6e3da', why: 'palette name only: white door surrounds, tower soffits and rings, ornament surrounds (solids, not openings)'},
     frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
     slate: {slot: 'paint', measured: '#6f7376', why: 'palette name only: the grey roof coping, sills, hoist beams and the flat roofs'},

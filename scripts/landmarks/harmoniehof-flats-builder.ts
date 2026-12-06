@@ -39,11 +39,43 @@ type Style = {
   /** the attic row of small windows (fraction), every other one six-sided */ attic?: Row;
   /** a door bay (paired doors and a stair light above) every `doorEvery`-th column, counted from 1 */ doorEvery?: number;
   /** dark brick to this height (m) over the whole ground storey; absent: a 0.6 m plinth only */ groundBand?: number;
+  /** the proud plinth band's height (m), capped under the run's ground-window sills; absent: 0.6 m, 8 cm proud */ plinthBand?: number;
   towers: Tower[];
-  /** 3DBAG wall pieces left without openings (end points in plan): the openings gate reads every opening cut in these two
-   * plain 7 m pieces as outside the wall, for a reason not found in this lane, and one top light that pierces a lower roof (staal; reported) */ holdOn?: [P2, P2][];
+  /** 3DBAG wall pieces left without openings (end points in plan). Staal: one top light that pierces a lower roof, and a 3.1 m
+   * piece standing 20 cm proud of its row whose single window column splits its brick into two 1.07 m strips (more than the
+   * openings gate's 0.6 m split gap apart): the gate hosts the windows on the row plane behind, where they read as outside.
+   * The two plain 7 m pieces held here before host their windows since the fronts dropped the kit coping and the 3.3 m band. */ holdOn?: [P2, P2][];
   /** the small grid windows: no transom bar or tiled sill drawn (Staal's 1.6 m grid, for the triangle budget) */ lean?: boolean;
+  /** a column whose window would straddle a 3DBAG wall seam slides up to this far (m) along the run to clear it, keeping a 0.3 m
+   * pier to its neighbours, instead of being dropped (Staal's dense grid lost a third of its columns to seams); absent: dropped */
+  nudge?: number;
+  /** windows also on run pieces under 0.6 of the eaves (a lower wing in the run's plane): the rows that fit under their top;
+   * absent: such pieces stay blank */
+  lowPieces?: boolean;
+  /** storey windows: reveal depth and frame width (absent: 16 cm and 8 cm) */ winDepth?: number; winEdge?: number;
+  /** a stone canopy over the tower doors (Staal: the white luifel at the head of the ground storey): width, height of its top */
+  canopy?: [number, number];
 };
+
+/**
+ * Columns slid clear of the wall seams, left to right: each centre in `cols` moves by the smallest step of 0.05 m up to `max` at
+ * which its `w`-wide window fits (`fit`) and keeps `pier` of brick to the previous kept column, so a slide can push the next
+ * column on (a seam a third of a bay off a column moves two columns, not one). A column that cannot is returned unmoved and
+ * does not constrain the next one (the caller drops it).
+ */
+export function nudgeColumns(cols: number[], w: number, max: number, fit: (s: number) => boolean, pier = 0.25): number[] {
+  const out: number[] = [];
+  let prev = -Infinity;
+  for (const c of cols) {
+    let hit: number | undefined;
+    for (let step = 0; step * 0.05 <= max + 1e-9 && hit === undefined; step++) {
+      hit = (step ? [c - step * 0.05, c + step * 0.05] : [c]).find(s => fit(s) && s - prev >= w + pier - 1e-9);
+    }
+    out.push(hit ?? c);
+    if (hit !== undefined) prev = hit;
+  }
+  return out;
+}
 
 const WIN = (o: Partial<OpenOpts>): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.07, ...o});
 
@@ -192,8 +224,13 @@ function stairBox(b: BuildingTools, F: Frame, s: number, top: number, y0: number
 function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean): Front {
   const wins: Win[] = [], rows = st.rows.map(([a, c]): Row => [a * top, c * top]);
   const facet = e.len < st.winW + 0.6, winW = facet ? Math.min(st.winW, e.len - 0.6) : st.winW, groundW = Math.min(st.groundW, winW);
-  const cols = columns(e.len, st.pitch, st.winW).filter(c => towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
-  const doors: number[] = [];
+  // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
+  const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
+  const spans = (e.pieces ?? []).filter(pc => st.lowPieces || pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
+  const fits = (w: Win) => spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
+  const grid = columns(e.len, st.pitch, st.winW), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
+  const cols = placedCols.filter(c => towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
+  const doors: number[] = [], roundDoors: number[] = [];
   cols.forEach((c, k) => {
     const door = !!st.doorEvery && cols.length >= st.doorEvery && k % st.doorEvery === st.doorEvery - 1;
     if (door) {
@@ -201,18 +238,19 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       wins.push({s: c, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
       return;
     }
-    wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, cols: Math.max(1, st.cols - 1)})});
-    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, cols: facet ? Math.max(1, st.cols - 2) : st.cols, ...(st.lean ? {} : {bars: [0.72 * (y[1] - y[0])], sill: 'slate' as Col})})});
+    wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
+    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, st.cols - 2) : st.cols, ...(st.lean ? {} : {bars: [0.72 * (y[1] - y[0])], sill: 'slate' as Col})})});
     if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.16})});
   });
   for (const t of towers) {
-    if (t.kind !== 'box') doors.push(t.s);
+    if (t.kind === 'box') continue;
+    // the door under a tower at a run's end slides inward (up to 1 m) onto the wall piece (Staal hs0: the tower stands on the step)
+    const door = (w: number) => ({s: w, w: 1.5, y: [0.1, 2.3] as Row});
+    const at = st.nudge ? nudgeColumns([t.s], 1.5, 1.0, x => fits(door(x)), 0)[0] : t.s;
+    doors.push(at);
+    roundDoors.push(...(t.kind === 'round' ? [at] : []));
   }
   for (const d of doors) wins.push({s: d, w: 1.5, y: [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: 'dark', cols: 2, bar: 0.12}});
-  // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
-  const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
-  const spans = (e.pieces ?? []).filter(pc => pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
-  const fits = (w: Win) => spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
@@ -222,9 +260,16 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       if (!st.groundBand && e.len >= 5) {   // the low dark plinth, 8 cm proud, broken at the doors (not on short facets and returns)
         // ends 10 cm short of the run's ends: a band end in a neighbouring front's plane z-fights it at an inside corner
         let p0 = 0.1;
-        for (const d of [...doors.filter(d => kept.has(Math.round(d * 100))).sort((x, y) => x - y), e.len + 1]) { const p1 = Math.min(e.len - 0.1, d - 0.85); if (p1 - p0 > 0.2) longBand(b, F, p0, p1, 0.1, 0.6, 0.08, st.plinth); p0 = d + 0.85; }
+        // (Staal: to just under the ground-window sills, the dark brick of the register's ground storey)
+        const ph = st.plinthBand ? Math.min(st.plinthBand, rows[0][0] - 0.05) : 0.6, pp = 0.08;
+        for (const d of [...doors.filter(d => kept.has(Math.round(d * 100))).sort((x, y) => x - y), e.len + 1]) { const p1 = Math.min(e.len - 0.1, d - 0.85); if (p1 - p0 > 0.2 && ph > 0.3) longBand(b, F, p0, p1, 0.1, ph, pp, st.plinth); p0 = d + 0.85; }
       }
       for (const d of doors) if (kept.has(Math.round(d * 100))) slab(b, F.f, d, 0, 2.0, 0.1, 0.45, st.plinth);   // the brick step
+      // the white canopy over each tower door, offset to the tower's left as in hs0 (from 0.7 of its width left of the door)
+      if (st.canopy) for (const d of roundDoors) if (kept.has(Math.round(d * 100))) {
+        const [cw, cy] = st.canopy, c0 = Math.max(0.2, d - 0.7 * cw), c1 = Math.min(e.len - 0.2, c0 + cw);
+        slab(b, F.f, (c0 + c1) / 2, cy - 0.16, c1 - c0, 0.16, 0.32, st.trim);
+      }
       // the attic's six-sided windows: a white surround round every other small window (west)
       if (st.attic) cols.forEach((c, k) => {
         const s = c + (k % 2 ? 0.45 : -0.45), y = (st.attic![0] + st.attic![1]) / 2 * top;
@@ -313,7 +358,7 @@ const COENEN: Style = {
 };
 const STAAL: Style = {
   tag: 's', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
-  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, groundBand: 3.3, lean: true, holdOn: [[[77.52, -13.45], [71.88, -9.58]], [[38.98, -33.48], [32.57, -29.12]], [[84.1, -19.19], [84.26, -19.29]], [[27.03, -25.35], [24.44, -23.59]]],
+  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, plinthBand: 0.95, lean: true, nudge: 0.7, winDepth: 0.13, winEdge: 0.1, canopy: [6.5, 2.95], holdOn: [[[84.1, -19.19], [84.26, -19.29]], [[27.03, -25.35], [24.44, -23.59]]],
   rows: [[0.078, 0.2], [0.317, 0.439], [0.545, 0.675], [0.789, 0.92]],
   // hs0 / hs2: the round towers over the entrances of panden 065812 and 112467 (NW, 0.53 of 17.3 m); hs1: the stair light of
   // pand 134792's court front (SE, 0.6 of 19.5 m)

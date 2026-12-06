@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dropPartyWalls, toRing} from './multi-pand-shell-prepare.ts';
 import {bays} from './harmoniehof-builder.ts';
+import {nudgeColumns, roofAt, towerTop} from './harmoniehof-flats-builder.ts';
 
 const wall = (x0: number, z0: number, x1: number, z1: number, top: number) => ({type: 'WallSurface', rings: [[[x0, top, z0], [x0, 0, z0], [x1, 0, z1], [x1, top, z1]]]});
 const A = [[0, 0], [10, 0], [10, 8], [0, 8]], B = [[10, 0], [20, 0], [20, 8], [10, 8]];
@@ -61,4 +62,29 @@ test('a step wall at a seam faces the street and stays, though it lies on the ne
   assert.equal(r.dropped, 2);
   assert.deepEqual(r.pandOf, [0]);
   assert.equal(r.surfaces[0].rings[0][0][2], -0.12);
+});
+
+test('nudgeColumns slides a seam-straddling column clear and pushes the next one on; unfit columns stay put', () => {
+  // one seam at 7.68 (pieces 0.57-7.68 and 7.68-14.65, 0.12 m clear of each end), 1 m windows on a 1.6 m pitch
+  const fit = (s: number) => [[0.57, 7.68], [7.68, 14.65]].some(([p, q]) => s - 0.5 >= p + 0.12 && s + 0.5 <= q - 0.12);
+  const out = nudgeColumns([6.0, 7.6, 9.2, 10.8], 1, 0.75, fit);
+  assert.equal(out[0], 6.0);
+  assert.ok(fit(out[1]) && Math.abs(out[1] - 8.35) < 1e-6, `seam column at ${out[1]}`);
+  assert.ok(out[2] - out[1] >= 1.25 - 1e-9 && fit(out[2]));
+  assert.ok(Math.abs(out[3] - 10.85) < 1e-6, "the push carries on while the pier is short");
+  // no slide within reach: returned unmoved
+  assert.deepEqual(nudgeColumns([7.6], 1, 0.3, fit), [7.6]);
+  // every column already fits: unchanged
+  assert.deepEqual(nudgeColumns([2, 3.6, 5.2], 1, 0.7, fit), [2, 3.6, 5.2]);
+});
+
+test('towerTop clears a roof just above or below it; roofAt reads the highest roof plane over a point', () => {
+  assert.equal(towerTop(15.2, 15.23), 15.63);
+  assert.equal(towerTop(15.2, 13.0), 15.2);
+  assert.equal(towerTop(15.2, -Infinity), 15.2);
+  const roof = (y0: number, y1: number) => ({type: 'RoofSurface', rings: [[[0, y0, 0], [10, y1, 0], [10, y1, 10], [0, y0, 10]]]});
+  const src = {surfaces: [roof(10, 12), roof(13, 13), {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 20, 0]]]}]} as never;
+  assert.ok(Math.abs(roofAt(src, 5, 5) - 13) < 1e-9);
+  assert.ok(Math.abs(roofAt({surfaces: [roof(10, 12)]} as never, 5, 5) - 11) < 1e-9);
+  assert.equal(roofAt(src, 20, 5), -Infinity);
 });
