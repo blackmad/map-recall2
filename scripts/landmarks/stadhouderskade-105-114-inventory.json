@@ -1,0 +1,364 @@
+{
+ "schemaVersion": 1,
+ "id": "stadhouderskade-105-114",
+ "pand": "0363100012137448",
+ "brief": "scripts/landmarks/stadhouderskade-111-137448-brief.md",
+ "signature": [
+  "row-of-fronts",
+  "shop-fascia-consoles",
+  "red-brick-block",
+  "albert-heijn-canopy",
+  "school-pilasters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 77.6,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-10-02_00513",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "row-of-fronts",
+     "kind": "other",
+     "where": "seven narrow 19th-century fronts over the shop base, alternately dark grey painted brick, cream stucco and pale grey, two storeys of white-framed sash windows under cornices",
+     "approxSizeM": [
+      46,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "ROW: one hand-block segment per front with its colour and window centres from the leaf-off 2024 crop; cornice boxBand per front"
+    },
+    {
+     "id": "red-brick-block",
+     "kind": "other",
+     "where": "the eastern 29 m: red-brown brick block of three storeys with white stucco string courses and cornice, twelve windows per floor with segmental white heads, stucco surrounds on the eastern bay",
+     "approxSizeM": [
+      29,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "segment 0-29.4 m red brick over a white ground storey; longBand/boxBand courses; archRingOutline heads (rise 0.22 m) as 6 cm proud polys; slab surrounds"
+    },
+    {
+     "id": "cast-iron-balconies",
+     "kind": "balcony-ironwork",
+     "where": "two cast-iron balconies on stone slabs at the first floor of the red-brick block",
+     "approxSizeM": [
+      4.6,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "white slab and iron bars every 0.14 m with a top rail"
+    },
+    {
+     "id": "uns-office-front",
+     "kind": "lettering",
+     "where": "pale stucco office ground floor with big windows, doors and a carriage door; \"uns\" in frosted letters on the glass",
+     "approxSizeM": [
+      29,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_05-10-02_00513",
+     "how": "openings with dark frames and the carriage door 0.5 m deep; the frosted letters are not drawn"
+    },
+    {
+     "id": "shop-fascia-consoles",
+     "kind": "other",
+     "where": "continuous dark fascia over the shop base with white downward console triangles at the piers",
+     "approxSizeM": [
+      46,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "boxBand 3.7-4.5 m in dark, 18 cm proud; triangular polys at six piers"
+    },
+    {
+     "id": "albert-heijn-canopy",
+     "kind": "canopy",
+     "where": "the Albert Heijn entrance: a deep passage under a white canopy with the blue Albert Heijn letters",
+     "approxSizeM": [
+      12,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_05-10-02_00513",
+     "how": "4 m deep dark passage and a white 1.6 m canopy slab; the lettering is not drawn"
+    },
+    {
+     "id": "white-pilasters",
+     "kind": "colonnade",
+     "where": "white stucco corner pilasters framing the dark six-bay front",
+     "approxSizeM": [
+      0.4,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "slabs 12 cm proud from the fascia to the cornice"
+    },
+    {
+     "id": "row-balconies",
+     "kind": "balcony-ironwork",
+     "where": "small iron balconies on the cream fronts and the pale front",
+     "approxSizeM": [
+      2.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "balcony() cream slab with iron bars"
+    },
+    {
+     "id": "glazed-link",
+     "kind": "window-shape",
+     "where": "a narrow glazed link between the red-brick block and the row, two storeys",
+     "approxSizeM": [
+      1.7,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "one deep opening in the 7.4 m 3DBAG wall"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "roof hatches and dormers behind the cornices",
+     "approxSizeM": [
+      2,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00097",
+     "how": "3DBAG LoD2.2 dormer walls take the set-back grid"
+    },
+    {
+     "id": "shop-posters",
+     "kind": "sign",
+     "where": "posters and to-let boards in the shop windows",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-10-02_00513",
+     "skip": {
+      "reason": "temporary",
+      "note": "they change"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-155",
+   "bearing": 155,
+   "lengthM": 54.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01860",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "school-pilasters",
+     "kind": "colonnade",
+     "where": "school front of about 1900: white stucco pilasters at a 3.6-3.9 m pitch, paired windows on four storeys; red brick on the ground and first floors, white render above",
+     "approxSizeM": [
+      41,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01860",
+     "how": "pilaster slabs 15 cm proud; segment bands red brick to 7.6 m, white render above; two or three openings per bay with white frames and cross bars"
+    },
+    {
+     "id": "school-courses",
+     "kind": "other",
+     "where": "white string course over the ground floor, a thin course at the first floor, white cornice under the top storey; red soldier-course lintels",
+     "approxSizeM": [
+      41,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01860",
+     "how": "longBand/boxBand in white; red brick lintel slabs over the first- to third-floor windows"
+    },
+    {
+     "id": "arched-window",
+     "kind": "window-shape",
+     "where": "one round-arched window on the second floor of the south bay",
+     "approxSizeM": [
+      2.2,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_09-14-27_01860",
+     "how": "drawn as the bay's rectangular pair"
+    },
+    {
+     "id": "low-hall",
+     "kind": "other",
+     "where": "low brown-brick hall at the north end with a row of windows",
+     "approxSizeM": [
+      13,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01860",
+     "how": "segment 0-13.5 m in hall brick, five windows"
+    },
+    {
+     "id": "climbing-plant",
+     "kind": "other",
+     "where": "a climbing plant up one pilaster",
+     "approxSizeM": [
+      1,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_09-14-27_01860",
+     "skip": {
+      "reason": "temporary",
+      "note": "vegetation"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 29.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_02179",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "post-war-block",
+     "kind": "other",
+     "where": "pale brick post-war block of five storeys with small windows and flat eaves",
+     "approxSizeM": [
+      12.8,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_02179",
+     "how": "segment 0-12.8 m in buff with four windows per storey and a white eaves band"
+    },
+    {
+     "id": "balcony-stack",
+     "kind": "balcony-ironwork",
+     "where": "a stack of three small balconies with white slabs and black rails",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_02179",
+     "how": "balcony() three times"
+    },
+    {
+     "id": "supermarket-entrance",
+     "kind": "canopy",
+     "where": "low Albert Heijn / Blokker entrance with a white canopy and the names on its fascia",
+     "approxSizeM": [
+      8,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_09-14-27_02179",
+     "how": "glazed entrance 0.6 m deep and a white canopy slab; the names are not drawn"
+    },
+    {
+     "id": "ivy-hall",
+     "kind": "other",
+     "where": "ivy-covered low brick hall with a band of small windows",
+     "approxSizeM": [
+      6.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_09-14-27_02179",
+     "how": "hall brick with four small windows; the ivy is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 24.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00962",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "shop-103",
+     "kind": "other",
+     "where": "the shop storey of Stadhouderskade 103: two glazed units with transoms either side of a dark pier numbered 103 (the fascia and flats above are another pand)",
+     "approxSizeM": [
+      24.5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00962",
+     "how": "two shop openings with a transom bar at 2.5 m in the 3.9 m wall"
+    },
+    {
+     "id": "number-103",
+     "kind": "lettering",
+     "where": "house number 103 on the pier",
+     "approxSizeM": [
+      0.6,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_06-43-08_00962",
+     "skip": {
+      "reason": "too-small",
+      "note": "30 cm digits"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-186",
+   "bearing": 186,
+   "lengthM": 17.8,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01600",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 6.6,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01603",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "PDOK Locatieserver (BAG addresses Stadhouderskade 105-114, Gerard Doustraat, Tweede Jacob van Campenstraat)",
+   "url": "https://api.pdok.nl/bzk/locatieserver/search/v3_1/",
+   "licence": "CC0"
+  }
+ ]
+}

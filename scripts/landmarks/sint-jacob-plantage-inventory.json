@@ -1,0 +1,438 @@
+{
+ "schemaVersion": 1,
+ "id": "sint-jacob-plantage",
+ "pand": "0363100012186093",
+ "brief": "scripts/landmarks/plantage-middenlaan-52-186093-brief.md",
+ "signature": [
+  "brick-pier-base",
+  "white-band",
+  "balcony-stacks",
+  "first-floor-slabs",
+  "zinc-mansard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 36.8,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01650",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stepped-slabs",
+     "kind": "other",
+     "where": "white stepped balcony slabs on every upper storey over the wide bays of the Muidergracht middle front",
+     "approxSizeM": [
+      3.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01650",
+     "how": "WHITE_BALCONIES: two boxBand tiers per storey instead of dark balconies"
+    },
+    {
+     "id": "roller-blinds",
+     "kind": "other",
+     "where": "grey external roller blinds half down in many windows",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_04-38-42_01650",
+     "skip": {
+      "reason": "temporary",
+      "note": "blinds move; drawn as glass"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-30",
+   "bearing": 30,
+   "lengthM": 27.1,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00941",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-pier-base",
+     "kind": "colonnade",
+     "where": "the two-storey base along the whole front: grey-brown brick piers with deep two-storey loggia bays and narrow window slots between them",
+     "approxSizeM": [
+      27,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "front(): piers as the face between openings on a 7.05 m unit; loggia bays 0.7 m deep with mezzanine rail, slots 0.35 m deep"
+    },
+    {
+     "id": "white-band",
+     "kind": "other",
+     "where": "continuous white concrete band over the base at 6.65-7.55 m",
+     "approxSizeM": [
+      27,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "longBand 15 cm proud in stone"
+    },
+    {
+     "id": "first-floor-slabs",
+     "kind": "other",
+     "where": "white stepped balcony slabs over the loggia bays at the band",
+     "approxSizeM": [
+      3.2,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "two boxBand tiers, 1.45 and 1.25 m out"
+    },
+    {
+     "id": "balcony-stacks",
+     "kind": "balcony-ironwork",
+     "where": "stacks of cantilevered balconies with black bar rails over the wide bays, storeys 2-4",
+     "approxSizeM": [
+      2.8,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "balcony() dark slab, bars every 0.3 m, sides railed"
+    },
+    {
+     "id": "narrow-windows",
+     "kind": "window-shape",
+     "where": "tall narrow windows with a dark panel under the glass, two per unit, on four upper storeys",
+     "approxSizeM": [
+      1,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "one set-in opening per storey with a glazing bar at 0.6 m in place of the separate dark panel"
+    },
+    {
+     "id": "zinc-mansard",
+     "kind": "other",
+     "where": "zinc mansard with dormers and inset roof terraces",
+     "approxSizeM": [
+      27,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00941",
+     "how": "the 3DBAG LoD2.2 mansard planes in zinc grey; dormers and terraces not cut"
+    }
+   ]
+  },
+  {
+   "tag": "w03-30",
+   "bearing": 30,
+   "lengthM": 27.0,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00954",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "middenlaan-east",
+     "kind": "other",
+     "where": "the same unit as w02-30: base piers, white band, balcony stacks, mansard",
+     "approxSizeM": [
+      27,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00954",
+     "how": "front() as w02-30"
+    }
+   ]
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 24.0,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002933_pano_0009_000180",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "west-white-slabs",
+     "kind": "other",
+     "where": "white stepped slabs stacked on three storeys of the west corner",
+     "approxSizeM": [
+      3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002933_pano_0009_000180",
+     "how": "WHITE_BALCONIES as w01-210"
+    }
+   ]
+  },
+  {
+   "tag": "w05-300",
+   "bearing": 300,
+   "lengthM": 23.9,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002933_pano_0009_000176",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w06-120",
+   "bearing": 120,
+   "lengthM": 23.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01713",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w07-120",
+   "bearing": 120,
+   "lengthM": 23.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01717",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rounded-corner-balconies",
+     "kind": "other",
+     "where": "corner towers whose white balcony slabs wrap the rounded corner on every storey (also w11-120, w12-120, w16-210)",
+     "approxSizeM": [
+      4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_01717",
+     "how": "the corners take the regular unit: straight white first-floor slabs and dark balcony stacks; the curve is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w08-210",
+   "bearing": 210,
+   "lengthM": 20.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01644",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w09-210",
+   "bearing": 210,
+   "lengthM": 19.7,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01656",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w10-300",
+   "bearing": 300,
+   "lengthM": 17.1,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002910_pano_0013_000091",
+   "capturedAt": "2023-01-02",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w11-120",
+   "bearing": 120,
+   "lengthM": 17.1,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01725",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w12-120",
+   "bearing": 120,
+   "lengthM": 9.4,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01721",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w13-300",
+   "bearing": 300,
+   "lengthM": 9.3,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002933_pano_0009_000184",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w14-30",
+   "bearing": 30,
+   "lengthM": 7.3,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00957",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w15-30",
+   "bearing": 30,
+   "lengthM": 7.3,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01286",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w16-210",
+   "bearing": 210,
+   "lengthM": 6.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01658",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w17-300",
+   "bearing": 300,
+   "lengthM": 5.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01635",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w18-120",
+   "bearing": 120,
+   "lengthM": 5.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01665",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w19-29",
+   "bearing": 29,
+   "lengthM": 5.2,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00944",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w20-30",
+   "bearing": 30,
+   "lengthM": 5.2,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01273",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w21-345",
+   "bearing": 345,
+   "lengthM": 4.7,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01274",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w22-75",
+   "bearing": 75,
+   "lengthM": 4.7,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01278",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "court-gateway",
+     "kind": "other",
+     "where": "two-storey gateway from the Middenlaan into the court between w02-30 and w03-30 (also w21-345)",
+     "approxSizeM": [
+      8,
+      6.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_01278",
+     "how": "the gateway is cut 4 m deep and 6.25 m high, dark inside; the notch walls take the inferred window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w23-30",
+   "bearing": 30,
+   "lengthM": 4.6,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01725",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  },
+  {
+   "tag": "w24-30",
+   "bearing": 30,
+   "lengthM": 4.6,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002933_pano_0009_000193",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [],
+   "note": "the same base, band and upper-storey unit as w02-30; nothing else notable"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Buurtorganisatie 1018, Sint Jacob nieuwbouw (architect Pi de Bruijn, 325 flats, Q1 2022)",
+   "url": "https://buurtorganisatie1018.nl/sint-jacob-nieuwbouw",
+   "licence": "cited fact"
+  }
+ ]
+}

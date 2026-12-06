@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {Frame} from './nearbar-kit';
-import {curtainGrid, divisions, punchedWindows, ribbonStoreys, roundColumns, twoTierShopfront} from './glazing-systems-kit';
+import {curtainGrid, divisions, punchedWindows, ribbonStoreys, roundColumns, roundedGlassJamb, twoTierShopfront} from './glazing-systems-kit';
 
 const sink = () => {
   const parts: {g: T.BufferGeometry; c: string}[] = [];
@@ -60,4 +60,28 @@ test('punchedWindows and roundColumns place one unit per position', () => {
   const bb = box(c.parts);
   assert.equal(c.parts.length, 2);
   assert.ok(Math.abs(bb.min.y) < 1e-6 && Math.abs(bb.max.y - 6) < 1e-6);
+});
+
+test('roundedGlassJamb: a quarter cylinder from the back plane to the reveal, facing into the opening', () => {
+  const {parts, b} = sink();
+  // right-hand jamb at t = 5 of an opening lying to its left, 0.7 m deep
+  const n = roundedGlassJamb(b, F, {t: 5, side: -1, y0: 1, y1: 4, depth: 0.7, steps: 4, transoms: [2, 3, 4.5], glass: 'glass', frame: 'dark'});
+  assert.equal(n, 8 + 2 * 8); // glass strip + two transoms (4.5 lies above y1)
+  const glass = parts.filter(p => p.c === 'glass'), bb = box(glass);
+  assert.ok(Math.abs(bb.max.x - 5) < 1e-6 && Math.abs(bb.min.x - (5 - 0.68)) < 1e-6, `x ${bb.min.x}..${bb.max.x}`);
+  assert.ok(Math.abs(bb.min.z + 0.7) < 1e-6 && Math.abs(bb.max.z + 0.02) < 1e-6, `z ${bb.min.z}..${bb.max.z}`);
+  assert.ok(bb.min.y === 1 && bb.max.y === 4);
+  // every glass face looks towards the curve's centre (x 4.32, z -0.02): out of the wall (+z) and back into the opening (-x)
+  const pos = glass[0].g.getAttribute('position');
+  for (let i = 0; i < pos.count; i += 3) {
+    const a = new T.Vector3().fromBufferAttribute(pos, i), c = new T.Vector3().fromBufferAttribute(pos, i + 1), d = new T.Vector3().fromBufferAttribute(pos, i + 2);
+    const nrm = c.clone().sub(a).cross(d.clone().sub(a)), mid = a.clone().add(c).add(d).divideScalar(3);
+    assert.ok(nrm.dot(new T.Vector3(4.32 - mid.x, 0, -0.02 - mid.z)) > 0);
+  }
+  // a left-hand jamb mirrors it
+  const m = sink();
+  roundedGlassJamb(m.b, F, {t: 2, side: 1, y0: 0, y1: 1, depth: 0.5, glass: 'glass', frame: 'dark'});
+  const mb = box(m.parts);
+  assert.ok(Math.abs(mb.min.x - 2) < 1e-6 && Math.abs(mb.max.x - 2.48) < 1e-6);
+  assert.throws(() => roundedGlassJamb(m.b, F, {t: 0, side: 1, y0: 1, y1: 1, depth: 0.5, glass: 'glass', frame: 'dark'}));
 });

@@ -4567,8 +4567,8 @@
       "dateSource": "asset-update"
     },
     "krasnapolsky": {
-      "updatedAt": "2026-10-13T14:30:49.774Z",
-      "version": "ae8f0cf664772dbe",
+      "updatedAt": "2026-12-06T11:04:10.348Z",
+      "version": "e5d51bc5e692414b",
       "dateSource": "asset-update"
     },
     "krasnapolsky.lod1": {
@@ -7261,6 +7261,21 @@
       "version": "6254c91413c87e74",
       "dateSource": "asset-update"
     },
+    "sint-jacob-plantage": {
+      "updatedAt": "2026-12-06T11:40:16.407Z",
+      "version": "07bdc1f84c2d187e",
+      "dateSource": "asset-update"
+    },
+    "sint-jacob-plantage.lod1": {
+      "updatedAt": "2026-12-06T11:23:57.328Z",
+      "version": "c23589addb65a5a3",
+      "dateSource": "asset-update"
+    },
+    "sint-jacob-plantage.lod2": {
+      "updatedAt": "2026-12-06T11:23:59.368Z",
+      "version": "4a9e53b566de5409",
+      "dateSource": "asset-update"
+    },
     "sint-jorishof": {
       "updatedAt": "2026-10-20T10:13:04.900Z",
       "version": "485e6e8f82422129",
@@ -7544,6 +7559,21 @@
     "spuistraat-172.lod2": {
       "updatedAt": "2026-11-29T02:38:17.013Z",
       "version": "4c694db9c51f2bcf",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-105-114": {
+      "updatedAt": "2026-12-06T11:43:10.226Z",
+      "version": "cd46394018a949d2",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-105-114.lod1": {
+      "updatedAt": "2026-12-06T11:35:28.755Z",
+      "version": "01d3d49e3a8989d5",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-105-114.lod2": {
+      "updatedAt": "2026-12-06T11:35:29.948Z",
+      "version": "e28dfbb6342c49bc",
       "dateSource": "asset-update"
     },
     "stadhuis": {
