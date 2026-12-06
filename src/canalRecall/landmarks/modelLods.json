@@ -8013,12 +8013,12 @@
   }
  },
  "harmoniehof-staal": {
-  "sourceHash": "aac6d6aaa50923f2",
+  "sourceHash": "6504ddddb43bf013",
   "buildVersion": 2,
-  "bytes": 192236,
+  "bytes": 192232,
   "triangles": 14169,
   "lod2": {
-   "sourceHash": "aac6d6aaa50923f2",
+   "sourceHash": "6504ddddb43bf013",
    "buildVersion": 6,
    "bytes": 27052,
    "triangles": 1493

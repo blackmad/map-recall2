@@ -157949,7 +157949,7 @@
       "bagYear": 1924,
       "materialOverrides": {
         "brick": "#8e877a",
-        "greyBrick": "#504a46",
+        "greyBrick": "#6a625c",
         "stone": "#e6e3da",
         "frame": "#ebe9e2",
         "slate": "#6f7376",
@@ -157962,7 +157962,7 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/505677",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of light-brown brick over a dark ground storey, the modular grid of small two-light windows set into the brick, round stair towers corbelled out over the entrances and rising above the roof with a slit of glass and a white base ring, the cementijzer block stair light on the court side. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of light-brown brick over a dark brick base to the ground-window sills, the modular grid of small two-light windows set into the brick, a white canopy over the tower door, round stair towers corbelled out over the entrances and rising above the roof with a slit of glass and a white base ring, the cementijzer block stair light on the court side. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
       },
       "buildingFootprint": {
         "type": "MultiPolygon",
@@ -159259,16 +159259,16 @@
         "depthCoverage": 0.8497031331062317
       },
       "triangles": 37003,
-      "bytes": 464804,
+      "bytes": 464800,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "aac6d6aaa50923f2",
+        "sourceHash": "6504ddddb43bf013",
         "buildVersion": 2,
-        "bytes": 192236,
+        "bytes": 192232,
         "triangles": 14169
       },
       "lod2": {
-        "sourceHash": "aac6d6aaa50923f2",
+        "sourceHash": "6504ddddb43bf013",
         "buildVersion": 6,
         "bytes": 27052,
         "triangles": 1493
