@@ -1350,6 +1350,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames and mullions (all crops)'},
   },
+  // Lane big-r4-20261206: IJdock housing (IJdok 51-181). Rectified crops in artifacts/tall/ijdock-wonen (20 px/m); the 2020 water-front
+  // crops share the Openbaar Ministerie's pano session (TMX7316010203-001587, overcast), scaled by the same x1.38.
+  'ijdock-wonen': {
+    greyBrick: {slot: 'brick', measured: '#8e9584', why: 'the grey-green brick, khaki in low sun (NNE 2018 sunlit, yellow-olive; south 2025 sunlit #a8b5a7, NNE 2017 #7f8674, NNE 2020 overcast #676152 x1.38 = #8e8671; shaded street front 2025 #3e4847-#415355)'},
+    bronze: {slot: 'paint', measured: '#645a50', why: 'palette name only: the brown perforated-metal balcony boxes, sliding shutters, French-window lower panels and plinth lattices (sunlit 2024 panels #b8b198-#c4b69f against blown #fefec9 brick: about 0.75 of the brick, warmer)'},
+    white: {slot: 'stucco', measured: '#aaa49a', why: 'palette name only: the light concrete floor bands and piers of the water front (2020 #716d66-#736e65 overcast x1.38 = #9c968d, lifted a step: the camera-matched render read them darker than the photo)'},
+    blue: {slot: 'glass', measured: '#8a9396', why: 'palette name only: the light reflective ribbon glass of the water front, nearly the bands tone in the photo (2020 #5c5e5f-#686c6e overcast x1.38)'},
+    slate: {slot: 'slate', measured: '#4f524f', why: 'the dark grey steep gable flanks (street 2025 crop)'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat gravel roofs, as the Openbaar Ministerie next door'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames (all crops)'},
+  },
+
 };
 
 /**

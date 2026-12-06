@@ -7819,5 +7819,17 @@
    "bytes": 32440,
    "triangles": 1481
   }
+ },
+ "ijdock-wonen": {
+  "sourceHash": "a49884fe8cc50773",
+  "buildVersion": 2,
+  "bytes": 95060,
+  "triangles": 5878,
+  "lod2": {
+   "sourceHash": "a49884fe8cc50773",
+   "buildVersion": 6,
+   "bytes": 32288,
+   "triangles": 1470
+  }
  }
 }

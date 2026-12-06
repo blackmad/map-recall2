@@ -147807,6 +147807,333 @@
         "bytes": 32440,
         "triangles": 1481
       }
+    },
+    "ijdock-wonen": {
+      "id": "ijdock-wonen",
+      "name": "IJdock housing (IJdok 51-181)",
+      "modelUrl": "./models/ijdock-wonen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012241985",
+        "w1088839235",
+        "w1088839236",
+        "w1088839237",
+        "w1088839238",
+        "w1088839239",
+        "w1088839240",
+        "w1088839241",
+        "w1088839242"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89471836,
+          52.38463396
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 74.4,
+        "widthMetres": 69.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.89471836,
+          52.38463396
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012241985 (3DBAG CC BY 4.0, BAG CC0: IJdok 51-181/71) in native east/south metres (scripts/landmarks/ijdock-wonen-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m on the facade-ring frames: recording_2025-06-17_09-10-34_01846, _01854, _01857 and _01865 (south-west street fronts and the south front, 2025-06-17), b_20241211_1256_Track08_Sphere_00385 and _00403 (2024-12-11), TMX7316010203-001587_pano_0000_000072 and _000068 (the east-north-east water front, 2020-01-23), TMX7316010203-001587_pano_0000_000064 (north-north-east, 2020-01-23); window system in scripts/landmarks/ijdock-wonen-builder.ts. Per wall in scripts/landmarks/ijdock-wonen-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 46,
+      "galleryView": {
+        "theta": 5.2,
+        "phi": 1.15
+      },
+      "bagYear": 2012,
+      "materialOverrides": {
+        "greyBrick": "#8e9584",
+        "bronze": "#645a50",
+        "white": "#aaa49a",
+        "blue": "#8a9396",
+        "glass": "#3d5463",
+        "frame": "#3b3f42",
+        "slate": "#4f524f",
+        "concrete": "#8e908c"
+      },
+      "attribution": {
+        "title": "IJdock housing, IJdok 51-181, Amsterdam (Zeinstra van Gelderen, 2012), on the IJdock island west of Centraal",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/IJDock",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the two pointed gables with their steep inner flanks, grey-green brick with punched French windows, brown sliding shutters and stacked brown balcony boxes, the two-storey shopfront plinth with lattice screens, and the water front's light floor bands with ribbon glazing. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8949661,
+              52.3846517
+            ],
+            [
+              4.8949532,
+              52.3846472
+            ],
+            [
+              4.8949506,
+              52.38465
+            ],
+            [
+              4.8949568,
+              52.3846521
+            ],
+            [
+              4.8949021,
+              52.3847131
+            ],
+            [
+              4.8948959,
+              52.384711
+            ],
+            [
+              4.8948934,
+              52.3847138
+            ],
+            [
+              4.8948995,
+              52.3847159
+            ],
+            [
+              4.8948929,
+              52.3847231
+            ],
+            [
+              4.8948891,
+              52.3847218
+            ],
+            [
+              4.894873,
+              52.3847273
+            ],
+            [
+              4.8948632,
+              52.3847384
+            ],
+            [
+              4.8945973,
+              52.3848306
+            ],
+            [
+              4.8945243,
+              52.3848558
+            ],
+            [
+              4.8942777,
+              52.3849415
+            ],
+            [
+              4.8942969,
+              52.384924
+            ],
+            [
+              4.894325,
+              52.3848986
+            ],
+            [
+              4.8943307,
+              52.3848934
+            ],
+            [
+              4.8943587,
+              52.3848681
+            ],
+            [
+              4.8943643,
+              52.3848631
+            ],
+            [
+              4.8943924,
+              52.3848379
+            ],
+            [
+              4.894398,
+              52.3848329
+            ],
+            [
+              4.8944261,
+              52.3848077
+            ],
+            [
+              4.8944653,
+              52.3847725
+            ],
+            [
+              4.8944935,
+              52.3847473
+            ],
+            [
+              4.894499,
+              52.3847423
+            ],
+            [
+              4.894527,
+              52.384717
+            ],
+            [
+              4.8945326,
+              52.384712
+            ],
+            [
+              4.894561,
+              52.3846868
+            ],
+            [
+              4.8945665,
+              52.3846819
+            ],
+            [
+              4.8945947,
+              52.3846568
+            ],
+            [
+              4.8946001,
+              52.3846516
+            ],
+            [
+              4.8946283,
+              52.3846267
+            ],
+            [
+              4.894634,
+              52.3846216
+            ],
+            [
+              4.8946621,
+              52.3845964
+            ],
+            [
+              4.8947348,
+              52.3845311
+            ],
+            [
+              4.8947402,
+              52.3845334
+            ],
+            [
+              4.8947352,
+              52.3845312
+            ],
+            [
+              4.8947628,
+              52.3845059
+            ],
+            [
+              4.8947686,
+              52.3845008
+            ],
+            [
+              4.8947969,
+              52.3844755
+            ],
+            [
+              4.8948025,
+              52.3844706
+            ],
+            [
+              4.8948307,
+              52.3844453
+            ],
+            [
+              4.8948361,
+              52.3844404
+            ],
+            [
+              4.8948644,
+              52.3844152
+            ],
+            [
+              4.8948699,
+              52.3844101
+            ],
+            [
+              4.8948977,
+              52.3843851
+            ],
+            [
+              4.8949034,
+              52.38438
+            ],
+            [
+              4.8949564,
+              52.3843199
+            ],
+            [
+              4.8949873,
+              52.384285
+            ],
+            [
+              4.8950101,
+              52.3842844
+            ],
+            [
+              4.8952847,
+              52.3842771
+            ],
+            [
+              4.8952996,
+              52.3842767
+            ],
+            [
+              4.8949661,
+              52.3846517
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.770000457763672,
+          0,
+          -34.40800094604492
+        ],
+        "max": [
+          39.69771194458008,
+          45.84199905395508,
+          40.04460144042969
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89471836,
+          52.38463396
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 74.45260238647461,
+        "heightMetres": 45.84199905395508,
+        "depthMetres": 69.46771240234375,
+        "depthCoverage": 1.0053214530006331
+      },
+      "triangles": 10097,
+      "bytes": 150036,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a49884fe8cc50773",
+        "buildVersion": 2,
+        "bytes": 95060,
+        "triangles": 5878
+      },
+      "lod2": {
+        "sourceHash": "a49884fe8cc50773",
+        "buildVersion": 6,
+        "bytes": 32288,
+        "triangles": 1470
+      }
     }
   }
 }

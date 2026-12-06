@@ -1,0 +1,280 @@
+{
+ "schemaVersion": 1,
+ "id": "ijdock-wonen",
+ "pand": "0363100012241985",
+ "brief": "scripts/landmarks/ijdock-wonen-brief.md",
+ "signature": [
+  "wonen-gables",
+  "wonen-brick",
+  "wonen-balcony-boxes",
+  "wonen-shutters",
+  "wonen-plinth",
+  "wonen-water-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-236",
+   "bearing": 236,
+   "lengthM": 55.3,
+   "centre": [
+    4.8945062,
+    52.3847363
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01846",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-gables",
+     "kind": "other",
+     "where": "the street front reads as two pointed gables: the north-west tower (44.8 m) and the east block fall to the 16 m middle on 54-57 degree flanks",
+     "approxSizeM": [
+      55.3,
+      44.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "the 3DBAG LoD2.2 shell walls and slanted roof faces as measured; dark grey on the slopes"
+    },
+    {
+     "id": "wonen-brick",
+     "kind": "other",
+     "where": "grey-green brick over every street front above the plinth",
+     "approxSizeM": [
+      55.3,
+      38
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "shell walls in the measured grey-green tint (greyBrick slot)"
+    },
+    {
+     "id": "wonen-windows",
+     "kind": "window-shape",
+     "where": "French windows about 1.6 x 2.4 m, glass over a brown lower panel, on a 3.25 m storey grid, scattered column by column",
+     "approxSizeM": [
+      1.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "cut into the shell with reveals, glass 0.2 m back, frame and transom; brown panel inside the reveal; the column layout is seeded (the photo shows the same vocabulary scattered, not a grid)"
+    },
+    {
+     "id": "wonen-shutters",
+     "kind": "other",
+     "where": "a brown sliding shutter beside most windows, about 0.8 x 2.5 m",
+     "approxSizeM": [
+      0.8,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "thin brown boxes 6 cm proud beside the windows, side chosen per window"
+    },
+    {
+     "id": "wonen-balcony-boxes",
+     "kind": "balcony-ironwork",
+     "where": "perforated brown balcony boxes about 2.4 x 2.9 m cantilevered about 1.3 m, stacked in staggered columns",
+     "approxSizeM": [
+      2.4,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "closed brown boxes 1.3 m deep in front of a door; the perforation is not drawn (flat colour)"
+    },
+    {
+     "id": "wonen-plinth",
+     "kind": "other",
+     "where": "two-storey shopfront plinth 0-7 m: glazed bays between brick piers with a transom near 4 m, brown lattice screens over the upper storey in some bays",
+     "approxSizeM": [
+      55.3,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "how": "one bay per ~4.2 m, two framed openings (0.35 m deep below), vertical brown slats on two rails over the upper glass in seeded bays"
+    },
+    {
+     "id": "wonen-shop-signs",
+     "kind": "sign",
+     "where": "small shop names on the plinth glass",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_09-10-34_01846",
+     "skip": {
+      "reason": "too-small",
+      "note": "small vinyl names on the glass, unreadable at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-236",
+   "bearing": 236,
+   "lengthM": 20.4,
+   "centre": [
+    4.8948193,
+    52.3844556
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01854",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-e15-front",
+     "kind": "other",
+     "where": "the same brick, French windows with shutters and two stacked columns of brown balcony boxes over the two-storey plinth; the north-west gable flank rises behind",
+     "approxSizeM": [
+      20.4,
+      44.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01854",
+     "how": "as on the long street front (same builder system, own seed)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-242",
+   "bearing": 242,
+   "lengthM": 12,
+   "centre": [
+    4.8949453,
+    52.3843325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01857",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-e16-front",
+     "kind": "other",
+     "where": "the narrow return of the street front: brick, windows with shutters and a column of balcony boxes over the plinth",
+     "approxSizeM": [
+      12,
+      44.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01857",
+     "how": "as on the long street front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-62",
+   "bearing": 62,
+   "lengthM": 47.5,
+   "centre": [
+    4.8951316,
+    52.3844613
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000072",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-water-bands",
+     "kind": "other",
+     "where": "the east-north-east water front: light concrete floor bands about 0.7 m deep on a 3.2 m pitch with projecting slab edges, ribbon glazing between, piers every ~8 m; the upper storeys step back up the slope at its south end",
+     "approxSizeM": [
+      47.5,
+      44.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000072",
+     "how": "shell walls in the band tone; one ribbon opening per storey and bay with frame and mullions; a 0.45 m slab lip box along each band over every bay drawn"
+    },
+    {
+     "id": "wonen-water-signs",
+     "kind": "lettering",
+     "where": "office names behind the glass on the lowest storeys (MisterGreen, #EndFossilFuel, COMEDY, CAFE)",
+     "approxSizeM": [
+      3,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001587_pano_0000_000072",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant vinyls inside the glass"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-30",
+   "bearing": 30,
+   "lengthM": 45.8,
+   "centre": [
+    4.8945724,
+    52.3848419
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000064",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-nne-front",
+     "kind": "other",
+     "where": "the north-north-east front toward the office block: the north-west tower gable in the same brick with rows of windows; mostly hidden behind the office tower in every panorama",
+     "approxSizeM": [
+      45.8,
+      44.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000064",
+     "how": "brick front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w06-183",
+   "bearing": 183,
+   "lengthM": 21.3,
+   "centre": [
+    4.8951402,
+    52.3842767
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01865",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "wonen-south-front",
+     "kind": "other",
+     "where": "the south front behind the Openbaar Ministerie cantilever: brick with windows over brown panels",
+     "approxSizeM": [
+      21.3,
+      44.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01865",
+     "how": "brick front system without the plinth"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
