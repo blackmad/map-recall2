@@ -1,5 +1,5 @@
 {
-  "toolchain": "64565b551a97e3a5fc459ff47661be618515c19e601e2d06e82aa65193918053",
+  "toolchain": "0dc6a3b5dadd1e0bb79bf38b4475b0ed53ce03e75c4225ea3c4911f583174a41",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -494,7 +494,7 @@
     "silodam": "12bfa0537b54d55ec4a662e397429ddc64ab04f9c588fbf97c48b6df30c49445",
     "singelkerk": "c7ba7f4ae1cce4a8cfffec941f5d0512a84271b742d8f5ab34b426c44717f8f3",
     "sint-agneskerk": "a5904e3be505cfa49b67ea861596ef7dd682c03a5a1bacda3afea32214a4baf7",
-    "sint-jacob-plantage": "32377256cb457f04ddae286775203db38c98e20ac3aa733926ae7d1dc75439f0",
+    "sint-jacob-plantage": "080061e6b98ac54b9c0f9180013670f21974697c634a1eb9ee1a45de9b3992d2",
     "sint-jorishof": "5e7445a97e6efbfb0418be32ecb8349e1b90b068dcb940c4dd9d06113ded16a0",
     "sint-nicolaas": "3f924c536db17610227b3381b65d62dc166927a4df5082dc6d429eca398f79bd",
     "sint-nicolaaslyceum": "dc7753179efc6424a65578415c62c25038268446d2fc69e90cf59fb3387802c8",
@@ -515,7 +515,7 @@
     "sportfondsenbad-oost": "a32e23f1425f2469e85268a2f67e816321bb7c6c81213afbdf05361754266f9c",
     "sportplaza-mercator": "da6922973322447be3f54a825e52eb62488e6a59fdc4743fd02691c65a0c4ae2",
     "spuistraat-172": "3ec94470fe60242c161a8d3d16c891700a39da386ce2bf6822b9f4aaee736016",
-    "stadhouderskade-105-114": "af529fcc70805d7cac48be9a10ce530ca9a1055e2d45ca714d5063bfcebeeb35",
+    "stadhouderskade-105-114": "8832b2082b24899282d9478ce72a3ca4a2b6f430b3a02ec7bf9e287733eba615",
     "stadhuis": "0973467ae09034694f0d2734f3addbeba04fff708ad9060c1c2c6bc134227578",
     "stadsschouwburg": "c2e11641b4d1c977e355f8467ccf00c492d01f7ce3ea354d9c19fc4a8d4b56be",
     "stationsplein-paviljoens": "df93ad57da070485c29fae22d207fb805ba2265e543b4bd890316d0f6eb5c9e4",

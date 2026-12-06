@@ -117556,8 +117556,8 @@
   },
   "bagYear": 2022,
   "materialOverrides": {
-   "greyBrick": "#8d847a",
-   "brick": "#ddd7cb",
+   "greyBrick": "#9c9488",
+   "brick": "#ddd6c9",
    "red": "#4e4844",
    "stone": "#efede6",
    "dark": "#2f3336",

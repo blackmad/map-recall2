@@ -4,7 +4,7 @@
  *
  *   PORT=4401 npm run dev                      # only for the in-game shot (skip with --no-game)
  *   node --import tsx scripts/landmarks/review-sheet.ts --id=nassaukerk [--bag=0363100012237328] [--glb=...]
- *        [--out=artifacts/review/<id>] [--port=4401] [--walls=6] [--no-game] [--inventory] [--ring=<n> for a MultiPolygon footprint]
+ *        [--out=artifacts/review/<id>] [--port=4401] [--walls=6] [--no-game] [--inventory] [--ring=<n> for a MultiPolygon footprint] [--sun=camera: sun behind the camera, for sunlit photos]
  *        [--pano=<bearing>:<panoId>,...: use this panorama for the wall facing <bearing> (+-10 deg) instead of the top-ranked one]
  *        [--browser: the GLB tiles in Chromium as before lane H12; default Node, docs/house-line.md §8]
  *        [--chords=lng,lat,lng,lat,bearing;...: extra walls given by their end points and outward bearing, for a front
@@ -112,14 +112,20 @@ type Cam = {pos: [number, number, number]; headingDeg: number; pitchDeg: number;
  */
 async function renderer() {
   if (!process.argv.includes('--browser')) {
-    const light = rigOf({sky: 0xdfe8f0, ground: 0x6b6458, hemi: 1.7, sun: 0xfff1dd, sunIntensity: 2.2, sunAt: [-30, 40, 25]});
+    const rig = {sky: 0xdfe8f0, ground: 0x6b6458, hemi: 1.7, sun: 0xfff1dd, sunIntensity: 2.2, sunAt: [-30, 40, 25]};
+    const light = rigOf(rig);
+    // --sun=camera: the sun behind the camera, 40 degrees up, for walls the panorama shows in sunlight; the fixed sun leaves
+    // every wall facing north-east in shade at about half its albedo, a tone jump against a sunlit photo (Sint Jacob, wall 30)
+    const sunBehind = arg('sun') === 'camera';
     const model = {file: glb, rotationY: -northOffsetRad};
     return {
       close: async () => {},
       shot: async (c: Cam): Promise<Buffer> => {
         const h = c.headingDeg * Math.PI / 180, p = c.pitchDeg * Math.PI / 180;
         const target = [c.pos[0] + Math.sin(h) * Math.cos(p), c.pos[1] + Math.sin(p), c.pos[2] - Math.cos(h) * Math.cos(p)];
-        const [png] = await renderModelsNode([model], [{eye: c.pos, target, fov: c.fovDeg, width: TILE, height: TILE, near: 0.1, far: 2000}], {look: 'gallery', light, forceDoubleSided: true, background: '#c9d6e0', ground: {y: -0.03, half: 450, color: '#8f8478', lambert: true}});
+        const back = [c.pos[0] - target[0], c.pos[2] - target[2]], bl = Math.hypot(back[0], back[1]) || 1;
+        const lit = sunBehind ? rigOf({...rig, sunAt: [back[0] / bl, 0.84, back[1] / bl]}) : light;
+        const [png] = await renderModelsNode([model], [{eye: c.pos, target, fov: c.fovDeg, width: TILE, height: TILE, near: 0.1, far: 2000}], {look: 'gallery', light: lit, forceDoubleSided: true, background: '#c9d6e0', ground: {y: -0.03, half: 450, color: '#8f8478', lambert: true}});
         return png;
       },
     };

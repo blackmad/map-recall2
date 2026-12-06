@@ -7699,26 +7699,26 @@
   }
  },
  "sint-jacob-plantage": {
-  "sourceHash": "0321e7375f7def28",
+  "sourceHash": "07bdc1f84c2d187e",
   "buildVersion": 2,
-  "bytes": 237712,
+  "bytes": 237784,
   "triangles": 16656,
   "lod2": {
-   "sourceHash": "0321e7375f7def28",
+   "sourceHash": "07bdc1f84c2d187e",
    "buildVersion": 6,
-   "bytes": 25632,
+   "bytes": 25704,
    "triangles": 1451
   }
  },
  "stadhouderskade-105-114": {
-  "sourceHash": "c683f1232d344e61",
+  "sourceHash": "cd46394018a949d2",
   "buildVersion": 2,
-  "bytes": 104040,
-  "triangles": 6536,
+  "bytes": 100728,
+  "triangles": 6317,
   "lod2": {
-   "sourceHash": "c683f1232d344e61",
+   "sourceHash": "cd46394018a949d2",
    "buildVersion": 6,
-   "bytes": 31876,
+   "bytes": 31976,
    "triangles": 1500
   }
  }

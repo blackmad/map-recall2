@@ -122,6 +122,9 @@ function shop103(): Front {
 // ---- w02: the school on the Tweede Jacob van Campenstraat ----
 const PILASTERS = [13.3, 16.8, 20.4, 24.0, 31.8, 35.6, 39.4, 43.2, 47.0, 50.8, 54.6];
 const SCHOOL_FLOORS: [number, number][] = [[1.5, 3.5], [5.1, 7.0], [8.5, 10.6], [12.3, 14.1]];
+/** Red brick on the ground and first floors only: above the thin course at 7.4-7.65 m the school is white render, the brick
+ * left in red soldier-course lintels over the windows (recording_2025-09-29_09-14-27_01860, the shaded southern bays). */
+const SCHOOL_BRICK_TOP = 7.6;
 function school(): Front {
   const wins: Win[] = [];
   for (let k = 0; k + 1 < PILASTERS.length; k++) {
@@ -132,7 +135,7 @@ function school(): Front {
   for (const s of [2.0, 4.0, 6.0, 8.0, 10.0]) wins.push(sash(s, 1.2, [1.8, 3.6], {depth: 0.18, frame: FRAME, edge: 0.06, cols: 3}));
   return {
     tag: 'w02-155', a: [16.76, 27.37], b: [66.39, 3.91], n: [0.4272, 0.9042],
-    segs: [{s: [0, 13.5], bands: [[99, HALL]], wins: wins.filter(w => w.s < 13.5)}, {s: [13.5, 54.9], bands: [[99, RED]], wins: wins.filter(w => w.s >= 13.5)}],
+    segs: [{s: [0, 13.5], bands: [[99, HALL]], wins: wins.filter(w => w.s < 13.5)}, {s: [13.5, 54.9], bands: [[SCHOOL_BRICK_TOP, RED], [99, WHITE]], wins: wins.filter(w => w.s >= 13.5)}],
     extra: (b: BuildingTools, F: FR) => {
       for (const t of PILASTERS) if (t < 54.7) slab(b, F.f, Math.min(t, 54.7), 0.05, 0.4, 14.5, 0.15, WHITE);
       longBand(b, F, 13.5, 54.88, 3.8, 4.5, 0.12, WHITE);
@@ -140,7 +143,7 @@ function school(): Front {
       boxBand(b, F, 13.5, 54.88, 11.5, 12.1, 0.3, WHITE);
       for (const [, y1] of SCHOOL_FLOORS.slice(1)) for (let k = 0; k + 1 < PILASTERS.length; k++) {
         const p0 = PILASTERS[k] + 0.2, p1 = PILASTERS[k + 1] - 0.2;
-        slab(b, F.f, (p0 + p1) / 2, y1 + 0.05, p1 - p0 - 0.3, 0.16, 0.08, HALL);    // the red soldier-course lintels
+        slab(b, F.f, (p0 + p1) / 2, y1 + 0.05, p1 - p0 - 0.3, 0.16, 0.08, RED);     // the red soldier-course lintels
       }
     },
   };

@@ -169,14 +169,14 @@
     {
      "id": "school-pilasters",
      "kind": "colonnade",
-     "where": "school front of about 1900: red brick between white stucco pilasters at a 3.6-3.9 m pitch, paired windows on four storeys",
+     "where": "school front of about 1900: white stucco pilasters at a 3.6-3.9 m pitch, paired windows on four storeys; red brick on the ground and first floors, white render above",
      "approxSizeM": [
       41,
       14.5
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_09-14-27_01860",
-     "how": "pilaster slabs 15 cm proud; two or three openings per bay with white frames and cross bars"
+     "how": "pilaster slabs 15 cm proud; segment bands red brick to 7.6 m, white render above; two or three openings per bay with white frames and cross bars"
     },
     {
      "id": "school-courses",
@@ -188,7 +188,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_09-14-27_01860",
-     "how": "longBand/boxBand in white; red slabs over the windows"
+     "how": "longBand/boxBand in white; red brick lintel slabs over the first- to third-floor windows"
     },
     {
      "id": "arched-window",
