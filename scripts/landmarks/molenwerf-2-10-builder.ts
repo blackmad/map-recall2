@@ -25,7 +25,7 @@ import {cut, PLANE_TOL, rng, Soup, type Col, type Face, type Src, type Win} from
 import {inOneWall} from './ijdock-wonen-builder';
 import {wallPlanes} from './volewijkshof-builder';
 import {box, byArea, casement, crowded, dropDoubledWalls, nearPlane, stretches, surround, type Off} from './haarlemmerhof-molenwerf-builder';
-import {replaceWithPrisms, type Prism} from './shell-prisms';
+import {flattenRoofs, parapetEdges, replaceWithPrisms, type Prism} from './shell-prisms';
 import source from './molenwerf-2-10-footprints.json';
 
 const SRC = source as unknown as Src;
@@ -69,6 +69,29 @@ const FRONT_COLS: [number, number][] = [[0.4, 1.5], [1.8, 2.2], [2.8, 3.9], [4.4
 /** The loggia stack: slabs from u 3.95 to 7.6, at the floors of the second to fifth storeys; no windows behind them. */
 const FRONT_BALCONY: [number, number] = [3.95, 7.6];
 const FRONT_FLOORS = [7.1, 9.9, 12.7, 15.5];
+
+/**
+ * The decks the roofs are laid on (from the 3DBAG roof heights, by area): the podium 4.3 m, the low blocks 8.15 m, two small east
+ * roofs 14.0 and 19.3 m, the west block 15.2 / 22.2 m, the tower tops 29.1 m. Anything from 23.5 m up is a tower top (the shards
+ * at 25-28.9 m between and under the pergolas; the unphotographed east end's 25.5 m roofs go with them, a per-region level
+ * left open slits where its walls met the towers'); below 4.6 m stays as is, and a lower corner more than
+ * 0.7 m off every deck stays (a real lean-to keeps its slope).
+ */
+const DECKS = [8.15, 14.0, 15.2, 19.3, 22.2];
+function deck(y: number): number {
+  if (y < 4.6) return y;
+  if (y >= 23.5) return CAP;
+  const l = DECKS.reduce((a, v) => (Math.abs(v - y) < Math.abs(a - y) ? v : a), DECKS[0]);
+  return Math.abs(l - y) < 0.7 ? l : y;
+}
+
+/** A parapet on a roof edge: brick 0.25 m thick and 0.5 m tall standing 4 cm proud of the wall, a stone coping on it. */
+function parapet(s: Soup, e: {a: number[]; b: number[]; y: number; n: [number, number]}) {
+  const L = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]);
+  const f = {F: {origin: e.a as [number, number], tangent: [(e.b[0] - e.a[0]) / L, (e.b[1] - e.a[1]) / L], n: e.n}, len: L, edge: null, low: 0, top: 0} as unknown as Face;
+  box(s, 'brick', f, -0.04, L + 0.04, e.y - 0.08, e.y + 0.45, -0.25, 0.04);
+  box(s, 'stone', f, -0.08, L + 0.08, e.y + 0.45, e.y + 0.53, -0.29, 0.08);
+}
 
 /** A steel member between two points, a square section `r` wide (a box along the segment). */
 function member(s: Soup, a: number[], c: number[], r: number) {
@@ -167,7 +190,8 @@ const bearing = (f: Face) => (Math.atan2(f.F.n[0], -f.F.n[1]) * 180 / Math.PI + 
 
 export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
   const s = new Soup(), r = rng(2003);
-  let surfaces: Surf[] = replaceWithPrisms(capped(dropDoubledWalls(SRC.surfaces as Surf[], SRC.nativeRing)), WEST);
+  let surfaces: Surf[] = flattenRoofs(replaceWithPrisms(capped(dropDoubledWalls(SRC.surfaces as Surf[], SRC.nativeRing)), WEST), deck);
+  const parapets = parapetEdges(surfaces);
   // the 3DBAG pieces before planes merge them into one outline (a balcony needs the piece right behind it)
   const pieces = surfaces.slice();
   const fs: Face[] = wallPlanes(byArea(surfaces)).filter(f => f.len >= 1.0 && f.top - f.low >= 2.5).sort((p, q) => q.len - p.len);
@@ -226,7 +250,9 @@ export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
       && inOneWall(surfaces, f.F, {...w, t0: w.t0 - 0.3, t1: w.t1 + 0.3, y0: w.y0 - 0.2, y1: w.y1 + 0.2}, true)
       && nearPlane(surfaces, f, (w.t0 + w.t1) / 2, (w.y0 + w.y1) / 2) && nearPlane(surfaces, f, (w.t0 + w.t1) / 2, w.y1 + 0.3) && !crowded(shell, f, w)
       // the south front at x 31.4-32.4 straddles two 3DBAG pieces 0.1 m apart: the gate reads that column's top window as past the wall
-      && !(Math.hypot(at(w)[0] - 31.87, at(w)[2] - 18.9) < 0.6 && w.y0 > 21));
+      && !(Math.hypot(at(w)[0] - 31.87, at(w)[2] - 18.9) < 0.6 && w.y0 > 21)
+      // and no deck crossing the window just behind the wall (a set-back roof laid flat at a storey height)
+      && !roofCrosses(surfaces, at(w)[0] - f.F.n[0] * 0.4, at(w)[2] - f.F.n[1] * 0.4, w.y0 - 0.1, w.y1 + 0.4));
     // two parallel 3DBAG pieces on one plane give two overlapping runs: keep the first window of any pair under 0.9 m apart
     for (let i = ws.length - 1; i >= 0; i--) if (ws.slice(0, i).some(v => Math.abs((v.t0 + v.t1) - (ws[i].t0 + ws[i].t1)) / 2 < 0.9 && v.y0 < ws[i].y1 && ws[i].y0 < v.y1)) ws.splice(i, 1);
     placed.push(...ws.map(at));
@@ -258,7 +284,23 @@ export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
     roofFor: w => (Math.max(...w.rings[0].map(p => p[1])) < 4.6 ? 'green' : 'concrete'),
   });
   for (const [f, t0, t1] of fronts) for (const y of FRONT_FLOORS) balcony(s, f, t0, t1, y, 1.6, 0);
+  for (const e of parapets) if (e.y > 6) parapet(s, e);
   for (const p of PERGOLAS) pergola(s, p);
   s.flush(b);
 }
 
+
+/** Whether a flat roof covering (x, z) lies between heights y0 and y1. */
+function roofCrosses(surfaces: Surf[], x: number, z: number, y0: number, y1: number): boolean {
+  return surfaces.some(s => {
+    if (s.type !== 'RoofSurface') return false;
+    const r = s.rings[0], y = r[0][1];
+    if (y < y0 || y > y1) return false;
+    let inside = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const a = r[i], c = r[j];
+      if ((a[2] > z) !== (c[2] > z) && x < (c[0] - a[0]) * (z - a[2]) / (c[2] - a[2]) + a[0]) inside = !inside;
+    }
+    return inside;
+  });
+}
