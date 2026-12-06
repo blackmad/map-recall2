@@ -1,5 +1,5 @@
 {
-  "toolchain": "a4029ad4c390d882b935688e8846134e59e667df84078a0e8ca261b85950ef8d",
+  "toolchain": "17d5e4c47e5e5aef3ece89059d5eb4bdf8e1ee4d4bec70619757bc148f8dfae1",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -245,6 +245,7 @@
     "homo-sapiens-colonnade": "ba158f3bdf9b18a2f1ddf4b3859b1ffcd7ee0c4805a05abfddf87d677a6d417f",
     "homomonument": "40ec6ceee5d289115eff4c48fa31295ad44c2697e43e97db2e99c4f176c96c50",
     "hoofdbureau-elandsgracht": "54120706731489f48d0dc499ce0e7c4fa04fc71cd965faf9c06568e72a820e7a",
+    "hoofdweg-kramer": "5d330df911ecf650f8184aaff64daf08ca41ef0bf81f34bab5a99026a301223a",
     "hortus-greenhouses": "0e4554f26662aae343e7b5f17614445ae9382b8dc401db238b3ccf91cc1bf9ac",
     "hotel-arena": "e6a19964d7f4a78a78d25f6986f01611dfb85512843dacecf8673b6d3c509700",
     "hotel-boat-and-co": "22da52bd7f3b8b5e8e5c8aca26e7336c8310ad58469086d61ac3bd9c99550bdd",

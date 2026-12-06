@@ -7963,5 +7963,17 @@
    "bytes": 30348,
    "triangles": 1418
   }
+ },
+ "hoofdweg-kramer": {
+  "sourceHash": "e558ea24bb4dd314",
+  "buildVersion": 2,
+  "bytes": 172864,
+  "triangles": 13417,
+  "lod2": {
+   "sourceHash": "e558ea24bb4dd314",
+   "buildVersion": 6,
+   "bytes": 30268,
+   "triangles": 1500
+  }
  }
 }

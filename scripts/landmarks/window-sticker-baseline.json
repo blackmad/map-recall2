@@ -1,5 +1,6 @@
 {
  "generated": "2026-12-06",
+  "hoofdweg-kramer": 0,
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
