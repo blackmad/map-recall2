@@ -59,7 +59,8 @@ export function wall(b: BuildingTools, F: FR, y0: number, y1: number, c: Col, t0
 }
 
 /** Flat faces with cut openings (holedWall.ts), flushed together at the end of a build. */
-export type Hole = HoledOpening & {back: Col | null};
+/** `reveal`: the reveal's own colour (a loggia's cream side walls); absent, the reveal takes the face colour. */
+export type Hole = HoledOpening & {back: Col | null; reveal?: Col};
 export type Face = FR & {y0: number; y1: number; c: Col; holes: Hole[]};
 let FACES: Face[] = [];
 export const resetFaces = () => { FACES = []; };
@@ -69,7 +70,10 @@ export function flushFaces(b: BuildingTools) {
   for (const F of [...FACES].sort((p, q) => q.len * (q.y1 - q.y0) - p.len * (p.y1 - p.y0))) {
     const hw = holedWall(F.len, F.y0, F.y1, F.holes);
     const tris = (qs: WallQuad[]) => qs.flatMap(q => { const v = q.pts.map(p => P(F.f, p)); return [...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]]; });
-    b.add(geom([...tris(hw.face), ...tris(hw.reveals.flat())]), F.c);
+    b.add(geom([...tris(hw.face), ...tris(hw.reveals.filter((_, i) => !F.holes[i].reveal).flat())]), F.c);
+    const byReveal = new Map<Col, WallQuad[]>();
+    F.holes.forEach((h, i) => { if (h.reveal) byReveal.set(h.reveal, [...(byReveal.get(h.reveal) ?? []), ...hw.reveals[i]]); });
+    for (const [c, qs] of byReveal) b.add(geom(tris(qs)), c);
     const byBack = new Map<Col, WallQuad[]>();
     F.holes.forEach((h, i) => { if (h.back) byBack.set(h.back, [...(byBack.get(h.back) ?? []), hw.backs[i]]); });
     for (const [c, qs] of byBack) b.add(geom(tris(qs)), c);
@@ -78,11 +82,12 @@ export function flushFaces(b: BuildingTools) {
 }
 
 /** `bar`: the width of mullions, transoms and glazing bars (default 6 cm; heavier timber frames ~9-10 cm). */
-export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Col; back?: Col | null; edge?: number; bars?: number[]; sill?: Col | false; colsAt?: number[]; bar?: number};
+export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Col; back?: Col | null; edge?: number; bars?: number[]; sill?: Col | false; colsAt?: number[]; bar?: number;
+  /** the reveal's colour (absent: the wall's); lane blocks-spaarndam-20261206, the cream sides of De Bazel's loggias */ reveal?: Col};
 /** Opening cut into a face; its frame and glazing bars stand 9 cm off the back, inside the reveal (bottom rail 10 cm). */
 export function opening(b: BuildingTools, F: Face, t: number, y: number, w: number, h: number, o: OpenOpts = {}) {
   const depth = o.depth ?? 0.2, frame = o.frame ?? 'frame', back = o.back === undefined ? 'glass' : o.back, fw = o.edge ?? 0.06, d = Math.min(0.09, depth - 0.03), out = -depth;
-  F.holes.push({t0: t - w / 2, t1: t + w / 2, y0: y, y1: y + h, depth, back});
+  F.holes.push({t0: t - w / 2, t1: t + w / 2, y0: y, y1: y + h, depth, back, ...(o.reveal ? {reveal: o.reveal} : {})});
   if (fw > 0 && back) {
     const fb = Math.max(fw, 0.1);
     ledgeStrip(b, F.f, t, y, w, fb, d, frame, out);

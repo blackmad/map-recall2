@@ -78,8 +78,8 @@ export type ZoneRow = {y: [number, number]; pitch: number; w?: number; gap?: num
   backs?: (Col | null)[]};
 export type Zone = {bands: [number, Col][]; rows: ZoneRow[]; extra?: (b: BuildingTools, F: FR, w: WallGeom) => void};
 
-type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean; stepTop?: number; stepped?: boolean};
-function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
+export type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean; stepTop?: number; stepped?: boolean};
+export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
   const r = s.rings[0], ys = r.map(p => p[1]), yt = Math.max(...ys), yb = Math.min(...ys);
   let nx = 0, nz = 0;
   for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
@@ -122,7 +122,7 @@ export function risesAtBothEnds(pts: P2[], t0: number, t1: number, yb: number): 
 }
 
 /** The front a wall belongs to: facing the same way (within ~14 deg), its plane within 1.2 m of the crop's wall line. */
-function frontOf(fronts: Front[], w: WallInfo): {F: Front; s0: number} | null {
+export function frontOf(fronts: Front[], w: WallInfo): {F: Front; s0: number} | null {
   for (const F of fronts) {
     if (w.f.n[0] * F.n[0] + w.f.n[1] * F.n[1] < 0.97) continue;
     const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
@@ -138,7 +138,7 @@ function frontOf(fronts: Front[], w: WallInfo): {F: Front; s0: number} | null {
 export const at = (F: FR, s: number, o: number, y: number): [number, number, number] =>
   [F.f.origin[0] + F.f.tangent[0] * s + F.f.n[0] * o, y, F.f.origin[1] + F.f.tangent[1] * s + F.f.n[1] * o];
 
-const frOf = (w: WallInfo): FR => ({f: w.f, len: w.len});
+export const frOf = (w: WallInfo): FR => ({f: w.f, len: w.len});
 function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): (y: number) => Face {
   const F = sub(frOf(w), t0, t1 - t0), faces: Face[] = [];
   let y = w.yb;

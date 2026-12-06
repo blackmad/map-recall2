@@ -7963,5 +7963,41 @@
    "bytes": 30348,
    "triangles": 1418
   }
+ },
+ "zaandammerplein-blok-a-zuid": {
+  "sourceHash": "ffe130605cb6b971",
+  "buildVersion": 2,
+  "bytes": 123964,
+  "triangles": 7911,
+  "lod2": {
+   "sourceHash": "ffe130605cb6b971",
+   "buildVersion": 6,
+   "bytes": 24844,
+   "triangles": 1400
+  }
+ },
+ "zaandammerplein-blok-a-west": {
+  "sourceHash": "1e94871057779e86",
+  "buildVersion": 2,
+  "bytes": 134936,
+  "triangles": 8992,
+  "lod2": {
+   "sourceHash": "1e94871057779e86",
+   "buildVersion": 6,
+   "bytes": 28524,
+   "triangles": 1399
+  }
+ },
+ "zaandammerplein-blok-a-oost": {
+  "sourceHash": "ecaf2982dedd1d91",
+  "buildVersion": 2,
+  "bytes": 111292,
+  "triangles": 7200,
+  "lod2": {
+   "sourceHash": "ecaf2982dedd1d91",
+   "buildVersion": 6,
+   "bytes": 26412,
+   "triangles": 1495
+  }
  }
 }

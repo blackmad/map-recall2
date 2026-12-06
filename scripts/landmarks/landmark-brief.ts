@@ -3,7 +3,7 @@
  *
  *   node --import tsx scripts/landmarks/landmark-brief.ts --pand=<BAG pand id> [--id=<slug>] [--min-len=4] [--max=30]
  *        [--height=<m>] [--wiki=nl:Elandsgracht_117,en:...] [--address="Elandsgracht 117"] [--force-skeleton] [--offline]
- *        [--ignore=<neighbour id>,...] [--setback[=<min m>]]
+ *        [--ignore=<neighbour id>,...] [--setback[=<min m>]] [--pands=<pand>,<pand>,...]
  *
  * Writes
  *  - artifacts/landmark-briefs/<id>/w<NN>-<bearing>.jpg (+ .alt.jpg from another year, .thumb.jpg aimed view) and
@@ -20,6 +20,10 @@
  *    unless one exists (--force-skeleton overwrites). The lane fills it from the crops before writing geometry;
  *    build-manual-landmarks.ts refuses to export a new landmark until it validates (check-landmark-inventory.ts).
  *
+ * --pands (lane blocks-spaarndam-20261206): a complex over many panden. The walls are those of the union of the listed
+ * panden's outlines (pand-reference/union-footprint.ts), the members are no obstacles, and --pand (one of them) supplies the
+ * BAG facts. Absent: one pand, as before.
+ *
  * Sources: Gemeente Amsterdam panoramas (CC BY 4.0), BAG via api.data.amsterdam.nl (CC0), 3DBAG (CC BY 4.0), monument
  * registers (CC0), Wikipedia (CC BY-SA 4.0, quoted with its URL). Network responses are cached in .cache/pand-reference.
  */
@@ -32,6 +36,7 @@ import {exposedWalls, listPanos, rankPanos, type PanoPick, type Wall} from '../p
 import {aimedThumbnail, loadPano, rectifyWall} from '../pand-reference/rectify.ts';
 import {factsFor} from '../pand-reference/facts.ts';
 import {setbackWallsForPand} from '../pand-reference/setback-walls.ts';
+import {unionFootprint, withoutMembers} from '../pand-reference/union-footprint.ts';
 import {ORNAMENT_KINDS, type LandmarkInventory} from '../../src/canalRecall/landmarks/ornamentInventory.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -69,11 +74,20 @@ if (!fp) {
   fp = {id: pand, ring, height: Number(arg('height', '20'))};
   console.log(`  ${pand}: BAG outline from PDOK WFS (${ring.length - 1} vertices)`);
 }
+const memberIds = arg('pands').split(',').filter(Boolean).map(normId);
+let members = new Set<string>();
+if (memberIds.length) {
+  const found = await findPands(memberIds), missing = memberIds.filter(m => !found.has(m));
+  if (missing.length) console.log(`  --pands: not in the building tiles: ${missing.join(', ')}`);
+  const u = unionFootprint(pand, [...found.values()]);
+  fp = u.fp; members = u.members;
+  console.log(`  --pands: union of ${found.size} panden, ${u.pieces} piece(s), ${u.holes} court(s), ${fp.ring.length} vertices`);
+}
 const centre = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};
 // --ignore=w1490152348,... drops the building's own OSM parts from the neighbours: the Carlton Hotel's OSM outline reaches past
 // the BAG line over the arcade and hid its whole Vijzelstraat front as a "party wall".
 const ignore = new Set(arg('ignore').split(',').filter(Boolean));
-const allWalls = exposedWalls(fp, (await neighbourhood(centre)).filter(o => !ignore.has(o.id))).sort((a, b) => b.len - a.len);
+const allWalls = exposedWalls(fp, withoutMembers((await neighbourhood(centre)).filter(o => !ignore.has(o.id)), members)).sort((a, b) => b.len - a.len);
 const walls = allWalls.filter(w => w.len >= minLen).slice(0, maxWalls);
 const dropped = allWalls.length - walls.length;
 // --setback[=m]: the upper fronts behind the footprint, after the footprint walls (their tags do not move)

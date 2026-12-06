@@ -26,6 +26,19 @@ export type SlotTag = {readonly slot: MaterialSlot; readonly why: string; readon
 
 export const MATERIAL_SLOT_TAG = 'builder';
 
+/** K.P.C. de Bazel's Zaandammerplein woonblok A (three parts, one palette; lane blocks-spaarndam-20261206). Tints measured
+ * from the 2025 crops: the purple-brown brick matched the camera-matched sheet (photo #6b5a4d, model #6d5a4c on w03-68). */
+const ZAANDAMMERPLEIN_A: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7d6558', why: 'the purple-brown brick above the plinth: sunlit w12-80 crop #8f7d6f-#9a826d, shaded w06-2 #69635e (blue cast); checked on the sun=camera sheet of w03-68 (photo #6b5a4d, model #6d5a4c)'},
+  greyBrick: {slot: 'brick', measured: '#706f6a', why: 'the grey brick plinth to 3.4 m (w12-80 #6e6c61 sunlit, w06-2 #4e575d shaded); its dark courses are the blue slot'},
+  blue: {slot: 'brick', why: 'palette name only: the near-black footing and the dark brick courses, arch rings and oculi surrounds'},
+  stone: {slot: 'stucco', measured: '#d9cfb8', why: 'palette name only: the cream eaves, soffits, gablets, loggia sides and balcony slabs (gablet w12-80 #7f705b in shade under the eaves, scaled to the white frames)'},
+  concrete: {slot: 'paint', why: 'palette name only: the white-painted dormer fronts and cheeks'},
+  green: {slot: 'door', why: 'the dark green front doors (w06-2, w09-156)'},
+  red: {slot: 'roofTile', why: 'palette name only: the red-brown roof tiles (w12-80 #a57e6b sunlit)'},
+  bronze: {slot: 'paint', why: 'palette name only: the grey bar rails of the loggias, not bronze'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -531,6 +544,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'zaandammerplein-blok-a-zuid': ZAANDAMMERPLEIN_A,
+  'zaandammerplein-blok-a-west': ZAANDAMMERPLEIN_A,
+  'zaandammerplein-blok-a-oost': ZAANDAMMERPLEIN_A,
   'stadhouderskade-105-114': {
     brick: {slot: 'brick', why: 'red-brown brick of the eastern block on the Stadhouderskade, the school\'s two lower storeys and its lintels (w01-6, w02-155)'},
     sandstone: {slot: 'stucco', why: 'palette name only: white stucco ground storey, string courses, cornices, pilasters and window heads'},
