@@ -7795,5 +7795,17 @@
    "bytes": 27336,
    "triangles": 1500
   }
+ },
+ "openbaar-ministerie-ijdok": {
+  "sourceHash": "e94969f306156a07",
+  "buildVersion": 2,
+  "bytes": 101216,
+  "triangles": 6186,
+  "lod2": {
+   "sourceHash": "e94969f306156a07",
+   "buildVersion": 6,
+   "bytes": 32848,
+   "triangles": 1415
+  }
  }
 }

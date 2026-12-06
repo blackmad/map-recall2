@@ -145457,7 +145457,17 @@
       "name": "Paleis van Justitie (IJdock)",
       "modelUrl": "./models/gerechtshof-ijdok.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012239299"
+        "NL.IMBAG.Pand.0363100012239299",
+        "w1088847349",
+        "w1088847350",
+        "w1088847351",
+        "w1088847352",
+        "w1088847353",
+        "w1088847354",
+        "w1088847355",
+        "w1088847356",
+        "w1088847357",
+        "w1089102573"
       ],
       "spatialSuppression": false,
       "surveyed": {
@@ -145656,7 +145666,10 @@
       "name": "IJdock office block",
       "modelUrl": "./models/ijdock-office.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012239298"
+        "NL.IMBAG.Pand.0363100012239298",
+        "w1088842130",
+        "w1088842131",
+        "w1088842132"
       ],
       "spatialSuppression": false,
       "surveyed": {
@@ -147277,6 +147290,155 @@
         "buildVersion": 6,
         "bytes": 27336,
         "triangles": 1500
+      }
+    },
+    "openbaar-ministerie-ijdok": {
+      "id": "openbaar-ministerie-ijdok",
+      "name": "Openbaar Ministerie (IJdock)",
+      "modelUrl": "./models/openbaar-ministerie-ijdok.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012239300",
+        "w1088859454",
+        "w1088859455",
+        "w1088859456",
+        "w1088859457",
+        "w1088859458",
+        "w1088859459"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89539476,
+          52.38396527
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 47.1,
+        "widthMetres": 41.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.89539476,
+          52.38396527
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012239300 (3DBAG CC BY 4.0, BAG CC0: IJdok 161-185) in native east/south metres (scripts/landmarks/openbaar-ministerie-ijdok-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m on the facade-ring frames: TMX7316010203-001587_pano_0000_000079 (north-east, 2020-01-23), TMX7316010203-001973_pano_0000_000000 (south-east, 2021), TMX7316010203-001587_pano_0000_000072 (north, 2020-01-23), recording_2025-06-17_09-10-34_01866 and _01875 (south-west street front, 2025-06-17); window rectangles in scripts/landmarks/ijdock-west-builder.ts. Per wall in scripts/landmarks/openbaar-ministerie-ijdok-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 46,
+      "galleryView": {
+        "theta": 2.1,
+        "phi": 1.15
+      },
+      "bagYear": 2012,
+      "materialOverrides": {
+        "stone": "#cdd0cf",
+        "sandstone": "#bdb3a6",
+        "white": "#d6d9d6",
+        "concrete": "#b7bec2",
+        "dark": "#454343",
+        "glass": "#3d5463",
+        "frame": "#3b3f42",
+        "slate": "#8e908c"
+      },
+      "attribution": {
+        "title": "Openbaar Ministerie, IJdok 161-185, Amsterdam (Claus en Kaan, 2012), beside the Paleis van Justitie on the IJdock island",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/IJDock",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the stacked storey bands of light grey, beige and white tiled cladding over the basalt quay plinth, the silver studded street front cantilevered over a recessed glass ground storey with its OPENBAAR MINISTERIE lettering, punched windows set into the walls with reveals, and the cut-out corner voids. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8953519,
+              52.3838803
+            ],
+            [
+              4.8953676,
+              52.3838626
+            ],
+            [
+              4.8954749,
+              52.3837417
+            ],
+            [
+              4.8955818,
+              52.3837721
+            ],
+            [
+              4.8957164,
+              52.383808
+            ],
+            [
+              4.8954137,
+              52.3841483
+            ],
+            [
+              4.8953979,
+              52.3841491
+            ],
+            [
+              4.8951484,
+              52.3841614
+            ],
+            [
+              4.8951003,
+              52.3841638
+            ],
+            [
+              4.8953519,
+              52.3838803
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -19.83099937438965,
+          0,
+          -22.183000564575195
+        ],
+        "max": [
+          21.774999618530273,
+          45.74100112915039,
+          24.91699981689453
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89539476,
+          52.38396527
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.10000038146973,
+        "heightMetres": 45.74100112915039,
+        "depthMetres": 41.60599899291992,
+        "depthCoverage": 0.9977457792067127
+      },
+      "triangles": 11386,
+      "bytes": 153216,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e94969f306156a07",
+        "buildVersion": 2,
+        "bytes": 101216,
+        "triangles": 6186
+      },
+      "lod2": {
+        "sourceHash": "e94969f306156a07",
+        "buildVersion": 6,
+        "bytes": 32848,
+        "triangles": 1415
       }
     }
   }

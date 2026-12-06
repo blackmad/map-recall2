@@ -23,22 +23,22 @@ import courtSource from './gerechtshof-ijdok-footprints.json';
 import officeSource from './ijdock-office-footprints.json';
 import openingsFile from './ijdock-openings.json';
 
-type Col = Parameters<BuildingTools['add']>[1];
-type Src = {facadeRing: number[][]; nativeRing: number[][]; surfaces: Surface[]};
-type Rect = {t0: number; t1: number; y0: number; y1: number};
+export type Col = Parameters<BuildingTools['add']>[1];
+export type Src = {facadeRing: number[][]; nativeRing: number[][]; surfaces: Surface[]};
+export type Rect = {t0: number; t1: number; y0: number; y1: number};
 /** A window: rectangle, depth, back colour, whether it gets a frame and mullions. */
-type Win = Rect & {depth?: number; back?: Col; frame?: boolean};
+export type Win = Rect & {depth?: number; back?: Col; frame?: boolean};
 /** One wall frame to lay windows on: a facade-ring edge, or a courtyard wall off the ring. */
-type Face = {F: Frame; len: number; edge: number | null; low: number; top: number};
+export type Face = {F: Frame; len: number; edge: number | null; low: number; top: number};
 
 const GLASS_DEPTH = 0.2;
 /** 3DBAG walls here bow up to ~0.11 m off their plane (IJdock office south front); redrawn on their mean plane. */
-const PLANE_TOL = 0.15;
+export const PLANE_TOL = 0.15;
 
 // --------------------------------------------------------------------------------------------------------- geometry
 
 /** Triangle soup per colour, flushed as one geometry per colour; zero-area triangles are dropped. */
-class Soup {
+export class Soup {
   private parts = new Map<Col, number[]>();
   tri(c: Col, a: number[], b: number[], d: number[]) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
@@ -64,7 +64,7 @@ class Soup {
 }
 
 /** Facade-ring edge frames, and the courtyard walls of the shell that stand on no ring edge (each with its own frame). */
-function faces(src: Src): Face[] {
+export function faces(src: Src): Face[] {
   const ring = src.facadeRing, out: Face[] = [];
   const onEdge = (p: number[], i: number) => {
     const {f, len} = ringFrame(ring, i);
@@ -96,14 +96,14 @@ function faces(src: Src): Face[] {
 }
 
 /** Whether a shell wall lies on F's plane (within 0.35 m, planar within 6 cm). */
-function onPlane(x: Surf, F: Frame): boolean {
+export function onPlane(x: Surf, F: Frame): boolean {
   const off = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
   const r = x.rings[0], o0 = off(r[0]);
   return Math.abs(o0) < 0.35 && r.every(p => Math.abs(off(p) - o0) < PLANE_TOL);
 }
 
 /** Split the on-plane walls of F at the values of `key` in `cuts` (bands in y, stripes in t); returns pieces with their index. */
-function split(surfaces: Surf[], F: Frame, key: 'y' | 't', cuts: number[], band: Map<Surf, number>, only: (s: Surf) => boolean = () => true): Surf[] {
+export function split(surfaces: Surf[], F: Frame, key: 'y' | 't', cuts: number[], band: Map<Surf, number>, only: (s: Surf) => boolean = () => true): Surf[] {
   const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1];
   const off = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
   const val = key === 'y' ? (p: number[]) => p[1] : along;
@@ -130,7 +130,7 @@ function split(surfaces: Surf[], F: Frame, key: 'y' | 't', cuts: number[], band:
 }
 
 /** Cut `wins` into the walls of F; emits faces in their piece colour, reveals the same, backs, frames and mullions. */
-function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: (w: Surf) => Col): {rest: Surf[]; dropped: number; missed: number[][]} {
+export function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: (w: Surf) => Col): {rest: Surf[]; dropped: number; missed: number[][]} {
   // a window with a roof standing in front of it (a lower volume, a setback's terrace above its sill) is not drawn
   const blocked = (w: Win) => [0.3, 0.8].some(k => {
     const t = (w.t0 + w.t1) / 2, h = roofHeightAt(surfaces as Surface[], F.origin[0] + F.tangent[0] * t + F.n[0] * k, F.origin[1] + F.tangent[1] * t + F.n[1] * k);
@@ -153,7 +153,7 @@ function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: (w: Sur
 }
 
 /** A thin frame round the light and mullions at most 1.5 m apart, `o` in front of the wall plane (4.5 cm proud of the glass). */
-function frame(s: Soup, F: Frame, off: number, w: Rect, o: number) {
+export function frame(s: Soup, F: Frame, off: number, w: Rect, o: number) {
   const fw = 0.06;
   s.rect('frame', F, off, w.t0, w.t1, w.y0, w.y0 + fw, o);
   s.rect('frame', F, off, w.t0, w.t1, w.y1 - fw, w.y1, o);
@@ -164,7 +164,7 @@ function frame(s: Soup, F: Frame, off: number, w: Rect, o: number) {
 }
 
 /** Round columns standing under a recessed ground floor, `o` behind the front plane. */
-function columns(b: BuildingTools, F: Frame, ts: number[], h: number, r: number, o: number, c: Col) {
+export function columns(b: BuildingTools, F: Frame, ts: number[], h: number, r: number, o: number, c: Col) {
   for (const t of ts) {
     const g = new T.CylinderGeometry(r, r, h, 10).translate(F.origin[0] + F.tangent[0] * t + F.n[0] * o, h / 2, F.origin[1] + F.tangent[1] * t + F.n[1] * o);
     b.add(g, c);
@@ -172,7 +172,7 @@ function columns(b: BuildingTools, F: Frame, ts: number[], h: number, r: number,
 }
 
 /** Seeded pseudo-random in [0, 1). */
-function rng(seed: number) { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
+export function rng(seed: number) { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 // ------------------------------------------------------------------------------------------------------- the court
 
@@ -185,7 +185,7 @@ const COURT_BANDS = [9.75, 15.4, 17.25, 21.25, 25.4];
 const COURT_BAND_COL: Col[] = ['greyBrick', 'stone', 'greyBrick', 'stone', 'greyBrick', 'stone'];
 
 /** Curtain glass by storeys: one light per floor of `pitch`, spandrel 0.25 m, across t0..t1 from y0 up to `top`. */
-function curtain(t0: number, t1: number, y0: number, top: number, pitch: number): Win[] {
+export function curtain(t0: number, t1: number, y0: number, top: number, pitch: number): Win[] {
   const out: Win[] = [];
   for (let y = y0; y + 1.2 <= top - 0.3; y += pitch) out.push({t0, t1, y0: y, y1: Math.min(y + pitch - 0.25, top - 0.3), frame: true});
   return out;

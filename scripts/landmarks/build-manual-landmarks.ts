@@ -339,6 +339,7 @@ import {buildHerengracht476} from './herengracht-476-builder';
 import {buildKleineTrippenhuis} from './kleine-trippenhuis-builder';
 import {buildPaleisVanJustitie} from './paleis-van-justitie-builder';
 import {buildGerechtshofIjdok, buildIjdockOffice} from './ijdock-builder';
+import {buildOpenbaarMinisterieIjdok} from './ijdock-west-builder';
 import {buildVondelstraat39} from './vondelstraat-39-builder';
 import {buildMetzKeizersgracht455} from './metz-keizersgracht-455-builder';
 import {buildHajeniusRokin} from './hajenius-rokin-builder';
@@ -1415,6 +1416,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='paleis-van-justitie')buildPaleisVanJustitie(w,d,helpers);
     else if(id==='gerechtshof-ijdok')buildGerechtshofIjdok(w,d,helpers);
     else if(id==='ijdock-office')buildIjdockOffice(w,d,helpers);
+    else if(id==='openbaar-ministerie-ijdok')buildOpenbaarMinisterieIjdok(w,d,helpers);
     else if(id==='vondelstraat-39')buildVondelstraat39(w,d,helpers);
     else if(id==='metz-keizersgracht-455')buildMetzKeizersgracht455(w,d,helpers);
     else if(id==='hajenius-rokin')buildHajeniusRokin(w,d,helpers);
