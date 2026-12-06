@@ -468,7 +468,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 80,
+  "buildings": 81,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -525,7 +525,7 @@
  },
  {
   "slug": "oosterdokseiland",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 26,
   "origins": 19,
@@ -731,7 +731,7 @@
  },
  {
   "slug": "sportheldenbuurt",
-  "buildings": 2,
+  "buildings": 3,
   "kits": 0,
   "facts": 5,
   "origins": 22,
@@ -883,7 +883,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 26,
+  "buildings": 27,
   "kits": 0,
   "facts": 63,
   "origins": 42,
@@ -949,7 +949,7 @@
  },
  {
   "slug": "zuidas",
-  "buildings": 20,
+  "buildings": 23,
   "kits": 0,
   "facts": 59,
   "origins": 56,

@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T15:01:40.331Z",
+ "generatedAt": "2026-12-06T18:25:31.392Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 753,
+ "headline": 761,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 609,
-   "counts": 595,
+   "models": 617,
+   "counts": 603,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 681,
+  "legacy-gallery": 689,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -9078,6 +9078,124 @@
    "tier": "bespoke",
    "pands": [
     "0363100012243823"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:oosterdokseiland-wonen",
+   "name": "Oosterdokseiland housing block (Oosterdokskade / Harry Banninkstraat)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012237413"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:john-blankenstein-toren",
+   "name": "Housing tower, John Blankensteinstraat 1-29 (Zeeburgereiland)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012246291"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:weesperstraat-284",
+   "name": "Weesperstraat 284-386 housing slab",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169731"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:republica",
+   "name": "Republica (Buiksloterham)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253630",
+    "0363100012253623",
+    "0363100012253624",
+    "0363100012253625",
+    "0363100012253626",
+    "0363100012253627",
+    "0363100012253629"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:bos-en-lommerplein-kantoor",
+   "name": "Kantoor over de A10 (Bos en Lommerplein)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012084286"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:parnassusweg-220",
+   "name": "Parnassusweg 220 (former Kantongerecht)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012153698"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:strawinskylaan-10",
+   "name": "Strawinskylaan 10",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012070306"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:strawinskypad-100",
+   "name": "PI59 (Philips headquarters)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012084650"
    ],
    "namedPoi": true,
    "rideVisible": true,

@@ -2676,6 +2676,17 @@
    "name": "Sportheldenbuurt",
    "shots": [
     {
+     "label": "Housing tower, John Blankensteinstraat 1-29 (Zeeburgereiland)",
+     "lat": 52.37593175,
+     "lng": 4.96481926,
+     "view": "chase",
+     "at": [
+      4.964067,
+      52.375591,
+      53
+     ]
+    },
+    {
      "label": "Nida Senffstraat 5-201 / Mary van der Sluisstraat, Zeeburgereiland",
      "lat": 52.3731049,
      "lng": 4.9642129,
@@ -2695,17 +2706,6 @@
       4.971351,
       52.368552,
       15
-     ]
-    },
-    {
-     "label": "Sportheldenbuurt centre",
-     "lat": 52.37289103529412,
-     "lng": 4.966345158823528,
-     "view": "chase",
-     "at": [
-      4.966437,
-      52.372241,
-      355
      ]
     },
     {

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T15:01:40.013Z",
+ "generatedAt": "2026-12-06T18:25:31.178Z",
  "method": "factory-queue.ts: landmark-backlog pending building|review (by queueRank), then dominant-building-backlog by rideVisibility.score; pands drawn by covers.json, the ordinary catalogue, manualCatalogue suppress ids or building-type instances left out; authored recipes keep their house",
  "items": [
   {
@@ -1868,131 +1868,6 @@
    }
   },
   {
-   "id": "0363100012253630",
-   "pand": "0363100012253630",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 652963,
-    "rank": 40
-   },
-   "footprintM2": 5683,
-   "heightM": 27,
-   "center": [
-    4.907059500000001,
-    52.3968225
-   ],
-   "status": "crops",
-   "house": "pand-253630",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:04:17.930Z",
-   "notes": [
-    "2026-10-23T21:04 crops: 4 usable walls in 4 s"
-   ],
-   "updatedAt": "2026-10-23T21:04:21.981Z",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012246291",
-   "pand": "0363100012246291",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 575169,
-    "rank": 42
-   },
-   "footprintM2": 819,
-   "heightM": 46.9,
-   "center": [
-    4.964822,
-    52.3759335
-   ],
-   "status": "held",
-   "house": "pand-246291",
-   "owner": "landmark-lane-r3",
-   "claimedAt": "2026-10-30T08:27:04.000Z",
-   "notes": [
-    "2026-10-23T21:04 crops: 6 usable walls in 15 s",
-    "2026-10-30T08:27 facts: fronts on Kea Boumanstraat, Mary van der Sluisstraat, John Blankensteinstraat",
-    "2026-10-30T08:27 draft: 5 groups (3 on a street), 11 panels blank",
-    "2026-10-30T08:27 measured groups 0,1,2 in 15 s",
-    "2026-10-30T08:27 compiled: 13447 tris, gates FAIL triangle-budget, likeness g0:PASS g1:WARN g2:FAIL (large.ts exited non-zero:   artifacts/building-recipes/pand-246291/contact-walls-0.png |   artifacts/building-recipes/pand-246291/contact-walls-1.png |   artifacts/building-recipes/pand-)"
-   ],
-   "updatedAt": "2026-10-30T08:36:43.136Z",
-   "triage": {
-    "verdict": "buildable",
-    "reasons": [
-     "3 judgeable street walls: w01 columns, w02 punched, w03 punched"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   },
-   "model": "fable",
-   "turns": 1.8,
-   "ms": {
-    "facts": 8246,
-    "draft": 8,
-    "measure": 14901,
-    "compile": 12083,
-    "strip": 93.83
-   },
-   "report": {
-    "triangles": 13447,
-    "bytes": 975756,
-    "gatesFailing": [
-     "triangle-budget"
-    ],
-    "passed": false,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "PASS",
-      "reasons": []
-     },
-     {
-      "group": 1,
-      "verdict": "WARN",
-      "reasons": [
-       "wall family unresolved (#484849 is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     },
-     {
-      "group": 2,
-      "verdict": "FAIL",
-      "reasons": [
-       "wall dL +0.41",
-       "glazing storey band off by 0.17"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-30T08:27"
-   },
-   "sheets": [
-    "artifacts/building-recipes/pand-246291/contact-walls-0.png",
-    "artifacts/building-recipes/pand-246291/contact-walls-1.png",
-    "artifacts/building-recipes/pand-246291/contact-walls-2.png",
-    "artifacts/building-recipes/pand-246291/contact-walls-3.png",
-    "artifacts/building-recipes/pand-246291/contact-walls-4.png",
-    "artifacts/building-recipes/pand-246291/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "tower front PASS and WARN, podium walls[2] FAIL (photo yellow stone with tall windows, model beige grid); gate triangle-budget 13.4k > 12k",
-    "sheet": "artifacts/strips/r3",
-    "date": "2026-10-30",
-    "model": "fable",
-    "lane": "landmark-lane-r3",
-    "round": 1
-   }
-  },
-  {
    "id": "0363100012145366",
    "pand": "0363100012145366",
    "name": null,
@@ -2096,38 +1971,6 @@
    }
   },
   {
-   "id": "0363100012084286",
-   "pand": "0363100012084286",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 485056,
-    "rank": 56
-   },
-   "footprintM2": 1699,
-   "heightM": 41.4,
-   "center": [
-    4.844019,
-    52.37753
-   ],
-   "status": "crops",
-   "house": "pand-084286",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:06:46.016Z",
-   "notes": [
-    "2026-10-23T21:07 crops: 13 usable walls in 33 s"
-   ],
-   "updatedAt": "2026-10-23T21:07:19.472Z",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012240015",
    "pand": "0363100012240015",
    "name": "AkzoNobel Center",
@@ -2186,41 +2029,6 @@
     "verdict": "kit-gap",
     "reasons": [
      "w04 (Papaverweg, 17 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012084650",
-   "pand": "0363100012084650",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 404305,
-    "rank": 72
-   },
-   "footprintM2": 3690,
-   "heightM": 17.1,
-   "center": [
-    4.8697865,
-    52.3412105
-   ],
-   "status": "crops",
-   "house": "pand-084650",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:09:36.629Z",
-   "notes": [
-    "2026-10-23T21:10 crops: 16 usable walls in 38 s"
-   ],
-   "updatedAt": "2026-10-23T21:10:14.523Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w04 (Strawinskypad, 31 m) storey 2 has a 13.4 m ribbon over punched windows on storey 1: bands (balconies, ribbons, a shopfront strip)",
-     "wall family unresolved but a measured tint on w04 (paint): the kit draws it (walls[].wallFamily)"
     ],
     "gaps": [
      "band"
@@ -2325,40 +2133,6 @@
      "w04 (Meester Treublaan, 53 m): crop 2021 predates the 2024 building"
     ],
     "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012169731",
-   "pand": "0363100012169731",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 335988,
-    "rank": 86
-   },
-   "footprintM2": 567,
-   "heightM": 35,
-   "center": [
-    4.905797,
-    52.36401
-   ],
-   "status": "crops",
-   "house": "pand-169731",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:12:21.639Z",
-   "notes": [
-    "2026-10-23T21:12 crops: 10 usable walls in 25 s"
-   ],
-   "updatedAt": "2026-10-23T21:12:46.209Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w03 (Weesperstraat, 21 m) storey 1 has a 8.6 m ribbon over punched windows on storey 2: bands (balconies, ribbons, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
     "date": "2026-11-06"
    }
   },
@@ -2478,75 +2252,6 @@
     "gaps": [
      "painted-or-clad"
     ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012070306",
-   "pand": "0363100012070306",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 311247,
-    "rank": 96
-   },
-   "footprintM2": 2962,
-   "heightM": 15.6,
-   "center": [
-    4.871908,
-    52.341269499999996
-   ],
-   "status": "crops",
-   "house": "pand-070306",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:15:28.832Z",
-   "notes": [
-    "2026-10-23T21:15 crops: 10 usable walls in 26 s"
-   ],
-   "updatedAt": "2026-10-23T21:15:54.953Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Prinses Irenestraat, 68 m) reads columns with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "wall family unresolved but a measured tint on w01 (paint): the kit draws it (walls[].wallFamily)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012153698",
-   "pand": "0363100012153698",
-   "name": "Gebouw Parnas",
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 285371,
-    "rank": 101
-   },
-   "footprintM2": 4337,
-   "heightM": 29.9,
-   "center": [
-    4.867531,
-    52.340961
-   ],
-   "status": "crops",
-   "house": "pand-153698",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:16:31.346Z",
-   "notes": [
-    "2026-10-23T21:17 crops: 18 usable walls in 49 s"
-   ],
-   "updatedAt": "2026-10-23T21:17:20.167Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "5 of 7 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w02 (Majoie Hajarystraat, 62 m): washed out 53 % > 30 %",
-     "w11 (Parnassusweg, 10 m): washed out 85 % > 30 %"
-    ],
-    "gaps": [],
     "date": "2026-11-06"
    }
   },
