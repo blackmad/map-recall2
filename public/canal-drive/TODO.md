@@ -390,7 +390,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **IJdock:** IJdok 161/185 (45 m mixed block) and the stepped housing at IJdok 51–181 are still generic. The court's box soffit and the entrance screen are missing. ijdock-office lod1 barely simplifies (13.3k vs 14.1k); give it a flat lod1 source.
 - **hotel-arena:** a sliver of the scanned ridge still shows beside the turret; the round corner tower's windows and cone are missing; the chapel windows are generic; the modern south-west wing should be light ribbed brick.
 - **de-walvis:** the zinc shingle joints are missing. It declares `throughPassages` for the open undercrofts (audit see-through exemption); confirm in a ride that it reads right.
-- **Burgerziekenhuis** (Linnaeusstraat 89) is unstarted (the east lane's stretch goal).
+- **burgerziekenhuis:**
+  - The complex's east wing (pand 0363100012233614) and pand 0363100012075598 are not modelled.
+  - The voussoirs are flat; the north wing's grey courses are drawn cream.
+  - audit:glb warns about blank east and south walls that are not tagged as party walls.
+- **openbaar-ministerie-ijdok:** the lettering renders brownish; a white jamb shows under the soffit at the east corner; the corner voids read as recesses.
+- **ijdock-wonen** (IJdok 51–181) and **Volewijkshof** (Noord): in progress in lane big-r4-20261206.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
 - **krasnapolsky:** the model is still `held` (David's gallery review 2026-10-13: "some incorrect windows"; Dam-front row counts, the red-brick middle and the blank Warmoesstraat/OZ Voorburgwal sides), so the new Damstraat oriel wing is not in the game yet. Fix the held list, then ask David to lift the hold. Also, the 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal are still plain shell.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.

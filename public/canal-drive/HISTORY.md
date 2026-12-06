@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Burgerziekenhuis and the Openbaar Ministerie at IJdock (2026-12-06)
+
+- **burgerziekenhuis** (Linnaeusstraat 89; Dolf van Gendt, 1891; now Hotel The Manor):
+  - Two pands merged by `burgerziekenhuis-prepare.ts`.
+  - Windows set in, cream speklagen, polychrome window heads, the red-and-cream striped awnings (straight and bowed), balconies, the bracketed cornice, dormers with spires, the porch and the clock aedicule.
+  - Ornament sits on the wall piece behind it (`offAt`/`runs`), because a face-wide offset z-fought.
+- **openbaar-ministerie-ijdok** (IJdok 161–185; Claus en Kaan, 2012):
+  - Storey bands of grey, beige and white cladding over a basalt plinth, a punched grid, corner voids, the studded street front over a glass base, and the lettering.
+  - Its builder `ijdock-west-builder.ts` reuses the IJdock helpers, and the other two IJdock GLBs come out byte-identical.
+
 ## Three centre blocks: Krasnapolsky's Damstraat wing, De Nieuwe Sint Jacob, Stadhouderskade 105–114 (2026-12-06)
 
 - **krasnapolsky:** the 46 m Damstraat front was a blank stone party wall. It now has ten bays of curved-glass oriels over a bronze shop base and a passage under a concrete canopy. Kit: `roundedGlassJamb` in glazing-systems-kit. The other painted Damstraat fronts of the pand are still plain shell. The model is still held (since 2026-10-13), so the wing is not in the game yet.
