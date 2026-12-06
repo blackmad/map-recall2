@@ -34,14 +34,14 @@
     {
      "id": "roof-vents",
      "kind": "other",
-     "where": "one pointed zinc vent per house standing over the steep tiled roof face, its dark flue running down the face",
+     "where": "one small pointed grey zinc vent per house just over the steep tiled roof face",
      "approxSizeM": [
-      0.6,
-      3.7
+      0.35,
+      1.9
      ],
      "plan": "modelled",
      "seenIn": "b_20241206_1245_Track05_Sphere_00164",
-     "how": "dark flue box and a flattened four-sided pointed cap, one per house"
+     "how": "grey zinc flue 0.12 x 0.14 m up the top of the roof face (14.6-16.0 m) and a flattened four-sided pointed cap 0.36 m wide, 0.55 m tall"
     },
     {
      "id": "roof-face",
