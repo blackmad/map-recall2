@@ -157136,7 +157136,7 @@
         ],
         "max": [
           71.32150268554688,
-          15.918000221252441,
+          15.90999984741211,
           25.04212188720703
         ]
       },
@@ -157152,24 +157152,24 @@
       },
       "extent": {
         "widthMetres": 123.41067123413086,
-        "heightMetres": 15.918000221997499,
+        "heightMetres": 15.909999848157167,
         "depthMetres": 93.10604858398438,
         "depthCoverage": 0.754506066320781
       },
-      "triangles": 35072,
-      "bytes": 454536,
+      "triangles": 34016,
+      "bytes": 440272,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "63454ae45d1a8c8a",
+        "sourceHash": "7323a330d350f634",
         "buildVersion": 2,
-        "bytes": 145860,
-        "triangles": 10417
+        "bytes": 145212,
+        "triangles": 10250
       },
       "lod2": {
-        "sourceHash": "63454ae45d1a8c8a",
+        "sourceHash": "7323a330d350f634",
         "buildVersion": 6,
-        "bytes": 25380,
-        "triangles": 1493
+        "bytes": 25640,
+        "triangles": 1496
       }
     },
     "harmoniehof-coenen": {
@@ -157864,7 +157864,7 @@
         ],
         "max": [
           7.376337051391602,
-          15.309000015258789,
+          15.705723762512207,
           44.738311767578125
         ]
       },
@@ -157880,24 +157880,24 @@
       },
       "extent": {
         "widthMetres": 75.95565223693848,
-        "heightMetres": 15.309000016003846,
+        "heightMetres": 15.705723763257264,
         "depthMetres": 74.4359016418457,
         "depthCoverage": 0.9833012105924135
       },
-      "triangles": 16374,
-      "bytes": 228600,
+      "triangles": 15786,
+      "bytes": 220888,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f8c5e2b817b8abd4",
+        "sourceHash": "6f554deed8ac6bed",
         "buildVersion": 2,
-        "bytes": 87884,
-        "triangles": 5884
+        "bytes": 87896,
+        "triangles": 5846
       },
       "lod2": {
-        "sourceHash": "f8c5e2b817b8abd4",
+        "sourceHash": "6f554deed8ac6bed",
         "buildVersion": 6,
-        "bytes": 30108,
-        "triangles": 1487
+        "bytes": 30684,
+        "triangles": 1478
       }
     },
     "harmoniehof-staal": {
@@ -159232,9 +159232,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -24.720277786254883,
+          -24.713985443115234,
           0,
-          -58.237483978271484
+          -58.19300079345703
         ],
         "max": [
           103.4058609008789,
@@ -159253,25 +159253,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 128.1261386871338,
+        "widthMetres": 128.11984634399414,
         "heightMetres": 17.677000045776367,
-        "depthMetres": 108.80648422241211,
-        "depthCoverage": 0.8500506579875946
+        "depthMetres": 108.76200103759766,
+        "depthCoverage": 0.8497031331062317
       },
-      "triangles": 35733,
-      "bytes": 452052,
+      "triangles": 34621,
+      "bytes": 437552,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7f4d6b28460e2b38",
+        "sourceHash": "92f5904162926ab1",
         "buildVersion": 2,
-        "bytes": 179304,
-        "triangles": 12846
+        "bytes": 178492,
+        "triangles": 12794
       },
       "lod2": {
-        "sourceHash": "7f4d6b28460e2b38",
+        "sourceHash": "92f5904162926ab1",
         "buildVersion": 6,
-        "bytes": 27712,
-        "triangles": 1500
+        "bytes": 27784,
+        "triangles": 1494
       }
     }
   }

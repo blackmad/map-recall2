@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
-import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import westSource from './harmoniehof-west-footprints.json';
@@ -121,9 +121,39 @@ function polyRing(sides: number, r: number, wb: number, depth: number): T.Buffer
   return new T.ExtrudeGeometry(outer, {depth, bevelEnabled: false});
 }
 
+/** A tower's top: `want`, or 0.4 m over a 3DBAG roof behind it that stands within 0.4 m of it (a tower top 3 cm under the roof of a
+ * taller pand part z-fights it). */
+export function towerTop(want: number, roof: number): number {
+  return Math.abs(roof - want) < 0.4 ? roof + 0.4 : want;
+}
+
+/** Highest 3DBAG roof over plan point (x, z): the roof surfaces whose plan outline holds it, at their plane's height there. */
+export function roofAt(src: Shell, x: number, z: number): number {
+  let best = -Infinity;
+  for (const sf of src.surfaces) {
+    if (sf.type !== 'RoofSurface') continue;
+    const r = sf.rings[0];
+    let inside = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      if ((r[i][2] > z) !== (r[j][2] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][2]) / (r[j][2] - r[i][2]) + r[i][0]) inside = !inside;
+    }
+    if (!inside) continue;
+    // the plane through the ring (Newell normal), evaluated at (x, z)
+    let nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], c = r[(i + 1) % r.length];
+      nx += (a[1] - c[1]) * (a[2] + c[2]); ny += (a[2] - c[2]) * (a[0] + c[0]); nz += (a[0] - c[0]) * (a[1] + c[1]);
+      cx += a[0] / r.length; cy += a[1] / r.length; cz += a[2] / r.length;
+    }
+    if (Math.abs(ny) < 1e-9) continue;
+    best = Math.max(best, cy - (nx * (x - cx) + nz * (z - cz)) / ny);
+  }
+  return best;
+}
+
 /** The canted stair tower (Coenen): a half-hexagon prism of dark brick, oriel lights per storey, a glazed lantern above the roof. */
-function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, rows: Row[]) {
-  const W = 1.8, D = 0.85, h = top + 2.6 - y0, sh = (pts: [number, number][]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z)));
+function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, rows: Row[], roof = -Infinity) {
+  const W = 1.8, D = 0.85, h = towerTop(top + 2.6, roof) - y0, sh = (pts: [number, number][]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z)));
   const prism = (pts: [number, number][], hh: number) => new T.ExtrudeGeometry(sh(pts), {depth: hh, bevelEnabled: false}).rotateX(-Math.PI / 2);
   put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, 'greyBrick');
   slab(b, F, s, y0 - 0.22, W + 2 * D + 0.2, 0.22, D + 0.12, 'stone');                    // the white soffit the tower stands on
@@ -139,8 +169,8 @@ function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: numbe
 }
 
 /** Staal's round stair tower: corbelled out over the entrance from the first floor and rising above the roof, a slit of glass. */
-function roundTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style) {
-  const r = 1.35, z = 0.25, h = top + 2.9 - y0;
+function roundTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, roof = -Infinity) {
+  const r = 1.35, z = 0.25, h = towerTop(top + 2.9, roof) - y0;
   put(b, F, new T.CylinderGeometry(r, r, h, 20, 1, false).translate(0, h / 2, z), s, y0, 0, st.brick);
   put(b, F, new T.CylinderGeometry(r + 0.12, r + 0.12, 0.2, 20).translate(0, -0.1, z), s, y0, 0, 'stone');   // the white base ring
   put(b, F, new T.CylinderGeometry(r + 0.04, r + 0.04, 0.12, 20).translate(0, h + 0.06, z), s, y0, 0, 'slate');
@@ -173,7 +203,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
     }
     wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, cols: Math.max(1, st.cols - 1)})});
     for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, cols: facet ? Math.max(1, st.cols - 2) : st.cols, ...(st.lean ? {} : {bars: [0.72 * (y[1] - y[0])], sill: 'slate' as Col})})});
-    if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.12})});
+    if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.16})});
   });
   for (const t of towers) {
     if (t.kind !== 'box') doors.push(t.s);
@@ -186,7 +216,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
-    tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n,
+    tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true,
     segs: [{s: [0, e.len], bands: st.groundBand ? [[st.groundBand, st.plinth], [99, st.brick]] : [[0.1, st.plinth], [99, st.brick]], wins}],
     extra: (b: BuildingTools, F: FR) => {
       if (!st.groundBand && e.len >= 5) {   // the low dark plinth, 8 cm proud, broken at the doors (not on short facets and returns)
@@ -206,13 +236,10 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       // the stair light's pointed white ends (west)
       if (st.doorEvery) for (const d of doors) for (const y of [0.25 * top - 0.3, 0.8 * top]) if (kept.has(Math.round(d * 100))) put(b, F.f, new T.BoxGeometry(0.42, 0.42, 0.06).rotateZ(Math.PI / 4).translate(0, 0.15, 0.03), d, y, 0, 'stone');
       // the slightly projecting roof edge: a brick soldier course and the grey coping
+      // closed boxes in pieces of at most 12 m (longBand): open-backed bands share their end caps and chain into one boundary loop
       if (F.len > 0.5) {
-        // in pieces of at most 12 m: one open-backed band along a 92 m front is a 92 m boundary loop to the audit
-        const n = Math.ceil((F.len - 0.2) / 12), step = (F.len - 0.2) / n;
-        for (let k = 0; k < n; k++) {
-          band(b, F, 0.1 + k * step, 0.1 + (k + 1) * step, top - 0.45, top - 0.2, 0.08, st.brick);
-          band(b, F, 0.1 + k * step, 0.1 + (k + 1) * step, top - 0.2, top + 0.02, 0.14, 'slate');
-        }
+        longBand(b, F, 0.1, F.len - 0.1, top - 0.45, top - 0.2, 0.08, st.brick);
+        longBand(b, F, 0.1, F.len - 0.1, top - 0.2, top + 0.02, 0.14, 'slate');
       }
     },
   };
@@ -235,7 +262,7 @@ function inFront(src: Shell, e: Run, w: Win): boolean {
 
 const garden = (st: Style, yt: number): Zone => ({
   bands: [[0.6, st.plinth], [99, st.brick]],
-  rows: st.rows.slice(1).map(([a, c]): Row => [a * yt, c * yt]).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.12, frame: st.frame, edge: 0.05}})),
+  rows: st.rows.slice(1).map(([a, c]): Row => [a * yt, c * yt]).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.16, frame: st.frame, edge: 0.05}})),
 });
 
 function build(b: BuildingTools, raw: Shell, st: Style) {
@@ -257,14 +284,17 @@ function build(b: BuildingTools, raw: Shell, st: Style) {
   });
   buildHandBlock(b, {
     src, fronts, wall: st.brick, roof: st.roof, ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
-    gridDefaults: {depth: 0.12, edge: 0.05, frame: st.frame},
+    // 16 cm reveals: at 12 cm the frame face stands 3 cm behind the brick, in the audit's tight z-fight band
+    gridDefaults: {depth: 0.16, edge: 0.05, frame: st.frame},
     zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
     plain: w => w.yt - w.yb < 6 || w.len < 2.0,
   });
   const rows = st.rows;
   for (const t of placed) {
-    if (t.kind === 'poly') polyTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.6, st, rows);
-    else if (t.kind === 'round') roundTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.4, st);
+    // the roof just behind the tower (0.5 m in from the wall)
+    const roof = roofAt(src, t.F.origin[0] + t.F.tangent[0] * t.s - t.F.n[0] * 0.5, t.F.origin[1] + t.F.tangent[1] * t.s - t.F.n[1] * 0.5);
+    if (t.kind === 'poly') polyTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.6, st, rows, roof);
+    else if (t.kind === 'round') roundTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.4, st, roof);
     else stairBox(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.5, st);
   }
 }
@@ -283,7 +313,7 @@ const COENEN: Style = {
 };
 const STAAL: Style = {
   tag: 's', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
-  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, groundBand: 3.3, lean: true, holdOn: [[[77.52, -13.45], [71.88, -9.58]], [[38.98, -33.48], [32.57, -29.12]], [[84.1, -19.19], [84.26, -19.29]]],
+  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, groundBand: 3.3, lean: true, holdOn: [[[77.52, -13.45], [71.88, -9.58]], [[38.98, -33.48], [32.57, -29.12]], [[84.1, -19.19], [84.26, -19.29]], [[27.03, -25.35], [24.44, -23.59]]],
   rows: [[0.078, 0.2], [0.317, 0.439], [0.545, 0.675], [0.789, 0.92]],
   // hs0 / hs2: the round towers over the entrances of panden 065812 and 112467 (NW, 0.53 of 17.3 m); hs1: the stair light of
   // pand 134792's court front (SE, 0.6 of 19.5 m)
