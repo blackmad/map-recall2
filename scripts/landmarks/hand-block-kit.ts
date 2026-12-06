@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {roofHeightAt, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
-import {planeRuns, runColumns, wallSpans, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
+import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -267,13 +267,9 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   if (o.runGrid) {
     const rg = o.runGrid, geom = (w: WallInfo) => ({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
     const gridded = infos.filter((w): w is WallInfo => !!w && rebuilt.has(w.i) && !(owner.get(w.i) && w.yb < o.setbackAbove) && !o.plain?.(geom(w)));
-    const {runs, place} = planeRuns(gridded.map(w => ({id: w.i, n: w.f.n, origin: w.f.origin, tangent: w.f.tangent, len: w.len})), rg.run);
-    runColsOf = w => (bay, width) => {
-      const p = place.get(w.i);
-      if (!p) return [];
-      const run = runs[p.run];
-      return wallSpans(runColumns(run.length, bay, width, rg.endClear ?? 0.6, run.seams, rg.seamClear ?? 0.06).all, p, w.len, width, 0.06, rg.minShare !== undefined ? width * rg.minShare : Math.min(0.45, width * 0.6));
-    };
+    const cols = runGrid(gridded.map(w => ({id: w.i, n: w.f.n, origin: w.f.origin, tangent: w.f.tangent, len: w.len})),
+      {run: rg.run, endClear: rg.endClear ?? 0.6, seamClear: rg.seamClear, minWidth: rg.minShare !== undefined ? width => width * rg.minShare! : undefined});
+    runColsOf = w => (bay, width) => cols(w.i, bay, width);
   }
   for (const w of infos) {
     if (!w || !rebuilt.has(w.i)) continue;

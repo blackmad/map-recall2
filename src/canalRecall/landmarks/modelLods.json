@@ -6641,15 +6641,15 @@
   }
  },
  "valkenburgerstraat-69": {
-  "sourceHash": "4aad9865c1855a73",
+  "sourceHash": "6965e09853ea31f9",
   "buildVersion": 2,
-  "bytes": 138840,
-  "triangles": 8797,
+  "bytes": 135884,
+  "triangles": 8517,
   "lod2": {
-   "sourceHash": "4aad9865c1855a73",
+   "sourceHash": "6965e09853ea31f9",
    "buildVersion": 6,
-   "bytes": 31168,
-   "triangles": 1498
+   "bytes": 31080,
+   "triangles": 1499
   }
  },
  "casa-rosso": {

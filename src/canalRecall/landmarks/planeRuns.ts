@@ -129,3 +129,29 @@ export function wallSpans(all: number[], place: RunPlace, len: number, width: nu
   }
   return out.sort((p, q) => p.t - q.t);
 }
+
+export interface RunGridOptions {
+  /** Least distance (m) from an opening to a run end (default 0.6). */
+  endClear?: number;
+  /** Least distance (m) from an opening to a seam, when the shift can manage it (default 0.06). */
+  seamClear?: number;
+  /** Least part (m) of a clipped column kept on a piece (default: 0.45 m or 60 % of the width, the smaller). */
+  minWidth?: (width: number) => number;
+  /** Margin (m) kept between an opening and its piece's ends (default 0.06). */
+  margin?: number;
+  run?: Partial<PlaneRunOptions>;
+}
+/**
+ * The whole run grid in one call, for builders that cut openings into wall pieces: groups `walls` into plane runs once and
+ * returns, per piece id, the clipped columns (`wallSpans`) of a `bay`/`width` grid on its run ([] for an unknown id).
+ */
+export function runGrid(walls: PlaneWall[], o: RunGridOptions = {}): (id: number, bay: number, width: number) => {t: number; w: number; share: number}[] {
+  const {runs, place} = planeRuns(walls, o.run), len = new Map(walls.map(w => [w.id, w.len]));
+  return (id, bay, width) => {
+    const p = place.get(id);
+    if (!p) return [];
+    const run = runs[p.run];
+    const all = runColumns(run.length, bay, width, o.endClear ?? 0.6, run.seams, o.seamClear ?? 0.06).all;
+    return wallSpans(all, p, len.get(id)!, width, o.margin ?? 0.06, o.minWidth ? o.minWidth(width) : Math.min(0.45, width * 0.6));
+  };
+}

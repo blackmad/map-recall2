@@ -1,5 +1,5 @@
 {
-  "toolchain": "2b8b2b82aabca227800d377ff7fc233d705b77e677857ae4a593445305357dc5",
+  "toolchain": "72a69689ce3221406880de7e90029f9dde3f9fd4253fd6abd94e1b19404dbe35",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -260,7 +260,7 @@
     "huize-frankendael": "32c168c6929a7b1b3c5c1354440320c859ca6bad9a47750eabf1ad4c935a69ec",
     "huize-lydia": "4360b4b474eb2919fe33bbbf65ca58f2853efcd52162f0e4398141e0f5a660e4",
     "hva-rhijnspoorplein-2": "2d988dfc661f0aed8ae5966350df7416749b68bdf74c5009fd478f9cf1bf7b53",
-    "hva-wibautstraat-3": "48a2b96cbc87c90d1067622fbefccd1aade5bd753abcb508b647ab889443f132",
+    "hva-wibautstraat-3": "324cc9571893308042b365b782d9f01b5b420cf51784743ebbde822974ea8098",
     "ibis-city-west": "21b88b31696b6e64df6d0eccaa6e6c15a63e623240e007f38dfc8f50ef4f4e0b",
     "idfa-pavilion": "9ed4eb53b4d5518095c72a644fc1625aff7fe9f08e9364d9810c2a60e9b57977",
     "ij-toren": "394cbaabf7c4d8a75b73adec76799da93b418494c04d90a4a6680186770a071e",
@@ -452,7 +452,7 @@
     "raadhuisstraat-galerij": "2ca10ca82f974170cf0e25818c5dc748232c3bdcb47548fa4f11a8d8f8d25b3c",
     "radion": "cb0d864411689306699430c3833be631ee6c0bd1fdab8d42dedf036ad11a6c05",
     "rai-amsterdam": "67ed0560f2544ee28c8acc643414eb57bc5ad6a3bbc9ce99f5922654b3b173ae",
-    "rapenburgerstraat-220": "5d74e205aae328a65ff2df8afb05af658d86f8d28c520f3ae90b48790615451a",
+    "rapenburgerstraat-220": "9b1a95147bda63d01c5219a308d9185868af11ce134dca7fa8d45aa008da605e",
     "rapenburgerstraat-4": "9af31bce639142ea31e8c6259b700812664fc9171b9dd33a7d2ed28bfc5bddd1",
     "rasphuispoort": "ed8aa02cc1d3aa52f0e9c935abcb728d53a467430aadd767f585756b849bf2fe",
     "red-light-secrets": "630666d14ba5629d098c8d8cfa8d2f8430196e94cde6a6e53b880137282ef40f",
@@ -555,7 +555,7 @@
     "universiteitstheater": "123ae1f063c07c9e612f39790800078b98440d67c4ec58dcfe2995118e82fc22",
     "utrechtsestraat-9-17": "9ac1e23b7ebe91350471a9e306dbefe6b479d1fcf98b1e252e68efb0cc4c883f",
     "uva-binnengasthuisstraat-9": "4198df5465094855aac3a6fd2028136c0b84e4f29bfac0a5dbc0668e1783021a",
-    "valkenburgerstraat-69": "1c02636c49075a9773a61f2e8a559a15c38bf54c4dff59bb229439041d69926a",
+    "valkenburgerstraat-69": "00ca8ad5f5455203fa407fabb974361d11e08f832cf991fb1dde90a99dff1a8c",
     "valley": "20fff197b101d7ea60a24e5a0e4d3c5e8f06ace72878f6e1564ff8806bf9d414",
     "van-gendt-hallen": "b9aaded5c5207b9ce7c2d44a958a6b956dc9b8619e833b11b25c80f2bd281d87",
     "van-gogh-museum": "ff81ed8f6cb93368d9ee13332a22a4c23e5e23c3ca5821b350767bdd9e0ef2bb",
