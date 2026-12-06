@@ -1408,6 +1408,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
   },
 
+  // Lane big-molenwerf-20261206: Molenwerf 2-10 housing (2003). Crops in artifacts/landmark-briefs/molenwerf-2-10.
+  'molenwerf-2-10': {
+    brick: {slot: 'brick', measured: '#4e403a', why: 'the dark brown brick (2019 overcast w15 thumbnail #423735-#463d38, browner than the Haarlemmerhof next door; the 2025 crops are back-lit, #2e3138 in shade)'},
+    stone: {slot: 'stone', measured: '#c9c2b0', why: 'the cream window surrounds and the light podium walls (w03, w15)'},
+    white: {slot: 'frame', measured: '#dcd9cf', why: 'palette name only: the white window casements'},
+    concrete: {slot: 'bitumen', measured: '#a9a8a2', why: 'palette name only: the grey concrete balcony slabs (w03, w17) and the flat roofs'},
+    canopyGlass: {slot: 'paint', measured: '#9fb2b8', why: 'palette name only: the glass balcony balustrades, hung in front of the wall like a cover, not windows in it'},
+    bronze: {slot: 'paint', measured: '#8a8456', why: 'palette name only: the olive-gold steel of the pergola crowns and the balustrade rails (w03, w15)'},
+    green: {slot: 'paint', measured: '#5d6b45', why: 'palette name only: the planted podium deck'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
   volewijkshof: {
     brick: {slot: 'brick', measured: '#6a4f49', why: 'the dark red-brown brick (2024 overcast crops w01/w02 warm-pixel medians #6c635e-#676360, low saturation; 2025 sunlit panoramas read it red-brown, the tower in shade #4b3035)'},

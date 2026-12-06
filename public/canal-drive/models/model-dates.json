@@ -5246,6 +5246,21 @@
       "version": "86345b9b19b77d01",
       "dateSource": "asset-update"
     },
+    "molenwerf-2-10": {
+      "updatedAt": "2026-12-06T19:29:35.595Z",
+      "version": "48d14ec2b35d82c9",
+      "dateSource": "asset-update"
+    },
+    "molenwerf-2-10.lod1": {
+      "updatedAt": "2026-12-06T19:29:41.211Z",
+      "version": "65261fbcf621ba58",
+      "dateSource": "asset-update"
+    },
+    "molenwerf-2-10.lod2": {
+      "updatedAt": "2026-12-06T19:29:43.356Z",
+      "version": "56b2be747970f55e",
+      "dateSource": "asset-update"
+    },
     "mondriaan-tower": {
       "updatedAt": "2026-10-20T10:13:08.757Z",
       "version": "cc79a4c11f99876d",

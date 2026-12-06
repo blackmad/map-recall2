@@ -7879,5 +7879,17 @@
    "bytes": 48752,
    "triangles": 2395
   }
+ },
+ "molenwerf-2-10": {
+  "sourceHash": "48d14ec2b35d82c9",
+  "buildVersion": 2,
+  "bytes": 137636,
+  "triangles": 9765,
+  "lod2": {
+   "sourceHash": "48d14ec2b35d82c9",
+   "buildVersion": 6,
+   "bytes": 29992,
+   "triangles": 1492
+  }
  }
 }

@@ -1,0 +1,466 @@
+{
+ "schemaVersion": 1,
+ "id": "molenwerf-2-10",
+ "pand": "0363100012151539",
+ "brief": "scripts/landmarks/molenwerf-2-10-brief.md",
+ "signature": [
+  "mw-pergola",
+  "mw-brick-w03-268",
+  "mw-windows-w03-268",
+  "mw-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-178",
+   "bearing": 178,
+   "lengthM": 58.9,
+   "centre": [
+    4.848296,
+    52.385363
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 48.5,
+   "centre": [
+    4.849309,
+    52.385389
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-268",
+   "bearing": 268,
+   "lengthM": 22.4,
+   "centre": [
+    4.84777,
+    52.3854995
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_01574",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "mw-brick-w03-268",
+     "kind": "other",
+     "where": "dark brown brick, storeys of 2.8 m",
+     "approxSizeM": [
+      22.4,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01574",
+     "how": "shell walls in the measured brick tint"
+    },
+    {
+     "id": "mw-windows-w03-268",
+     "kind": "window-shape",
+     "where": "tall white-framed windows in cream stone surrounds, French windows on the ground floor",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01574",
+     "how": "cut into the shell with reveals, glass set back, white casement with mullion and transom, cream surround"
+    },
+    {
+     "id": "mw-pergola",
+     "kind": "other",
+     "where": "the steel pergola crown on the roof: posts round the edge, an undulating top rail with corners curling up and out, raking beams",
+     "approxSizeM": [
+      14,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-01_09-03-48_01574",
+     "how": "square steel members: posts every ~1.8 m, a top rail rising 3.2-3.6 m, corner curls of two members, arched beams every ~1.4 m bulging 0.6 m above the rail tied by three purlins, a railing at 1.1 m; one per tower roof and on the west block (the real lattice is curved tube, wavier than this)"
+    },
+    {
+     "id": "mw-balconies",
+     "kind": "balcony-ironwork",
+     "where": "stacked balconies: grey concrete slabs about 4.4 x 1.8 m with glass balustrades on slim metal frames",
+     "approxSizeM": [
+      4.4,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01574",
+     "how": "concrete slab boxes on every upper storey at one end of each long wall stretch, glass panes on three sides and a metal top rail"
+    },
+    {
+     "id": "mw-deck",
+     "kind": "other",
+     "where": "the podium garden deck with a glass and metal fence along the street",
+     "approxSizeM": [
+      22,
+      1.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-01_09-03-48_01574",
+     "skip": {
+      "reason": "too-small",
+      "note": "low fence along the deck edge, hidden by the street railing at riding height"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-358",
+   "bearing": 358,
+   "lengthM": 20.7,
+   "centre": [
+    4.849296,
+    52.385672
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-358",
+   "bearing": 358,
+   "lengthM": 20.7,
+   "centre": [
+    4.848345,
+    52.3856475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-178",
+   "bearing": 178,
+   "lengthM": 15.4,
+   "centre": [
+    4.848833,
+    52.385491
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-358",
+   "bearing": 358,
+   "lengthM": 13.5,
+   "centre": [
+    4.849043,
+    52.3856975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-358",
+   "bearing": 358,
+   "lengthM": 13.5,
+   "centre": [
+    4.849545,
+    52.3857105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-359",
+   "bearing": 359,
+   "lengthM": 13.5,
+   "centre": [
+    4.848594,
+    52.385686
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-358",
+   "bearing": 358,
+   "lengthM": 13.4,
+   "centre": [
+    4.8480925,
+    52.3856735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-88",
+   "bearing": 88,
+   "lengthM": 12.7,
+   "centre": [
+    4.848724,
+    52.385431
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-268",
+   "bearing": 268,
+   "lengthM": 12.7,
+   "centre": [
+    4.8489495,
+    52.385437
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-178",
+   "bearing": 178,
+   "lengthM": 9.1,
+   "centre": [
+    4.8497285,
+    52.3854475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-358",
+   "bearing": 358,
+   "lengthM": 9.1,
+   "centre": [
+    4.8497125,
+    52.3856825
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-357",
+   "bearing": 357,
+   "lengthM": 8.2,
+   "centre": [
+    4.847936,
+    52.385637
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0003_000194",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "mw-brick-w15-357",
+     "kind": "other",
+     "where": "dark brown brick, storeys of 2.8 m",
+     "approxSizeM": [
+      8.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "how": "shell walls in the measured brick tint"
+    },
+    {
+     "id": "mw-windows-w15-357",
+     "kind": "window-shape",
+     "where": "tall white-framed windows in cream stone surrounds, French windows on the ground floor",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "how": "cut into the shell with reveals, glass set back, white casement with mullion and transom, cream surround"
+    },
+    {
+     "id": "mw-gate-lamps",
+     "kind": "sign",
+     "where": "brick gate piers with cube lanterns and the '2-24' number at the drive",
+     "approxSizeM": [
+      1.2,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "skip": {
+      "reason": "not-visible",
+      "note": "free-standing piers on the forecourt, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w16-88",
+   "bearing": 88,
+   "lengthM": 8,
+   "centre": [
+    4.8498645,
+    52.385585
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-358",
+   "bearing": 358,
+   "lengthM": 7.9,
+   "centre": [
+    4.84782,
+    52.3856015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_01582",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "mw-brick-w17-358",
+     "kind": "other",
+     "where": "dark brown brick, storeys of 2.8 m",
+     "approxSizeM": [
+      7.9,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01582",
+     "how": "shell walls in the measured brick tint"
+    },
+    {
+     "id": "mw-windows-w17-358",
+     "kind": "window-shape",
+     "where": "tall white-framed windows in cream stone surrounds, French windows on the ground floor",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01582",
+     "how": "cut into the shell with reveals, glass set back, white casement with mullion and transom, cream surround"
+    },
+    {
+     "id": "mw-entrance",
+     "kind": "canopy",
+     "where": "the single-storey glazed entrance pavilion with a flat white roof slab between the towers",
+     "approxSizeM": [
+      9,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-01_09-03-48_01582",
+     "how": "the 3DBAG low volume in a light tint"
+    }
+   ]
+  },
+  {
+   "tag": "w18-88",
+   "bearing": 88,
+   "lengthM": 7.2,
+   "centre": [
+    4.8497925,
+    52.3854815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-359",
+   "bearing": 359,
+   "lengthM": 6.7,
+   "centre": [
+    4.8487445,
+    52.385658
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-359",
+   "bearing": 359,
+   "lengthM": 6.7,
+   "centre": [
+    4.848897,
+    52.385662
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w21-88",
+   "bearing": 88,
+   "lengthM": 5.3,
+   "centre": [
+    4.8496635,
+    52.385422
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG",
+   "url": "https://api.data.amsterdam.nl/",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -149735,6 +149735,529 @@
         "bytes": 48752,
         "triangles": 2395
       }
+    },
+    "molenwerf-2-10": {
+      "id": "molenwerf-2-10",
+      "name": "Molenwerf 2-10 (Sloterdijk)",
+      "modelUrl": "./models/molenwerf-2-10.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012151539"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.84857088,
+          52.38554909
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 39.3,
+        "widthMetres": 143.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.84857088,
+          52.38554909
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012151539 (3DBAG CC BY 4.0, BAG CC0: Molenwerf 2-10) in native east/south metres (scripts/landmarks/molenwerf-2-10-footprints.json, bag-shell-prepare.ts), cut at the 29.1 m tower roofs (3DBAG reads the rooftop pergolas as pyramids); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-07-01_09-03-48_01582 and the w03-268 2025 panorama, TMX7316010203-001040_pano_0003_000194 (2019); 2018 second views. Only three walls are photographed; the others repeat the measured system. Builder scripts/landmarks/molenwerf-2-10-builder.ts; per wall in scripts/landmarks/molenwerf-2-10-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 33,
+      "galleryView": {
+        "theta": 2.4,
+        "phi": 1.1
+      },
+      "bagYear": 2003,
+      "materialOverrides": {
+        "brick": "#4e403a",
+        "stone": "#c9c2b0",
+        "white": "#dcd9cf",
+        "concrete": "#a9a8a2",
+        "canopyGlass": "#9fb2b8",
+        "bronze": "#8a8456",
+        "glass": "#4a5a63",
+        "green": "#5d6b45"
+      },
+      "attribution": {
+        "title": "Molenwerf 2-10, Sloterdijk (2003): brick housing towers with pergola crowns",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0), cut at the tower roofs: dark brown brick, white-framed windows in cream surrounds set in with reveals, stacked concrete balconies with glass balustrades, and the steel pergola crowns with their curled corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8498115,
+              52.3855451
+            ],
+            [
+              4.8498644,
+              52.3855465
+            ],
+            [
+              4.8498592,
+              52.3856191
+            ],
+            [
+              4.8498064,
+              52.3856177
+            ],
+            [
+              4.8498043,
+              52.3856502
+            ],
+            [
+              4.8497782,
+              52.3856494
+            ],
+            [
+              4.849776,
+              52.385682
+            ],
+            [
+              4.8496438,
+              52.3856786
+            ],
+            [
+              4.8496411,
+              52.3857106
+            ],
+            [
+              4.8494438,
+              52.3857056
+            ],
+            [
+              4.8494456,
+              52.3856737
+            ],
+            [
+              4.8491418,
+              52.3856661
+            ],
+            [
+              4.8491394,
+              52.3856978
+            ],
+            [
+              4.8489415,
+              52.3856928
+            ],
+            [
+              4.8489438,
+              52.3856609
+            ],
+            [
+              4.8488625,
+              52.3856589
+            ],
+            [
+              4.8488452,
+              52.3856584
+            ],
+            [
+              4.8488447,
+              52.3856598
+            ],
+            [
+              4.848844,
+              52.3856612
+            ],
+            [
+              4.8488432,
+              52.3856625
+            ],
+            [
+              4.8488421,
+              52.3856638
+            ],
+            [
+              4.8488408,
+              52.385665
+            ],
+            [
+              4.8488394,
+              52.3856662
+            ],
+            [
+              4.8488378,
+              52.3856672
+            ],
+            [
+              4.8488361,
+              52.3856682
+            ],
+            [
+              4.8488342,
+              52.3856691
+            ],
+            [
+              4.8488322,
+              52.3856698
+            ],
+            [
+              4.84883,
+              52.3856706
+            ],
+            [
+              4.8488277,
+              52.3856711
+            ],
+            [
+              4.8488254,
+              52.3856716
+            ],
+            [
+              4.848823,
+              52.3856719
+            ],
+            [
+              4.8488205,
+              52.3856721
+            ],
+            [
+              4.848818,
+              52.3856721
+            ],
+            [
+              4.8488155,
+              52.385672
+            ],
+            [
+              4.8488131,
+              52.3856718
+            ],
+            [
+              4.8488107,
+              52.3856714
+            ],
+            [
+              4.8488084,
+              52.3856709
+            ],
+            [
+              4.8488061,
+              52.3856703
+            ],
+            [
+              4.848804,
+              52.3856695
+            ],
+            [
+              4.8488019,
+              52.3856686
+            ],
+            [
+              4.8488001,
+              52.3856676
+            ],
+            [
+              4.8487983,
+              52.3856666
+            ],
+            [
+              4.8487968,
+              52.3856654
+            ],
+            [
+              4.8487954,
+              52.3856641
+            ],
+            [
+              4.8487943,
+              52.3856628
+            ],
+            [
+              4.8487933,
+              52.3856614
+            ],
+            [
+              4.8487926,
+              52.3856599
+            ],
+            [
+              4.848792,
+              52.3856584
+            ],
+            [
+              4.8487917,
+              52.3856569
+            ],
+            [
+              4.8487737,
+              52.3856566
+            ],
+            [
+              4.8486926,
+              52.3856546
+            ],
+            [
+              4.8486901,
+              52.3856863
+            ],
+            [
+              4.8484925,
+              52.3856815
+            ],
+            [
+              4.8484945,
+              52.3856492
+            ],
+            [
+              4.8481907,
+              52.3856415
+            ],
+            [
+              4.8481884,
+              52.3856734
+            ],
+            [
+              4.8479909,
+              52.3856685
+            ],
+            [
+              4.847993,
+              52.3856365
+            ],
+            [
+              4.8478737,
+              52.3856333
+            ],
+            [
+              4.8478757,
+              52.3856008
+            ],
+            [
+              4.8478103,
+              52.3855991
+            ],
+            [
+              4.8477592,
+              52.3855977
+            ],
+            [
+              4.8477711,
+              52.3854161
+            ],
+            [
+              4.8477743,
+              52.3854161
+            ],
+            [
+              4.8477754,
+              52.3853997
+            ],
+            [
+              4.8477757,
+              52.385397
+            ],
+            [
+              4.8477762,
+              52.3853943
+            ],
+            [
+              4.847777,
+              52.3853917
+            ],
+            [
+              4.8477779,
+              52.3853891
+            ],
+            [
+              4.8477791,
+              52.3853865
+            ],
+            [
+              4.8477805,
+              52.3853839
+            ],
+            [
+              4.8477821,
+              52.3853814
+            ],
+            [
+              4.8477839,
+              52.385379
+            ],
+            [
+              4.8477859,
+              52.3853766
+            ],
+            [
+              4.8477881,
+              52.3853743
+            ],
+            [
+              4.8477905,
+              52.385372
+            ],
+            [
+              4.8477931,
+              52.3853699
+            ],
+            [
+              4.8477959,
+              52.3853678
+            ],
+            [
+              4.8477988,
+              52.3853658
+            ],
+            [
+              4.847802,
+              52.3853639
+            ],
+            [
+              4.8478052,
+              52.3853621
+            ],
+            [
+              4.8478086,
+              52.3853604
+            ],
+            [
+              4.8478122,
+              52.3853589
+            ],
+            [
+              4.8478158,
+              52.3853574
+            ],
+            [
+              4.8478197,
+              52.385356
+            ],
+            [
+              4.8478236,
+              52.3853548
+            ],
+            [
+              4.8478276,
+              52.3853537
+            ],
+            [
+              4.8478316,
+              52.3853527
+            ],
+            [
+              4.8478358,
+              52.3853519
+            ],
+            [
+              4.84784,
+              52.3853512
+            ],
+            [
+              4.8478443,
+              52.3853506
+            ],
+            [
+              4.8478487,
+              52.3853502
+            ],
+            [
+              4.847853,
+              52.3853499
+            ],
+            [
+              4.8478574,
+              52.3853497
+            ],
+            [
+              4.8478618,
+              52.3853497
+            ],
+            [
+              4.8487251,
+              52.3853717
+            ],
+            [
+              4.8487173,
+              52.3854861
+            ],
+            [
+              4.8489429,
+              52.3854919
+            ],
+            [
+              4.8489506,
+              52.3853776
+            ],
+            [
+              4.8496625,
+              52.3853956
+            ],
+            [
+              4.8496595,
+              52.3854438
+            ],
+            [
+              4.8497921,
+              52.3854472
+            ],
+            [
+              4.8497877,
+              52.3855121
+            ],
+            [
+              4.8498133,
+              52.3855128
+            ],
+            [
+              4.8498115,
+              52.3855451
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -55.22462844848633,
+          0.0010000000474974513,
+          -18.02322006225586
+        ],
+        "max": [
+          88.05699920654297,
+          33.564701080322266,
+          21.968950271606445
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.84857088,
+          52.38554909
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 143.2816276550293,
+        "heightMetres": 33.56370108027477,
+        "depthMetres": 39.992170333862305,
+        "depthCoverage": 0.2790800442000161
+      },
+      "triangles": 27749,
+      "bytes": 323060,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "48d14ec2b35d82c9",
+        "buildVersion": 2,
+        "bytes": 137636,
+        "triangles": 9765
+      },
+      "lod2": {
+        "sourceHash": "48d14ec2b35d82c9",
+        "buildVersion": 6,
+        "bytes": 29992,
+        "triangles": 1492
+      }
     }
   }
 }
