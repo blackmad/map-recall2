@@ -1,0 +1,61 @@
+{
+ "about": "Round 7 (2026-12-06): Hoofdweg, De Baarsjes - Kramer row 143-241 and the Wijdeveld rows 308-403. Before = 00df359c96.",
+ "pairs": [
+  {
+   "name": "hoofdweg-kramer",
+   "centre": [
+    4.85264163,
+    52.36575954
+   ],
+   "standDeg": 80.85,
+   "standM": 44.4,
+   "before": {
+    "ref": "00df359c96"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 310,
+   "camZoom": 0.8
+  },
+  {
+   "name": "hoofdweg-wijdeveld",
+   "centre": [
+    4.849548,
+    52.37145
+   ],
+   "standDeg": 334.52,
+   "standM": 34.2,
+   "before": {
+    "ref": "00df359c96"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 162,
+   "camZoom": 1.1
+  }
+ ]
+}

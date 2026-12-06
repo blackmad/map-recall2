@@ -414,7 +414,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Harmoniehof mesh health plus the rest of the court, and the Coöperatiehof (lane blocks-zuid-hoven2-20261206). harmoniehof-noord/zuid are not merged yet.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
-- **hoofdweg-wijdeveld:** the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
+- **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.
   - The doors behind the boxes are not cut.
