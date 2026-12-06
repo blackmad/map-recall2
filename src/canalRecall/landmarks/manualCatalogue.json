@@ -117521,5 +117521,214 @@
     ]
    ]
   }
+ },
+ {
+  "id": "sint-jacob-plantage",
+  "name": "De Nieuwe Sint Jacob",
+  "modelUrl": "./models/sint-jacob-plantage.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012186093"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91455519,
+    52.36487254
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 133.1,
+   "widthMetres": 139.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.91455519,
+    52.36487254
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012186093 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/sint-jacob-plantage-footprints.json, bag-shell-prepare.ts); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-06-19_04-38-42_00941 and _00954 (Plantage Middenlaan), _01650 and _01644 (Plantage Muidergracht), _01713 (Plantage Lepellaan), TMX7316010203-002933_pano_0009_000180 and _000176 (2023, the west side). Per wall in scripts/landmarks/sint-jacob-plantage-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 24.3,
+  "galleryView": {
+   "theta": 0.55,
+   "phi": 1.05
+  },
+  "bagYear": 2022,
+  "materialOverrides": {
+   "greyBrick": "#8d847a",
+   "brick": "#ddd7cb",
+   "red": "#4e4844",
+   "stone": "#efede6",
+   "dark": "#2f3336",
+   "glass": "#4f5a60",
+   "bronze": "#2b2d2f",
+   "concrete": "#6e6b66",
+   "slate": "#8a8f91",
+   "frame": "#2f3336"
+  },
+  "attribution": {
+   "title": "De Nieuwe Sint Jacob, Plantage Middenlaan 50-54, Amsterdam (Pi de Bruijn, 2022)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_00941/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012186093 (CC0): the brick pier base with its loggia bays, the white band and first-floor balcony slabs, the upper storeys of narrow windows and balcony stacks, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9134945,
+      52.364712
+     ],
+     [
+      4.9136382,
+      52.3646629
+     ],
+     [
+      4.9136789,
+      52.3646489
+     ],
+     [
+      4.9137332,
+      52.3646301
+     ],
+     [
+      4.9139982,
+      52.364539
+     ],
+     [
+      4.9141259,
+      52.3644953
+     ],
+     [
+      4.9142531,
+      52.3644516
+     ],
+     [
+      4.9143809,
+      52.3644079
+     ],
+     [
+      4.9146464,
+      52.3643168
+     ],
+     [
+      4.9147009,
+      52.3642981
+     ],
+     [
+      4.9147414,
+      52.3642841
+     ],
+     [
+      4.9148846,
+      52.3642349
+     ],
+     [
+      4.9149927,
+      52.364353
+     ],
+     [
+      4.9151295,
+      52.3645022
+     ],
+     [
+      4.9153071,
+      52.3646962
+     ],
+     [
+      4.9154395,
+      52.3648407
+     ],
+     [
+      4.9155408,
+      52.3649514
+     ],
+     [
+      4.9153485,
+      52.3650173
+     ],
+     [
+      4.9149897,
+      52.3651403
+     ],
+     [
+      4.9149555,
+      52.3651522
+     ],
+     [
+      4.9149205,
+      52.3651641
+     ],
+     [
+      4.9149094,
+      52.3651679
+     ],
+     [
+      4.9148972,
+      52.3651722
+     ],
+     [
+      4.9148862,
+      52.3651759
+     ],
+     [
+      4.9148053,
+      52.3652035
+     ],
+     [
+      4.9147943,
+      52.3652073
+     ],
+     [
+      4.9147822,
+      52.3652116
+     ],
+     [
+      4.9147712,
+      52.3652155
+     ],
+     [
+      4.9147361,
+      52.3652276
+     ],
+     [
+      4.9147018,
+      52.3652393
+     ],
+     [
+      4.9143433,
+      52.3653624
+     ],
+     [
+      4.9141507,
+      52.3654286
+     ],
+     [
+      4.9140497,
+      52.3653179
+     ],
+     [
+      4.9139172,
+      52.3651734
+     ],
+     [
+      4.9137392,
+      52.3649793
+     ],
+     [
+      4.9136028,
+      52.3648301
+     ],
+     [
+      4.9134945,
+      52.364712
+     ]
+    ]
+   ]
+  }
  }
 ]

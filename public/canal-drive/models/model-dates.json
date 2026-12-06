@@ -7231,6 +7231,21 @@
       "version": "6254c91413c87e74",
       "dateSource": "asset-update"
     },
+    "sint-jacob-plantage": {
+      "updatedAt": "2026-12-06T11:23:31.497Z",
+      "version": "0321e7375f7def28",
+      "dateSource": "asset-update"
+    },
+    "sint-jacob-plantage.lod1": {
+      "updatedAt": "2026-12-06T11:22:45.349Z",
+      "version": "05794c618f2cb845",
+      "dateSource": "asset-update"
+    },
+    "sint-jacob-plantage.lod2": {
+      "updatedAt": "2026-12-06T11:22:47.406Z",
+      "version": "f3d8c11872f7920f",
+      "dateSource": "asset-update"
+    },
     "sint-jorishof": {
       "updatedAt": "2026-10-20T10:13:04.900Z",
       "version": "485e6e8f82422129",

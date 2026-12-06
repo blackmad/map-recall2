@@ -1,5 +1,5 @@
 {
-  "toolchain": "47569193e9e3d1f0b1176b2364607067a8b20fcc971039daaef4ccb1a5970574",
+  "toolchain": "595bf9b61723ebd483757bfdc17c309472367fc7f7dcbaab2ab60d187f3f9219",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -494,6 +494,7 @@
     "silodam": "12bfa0537b54d55ec4a662e397429ddc64ab04f9c588fbf97c48b6df30c49445",
     "singelkerk": "c7ba7f4ae1cce4a8cfffec941f5d0512a84271b742d8f5ab34b426c44717f8f3",
     "sint-agneskerk": "a5904e3be505cfa49b67ea861596ef7dd682c03a5a1bacda3afea32214a4baf7",
+    "sint-jacob-plantage": "b840e70ae7057707b9a3cda9b3bb2613c1794a4567a7ba09236d0ce9a9d5f5b9",
     "sint-jorishof": "5e7445a97e6efbfb0418be32ecb8349e1b90b068dcb940c4dd9d06113ded16a0",
     "sint-nicolaas": "3f924c536db17610227b3381b65d62dc166927a4df5082dc6d429eca398f79bd",
     "sint-nicolaaslyceum": "dc7753179efc6424a65578415c62c25038268446d2fc69e90cf59fb3387802c8",

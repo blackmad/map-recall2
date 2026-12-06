@@ -7697,5 +7697,17 @@
    "bytes": 4568,
    "triangles": 122
   }
+ },
+ "sint-jacob-plantage": {
+  "sourceHash": "0321e7375f7def28",
+  "buildVersion": 2,
+  "bytes": 237712,
+  "triangles": 16656,
+  "lod2": {
+   "sourceHash": "0321e7375f7def28",
+   "buildVersion": 6,
+   "bytes": 25632,
+   "triangles": 1451
+  }
  }
 }
