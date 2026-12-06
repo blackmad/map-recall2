@@ -486,6 +486,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     concrete: {slot: 'stone', why: 'weathered precast concrete fascias, canopy and parapet brackets of the Damstraat wing'},
     bronze: {slot: 'stone', why: 'palette name only: dark grey granite-clad columns under the Damstraat wing, not bronze'},
   },
+  'parnassusweg-220': {
+    concrete: {slot: 'stone', measured: '#aeab9c', why: 'the board-marked in-situ concrete of the 1975 kantongerecht tower and wings: rectified 2024 east crop w03-87 shaded #95a094-#99a497, sunlit #a8b1a1 (cool cast of the panorama), 2024 south crop of the tower #afb4a1; the photo reads warm light grey, so drawn #aeab9c (cast removed) and kept out of the city stone range'},
+    white: {slot: 'paint', why: 'palette name only: white building-site hoarding boards and the E sign panel'},
+    frame: {slot: 'frame', why: 'dark grey aluminium window frames'},
+    dark: {slot: 'glass', why: 'palette name only: the dark glazed stair strips in the slots and the recessed doors'},
+  },
   'sint-jacob-plantage': {
     greyBrick: {slot: 'brick', measured: '#9c9488', why: 'buff-grey brick piers of the two-storey base: 2025 crops w02-30 #98a096/#90988e and w06-120 #8f9999/#949e9b (bluish cast), the alt crop of w06-120 #a79172 (warm); drawn between'},
     brick: {slot: 'brick', measured: '#ddd6c9', why: 'the near-white cream brick of the upper storeys on the Middenlaan and SE fronts: the 2025 crops w02-30 and w06-120 saturate (#fbfbf5-#ffffff), the alt crop of w06-120 reads #e7ddcf; drawn #ddd6c9 so the city look keeps it pale instead of mapping it into the brick range'},

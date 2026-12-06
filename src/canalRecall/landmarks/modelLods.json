@@ -7867,5 +7867,17 @@
    "bytes": 29836,
    "triangles": 1444
   }
+ },
+ "parnassusweg-220": {
+  "sourceHash": "5a9d5f10b23f5ea2",
+  "buildVersion": 2,
+  "bytes": 69220,
+  "triangles": 4745,
+  "lod2": {
+   "sourceHash": "5a9d5f10b23f5ea2",
+   "buildVersion": 6,
+   "bytes": 20924,
+   "triangles": 1391
+  }
  }
 }

@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "id": "parnassusweg-220",
+ "pand": "0363100012153698",
+ "brief": "scripts/landmarks/parnassusweg-220-brief.md",
+ "signature": [
+  "e-tower-bays",
+  "e-slots",
+  "e-window-rhythm",
+  "e-entrance-e"
+ ],
+ "walls": [
+  {
+   "tag": "w01-267",
+   "bearing": 267,
+   "lengthM": 73.2,
+   "centre": [
+    4.8670365,
+    52.3409375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama: the west strip of the parcel was open-air parking (PDOK orthophoto 2024) and is a building site now; only hoarding drawn."
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 62.1,
+   "centre": [
+    4.8675235,
+    52.340627
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_16-00-26_00671",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-f-block",
+     "kind": "other",
+     "where": "the white relief-panel \"F\" block with glass-block panels and the green-glazed atrium box with the F sign, west of the tower",
+     "approxSizeM": [
+      45,
+      17
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-02_09-15-33_00549",
+     "skip": {
+      "reason": "gone",
+      "note": "demolished: an excavation in the 2025-09-29 panorama recording_2025-09-29_16-00-26_00671 and the current PDOK orthophoto; drawn as hoarding round the pit"
+     }
+    },
+    {
+     "id": "s-tower-end",
+     "kind": "window-shape",
+     "where": "south end of the tower: blank concrete between the corner windows",
+     "approxSizeM": [
+      16.5,
+      29.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_16-00-26_00671",
+     "how": "corner windows only on the narrow ends"
+    },
+    {
+     "id": "s-hoarding",
+     "kind": "other",
+     "where": "site hoarding round the excavation",
+     "approxSizeM": [
+      45,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_16-00-26_00671",
+     "how": "0.12 m white boards, 2.4 m, on the BAG south and west edges"
+    }
+   ]
+  },
+  {
+   "tag": "w03-87",
+   "bearing": 87,
+   "lengthM": 40,
+   "centre": [
+    4.867959,
+    52.3408245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_02332",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-tower-bays",
+     "kind": "other",
+     "where": "Parnassusweg front of the 29 m board-marked concrete tower: three bays of 11.4, 10.8 and 11.3 m",
+     "approxSizeM": [
+      40,
+      29.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_09-15-33_01030",
+     "how": "TOWER ring in the building frame; 3DBAG LoD2.2 roof parts for the height, plant box to 32.9 m"
+    },
+    {
+     "id": "e-slots",
+     "kind": "other",
+     "where": "two deep recessed slots (2.8 and 3.0 m wide) between the bays, each with a dark full-height glazed stair strip",
+     "approxSizeM": [
+      3,
+      29.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_09-15-33_01030",
+     "how": "1.6 m notches in the tower ring; 0.8 m dark strip cut into the slot back"
+    },
+    {
+     "id": "e-window-rhythm",
+     "kind": "window-shape",
+     "where": "every bay row: a 2.0 m square window at each end (cross frame, small-pane upper corner) and a four-light ribbon between, sharing the sill; the squares turn the corner into the slots",
+     "approxSizeM": [
+      11.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_09-15-33_01030",
+     "how": "bayOps() set 0.3 m into the wall, mullions() frames; corner returns as openings on the slot sides"
+    },
+    {
+     "id": "e-entrance-e",
+     "kind": "sign",
+     "where": "entrance at the foot of the north slot under a flat concrete canopy; white square panel with a black serif E on the canopy",
+     "approxSizeM": [
+      1.3,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-02_09-15-33_01030",
+     "how": "entrance(): canopy slab, white panel and a block-letter E (pixel font, not serif)"
+    },
+    {
+     "id": "e-hoarding",
+     "kind": "other",
+     "where": "white graffiti-covered site hoarding along the Parnassusweg pavement",
+     "approxSizeM": [
+      60,
+      2.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_02332",
+     "skip": {
+      "reason": "temporary",
+      "note": "building-site hoarding outside the BAG ring, on the pavement, during the museum works"
+     }
+    },
+    {
+     "id": "e-scaffold",
+     "kind": "other",
+     "where": "scaffolding and sheeting on the south end of the tower and the tower crane",
+     "approxSizeM": [
+      16,
+      30
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_02332",
+     "skip": {
+      "reason": "temporary",
+      "note": "renovation works 2025"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 25.5,
+   "centre": [
+    4.867627,
+    52.3413055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00233",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-courtroom-block",
+     "kind": "other",
+     "where": "closed concrete courtroom block: blank panels with vertical joints and a horizontal band, a dark recessed entrance",
+     "approxSizeM": [
+      24,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_06-51-56_00563",
+     "how": "north block; joints() strips, 1.2 m deep entrance recess"
+    }
+   ]
+  },
+  {
+   "tag": "w05-267",
+   "bearing": 267,
+   "lengthM": 18.3,
+   "centre": [
+    4.8674485,
+    52.341216
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-02_06-51-56_00306",
+   "capturedAt": "2024-09-02",
+   "checked": true,
+   "items": [],
+   "note": "West face of the west wing behind trees: concrete with ribbon windows, as the other wings."
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 18.1,
+   "centre": [
+    4.8678225,
+    52.341232
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00244",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-arm",
+     "kind": "window-shape",
+     "where": "east arm of the hall: concrete with grid windows on the upper floors",
+     "approxSizeM": [
+      11,
+      12.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_06-59-28_00244",
+     "how": "hall block ribbon rows"
+    }
+   ]
+  },
+  {
+   "tag": "w07-357",
+   "bearing": 357,
+   "lengthM": 17.3,
+   "centre": [
+    4.867131,
+    52.341271
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00226",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [],
+   "note": "North face of the north-west strip: parking and trees, building site now; hoarding drawn."
+  },
+  {
+   "tag": "w08-87",
+   "bearing": 87,
+   "lengthM": 16.7,
+   "centre": [
+    4.867266,
+    52.341201
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001789_pano_0002_000990",
+   "capturedAt": "2020-07-06",
+   "checked": true,
+   "items": [],
+   "note": "East face of the west wing seen through trees (2020): concrete, ribbon windows."
+  },
+  {
+   "tag": "w09-356",
+   "bearing": 356,
+   "lengthM": 12.5,
+   "centre": [
+    4.8673655,
+    52.34113
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-02_06-51-56_00307",
+   "capturedAt": "2024-09-02",
+   "checked": true,
+   "items": [],
+   "note": "North face of the west wing behind trees and a fence: concrete with windows."
+  },
+  {
+   "tag": "w10-87",
+   "bearing": 87,
+   "lengthM": 11.2,
+   "centre": [
+    4.8680525,
+    52.341079
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_02327",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-wing-boarded",
+     "kind": "other",
+     "where": "east face of the low wing with blue boarding in the stripped window openings",
+     "approxSizeM": [
+      18,
+      12.9
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_02327",
+     "skip": {
+      "reason": "temporary",
+      "note": "renovation boarding 2025"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w11-177",
+   "bearing": 177,
+   "lengthM": 10.4,
+   "centre": [
+    4.8679815,
+    52.341026
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00253",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [],
+   "note": "South face of the east arm over the low entrance court: concrete, ribbon windows (boarded in 2025)."
+  },
+  {
+   "tag": "w12-357",
+   "bearing": 357,
+   "lengthM": 10.2,
+   "centre": [
+    4.8679725,
+    52.3411265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00243",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-tower-end",
+     "kind": "window-shape",
+     "where": "north end of the tower: blank concrete with the corner windows at both edges",
+     "approxSizeM": [
+      16.5,
+      29.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00243",
+     "how": "corner windows only on the narrow ends"
+    },
+    {
+     "id": "n-low-wing-ribbons",
+     "kind": "window-shape",
+     "where": "three-storey concrete wing in front of the tower with wide grey-framed ribbon windows (stripped and boarded blue in 2025)",
+     "approxSizeM": [
+      18,
+      12.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-02_06-51-56_00573",
+     "how": "hall block, ribbon windows on a 5 m bay; blue boarding not drawn (temporary)"
+    }
+   ]
+  },
+  {
+   "tag": "w13-357",
+   "bearing": 357,
+   "lengthM": 4.4,
+   "centre": [
+    4.867863,
+    52.341152
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00240",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [],
+   "note": "Short return of the low wing, concrete."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "PDOK Luchtfoto RGB (2024_orthoHR, Actueel_orthoHR)",
+   "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Wikipedia: Parnassusweg 220",
+   "url": "https://nl.wikipedia.org/wiki/Parnassusweg_220",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}
