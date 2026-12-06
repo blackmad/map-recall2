@@ -1319,6 +1319,24 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'tweede-hugo-de-grootstraat-43': {
     sandstone: {slot: 'stucco', measured: '#b7b2a7', why: 'palette name only: the pale blinds drawn behind the glazed storey (w01-114 2019 #847f76 overcast; 2022 and 2025 curtains), not sandstone (lane hand-blocks-e-20261123)'},
   },
+  // Lane big-r3-20261206: the Burgerziekenhuis (Linnaeusstraat 89). The 2025 recording crops are desaturated (brick reads
+  // #706d67-#77746f neutral, 2025-06 and 2024-09); the 2022 TMX crop of the south-west front reads #453434 warm in shade. Drawn
+  // between: a dull brown brick. Awnings are paint (cover parts: they hide window heads on purpose, as in the photos).
+  'burgerziekenhuis': {
+    brick: {slot: 'brick', measured: '#715d56', why: 'the dark brown brick (2025 crops #706d67-#77746f desaturated, 2022 TMX7316010203-002582 #453434 shade, warm): a dull brown between them'},
+    sandstone: {slot: 'stone', measured: '#cdbf9f', why: 'palette name only: the cream sandstone courses, voussoirs and pediments (2025 front crops, about 1.7 x the brick)'},
+    white: {slot: 'stucco', measured: '#e6e2d8', why: 'palette name only: the white painted cornice, consoles, dormer surrounds, porch columns and entablature'},
+    ochre: {slot: 'stucco', measured: '#e3dfd5', why: 'palette name only: the white painted timber bodies, sills and pediments of the dormers, the clock aedicule and the porch pedestals and urns (solids, not openings)'},
+    frame: {slot: 'frame', measured: '#e8e6df', why: 'the white window frames and mullions'},
+    stone: {slot: 'stone', measured: '#77746e', why: 'the grey natural-stone plinth, balcony slabs and column bases'},
+    slate: {slot: 'roofTile', measured: '#4d4f52', why: 'palette name only: the dark grey glazed tiles of the mansard (all front crops) and the dormer spires'},
+    concrete: {slot: 'bitumen', measured: '#6f6f6b', why: 'palette name only: the flat roof tops behind the mansard'},
+    red: {slot: 'paint', measured: '#b0665a', why: 'palette name only: the red stripes of the awnings (2022 TMX crop, the 2025 crops paler)'},
+    pink: {slot: 'paint', measured: '#e8dccb', why: 'palette name only: the cream stripes of the awnings'},
+    dark: {slot: 'paint', why: 'palette name only: the clock ring and the porch lettering'},
+    bronze: {slot: 'paint', measured: '#2e2d2c', why: 'palette name only: the black wrought-iron railings of the balconies and the porch terrace (cover parts in front of the windows, not openings)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   // Lane big-r3-20261206: IJdock's Openbaar Ministerie. Pale panel cladding: without a measured tint the city look pulls these
   // names into its stone/brick ranges. Tones from the rectified crops (artifacts/tall/openbaar-ministerie-ijdok, 20 px/m), wall-only
   // row medians, scaled so the top grey band of the overcast 2020 north-east crop (#959594) meets the court's light panels next door.

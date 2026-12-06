@@ -1,5 +1,5 @@
 {
-  "toolchain": "79fce8a0409cdf9f7dcff38cbc832e55ede7d3977dabcb7391f5b1fec14d27ab",
+  "toolchain": "c216b7815c68c1a775894015bf6bde57dc398aa688e01fcab4db55fb51639ac0",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -81,6 +81,7 @@
     "bulldog-first": "94304d8b21f8de822b8c561848799f62bab00804b84bb955d8da356dcc887ee9",
     "bungehuis": "be8be1747db00b13c3effe00949d7294b30678cecbf67049112ff37584f5c6e3",
     "burgerweeshuis-van-eyck": "fa94b81debdca7c3d37ab5c6a6846ff54550260133d5d19096c3443d168ad4b2",
+    "burgerziekenhuis": "700c4bb6edaba7082c597d318971992fbe981fa046601a00935f5fbb7b438b7a",
     "byzantium": "cc6dc7c69ec597e0feda19e5bdb1fc76d2a6afb645ca2b3ed364346ea4b72481",
     "cafe-kobalt": "c5e75f49076aff22a5d99ba6b295736b390780f2eefb2056ab4654570f559c9e",
     "cafe-riche-rokin": "630f81cf46ebb34e78bce8c02c5e43fc2ec184ca5891d82813ccbeab384c1885",

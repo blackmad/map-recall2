@@ -1146,6 +1146,21 @@
       "version": "0f4f0fb07e57d60d",
       "dateSource": "asset-update"
     },
+    "burgerziekenhuis": {
+      "updatedAt": "2026-12-06T13:03:10.373Z",
+      "version": "53110478a6707711",
+      "dateSource": "asset-update"
+    },
+    "burgerziekenhuis.lod1": {
+      "updatedAt": "2026-12-06T13:03:14.643Z",
+      "version": "0806bf331dc99737",
+      "dateSource": "asset-update"
+    },
+    "burgerziekenhuis.lod2": {
+      "updatedAt": "2026-12-06T13:03:15.749Z",
+      "version": "737d83437909466d",
+      "dateSource": "asset-update"
+    },
     "byzantium": {
       "updatedAt": "2026-11-02T01:56:47.655Z",
       "version": "a822e4ba8235da70",

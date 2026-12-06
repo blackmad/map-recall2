@@ -1,0 +1,34 @@
+{
+ "id": "burgerziekenhuis",
+ "name": "Burgerziekenhuis (Hotel The Manor)",
+ "heightMetres": 18,
+ "bagYear": 1891,
+ "galleryView": {
+  "theta": 5.2,
+  "phi": 1.2
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells of BAG panden 0363100012233501 (the Linnaeusstraat block) and 0363100012061730 (the north wing), one verblijfsobject, Linnaeusstraat 89 (BAG CC0, 3DBAG CC BY 4.0), in native east/south metres (scripts/landmarks/burgerziekenhuis-footprints.json, burgerziekenhuis-prepare.ts); the fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 40 px/m on the facade-ring frames: recording_2025-06-20_09-22-37_00567, _00570, _00572, _00575, _00576 (Linnaeusstraat front), recording_2025-09-26_09-39-19_01918 and recording_2024-09-16_10-54-06_02353 (north wing), recording_2025-09-26_09-39-19_02155, _02157, _02163, _02164 and TMX7316010203-002582_pano_0012_001726 (2022, sides and rear); history from https://nl.wikipedia.org/wiki/Burgerziekenhuis. Per wall in scripts/landmarks/burgerziekenhuis-inventory.json.",
+ "materialOverrides": {
+  "brick": "#715d56",
+  "sandstone": "#cdbf9f",
+  "white": "#e6e2d8",
+  "frame": "#e8e6df",
+  "stone": "#77746e",
+  "slate": "#4d4f52",
+  "concrete": "#6f6f6b",
+  "glass": "#3b4348",
+  "dark": "#2b2a2a",
+  "red": "#b0665a",
+  "pink": "#e8dccb",
+  "ochre": "#e3dfd5",
+  "bronze": "#2e2d2c"
+ },
+ "attribution": {
+  "title": "Former Burgerziekenhuis, Linnaeusstraat 89, Amsterdam (Dolf van Gendt, opened 1891; Hotel The Manor since 2012)",
+  "author": "Map Recall",
+  "sourceUrl": "https://nl.wikipedia.org/wiki/Burgerziekenhuis",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the two BAG outlines (CC0): windows set into the brick with reveals under segmental heads of alternating cream and brick voussoirs and little pediments, cream courses, the white bracketed cornice, red-and-cream striped awnings, balconies with iron railings, the columned porch with its terrace and lettering, the dormers with spires and the clock aedicule. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

@@ -119586,5 +119586,328 @@
     ]
    ]
   }
+ },
+ {
+  "id": "burgerziekenhuis",
+  "name": "Burgerziekenhuis (Hotel The Manor)",
+  "modelUrl": "./models/burgerziekenhuis.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012233501",
+   "NL.IMBAG.Pand.0363100012061730"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92637789,
+    52.35916618
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 77.3,
+   "widthMetres": 42.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.92637789,
+    52.35916618
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells of BAG panden 0363100012233501 (the Linnaeusstraat block) and 0363100012061730 (the north wing), one verblijfsobject, Linnaeusstraat 89 (BAG CC0, 3DBAG CC BY 4.0), in native east/south metres (scripts/landmarks/burgerziekenhuis-footprints.json, burgerziekenhuis-prepare.ts); the fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 40 px/m on the facade-ring frames: recording_2025-06-20_09-22-37_00567, _00570, _00572, _00575, _00576 (Linnaeusstraat front), recording_2025-09-26_09-39-19_01918 and recording_2024-09-16_10-54-06_02353 (north wing), recording_2025-09-26_09-39-19_02155, _02157, _02163, _02164 and TMX7316010203-002582_pano_0012_001726 (2022, sides and rear); history from https://nl.wikipedia.org/wiki/Burgerziekenhuis. Per wall in scripts/landmarks/burgerziekenhuis-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "theta": 5.2,
+   "phi": 1.2
+  },
+  "bagYear": 1891,
+  "materialOverrides": {
+   "brick": "#715d56",
+   "sandstone": "#cdbf9f",
+   "white": "#e6e2d8",
+   "frame": "#e8e6df",
+   "stone": "#77746e",
+   "slate": "#4d4f52",
+   "concrete": "#6f6f6b",
+   "glass": "#3b4348",
+   "dark": "#2b2a2a",
+   "red": "#b0665a",
+   "pink": "#e8dccb",
+   "ochre": "#e3dfd5",
+   "bronze": "#2e2d2c"
+  },
+  "attribution": {
+   "title": "Former Burgerziekenhuis, Linnaeusstraat 89, Amsterdam (Dolf van Gendt, opened 1891; Hotel The Manor since 2012)",
+   "author": "Map Recall",
+   "sourceUrl": "https://nl.wikipedia.org/wiki/Burgerziekenhuis",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the two BAG outlines (CC0): windows set into the brick with reveals under segmental heads of alternating cream and brick voussoirs and little pediments, cream courses, the white bracketed cornice, red-and-cream striped awnings, balconies with iron railings, the columned porch with its terrace and lettering, the dormers with spires and the clock aedicule. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9266044,
+       52.3591432
+      ],
+      [
+       4.9265422,
+       52.3592425
+      ],
+      [
+       4.9264644,
+       52.3592237
+      ],
+      [
+       4.9264661,
+       52.3592211
+      ],
+      [
+       4.9264323,
+       52.3592128
+      ],
+      [
+       4.9264293,
+       52.3592175
+      ],
+      [
+       4.9264091,
+       52.3592494
+      ],
+      [
+       4.9263847,
+       52.3592436
+      ],
+      [
+       4.9263785,
+       52.3592532
+      ],
+      [
+       4.9263692,
+       52.3592677
+      ],
+      [
+       4.9263595,
+       52.3592829
+      ],
+      [
+       4.9263498,
+       52.359298
+      ],
+      [
+       4.9263402,
+       52.3593131
+      ],
+      [
+       4.9263279,
+       52.3593323
+      ],
+      [
+       4.9263029,
+       52.3593713
+      ],
+      [
+       4.9263086,
+       52.3593727
+      ],
+      [
+       4.9263025,
+       52.3593827
+      ],
+      [
+       4.9262639,
+       52.3594418
+      ],
+      [
+       4.9262614,
+       52.3594412
+      ],
+      [
+       4.9260522,
+       52.3593901
+      ],
+      [
+       4.9260959,
+       52.3593217
+      ],
+      [
+       4.9261018,
+       52.3593231
+      ],
+      [
+       4.9261723,
+       52.3592129
+      ],
+      [
+       4.9261794,
+       52.3592017
+      ],
+      [
+       4.9262043,
+       52.3591629
+      ],
+      [
+       4.9261948,
+       52.3591605
+      ],
+      [
+       4.9262589,
+       52.3590593
+      ],
+      [
+       4.9262685,
+       52.3590616
+      ],
+      [
+       4.92637,
+       52.3589013
+      ],
+      [
+       4.9263642,
+       52.3588999
+      ],
+      [
+       4.9264077,
+       52.3588315
+      ],
+      [
+       4.9264098,
+       52.358832
+      ],
+      [
+       4.9265148,
+       52.3588571
+      ],
+      [
+       4.9266197,
+       52.3588822
+      ],
+      [
+       4.9265766,
+       52.358951
+      ],
+      [
+       4.9265708,
+       52.3589496
+      ],
+      [
+       4.9265471,
+       52.3589871
+      ],
+      [
+       4.9264898,
+       52.3590778
+      ],
+      [
+       4.9265142,
+       52.3590836
+      ],
+      [
+       4.9264944,
+       52.3591148
+      ],
+      [
+       4.9264912,
+       52.3591198
+      ],
+      [
+       4.9265261,
+       52.3591281
+      ],
+      [
+       4.9265278,
+       52.3591255
+      ],
+      [
+       4.9266044,
+       52.3591432
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9266034,
+       52.3595242
+      ],
+      [
+       4.9265638,
+       52.3595144
+      ],
+      [
+       4.9265556,
+       52.359527
+      ],
+      [
+       4.9264866,
+       52.3595102
+      ],
+      [
+       4.9263421,
+       52.3594749
+      ],
+      [
+       4.9263004,
+       52.3594647
+      ],
+      [
+       4.9262988,
+       52.3594672
+      ],
+      [
+       4.9262519,
+       52.3594558
+      ],
+      [
+       4.9262614,
+       52.3594412
+      ],
+      [
+       4.9262639,
+       52.3594418
+      ],
+      [
+       4.9263025,
+       52.3593827
+      ],
+      [
+       4.9263485,
+       52.3593937
+      ],
+      [
+       4.9263799,
+       52.3593447
+      ],
+      [
+       4.9263922,
+       52.3593255
+      ],
+      [
+       4.9264002,
+       52.3593274
+      ],
+      [
+       4.9266494,
+       52.3593872
+      ],
+      [
+       4.9266361,
+       52.3594076
+      ],
+      [
+       4.9266747,
+       52.3594171
+      ],
+      [
+       4.9266034,
+       52.3595242
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
