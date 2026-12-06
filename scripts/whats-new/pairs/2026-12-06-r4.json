@@ -1,0 +1,61 @@
+{
+ "about": "What's New 2026-12-06 round 4 (tests/e2e/whats-new-pair.spec.ts). before.ref 12c183d10e is main before the round-4 build. Own engine, cockpit view, HUD off. IJdock Wonen from the IJdok street at its south end looking up the street (faceDeg 350, zoom 0.5), so its SW street front, the two pointed gables and the balcony boxes are in view (from the north end the gables read flatter). Volewijkshof from the Gentiaanplein street south-west of the Mosveld square, facing NNE (faceDeg 20, zoom 0.6), so the SW shop front runs across the frame with the NW tower at its left end; Mosveld poses along the front showed it edge-on.",
+ "pairs": [
+  {
+   "name": "ijdock-wonen",
+   "centre": [
+    4.89471836,
+    52.38463396
+   ],
+   "standDeg": 184.05,
+   "standM": 22.3,
+   "before": {
+    "ref": "12c183d10e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 350,
+   "camZoom": 0.5
+  },
+  {
+   "name": "volewijkshof",
+   "centre": [
+    4.91431354,
+    52.39102771
+   ],
+   "standDeg": 217.62,
+   "standM": 97.3,
+   "before": {
+    "ref": "12c183d10e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 20,
+   "camZoom": 0.6
+  }
+ ]
+}

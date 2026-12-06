@@ -3,6 +3,38 @@
   "notes": [
     {
       "date": "2026-12-06",
+      "title": "The stepped housing block at IJdock",
+      "text": "The housing block at IJdok 51–181 was a flat-topped brown box. It now has its steep pointed gables, dark grey-green brick, French windows with brown shutters, and balcony boxes jutting out from the street front.",
+      "where": [
+        4.8947,
+        52.3846
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-ijdock-wonen.jpg",
+          "alt": "The IJdock housing block before and after",
+          "caption": "Before | after: up the IJdok street."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Volewijkshof in Noord",
+      "text": "The long shopping and housing block by the Mosveld was a grey generic slab. It now has its dark red-brown brick, the glazed shop base, deep loggias, and the tall brick tower with oval holes at its north-west corner.",
+      "where": [
+        4.9143,
+        52.391
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-volewijkshof.jpg",
+          "alt": "Volewijkshof before and after",
+          "caption": "Before | after: the shop front from the Gentiaanplein side."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "title": "The Burgerziekenhuis on the Linnaeusstraat",
       "text": "The 1891 city hospital by Dolf van Gendt, now Hotel The Manor, was a plain ochre block. It now has its dark red brick with cream bands, red-and-white striped awnings over the windows, decorated window heads, a mansard roof with dormers and spires, the clock in the middle and the columned porch.",
       "where": [
