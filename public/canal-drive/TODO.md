@@ -391,6 +391,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **hotel-arena:** a sliver of the scanned ridge still shows beside the turret; the round corner tower's windows and cone are missing; the chapel windows are generic; the modern south-west wing should be light ribbed brick.
 - **de-walvis:** the zinc shingle joints are missing. It declares `throughPassages` for the open undercrofts (audit see-through exemption); confirm in a ride that it reads right.
 - **Burgerziekenhuis** (Linnaeusstraat 89) is unstarted (the east lane's stretch goal).
+- **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
+- **leonardo-rembrandtpark** sits near the budget (36.6k triangles, 452 KB); the logo is red panels, not the real Leonardo mark.
 
 ## Glass leftovers (P2, after city glass 2026-12-02)
 

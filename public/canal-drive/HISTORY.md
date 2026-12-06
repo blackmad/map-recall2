@@ -1,12 +1,15 @@
 # Canal Recall — what is built
 
-## Five new landmarks and the modern-front re-grid (2026-12-06)
+## Eight new landmarks and the modern-front re-grid (2026-12-06)
 
 - **New models:**
   - paleis-van-justitie (Prinsengracht 434–436): the 3DBAG shell with its fronts cut out (`cutWallBand`) and redrawn. Pilasters, balustrades, arched doors, the 19th-century wing and tower.
   - gerechtshof-ijdok and ijdock-office: the IJdock court and office tower. The hotel there was already room-mate-aitana. Kit: `holeShellWalls`, `mergePlaneWalls`, `fitWallPlane` in canal-front-kit.
   - hotel-arena ('s-Gravesandestraat 51): stepped gables with scrolls (`scrollStepGable.ts`), porch, turret. It shadows the recipe building `ordinary-0363100012236788`.
   - de-walvis (Sporenburg): zinc ring on stilts with lifted ends; `outlineHoledWall.ts` cuts set-in openings in non-rectangular walls.
+  - rechtbank-amsterdam (Parnassusweg 280, KAAN 2020): two blocks in a bronze grid that tightens with height, stone fins on the garden side.
+  - leonardo-rembrandtpark (Staalmeesterslaan 410, 1972): a banded tower plus the Hotelschool low-rise around its courtyards.
+  - noma-house (Gustav Mahlerlaan 1200, 2018): limestone with two-storey frames on a travertine base. Kit: `block-massing-kit.ts` draws touching blocks with openings hidden behind neighbours.
   - Not built: the Pintohuis, which already existed as huis-de-pinto.
 - **Re-grid:**
   - `planeRuns.ts` lays one window grid per straight wall across 3DBAG pieces; hand-block-kit gained `runGrid` and `wallFor`.
