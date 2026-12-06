@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "id": "diamantbuurt-granaatstraat",
+ "pand": "0363100012062737",
+ "brief": "scripts/landmarks/diamantbuurt-granaatstraat-brief.md",
+ "signature": [
+  "g-hex-lights",
+  "g-window-grid",
+  "g-doors",
+  "g-tile-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 12.1,
+   "centre": [
+    4.9069735,
+    52.350033
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-78",
+   "bearing": 78,
+   "lengthM": 12,
+   "centre": [
+    4.9069205,
+    52.3501775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-78",
+   "bearing": 78,
+   "lengthM": 12,
+   "centre": [
+    4.9068676,
+    52.3503215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-78",
+   "bearing": 78,
+   "lengthM": 12,
+   "centre": [
+    4.906814,
+    52.3504655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-348",
+   "bearing": 348,
+   "lengthM": 8.6,
+   "centre": [
+    4.9066995,
+    52.3506005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01592",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "g-hex-lights",
+     "kind": "window-shape",
+     "where": "stacked elongated hexagon landing lights in cream surrounds over each entrance, the largest under the eaves",
+     "approxSizeM": [
+      1.4,
+      0.58
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "hexLights()/hexPlate(): a set-in rectangular light behind a cream hexagon ring with a dark infill, three sizes"
+    },
+    {
+     "id": "g-window-grid",
+     "kind": "window-shape",
+     "where": "cream windows on a 2.9 m pitch, three storeys",
+     "approxSizeM": [
+      1.55,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "flats builder columns() on each outer run, absRows storey rows, set in 15 cm"
+    },
+    {
+     "id": "g-doors",
+     "kind": "other",
+     "where": "single dark-green door with a cream head",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "set-in door opening, green, cream head slab"
+    },
+    {
+     "id": "g-tile-roof",
+     "kind": "other",
+     "where": "red pantile roof with dormers behind the eaves",
+     "approxSizeM": [
+      30,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "the 3DBAG roof planes in tile red; dormers as far as the shell has them"
+    },
+    {
+     "id": "g-plinth",
+     "kind": "other",
+     "where": "darker brick plinth to the ground-window sills",
+     "approxSizeM": [
+      30,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "plinthBand 1.0 m, 8 cm proud"
+    },
+    {
+     "id": "g-corner-piers",
+     "kind": "other",
+     "where": "dark-brick piers at the corners and bowed ends, rising a little over the eaves (drawn to the roof edge)",
+     "approxSizeM": [
+      0.45,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "decor(): a pier slab at each end of a run longer than 5 m"
+    },
+    {
+     "id": "g-hoist-beams",
+     "kind": "other",
+     "where": "rust-red hoist beams tilted up at the eaves",
+     "approxSizeM": [
+      0.12,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "how": "decor(): a tilted box over every other window column"
+    },
+    {
+     "id": "g-ground-surrounds",
+     "kind": "other",
+     "where": "projecting brick surrounds round the ground-storey windows",
+     "approxSizeM": [
+      1.9,
+      2.0
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_01592",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 6 cm brick lip; the set-in window and the plinth carry the ground storey at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-258",
+   "bearing": 258,
+   "lengthM": 7.8,
+   "centre": [
+    4.9068245,
+    52.350088
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01360",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-257",
+   "bearing": 257,
+   "lengthM": 7.7,
+   "centre": [
+    4.9067705,
+    52.3502325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01355",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-257",
+   "bearing": 257,
+   "lengthM": 7.7,
+   "centre": [
+    4.9066645,
+    52.3505205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01587",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-257",
+   "bearing": 257,
+   "lengthM": 7.6,
+   "centre": [
+    4.9068775,
+    52.3499435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01362",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-258",
+   "bearing": 258,
+   "lengthM": 7.6,
+   "centre": [
+    4.9067175,
+    52.3503765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01584",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-168",
+   "bearing": 168,
+   "lengthM": 7.1,
+   "centre": [
+    4.90725,
+    52.349787
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01373",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal monument register 200016 (Saffierstraat blocks, J.C. van Epen)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/bcdd285e-1ccd-49ba-aab9-6339fa2479ae?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (gordel) object 10789",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

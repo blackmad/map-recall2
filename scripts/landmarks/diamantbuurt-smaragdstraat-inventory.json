@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "diamantbuurt-smaragdstraat",
+ "pand": "0363100012066159",
+ "brief": "scripts/landmarks/diamantbuurt-smaragdstraat-brief.md",
+ "signature": [
+  "s-crowns",
+  "s-stair-lights",
+  "s-window-grid",
+  "s-porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-348",
+   "bearing": 348,
+   "lengthM": 82.3,
+   "centre": [
+    4.906881,
+    52.351422
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01195",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-crowns",
+     "kind": "tower",
+     "where": "over every stair bay: two drums corbelled out under the eaves, rising about 3 m over the roof, their tops falling back in a curve",
+     "approxSizeM": [
+      4.6,
+      6.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "crown(): two closed half-cylinders on half-cone corbels with half-dome caps, a curved extruded roof falling 4.5 m back to the eaves, a cream-framed light in each drum"
+    },
+    {
+     "id": "s-stair-lights",
+     "kind": "window-shape",
+     "where": "twin slender stair lights over the entrances, first floor to the third, pointed cream feet",
+     "approxSizeM": [
+      1.0,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "twinLights(): two set-in 0.36 m openings with storey bars per door column; cream diamond feet"
+    },
+    {
+     "id": "s-window-grid",
+     "kind": "window-shape",
+     "where": "wide cream three-light windows on a 4.6 m pitch, every storey",
+     "approxSizeM": [
+      1.9,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "flats builder columns() on each outer run, absRows storey rows, set in 15 cm"
+    },
+    {
+     "id": "s-porches",
+     "kind": "canopy",
+     "where": "dark-brick porch round each pair of green doors",
+     "approxSizeM": [
+      3.2,
+      2.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "decor(): two jambs and a lintel 0.35 m proud in the dark brick"
+    },
+    {
+     "id": "s-doors",
+     "kind": "other",
+     "where": "paired dark-green doors",
+     "approxSizeM": [
+      2.0,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "set-in door opening, green, two leaves"
+    },
+    {
+     "id": "s-hoist-beams",
+     "kind": "other",
+     "where": "rust-red hoist beams tilted up at the eaves",
+     "approxSizeM": [
+      0.12,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "decor(): a tilted box over every other window column"
+    },
+    {
+     "id": "s-round-corners",
+     "kind": "other",
+     "where": "rounded street corners with oval and small attic lights",
+     "approxSizeM": [
+      12,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "the 3DBAG facets of the curve, one window column per facet; the oval attic lights are not drawn"
+    },
+    {
+     "id": "s-corner-towers",
+     "kind": "tower",
+     "where": "half-round stair towers rising above the roof at some corners",
+     "approxSizeM": [
+      2.6,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01195",
+     "how": "the 3DBAG shell volume of the tower in brick; no windows on it"
+    }
+   ]
+  },
+  {
+   "tag": "w02-168",
+   "bearing": 168,
+   "lengthM": 12.6,
+   "centre": [
+    4.906418,
+    52.3512685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01660",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 11.8,
+   "centre": [
+    4.907616,
+    52.351525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01184",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-251",
+   "bearing": 251,
+   "lengthM": 11.4,
+   "centre": [
+    4.9061925,
+    52.3512555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01666",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-161",
+   "bearing": 161,
+   "lengthM": 9.9,
+   "centre": [
+    4.9062995,
+    52.3512025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01660",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-167",
+   "bearing": 167,
+   "lengthM": 8.7,
+   "centre": [
+    4.9068415,
+    52.351327
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-167",
+   "bearing": 167,
+   "lengthM": 8.7,
+   "centre": [
+    4.9072364,
+    52.351382
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-168",
+   "bearing": 168,
+   "lengthM": 8.7,
+   "centre": [
+    4.907434,
+    52.3514095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-168",
+   "bearing": 168,
+   "lengthM": 8.7,
+   "centre": [
+    4.907039,
+    52.3513545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-168",
+   "bearing": 168,
+   "lengthM": 8.7,
+   "centre": [
+    4.906652,
+    52.3512775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-168",
+   "bearing": 168,
+   "lengthM": 8.5,
+   "centre": [
+    4.907707,
+    52.3513935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01173",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-78",
+   "bearing": 78,
+   "lengthM": 8,
+   "centre": [
+    4.9077551,
+    52.351437
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01177",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal monument register 200016 (Saffierstraat blocks, J.C. van Epen)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/bcdd285e-1ccd-49ba-aab9-6339fa2479ae?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (gordel) object 10787",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

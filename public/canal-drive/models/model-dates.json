@@ -1531,6 +1531,21 @@
       "version": "23e269838cccc977",
       "dateSource": "asset-update"
     },
+    "cooperatiehof": {
+      "updatedAt": "2026-12-06T20:52:34.127Z",
+      "version": "cb77626dd4d48408",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod1": {
+      "updatedAt": "2026-12-06T21:45:16.323Z",
+      "version": "fc45af09fd9a04c8",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod2": {
+      "updatedAt": "2026-12-06T21:45:16.323Z",
+      "version": "42b5c3524b1b215c",
+      "dateSource": "asset-update"
+    },
     "coymanshuis": {
       "updatedAt": "2026-10-20T10:16:53.321Z",
       "version": "01eb50d717491f69",
@@ -2194,6 +2209,66 @@
     "diamant-museum.lod2": {
       "updatedAt": "2026-11-15T09:10:17.364Z",
       "version": "b5195e7c1ae72874",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-amsteldijk": {
+      "updatedAt": "2026-12-06T23:11:58.065Z",
+      "version": "44a2c3d9bd62fd8b",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-amsteldijk.lod1": {
+      "updatedAt": "2026-12-06T23:12:00.414Z",
+      "version": "0b10f93c96bf9fcb",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-amsteldijk.lod2": {
+      "updatedAt": "2026-12-06T23:12:02.284Z",
+      "version": "feacda315dd03e38",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-granaatstraat": {
+      "updatedAt": "2026-12-06T22:53:50.669Z",
+      "version": "70014814a235ad8b",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-granaatstraat.lod1": {
+      "updatedAt": "2026-12-06T23:11:09.466Z",
+      "version": "efb2ad9a38f5292c",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-granaatstraat.lod2": {
+      "updatedAt": "2026-12-06T23:11:11.125Z",
+      "version": "9977e30df8757499",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-israelskade": {
+      "updatedAt": "2026-12-06T22:53:37.851Z",
+      "version": "a1433ddea1539e36",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-israelskade.lod1": {
+      "updatedAt": "2026-12-06T23:11:11.655Z",
+      "version": "bb01a7b5c94d43cf",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-israelskade.lod2": {
+      "updatedAt": "2026-12-06T23:11:13.448Z",
+      "version": "0edb001fe96adf91",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-smaragdstraat": {
+      "updatedAt": "2026-12-06T23:14:21.199Z",
+      "version": "7ad47154b608c020",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-smaragdstraat.lod1": {
+      "updatedAt": "2026-12-06T23:14:22.637Z",
+      "version": "3e313797e4a7048d",
+      "dateSource": "asset-update"
+    },
+    "diamantbuurt-smaragdstraat.lod2": {
+      "updatedAt": "2026-12-06T23:14:23.899Z",
+      "version": "83d7407616f92384",
       "dateSource": "asset-update"
     },
     "dikker-thijs-leidsestraat": {
@@ -3236,6 +3311,81 @@
       "version": "a294dca92b24c655",
       "dateSource": "asset-update"
     },
+    "harmoniehof-coenen": {
+      "updatedAt": "2026-12-06T20:23:53.521Z",
+      "version": "6f554deed8ac6bed",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod1": {
+      "updatedAt": "2026-12-06T20:24:15.162Z",
+      "version": "5bf612d3bc54c29f",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod2": {
+      "updatedAt": "2026-12-06T20:24:21.095Z",
+      "version": "3945d61c377c8f14",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord": {
+      "updatedAt": "2026-12-06T19:41:03.940Z",
+      "version": "c1f4f65291579725",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord.lod1": {
+      "updatedAt": "2026-12-06T19:41:56.460Z",
+      "version": "40099567ead8c959",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord.lod2": {
+      "updatedAt": "2026-12-06T19:41:59.168Z",
+      "version": "d4be2dba30734d2e",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal": {
+      "updatedAt": "2026-12-06T20:38:49.724Z",
+      "version": "6504ddddb43bf013",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod1": {
+      "updatedAt": "2026-12-06T20:38:51.493Z",
+      "version": "7ac501b6b9cd59c0",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod2": {
+      "updatedAt": "2026-12-06T20:38:53.886Z",
+      "version": "ec6bbe5558aec88b",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west": {
+      "updatedAt": "2026-12-06T20:23:53.396Z",
+      "version": "7323a330d350f634",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod1": {
+      "updatedAt": "2026-12-06T20:24:15.129Z",
+      "version": "39780ec82002a168",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod2": {
+      "updatedAt": "2026-12-06T20:24:20.373Z",
+      "version": "642ee3318356df96",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid": {
+      "updatedAt": "2026-12-06T19:41:04.328Z",
+      "version": "0e8f157eafc3a61c",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid.lod1": {
+      "updatedAt": "2026-12-06T19:41:56.492Z",
+      "version": "cf2037e621c8021e",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid.lod2": {
+      "updatedAt": "2026-12-06T19:42:01.711Z",
+      "version": "9e7529d75aa0b9c1",
+      "dateSource": "asset-update"
+    },
     "hart-museum": {
       "updatedAt": "2026-10-20T10:12:23.749Z",
       "version": "e5b49b2b94517146",
@@ -3636,14 +3786,44 @@
       "version": "0b1b69bbc830b6ad",
       "dateSource": "asset-update"
     },
+    "hoofdweg-kramer.lod1": {
+      "updatedAt": "2026-12-06T21:45:16.605Z",
+      "version": "05ce60c314922dcd",
+      "dateSource": "asset-update"
+    },
+    "hoofdweg-kramer.lod2": {
+      "updatedAt": "2026-12-06T21:45:16.606Z",
+      "version": "9d64d17646d302f3",
+      "dateSource": "asset-update"
+    },
     "hoofdweg-wijdeveld-oost": {
       "updatedAt": "2026-12-06T21:19:37.867Z",
       "version": "e55ecd038a4aca86",
       "dateSource": "asset-update"
     },
+    "hoofdweg-wijdeveld-oost.lod1": {
+      "updatedAt": "2026-12-06T21:45:16.609Z",
+      "version": "f54c5ca88a1c40e5",
+      "dateSource": "asset-update"
+    },
+    "hoofdweg-wijdeveld-oost.lod2": {
+      "updatedAt": "2026-12-06T21:45:16.609Z",
+      "version": "ab32f2276dd8f670",
+      "dateSource": "asset-update"
+    },
     "hoofdweg-wijdeveld-west": {
       "updatedAt": "2026-12-06T21:19:37.772Z",
       "version": "ebe273fc065021a0",
+      "dateSource": "asset-update"
+    },
+    "hoofdweg-wijdeveld-west.lod1": {
+      "updatedAt": "2026-12-06T21:45:16.611Z",
+      "version": "bc4d24b565159509",
+      "dateSource": "asset-update"
+    },
+    "hoofdweg-wijdeveld-west.lod2": {
+      "updatedAt": "2026-12-06T21:45:16.611Z",
+      "version": "79d56578b8462008",
       "dateSource": "asset-update"
     },
     "hortus-greenhouses": {
@@ -5297,13 +5477,13 @@
       "dateSource": "asset-update"
     },
     "molenwerf-2-10.lod1": {
-      "updatedAt": "2026-12-06T19:42:25.786Z",
-      "version": "6920b56c7b042979",
+      "updatedAt": "2026-12-06T21:45:16.794Z",
+      "version": "10a06204ec1082b7",
       "dateSource": "asset-update"
     },
     "molenwerf-2-10.lod2": {
-      "updatedAt": "2026-12-06T19:42:33.952Z",
-      "version": "0e784ec27cf1a9a6",
+      "updatedAt": "2026-12-06T21:45:16.795Z",
+      "version": "79286c613a02583e",
       "dateSource": "asset-update"
     },
     "mondriaan-tower": {
@@ -8537,13 +8717,13 @@
       "dateSource": "asset-update"
     },
     "van-hallstraat-oost.lod1": {
-      "updatedAt": "2026-12-06T20:52:37.016Z",
-      "version": "c9e9b391f6d1c40b",
+      "updatedAt": "2026-12-06T21:45:18.508Z",
+      "version": "f3ed2ff2f1a65f95",
       "dateSource": "asset-update"
     },
     "van-hallstraat-oost.lod2": {
-      "updatedAt": "2026-12-06T20:52:39.759Z",
-      "version": "f452578a2448b0d4",
+      "updatedAt": "2026-12-06T21:45:18.508Z",
+      "version": "dc41b7443b8744d5",
       "dateSource": "asset-update"
     },
     "van-hallstraat-west": {
@@ -9432,13 +9612,13 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.655Z",
-      "version": "d560cdf0690c8b5c",
+      "updatedAt": "2026-12-06T21:45:18.623Z",
+      "version": "eda6699b73fa0850",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost.lod2": {
-      "updatedAt": "2026-12-06T19:42:27.038Z",
-      "version": "0f1bda041ea457d6",
+      "updatedAt": "2026-12-06T21:45:18.623Z",
+      "version": "daecde6915c76044",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west": {
@@ -9447,13 +9627,13 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.622Z",
-      "version": "8fbab1de1b422949",
+      "updatedAt": "2026-12-06T21:45:18.626Z",
+      "version": "f7b12e6daf95b01a",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west.lod2": {
-      "updatedAt": "2026-12-06T19:42:25.934Z",
-      "version": "16839a82732fced7",
+      "updatedAt": "2026-12-06T21:45:18.626Z",
+      "version": "8829c043bc6b61b9",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid": {
@@ -9462,13 +9642,13 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.583Z",
-      "version": "8412384ebe2757a1",
+      "updatedAt": "2026-12-06T21:45:18.629Z",
+      "version": "c01f139ab305d968",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid.lod2": {
-      "updatedAt": "2026-12-06T19:42:24.324Z",
-      "version": "2fdc92ed5468cfad",
+      "updatedAt": "2026-12-06T21:45:18.630Z",
+      "version": "9554fda19bb9a48d",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-dijk": {
@@ -9604,96 +9784,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "cooperatiehof": {
-      "updatedAt": "2026-12-06T20:52:34.127Z",
-      "version": "cb77626dd4d48408",
-      "dateSource": "asset-update"
-    },
-    "cooperatiehof.lod1": {
-      "updatedAt": "2026-12-06T20:49:56.575Z",
-      "version": "3e076bee23cfd3d1",
-      "dateSource": "asset-update"
-    },
-    "cooperatiehof.lod2": {
-      "updatedAt": "2026-12-06T20:49:57.568Z",
-      "version": "24ea76060c6c72c5",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-coenen": {
-      "updatedAt": "2026-12-06T20:23:53.521Z",
-      "version": "6f554deed8ac6bed",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-coenen.lod1": {
-      "updatedAt": "2026-12-06T20:24:15.162Z",
-      "version": "5bf612d3bc54c29f",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-coenen.lod2": {
-      "updatedAt": "2026-12-06T20:24:21.095Z",
-      "version": "3945d61c377c8f14",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-noord": {
-      "updatedAt": "2026-12-06T19:41:03.940Z",
-      "version": "c1f4f65291579725",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-noord.lod1": {
-      "updatedAt": "2026-12-06T19:41:56.460Z",
-      "version": "40099567ead8c959",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-noord.lod2": {
-      "updatedAt": "2026-12-06T19:41:59.168Z",
-      "version": "d4be2dba30734d2e",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-staal": {
-      "updatedAt": "2026-12-06T20:38:49.724Z",
-      "version": "6504ddddb43bf013",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-staal.lod1": {
-      "updatedAt": "2026-12-06T20:38:51.493Z",
-      "version": "7ac501b6b9cd59c0",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-staal.lod2": {
-      "updatedAt": "2026-12-06T20:38:53.886Z",
-      "version": "ec6bbe5558aec88b",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-west": {
-      "updatedAt": "2026-12-06T20:23:53.396Z",
-      "version": "7323a330d350f634",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-west.lod1": {
-      "updatedAt": "2026-12-06T20:24:15.129Z",
-      "version": "39780ec82002a168",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-west.lod2": {
-      "updatedAt": "2026-12-06T20:24:20.373Z",
-      "version": "642ee3318356df96",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-zuid": {
-      "updatedAt": "2026-12-06T19:41:04.328Z",
-      "version": "0e8f157eafc3a61c",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-zuid.lod1": {
-      "updatedAt": "2026-12-06T19:41:56.492Z",
-      "version": "cf2037e621c8021e",
-      "dateSource": "asset-update"
-    },
-    "harmoniehof-zuid.lod2": {
-      "updatedAt": "2026-12-06T19:42:01.711Z",
-      "version": "9e7529d75aa0b9c1",
       "dateSource": "asset-update"
     }
   }
