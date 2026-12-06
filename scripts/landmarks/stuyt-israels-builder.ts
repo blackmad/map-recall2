@@ -202,7 +202,7 @@ function middle(wins: Win[], extras: Extra[], L: number, fit: Fit) {
 }
 
 type Kind = 'flat' | 'bay' | 'cheek' | 'end' | 'tower';
-function frontFor(tag: string, e: Run, kind: Kind, plan?: {porches: number[]; cols: number[]}): {F: Front; dormers: number[]} {
+function frontFor(tag: string, e: Run, kind: Kind, plan?: {porches: number[]; cols: number[]; balc?: [boolean, boolean]}): {F: Front; dormers: number[]} {
   const u = unit(e);
   const pieces = (e.pieces ?? []).map(([p, q, h]) => {
     const [s0, s1] = [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y);
@@ -230,7 +230,7 @@ function frontFor(tag: string, e: Run, kind: Kind, plan?: {porches: number[]; co
       wins.push({s, w: 1.3, y: [0.2, 2.75], o: {depth: 0.24, frame: C.frame, edge: 0.08, back: C.door, bars: [2.2]}});
       for (const y of UPPER) for (const sg of [-1, 1]) wins.push({s: s + sg * 0.36, w: 0.5, y: [y[0] + 0.15, y[1] - 0.1], o: WIN({})});
     }
-  } else if (kind === 'flat' && ST.name === 'street' && L >= 1.8 && L <= 2.9) {
+  } else if (kind === 'flat' && ST.name === 'street' && L >= 1.8 && L <= 3.0) {
     // the stair risalit: the house door in a concrete frame, small stair lights at the half landings, a lunette under the eaves
     const s = fit(L / 2, 1.0);
     if (s !== null) {
@@ -245,13 +245,34 @@ function frontFor(tag: string, e: Run, kind: Kind, plan?: {porches: number[]; co
         archBand(b, F.f, s, 10.3, 1.12, 0.56, 0.08, 0.06, C.concrete, 0, 8);
       });
     }
+  } else if (kind === 'end' && ST.name === 'street' && L >= 5.3) {
+    // the short end walls on the Pienemanstraat: a portiek with oval stair lights over it, as on the kade (crops w20-95 of
+    // stuyt-israelskade-noord and w21-95 of stuyt-hilligaert-zuid), the rest of the wall in two-light windows
+    const c = L < 7.5 ? L / 2 : 0.25 + PORCH_W / 2;
+    porch(wins, extras, c, fit);
+    const rest: [number, number] = c < L / 2 ? [c + PORCH_W / 2, L] : [0, c - PORCH_W / 2], n = Math.floor((rest[1] - rest[0]) / 2.2);
+    for (let k = 0; k < n; k++) {
+      const s = fit(rest[0] + (k + 0.5) * (rest[1] - rest[0]) / n, 1.15);
+      if (s === null) continue;
+      for (const y of UPPER) wins.push({s, w: 1.15, y, o: WIN({cols: 2, bars: [0.72 * (y[1] - y[0])]})});
+      wins.push({s, w: 1.15, y: GROUND, o: WIN({cols: 2})});
+    }
   } else if (kind === 'flat' && ST.name === 'street') {
     // punched two-light windows on a 2.2 m pitch, three-light 2.1 m windows on the ground storey under every other one
     const n = Math.max(1, Math.round(L / 2.2));
     for (let k = 0; k < n; k++) {
       const s = fit((k + 0.5) * L / n, 1.15);
       if (s === null) continue;
-      for (const y of UPPER) wins.push({s, w: 1.15, y, o: WIN({cols: 2, bars: [0.72 * (y[1] - y[0])]})});
+      // the balcony stack beside a stair risalit (crops w19-185 and w03-185 of stuyt-hilligaert-zuid, w12-5 of
+      // stuyt-israelskade-noord): French doors onto a concrete balcony with a white bar rail on the first and second storeys
+      const balc = n >= 3 && ((k === 0 && plan?.balc?.[0]) || (k === n - 1 && plan?.balc?.[1]));
+      UPPER.forEach((y, j) => {
+        if (balc && j < 2) {
+          const yb = y[0] - 0.45;
+          wins.push({s, w: 1.0, y: [yb, y[1]], o: {...WIN({cols: 2, bars: [0.75 * (y[1] - yb)]}), back: C.door}});
+          extras.push((b, F) => balcony(b, F, s - 0.8, 1.6, 0.7, yb, {slab: C.concrete, rail: C.rail, slabT: 0.16, railH: 1.0, sides: true, barSpacing: 0.12}));
+        } else wins.push({s, w: 1.15, y, o: WIN({cols: 2, bars: [0.72 * (y[1] - y[0])]})});
+      });
       wins.push({s, w: 1.15, y: GROUND, o: WIN({cols: 2})});
     }
     dormers = n >= 3 ? [L / 2] : [];
@@ -274,7 +295,11 @@ function frontFor(tag: string, e: Run, kind: Kind, plan?: {porches: number[]; co
     // the deep white eaves box at the wall top
     longBand(b, F, 0.02, L - 0.02, top - 0.4, top + 0.04, 0.55, C.eaves);
   });
-  extras.push((b, F) => { for (const y of COURSES) ledgeStrip(b, F.f, L / 2, y, L, COURSE_H, 0.04, C.dark); });
+  // on the street fronts a run chains pands whose 3DBAG faces jog by a few cm and turn by a few tenths of a degree off the
+  // run's chord (Vincent van Goghstraat x 81.9-93.7: faces 0.33 degree off, up to 3 cm ahead of the chord), so the courses
+  // stand 9 cm off the chord there, not 4, or they sink into the face; not on the end walls, where the portiek's concrete head stands 9 cm out (audit:glb coplanar overlap, 2026-12-07)
+  const out = ST.name === 'street' && !(kind === 'end' && L >= 5.3) ? 0.05 : 0;
+  extras.push((b, F) => { for (const y of COURSES) ledgeStrip(b, F.f, L / 2, y, L, COURSE_H, 0.04 + out, C.dark); });
   const segs: Seg[] = [{s: [0, L], bands: kind === 'bay' || kind === 'cheek' ? [[99, C.brick]] : BANDS, wins}];
   return {F: {tag, a: e.a, b: e.b, n: e.n, ownEdge: kind !== 'bay' && kind !== 'cheek', segs, extra: (b, F) => extras.forEach(x => x(b, F))}, dormers};
 }
@@ -321,9 +346,67 @@ function seamRings(raw: Shell, others: Shell[]): number[][][] {
   });
 }
 
+/**
+ * Stub walls (under `maxLen` m in plan) within `maxDeg` of a long wall's direction (`minLong` m or more) turned onto it about
+ * the end they share with a long wall (else their midpoints), every shell vertex at a moved plan point following (welds kept; a 0.16 m stub end moves a few millimetres). A 3DBAG
+ * stub's centimetre of noise turns it ~1 degree off the street, and the openings gate clusters wall planes by (bearing, offset)
+ * from the first triangle it meets: a skewed stub seeded the plane of the Vincent van Goghstraat front 65 m away and split it
+ * into partial clusters, so its windows read as past the wall (stuyt-hilligaert-zuid, 2026-12-07). Pure.
+ */
+export function squareStubs(src: Shell, maxLen = 0.5, maxDeg = 3, minLong = 3): Shell {
+  type Pt = number[];
+  const span = (r: Pt[]) => {
+    let fa = r[0], fb = r[0], fl = 0;
+    for (const u of r) for (const v of r) { const l = Math.hypot(u[0] - v[0], u[2] - v[2]); if (l > fl) { fl = l; fa = u; fb = v; } }
+    return {fa, fb, fl};
+  };
+  const walls = src.surfaces.filter(x => x.type === 'WallSurface').map(x => span(x.rings[0] as Pt[]));
+  const key = (x: number, z: number) => `${x.toFixed(6)},${z.toFixed(6)}`;
+  let wi = 0;
+  const wallIndex = src.surfaces.map(x => (x.type === 'WallSurface' ? wi++ : -1));
+  const dirs = walls.filter(w => w.fl >= minLong).map(w => Math.atan2(w.fb[2] - w.fa[2], w.fb[0] - w.fa[0]));
+  const longKeys = new Set(src.surfaces.filter((x, i) => x.type === 'WallSurface' && walls[wallIndex[i]]?.fl >= minLong).flatMap(x => x.rings[0].map(p => key(p[0], p[2]))));
+  const moved = new Map<string, [number, number]>();
+  for (const w of walls) {
+    if (w.fl >= maxLen || w.fl < 0.02) continue;
+    const a = Math.atan2(w.fb[2] - w.fa[2], w.fb[0] - w.fa[0]);
+    let best: number | null = null, bestD = maxDeg * Math.PI / 180;
+    for (const d of dirs) {
+      let diff = Math.abs(((a - d) % Math.PI + Math.PI) % Math.PI);
+      diff = Math.min(diff, Math.PI - diff);
+      if (diff > 1e-9 && diff <= bestD) { bestD = diff; best = d; }
+    }
+    if (best === null) continue;
+    // the pivot: an end the stub shares with a long wall (that wall stays put), else its midpoint
+    const pin = [w.fa, w.fb].find(p => longKeys.has(key(p[0], p[2])));
+    const mx = pin ? pin[0] : (w.fa[0] + w.fb[0]) / 2, mz = pin ? pin[2] : (w.fa[2] + w.fb[2]) / 2, u0 = [Math.cos(a), Math.sin(a)];
+    let u1 = [Math.cos(best), Math.sin(best)];
+    if (u0[0] * u1[0] + u0[1] * u1[1] < 0) u1 = [-u1[0], -u1[1]];
+    for (const p of [w.fa, w.fb]) {
+      const k = key(p[0], p[2]);
+      if (moved.has(k)) continue;
+      const t = (p[0] - mx) * u0[0] + (p[2] - mz) * u0[1];
+      moved.set(k, [mx + t * u1[0], mz + t * u1[1]]);
+    }
+  }
+  if (!moved.size) return src;
+  const surfaces = src.surfaces.map(x => ({...x, rings: x.rings.map(r => r.map(p => { const m = moved.get(key(p[0], p[2])); return m ? [m[0], p[1], m[1]] : p; }))}));
+  return {...src, surfaces} as Shell;
+}
+
+/**
+ * Walls left plain (native x, z of the wall's centre, this part's frame) because the openings gate cannot host their openings:
+ *  - noord: the 17.6 m court wall behind 0363100012087484 (rows at x 63.3 and 69.9). A 0.12 m 3DBAG stub 50 m west (x 16.7), a
+ *    degree off the block, seeds the wall plane the gate clusters it into, and squaring the stub (squareStubs) does not survive
+ *    the export's 16-bit positions (2 mm over 0.12 m). The court is not seen from the streets.
+ *  - zuid: the stair risalit at x 95.2 on the Vincent van Goghstraat. Its 3DBAG face is warped 0.7 degree, so the gate splits it
+ *    into two planes and reads its door and stair lights as past the wall. The neighbouring risalits keep theirs.
+ */
+const PLAIN_HOLDOUTS: Record<'noord' | 'zuid', [number, number][]> = {noord: [[65.8, -7.6]], zuid: [[95.15, 30.55]]};
+
 function build(b: BuildingTools, raw: Shell, court0: Court, others: Shell[], style: Style = KADE_STYLE) {
   setStyle(style);
-  let src = healShell(raw);
+  let src = style.name === 'street' ? squareStubs(healShell(raw)) : healShell(raw);
   const anchorRD = (raw as unknown as {anchorRD: number[]}).anchorRD;
   // walls against another part of the block (each part stands closed on its own) and walls looking into the court
   const seams = seamRings(raw, others);
@@ -340,6 +423,8 @@ function build(b: BuildingTools, raw: Shell, court0: Court, others: Shell[], sty
   const runs = outerRuns(src).filter(e => e.len >= 0.6 && !back(e));
   const bays = cantedBays(runs), bayFront = new Set(bays.map(x => x.front)), cheeks = new Set(bays.flatMap(x => x.cheeks));
   const main = streetNormal(runs);
+  const holdouts = raw === KADE_N ? PLAIN_HOLDOUTS.noord : raw === HIL_Z ? PLAIN_HOLDOUTS.zuid : [];
+  const plainHoldout = (x: number, z: number) => holdouts.some(([hx, hz]) => Math.hypot(x - hx, z - hz) < 2);
   const kindOf = (e: Run, i: number): Kind => {
     const d = e.n[0] * main[0] + e.n[1] * main[1];
     return bayFront.has(i) ? 'bay' : cheeks.has(i) ? 'cheek' : d > 0.99 ? 'flat' : d > 0.5 && d < 0.87 && e.len >= 2.4 ? 'tower' : 'end';
@@ -361,13 +446,17 @@ function build(b: BuildingTools, raw: Shell, court0: Court, others: Shell[], sty
     const inRun = (x: number, w: number) => loc(x) - w / 2 > -0.3 && loc(x) + w / 2 < e.len + 0.3;
     return {porches: mods.porches.filter(x => inRun(x, PORCH_W - 0.6)).map(loc), cols: mods.cols.filter(x => inRun(x, 2.0)).map(loc)};
   };
-  const made = order.map(({e, i, k}) => frontFor(`s${i + 1}`, e, k, k === 'flat' && e.len < 14 ? planFor(e) : undefined));
+  // street style: which ends of a flat run meet a stair risalit (a 1.8-3.0 m flat run facing the same way; most measure 2.93 m)
+  const risalits = ST.name === 'street' ? runs.filter((r, i) => kindOf(r, i) === 'flat' && r.len >= 1.8 && r.len <= 3.0) : [];
+  const meets = (p: P2, e: Run) => risalits.some(r => r !== e && r.n[0] * e.n[0] + r.n[1] * e.n[1] > 0.9 && Math.min(Math.hypot(r.a[0] - p[0], r.a[1] - p[1]), Math.hypot(r.b[0] - p[0], r.b[1] - p[1])) < 0.8);
+  const streetPlan = (e: Run) => ({porches: [], cols: [], balc: [meets(e.a, e), meets(e.b, e)] as [boolean, boolean]});
+  const made = order.filter(({e}) => !plainHoldout((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)).map(({e, i, k}) => frontFor(`s${i + 1}`, e, k, ST.name === 'street' && k === 'flat' ? streetPlan(e) : k === 'flat' && e.len < 14 ? planFor(e) : undefined));
   const fronts = made.map(m => m.F);
   buildHandBlock(b, {
     src, fronts, wall: C.brick, roof: C.roof, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
     gridDefaults: {depth: 0.16, edge: 0.06, frame: C.frame},
     zoned: w => (onSeam(w.cx, w.cz) ? null : w.yb > BAY_TOP - 0.3 && w.yt - w.yb > 1.5 && !faces(w.n, w.cx, w.cz) ? overBay() : faces(w.n, w.cx, w.cz) && w.yt - w.yb > 5 && w.len > 2.2 ? court(w.yt) : null),
-    plain: w => w.yt - w.yb < 2 || w.len < 1.8 || onSeam(w.cx, w.cz),
+    plain: w => w.yt - w.yb < 2 || w.len < 1.8 || onSeam(w.cx, w.cz) || plainHoldout(w.cx, w.cz),
   });
   // dormers over the living-room columns, on the roof slope behind the eaves
   made.forEach(({F, dormers}) => {

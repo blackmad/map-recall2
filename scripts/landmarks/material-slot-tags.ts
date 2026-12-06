@@ -1531,6 +1531,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
   },
   'stuyt-israelskade': STUYT_TAGS,
+  'stuyt-israelskade-noord': STUYT_TAGS,
+  'stuyt-hilligaert-zuid': STUYT_TAGS,
   'stuyt-hilligaert-noord': STUYT_TAGS,
   // Lane blocks-zuid-hoven3-20261206: the Coöperatiehof houses (Kramer). The 2025 recording crops of the court are desaturated
   // and in tree shade (brick #686e70-#7d837f neutral); drawn as a dull brown brick in the Harmoniehof family, a little darker.

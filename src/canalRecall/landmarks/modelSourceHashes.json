@@ -1,5 +1,5 @@
 {
-  "toolchain": "d801efd83bf3ec773f2389ae4ae9632a026275e4a8b6de3f091f793d0bad90cb",
+  "toolchain": "e3d187de6b1f5d1deb466ea619ff66d0864c6e8ce619dedb771173c9042b802d",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -551,8 +551,10 @@
     "strawinskylaan-10": "5aead96d6c91f4774454acdbad4c75898ef94dd7e9e6e5be054d380a55d9ab24",
     "strawinskypad-100": "706bcf3b868b0b3f99cf1ff267cd6c17297707baea8c65643fd7a39790b68a35",
     "studiok": "061769615e4c9607ad53be5ff5fae3e4508bb5e605d20e2077c181d32cc2d8b9",
-    "stuyt-hilligaert-noord": "b061de87ca811ce02126f7ba6c3cfa59d80175bef3248e8335405cc3e62d366e",
-    "stuyt-israelskade": "91899756bb0ec7a8bcbab8cac68d2dfae817202b9989e41f4949473d43c3f38e",
+    "stuyt-hilligaert-noord": "59a17eed796a903a078463f8c68984eaa4ea2e8de53e29ef538206e59eac4c0b",
+    "stuyt-hilligaert-zuid": "deef92ec3dbd24797cdd62a4fe5978a36033e49ae6ed6ed3e927aeaf66c05927",
+    "stuyt-israelskade": "7c9d701a01c5fa81a969f467a6f639c65c2a636c815fde1a086e636eba6769e0",
+    "stuyt-israelskade-noord": "bdc268569d62751333f5f0eaeb6b7fc2f79026a5ece2c0ad56e70bd0bf149358",
     "sumatrakade-1101": "08be0e671085a8e39becfba6704aa114a7141ca45ba8a6a96e42834ddbdfa710",
     "sweederijck": "8011dc10c92b414addbccb8220bc31dc07dd15b90c65e5dcdeaa18320ac34475",
     "symphony": "0176383f544d245d0012ea0b8496d7e8d376d1c0e641c9cc92325aa8d092ba64",

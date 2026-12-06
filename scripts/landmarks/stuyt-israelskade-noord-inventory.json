@@ -1,0 +1,459 @@
+{
+ "schemaVersion": 1,
+ "id": "stuyt-israelskade-noord",
+ "pand": "0363100012078955",
+ "brief": "scripts/landmarks/stuyt-israelskade-noord-brief.md",
+ "signature": [
+  "stair-risalit",
+  "punched-windows",
+  "header-band",
+  "balcony-stack",
+  "end-portiek-ovals"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 19.8,
+   "centre": [
+    4.89012,
+    52.3488685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 11.9,
+   "centre": [
+    4.889542,
+    52.3489735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00943",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 9.6,
+   "centre": [
+    4.8897494,
+    52.3488935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-278",
+   "bearing": 278,
+   "lengthM": 9,
+   "centre": [
+    4.8890855,
+    52.348827
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00891",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 8.4,
+   "centre": [
+    4.8902705,
+    52.3488985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00957",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 6.9,
+   "centre": [
+    4.8893625,
+    52.3489825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00940",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-5",
+   "bearing": 5,
+   "lengthM": 6.8,
+   "centre": [
+    4.8901304,
+    52.3489465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00951",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-risalit",
+     "kind": "other",
+     "where": "the shallow stair risalits: the house door in a grey concrete frame, small stair lights at the half landings and a white lunette under the eaves",
+     "approxSizeM": [
+      2.4,
+      11.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00951",
+     "how": "risalit walls of 1.8-2.9 m: a 1.0 m door hole with a 24 cm reveal and transom, concrete piers and lintel, two 0.6 m stair lights, a white fan with a concrete rim"
+    },
+    {
+     "id": "punched-windows",
+     "kind": "window-shape",
+     "where": "two-light white windows on a 2.2 m pitch on four storeys",
+     "approxSizeM": [
+      1.15,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00951",
+     "how": "16 cm reveals, one mullion and a transom"
+    },
+    {
+     "id": "header-band",
+     "kind": "other",
+     "where": "the yellow header zigzag band under the eaves",
+     "approxSizeM": [
+      9.0,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00951",
+     "how": "a flush ochre band at the average tone; the zigzag itself is not drawn"
+    },
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "the white eaves box with rafter ends and the red pantile roof with small white dormers",
+     "approxSizeM": [
+      9.0,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00951",
+     "how": "a white box 0.55 m proud, dormer() boxes; rafter ends not drawn"
+    },
+    {
+     "id": "dark-courses",
+     "kind": "other",
+     "where": "two dark brick courses over the ground storey",
+     "approxSizeM": [
+      9.0,
+      0.13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00951",
+     "how": "two dark strips 4 cm proud"
+    }
+   ]
+  },
+  {
+   "tag": "w08-4",
+   "bearing": 4,
+   "lengthM": 6.6,
+   "centre": [
+    4.8899365,
+    52.348953
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00948",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-275",
+   "bearing": 275,
+   "lengthM": 6.4,
+   "centre": [
+    4.889548,
+    52.3489095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00940",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-95",
+   "bearing": 95,
+   "lengthM": 6.1,
+   "centre": [
+    4.889214,
+    52.3488455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00944",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-96",
+   "bearing": 96,
+   "lengthM": 6,
+   "centre": [
+    4.8892,
+    52.348744
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000011_pano_0000_002880",
+   "capturedAt": "2016-08-02",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-5",
+   "bearing": 5,
+   "lengthM": 5.9,
+   "centre": [
+    4.8897155,
+    52.348965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00946",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stack",
+     "kind": "balcony-ironwork",
+     "where": "the balcony stack beside each stair risalit: French doors onto a concrete balcony with a white bar rail on the first and second storeys, a window above",
+     "approxSizeM": [
+      1.6,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00946",
+     "how": "the window column next to a risalit on a street run of three or more columns: 1.0 m French doors from 0.45 m under the window head row, balcony() 1.6 x 0.7 m slab with a 12 cm bar rail"
+    }
+   ]
+  },
+  {
+   "tag": "w13-5",
+   "bearing": 5,
+   "lengthM": 5.9,
+   "centre": [
+    4.889802,
+    52.34896
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00946",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-185",
+   "bearing": 185,
+   "lengthM": 5.8,
+   "centre": [
+    4.8893445,
+    52.348914
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-04_05-35-54_03795",
+   "capturedAt": "2024-09-04",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-186",
+   "bearing": 186,
+   "lengthM": 5.8,
+   "centre": [
+    4.8895045,
+    52.3489055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-275",
+   "bearing": 275,
+   "lengthM": 5.7,
+   "centre": [
+    4.8890795,
+    52.3487615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00893",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-5",
+   "bearing": 5,
+   "lengthM": 5.5,
+   "centre": [
+    4.8900415,
+    52.348957
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00950",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-5",
+   "bearing": 5,
+   "lengthM": 5.5,
+   "centre": [
+    4.8902215,
+    52.348948
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00953",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-185",
+   "bearing": 185,
+   "lengthM": 5.5,
+   "centre": [
+    4.8899354,
+    52.348884
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-95",
+   "bearing": 95,
+   "lengthM": 5.2,
+   "centre": [
+    4.889223,
+    52.3487935
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000779_pano_0002_001881",
+   "capturedAt": "2018-06-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-portiek-ovals",
+     "kind": "window-shape",
+     "where": "the portiek on the short end wall with two door pairs and oval stair lights over them",
+     "approxSizeM": [
+      5.0,
+      9.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000779_pano_0002_001881",
+     "how": "porch(): two 1.9 m door pairs with the M-shaped concrete head and oval lights under rowlock arches at 4.4, 7.3 and 10.1 m, two-light windows on the rest of the end wall"
+    }
+   ]
+  },
+  {
+   "tag": "w21-185",
+   "bearing": 185,
+   "lengthM": 5.1,
+   "centre": [
+    4.8894235,
+    52.3489
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-04_05-35-54_03796",
+   "capturedAt": "2024-09-04",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w22-184",
+   "bearing": 184,
+   "lengthM": 5.1,
+   "centre": [
+    4.8898565,
+    52.3488775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-6",
+   "bearing": 6,
+   "lengthM": 4.8,
+   "centre": [
+    4.889208,
+    52.348996
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00915",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w24-273",
+   "bearing": 273,
+   "lengthM": 4.5,
+   "centre": [
+    4.8891055,
+    52.348944
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00889",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w25-139",
+   "bearing": 139,
+   "lengthM": 4.4,
+   "centre": [
+    4.8892375,
+    52.348915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

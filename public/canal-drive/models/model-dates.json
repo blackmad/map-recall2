@@ -8077,13 +8077,43 @@
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-noord.lod1": {
-      "updatedAt": "2026-12-06T23:15:32.631Z",
-      "version": "814c83a3ba1b2fd7",
+      "updatedAt": "2026-12-06T23:23:04.448Z",
+      "version": "c8ec0fc25f5bdae7",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-noord.lod2": {
-      "updatedAt": "2026-12-06T23:19:02.623Z",
-      "version": "9ee1ad0679999167",
+      "updatedAt": "2026-12-06T23:24:26.939Z",
+      "version": "00113fb4813c2ba7",
+      "dateSource": "asset-update"
+    },
+    "stuyt-hilligaert-zuid": {
+      "updatedAt": "2026-12-06T23:55:22.546Z",
+      "version": "9cd015deecd5fda1",
+      "dateSource": "asset-update"
+    },
+    "stuyt-hilligaert-zuid.lod1": {
+      "updatedAt": "2026-12-06T23:55:01.780Z",
+      "version": "f7722f7a99418932",
+      "dateSource": "asset-update"
+    },
+    "stuyt-hilligaert-zuid.lod2": {
+      "updatedAt": "2026-12-06T23:50:58.490Z",
+      "version": "d4641fdfb64ad9b8",
+      "dateSource": "asset-update"
+    },
+    "stuyt-israelskade-noord": {
+      "updatedAt": "2026-12-06T23:55:16.592Z",
+      "version": "d175e2bbe252af44",
+      "dateSource": "asset-update"
+    },
+    "stuyt-israelskade-noord.lod1": {
+      "updatedAt": "2026-12-06T23:55:01.740Z",
+      "version": "0e2c547a0cc83cf2",
+      "dateSource": "asset-update"
+    },
+    "stuyt-israelskade-noord.lod2": {
+      "updatedAt": "2026-12-06T23:50:56.603Z",
+      "version": "314d1d9af85204f5",
       "dateSource": "asset-update"
     },
     "stuyt-israelskade": {
@@ -8092,13 +8122,13 @@
       "dateSource": "asset-update"
     },
     "stuyt-israelskade.lod1": {
-      "updatedAt": "2026-12-06T23:15:32.455Z",
-      "version": "a96a84da29778595",
+      "updatedAt": "2026-12-06T23:23:04.404Z",
+      "version": "5d05c402af0da6e6",
       "dateSource": "asset-update"
     },
     "stuyt-israelskade.lod2": {
-      "updatedAt": "2026-12-06T23:15:38.373Z",
-      "version": "01b3996d7b557214",
+      "updatedAt": "2026-12-06T23:24:25.478Z",
+      "version": "958dc7970d23fadc",
       "dateSource": "asset-update"
     },
     "sumatrakade-1101": {

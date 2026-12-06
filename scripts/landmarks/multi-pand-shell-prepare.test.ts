@@ -4,7 +4,7 @@ import {clipWall, dropPartyWalls, toRing, unbacked} from './multi-pand-shell-pre
 import {bays} from './harmoniehof-builder.ts';
 import {nudgeColumns, roofAt, towerTop} from './harmoniehof-flats-builder.ts';
 import {moduleKinds} from './cooperatiehof-builder.ts';
-import {cantedBays, fitOn, flatLayout, looksIntoCourt, pandModules} from './stuyt-israels-builder.ts';
+import {cantedBays, fitOn, flatLayout, looksIntoCourt, pandModules, squareStubs} from './stuyt-israels-builder.ts';
 
 const wall = (x0: number, z0: number, x1: number, z1: number, top: number) => ({type: 'WallSurface', rings: [[[x0, top, z0], [x0, 0, z0], [x1, 0, z1], [x1, top, z1]]]});
 const A = [[0, 0], [10, 0], [10, 8], [0, 8]], B = [[10, 0], [20, 0], [20, 8], [10, 8]];
@@ -148,4 +148,21 @@ test('unbacked/clipWall: a party wall keeps only the stretch its neighbour does 
   assert.ok(Math.abs(gaps[0][0] - 3.6) < 1e-9 && gaps[0][1] === 4);
   const cut = clipWall(wall(0, 4), [0, 0, 0], [0, 0, 4], 3.6, 4);
   assert.deepEqual(cut.rings[0].map(p => p.map(v => Math.round(v * 100) / 100)), [[0, 0, 3.6], [0, 0, 4], [0, 10, 4], [0, 10, 3.6]]);
+});
+
+test('stuyt squareStubs turns a short wall a degree off the street onto it, its shared corners following', () => {
+  const wall = (a: number[], b: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 10, b[1]], [a[0], 10, a[1]]]]});
+  // a 10 m wall along x, a 0.16 m stub 1.2 degrees off it, a roof corner on the stub's end
+  const stubEnd = [10.16, 0.0034];
+  const src = {surfaces: [wall([0, 0], [10, 0]), wall([10, 0], stubEnd), {type: 'RoofSurface', rings: [[[stubEnd[0], 10, stubEnd[1]], [0, 10, 0], [0, 10, 5]]]}]};
+  const out = squareStubs(src as never);
+  const stub = out.surfaces[1].rings[0];
+  // the stub now runs along x: its two ends at one z
+  assert.ok(Math.abs(stub[0][2] - stub[1][2]) < 1e-9);
+  // its free end moved 3.4 mm (pivoting on the long wall's corner) and the roof corner on it moved with it
+  assert.ok(Math.hypot(stub[1][0] - stubEnd[0], stub[1][2] - stubEnd[1]) < 0.004);
+  assert.deepEqual(out.surfaces[2].rings[0][0], stub[2].length ? [stub[1][0], 10, stub[1][2]] : null);
+  // the long wall is untouched; a stub square to it is left alone
+  assert.deepEqual(out.surfaces[0], src.surfaces[0]);
+  assert.equal(squareStubs({surfaces: [wall([0, 0], [10, 0]), wall([10, 0], [10, 0.3])]} as never).surfaces[1].rings[0][1][2], 0.3);
 });
