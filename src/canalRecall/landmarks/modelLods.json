@@ -8013,15 +8013,15 @@
   }
  },
  "molenwerf-2-10": {
-  "sourceHash": "c0f445c297dd0b41",
+  "sourceHash": "de19dfe73f6e97c7",
   "buildVersion": 2,
-  "bytes": 137740,
-  "triangles": 9955,
+  "bytes": 139648,
+  "triangles": 10110,
   "lod2": {
-   "sourceHash": "c0f445c297dd0b41",
+   "sourceHash": "de19dfe73f6e97c7",
    "buildVersion": 6,
-   "bytes": 119428,
-   "triangles": 9297
+   "bytes": 111412,
+   "triangles": 8922
   }
  },
  "hoofdweg-kramer": {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import type {Surf} from './canal-front-kit';
-import {replaceWithPrisms} from './shell-prisms';
+import {flattenRoofs, parapetEdges, replaceWithPrisms} from './shell-prisms';
 
 /** A 10 x 10 m block 12 m tall: four walls and a flat roof (the shell's conventions: roofs of negative plan area). */
 function block(): Surf[] {
@@ -35,4 +35,22 @@ test('a lower prism over the west half: roof cut, walls inside dropped, riser up
   assert.equal(Math.max(...riser!.rings[0].map(p => p[1])), 12);
   // the prism's west front stands from the ground
   assert.ok(out.some(s => s.type === 'WallSurface' && s.rings[0].every(p => Math.abs(p[0] + 0.5) < 1e-9) && Math.min(...s.rings[0].map(p => p[1])) === 0));
+});
+
+test('flattenRoofs lays a roof at its level and drops a wall that collapses onto it', () => {
+  const s: Surf[] = [
+    {type: 'RoofSurface', rings: [[[0, 28.6, 0], [0, 28.9, 5], [5, 28.9, 5], [5, 28.6, 0]]]} as Surf,
+    {type: 'WallSurface', rings: [[[0, 28.9, 5], [0, 28.6, 5], [5, 28.6, 5], [5, 28.9, 5]]]} as Surf,
+    {type: 'WallSurface', rings: [[[0, 28.6, 0], [0, 4.3, 0], [5, 4.3, 0], [5, 28.6, 0]]]} as Surf,
+  ];
+  const out = flattenRoofs(s, y => (y > 23 ? 29.1 : y));
+  assert.equal(out.length, 2);
+  assert.ok(out[0].rings[0].every(p => p[1] === 29.1));
+  assert.deepEqual(out[1].rings[0].map(p => p[1]), [29.1, 4.3, 4.3, 29.1]);
+});
+
+test('parapetEdges finds the roof-edge tops of a block', () => {
+  const e = parapetEdges(block());
+  assert.equal(e.length, 4);
+  assert.ok(e.every(x => x.y === 12));
 });

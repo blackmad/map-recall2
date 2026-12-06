@@ -137,3 +137,46 @@ export function replaceWithPrisms(surfaces: Surf[], prisms: Prism[], buffer = 0.
   });
   return [...out, ...added];
 }
+
+/**
+ * Lay every roof flat at a storey level and move the walls' corners with it. `level(y, x, z)` maps a height (and where it is) to
+ * the deck it belongs to; heights it returns unchanged stay (so a real lean-to keeps its slope). Roof and wall corners move alike,
+ * so the shell stays closed; a wall whose corners all land on one level (a 3DBAG step between two shards of one deck) is dropped.
+ */
+export function flattenRoofs(surfaces: Surf[], level: (y: number, x: number, z: number) => number): Surf[] {
+  const out: Surf[] = [];
+  for (const s of surfaces) {
+    if (s.type === 'RoofSurface') {
+      out.push({...s, rings: s.rings.map(r => r.map(p => [p[0], level(p[1], p[0], p[2]), p[2]]))});
+    } else if (s.type === 'WallSurface') {
+      const r = s.rings[0].map(p => [p[0], level(p[1], p[0], p[2]), p[2]]);
+      const ys = r.map(p => p[1]);
+      if (Math.max(...ys) - Math.min(...ys) < 0.05) continue;
+      out.push({...s, rings: [r, ...s.rings.slice(1)]});
+    } else out.push(s);
+  }
+  return out;
+}
+
+/**
+ * The top edges of the walls that stand at a roof's edge with open air or a lower roof in front: [a, b] in plan, their height,
+ * and the outward normal. Collinear pieces are not joined (each wall piece gives its own edge).
+ */
+export function parapetEdges(surfaces: Surf[]): {a: number[]; b: number[]; y: number; n: [number, number]}[] {
+  const edges: {a: number[]; b: number[]; y: number; n: [number, number]}[] = [];
+  for (const s of surfaces) {
+    if (s.type !== 'WallSurface') continue;
+    const r = s.rings[0], top = Math.max(...r.map(p => p[1])), w = wallNormal(r);
+    for (let i = 0; i < r.length; i++) {
+      const p = r[i], q = r[(i + 1) % r.length];
+      if (p[1] < top - 0.02 || q[1] < top - 0.02 || Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.3) continue;
+      const mx = (p[0] + q[0]) / 2, mz = (p[2] + q[2]) / 2;
+      // the roof side is whichever side has a roof at the top (either winding)
+      const hp = roofHeightAt(surfaces as Surface[], mx + w[0] * 0.3, mz + w[1] * 0.3), hm = roofHeightAt(surfaces as Surface[], mx - w[0] * 0.3, mz - w[1] * 0.3);
+      const at = (h: number | null) => h !== null && Math.abs(h - top) < 0.05, low = (h: number | null) => h === null || h < top - 0.5;
+      const n: [number, number] | null = at(hm) && low(hp) ? w : at(hp) && low(hm) ? [-w[0], -w[1]] : null;
+      if (n) edges.push({a: [p[0], p[2]], b: [q[0], q[2]], y: top, n});
+    }
+  }
+  return edges;
+}
