@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T10:20:04.139Z",
+ "generatedAt": "2026-12-06T15:01:40.013Z",
  "method": "factory-queue.ts: landmark-backlog pending building|review (by queueRank), then dominant-building-backlog by rideVisibility.score; pands drawn by covers.json, the ordinary catalogue, manualCatalogue suppress ids or building-type instances left out; authored recipes keep their house",
  "items": [
   {
@@ -1639,178 +1639,6 @@
    }
   },
   {
-   "id": "0363100012186093",
-   "pand": "0363100012186093",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 2382907,
-    "rank": 3
-   },
-   "footprintM2": 6543,
-   "heightM": 22.4,
-   "center": [
-    4.91451535,
-    52.3648261
-   ],
-   "status": "no-evidence",
-   "house": "plantage-middenlaan-52-186093",
-   "notes": [
-    "authored recipe houses/plantage-middenlaan-52-186093 exists and is not installed: the factory keeps its intent, measures and compiles it",
-    "2026-10-24T05:59 draft: hand-authored intent kept",
-    "2026-10-24T05:59 measure wrote nothing (no group matched a crop):   walls[0] panel 8: no matched photo |   walls[1] panel 98: no matched photo |   walls[2] panel 24: no matched photo |   walls[0] no photo: no archived crop within 0.5 m / 5 deg / 60 % of panel 8 |   "
-   ],
-   "owner": "factory-1",
-   "claimedAt": "2026-10-24T05:59:13.905Z",
-   "updatedAt": "2026-10-24T05:59:16.398Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "4 of 11 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w05 (Plantage Muidergracht, 24 m): crop 2017 predates the 2022 building",
-     "w06 (Plantage Lepellaan, 24 m): washed out 32 % > 30 %; crop 2019 predates the 2022 building",
-     "w07 (Plantage Lepellaan, 24 m): foliage 30 % > 25 %; washed out 35 % > 30 %",
-     "w08 (Plantage Muidergracht, 21 m): foliage 30 % > 25 %; washed out 35 % > 30 %",
-     "w09 (Plantage Muidergracht, 20 m): foliage 29 % > 25 %; washed out 32 % > 30 %",
-     "w10 (Plantage Middenlaan, 17 m): camera 7 m < 8 m from a 17 m wall",
-     "w12 (Plantage Lepellaan, 9 m): crop 2021 predates the 2022 building"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012243823",
-   "pand": "0363100012243823",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 2379678,
-    "rank": 4
-   },
-   "footprintM2": 6370,
-   "heightM": 13.9,
-   "center": [
-    4.914284500000001,
-    52.3909635
-   ],
-   "status": "held",
-   "house": "pand-243823",
-   "owner": "factory-1",
-   "claimedAt": "2026-10-24T05:59:16.399Z",
-   "notes": [
-    "2026-10-23T20:58 crops: 20 usable walls in 57 s",
-    "2026-10-24T05:59 facts: no routing street within 30 m; groups will be unnamed",
-    "2026-10-24T05:59 draft: 8 groups (0 on a street), 27 panels blank",
-    "2026-10-24T05:59 measured groups 1,3,6,7 in 10 s",
-    "2026-10-24T05:59 compiled: 9041 tris, gates FAIL footprint-vs-bag, likeness g0:NO PHOTO g1:FAIL g2:NO PHOTO g3:WARN g4:NO PHOTO g5:NO PHOTO g6:FAIL g7:FAIL (large.ts exited non-zero:   artifacts/building-recipes/pand-243823/contact-walls-3.png |   artifacts/building-recipes/pand-243823/contact-walls-4.png |   artifacts/building-recipes/pand-)",
-    "2026-10-24T06:12 draft: 8 groups (0 on a street), 27 panels blank",
-    "2026-10-24T06:14 measured groups 1,3,6,7 in 12 s",
-    "2026-10-24T06:14 draft: 8 groups (0 on a street), 27 panels blank",
-    "2026-10-24T06:16 measured groups 1,3,6,7 in 12 s",
-    "2026-10-24T06:17 compiled: 9041 tris, gates FAIL footprint-vs-bag, likeness g0:NO PHOTO g1:FAIL g2:NO PHOTO g3:WARN g4:NO PHOTO g5:NO PHOTO g6:FAIL g7:FAIL (large.ts exited non-zero:   artifacts/building-recipes/pand-243823/contact-walls-3.png |   artifacts/building-recipes/pand-243823/contact-walls-4.png |   artifacts/building-recipes/pand-)",
-    "2026-10-24T20:12 measured groups 1,3,6,7 in 14 s",
-    "2026-10-24T20:12 compiled: 9347 tris, gates FAIL footprint-vs-bag, likeness g0:NO PHOTO g1:FAIL g2:NO PHOTO g3:WARN g4:NO PHOTO g5:NO PHOTO g6:FAIL g7:FAIL (large.ts exited non-zero:   artifacts/building-recipes/pand-243823/contact-walls-3.png |   artifacts/building-recipes/pand-243823/contact-walls-4.png |   artifacts/building-recipes/pand-)"
-   ],
-   "updatedAt": "2026-10-24T20:12:52.051Z",
-   "report": {
-    "triangles": 9347,
-    "bytes": 685992,
-    "gatesFailing": [
-     "footprint-vs-bag"
-    ],
-    "passed": false,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 1,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.19",
-       "wall family unresolved (#382a29 is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     },
-     {
-      "group": 2,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 3,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.181 < 0.45"
-      ]
-     },
-     {
-      "group": 4,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 5,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 6,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.21"
-      ]
-     },
-     {
-      "group": 7,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.16",
-       "window shape none vs photo square",
-       "wall family unresolved (#3e2f2f is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-24T20:12"
-   },
-   "sheets": [
-    "artifacts/building-recipes/pand-243823/contact-walls-0.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-1.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-2.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-3.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-4.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-5.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-6.png",
-    "artifacts/building-recipes/pand-243823/contact-walls-7.png",
-    "artifacts/building-recipes/pand-243823/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "gate footprint-vs-bag; walls[6] measured paired windows (windowGroup) but crop too small to confirm",
-    "sheet": "artifacts/strips/accept-r1",
-    "date": "2026-10-24",
-    "model": "opus",
-    "round": 3,
-    "lane": "factory-acceptance-20261024"
-   },
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Mosveld, 95 m) reads columns with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "w02 (Mosveld, 65 m) storey 1 has a 8.6 m ribbon over punched windows on storey 2: bands (balconies, ribbons, a shopfront strip)",
-     "w10 (Johan van Hasseltweg, 16 m) reads punched with a ribbon on storey 1, 2: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Mosveld, 95 m), 53 % of 211 m of street wall (w01, w10): painted or clad"
-    ],
-    "gaps": [
-     "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012111954",
    "pand": "0363100012111954",
    "name": null,
@@ -2232,44 +2060,6 @@
    }
   },
   {
-   "id": "0363100012252557",
-   "pand": "0363100012252557",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 499661,
-    "rank": 52
-   },
-   "footprintM2": 9416,
-   "heightM": 54.2,
-   "center": [
-    4.8673505,
-    52.339994000000004
-   ],
-   "status": "crops",
-   "house": "pand-252557",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:06:29.357Z",
-   "notes": [
-    "2026-10-23T21:06 crops: 6 usable walls in 13 s"
-   ],
-   "updatedAt": "2026-10-23T21:06:42.627Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "height 54.2 m: the tallest judgeable street crop reaches 32 m (< 80 %), the upper storeys have no evidence",
-     "w05 (Parnassusweg, 44 m) storey 4 has a 24.6 m ribbon over punched windows on storey 1: bands (balconies, ribbons, a shopfront strip)",
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w05 (Parnassusweg, 44 m)100 % of 44 m of street wall (w05): painted or clad"
-    ],
-    "gaps": [
-     "tower",
-     "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012133211",
    "pand": "0363100012133211",
    "name": null,
@@ -2332,41 +2122,6 @@
     "verdict": "not-in-tiles",
     "reasons": [
      "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012247112",
-   "pand": "0363100012247112",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 480775,
-    "rank": 57
-   },
-   "footprintM2": 2693,
-   "heightM": 47.5,
-   "center": [
-    4.8679225,
-    52.3370415
-   ],
-   "status": "crops",
-   "house": "pand-247112",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:07:19.473Z",
-   "notes": [
-    "2026-10-23T21:07 crops: 6 usable walls in 13 s"
-   ],
-   "updatedAt": "2026-10-23T21:07:32.209Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "0 of 3 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Gustav Mahlerlaan, 60 m): foliage 38 % > 25 %; washed out 46 % > 30 %",
-     "w03 (Clara Schumannstraat, 45 m): washed out 60 % > 30 %",
-     "w04 (Parnassusweg, 45 m): washed out 82 % > 30 %"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -2501,91 +2256,6 @@
     "reasons": [
      "2 of 3 street walls judgeable (need 2, and every street wall >= 15 m)",
      "w02 (Papaverweg, 39 m): foliage 27 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012137448",
-   "pand": "0363100012137448",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 388668,
-    "rank": 76
-   },
-   "footprintM2": 3974,
-   "heightM": 14.5,
-   "center": [
-    4.8973054000000005,
-    52.3573234
-   ],
-   "status": "held",
-   "house": "stadhouderskade-111-137448",
-   "notes": [
-    "authored recipe houses/stadhouderskade-111-137448 exists and is not installed: the factory keeps its intent, measures and compiles it",
-    "2026-10-24T06:51 draft: hand-authored intent kept",
-    "2026-10-24T06:51 measured read-only (hand-authored intent): artifacts/building-recipes/stadhouderskade-111-137448/measured.json",
-    "2026-10-24T06:51 compiled: 5876 tris, gates pass, likeness g0:NO EVIDENCE g1:FAIL g2:FAIL g3:FAIL g4:WARN (large.ts exited non-zero:     walls[4] WARN: wall #8e7561 vs #b8785f (dL 0.078), glazing 0.279 vs 0.356, columns null vs 3, shape null vs square, IoU 0.349 — mask IoU 0.349 < 0.45 |   ar)",
-    "2026-10-24T20:17 compiled: 11547 tris, gates FAIL eaves-vs-3dbag/walls[0].houses[6],eaves-vs-3dbag/walls[0].houses[9], likeness g0:FAIL g1:WARN g2:WARN (large.ts exited non-zero:     walls[1] WARN: wall #73615b vs #8a746d (dL 0.08), glazing 0.434 vs 0.365, columns 28 vs 13 (windows 28 vs 26), shape tall vs tall, IoU 0.239 — mask IoU 0.23)"
-   ],
-   "owner": "factory-2",
-   "claimedAt": "2026-10-24T06:51:48.322Z",
-   "updatedAt": "2026-10-24T20:17:09.103Z",
-   "report": {
-    "triangles": 11547,
-    "bytes": 905068,
-    "gatesFailing": [
-     "eaves-vs-3dbag/walls[0].houses[6]",
-     "eaves-vs-3dbag/walls[0].houses[9]"
-    ],
-    "passed": false,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing  mean 0.38 vs photo 0.21",
-       "columns 11 vs photo 50"
-      ]
-     },
-     {
-      "group": 1,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.239 < 0.45"
-      ]
-     },
-     {
-      "group": 2,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.349 < 0.45"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-24T20:17"
-   },
-   "sheets": [
-    "artifacts/building-recipes/stadhouderskade-111-137448/contact-walls-0.png",
-    "artifacts/building-recipes/stadhouderskade-111-137448/contact-walls-1.png",
-    "artifacts/building-recipes/stadhouderskade-111-137448/contact-walls-2.png",
-    "artifacts/building-recipes/stadhouderskade-111-137448/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "gates fail: eaves-vs-3dbag walls[0].houses[6] and [9], openings-within-walls",
-    "sheet": "artifacts/strips/accept-r1",
-    "date": "2026-10-24",
-    "model": "opus",
-    "round": 3,
-    "lane": "factory-acceptance-20261024"
-   },
-   "triage": {
-    "verdict": "bespoke",
-    "reasons": [
-     "built 1872 (< 1915): ornamented historic front"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -2739,35 +2409,6 @@
     "model": "fable",
     "lane": "landmark-lane-selftest",
     "round": 1
-   }
-  },
-  {
-   "id": "0363100012148630",
-   "pand": "0363100012148630",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 329414,
-    "rank": 88
-   },
-   "footprintM2": 14248,
-   "heightM": 72.6,
-   "center": [
-    4.8438245,
-    52.3685015
-   ],
-   "status": "crops",
-   "house": "pand-148630",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:13:27.314Z",
-   "updatedAt": "2026-10-23T21:13:27.316Z",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
    }
   },
   {

@@ -237,7 +237,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=117934,486809,118050,486940&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 329414,
@@ -259,7 +259,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "leonardo-rembrandtpark"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012096613",
@@ -1158,7 +1159,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119526,483635,119636,483746&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 499661,
@@ -1183,7 +1184,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "rechtbank-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165195",
@@ -9397,7 +9399,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122726,486358,122883,486505&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2382907,
@@ -9423,7 +9425,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "sint-jacob-plantage"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012110608",
@@ -10462,7 +10465,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3694002",
       "rideVisibility": {
         "score": 0,
@@ -10470,7 +10473,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 733
-      }
+      },
+      "modelId": "de-walvis"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242951",
@@ -11176,7 +11180,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119568,483329,119649,483394&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 480775,
@@ -11202,7 +11206,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "noma-house"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012250550",
@@ -18895,7 +18900,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122705,489251,122913,489427&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2379678,
@@ -18923,7 +18928,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "volewijkshof"
     },
     {
       "id": "w375491404",
@@ -20221,7 +20227,7 @@
         ]
       },
       "priority": "low",
-      "status": "recipe-model",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120585,486436,120727,486578&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 560046,
@@ -20249,7 +20255,7 @@
       "nameSource": "bag-address",
       "confidence": 0.3,
       "lookup": "none found 2026-10-23",
-      "modelId": "ordinary-0363100012165427"
+      "modelId": "paleis-van-justitie"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012115127",
@@ -20756,7 +20762,7 @@
         ]
       },
       "priority": "low",
-      "status": "recipe-model",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/526942",
       "rideVisibility": {
         "score": 426895,
@@ -20785,7 +20791,7 @@
       },
       "nameSource": "monument",
       "confidence": 1,
-      "modelId": "ordinary-0363100012236788"
+      "modelId": "hotel-arena"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252434",
@@ -24745,7 +24751,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1080816722",
       "rideVisibility": {
         "score": 0,
@@ -24753,7 +24759,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 945
-      }
+      },
+      "modelId": "de-walvis"
     },
     {
       "id": "w282372465",
@@ -27863,7 +27870,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088847350",
       "rideVisibility": {
         "score": 0,
@@ -27871,7 +27878,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 994
-      }
+      },
+      "modelId": "gerechtshof-ijdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012067781",
@@ -31623,7 +31631,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121563,485566,121689,485643&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 388668,
@@ -31651,7 +31659,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "stadhouderskade-105-114"
     },
     {
       "id": "r3655777",
@@ -32469,7 +32478,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088847351",
       "rideVisibility": {
         "score": 0,
@@ -32477,7 +32486,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1078
-      }
+      },
+      "modelId": "gerechtshof-ijdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012130580",
@@ -44982,7 +44992,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088859456",
       "rideVisibility": {
         "score": 0,
@@ -44990,7 +45000,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1290
-      }
+      },
+      "modelId": "openbaar-ministerie-ijdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012130912",
@@ -54487,7 +54498,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088842130",
       "rideVisibility": {
         "score": 3743,
@@ -54509,7 +54520,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ijdock-office"
     },
     {
       "id": "w499396495",
@@ -56203,7 +56215,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088839236",
       "rideVisibility": {
         "score": 0,
@@ -56211,7 +56223,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1504
-      }
+      },
+      "modelId": "ijdock-wonen"
     },
     {
       "id": "w1489470849",
@@ -60754,7 +60767,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088839242",
       "rideVisibility": {
         "score": 0,
@@ -60762,7 +60775,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1598
-      }
+      },
+      "modelId": "ijdock-wonen"
     },
     {
       "id": "w277270889",
@@ -62802,7 +62816,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088847355",
       "rideVisibility": {
         "score": 0,
@@ -62810,7 +62824,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1643
-      }
+      },
+      "modelId": "gerechtshof-ijdok"
     },
     {
       "id": "w995331824",
@@ -63833,7 +63848,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088842131",
       "rideVisibility": {
         "score": 0,
@@ -63841,7 +63856,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1672
-      }
+      },
+      "modelId": "ijdock-office"
     },
     {
       "id": "w751024386",
@@ -64255,7 +64271,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088839238",
       "rideVisibility": {
         "score": 0,
@@ -64263,7 +64279,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1679
-      }
+      },
+      "modelId": "ijdock-wonen"
     },
     {
       "id": "w1118615047",
@@ -67473,7 +67490,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088859458",
       "rideVisibility": {
         "score": 0,
@@ -67481,7 +67498,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1772
-      }
+      },
+      "modelId": "openbaar-ministerie-ijdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012200557",
@@ -67761,7 +67779,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088839237",
       "rideVisibility": {
         "score": 0,
@@ -67769,7 +67787,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1781
-      }
+      },
+      "modelId": "ijdock-wonen"
     },
     {
       "id": "w1088859457",
@@ -67793,7 +67812,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088859457",
       "rideVisibility": {
         "score": 0,
@@ -67801,7 +67820,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1782
-      }
+      },
+      "modelId": "openbaar-ministerie-ijdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012199357",
@@ -68199,7 +68219,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088839235",
       "rideVisibility": {
         "score": 0,
@@ -68207,7 +68227,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1793
-      }
+      },
+      "modelId": "ijdock-wonen"
     },
     {
       "id": "w1431205220",
@@ -68263,7 +68284,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1088859459",
       "rideVisibility": {
         "score": 0,
@@ -68271,7 +68292,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1795
-      }
+      },
+      "modelId": "openbaar-ministerie-ijdok"
     },
     {
       "id": "w1474005127",

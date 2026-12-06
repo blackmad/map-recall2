@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T10:20:04.386Z",
+ "generatedAt": "2026-12-06T15:01:40.331Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 739,
+ "headline": 753,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 595,
-   "counts": 581,
+   "models": 609,
+   "counts": 595,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 667,
+  "legacy-gallery": 681,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -8884,6 +8884,203 @@
    ],
    "namedPoi": true,
    "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sint-jacob-plantage",
+   "name": "De Nieuwe Sint Jacob",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012186093"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:stadhouderskade-105-114",
+   "name": "Stadhouderskade 105-114",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012137448"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:noma-house",
+   "name": "NoMA House",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012247112"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leonardo-rembrandtpark",
+   "name": "Leonardo Hotel Amsterdam Rembrandtpark",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012148630"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rechtbank-amsterdam",
+   "name": "Rechtbank Amsterdam",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012252557"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-walvis",
+   "name": "De Walvis (The Whale)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076936"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hotel-arena",
+   "name": "Hotel Arena (former Sint Elisabeth Gesticht)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012236788"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:paleis-van-justitie",
+   "name": "Paleis van Justitie",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165427"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:gerechtshof-ijdok",
+   "name": "Paleis van Justitie (IJdock)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012239299"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ijdock-office",
+   "name": "IJdock office block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012239298"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:openbaar-ministerie-ijdok",
+   "name": "Openbaar Ministerie (IJdock)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012239300"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:burgerziekenhuis",
+   "name": "Burgerziekenhuis (Hotel The Manor)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012233501",
+    "0363100012061730"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ijdock-wonen",
+   "name": "IJdock housing (IJdok 51-181)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012241985"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:volewijkshof",
+   "name": "Volewijkshof (Amsterdam-Noord)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012243823"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
    "held": false,
    "review": "legacy-gallery",
    "counts": true,
