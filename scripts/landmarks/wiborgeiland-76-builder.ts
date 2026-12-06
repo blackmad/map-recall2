@@ -3,6 +3,7 @@ import {addShell, type Surface} from './worship-shell';
 import {archBand, archSlab, disc, ledgeStrip, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {addPolys, balcony, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import source from './wiborgeiland-76-footprints.json';
+import {runGrid} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
  * WIBORGEILAND 76-171 (BAG pand 0363100012249707, 2020-21, Houthavens): one BAG pand whose 147 m north-west street wall is a
@@ -175,6 +176,9 @@ const darkPair = (s0: number, s1: number, peak: number, redDoor: boolean): Seg =
 
 // ---- buff pilaster block to the corner ------------------------------------------------------------------------------
 const BUFF_COLS = Array.from({length: 8}, (_, k) => 126.5 + 2.7 * k);
+// the four 3DBAG strips under it step up to 10 cm (-0.01..0.09 m) and break at 129.11, 137.01 and 142.6, mid-window, so those three
+// columns are clipped to the strip; drawing the strips as one face at their mean plane opened 44 m slots at the steps (audit:glb
+// holes, window-grid lane 2026-12-06), so the clipped columns stay
 const BUFF_SEG: Seg = {s: [125.1, 148], bands: [[99, BUFF]], wins: [
   ...BUFF_COLS.flatMap(s => [...rows(s, 1.3, [[4.0, 6.2], [6.9, 9.1], [9.8, 12.0], [12.7, 14.9], [15.6, 17.8]], {cols: 2, sill: STONE}),
     {s, w: 1.6, y: [0.6, 3.0] as [number, number], o: {cols: 2}}]),
@@ -330,15 +334,19 @@ function frontSegment(b: BuildingTools, seg: Seg, pieces: Piece[]) {
 }
 
 /** Courtyard, south-east (2019 building site only), end and set-back faces: inferred red brick window grid. */
-function gridWall(b: BuildingTools, w: WallInfo) {
+/** Inferred grid bay along each straight wall (2026-12-06, lane regrid-modern-20261206: one grid per plane run of 3DBAG pieces,
+ * planeRuns.ts; it was len / floor(len / 2.7) per piece, so the columns stepped at every piece). */
+const GRID_BAY = 2.7;
+type Cols = (id: number, bay: number, width: number) => {t: number; w: number; share: number}[];
+function gridWall(b: BuildingTools, w: WallInfo, cols: Cols) {
   const faceAt = bandFaces(w, 0, w.len, [[99, RED]]);
   if (w.len < 2.2) return;
-  const n = Math.max(1, Math.floor(w.len / 2.7)), pitch = w.len / n;
+  const spans = cols(w.i, GRID_BAY, 1.6);
   const floors = Array.from({length: 7}, (_, k) => 0.6 + 2.7 * k);
   for (const f of floors) {
     const y0 = f + (f < 1 ? 0.2 : 0.9), y1 = f + (f < 1 ? 2.6 : 2.3);
     if (y0 < w.yb + 0.3 || y1 > w.yt - 0.4) continue;
-    for (let k = 0; k < n; k++) cut(b, faceAt, (k + 0.5) * pitch, {s: 0, w: Math.min(1.6, pitch - 0.6), y: [y0, y1], o: {cols: 1}});
+    for (const c of spans) cut(b, faceAt, c.t, {s: 0, w: c.w, y: [y0, y1], o: {cols: 1}});
   }
   // coping lifted 5 cm over the 3DBAG roof line
   if (w.yt - w.yb > 2) slab(b, w.f, w.len / 2, w.yt - 0.2, w.len, 0.25, 0.08, STONE);
@@ -353,10 +361,13 @@ export function buildWiborgeiland76(_w: number, _d: number, b: BuildingTools) {
   addShell(b, src as never, {wall: RED, roof: SLATE, skip: (_s, i) => rebuilt.has(i)});
   resetFaces();
   const pieces: Piece[] = [];
+  const gridded = infos.filter((w): w is WallInfo => !!w && rebuilt.has(w.i) && !front.has(w.i));
+  const cols = runGrid(gridded.map(w => ({id: w.i, n: w.f.n, origin: w.f.origin, tangent: w.f.tangent, len: w.len})),
+    {run: {offsetTol: 0.6, gap: 1.0}});
   for (const w of infos) {
     if (!w || !rebuilt.has(w.i)) continue;
     const s0 = front.get(w.i);
-    if (s0 === undefined) { gridWall(b, w); continue; }
+    if (s0 === undefined) { gridWall(b, w, cols); continue; }
     if (w.yb > 1) continue;
     pieces.push({s0, s1: s0 + w.len, yt: w.yt, d: (w.cx - NW.a[0]) * NW.n[0] + (w.cz - NW.a[1]) * NW.n[1]});
   }

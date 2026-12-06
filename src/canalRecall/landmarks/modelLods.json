@@ -6785,15 +6785,15 @@
   }
  },
  "wiborgeiland-76": {
-  "sourceHash": "420f2f49da79b72b",
+  "sourceHash": "f70eb5bfc81d2e12",
   "buildVersion": 2,
-  "bytes": 153716,
-  "triangles": 9508,
+  "bytes": 155776,
+  "triangles": 9676,
   "lod2": {
-   "sourceHash": "420f2f49da79b72b",
+   "sourceHash": "f70eb5bfc81d2e12",
    "buildVersion": 6,
-   "bytes": 31180,
-   "triangles": 1494
+   "bytes": 30996,
+   "triangles": 1496
   }
  },
  "erotic-museum": {

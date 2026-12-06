@@ -125902,20 +125902,20 @@
         "depthMetres": 112.51610946655273,
         "depthCoverage": 0.921507858038925
       },
-      "triangles": 28936,
-      "bytes": 388264,
+      "triangles": 29420,
+      "bytes": 393992,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "420f2f49da79b72b",
+        "sourceHash": "f70eb5bfc81d2e12",
         "buildVersion": 2,
-        "bytes": 153716,
-        "triangles": 9508
+        "bytes": 155776,
+        "triangles": 9676
       },
       "lod2": {
-        "sourceHash": "420f2f49da79b72b",
+        "sourceHash": "f70eb5bfc81d2e12",
         "buildVersion": 6,
-        "bytes": 31180,
-        "triangles": 1494
+        "bytes": 30996,
+        "triangles": 1496
       }
     },
     "erotic-museum": {
