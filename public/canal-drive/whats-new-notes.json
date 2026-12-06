@@ -3,6 +3,70 @@
   "notes": [
     {
       "date": "2026-12-06",
+      "title": "De Bazel's block C on the Spaarndammerdijk",
+      "text": "The third of K.P.C. de Bazel's Spaarndammerbuurt blocks now curves along the dike as one ring round its court. It has red tiled roofs with white dormers and chimneys, a cream cornice, canted bays with octagonal lights, and the stepped dike wing.",
+      "where": [
+        4.8763,
+        52.3924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-zaandammerplein-blok-c.jpg",
+          "alt": "De Bazel's block C before and after",
+          "caption": "Before | after: from the Spaarndammerdijk."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "De Bazel's Van Hallstraat block",
+      "text": "De Bazel's 1915 block on the Van Hallstraat is now one closed ring. Each house repeats his street module: two staircases with green doors under a brick gable with cream rake boards, and a rounded corner pavilion at the north-east.",
+      "where": [
+        4.87,
+        52.3819
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-van-hallstraat.jpg",
+          "alt": "The Van Hallstraat block before and after",
+          "caption": "Before | after: from the north-east corner."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The Harmoniehof",
+      "text": "The Harmoniehof, J.C. van Epen's 1920s garden court in Zuid, is now complete: the two long rows facing the garden, Staal's round stair towers and the Coenen corner. The rows have tiled roofs, white eaves, bay windows and doors along the court.",
+      "where": [
+        4.8822,
+        52.3518
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-harmoniehof.jpg",
+          "alt": "The Harmoniehof before and after",
+          "caption": "Before | after: looking down the garden court."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Kramer's Coöperatiehof",
+      "text": "P.L. Kramer's fifteen low hof houses now stand round the oval garden of the Coöperatiehof in De Pijp, with tiled roofs, chimneys and white-framed windows. The tall outer block round them comes next.",
+      "where": [
+        4.8991,
+        52.3503
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-cooperatiehof.jpg",
+          "alt": "The Coöperatiehof before and after",
+          "caption": "Before | after: over the oval garden."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "title": "Kramer's block on the Hoofdweg",
       "text": "P.L. Kramer's 1923 housing block at Hoofdweg 143–241 in De Baarsjes was a plain brick slab. It now has its long white window bands broken by brick stair strips, the porch canopies over paired doors, and the taller corner blocks at the Postjesweg and Willem Schoutenstraat.",
       "where": [

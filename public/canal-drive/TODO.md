@@ -420,6 +420,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
   - The E/W middles and three of the corners use the generic grid.
+- **De Bazel blocks (blok-c, van-hallstraat):** in game light the brick reads pink-salmon; the photos show darker brown brick. Retint it and check from the riding camera, not only the sheet.
+- **cooperatiehof:** in game the roofs read bright red; the photo shows dark brown-red tiles.
+- **Explorer index:** 362 of 384 KB after shortening ordinary names (2026-12-06). The next ~100 models fill it, so drop `glbUrl`/`lodUrl` when they are `models/<id>.glb` before that.
 - **zaandammerplein-blok-c:** the dike wing stands on a grey base, where the real one sits on the dike; the canted bays' cheeks are brick where the real ones are glazed.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.

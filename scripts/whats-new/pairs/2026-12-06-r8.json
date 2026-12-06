@@ -1,0 +1,117 @@
+{
+ "about": "Round 8 (2026-12-06): De Bazel blok C and Van Hallstraat, Harmoniehof, Cooperatiehof. Before = 80dd0d706e. molenwerf-2-10 dropped (1.1-1.3 %, too subtle).",
+ "pairs": [
+  {
+   "name": "zaandammerplein-blok-c",
+   "centre": [
+    4.87633,
+    52.39235
+   ],
+   "standDeg": 330.69,
+   "standM": 56.6,
+   "before": {
+    "ref": "80dd0d706e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 120,
+   "camZoom": 0.7
+  },
+  {
+   "name": "van-hallstraat",
+   "centre": [
+    4.87,
+    52.38195
+   ],
+   "standDeg": 19.82,
+   "standM": 94.8,
+   "before": {
+    "ref": "80dd0d706e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 215,
+   "camZoom": 0.7
+  },
+  {
+   "name": "harmoniehof",
+   "centre": [
+    4.8832,
+    52.35128
+   ],
+   "standDeg": 256.05,
+   "standM": 24.5,
+   "before": {
+    "ref": "80dd0d706e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 80,
+   "camZoom": 0.7
+  },
+  {
+   "name": "cooperatiehof",
+   "centre": [
+    4.899044,
+    52.350473
+   ],
+   "standDeg": 0,
+   "standM": 13.6,
+   "before": {
+    "ref": "80dd0d706e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.1,
+    "y": 0.15,
+    "w": 0.8,
+    "h": 0.75
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 170,
+   "camZoom": 0.9
+  }
+ ]
+}
