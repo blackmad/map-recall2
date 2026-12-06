@@ -121610,20 +121610,20 @@
         "depthMetres": 99.11145401000977,
         "depthCoverage": 1.0134095502045988
       },
-      "triangles": 37183,
-      "bytes": 483584,
+      "triangles": 38299,
+      "bytes": 496916,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e3c043513f0eb199",
+        "sourceHash": "6c94bf25c5108300",
         "buildVersion": 2,
-        "bytes": 293256,
-        "triangles": 20186
+        "bytes": 303352,
+        "triangles": 20916
       },
       "lod2": {
-        "sourceHash": "e3c043513f0eb199",
+        "sourceHash": "6c94bf25c5108300",
         "buildVersion": 6,
-        "bytes": 33452,
-        "triangles": 1463
+        "bytes": 33660,
+        "triangles": 1492
       }
     },
     "sumatrakade-1101": {

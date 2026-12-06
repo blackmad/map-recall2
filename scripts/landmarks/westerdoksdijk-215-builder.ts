@@ -3,6 +3,7 @@ import {slab} from './nearbar-kit';
 import {balcony, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, door, grid, ribbon, type Front, type Src, type Win} from './hand-block-kit';
 import source from './westerdoksdijk-215-footprints.json';
+import {runGrid} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
  * WESTERDOKSDIJK 215-421 (+3 streets; BAG pand 0363100012186086, 2008): the multi-architect Westerdok courtyard block
@@ -260,28 +261,37 @@ const onStreet = (c: [number, number]) => STREETS.some(F => {
   return s > -0.5 && s < L + 0.5 && Math.abs(d) < 1.2;
 });
 const GRID_ROWS: [number, number][] = [[0.6, 2.8], ...Array.from({length: 12}, (_, k) => [3.8 + 2.85 * k, 5.3 + 2.85 * k] as [number, number])];
+/** Court and back walls (no panorama): an inferred window grid on a 5.4 m bay. Each 3DBAG wall piece is a front, both ways round;
+ * since 2026-12-06 (lane regrid-modern-20261206) the columns are laid once per plane run of pieces (planeRuns.runGrid), where each
+ * piece took len / floor(len / 5.4) and the pitch stepped at every piece. */
+const COURT_BAY = 5.4, COURT_W = 1.3;
 function courtFronts(): Front[] {
-  const out: Front[] = [];
-  for (const sf of src.surfaces) {
-    if (sf.type !== 'WallSurface') continue;
+  type Piece = {id: number; a: [number, number]; b: [number, number]; n: [number, number]; u: [number, number]; L: number; blank: boolean};
+  const pieces: Piece[] = [];
+  src.surfaces.forEach((sf, i) => {
+    if (sf.type !== 'WallSurface') return;
     const r = sf.rings[0], ys = r.map(p => p[1]);
-    if (Math.max(...ys) - Math.min(...ys) < 2.5) continue;
+    if (Math.max(...ys) - Math.min(...ys) < 2.5) return;
     let nx = 0, nz = 0;
     for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
     const nl = Math.hypot(nx, nz);
-    if (nl < 1e-6) continue;
+    if (nl < 1e-6) return;
     const c: [number, number] = [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[2], 0) / r.length];
-    if (onStreet(c)) continue;
+    if (onStreet(c)) return;
     for (const sg of [1, -1]) {
-      const n: [number, number] = [sg * nx / nl, sg * nz / nl], u = [n[1], -n[0]], ts = r.map(p => p[0] * u[0] + p[2] * u[1]);
+      const n: [number, number] = [sg * nx / nl, sg * nz / nl], u: [number, number] = [n[1], -n[0]], ts = r.map(p => p[0] * u[0] + p[2] * u[1]);
       const t0 = Math.min(...ts), t1 = Math.max(...ts), L = t1 - t0, off = c[0] * n[0] + c[1] * n[1];
       if (L < 2.2) continue;
       const a: [number, number] = [u[0] * t0 + n[0] * off, u[1] * t0 + n[1] * off], b: [number, number] = [u[0] * t1 + n[0] * off, u[1] * t1 + n[1] * off];
-      const blank = Math.abs(c[0]) < 0.6 && c[1] > 46 && c[1] < 53;
-      const m = Math.max(1, Math.floor(L / 5.4)), pitch = L / m;
-      const wins = blank ? [] : grid(Array.from({length: m}, (_, k) => (k + 0.5) * pitch), Math.min(1.3, pitch - 0.6), GRID_ROWS, PLAIN);
-      out.push({tag: 'court', a, b, n, segs: [{s: [0, L], bands: [[99, blank ? PALE : GREYB]], wins}]});
+      pieces.push({id: 2 * i + (sg > 0 ? 0 : 1), a, b, n, u, L, blank: Math.abs(c[0]) < 0.6 && c[1] > 46 && c[1] < 53});
     }
+  });
+  const cols = runGrid(pieces.filter(p => !p.blank).map(p => ({id: p.id, n: p.n, origin: p.a, tangent: p.u, len: p.L})),
+    {run: {offsetTol: 0.6, gap: 1.0}, endClear: 0.3});
+  const out: Front[] = [];
+  for (const p of pieces) {
+    const wins = p.blank ? [] : cols(p.id, COURT_BAY, COURT_W).flatMap(cl => grid([cl.t], cl.w, GRID_ROWS, PLAIN));
+    out.push({tag: 'court', a: p.a, b: p.b, n: p.n, segs: [{s: [0, p.L], bands: [[99, p.blank ? PALE : GREYB]], wins}]});
   }
   return out;
 }

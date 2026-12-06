@@ -6701,15 +6701,15 @@
   }
  },
  "westerdoksdijk-215": {
-  "sourceHash": "e3c043513f0eb199",
+  "sourceHash": "6c94bf25c5108300",
   "buildVersion": 2,
-  "bytes": 293256,
-  "triangles": 20186,
+  "bytes": 303352,
+  "triangles": 20916,
   "lod2": {
-   "sourceHash": "e3c043513f0eb199",
+   "sourceHash": "6c94bf25c5108300",
    "buildVersion": 6,
-   "bytes": 33452,
-   "triangles": 1463
+   "bytes": 33660,
+   "triangles": 1492
   }
  },
  "sumatrakade-1101": {
