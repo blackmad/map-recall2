@@ -164,6 +164,13 @@ export const LOD2_TOWER_ERROR_M = 0.75;
 export const LOD2_MIN_ALPHA = 0.5;
 
 /** meshoptimizer settings for one model's lod2, its extent (largest bounding-box side, metres) given. */
+/**
+ * Flat blocks the lod2 silhouette guard misreads as towers: parapets and roof decks read as "lost surface" at the
+ * capped bound, and the guard re-bakes them uncapped (molenwerf-2-10: 8,922 triangles, 111 KB, after its roof decks of
+ * 2026-12-06; capped it is ~1,500). They keep the capped bake.
+ */
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10']);
+
 export function lod2SimplifyOptions(id: string, extentM: number, ratio = LOD2_TRIANGLE_RATIO, errorM = LOD2_MAX_ERROR_M_BY_ID[id] ?? LOD2_MAX_ERROR_M): {ratio: number; error: number} {
   return {ratio, error: extentM > 0 ? Math.min(1, errorM / extentM) : 0.01};
 }
