@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Round 7: the Hoofdweg blocks by Kramer and Wijdeveld (2026-12-06)
+
+- **hoofdweg-kramer** (P.L. Kramer, 1923, gemeentelijk monument 200725, ordekaart 15155, Hoofdweg 143–241, 50 pands):
+  - Continuous white window bands broken by brick stair strips, portiek entrances with canopies, the six-storey Postjesweg corner and the Willem Schoutenstraat corner.
+  - The corner was first drawn with invented cream bands and a glass ground storey. It was redrawn from the photo: punched windows in brick and shops between piers.
+- **hoofdweg-wijdeveld-west/oost** (H.Th. Wijdeveld, 1927, gemeentelijk monument 200053, ordekaart 14940/14941):
+  - The glazed attic band under the tile-hung roof, the pointed zinc vents, and paired teal doors between grey piers.
+  - The camera-matched sheet lines up almost exactly.
+- **Kit addition:** `block-pands-merge` gained `trimPartial`, which trims walls that lie partly on a neighbour's outline.
+- **Quantisation:** models longer than 250 m need `quantizePosition: 16`. At 14 bits the openings gate misreads which wall a window sits on.
+
 ## Round 6: De Bazel's Zaandammerplein block and two Molenwerf buildings (2026-12-06)
 
 - **Whole-block housing complexes:**

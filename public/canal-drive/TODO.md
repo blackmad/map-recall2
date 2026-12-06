@@ -412,8 +412,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Block complexes in progress:**
   - De Bazel 14349/14525 (lane blocks-spaarndam2-20261206).
   - Harmoniehof mesh health plus the rest of the court, and the Coöperatiehof (lane blocks-zuid-hoven2-20261206). harmoniehof-noord/zuid are not merged yet.
-  - Hoofdweg Kramer/Wijdeveld (lane blocks-west-20261206).
   - More come from the ranked ordekaart list.
+- **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
+- **hoofdweg-wijdeveld:** the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.
   - The doors behind the boxes are not cut.
