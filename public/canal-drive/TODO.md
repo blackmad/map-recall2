@@ -400,7 +400,19 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **oosterdokseiland-wonen:** no glass balustrades; curved corner facets have no windows; the loggia pattern is approximate.
 - **republica:** the north-strip balconies fail the overhang gate; the outside stair and roof railings are missing.
 - **bos-en-lommerplein-kantoor:** the tower's metal-panel face is drawn as brick, and the low east part is not separated from the tower.
-- **Molenwerf 2–10 and 12–24** (Sloterdijk): in progress in lane big-molenwerf-20261206.
+- **zaandammerplein-blok-a:**
+  - The gablets over the chamfered gateway corners are missing.
+  - The gateway arch springs low and is only 1 m deep.
+  - The plinth bands are simplified.
+- **haarlemmerhof-molenwerf:** a 9 m court wall is blank because the 3DBAG doubles it. The bays rise at full height where the real ones step back above the cornice.
+- **molenwerf-2-10:**
+  - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
+  - The pergola is drawn with square members, where the real one has curled tubes.
+- **Block complexes in progress:**
+  - De Bazel 14349/14525 (lane blocks-spaarndam2-20261206).
+  - Harmoniehof mesh health plus the rest of the court, and the Coöperatiehof (lane blocks-zuid-hoven2-20261206). harmoniehof-noord/zuid are not merged yet.
+  - Hoofdweg Kramer/Wijdeveld (lane blocks-west-20261206).
+  - More come from the ranked ordekaart list.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.
   - The doors behind the boxes are not cut.

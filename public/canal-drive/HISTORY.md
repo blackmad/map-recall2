@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Round 6: De Bazel's Zaandammerplein block and two Molenwerf buildings (2026-12-06)
+
+- **Whole-block housing complexes:**
+  - **Why the queue missed them:** the dominant-building backlog only lists single pands of at least 2,500 m² or 35 m, so a 1920s complex spread over 20 to 270 pands never qualified.
+  - **New source:** the city's ordekaart layers (gordel, AUP, ring) give one polygon per design. Joined to pand centroids and to existing models, they show 422 unmodelled complexes of at least 2,500 m² inside the ring, 84 of them orde 1/2 with no landmark nearby.
+  - The ranked list and its script are in `_integrator-tools/block-complexes-ranked-20261206.json` and `rank-block-complexes.py`.
+- **zaandammerplein-blok-a-{zuid,west,oost}** (K.P.C. de Bazel, 1922–23, ordekaart 14348, 31 pands):
+  - Three models per front that share one complex frame (`block-complex-prepare --complex`), because a single model came to 77k triangles.
+  - Modelled: the banded grey-brick plinth, cream gablets with oculi, the round stair lights (new `roundLight.ts`), stacked loggias, the Polanenhof gateway and the dormers.
+  - The camera-matched sheet lines up on every axis. This block is the template for the other complexes.
+- **haarlemmerhof-molenwerf:** red-brown brick bays, white casements in stone surrounds, zinc hipped roofs and the Kennedy Van der Laan sign. The court side was first too dark and too sparse; that was fixed before merge.
+- **molenwerf-2-10:**
+  - Dark brick, cream surrounds, corner balcony stacks and the steel pergola crown.
+  - The broken 3DBAG west face is replaced by hand-measured prisms (new `shell-prisms.ts`). Before that, the west front had only one window column.
+
 ## Round 5: seven big buildings in Zuidas, the east, Noord and Bos en Lommer (2026-12-06)
 
 - **parnassusweg-220:** the former kantongerecht "gebouw E" (Loerakker, 1972–75), now becoming the Hartwig Museum. Drawn as it stood in 2025: the concrete tower with dark stair slots and the "E" sign, the hall, the wings, and the demolished atrium as hoarding.
