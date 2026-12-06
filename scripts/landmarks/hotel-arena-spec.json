@@ -1,0 +1,28 @@
+{
+ "id": "hotel-arena",
+ "name": "Hotel Arena (former Sint Elisabeth Gesticht)",
+ "heightMetres": 23,
+ "bagYear": 1890,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012236788 (BAG CC0, 3DBAG CC BY 4.0) in native east/south metres (scripts/landmarks/hotel-arena-footprints.json, bag-shell-prepare.ts); the Mauritskade front read from the leaf-off Gemeente Amsterdam panoramas (CC BY 4.0) TMX7316010203-002330_pano_0000_000036, TMX7316010203-002330_pano_0000_000041, TMX7316010203-002330_pano_0000_000045, TMX7316010203-002330_pano_0000_000049, TMX7316010203-002330_pano_0000_000052, TMX7316010203-002330_pano_0000_000057 (2021-12-22) and the rectified wall crops of recording_2025-09-30_11-08-39_00651, recording_2025-09-30_11-08-39_00666, recording_2025-09-30_11-08-39_00176, recording_2025-06-20_12-01-53_00238, recording_2025-06-20_12-01-53_00243, recording_2025-06-20_10-43-25_02426 (2025, staging/pand-reference-walls/0363100012236788, 50 px/m) for storey heights and window rhythm; gable ornament, ridge turret and courtyard sides from Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Amsterdam_-_Mauritskade_25_St_ElisabethGesticht.JPG, https://commons.wikimedia.org/wiki/File:Amsterdam_-_Sint_Elisabeth_Gesticht.JPG, https://commons.wikimedia.org/wiki/File:Oosterpark_met_Arena,_april_2017.jpg, https://commons.wikimedia.org/wiki/File:Zijgevel_-_Amsterdam_-_20014796_-_RCE.jpg, https://commons.wikimedia.org/wiki/File:Zijgevel_-_Amsterdam_-_20014798_-_RCE.jpg, https://commons.wikimedia.org/wiki/File:Voorgevel_-_Amsterdam_-_20014791_-_RCE.jpg, https://commons.wikimedia.org/wiki/File:Kapel_-_Amsterdam_-_20014799_-_RCE.jpg, https://commons.wikimedia.org/wiki/File:Bleijs_Sint-Elizabethgesticht_Amsterdam_1.jpg, https://commons.wikimedia.org/wiki/File:Voorgevel_naar_opnamen_uit_1976_-_Amsterdam_-_20014793_-_RCE.jpg. Per wall in scripts/landmarks/hotel-arena-inventory.json.",
+ "materialOverrides": {
+  "brick": "#85604f",
+  "sandstone": "#c9bfa8",
+  "stone": "#5b524b",
+  "slate": "#4f5156",
+  "white": "#e4dccb",
+  "glass": "#3b4348",
+  "dark": "#2b2a2a"
+ },
+ "attribution": {
+  "title": "Hotel Arena, 's-Gravesandestraat 51, Amsterdam: the former Sint Elisabeth Gesticht (A.C. Bleijs, 1886-90), Dutch neo-Renaissance red brick with sandstone bands, stepped scroll gables and a ridge turret",
+  "author": "Map Recall",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bleijs_Sint-Elizabethgesticht_Amsterdam_1.jpg",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): cross windows set into the brick under relieving arches with sandstone keystones and springers, sandstone speklagen, cornices with consoles, the two pavilion gables with scrolls and obelisk pinnacles, the entrance porch, dormers, the ridge turret, turret finials and the glass pavilions. Read from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons photographs for proportion only. No photo pixels or imported meshes."
+ }
+}

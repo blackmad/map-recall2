@@ -16,7 +16,7 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['allard-pierson', {}], ['oost-indisch-huis', {}], ['scheltema', {}],
   ['madame-tussauds', {}], ['de-dolphijn', {}], ['hemp-gallery', {}],
   ['sofitel-the-grand-1926', {}], ['trippenhuis', {}], ['hash-marihuana-hemp-museum', {}], ['ons-lieve-heer-op-solder', {}],
-  ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}],
+  ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}], ['hotel-arena', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within
@@ -32,7 +32,7 @@ export const SET_IN_DEFAULTS: Partial<SetInOptions> = {style: 'wall'};
 export const SET_IN_FLAT_LOD1_IDS = new Set<string>([
   'allard-pierson', 'oost-indisch-huis', 'scheltema', 'madame-tussauds',
   'de-dolphijn', 'hemp-gallery', 'sofitel-the-grand-1926', 'trippenhuis',
-  'hash-marihuana-hemp-museum', 'ons-lieve-heer-op-solder', 'cromhouthuizen',
+  'hash-marihuana-hemp-museum', 'ons-lieve-heer-op-solder', 'cromhouthuizen', 'hotel-arena',
 ]);
 // Trial runs: SET_IN_TRY=<id,...> opts more ids in with the defaults (SET_IN_STYLE=dark for the dark lining), without editing the list.
 for (const id of process.env.SET_IN_TRY?.split(',').filter(Boolean) ?? []) if (!SET_IN_IDS.has(id)) SET_IN_IDS.set(id, process.env.SET_IN_STYLE === 'dark' ? {style: 'dark'} : {});
