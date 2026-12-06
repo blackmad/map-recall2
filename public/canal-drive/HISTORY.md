@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Round 9: the Coöperatiehof outer block; smaller lod2 stand-ins for housing blocks (2026-12-06)
+
+- **cooperatiehof-{noord,west,oost}** (P.L. Kramer, 1925–28, rijksmonument 527804, 39 pands)
+  - Modelled: white louvred stair oriels on corbelled brick, shopfronts under a plaster fascia, the plastered attic, and gate buildings with passages cut through to the hof.
+  - Missing: the curved corners, the three-sided oriels (drawn as boxes) and the concave cornice.
+- **harmoniehof-coenen and harmoniehof-west fixes**
+  - Coenen: three windows per storey either side of the tower, the white stone doorway, a row of tall ground-floor sashes, and brick for the tower, which had been black.
+  - West: all eleven paired doors are drawn. They had been dropped at the plinth edge.
+  - Staal's tower doors are still not drawn.
+- **lod2 budget**
+  - The whole-block lanes took the landmark lod2 average to 14.0 KB, against a 14 KB budget.
+  - `molenwerf-2-10` had a 111 KB lod2: the silhouette guard read its new parapets as a lost tower and re-baked it uncapped. `LOD2_GUARD_SKIP_IDS` brought it to 27 KB.
+  - Housing blocks (`lod2CapFor`: six or more BAG pands) now bake at 800 triangles, not 1,500. The cap is recorded on the lod2, so a block lane's lod2 at the old cap re-bakes at integration. The set went from 9.36 to 9.17 MB (13.6 KB on average).
+- **Explorer index**: ordinary models are listed by address only, which takes it from 394 to 362 KB (cap 384 KB).
+
 ## Round 8: two more De Bazel blocks, the Harmoniehof court and the Coöperatiehof hof (2026-12-06)
 
 - **zaandammerplein-blok-c-{dijk,houtrijk}** (De Bazel, woonblok C, rijksmonument 526722, 24 pands)

@@ -38,7 +38,7 @@ import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryMo
 import {
   ORDINARY_LOD1_BUILD_VERSION, ORDINARY_LOD1_MAX_TEXTURE_SIZE, ORDINARY_LOD1_MIN_ATLAS_PX, ORDINARY_LOD2_BUILD_VERSION, ORDINARY_LOD2_MAX_COLOURS,
   CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
-  lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url, LOD2_GUARD_SKIP_IDS,
+  lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url, LOD2_GUARD_SKIP_IDS, lod2CapFor, LOD2_MAX_TRIANGLES,
   type LandmarkLodEntry, type LandmarkLodRecord,
 } from '../../src/canalRecall/landmarks/landmarkLod';
 
@@ -491,16 +491,20 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
   let built = 0, skipped = 0, recipe = 0, empty = 0;
   const bytes: number[] = [], ratios: number[] = [];
   if (stage) fs.mkdirSync(stage, { recursive: true });
+  const catalogue = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../src/canalRecall/landmarks/manualCatalogue.json'), 'utf8')) as { id: string; suppressOsmIds?: string[] }[] | Record<string, unknown>;
+  const specs = (Array.isArray(catalogue) ? catalogue : Object.values(catalogue).find(Array.isArray) ?? []) as { id: string; suppressOsmIds?: string[] }[];
+  const blockCaps = new Map(specs.map(s => [s.id, lod2CapFor(s.suppressOsmIds)] as const));
   for (const [id, entry] of Object.entries(manifest.models)) {
     const source = path.join(MODELS, `${id}.glb`);
     if (!fs.existsSync(source) || (only && !only.includes(id))) continue;
     const output = path.join(stage ?? MODELS, path.basename(lod2Url(`${id}.glb`)));
     const hash = sha(source), srcHash = lod1SourceHash(id);
-    if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash, srcHash)) {
+    const idCap = cap ?? blockCaps.get(id) ?? LOD2_MAX_TRIANGLES;
+    if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash, srcHash) && (entry.lod2?.cap ?? LOD2_MAX_TRIANGLES) === idCap) {
       skipped++; bytes.push(entry.lod2.bytes); continue;
     }
     // a lod1 source (lod1-sources.ts) is the cheap form of the same model: lod2 is baked from it too
-    const result = await bakeLod2(io, id, lod1SimplifySource(id, source), output, ratio, errorM, cap);
+    const result = await bakeLod2(io, id, lod1SimplifySource(id, source), output, ratio, errorM, idCap);
     if (result === 'recipe' || result === null) {
       if (result === 'recipe') recipe++; else empty++;
       if (!stage) { delete entry.lod2; if (fs.existsSync(output)) fs.unlinkSync(output); }
@@ -508,7 +512,7 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
     }
     built++; bytes.push(result.bytes); ratios.push(result.triangles / Math.max(1, result.sourceTriangles));
     if (!stage) {
-      entry.lod2 = { sourceHash: hash, buildVersion: LOD2_BUILD_VERSION, bytes: result.bytes, triangles: result.triangles, ...(srcHash ? { lod1SourceHash: srcHash } : {}) } satisfies LandmarkLodRecord;
+      entry.lod2 = { sourceHash: hash, buildVersion: LOD2_BUILD_VERSION, bytes: result.bytes, triangles: result.triangles, ...(srcHash ? { lod1SourceHash: srcHash } : {}), ...(idCap !== LOD2_MAX_TRIANGLES ? { cap: idCap } : {}) } satisfies LandmarkLodRecord;
       fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`); // resumable after each model
     }
     if (only || process.argv.includes('--verbose')) console.log(`${id}: ${result.sourceTriangles} -> ${result.triangles} triangles, ${result.bytes} B`);

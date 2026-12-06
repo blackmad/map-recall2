@@ -202,3 +202,13 @@ test('far lod (?landmarkFarLod=<m>, off by default): street-level models beyond 
   assert.equal(farLodLevel('full', 'lod2', 900, 300, true, false), 'lod2');
   assert.equal(farLodLevel('full', 'full', null, 300, true, false), 'full');
 });
+
+test('lod2CapFor: six or more BAG pands is a housing block at the block cap; fewer, or OSM ways, keep the default', async () => {
+  const { lod2CapFor, LOD2_BLOCK_MAX_TRIANGLES, LOD2_MAX_TRIANGLES } = await import('./landmarkLod');
+  const pands = (n: number) => Array.from({ length: n }, (_, i) => `036310001${String(i).padStart(7, '0')}`);
+  assert.equal(lod2CapFor(pands(6)), LOD2_BLOCK_MAX_TRIANGLES);
+  assert.equal(lod2CapFor(pands(5)), LOD2_MAX_TRIANGLES);
+  assert.equal(lod2CapFor(['NL.IMBAG.Pand.0363100012152192', ...pands(5)]), LOD2_BLOCK_MAX_TRIANGLES);
+  assert.equal(lod2CapFor(['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7']), LOD2_MAX_TRIANGLES);
+  assert.equal(lod2CapFor(undefined), LOD2_MAX_TRIANGLES);
+});

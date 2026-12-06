@@ -1,0 +1,33 @@
+{
+ "about": "Round 9 (2026-12-06): Kramer outer block round the Cooperatiehof, north front from the Henrick de Keijserplein. Before = da275b3674.",
+ "pairs": [
+  {
+   "name": "cooperatiehof-outer",
+   "centre": [
+    4.898905,
+    52.35093
+   ],
+   "standDeg": 340.69,
+   "standM": 45.6,
+   "before": {
+    "ref": "da275b3674"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 165,
+   "camZoom": 0.7
+  }
+ ]
+}

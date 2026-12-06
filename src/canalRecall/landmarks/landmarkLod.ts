@@ -52,6 +52,8 @@ export interface LandmarkLodRecord {
   buildVersion: number;
   bytes: number;
   triangles: number;
+  /** lod2 only: the triangle cap it was baked under, when not LOD2_MAX_TRIANGLES (housing blocks, lod2CapFor). */
+  cap?: number;
   /**
    * Ordinary installs' lod1 only (lane R4-H #252): texels per metre of the lod1's resized atlas over the sparsest
    * 5 % of the textured area. Its presence puts the model on the ordinary level rule (ordinaryLod1DowngradePx).
@@ -170,6 +172,20 @@ export const LOD2_MIN_ALPHA = 0.5;
  * 2026-12-06; capped it is ~1,500). They keep the capped bake.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10']);
+
+/**
+ * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long
+ * boxes under tiled roofs: their lod2 keeps the block at 800 triangles, where the 1,500 cap left ~27 KB each and the
+ * whole-block lanes of 2026-12-06 pushed the set average over its 14 KB budget.
+ */
+export const LOD2_BLOCK_MAX_TRIANGLES = 800;
+export const LOD2_BLOCK_MIN_PANDS = 6;
+const BAG_PAND = /^(NL\.IMBAG\.Pand\.)?\d{16}$/;
+/** The lod2 triangle cap for a model with these suppressOsmIds. */
+export function lod2CapFor(suppressOsmIds: readonly string[] | undefined): number {
+  const pands = (suppressOsmIds ?? []).filter(s => BAG_PAND.test(s)).length;
+  return pands >= LOD2_BLOCK_MIN_PANDS ? LOD2_BLOCK_MAX_TRIANGLES : LOD2_MAX_TRIANGLES;
+}
 
 export function lod2SimplifyOptions(id: string, extentM: number, ratio = LOD2_TRIANGLE_RATIO, errorM = LOD2_MAX_ERROR_M_BY_ID[id] ?? LOD2_MAX_ERROR_M): {ratio: number; error: number} {
   return {ratio, error: extentM > 0 ? Math.min(1, errorM / extentM) : 0.01};

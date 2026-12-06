@@ -409,12 +409,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Coöperatiehof outer block (527804), plus window and door fixes on harmoniehof-coenen/west (lane blocks-coop-outer-20261206).
+  - Gratama Olympiakade/Sportstraat (lane blocks-gratama-olympia-20261206), Van Epen Diamantbuurt (blocks-epen-diamant-20261206, done, merging), Stuyt Jozef Israëlskade (blocks-stuyt-israels-20261206).
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
 - **harmoniehof:**
-  - On Coenen the windows are sparser than the photo and the tower doorway is missing (fix in progress).
+  - Staal's tower doors are still not drawn: the fix put a door past the wall outline.
   - On Staal the windows have no transoms (budget) and one 3.1 m piece has no windows.
   - The back gardens are inferred.
 - **van-hallstraat:**
