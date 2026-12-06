@@ -63,14 +63,15 @@ function box(s: Soup, c: Col, F: Frame, t0: number, t1: number, y0: number, y1: 
   ]);
 }
 
-/** A concrete balcony slab 1.4 m deep with a dark bar railing (top rail, end rails, posts every ~0.75 m). */
+/** A concrete balcony slab 1.4 m deep with a bar railing (top rail, end rails, posts every ~0.75 m): pale concrete slab; light
+ *  railing on the pale south fronts (2025 SE crop), the dark steel railing elsewhere. */
 function balcony(s: Soup, F: Frame, t0: number, t1: number, y: number) {
-  const D = 1.4;
+  const D = 1.4, light = pale(F), rail: Col = light ? 'concrete' : 'bronze';
   box(s, 'concrete', F, t0, t1, y - 0.22, y, 0, D);
-  box(s, 'bronze', F, t0, t1, y + 1.0, y + 1.05, D - 0.06, D);
+  box(s, rail, F, t0, t1, y + 1.0, y + 1.05, D - 0.06, D);
   const n = Math.max(2, Math.round((t1 - t0) / 0.75));
-  for (let k = 0; k <= n; k++) { const t = t0 + 0.03 + (t1 - t0 - 0.06) * k / n; box(s, 'bronze', F, t - 0.02, t + 0.02, y, y + 1.0, D - 0.05, D - 0.01); }
-  for (const t of [t0 + 0.03, t1 - 0.03]) box(s, 'bronze', F, t - 0.02, t + 0.02, y + 1.0, y + 1.05, 0.05, D);
+  for (let k = 0; k <= n; k++) { const t = t0 + 0.03 + (t1 - t0 - 0.06) * k / n; box(s, rail, F, t - 0.02, t + 0.02, y, y + 1.0, D - 0.05, D - 0.01); }
+  for (const t of [t0 + 0.03, t1 - 0.03]) box(s, rail, F, t - 0.02, t + 0.02, y + 1.0, y + 1.05, 0.05, D);
 }
 
 /** Whether a frame faces south-east to south-west (bearing 100-250 deg): the tower's pale grey brick fronts. */

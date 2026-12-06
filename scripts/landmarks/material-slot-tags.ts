@@ -1406,8 +1406,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Lane big-centre-east-20261206b: housing tower, John Blankensteinstraat 1-29 (Zeeburgereiland). Crops in artifacts/tall/john-blankenstein (20 px/m).
   'john-blankenstein-toren': {
     brick: {slot: 'brick', measured: '#4a4b4a', why: 'the dark grey brick of the north-east and north-west fronts and the low wing (2025 rectified crops, warm-pixel medians #3f473f-#454a43 against the sky, lifted a step; #4f4c47 drew brown on the camera-matched sheet)'},
-    stone: {slot: 'brick', measured: '#a7a7a2', why: 'palette name only: the pale grey brick of the tower\'s south-east and south-west fronts (2025 sunlit SE crop, sheet wall-131-35m)'},
-    concrete: {slot: 'stucco', measured: '#a3a29c', why: 'palette name only: the light grey concrete balcony slabs (2025 crops)'},
+    stone: {slot: 'brick', measured: '#d8dcde', why: 'palette name only (cooled and lifted until the sunlit camera-matched sheet matched the photo; #a7a7a2 drew mid brown-grey): the pale grey brick of the tower\'s south-east and south-west fronts (2025 sunlit SE crop, sheet wall-131-35m: sky-cast medians #bdcfd4-#c6d7db, neutralised; #a7a7a2 read mid grey-brown on the sheet)'},
+    concrete: {slot: 'stucco', measured: '#d6d9da', why: 'palette name only (cooled and lifted against the sheet): the pale concrete balcony slabs, and the light railings of the south-front balconies (2025 SE crop; white and dark read as window parts in the openings gate)'},
     bronze: {slot: 'paint', measured: '#2a2b2c', why: 'palette name only: the dark steel bar railings (not dark: the openings gate reads dark as window parts)'},
     slate: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
     glass: {slot: 'glass', why: 'window glass'},
@@ -1415,7 +1415,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   // Lane big-centre-east-20261206b: Weesperstraat 284-386 (1992 precast slab). Crops in artifacts/tall/weesperstraat (20 px/m).
   'weesperstraat-284': {
-    stone: {slot: 'stucco', measured: '#b8b7b0', why: 'palette name only: the pale grey precast concrete of the slab (2024-12 and 2025-06 street-front crops, blown highlights; the shaded 2025 south close crop reads mid grey)'},
+    stone: {slot: 'stucco', measured: '#dde1e3', why: 'palette name only (cooled and lifted until the sunlit sheet matched the photo): the pale grey-white precast concrete of the slab (2024-12 and 2025-06 street-front crops read #d3f9f9 to blown white; #b8b7b0 drew mid grey on sheet wall-73-21m)'},
     brick: {slot: 'brick', measured: '#8a5a48', why: 'the red-brown brick of the north wing (2025 north-west crop, sunlit)'},
     slate: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
     glass: {slot: 'glass', why: 'window glass'},

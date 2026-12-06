@@ -9,7 +9,7 @@
  },
  "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012169731 (3DBAG CC BY 4.0, BAG CC0: Weesperstraat 284-386) in native east/south metres (scripts/landmarks/weesperstraat-284-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m: recording_2025-06-19_03-28-47_03591 and b_20241218_1119_Track06_Sphere_00087 (the Weesperstraat front), recording_2025-06-19_04-38-42_00455 (south), recording_2025-06-19_03-28-47_02546 (the north wing); window systems in scripts/landmarks/weesperstraat-284-builder.ts. Per wall in scripts/landmarks/weesperstraat-284-inventory.json.",
  "materialOverrides": {
-  "stone": "#b8b7b0",
+  "stone": "#dde1e3",
   "brick": "#8a5a48",
   "slate": "#8e908c",
   "glass": "#3d5463",

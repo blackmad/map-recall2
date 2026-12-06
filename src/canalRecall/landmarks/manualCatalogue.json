@@ -121187,8 +121187,8 @@
   "bagYear": 2017,
   "materialOverrides": {
    "brick": "#4a4b4a",
-   "stone": "#a7a7a2",
-   "concrete": "#a3a29c",
+   "stone": "#d8dcde",
+   "concrete": "#d6d9da",
    "bronze": "#2a2b2c",
    "slate": "#8e908c",
    "glass": "#3d5463",
@@ -121200,7 +121200,7 @@
    "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012246291",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the 45.9 m brick tower with its 25.8 m and 13.8 m wings, the dense punched window grid of narrow pairs and wide windows, the glazed ground storey, and the scattered concrete balconies with dark bar railings cantilevered past the corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the 45.9 m brick tower with its 25.8 m and 13.8 m wings, the dense punched window grid of narrow pairs and wide windows, the glazed ground storey, and the scattered pale concrete balconies with light railings on the pale south fronts and dark bar railings elsewhere, cantilevered past the corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
   },
   "buildingFootprint": {
    "type": "Polygon",
@@ -121264,7 +121264,7 @@
   },
   "bagYear": 1992,
   "materialOverrides": {
-   "stone": "#b8b7b0",
+   "stone": "#dde1e3",
    "brick": "#8a5a48",
    "slate": "#8e908c",
    "glass": "#3d5463",
