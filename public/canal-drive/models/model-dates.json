@@ -1531,6 +1531,21 @@
       "version": "23e269838cccc977",
       "dateSource": "asset-update"
     },
+    "cooperatiehof": {
+      "updatedAt": "2026-12-06T20:52:34.127Z",
+      "version": "cb77626dd4d48408",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod1": {
+      "updatedAt": "2026-12-06T20:49:56.575Z",
+      "version": "3e076bee23cfd3d1",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod2": {
+      "updatedAt": "2026-12-06T20:49:57.568Z",
+      "version": "24ea76060c6c72c5",
+      "dateSource": "asset-update"
+    },
     "coymanshuis": {
       "updatedAt": "2026-10-20T10:16:53.321Z",
       "version": "01eb50d717491f69",
@@ -3257,13 +3272,13 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-staal.lod1": {
-      "updatedAt": "2026-12-06T20:37:04.173Z",
-      "version": "7e8610ef94f861a0",
+      "updatedAt": "2026-12-06T20:38:51.493Z",
+      "version": "7ac501b6b9cd59c0",
       "dateSource": "asset-update"
     },
     "harmoniehof-staal.lod2": {
-      "updatedAt": "2026-12-06T20:37:06.336Z",
-      "version": "d648d5d72dfde346",
+      "updatedAt": "2026-12-06T20:38:53.886Z",
+      "version": "ec6bbe5558aec88b",
       "dateSource": "asset-update"
     },
     "harmoniehof-west": {

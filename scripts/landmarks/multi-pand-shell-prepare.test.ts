@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {dropPartyWalls, toRing} from './multi-pand-shell-prepare.ts';
 import {bays} from './harmoniehof-builder.ts';
 import {nudgeColumns, roofAt, towerTop} from './harmoniehof-flats-builder.ts';
+import {moduleKinds} from './cooperatiehof-builder.ts';
 
 const wall = (x0: number, z0: number, x1: number, z1: number, top: number) => ({type: 'WallSurface', rings: [[[x0, top, z0], [x0, 0, z0], [x1, 0, z1], [x1, top, z1]]]});
 const A = [[0, 0], [10, 0], [10, 8], [0, 8]], B = [[10, 0], [20, 0], [20, 8], [10, 8]];
@@ -87,4 +88,11 @@ test('towerTop clears a roof just above or below it; roofAt reads the highest ro
   assert.ok(Math.abs(roofAt(src, 5, 5) - 13) < 1e-9);
   assert.ok(Math.abs(roofAt({surfaces: [roof(10, 12)]} as never, 5, 5) - 11) < 1e-9);
   assert.equal(roofAt(src, 20, 5), -Infinity);
+});
+
+test('Coöperatiehof front module: a door bay at every third column from the second; short fronts are all windows', () => {
+  assert.deepEqual(moduleKinds(3), ['wide', 'door', 'wide']);
+  assert.deepEqual(moduleKinds(7), ['wide', 'door', 'wide', 'wide', 'door', 'wide', 'wide']);
+  assert.deepEqual(moduleKinds(2), ['wide', 'wide']);
+  assert.deepEqual(moduleKinds(0), []);
 });

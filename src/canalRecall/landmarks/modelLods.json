@@ -8023,5 +8023,17 @@
    "bytes": 27052,
    "triangles": 1493
   }
+ },
+ "cooperatiehof": {
+  "sourceHash": "cb77626dd4d48408",
+  "buildVersion": 2,
+  "bytes": 56448,
+  "triangles": 3479,
+  "lod2": {
+   "sourceHash": "cb77626dd4d48408",
+   "buildVersion": 6,
+   "bytes": 32808,
+   "triangles": 1499
+  }
  }
 }

@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "id": "cooperatiehof",
+ "pand": "0363100012089473",
+ "brief": "scripts/landmarks/cooperatiehof-brief.md",
+ "signature": [
+  "red-tile-roofs",
+  "eaves-band",
+  "window-module",
+  "paired-doors",
+  "chimneys"
+ ],
+ "walls": [
+  {
+   "tag": "w-garden",
+   "bearing": 348,
+   "lengthM": 10.1,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-09-29_07-24-00_00025",
+   "capturedAt": "2025-09-29",
+   "items": [
+    {
+     "id": "red-tile-roofs",
+     "kind": "other",
+     "where": "steep saddle roofs in bright red tiles, the steeper slope on the garden side (register 527805)",
+     "approxSizeM": [
+      10,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "the 3DBAG LoD2.2 roof planes of each pand drawn in the measured red tile"
+    },
+    {
+     "id": "eaves-band",
+     "kind": "other",
+     "where": "a white plastered band under a projecting boarded gutter; the first-floor window heads run into it",
+     "approxSizeM": [
+      10,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "a white wall band 0.66 m under the eaves and a closed white gutter box 0.38 m proud; the window heads stop 8 cm under the band"
+    },
+    {
+     "id": "window-module",
+     "kind": "window-shape",
+     "where": "wide three-light windows with white frames on both storeys, a two-light window over each door pair, on about a 2.8 m pitch",
+     "approxSizeM": [
+      2.2,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "moduleKinds(): wide, door, wide on a 2.8 m pitch per front, slid clear of the 3DBAG seams, cut into the brick with 16 cm reveals"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "paired dark green-black doors in a white frame under each two-light window",
+     "approxSizeM": [
+      1.66,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "a two-leaf dark opening with a white 10 cm frame in every third column"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "square brick chimneys turned a quarter on the ridge (register 527805)",
+     "approxSizeM": [
+      0.6,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00017",
+     "how": "one brick box turned 45 degrees with a white cap at the middle of each pand's ridge"
+    },
+    {
+     "id": "brick-panels",
+     "kind": "other",
+     "where": "patterned brickwork between the first-floor windows (register: onderscheidend metselwerk)",
+     "approxSizeM": [
+      1.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "plain brick in the wall colour: the bond pattern is below the flat-colour palette's resolution"
+    }
+   ]
+  },
+  {
+   "tag": "w-corner",
+   "bearing": 137,
+   "lengthM": 7.8,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-09-29_06-46-33_01336",
+   "capturedAt": "2025-09-29",
+   "items": [
+    {
+     "id": "rounded-corners",
+     "kind": "other",
+     "where": "brick rounded off at the block corners, windows wrapping the curve (register: gemetselde afrondingen op de hoeken)",
+     "approxSizeM": [
+      3,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00025",
+     "how": "the 3DBAG outline facets carry the curve; one narrower window per facet"
+    },
+    {
+     "id": "air-bricks",
+     "kind": "other",
+     "where": "small groups of air bricks in the brickwork beside the doors",
+     "approxSizeM": [
+      0.3,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_06-46-33_01336",
+     "skip": {
+      "reason": "too-small",
+      "note": "a few 6 cm openings, under a pixel at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w-gates",
+   "bearing": 168,
+   "lengthM": 11.3,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-09-29_06-46-33_01292",
+   "capturedAt": "2025-09-29",
+   "items": [
+    {
+     "id": "connecting-walls",
+     "kind": "other",
+     "where": "brick walls with red ceramic tile panels and a bricked-up opening joining the houses to the gate buildings (register 527805)",
+     "approxSizeM": [
+      8,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_06-46-33_01292",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the walls stand against the gate buildings of the surrounding block (527804), not on these 15 panden; seen only behind trees at 32 m"
+     }
+    }
+   ]
+  }
+ ]
+}

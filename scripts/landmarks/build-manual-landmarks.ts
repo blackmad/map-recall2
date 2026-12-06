@@ -396,6 +396,7 @@ import {buildSintJacobPlantage} from './sint-jacob-plantage-builder';
 import {buildStadhouderskade105} from './stadhouderskade-105-114-builder';
 import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder';
 import {buildHarmoniehofCoenen, buildHarmoniehofStaal, buildHarmoniehofWest} from './harmoniehof-flats-builder';
+import {buildCooperatiehof} from './cooperatiehof-builder';
 import {buildSumatrakade1101} from './sumatrakade-1101-builder';
 import {buildKlapmutsenveem30} from './klapmutsenveem-30-builder';
 import {buildWesterdok4} from './westerdok-4-builder';
@@ -739,7 +740,7 @@ function snapPartOpenings(id:string){
 const NORMAL8_IDS=new Set(['stadhuis']);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
-const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal']);
+const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof']);
 function dropNeedles(id:string){
  if(!THIN_SLIVER_IDS.has(id))return;
  let n=0;
@@ -1400,6 +1401,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='harmoniehof-west')buildHarmoniehofWest(w,d,helpers);
     else if(id==='harmoniehof-coenen')buildHarmoniehofCoenen(w,d,helpers);
     else if(id==='harmoniehof-staal')buildHarmoniehofStaal(w,d,helpers);
+    else if(id==='cooperatiehof')buildCooperatiehof(w,d,helpers);
     else if(id==='sumatrakade-1101')buildSumatrakade1101(w,d,helpers);
     else if(id==='klapmutsenveem-30')buildKlapmutsenveem30(w,d,helpers);
     else if(id==='westerdok-4')buildWesterdok4(w,d,helpers);

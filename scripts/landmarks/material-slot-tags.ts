@@ -1416,6 +1416,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'paint', why: 'palette name only: the black doors and basement window frames'},
     glass: {slot: 'glass', why: 'window glass'},
   },
+  // Lane blocks-zuid-hoven3-20261206: the Coöperatiehof houses (Kramer). The 2025 recording crops of the court are desaturated
+  // and in tree shade (brick #686e70-#7d837f neutral); drawn as a dull brown brick in the Harmoniehof family, a little darker.
+  'cooperatiehof': {
+    brick: {slot: 'brick', measured: '#7a6a64', why: 'the brown brick (co19 2025 crops #686e70-#7d837f desaturated, in shade): a dull brown at their lightness'},
+    greyBrick: {slot: 'brick', measured: '#5a4c47', why: 'palette name only: the low dark brick plinth'},
+    stone: {slot: 'stucco', measured: '#e8e5dc', why: 'palette name only: the white plastered eaves band, boarded gutter, door surrounds and chimney caps (solids, not openings)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#96483a', why: 'palette name only: the red tiled saddle roofs (register 527805: helrode pannen; co19 w02/w03 roofs read red-brown in shade; #a04a36 read too orange on the camera-matched sheet)'},
+    slate: {slot: 'paint', measured: '#6f7376', why: 'palette name only: grey zinc'},
+    dark: {slot: 'paint', measured: '#1f2a28', why: 'the dark green-black doors (co19 w04-w13)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   // Lane big-r3-20261206: the Burgerziekenhuis (Linnaeusstraat 89). The 2025 recording crops are desaturated (brick reads
   // #706d67-#77746f neutral, 2025-06 and 2024-09); the 2022 TMX crop of the south-west front reads #453434 warm in shade. Drawn
   // between: a dull brown brick. Awnings are paint (cover parts: they hide window heads on purpose, as in the photos).
