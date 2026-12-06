@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 20,
+  "buildings": 23,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -231,7 +231,7 @@
  },
  {
   "slug": "hoofdweg-e-o",
-  "buildings": 8,
+  "buildings": 9,
   "kits": 161,
   "facts": 2,
   "origins": 26,
@@ -818,7 +818,7 @@
  },
  {
   "slug": "van-galenbuurt",
-  "buildings": 6,
+  "buildings": 8,
   "kits": 315,
   "facts": 7,
   "origins": 14,
