@@ -1,54 +1,8 @@
 {
  "version": 1,
- "generatedAt": "2026-11-09T22:30:36.897Z",
+ "generatedAt": "2026-12-06T10:20:04.139Z",
  "method": "factory-queue.ts: landmark-backlog pending building|review (by queueRank), then dominant-building-backlog by rideVisibility.score; pands drawn by covers.json, the ordinary catalogue, manualCatalogue suppress ids or building-type instances left out; authored recipes keep their house",
  "items": [
-  {
-   "id": "poi:lm-extract_landmarks_257271103",
-   "pand": "",
-   "name": "Pathé de Munt",
-   "source": "poi",
-   "poiId": "lm-extract_landmarks_257271103",
-   "type": "cinema",
-   "rideVisibility": null,
-   "center": [
-    4.8934706,
-    52.3664519
-   ],
-   "status": "needs-pand",
-   "triage": {
-    "verdict": "covered",
-    "reasons": [
-     "pand 0363100012179384 under the POI centre",
-     "already drawn by a placed model or catalogue entry"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "poi:lm-article_landmarks_Q50720",
-   "pand": "",
-   "name": "Amsterdam Amstel",
-   "source": "poi",
-   "poiId": "lm-article_landmarks_Q50720",
-   "type": "landmark",
-   "rideVisibility": null,
-   "center": [
-    4.9176029833333335,
-    52.34648926666666
-   ],
-   "status": "needs-pand",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "no BAG pand in the tiles under the POI centre",
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
   {
    "id": "poi:lm-article_landmarks_Q2077489",
    "pand": "",
@@ -73,135 +27,130 @@
    }
   },
   {
-   "id": "poi:lm-article_landmarks_Q1208561",
+   "id": "poi:lm-extract_landmarks_935527234",
    "pand": "",
-   "name": "Diamond Museum Amsterdam",
+   "name": "smallest house of Amsterdam",
    "source": "poi",
-   "poiId": "lm-article_landmarks_Q1208561",
+   "poiId": "lm-extract_landmarks_935527234",
    "type": "landmark",
    "rideVisibility": null,
    "center": [
-    4.882440266666666,
-    52.35946846666666
+    4.89778,
+    52.37111
    ],
-   "status": "needs-pand",
-   "triage": {
-    "verdict": "bespoke",
-    "reasons": [
-     "pand 0363100012076129 under the POI centre",
-     "built 1899 (< 1915): ornamented historic front"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
+   "status": "needs-pand"
   },
   {
-   "id": "poi:requested-embassy-of-the-free-mind",
+   "id": "poi:lm-extract_landmarks_347862491",
    "pand": "",
-   "name": "Embassy of the Free Mind",
+   "name": "Yab Yum",
    "source": "poi",
-   "poiId": "requested-embassy-of-the-free-mind",
+   "poiId": "lm-extract_landmarks_347862491",
+   "type": "landmark",
    "rideVisibility": null,
    "center": [
-    null,
-    null
+    4.88861,
+    52.37056
    ],
-   "status": "needs-pand",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "no BAG pand in the tiles under the POI centre",
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
+   "status": "needs-pand"
   },
   {
-   "id": "0363100012080943",
-   "pand": "0363100012080943",
-   "name": "Politiebureau West Overtoomsesluis",
+   "id": "poi:lm-extract_landmarks_1056905101",
+   "pand": "",
+   "name": "Astoria",
    "source": "poi",
-   "poiId": "police-politiebureau-west-overtoomsesluis",
+   "poiId": "lm-extract_landmarks_1056905101",
+   "type": "landmark",
    "rideVisibility": null,
    "center": [
-    4.8463635,
-    52.3767444
+    4.885388,
+    52.375358
    ],
-   "status": "compiled",
-   "house": "politie-west-overtoomsesluis",
-   "notes": [
-    "authored recipe houses/politie-west-overtoomsesluis exists and is not installed: the factory keeps its intent, measures and compiles it",
-    "2026-10-23T20:36 crops: 13 usable walls in 27 s",
-    "2026-10-23T20:36 draft: hand-authored intent kept",
-    "2026-10-23T20:36 measured groups 0,1,2 in 10 s",
-    "2026-10-23T20:37 compiled: 9326 tris, gates FAIL footprint-vs-bag, likeness g0:- g1:- g2:- (large.ts exited non-zero:     walls[1] FAIL: wall #6e584d vs #6e584d (dL 0), glazing 0.254 vs 0.406, columns null vs 6, shape null vs tall, IoU 0.273 — glazing storey band off by 0.24 me)",
-    "2026-10-23T20:41 compiled: 9326 tris, gates FAIL footprint-vs-bag, likeness g0:FAIL g1:FAIL g2:FAIL (large.ts exited non-zero:     walls[1] FAIL: wall #6e584d vs #6e584d (dL 0), glazing 0.254 vs 0.406, columns null vs 6, shape null vs tall, IoU 0.273 — glazing storey band off by 0.24 me)"
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_973543038",
+   "pand": "",
+   "name": "Church of Our Lady",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_973543038",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.88444444,
+    52.37277778
    ],
-   "owner": "plan-session",
-   "claimedAt": "2026-10-23T20:36:20.872Z",
-   "updatedAt": "2026-10-23T20:41:15.536Z",
-   "report": {
-    "triangles": 9326,
-    "bytes": 723176,
-    "gatesFailing": [
-     "footprint-vs-bag"
-    ],
-    "passed": false,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.27"
-      ]
-     },
-     {
-      "group": 1,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.24 mean 0.41 vs photo 0.25"
-      ]
-     },
-     {
-      "group": 2,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.29",
-       "window shape tall vs photo square"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-23T20:41"
-   },
-   "sheets": [
-    "artifacts/building-recipes/politie-west-overtoomsesluis/contact-walls-0.png",
-    "artifacts/building-recipes/politie-west-overtoomsesluis/contact-walls-1.png",
-    "artifacts/building-recipes/politie-west-overtoomsesluis/contact-walls-2.png",
-    "artifacts/building-recipes/politie-west-overtoomsesluis/contact-aerial.png"
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_1406835702",
+   "pand": "",
+   "name": "Museum Geelvinck-Hinlopen",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_1406835702",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.89463,
+    52.36467
    ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "footprint-vs-bag gate red; hand-authored intent, not a factory draft: leave to its own lane",
-    "sheet": "artifacts/strips/factory-batch-1",
-    "date": "2026-10-24",
-    "model": "opus"
-   },
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w03 (Bos en Lommerplantsoen, 53 m) reads punched with a ribbon on storey 2: the kit draws windows under it (bands, balconies, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   },
-   "model": "fable",
-   "turns": 0.7,
-   "ms": {
-    "strip": 245.13
-   }
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_583101340",
+   "pand": "",
+   "name": "Netherlands Media Art Institute",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_583101340",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.88454722,
+    52.37128333
+   ],
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_916837711",
+   "pand": "",
+   "name": "Stadsbank van Lening",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_916837711",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.89368,
+    52.37065
+   ],
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_245730530",
+   "pand": "",
+   "name": "Huis met de Kabouters",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_245730530",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.90425,
+    52.355972222
+   ],
+   "status": "needs-pand"
+  },
+  {
+   "id": "poi:lm-extract_landmarks_906265396",
+   "pand": "",
+   "name": "Apollohal",
+   "source": "poi",
+   "poiId": "lm-extract_landmarks_906265396",
+   "type": "landmark",
+   "rideVisibility": null,
+   "center": [
+    4.884167,
+    52.348333
+   ],
+   "status": "needs-pand"
   },
   {
    "id": "0363100012239467",
@@ -740,139 +689,6 @@
    }
   },
   {
-   "id": "0363100012164964",
-   "pand": "0363100012164964",
-   "name": "OBA Oosterdok",
-   "source": "poi",
-   "poiId": "library-oba-oosterdok",
-   "rideVisibility": null,
-   "center": [
-    4.9081983,
-    52.3762463
-   ],
-   "status": "no-evidence",
-   "house": "oba-oosterdok-164964",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T20:55:47.580Z",
-   "notes": [
-    "2026-10-23T20:55 crops failed: /Users/blackmad/Code/map-recall2-worktrees/integrator-plan/scripts/pand-reference/all-walls.ts:42 | if (!fp) throw new Error(`pand not in building tiles: ${pand}`); |                ^ | Error: pand not in building tiles: NL.IMBAG.Pand.0363100012164964 | Node.js v26.8.1"
-   ],
-   "updatedAt": "2026-10-23T20:55:47.842Z",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012085435",
-   "pand": "0363100012085435",
-   "name": "OBA Osdorp",
-   "source": "poi",
-   "poiId": "library-oba-osdorp",
-   "rideVisibility": null,
-   "center": [
-    4.8068695,
-    52.3589218
-   ],
-   "status": "held",
-   "house": "oba-osdorp",
-   "notes": [
-    "authored recipe houses/oba-osdorp exists and is not installed: the factory keeps its intent, measures and compiles it",
-    "2026-10-23T20:55 crops: 10 usable walls in 11 s",
-    "2026-10-24T05:57 draft: hand-authored intent kept",
-    "2026-10-24T05:57 compiled: 5005 tris, gates pass, likeness g0:WARN g1:WARN g2:WARN g3:WARN g4:WARN",
-    "2026-10-24T06:13 measured read-only (hand-authored intent): artifacts/building-recipes/oba-osdorp/measured.json",
-    "2026-10-24T06:15 measured read-only (hand-authored intent): artifacts/building-recipes/oba-osdorp/measured.json",
-    "2026-10-24T06:16 compiled: 5005 tris, gates pass, likeness g0:WARN g1:WARN g2:WARN g3:WARN g4:WARN",
-    "2026-10-24T20:16 compiled: 5005 tris, gates pass, likeness g0:WARN g1:WARN g2:WARN g3:WARN g4:WARN"
-   ],
-   "owner": "factory-1",
-   "claimedAt": "2026-10-24T05:57:12.919Z",
-   "updatedAt": "2026-10-24T20:16:34.418Z",
-   "report": {
-    "triangles": 5005,
-    "bytes": 386732,
-    "gatesFailing": [],
-    "passed": true,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.151 < 0.45"
-      ]
-     },
-     {
-      "group": 1,
-      "verdict": "WARN",
-      "reasons": [
-       "wall family unresolved (#606163 is dark and neutral, brick courses not resolved): lightness and hue judged only",
-       "mask IoU 0.194 < 0.45"
-      ]
-     },
-     {
-      "group": 2,
-      "verdict": "WARN",
-      "reasons": [
-       "columns 3 vs photo 2",
-       "mask IoU 0.309 < 0.45"
-      ]
-     },
-     {
-      "group": 3,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.118 < 0.45"
-      ]
-     },
-     {
-      "group": 4,
-      "verdict": "WARN",
-      "reasons": [
-       "wall family unresolved (#4e434c is dark and neutral, brick courses not resolved): lightness and hue judged only",
-       "mask IoU 0.37 < 0.45"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-24T20:16"
-   },
-   "sheets": [
-    "artifacts/building-recipes/oba-osdorp/contact-walls-0.png",
-    "artifacts/building-recipes/oba-osdorp/contact-walls-1.png",
-    "artifacts/building-recipes/oba-osdorp/contact-walls-2.png",
-    "artifacts/building-recipes/oba-osdorp/contact-walls-3.png",
-    "artifacts/building-recipes/oba-osdorp/contact-walls-4.png",
-    "artifacts/building-recipes/oba-osdorp/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "Meervaart/library complex: horizontal metal cladding on the upper box, beige panels, dark painted volumes; model all beige brick grid",
-    "sheet": "artifacts/strips/accept-r1",
-    "date": "2026-10-24",
-    "model": "opus",
-    "round": 3,
-    "lane": "factory-acceptance-20261024"
-   },
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Osdorpplein, 48 m) storey 2 has a 8.6 m ribbon over punched windows on storey 1: bands (balconies, ribbons, a shopfront strip)",
-     "w03 (Osdorpplein, 44 m) storey 2 has a 13.5 m ribbon over punched windows on storey 1: bands (balconies, ribbons, a shopfront strip)",
-     "w05 (Meer en Vaart, 19 m) reads punched with a ribbon on storey 2: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "wall family unresolved (dark, neutral, brick courses not resolved) on 52 % of 208 m of street wall (w02, w03, w05): painted or clad"
-    ],
-    "gaps": [
-     "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012248844",
    "pand": "0363100012248844",
    "name": "OBA Postjesweg",
@@ -1222,34 +1038,6 @@
     "2026-10-23T20:56 crops failed: /Users/blackmad/Code/map-recall2-worktrees/integrator-plan/scripts/pand-reference/all-walls.ts:42 | if (!fp) throw new Error(`pand not in building tiles: ${pand}`); |                ^ | Error: pand not in building tiles: NL.IMBAG.Pand.0363100012239985 | Node.js v26.8.1"
    ],
    "updatedAt": "2026-10-23T20:56:41.734Z",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012186092",
-   "pand": "0363100012186092",
-   "name": "Stadsloket Centrum",
-   "source": "poi",
-   "poiId": "civic-stadsloket-centrum",
-   "rideVisibility": null,
-   "center": [
-    4.9002256,
-    52.3676842
-   ],
-   "status": "no-evidence",
-   "house": "stadsloket-centrum-186092",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T20:56:41.736Z",
-   "notes": [
-    "2026-10-23T20:56 crops failed: /Users/blackmad/Code/map-recall2-worktrees/integrator-plan/scripts/pand-reference/all-walls.ts:42 | if (!fp) throw new Error(`pand not in building tiles: ${pand}`); |                ^ | Error: pand not in building tiles: NL.IMBAG.Pand.0363100012186092 | Node.js v26.8.1"
-   ],
-   "updatedAt": "2026-10-23T20:56:42.047Z",
    "triage": {
     "verdict": "not-in-tiles",
     "reasons": [
@@ -1703,28 +1491,6 @@
    }
   },
   {
-   "id": "poi:school-roeterseiland-uva",
-   "pand": "",
-   "name": "Roeterseiland (UvA)",
-   "source": "poi",
-   "poiId": "school-roeterseiland-uva",
-   "rideVisibility": null,
-   "center": [
-    4.913226,
-    52.3637653
-   ],
-   "status": "needs-pand",
-   "triage": {
-    "verdict": "not-in-tiles",
-    "reasons": [
-     "no BAG pand in the tiles under the POI centre",
-     "pand not in the building tiles: crops and facts cannot run"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "poi:school-spinoza-lyceum",
    "pand": "",
    "name": "Spinoza Lyceum",
@@ -1867,53 +1633,6 @@
      "w04 (H.J.E. Wenckebachweg, 34 m): foliage 47 % > 25 %; obliquity 47 deg > 45; crop 2017 predates the 2022 building",
      "w07 (Bijdorpstraat, 19 m): washed out 32 % > 30 %",
      "w08 (Bijdorpstraat, 17 m): washed out 58 % > 30 %; obliquity 50 deg > 45"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012098925",
-   "pand": "0363100012098925",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 2418030,
-    "rank": 2
-   },
-   "footprintM2": 4701,
-   "heightM": 36.3,
-   "center": [
-    4.9467385,
-    52.365508
-   ],
-   "status": "no-evidence",
-   "house": "pand-098925",
-   "owner": "factory-1",
-   "claimedAt": "2026-10-24T05:59:09.338Z",
-   "notes": [
-    "2026-10-23T20:41 crops: 13 usable walls in 41 s",
-    "2026-10-23T20:42 facts failed:       at Immediate._onImmediate (node:internal/deps/undici/undici:2387:11) |       at process.processImmediate (node:internal/timers:574:21) { |     code: 'UND_ERR_CONNECT_TIMEOUT' |   } | } | Node.js v26.8.1",
-    "2026-10-23T20:45 crops: 13 usable walls in 16 s",
-    "2026-10-23T20:45 facts failed: [TypeError: fetch failed] { |   [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.3dbag.nl:443, timeout: 10000ms) |     code: 'UND_ERR_CONNECT_TIMEOUT' |   } | } | Node.js v26.8.1",
-    "2026-10-24T05:59 facts: no routing street within 30 m; groups will be unnamed",
-    "2026-10-24T05:59 draft: 8 groups (0 on a street), 84 panels blank",
-    "2026-10-24T05:59 measure wrote nothing (no group matched a crop):   walls[2] no photo: no archived crop within 0.5 m / 5 deg / 60 % of panel 42 |   walls[3] no photo: no archived crop within 0.5 m / 5 deg / 60 % of panel 58 |   walls[4] no photo: no archived crop wi"
-   ],
-   "updatedAt": "2026-10-24T05:59:13.904Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "w10 (10 m, short) reads blank: noted, not a gap",
-     "2 of 10 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Kramatweg, 60 m): washed out 77 % > 30 %",
-     "w02 (Kramatplantsoen, 42 m): obliquity 51 deg > 45",
-     "w03 (Zeeburgerdijk, 34 m): washed out 66 % > 30 %",
-     "w04 (Zeeburgerdijk, 33 m): washed out 84 % > 30 %; camera 5.1 m < 8 m from a 33 m wall",
-     "w06 (Zeeburgerdijk, 20 m): foliage 30 % > 25 %; washed out 52 % > 30 %",
-     "w08 (Kramatweg, 15 m): foliage 50 % > 25 %; washed out 31 % > 30 %",
-     "w09 (Zeeburgerdijk, 13 m): foliage 28 % > 25 %; washed out 65 % > 30 %",
-     "w11 (Kramatweg, 9 m): washed out 33 % > 30 %"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -2088,125 +1807,6 @@
      "band",
      "painted-or-clad"
     ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012087570",
-   "pand": "0363100012087570",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 2153482,
-    "rank": 8
-   },
-   "footprintM2": 3314,
-   "heightM": 26.1,
-   "center": [
-    4.94556505,
-    52.3656765
-   ],
-   "status": "held",
-   "house": "pand-087570",
-   "owner": "factory-1",
-   "claimedAt": "2026-10-24T05:59:35.975Z",
-   "notes": [
-    "2026-10-23T20:58 crops: 11 usable walls in 25 s",
-    "2026-10-24T05:59 facts: no routing street within 30 m; groups will be unnamed",
-    "2026-10-24T05:59 draft: 8 groups (0 on a street), 53 panels blank",
-    "2026-10-24T05:59 measured groups 0,1,3,5 in 9 s",
-    "2026-10-24T05:59 compiled: 12573 tris, gates FAIL triangle-budget, likeness g0:FAIL g1:FAIL g2:NO EVIDENCE g3:FAIL g4:NO PHOTO g5:FAIL g6:NO PHOTO g7:NO PHOTO (large.ts exited non-zero:   artifacts/building-recipes/pand-087570/contact-walls-3.png |   artifacts/building-recipes/pand-087570/contact-walls-4.png |   artifacts/building-recipes/pand-)",
-    "2026-10-24T06:12 draft: 8 groups (0 on a street), 53 panels blank",
-    "2026-10-24T06:14 measured groups 0,1,3,5 in 12 s",
-    "2026-10-24T06:14 draft: 8 groups (0 on a street), 53 panels blank",
-    "2026-10-24T06:16 measured groups 0,1,3,5 in 13 s",
-    "2026-10-24T06:17 compiled: 11283 tris, gates pass, likeness g0:PASS g1:FAIL g3:WARN g4:NO PHOTO g5:FAIL g6:NO PHOTO g7:NO PHOTO",
-    "2026-10-24T20:13 measured groups 0,1,3,5 in 9 s",
-    "2026-10-24T20:13 compiled: 11283 tris, gates pass, likeness g0:PASS g1:FAIL g3:WARN g4:NO PHOTO g5:FAIL g6:NO PHOTO g7:NO PHOTO"
-   ],
-   "updatedAt": "2026-10-24T20:13:09.434Z",
-   "report": {
-    "triangles": 11283,
-    "bytes": 833764,
-    "gatesFailing": [],
-    "passed": true,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "PASS",
-      "reasons": []
-     },
-     {
-      "group": 1,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.61 mean 0.28 vs photo 0.46"
-      ]
-     },
-     {
-      "group": 3,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.376 < 0.45"
-      ]
-     },
-     {
-      "group": 4,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 5,
-      "verdict": "FAIL",
-      "reasons": [
-       "wall dL +0.19",
-       "glazing  mean 0.19 vs photo 0.32",
-       "wall family unresolved (#404446 is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     },
-     {
-      "group": 6,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 7,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     }
-    ],
-    "compiledAt": "2026-10-24T20:13"
-   },
-   "sheets": [
-    "artifacts/building-recipes/pand-087570/contact-walls-0.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-1.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-2.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-3.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-4.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-5.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-6.png",
-    "artifacts/building-recipes/pand-087570/contact-walls-7.png",
-    "artifacts/building-recipes/pand-087570/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "the walls[1] crop shows only the lower three of seven storeys (ribbon windows between pilasters); the rest cannot be judged",
-    "sheet": "artifacts/strips/accept-r1",
-    "date": "2026-10-24",
-    "model": "opus",
-    "round": 3,
-    "lane": "factory-acceptance-20261024"
-   },
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "1 of 5 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Kramatweg, 67 m): foliage 26 % > 25 %; washed out 38 % > 30 %",
-     "w02 (Kramatweg, 64 m): washed out 53 % > 30 %",
-     "w05 (Kramatplantsoen, 25 m): washed out 45 % > 30 %",
-     "w09 (Zeeburgerdijk, 19 m): foliage 25 % > 25 %; obliquity 49 deg > 45"
-    ],
-    "gaps": [],
     "date": "2026-11-06"
    }
   },
@@ -2397,40 +1997,6 @@
     "verdict": "kit-gap",
     "reasons": [
      "w05 (Papaverweg, 25 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012247342",
-   "pand": "0363100012247342",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 756488,
-    "rank": 32
-   },
-   "footprintM2": 2849,
-   "heightM": 25.2,
-   "center": [
-    4.964149,
-    52.3730145
-   ],
-   "status": "crops",
-   "house": "pand-247342",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:02:18.129Z",
-   "notes": [
-    "2026-10-23T21:02 crops: 16 usable walls in 36 s"
-   ],
-   "updatedAt": "2026-10-23T21:02:54.546Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w03 (Mary van der Sluisstraat, 46 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
     ],
     "gaps": [
      "band"
@@ -2807,42 +2373,6 @@
    }
   },
   {
-   "id": "0363100012233471",
-   "pand": "0363100012233471",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 478000,
-    "rank": 58
-   },
-   "footprintM2": 2584,
-   "heightM": 23.4,
-   "center": [
-    4.8830355,
-    52.361340999999996
-   ],
-   "status": "crops",
-   "house": "stadhouderskade-25-233471",
-   "notes": [
-    "authored recipe houses/stadhouderskade-25-233471 exists and is not installed: the factory keeps its intent, measures and compiles it"
-   ],
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:07:32.210Z",
-   "updatedAt": "2026-10-23T21:07:32.211Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Hobbemastraat, 36 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Hobbemastraat, 36 m), 54 % of 105 m of street wall (w01, w04): painted or clad"
-    ],
-    "gaps": [
-     "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012240015",
    "pand": "0363100012240015",
    "name": "AkzoNobel Center",
@@ -2905,152 +2435,6 @@
     "gaps": [
      "band"
     ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012167466",
-   "pand": "0363100012167466",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 452110,
-    "rank": 62
-   },
-   "footprintM2": 2789,
-   "heightM": 18.2,
-   "center": [
-    4.879906,
-    52.367644
-   ],
-   "status": "crops",
-   "house": "pand-167466",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:08:10.929Z",
-   "notes": [
-    "2026-10-23T21:08 crops: 12 usable walls in 33 s"
-   ],
-   "updatedAt": "2026-10-23T21:08:43.853Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w04 (Passeerdersstraat, 24 m) reads punched with a ribbon on storey 1, 3: the kit draws windows under it (bands, balconies, a shopfront strip)",
-     "wall family unresolved but a measured tint on w06 (paint): the kit draws it (walls[].wallFamily)",
-     "wall family unresolved (dark, neutral, brick courses not resolved) on 55 % of 120 m of street wall (w03, w04, w07): painted or clad"
-    ],
-    "gaps": [
-     "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012111255",
-   "pand": "0363100012111255",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 429999,
-    "rank": 64
-   },
-   "footprintM2": 5470,
-   "heightM": 23.8,
-   "center": [
-    4.847092,
-    52.377413000000004
-   ],
-   "status": "crops",
-   "house": "pand-111255",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:08:43.854Z",
-   "notes": [
-    "2026-10-23T21:09 crops: 14 usable walls in 32 s"
-   ],
-   "updatedAt": "2026-10-23T21:09:15.385Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Hoofdweg, 105 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012186290",
-   "pand": "0363100012186290",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 404584,
-    "rank": 71
-   },
-   "footprintM2": 2644,
-   "heightM": 19.3,
-   "center": [
-    4.8987365,
-    52.3665855
-   ],
-   "status": "held",
-   "house": "amstel-142-186290",
-   "notes": [
-    "authored recipe houses/amstel-142-186290 exists and is not installed: the factory keeps its intent, measures and compiles it",
-    "2026-10-24T06:51 draft: hand-authored intent kept",
-    "2026-10-24T06:51 measured read-only (hand-authored intent): artifacts/building-recipes/amstel-142-186290/measured.json",
-    "2026-10-24T06:51 compiled: 5013 tris, gates pass, likeness g0:FAIL g1:NO PHOTO",
-    "2026-10-24T20:17 compiled: 5013 tris, gates pass, likeness g0:FAIL g1:NO PHOTO",
-    "2026-10-24T20:31 compiled: 6096 tris, gates pass, likeness g0:FAIL g1:NO PHOTO",
-    "2026-10-24T20:32 compiled: 5976 tris, gates pass, likeness g0:FAIL g1:NO PHOTO"
-   ],
-   "owner": "factory-2",
-   "claimedAt": "2026-10-24T06:51:43.569Z",
-   "updatedAt": "2026-10-24T20:32:15.722Z",
-   "report": {
-    "triangles": 5976,
-    "bytes": 473156,
-    "gatesFailing": [],
-    "passed": true,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.42 mean 0.38 vs photo 0.62",
-       "window shape tall vs photo wide",
-       "columns 12 vs photo 2"
-      ]
-     },
-     {
-      "group": 1,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     }
-    ],
-    "compiledAt": "2026-10-24T20:32"
-   },
-   "sheets": [
-    "artifacts/building-recipes/amstel-142-186290/contact-walls-0.png",
-    "artifacts/building-recipes/amstel-142-186290/contact-walls-1.png",
-    "artifacts/building-recipes/amstel-142-186290/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "walls[0] split into its two houses with bands; but walls[1] (Amstelstraat, Eden Hotel) has no photo and draws a large red block; tile panels between storeys not drawn",
-    "sheet": "artifacts/strips/accept-r1",
-    "date": "2026-10-24",
-    "model": "opus",
-    "round": 3,
-    "lane": "factory-acceptance-20261024"
-   },
-   "triage": {
-    "verdict": "bespoke",
-    "reasons": [
-     "built 1899 (< 1915): ornamented historic front"
-    ],
-    "gaps": [],
     "date": "2026-11-06"
    }
   },
@@ -3484,41 +2868,6 @@
     "reasons": [
      "w01 (Prinses Irenestraat, 68 m) reads columns with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)",
      "wall family unresolved but a measured tint on w01 (paint): the kit draws it (walls[].wallFamily)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012247952",
-   "pand": "0363100012247952",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 305558,
-    "rank": 97
-   },
-   "footprintM2": 2938,
-   "heightM": 22.7,
-   "center": [
-    4.8432224999999995,
-    52.349686
-   ],
-   "status": "crops",
-   "house": "pand-247952",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:15:54.953Z",
-   "notes": [
-    "2026-10-23T21:16 crops: 10 usable walls in 16 s"
-   ],
-   "updatedAt": "2026-10-23T21:16:10.817Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w01 (Poeldijkstraat, 62 m) storey 6 has a 9.4 m ribbon over punched windows on storey 2: bands (balconies, ribbons, a shopfront strip)",
-     "w08 (Rijswijkstraat, 17 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
     ],
     "gaps": [
      "band"
@@ -3991,39 +3340,6 @@
    }
   },
   {
-   "id": "0363100012240382",
-   "pand": "0363100012240382",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 204314,
-    "rank": 141
-   },
-   "footprintM2": 5008,
-   "heightM": 18.1,
-   "center": [
-    4.8395755000000005,
-    52.373121
-   ],
-   "status": "crops",
-   "house": "pand-240382",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:23:55.311Z",
-   "notes": [
-    "2026-10-23T21:24 crops: 10 usable walls in 30 s"
-   ],
-   "updatedAt": "2026-10-23T21:24:25.449Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "4 of 5 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w04 (Laan van Spartaan, 16 m): foliage 59 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012248597",
    "pand": "0363100012248597",
    "name": null,
@@ -4188,43 +3504,6 @@
    }
   },
   {
-   "id": "0363100012250187",
-   "pand": "0363100012250187",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 193985,
-    "rank": 150
-   },
-   "footprintM2": 4416,
-   "heightM": 18.2,
-   "center": [
-    4.8793165,
-    52.393032500000004
-   ],
-   "status": "crops",
-   "house": "pand-250187",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:26:09.541Z",
-   "notes": [
-    "2026-10-23T21:26 crops: 10 usable walls in 22 s"
-   ],
-   "updatedAt": "2026-10-23T21:26:31.666Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "1 of 6 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Revaleiland, 55 m): washed out 31 % > 30 %",
-     "w02 (Revaleiland, 32 m): washed out 38 % > 30 %",
-     "w06 (Revaleiland, 19 m): washed out 55 % > 30 %",
-     "w07 (Revaleiland, 13 m): washed out 54 % > 30 %; crop 2017 predates the 2019 building",
-     "w08 (Revaleiland, 12 m): washed out 58 % > 30 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012064800",
    "pand": "0363100012064800",
    "name": null,
@@ -4257,73 +3536,6 @@
      "w07 (Schoenerstraat, 26 m): washed out 70 % > 30 %",
      "w08 (Barkpad, 20 m): foliage 40 % > 25 %; obliquity 51 deg > 45",
      "w10 (Schoenerstraat, 18 m): washed out 34 % > 30 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012252166",
-   "pand": "0363100012252166",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 191925,
-    "rank": 152
-   },
-   "footprintM2": 6215,
-   "heightM": 28.6,
-   "center": [
-    4.837832499999999,
-    52.373307
-   ],
-   "status": "crops",
-   "house": "pand-252166",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:26:55.769Z",
-   "notes": [
-    "2026-10-23T21:26 crops: 1 usable walls in 3 s"
-   ],
-   "updatedAt": "2026-10-23T21:26:59.240Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "0 of 1 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Jan van Galenstraat, 14 m): foliage 30 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012249707",
-   "pand": "0363100012249707",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 190676,
-    "rank": 153
-   },
-   "footprintM2": 2936,
-   "heightM": 20,
-   "center": [
-    4.8785095,
-    52.3941705
-   ],
-   "status": "crops",
-   "house": "pand-249707",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:26:59.241Z",
-   "notes": [
-    "2026-10-23T21:27 crops: 13 usable walls in 36 s"
-   ],
-   "updatedAt": "2026-10-23T21:27:35.044Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "6 of 8 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w05 (Wiborgeiland, 16 m): washed out 64 % > 30 %; crop 2017 predates the 2020 building",
-     "w08 (Stettineiland, 12 m): washed out 33 % > 30 %; obliquity 47 deg > 45; crop 2020 predates the 2020 building"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -4365,41 +3577,6 @@
    }
   },
   {
-   "id": "0363100012184746",
-   "pand": "0363100012184746",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 179389,
-    "rank": 160
-   },
-   "footprintM2": 6282,
-   "heightM": 35.5,
-   "center": [
-    4.8921421,
-    52.38384645
-   ],
-   "status": "crops",
-   "house": "pand-184746",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:28:48.748Z",
-   "notes": [
-    "2026-10-23T21:29 crops: 17 usable walls in 31 s"
-   ],
-   "updatedAt": "2026-10-23T21:29:20.236Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "wall family unresolved but a measured tint on w05 (paint): the kit draws it (walls[].wallFamily)",
-     "6 of 8 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w02 (Winthontstraat, 79 m): obliquity 46 deg > 45",
-     "w04 (Westerdoksdijk, 49 m): no crop"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012142901",
    "pand": "0363100012142901",
    "name": "The Edge Olympic",
@@ -4429,40 +3606,6 @@
      "w04 (Fred. Roeskestraat, 38 m): obliquity 46 deg > 45"
     ],
     "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012080532",
-   "pand": "0363100012080532",
-   "name": "Scala",
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 176184,
-    "rank": 162
-   },
-   "footprintM2": 5187,
-   "heightM": 22.3,
-   "center": [
-    4.837974,
-    52.377593
-   ],
-   "status": "crops",
-   "house": "pand-080532",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:29:39.490Z",
-   "notes": [
-    "2026-10-23T21:30 crops: 19 usable walls in 42 s"
-   ],
-   "updatedAt": "2026-10-23T21:30:21.352Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w07 (Leeuwendalersweg, 31 m) reads blank"
-    ],
-    "gaps": [
-     "blank-front"
-    ],
     "date": "2026-11-06"
    }
   },
@@ -4501,136 +3644,6 @@
     ],
     "gaps": [],
     "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012069991",
-   "pand": "0363100012069991",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 172151,
-    "rank": 165
-   },
-   "footprintM2": 3941,
-   "heightM": 19.8,
-   "center": [
-    4.8724755,
-    52.379549
-   ],
-   "status": "held",
-   "house": "pand-069991",
-   "owner": "landmark-lane-selftest",
-   "claimedAt": "2026-10-29T20:53:33.473Z",
-   "notes": [
-    "2026-10-23T21:31 crops: 6 usable walls in 15 s",
-    "2026-10-29T20:53 facts with streets Van Hallstraat|Donker Curtiusstraat|Van Hallbrug failed (/Users/blackmad/Code/map-recall2-worktrees/skill-landmark-lane-20261029/src/canalRecall/buildingRecipe/facts.ts:231 |   if (!seed) throw Error(`No footprint edge faces ${street}`); |                  ); kept the street-less facts",
-    "2026-10-29T20:53 draft: 8 groups (0 on a street), 124 panels blank",
-    "2026-10-29T20:53 measured groups 0,1,2,7 in 9 s",
-    "2026-10-29T20:53 compiled: 8306 tris, gates FAIL footprint-vs-bag,eaves-vs-3dbag/walls[0],eaves-vs-3dbag/walls[4], likeness g0:WARN g1:PASS g2:FAIL g3:NO PHOTO g4:NO PHOTO g5:NO PHOTO g6:NO PHOTO g7:FAIL (large.ts exited non-zero:   artifacts/building-recipes/pand-069991/contact-walls-3.png |   artifacts/building-recipes/pand-069991/contact-walls-4.png |   artifacts/building-recipes/pand-)"
-   ],
-   "updatedAt": "2026-10-29T22:05:16.189Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Van Hallstraat, 29 m)100 % of 29 m of street wall (w01): painted or clad"
-    ],
-    "gaps": [
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   },
-   "model": "fable",
-   "turns": 1.8,
-   "ms": {
-    "facts": 2518,
-    "draft": 4,
-    "measure": 9058,
-    "compile": 7613,
-    "strip": 89
-   },
-   "report": {
-    "triangles": 8306,
-    "bytes": 633556,
-    "gatesFailing": [
-     "footprint-vs-bag",
-     "eaves-vs-3dbag/walls[0]",
-     "eaves-vs-3dbag/walls[4]"
-    ],
-    "passed": false,
-    "likeness": [
-     {
-      "group": 0,
-      "verdict": "WARN",
-      "reasons": [
-       "mask IoU 0.276 < 0.45"
-      ]
-     },
-     {
-      "group": 1,
-      "verdict": "PASS",
-      "reasons": []
-     },
-     {
-      "group": 2,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.16",
-       "window shape wide vs photo square",
-       "wall family unresolved (#2f2623 is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     },
-     {
-      "group": 3,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 4,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 5,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 6,
-      "verdict": "NO PHOTO",
-      "reasons": []
-     },
-     {
-      "group": 7,
-      "verdict": "FAIL",
-      "reasons": [
-       "glazing storey band off by 0.27",
-       "window shape tall vs photo square",
-       "wall family unresolved (#100b0e is dark and neutral, brick courses not resolved): lightness and hue judged only"
-      ]
-     }
-    ],
-    "compiledAt": "2026-10-29T20:53"
-   },
-   "sheets": [
-    "artifacts/building-recipes/pand-069991/contact-walls-0.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-1.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-2.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-3.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-4.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-5.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-6.png",
-    "artifacts/building-recipes/pand-069991/contact-walls-7.png",
-    "artifacts/building-recipes/pand-069991/contact-aerial.png"
-   ],
-   "verdict": {
-    "outcome": "hold",
-    "note": "gates footprint-vs-bag, eaves-vs-3dbag walls[0] and [4]; walls[2] is painted black with projecting white balconies in the photo, model grey brick; walls[7] drawn as tall ribbons vs photo columns",
-    "sheet": "artifacts/strips/selftest",
-    "date": "2026-10-29",
-    "model": "fable",
-    "lane": "landmark-lane-selftest",
-    "round": 1
    }
   },
   {
@@ -4733,39 +3746,6 @@
      "w03 (De Groene Zoom, 32 m): crop 2023 predates the 2023 building",
      "w04 (Rozenoordpad, 32 m): washed out 84 % > 30 %; crop 2017 predates the 2023 building",
      "w05 (Gelrestraat, 25 m): washed out 95 % > 30 %; crop 2020 predates the 2023 building"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012105724",
-   "pand": "0363100012105724",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 157389,
-    "rank": 177
-   },
-   "footprintM2": 4121,
-   "heightM": 25.6,
-   "center": [
-    4.8476405,
-    52.376357
-   ],
-   "status": "crops",
-   "house": "pand-105724",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:33:01.471Z",
-   "notes": [
-    "2026-10-23T21:33 crops: 8 usable walls in 22 s"
-   ],
-   "updatedAt": "2026-10-23T21:33:23.205Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "3 of 4 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w02 (Elckerlijcstraat, 88 m): washed out 34 % > 30 %"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -4905,40 +3885,6 @@
      "w05 (Grasweg, 20 m): crop 2024 predates the 2025 building"
     ],
     "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012173447",
-   "pand": "0363100012173447",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 131659,
-    "rank": 192
-   },
-   "footprintM2": 2780,
-   "heightM": 19.4,
-   "center": [
-    4.8822019999999995,
-    52.362656
-   ],
-   "status": "crops",
-   "house": "leidsekade-106-173447",
-   "notes": [
-    "authored recipe houses/leidsekade-106-173447 exists and is not installed: the factory keeps its intent, measures and compiles it"
-   ],
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:35:56.818Z",
-   "updatedAt": "2026-10-23T21:35:56.819Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Hirschpassage, 29 m)100 % of 29 m of street wall (w01): painted or clad"
-    ],
-    "gaps": [
-     "painted-or-clad"
-    ],
     "date": "2026-11-06"
    }
   },
@@ -6301,75 +5247,6 @@
    }
   },
   {
-   "id": "0363100012104501",
-   "pand": "0363100012104501",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 76196,
-    "rank": 262
-   },
-   "footprintM2": 2532,
-   "heightM": 15.1,
-   "center": [
-    4.9370995,
-    52.358447999999996
-   ],
-   "status": "crops",
-   "house": "pand-104501",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:49:38.841Z",
-   "notes": [
-    "2026-10-23T21:50 crops: 14 usable walls in 23 s"
-   ],
-   "updatedAt": "2026-10-23T21:50:02.238Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "4 of 7 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w02 (Sibogastraat, 29 m): foliage 32 % > 25 %",
-     "w06 (Celebesstraat, 25 m): washed out 46 % > 30 %",
-     "w09 (Sibogastraat, 23 m): foliage 29 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012241221",
-   "pand": "0363100012241221",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 71356,
-    "rank": 267
-   },
-   "footprintM2": 2802,
-   "heightM": 15.3,
-   "center": [
-    4.92354,
-    52.356277
-   ],
-   "status": "crops",
-   "house": "pand-241221",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:50:19.427Z",
-   "notes": [
-    "2026-10-23T21:50 crops: 6 usable walls in 16 s"
-   ],
-   "updatedAt": "2026-10-23T21:50:35.636Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w04 (Laing's Nekstraat, 49 m) storey 4 has a 12.8 m ribbon over punched windows on storey 1: bands (balconies, ribbons, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012246893",
    "pand": "0363100012246893",
    "name": "Little Manhattan",
@@ -6662,41 +5539,6 @@
    }
   },
   {
-   "id": "0363100012249646",
-   "pand": "0363100012249646",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 64009,
-    "rank": 283
-   },
-   "footprintM2": 3714,
-   "heightM": 15.6,
-   "center": [
-    4.9390643999999995,
-    52.365086000000005
-   ],
-   "status": "crops",
-   "house": "pand-249646",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:53:46.787Z",
-   "notes": [
-    "2026-10-23T21:54 crops: 8 usable walls in 22 s"
-   ],
-   "updatedAt": "2026-10-23T21:54:08.766Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "1 of 4 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w02 (Molukkenstraat, 110 m): foliage 38 % > 25 %; crop 2019 predates the 2020 building",
-     "w03 (Madurastraat, 35 m): camera 7.9 m < 8 m from a 35 m wall; crop 2019 predates the 2020 building",
-     "w04 (Billitonstraat, 35 m): crop 2016 predates the 2020 building"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012111806",
    "pand": "0363100012111806",
    "name": null,
@@ -6929,39 +5771,6 @@
    }
   },
   {
-   "id": "0363100012121704",
-   "pand": "0363100012121704",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 58725,
-    "rank": 291
-   },
-   "footprintM2": 3363,
-   "heightM": 25.3,
-   "center": [
-    4.8858255,
-    52.356094999999996
-   ],
-   "status": "crops",
-   "house": "pand-121704",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:55:14.889Z",
-   "notes": [
-    "2026-10-23T21:55 crops: 7 usable walls in 17 s"
-   ],
-   "updatedAt": "2026-10-23T21:55:31.568Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "4 of 5 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w01 (Hobbemakade, 18 m): foliage 46 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012243287",
    "pand": "0363100012243287",
    "name": "Nieuw Universiteitsgebouw",
@@ -7177,40 +5986,6 @@
      "w08 (Spaarndammerdijk, 23 m): no crop"
     ],
     "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012092403",
-   "pand": "0363100012092403",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 51313,
-    "rank": 304
-   },
-   "footprintM2": 3381,
-   "heightM": 12.1,
-   "center": [
-    4.846038,
-    52.371599
-   ],
-   "status": "crops",
-   "house": "pand-092403",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:57:11.105Z",
-   "notes": [
-    "2026-10-23T21:57 crops: 15 usable walls in 25 s"
-   ],
-   "updatedAt": "2026-10-23T21:57:35.734Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Jan van Galenstraat, 35 m)100 % of 35 m of street wall (w01): painted or clad"
-    ],
-    "gaps": [
-     "painted-or-clad"
-    ],
     "date": "2026-11-06"
    }
   },
@@ -7944,40 +6719,6 @@
     "model": "fable",
     "lane": "landmark-lane-r2",
     "round": 1
-   }
-  },
-  {
-   "id": "0363100012238346",
-   "pand": "0363100012238346",
-   "name": "Piri Reïs",
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 40746,
-    "rank": 332
-   },
-   "footprintM2": 4396,
-   "heightM": 16.5,
-   "center": [
-    4.8600385,
-    52.366224
-   ],
-   "status": "crops",
-   "house": "pand-238346",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T22:04:17.777Z",
-   "notes": [
-    "2026-10-23T22:04 crops: 13 usable walls in 18 s"
-   ],
-   "updatedAt": "2026-10-23T22:04:36.267Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "3 of 5 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w09 (Piri Reisplein, 15 m): washed out 48 % > 30 %",
-     "w10 (Piri Reisplein, 14 m): no crop"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
    }
   },
   {
@@ -8871,40 +7612,6 @@
    }
   },
   {
-   "id": "0363100012150906",
-   "pand": "0363100012150906",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 31554,
-    "rank": 363
-   },
-   "footprintM2": 4486,
-   "heightM": 32.7,
-   "center": [
-    4.92240355,
-    52.38772685000001
-   ],
-   "status": "crops",
-   "house": "pand-150906",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T22:10:43.255Z",
-   "notes": [
-    "2026-10-23T22:11 crops: 17 usable walls in 38 s"
-   ],
-   "updatedAt": "2026-10-23T22:11:21.352Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w02 (Albatrospad, 71 m) reads punched with a ribbon on storey 1: the kit draws windows under it (bands, balconies, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012082246",
    "pand": "0363100012082246",
    "name": null,
@@ -9035,41 +7742,6 @@
      "w01 (Kramatweg, 22 m): washed out 35 % > 30 %",
      "w02 (Insulindeweg, 13 m): foliage 70 % > 25 %",
      "w03 (Insulindeweg, 9 m): foliage 54 % > 25 %"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012131508",
-   "pand": "0363100012131508",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 30077,
-    "rank": 370
-   },
-   "footprintM2": 4037,
-   "heightM": 13.9,
-   "center": [
-    4.920552499999999,
-    52.4036375
-   ],
-   "status": "crops",
-   "house": "pand-131508",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T22:12:32.271Z",
-   "notes": [
-    "2026-10-23T22:12 crops: 12 usable walls in 23 s"
-   ],
-   "updatedAt": "2026-10-23T22:12:55.361Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "wall family unresolved but a measured tint on w02 (paint), w09 (paint): the kit draws it (walls[].wallFamily)",
-     "3 of 5 street walls judgeable (need 2, and every street wall >= 15 m)",
-     "w06 (Spyridon Louisweg, 23 m): washed out 70 % > 30 %",
-     "w07 (Spyridon Louisweg, 19 m): foliage 26 % > 25 %; washed out 62 % > 30 %"
     ],
     "gaps": [],
     "date": "2026-11-06"
@@ -9475,40 +8147,6 @@
      "w04 (Geschutswerf, 15 m): foliage 39 % > 25 %"
     ],
     "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012239704",
-   "pand": "0363100012239704",
-   "name": "De Wending",
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 28761,
-    "rank": 380
-   },
-   "footprintM2": 2740,
-   "heightM": 16.1,
-   "center": [
-    4.8583305,
-    52.36890045
-   ],
-   "status": "crops",
-   "house": "pand-239704",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T22:14:36.936Z",
-   "notes": [
-    "2026-10-23T22:15 crops: 14 usable walls in 29 s"
-   ],
-   "updatedAt": "2026-10-23T22:15:05.897Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "w05 (Witte de Withstraat, 18 m) storey 1 has a 14.3 m ribbon over punched windows on storey 4: bands (balconies, ribbons, a shopfront strip)"
-    ],
-    "gaps": [
-     "band"
-    ],
     "date": "2026-11-06"
    }
   },
@@ -11188,40 +9826,6 @@
     ],
     "gaps": [
      "tower"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012253708",
-   "pand": "0363100012253708",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 13250,
-    "rank": 442
-   },
-   "footprintM2": 3496,
-   "heightM": 16.9,
-   "center": [
-    4.9070235,
-    52.398078
-   ],
-   "status": "crops",
-   "house": "pand-253708",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T22:27:00.483Z",
-   "notes": [
-    "2026-10-23T22:27 crops: 6 usable walls in 19 s"
-   ],
-   "updatedAt": "2026-10-23T22:27:19.049Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w03 (Klaprozenweg, 26 m)100 % of 26 m of street wall (w03): painted or clad"
-    ],
-    "gaps": [
-     "painted-or-clad"
     ],
     "date": "2026-11-06"
    }

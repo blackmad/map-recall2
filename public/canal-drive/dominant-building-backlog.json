@@ -284,7 +284,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119982,483658,120204,483772&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 703622,
@@ -312,7 +312,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "wtc-amsterdam"
     },
     {
       "id": "w274870239",
@@ -447,7 +448,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3686920",
       "rideVisibility": {
         "score": 266579,
@@ -477,7 +478,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "vu-hoofdgebouw"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012197116",
@@ -790,7 +792,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/2742862205",
       "rideVisibility": {
         "score": 412568,
@@ -820,7 +822,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "roeterseiland-rec-a"
     },
     {
       "id": "w1302928107",
@@ -902,7 +905,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121766,488955,121967,489300&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 200028,
@@ -926,7 +929,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "shell-technology-centre"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012108397",
@@ -1310,7 +1314,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/499393191",
       "rideVisibility": {
         "score": 887928,
@@ -1338,7 +1342,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "atrium-zuidas"
     },
     {
       "id": "w57861817",
@@ -2043,7 +2048,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/44451231",
       "rideVisibility": {
         "score": 67817,
@@ -2070,7 +2075,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "tramremise-lekstraat"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012202271",
@@ -2190,7 +2196,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/277380271",
       "rideVisibility": {
         "score": 241007,
@@ -2218,7 +2224,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "the-edge"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012243832",
@@ -2337,7 +2344,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121249,488609,121367,488748&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 213355,
@@ -2361,7 +2368,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "westerdoksdijk-215"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012074056",
@@ -2386,7 +2394,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/27653888",
       "rideVisibility": {
         "score": 0,
@@ -2413,7 +2421,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "atrium-zuidas"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012126254",
@@ -2583,7 +2592,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/617085027",
       "rideVisibility": {
         "score": 20476,
@@ -2609,7 +2618,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ibis-city-west"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165819",
@@ -2633,7 +2643,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57861314",
       "rideVisibility": {
         "score": 12312,
@@ -2659,7 +2669,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "jacob-bontiusplaats-9"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242031",
@@ -3341,7 +3352,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/2742862205",
       "rideVisibility": {
         "score": 412568,
@@ -3371,7 +3382,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "nieuwe-achtergracht-129"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012072084",
@@ -3623,7 +3635,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -3631,7 +3643,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 609
-      }
+      },
+      "modelId": "ordinary-0363100012202176"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242092",
@@ -4288,7 +4301,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Ciel_Bleu",
       "rideVisibility": {
         "score": 19953,
@@ -4316,7 +4329,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "hotel-okura"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012117721",
@@ -4486,7 +4500,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121239,488492,121350,488624&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 179389,
@@ -4511,7 +4525,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "westerdok-4"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012253362",
@@ -4618,7 +4633,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123739,486718,124062,487038&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 100959,
@@ -4640,7 +4655,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012184743"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252442",
@@ -4717,7 +4733,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -4725,7 +4741,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 632
-      }
+      },
+      "modelId": "radion"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242114",
@@ -4949,7 +4966,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518492",
       "rideVisibility": {
         "score": 172111,
@@ -4975,7 +4992,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "van-gendt-hallen"
     },
     {
       "id": "w282285225",
@@ -5032,7 +5050,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122986,487171,123325,487484&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 1315581,
@@ -5056,7 +5074,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012164930"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012067741",
@@ -5248,7 +5267,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/532205",
       "rideVisibility": {
         "score": 148016,
@@ -5280,7 +5299,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "hilton-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012127611",
@@ -5715,7 +5735,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/274691599",
       "rideVisibility": {
         "score": 125089,
@@ -5745,7 +5765,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "winkelcentrum-plein-40-45"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012193349",
@@ -6432,7 +6453,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3686379",
       "rideVisibility": {
         "score": 20763,
@@ -6458,7 +6479,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012094874"
     },
     {
       "id": "w880746894",
@@ -6580,7 +6602,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/977880673",
       "rideVisibility": {
         "score": 672049,
@@ -6605,7 +6627,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "hva-rhijnspoorplein-2"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012138900",
@@ -6677,7 +6700,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=117515,487366,117663,487457&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 191925,
@@ -6705,7 +6728,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "rinus-michelslaan-1"
     },
     {
       "id": "w633680110",
@@ -6881,7 +6905,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/995816141",
       "rideVisibility": {
         "score": 0,
@@ -6889,7 +6913,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 662
-      }
+      },
+      "modelId": "pontsteiger"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012240261",
@@ -6913,7 +6938,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -6921,7 +6946,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 663
-      }
+      },
+      "modelId": "ordinary-0363100012240261"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012078944",
@@ -7009,7 +7035,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=124959,486424,125040,486563&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2418030,
@@ -7033,7 +7059,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "kramatplantsoen"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012125840",
@@ -7057,7 +7084,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/277170950",
       "rideVisibility": {
         "score": 298673,
@@ -7081,7 +7108,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "forum-office"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012243273",
@@ -7759,7 +7787,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/266908024",
       "rideVisibility": {
         "score": 1121536,
@@ -7789,7 +7817,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "kalvertoren"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252844",
@@ -8509,7 +8538,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118047,487772,118188,487906&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 509763,
@@ -8534,7 +8563,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012080943"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012253630",
@@ -8719,7 +8749,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -8727,7 +8757,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 700
-      }
+      },
+      "modelId": "ordinary-0363100012243116"
     },
     {
       "id": "w806904229",
@@ -8783,7 +8814,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -8791,7 +8822,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 702
-      }
+      },
+      "modelId": "ordinary-0363100012201637"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012075627",
@@ -8911,7 +8943,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/152508198",
       "rideVisibility": {
         "score": 282312,
@@ -8935,7 +8967,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012084999"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012065409",
@@ -9282,7 +9315,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123291,488920,123424,489033&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 31554,
@@ -9306,7 +9339,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "albatrospad-1"
     },
     {
       "id": "w1086981554",
@@ -9543,7 +9577,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/274869328",
       "rideVisibility": {
         "score": 150624,
@@ -9567,7 +9601,8 @@
         "osmTags": {}
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "andreas-ensemble"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252730",
@@ -10031,7 +10066,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/a115724836",
       "rideVisibility": {
         "score": 34164,
@@ -10059,7 +10094,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "rai-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012248067",
@@ -10193,7 +10229,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121259,488733,121365,488872&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 200294,
@@ -10219,7 +10255,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "westerdok-748"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012570332",
@@ -10275,7 +10312,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/a115724836",
       "rideVisibility": {
         "score": 8587,
@@ -10303,7 +10340,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "rai-amsterdam"
     },
     {
       "id": "w268088735",
@@ -10391,7 +10429,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -10399,7 +10437,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 732
-      }
+      },
+      "modelId": "afas-live"
     },
     {
       "id": "r3694002",
@@ -10455,7 +10494,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/389401367",
       "rideVisibility": {
         "score": 769592,
@@ -10481,7 +10520,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "de-makroon"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012249361",
@@ -10747,7 +10787,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118173,487793,118271,487935&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 429999,
@@ -10775,7 +10815,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012111255"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012571499",
@@ -10964,7 +11005,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57864988",
       "rideVisibility": {
         "score": 742812,
@@ -10991,7 +11032,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "belastingdienst-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012141436",
@@ -11049,7 +11091,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/524815",
       "rideVisibility": {
         "score": 362612,
@@ -11077,7 +11119,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012233657"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012088119",
@@ -11682,7 +11725,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -11690,7 +11733,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 755
-      }
+      },
+      "modelId": "ordinary-0363100012252532"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252136",
@@ -11746,7 +11790,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57862645",
       "rideVisibility": {
         "score": 381535,
@@ -11775,7 +11819,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012118320"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012226231",
@@ -11973,7 +12018,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/174783385",
       "rideVisibility": {
         "score": 259738,
@@ -11998,7 +12043,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012240319"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012108857",
@@ -12087,7 +12133,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/457006345",
       "rideVisibility": {
         "score": 126922,
@@ -12115,7 +12161,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "xavier-zuidas"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012134667",
@@ -12139,7 +12186,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123726,485629,123866,485767&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 1134,
@@ -12164,7 +12211,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012134667"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165687",
@@ -12188,7 +12236,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121415,487344,121535,487463&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 314881,
@@ -12213,7 +12261,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012165687"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012090411",
@@ -12461,7 +12510,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121987,486852,122137,486966&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2951564,
@@ -12489,7 +12538,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "jodenbreestraat-11"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012254400",
@@ -12983,7 +13033,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/171840207",
       "rideVisibility": {
         "score": 176184,
@@ -13007,7 +13057,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012080532"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012246583",
@@ -13032,7 +13083,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119670,483643,119735,483708&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 38293,
@@ -13056,7 +13107,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "atrium-zuidas"
     },
     {
       "id": "w1487642117",
@@ -13232,7 +13284,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200500",
       "rideVisibility": {
         "score": 823989,
@@ -13264,7 +13316,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "utrechtsestraat-9-17"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012076634",
@@ -13352,7 +13405,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/612755934",
       "rideVisibility": {
         "score": 230357,
@@ -13378,7 +13431,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012247232"
     },
     {
       "id": "w199414695",
@@ -13435,7 +13489,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/457006345",
       "rideVisibility": {
         "score": 53680,
@@ -13459,7 +13513,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "xavier-zuidas"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000056574",
@@ -13663,7 +13718,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/94517266",
       "rideVisibility": {
         "score": 827007,
@@ -13693,7 +13748,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "de-hallen"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012247354",
@@ -13750,7 +13806,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/13123696",
       "rideVisibility": {
         "score": 43187,
@@ -13776,7 +13832,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "pontsteiger"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012133666",
@@ -13882,7 +13939,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200635",
       "rideVisibility": {
         "score": 316120,
@@ -13914,7 +13971,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "loods-6"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252436",
@@ -14162,7 +14220,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200704",
       "rideVisibility": {
         "score": 233290,
@@ -14191,7 +14249,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "technische-school-meeuwenlaan"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252437",
@@ -14525,7 +14584,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119414,488057,119531,488234&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 294002,
@@ -14547,7 +14606,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012202277"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012066850",
@@ -14603,7 +14663,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/93600197",
       "rideVisibility": {
         "score": 325532,
@@ -14629,7 +14689,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "pakhuis-australie"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012234830",
@@ -14718,7 +14779,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/20336830",
       "rideVisibility": {
         "score": 249241,
@@ -14744,7 +14805,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "kpn-teleport"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012212632",
@@ -14916,7 +14978,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118212,487687,118305,487805&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 157389,
@@ -14940,7 +15002,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012105724"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012118358",
@@ -14964,7 +15027,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118052,487918,118145,488087&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 214341,
@@ -14992,7 +15055,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012118358"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252989",
@@ -15016,7 +15080,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1193931277",
       "rideVisibility": {
         "score": 32865,
@@ -15040,7 +15104,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ceramiquelaan-437"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012104179",
@@ -15096,7 +15161,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121821,489710,122028,489891&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 139930,
@@ -15118,7 +15183,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012114605"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012145930",
@@ -15370,7 +15436,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/a115711302",
       "rideVisibility": {
         "score": 2259,
@@ -15398,7 +15464,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "olympisch-stadion"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012086724",
@@ -15686,7 +15753,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121059,485908,121197,485997&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 796928,
@@ -15710,7 +15777,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "weteringschans-corner-office"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012084999",
@@ -15734,7 +15802,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/152508198",
       "rideVisibility": {
         "score": 472937,
@@ -15758,7 +15826,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012084999"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012126319",
@@ -15782,7 +15851,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118872,488600,119015,488669&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 145489,
@@ -15806,7 +15875,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012126319"
     },
     {
       "id": "w1487642115",
@@ -15918,7 +15988,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/46509",
       "rideVisibility": {
         "score": 2097830,
@@ -15948,7 +16018,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "de-bazel"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012250196",
@@ -16084,7 +16155,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Wibautstraat_80-86",
       "rideVisibility": {
         "score": 228468,
@@ -16111,7 +16182,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "ordinary-0363100012129127"
     },
     {
       "id": "w1001115825",
@@ -16299,7 +16371,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/148486558",
       "rideVisibility": {
         "score": 231036,
@@ -16323,7 +16395,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "klapmutsenveem-30"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165552",
@@ -16443,7 +16516,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -16451,7 +16524,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 825
-      }
+      },
+      "modelId": "motorkade-1"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012109322",
@@ -17367,7 +17441,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -17375,7 +17449,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 843
-      }
+      },
+      "modelId": "sloterparkbad"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012233553",
@@ -17399,7 +17474,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -17407,7 +17482,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 844
-      }
+      },
+      "modelId": "ordinary-0363100012233553"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000056649",
@@ -17879,7 +17955,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Brand_bij_C%26A",
       "rideVisibility": {
         "score": 231267,
@@ -17907,7 +17983,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "brand-bij-ca"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012210032",
@@ -17963,7 +18040,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/422518",
       "rideVisibility": {
         "score": 166883,
@@ -17991,7 +18068,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "graansilo-korthals-altes"
     },
     {
       "id": "w754852672",
@@ -18283,7 +18361,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=117654,487339,117760,487441&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 204314,
@@ -18309,7 +18387,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012240382"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012243737",
@@ -18381,7 +18460,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -18389,7 +18468,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 860
-      }
+      },
+      "modelId": "voc-kade-600"
     },
     {
       "id": "w1186012268",
@@ -18588,7 +18668,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123381,486431,123502,486553&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 53974,
@@ -18610,7 +18690,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012165821"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012064539",
@@ -19318,7 +19399,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119884,486748,119988,486862&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 200668,
@@ -19346,7 +19427,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "da-costakade-146"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165051",
@@ -19371,7 +19453,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518417",
       "rideVisibility": {
         "score": 206441,
@@ -19400,7 +19482,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "effectenbeurs"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012065461",
@@ -19456,7 +19539,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -19464,7 +19547,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 878
-      }
+      },
+      "modelId": "oostenburgermiddenstraat-228"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000055636",
@@ -19553,7 +19637,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=124860,486462,124980,486564&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2153482,
@@ -19575,7 +19659,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "kramatplantsoen-203"
     },
     {
       "id": "w1001115826",
@@ -19683,7 +19768,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/896772153",
       "rideVisibility": {
         "score": 3604,
@@ -19709,7 +19794,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "bercylaan-801-855"
     },
     {
       "id": "w281410708",
@@ -19849,7 +19935,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/108637842",
       "rideVisibility": {
         "score": 134606,
@@ -19877,7 +19963,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "symphony"
     },
     {
       "id": "w375490816",
@@ -20052,7 +20139,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120808,485425,120878,485521&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 58725,
@@ -20076,7 +20163,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "pieter-de-hoochstraat-13"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012088588",
@@ -20133,7 +20221,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120585,486436,120727,486578&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 560046,
@@ -20160,7 +20248,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012165427"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012115127",
@@ -20184,7 +20273,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -20192,7 +20281,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 885
-      }
+      },
+      "modelId": "kraanspoor"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012094180",
@@ -20408,7 +20498,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/159188976",
       "rideVisibility": {
         "score": 4411,
@@ -20436,7 +20526,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "symphony"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012071927",
@@ -20507,7 +20598,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/De_Joodse_Invalide",
       "rideVisibility": {
         "score": 497205,
@@ -20532,7 +20623,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "joodse-invalide"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012185844",
@@ -20560,7 +20652,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121916,486917,122021,487010&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 2200456,
@@ -20586,7 +20678,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "academie-theater-dans"
     },
     {
       "id": "w277117928",
@@ -20613,7 +20706,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/277117928",
       "rideVisibility": {
         "score": 398136,
@@ -20637,7 +20730,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "het-nieuwe-huis"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012236788",
@@ -20662,7 +20756,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/526942",
       "rideVisibility": {
         "score": 426895,
@@ -20690,7 +20784,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012236788"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252434",
@@ -21154,7 +21249,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123283,488011,123400,488075&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 166720,
@@ -21179,7 +21274,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "hotel-jakarta"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012248853",
@@ -21335,7 +21431,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/750257537",
       "rideVisibility": {
         "score": 0,
@@ -21343,7 +21439,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 902
-      }
+      },
+      "modelId": "adam-tower"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252774",
@@ -21493,7 +21590,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120372,489537,120486,489635&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 193985,
@@ -21519,7 +21616,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012250187"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012244270",
@@ -21546,7 +21644,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4158",
       "rideVisibility": {
         "score": 508253,
@@ -21574,7 +21672,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "scheepvaarthuis"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012250607",
@@ -22084,7 +22183,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/45120182",
       "rideVisibility": {
         "score": 8038,
@@ -22110,7 +22209,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "abn-amro-hoofdkantoor"
     },
     {
       "id": "w754717725",
@@ -22135,7 +22235,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/45120182",
       "rideVisibility": {
         "score": 7789,
@@ -22161,7 +22261,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "abn-amro-hoofdkantoor"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012238344",
@@ -22221,7 +22322,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118702,484259,118822,484377&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 81988,
@@ -22247,7 +22348,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012073586"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012150568",
@@ -22456,7 +22558,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119901,488039,120003,488139&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 172151,
@@ -22484,7 +22586,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "oba-staatsliedenbuurt"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012169550",
@@ -22508,7 +22611,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120251,486697,120355,486881&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 1226773,
@@ -22533,7 +22636,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "hoofdbureau-elandsgracht"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012138843",
@@ -22720,7 +22824,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121323,486766,121444,486902&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 1003186,
@@ -22746,7 +22850,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "oude-turfmarkt-139"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012239389",
@@ -23222,7 +23327,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120043,485405,120145,485480&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 30704,
@@ -23247,7 +23352,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "obrechtkerk"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012185422",
@@ -23276,7 +23382,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200894",
       "rideVisibility": {
         "score": 447127,
@@ -23308,7 +23414,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "europarking-marnixstraat"
     },
     {
       "id": "r19283698",
@@ -23461,7 +23568,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -23469,7 +23576,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 929
-      }
+      },
+      "modelId": "ordinary-0363100012250186"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012165488",
@@ -23494,7 +23602,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/114538347",
       "rideVisibility": {
         "score": 1075478,
@@ -23524,7 +23632,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "hirschgebouw"
     },
     {
       "id": "w548218079",
@@ -23648,7 +23757,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Energetica_(museum)",
       "rideVisibility": {
         "score": 38069,
@@ -23672,7 +23781,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "ordinary-0363100012251313"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012135250",
@@ -23697,7 +23807,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/20168389",
       "rideVisibility": {
         "score": 392579,
@@ -23724,7 +23834,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "byzantium"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012142901",
@@ -23799,7 +23910,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/46274135",
       "rideVisibility": {
         "score": 77062,
@@ -23823,7 +23934,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "akzonobel-center"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012069797",
@@ -24090,7 +24202,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3684616",
       "rideVisibility": {
         "score": 206242,
@@ -24117,7 +24229,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "apollo-hotel"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012244540",
@@ -24267,7 +24380,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121430,487846,121506,487981&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 299984,
@@ -24295,7 +24408,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012165098"
     },
     {
       "id": "w276903944",
@@ -24547,7 +24661,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/159526290",
       "rideVisibility": {
         "score": 40746,
@@ -24574,7 +24688,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012238346"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012237799",
@@ -24878,7 +24993,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=126118,487254,126261,487389&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 756488,
@@ -24903,7 +25018,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012247342"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012253676",
@@ -25149,7 +25265,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -25157,7 +25273,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 955
-      }
+      },
+      "modelId": "revaleiland-121"
     },
     {
       "id": "w57852921",
@@ -25300,7 +25417,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Sint-Nicolaaslyceum",
       "rideVisibility": {
         "score": 418806,
@@ -25324,7 +25441,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "sint-nicolaaslyceum"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012098805",
@@ -25446,7 +25564,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4983",
       "rideVisibility": {
         "score": 419266,
@@ -25472,7 +25590,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012164938"
     },
     {
       "id": "r3724792",
@@ -25606,7 +25725,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/532201",
       "rideVisibility": {
         "score": 261450,
@@ -25634,7 +25753,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "autopon"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012147097",
@@ -25659,7 +25779,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -25667,7 +25787,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 960
-      }
+      },
+      "modelId": "ordinary-0363100012147097"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012168734",
@@ -25691,7 +25812,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Leidseplein_28",
       "rideVisibility": {
         "score": 893245,
@@ -25717,7 +25838,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "american-hotel"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012228593",
@@ -26239,7 +26361,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122652,486860,122816,486984&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 79302,
@@ -26263,7 +26385,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012164981"
     },
     {
       "id": "w1487606284",
@@ -26472,7 +26595,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -26480,7 +26603,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 973
-      }
+      },
+      "modelId": "grasweg-116"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012196691",
@@ -26882,7 +27006,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/45120182",
       "rideVisibility": {
         "score": 267296,
@@ -26908,7 +27032,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "abn-amro-hoofdkantoor"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012247952",
@@ -26932,7 +27057,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=117891,484741,117977,484820&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 305558,
@@ -26954,7 +27079,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012247952"
     },
     {
       "id": "w277272774",
@@ -27143,7 +27269,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1236409506",
       "rideVisibility": {
         "score": 377313,
@@ -27167,7 +27293,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "de-valerius"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012064810",
@@ -27191,7 +27318,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 7041,
@@ -27213,7 +27340,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "asterweg-23"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012202811",
@@ -27833,7 +27961,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3583232",
       "rideVisibility": {
         "score": 872329,
@@ -27859,7 +27987,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "binnengasthuis-kloveniersburgwal"
     },
     {
       "id": "w482532123",
@@ -27948,7 +28077,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/205026",
       "rideVisibility": {
         "score": 497205,
@@ -27977,7 +28106,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012253824"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012240446",
@@ -28033,7 +28163,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -28041,7 +28171,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1000
-      }
+      },
+      "modelId": "ordinary-0363100012120309"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012198298",
@@ -28359,7 +28490,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/node/2742864539",
       "rideVisibility": {
         "score": 18192,
@@ -28385,7 +28516,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012170734"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252732",
@@ -28573,7 +28705,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -28581,7 +28713,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1009
-      }
+      },
+      "modelId": "ordinary-0363100012078772"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012142174",
@@ -28843,7 +28976,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119351,488644,119466,488725&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 567021,
@@ -28869,7 +29002,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "haarlemmerweg-333"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012099326",
@@ -29102,7 +29236,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -29110,7 +29244,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1021
-      }
+      },
+      "modelId": "ordinary-0363100012116154"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012237535",
@@ -29344,7 +29479,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57863590",
       "rideVisibility": {
         "score": 49186,
@@ -29368,7 +29503,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "bogortuin-101"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012137990",
@@ -29392,7 +29528,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119998,487573,120098,487684&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 19228,
@@ -29417,7 +29553,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012137990"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012241057",
@@ -29635,7 +29772,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/148486558",
       "rideVisibility": {
         "score": 158301,
@@ -29659,7 +29796,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "klapmutsenveem-30"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012239387",
@@ -29683,7 +29821,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/204242380",
       "rideVisibility": {
         "score": 228169,
@@ -29707,7 +29845,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "klapmutsenveem-30"
     },
     {
       "id": "w641241321",
@@ -29908,7 +30047,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120607,486021,120707,486095&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 478000,
@@ -29934,7 +30073,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "park-centraal-stadhouderskade"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012106138",
@@ -30086,7 +30226,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3598686",
       "rideVisibility": {
         "score": 21808,
@@ -30113,7 +30253,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "de-nederlandsche-bank"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012121137",
@@ -30270,7 +30411,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3604224",
       "rideVisibility": {
         "score": 979903,
@@ -30296,7 +30437,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "rijksakademie"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012219002",
@@ -30625,7 +30767,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122273,490087,122364,490179&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 13250,
@@ -30647,7 +30789,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012253708"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012237537",
@@ -30721,7 +30864,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -30729,7 +30872,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1047
-      }
+      },
+      "modelId": "zwembad-bijlmer"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012249707",
@@ -30753,7 +30897,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120303,489647,120446,489779&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 190676,
@@ -30775,7 +30919,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "wiborgeiland-76"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012096569",
@@ -30927,7 +31072,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/754594747",
       "rideVisibility": {
         "score": 0,
@@ -30935,7 +31080,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1052
-      }
+      },
+      "modelId": "symphony"
     },
     {
       "id": "w754512895",
@@ -30959,7 +31105,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/558988935",
       "rideVisibility": {
         "score": 172331,
@@ -30986,7 +31132,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "hva-wibautstraat-3"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012154874",
@@ -31011,7 +31158,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527153",
       "rideVisibility": {
         "score": 336694,
@@ -31041,7 +31188,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "het-sieraad"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012136391",
@@ -31099,7 +31247,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -31107,7 +31255,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1054
-      }
+      },
+      "modelId": "meervaart"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012240375",
@@ -31344,7 +31493,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=124448,486385,124505,486515&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 64009,
@@ -31366,7 +31515,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012249646"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012066028",
@@ -31391,7 +31541,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118149,488728,118252,488795&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 592956,
@@ -31415,7 +31565,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012066028"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012080581",
@@ -31557,7 +31708,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/44508819",
       "rideVisibility": {
         "score": 209546,
@@ -31584,7 +31735,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "stedelijk-museum"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252498",
@@ -31718,7 +31870,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/872644505",
       "rideVisibility": {
         "score": 573483,
@@ -31745,7 +31897,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ij-toren"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000066549",
@@ -32107,7 +32260,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123180,490688,123306,490806&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 30077,
@@ -32129,7 +32282,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012131508"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012251547",
@@ -32185,7 +32339,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -32193,7 +32347,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1074
-      }
+      },
+      "modelId": "ordinary-0363100012251650"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012571975",
@@ -32346,7 +32501,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121257,485581,121323,485675&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 426287,
@@ -32372,7 +32527,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "heinekenplein-block"
     },
     {
       "id": "w1487642113",
@@ -32630,7 +32786,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57866069",
       "rideVisibility": {
         "score": 32727,
@@ -32656,7 +32812,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012076903"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012076543",
@@ -32825,7 +32982,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=122549,486036,122661,486118&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 844860,
@@ -32850,7 +33007,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012243487"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012161964",
@@ -33191,7 +33349,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120562,486153,120641,486256&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 131659,
@@ -33216,7 +33374,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "holland-casino-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012108191",
@@ -33550,7 +33709,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123616,486774,123751,486907&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 239196,
@@ -33577,7 +33736,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "blankenstraat-15"
     },
     {
       "id": "r11702796",
@@ -33780,7 +33940,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -33788,7 +33948,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1105
-      }
+      },
+      "modelId": "ordinary-0363100012112128"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012238996",
@@ -33924,7 +34085,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/754512903",
       "rideVisibility": {
         "score": 0,
@@ -33932,7 +34093,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1108
-      }
+      },
+      "modelId": "kohnstammhuis"
     },
     {
       "id": "w755504261",
@@ -33956,7 +34118,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/IJ-toren_(Piet_Heinkade)",
       "rideVisibility": {
         "score": 135,
@@ -33982,7 +34144,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "ij-toren"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012128771",
@@ -34422,7 +34585,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/280643055",
       "rideVisibility": {
         "score": 13528,
@@ -34448,7 +34611,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012134024"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000056526",
@@ -34714,7 +34878,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/node/5211679121",
       "rideVisibility": {
         "score": 726666,
@@ -34739,7 +34903,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "scheepvaartmuseum"
     },
     {
       "id": "w995329485",
@@ -35050,7 +35215,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -35058,7 +35223,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1131
-      }
+      },
+      "modelId": "ordinary-0363100012100112"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012217426",
@@ -35146,7 +35312,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/511478570",
       "rideVisibility": {
         "score": 757399,
@@ -35168,7 +35334,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012247342"
     },
     {
       "id": "w1490080916",
@@ -35259,7 +35426,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200454",
       "rideVisibility": {
         "score": 313572,
@@ -35291,7 +35458,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "fatih-moskee"
     },
     {
       "id": "w754594743",
@@ -35315,7 +35483,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/108637845",
       "rideVisibility": {
         "score": 29650,
@@ -35339,7 +35507,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "symphony"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012186290",
@@ -35363,7 +35532,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121684,486589,121778,486680&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 404584,
@@ -35389,7 +35558,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "eden-hotel"
     },
     {
       "id": "w1182866484",
@@ -35478,7 +35648,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/34954839",
       "rideVisibility": {
         "score": 1475815,
@@ -35504,7 +35674,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "vijzelbank"
     },
     {
       "id": "w1088833543",
@@ -35579,7 +35750,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120400,486712,120498,486809&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 452110,
@@ -35601,7 +35772,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012167466"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012149300",
@@ -35818,7 +35990,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/34954839",
       "rideVisibility": {
         "score": 2012540,
@@ -35844,7 +36016,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "vijzelbank"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012236683",
@@ -35868,7 +36041,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119763,485987,119848,486081&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 186457,
@@ -35894,7 +36067,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "overtoom-197"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012067338",
@@ -35983,7 +36157,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/221377932",
       "rideVisibility": {
         "score": 373351,
@@ -36011,7 +36185,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012110408"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012137307",
@@ -36247,7 +36422,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -36255,7 +36430,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1151
-      }
+      },
+      "modelId": "ordinary-0363100012143903"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012106688",
@@ -36424,7 +36600,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -36432,7 +36608,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1155
-      }
+      },
+      "modelId": "q-factory"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012134507",
@@ -36456,7 +36633,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527829",
       "rideVisibility": {
         "score": 529796,
@@ -36484,7 +36661,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012134507"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012103159",
@@ -37266,7 +37444,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/45037953",
       "rideVisibility": {
         "score": 187064,
@@ -37296,7 +37474,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012238726"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012204906",
@@ -37449,7 +37628,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119737,483719,119809,483764&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 3402,
@@ -37471,7 +37650,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "atrium-zuidas"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012243689",
@@ -38018,7 +38198,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200564",
       "rideVisibility": {
         "score": 169335,
@@ -38047,7 +38227,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "dominicus-savius-school"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012092384",
@@ -38245,7 +38426,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518306",
       "rideVisibility": {
         "score": 38467,
@@ -38274,7 +38455,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012180196"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012251605",
@@ -38382,7 +38564,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57857916",
       "rideVisibility": {
         "score": 66741,
@@ -38406,7 +38588,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "betonnen-silo-silodam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012219321",
@@ -38463,7 +38646,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/45120182",
       "rideVisibility": {
         "score": 203035,
@@ -38489,7 +38672,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "abn-amro-hoofdkantoor"
     },
     {
       "id": "w1148324856",
@@ -38653,7 +38837,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -38661,7 +38845,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1188
-      }
+      },
+      "modelId": "gerrit-rietveld-academie"
     },
     {
       "id": "w1489791114",
@@ -38801,7 +38986,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/44508819",
       "rideVisibility": {
         "score": 234198,
@@ -38828,7 +39013,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "stedelijk-museum"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012247047",
@@ -39174,7 +39360,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57863025",
       "rideVisibility": {
         "score": 186874,
@@ -39202,7 +39388,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "citroen-zuid"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012251331",
@@ -39450,7 +39637,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -39458,7 +39645,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1205
-      }
+      },
+      "modelId": "noorderparkbad"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012251218",
@@ -40030,7 +40218,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/relation/3681531",
       "rideVisibility": {
         "score": 28761,
@@ -40054,7 +40242,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012239704"
     },
     {
       "id": "w1533877245",
@@ -40229,7 +40418,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -40237,7 +40426,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1220
-      }
+      },
+      "modelId": "ordinary-0363100012091631"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012073129",
@@ -40680,7 +40870,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/34954839",
       "rideVisibility": {
         "score": 2137054,
@@ -40706,7 +40896,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "vijzelbank"
     },
     {
       "id": "w274869327",
@@ -40776,7 +40967,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=123366,485433,123459,485519&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 71356,
@@ -40798,7 +40989,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012241221"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012096334",
@@ -41080,7 +41272,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 7011,
@@ -41102,7 +41294,8 @@
       },
       "nameSource": null,
       "confidence": 0,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012209785"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012108660",
@@ -41158,7 +41351,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118917,488406,119012,488499&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 89357,
@@ -41182,7 +41375,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "willem-de-zwijgerlaan-350"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012116184",
@@ -41289,7 +41483,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/216001",
       "rideVisibility": {
         "score": 103191,
@@ -41317,7 +41511,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "havengebouw"
     },
     {
       "id": "w1432024912",
@@ -41410,7 +41605,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/593068474",
       "rideVisibility": {
         "score": 0,
@@ -41418,7 +41613,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1237
-      }
+      },
+      "modelId": "adam-tower"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012250919",
@@ -41506,7 +41702,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/200551",
       "rideVisibility": {
         "score": 115114,
@@ -41535,7 +41731,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012129398"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012093853",
@@ -41559,7 +41756,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/276280987",
       "rideVisibility": {
         "score": 360250,
@@ -41585,7 +41782,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012093853"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012091929",
@@ -42042,7 +42240,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118091,487181,118200,487255&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 51313,
@@ -42068,7 +42266,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "sportplaza-mercator"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012147407",
@@ -42789,7 +42988,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119735,489802,119852,489914&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 12766,
@@ -42811,7 +43010,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012099348"
     },
     {
       "id": "w1432024911",
@@ -43161,7 +43361,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119617,487748,119744,487959&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 83584,
@@ -43183,7 +43383,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012202381"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012113829",
@@ -43843,7 +44044,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120142,489771,120241,489898&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 3521,
@@ -43867,7 +44068,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012078289"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012117498",
@@ -44231,7 +44433,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=124283,485656,124393,485768&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 76196,
@@ -44253,7 +44455,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012104501"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000055596",
@@ -44680,7 +44883,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57863245",
       "rideVisibility": {
         "score": 14035,
@@ -44705,7 +44908,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012137257"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012250972",
@@ -44729,7 +44933,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1204459162",
       "rideVisibility": {
         "score": 38743,
@@ -44753,7 +44957,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012250972"
     },
     {
       "id": "w1088859456",
@@ -44957,7 +45162,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=119006,488599,119083,488696&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 388517,
@@ -44982,7 +45187,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012090791"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012241633",
@@ -45793,7 +45999,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/985991443",
       "rideVisibility": {
         "score": 0,
@@ -45801,7 +46007,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1312
-      }
+      },
+      "modelId": "symphony"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012102753",
@@ -46487,7 +46694,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/268999204",
       "rideVisibility": {
         "score": 269136,
@@ -46513,7 +46720,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "sarphati-plaza"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012252733",
@@ -47102,7 +47310,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Station_Amsterdam_Sloterdijk",
       "rideVisibility": {
         "score": 17400,
@@ -47130,7 +47338,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "sloterdijk-station"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012108533",
@@ -47186,7 +47395,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1204459162",
       "rideVisibility": {
         "score": 72547,
@@ -47210,7 +47419,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012250972"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012079375",
@@ -47491,7 +47701,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/761319371",
       "rideVisibility": {
         "score": 1928,
@@ -47522,7 +47732,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "conservatorium-van-amsterdam"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012090626",
@@ -48141,7 +48352,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/754512897",
       "rideVisibility": {
         "score": 0,
@@ -48149,7 +48360,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1356
-      }
+      },
+      "modelId": "hva-wibautstraat-3"
     },
     {
       "id": "w1489746218",
@@ -48174,7 +48386,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/34954839",
       "rideVisibility": {
         "score": 2167633,
@@ -48200,7 +48412,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "vijzelbank"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012202483",
@@ -49299,7 +49512,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -49307,7 +49520,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1377
-      }
+      },
+      "modelId": "ordinary-0363100012202276"
     },
     {
       "id": "w1236668684",
@@ -49494,7 +49708,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121922,489439,122023,489523&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 8363,
@@ -49518,7 +49732,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012240270"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012121097",
@@ -49877,7 +50092,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/224005",
       "rideVisibility": {
         "score": 234505,
@@ -49905,7 +50120,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "atlanta-stadhouderskade"
     },
     {
       "id": "w1528436340",
@@ -50314,7 +50530,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -50322,7 +50538,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1395
-      }
+      },
+      "modelId": "schutterstoren"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012077254",
@@ -50378,7 +50595,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=120912,485499,121012,485574&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 16281,
@@ -50400,7 +50617,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "ordinary-0363100012098847"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012254778",
@@ -51064,7 +51282,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57865659",
       "rideVisibility": {
         "score": 45034,
@@ -51089,7 +51307,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "opstandingskerk"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012082433",
@@ -51630,7 +51849,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/995816140",
       "rideVisibility": {
         "score": 0,
@@ -51638,7 +51857,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1418
-      }
+      },
+      "modelId": "pontsteiger"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012086025",
@@ -52224,7 +52444,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/1204459160",
       "rideVisibility": {
         "score": 45680,
@@ -52248,7 +52468,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012250971"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000056573",
@@ -52304,7 +52525,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/274869328",
       "rideVisibility": {
         "score": 150624,
@@ -52328,7 +52549,8 @@
         "osmTags": {}
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "andreas-ensemble"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012115242",
@@ -52608,7 +52830,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/108637845",
       "rideVisibility": {
         "score": 5926,
@@ -52632,7 +52854,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "symphony"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012096899",
@@ -52721,7 +52944,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/995816139",
       "rideVisibility": {
         "score": 0,
@@ -52729,7 +52952,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1440
-      }
+      },
+      "modelId": "pontsteiger"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000063840",
@@ -52831,7 +53055,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/558988935",
       "rideVisibility": {
         "score": 54696,
@@ -52858,7 +53082,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "hva-wibautstraat-3"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012148055",
@@ -53622,7 +53847,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -53630,7 +53855,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1459
-      }
+      },
+      "modelId": "atrium-zuidas"
     },
     {
       "id": "w1299348954",
@@ -53990,7 +54216,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/44824402",
       "rideVisibility": {
         "score": 215989,
@@ -54020,7 +54246,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "tolhuis-paviljoen"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012243124",
@@ -54656,7 +54883,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/126786236",
       "rideVisibility": {
         "score": 0,
@@ -54664,7 +54891,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1478
-      }
+      },
+      "modelId": "olympisch-stadion"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000056644",
@@ -55845,7 +56073,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://www.openstreetmap.org/way/277950745",
       "rideVisibility": {
         "score": 72784,
@@ -55869,7 +56097,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "ordinary-0363100012137174"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012095940",
@@ -56288,7 +56517,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "recipe-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -56296,7 +56525,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1508
-      }
+      },
+      "modelId": "ordinary-0363100012201629"
     },
     {
       "id": "w755935171",
@@ -57290,7 +57520,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/750257534",
       "rideVisibility": {
         "score": 0,
@@ -57298,7 +57528,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1533
-      }
+      },
+      "modelId": "adam-tower"
     },
     {
       "id": "w753559710",
@@ -57505,7 +57736,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/761319371",
       "rideVisibility": {
         "score": 61248,
@@ -57536,7 +57767,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "oba-oosterdok"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012120065",
@@ -57976,7 +58208,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/57863115",
       "rideVisibility": {
         "score": 35476,
@@ -58005,7 +58237,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "stadsschouwburg"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012110771",
@@ -58175,7 +58408,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -58183,7 +58416,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1548
-      }
+      },
+      "modelId": "victoriabad"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012080770",
@@ -58208,7 +58442,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/532189",
       "rideVisibility": {
         "score": 187237,
@@ -58234,7 +58468,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "burgerweeshuis-van-eyck"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012204325",
@@ -58711,7 +58946,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/280619702",
       "rideVisibility": {
         "score": 682272,
@@ -58735,7 +58970,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "y-helling"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012247061",
@@ -59477,7 +59713,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=121488,488251,121533,488300&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 7489,
@@ -59499,7 +59735,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "havengebouw"
     },
     {
       "id": "w280780437",
@@ -59918,7 +60155,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/267123478",
       "rideVisibility": {
         "score": 76814,
@@ -59943,7 +60180,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "krijtberg"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242075",
@@ -60113,7 +60351,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://3dbag.nl/en/viewer",
       "rideVisibility": {
         "score": 0,
@@ -60121,7 +60359,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1587
-      }
+      },
+      "modelId": "the-other-side"
     },
     {
       "id": "NL.IMBAG.Pand.0457100000067829",
@@ -60353,7 +60592,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/755504259",
       "rideVisibility": {
         "score": 0,
@@ -60361,7 +60600,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1593
-      }
+      },
+      "modelId": "ij-toren"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012184149",
@@ -60662,7 +60902,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/532002",
       "rideVisibility": {
         "score": 5618,
@@ -60688,7 +60928,8 @@
         }
       },
       "nameSource": "monument",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "wolkenkrabber"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012062859",
@@ -61016,7 +61257,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/985991447",
       "rideVisibility": {
         "score": 0,
@@ -61024,7 +61265,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1609
-      }
+      },
+      "modelId": "symphony"
     },
     {
       "id": "w1487988892",
@@ -61380,7 +61622,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://nl.wikipedia.org/wiki/Byzantium_(gebouw)",
       "rideVisibility": {
         "score": 226165,
@@ -61402,7 +61644,8 @@
       },
       "nameSource": "wikipedia",
       "confidence": 0.7,
-      "lookup": "wikipedia hit 2026-10-23"
+      "lookup": "wikipedia hit 2026-10-23",
+      "modelId": "byzantium"
     },
     {
       "id": "w57860431",
@@ -61604,7 +61847,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/145629045",
       "rideVisibility": {
         "score": 144024,
@@ -61630,7 +61873,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "wilhelminatoren"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012116143",
@@ -62073,7 +62317,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/750257536",
       "rideVisibility": {
         "score": 0,
@@ -62081,7 +62325,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1631
-      }
+      },
+      "modelId": "adam-tower"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012200387",
@@ -62621,7 +62866,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/277416375",
       "rideVisibility": {
         "score": 588,
@@ -62646,7 +62891,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "watertoren-amstelveenseweg"
     },
     {
       "id": "w753068914",
@@ -62930,7 +63176,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/751713221",
       "rideVisibility": {
         "score": 0,
@@ -62938,7 +63184,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1653
-      }
+      },
+      "modelId": "krijtberg"
     },
     {
       "id": "w753532578",
@@ -64359,7 +64606,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/751713222",
       "rideVisibility": {
         "score": 0,
@@ -64367,7 +64614,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1687
-      }
+      },
+      "modelId": "krijtberg"
     },
     {
       "id": "w754856619",
@@ -65845,7 +66093,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/43040630",
       "rideVisibility": {
         "score": 6312,
@@ -65870,7 +66118,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "posthoornkerk"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012100856",
@@ -67142,7 +67391,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/43040630",
       "rideVisibility": {
         "score": 7017,
@@ -67167,7 +67416,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "posthoornkerk"
     },
     {
       "id": "w995331821",
@@ -67640,7 +67890,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/749586951",
       "rideVisibility": {
         "score": 0,
@@ -67648,7 +67898,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1785
-      }
+      },
+      "modelId": "ronde-lutherse-kerk"
     },
     {
       "id": "w755935170",
@@ -67833,7 +68084,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/98662844",
       "rideVisibility": {
         "score": 2999,
@@ -67857,7 +68108,8 @@
         }
       },
       "nameSource": "osm",
-      "confidence": 1
+      "confidence": 1,
+      "modelId": "olympisch-stadion"
     },
     {
       "id": "w751905305",
@@ -67881,7 +68133,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/751905305",
       "rideVisibility": {
         "score": 0,
@@ -67889,7 +68141,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1791
-      }
+      },
+      "modelId": "krijtberg"
     },
     {
       "id": "w751905304",
@@ -67913,7 +68166,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/751905304",
       "rideVisibility": {
         "score": 0,
@@ -67921,7 +68174,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1792
-      }
+      },
+      "modelId": "krijtberg"
     },
     {
       "id": "w1088839235",
@@ -68152,7 +68406,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/750257535",
       "rideVisibility": {
         "score": 0,
@@ -68160,7 +68414,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1798
-      }
+      },
+      "modelId": "adam-tower"
     },
     {
       "id": "w749871263",
@@ -68185,7 +68440,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/749871263",
       "rideVisibility": {
         "score": 0,
@@ -68193,7 +68448,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1799
-      }
+      },
+      "modelId": "noorderkerk"
     },
     {
       "id": "w1193318911",
@@ -69113,7 +69369,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://www.openstreetmap.org/way/749871262",
       "rideVisibility": {
         "score": 0,
@@ -69121,7 +69377,8 @@
         "wallM": 0,
         "routes": 0,
         "rank": 1825
-      }
+      },
+      "modelId": "noorderkerk"
     },
     {
       "id": "w1434363372",

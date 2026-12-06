@@ -29,7 +29,7 @@
 </main>
 <script src="js/signature-placement.bundle.js"></script>
 <script>
-const labels={'pending':'Needs work','manual-model':'Original model','procedural-kit':'Existing kit','catalogue-model':'Reference model','landscape':'Park landscape','verified':'Verified','queued':'Queued','in-progress':'In progress','generated-awaiting-visual-review':'Awaiting visual review','needs-identification-and-research':'Needs identification and research','pending-source-review':'Needs source review','deferred-permit-only':'Deferred: permit only'};
+const labels={'pending':'Needs work','manual-model':'Original model','procedural-kit':'Existing kit','catalogue-model':'Reference model','landscape':'Park landscape','held-model':'Built, held for review','recipe-model':'Built from recipe','no-building':'No building of its own','verified':'Verified','queued':'Queued','in-progress':'In progress','generated-awaiting-visual-review':'Awaiting visual review','needs-identification-and-research':'Needs identification and research','pending-source-review':'Needs source review','deferred-permit-only':'Deferred: permit only'};
 const byId=id=>document.getElementById(id),controls=['search','status','requested','treatment'].map(byId);
 let inventories={destinations:[],tasks:[],dominant:[],streets:[],factory:[]};
 function setInventory(){

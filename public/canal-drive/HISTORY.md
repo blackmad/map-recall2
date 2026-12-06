@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Landmark queue page refreshed; small monuments dropped (2026-12-06)
+
+- **Why:** David found `landmark-queue.html` stale. Its data dated from 2026-11-07, so built landmarks (De Bazel, Huis met de Hoofden, OBA Oosterdok, the police and school recipes) still showed as work.
+- **Destinations tab** (`build-poi-backlog.ts`): a final pass marks a pending name as built when a reviewed alias (`scripts/landmarks/backlog-model-aliases.json`, 36 names) or a shared BAG pand points at a placed model. New statuses: `recipe-model` (a large-building recipe draws it), `held-model` (built but held: Koningskerk, Compagnietheater, Pathé de Munt), `no-building` (areas, organisations, duplicates).
+- **Small monuments:** David ruled the unbuilt statues, memorials and plaques too hard to do well, so 28 left the queue. Their names are kept under `droppedSmallMonuments`; built ones stay.
+- **Counts:** 140 pending → 35 pending, 659 original models, 25 recipe, 3 held, 21 no-building.
+- **Large buildings tab:** `refresh-dominant-coverage.ts` (+test) marks the 257 of 1,828 candidates a placed model draws, in place. A full regeneration would drop the ride-visibility and identity enrichment.
+- **Other data:** the factory queue and census were also refreshed. `npm run build:landmark-queue` reruns all four steps.
+
 ## Window set-in pass, batch 1: 12 landmarks (2026-12-05)
 
 - **What:** `src/canalRecall/landmarks/windowSetIn.ts` sets existing proud glass into the wall, keeping the grid. Each move is rounded to the export quantisation, and the reveal strips are drawn in the wall's own colour; a dark lining counted as glass outside its wall. A trial build checks each move against the openings gate, the geometry-audit baseline and the glbQuality fail findings, then excludes the offending openings and re-runs, up to 4 rounds.

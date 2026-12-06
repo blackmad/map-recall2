@@ -7,6 +7,8 @@ import {SIGNATURE_MODELS} from '../../src/canalRecall/landmarks/signatureModels'
 import {MANUAL_LANDMARKS} from '../../src/canalRecall/landmarks/manualModels';
 import {KITS} from '../../src/canalRecall/landmarkKits';
 import {mergeManualPoiFeatures} from '../../src/canalRecall/game/manualPoiCatalog';
+import {PLACED_MODELS} from '../../src/canalRecall/landmarks/placedModels';
+import {ORDINARY_BUILDINGS} from '../../src/canalRecall/landmarks/ordinaryModels';
 
 const city=CANAL_CITIES.amsterdam;
 const extract=mergeManualPoiFeatures(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/landmarks.json','utf8')));
@@ -161,9 +163,37 @@ for(const task of workQueue.tasks??[]){
       workTaskId:task.id,taskNote:task.validation,scopeEvidence:task.researchEvidence});
   }
 }
+// Final status pass (2026-12-06). A queue name whose building a model already
+// draws under another name (reviewed alias, or a shared BAG pand) counts as
+// built; a model held from the game counts as built-but-held. Unbuilt small
+// monuments (sculpture, memorial) leave the queue: the user ruled them too hard
+// to do well. Areas, organisations without a building and duplicates stop
+// showing as work.
+const modelAliases=JSON.parse(fs.readFileSync('scripts/landmarks/backlog-model-aliases.json','utf8')).aliases as Record<string,string>;
+const catalogue=JSON.parse(fs.readFileSync('src/canalRecall/landmarks/manualCatalogue.json','utf8'));
+const heldIds=new Set<string>((Array.isArray(catalogue)?catalogue:Object.values(catalogue).find(Array.isArray) as any[]).filter((m:any)=>m.status==='held').map((m:any)=>m.id));
+const placedIds=new Set<string>(PLACED_MODELS.map(m=>m.id));
+const recipeIds=new Set<string>(ORDINARY_BUILDINGS.map(m=>m.id));
+const pandModel=new Map<string,string>();
+for(const m of PLACED_MODELS)for(const id of m.suppressOsmIds??[]){const pand=/Pand\.(\d{16})$/.exec(id)?.[1];if(pand&&!pandModel.has(pand))pandModel.set(pand,m.id);}
+const aliasByName=new Map(Object.entries(modelAliases).map(([name,id])=>{
+  if(!placedIds.has(id)&&!heldIds.has(id))throw new Error(`backlog-model-aliases: ${name} -> ${id} is not a model`);
+  return [normaliseAnswer(name),id] as const;
+}));
+const dropped:string[]=[];
+for(let i=destinations.length-1;i>=0;i--){
+  const p=destinations[i] as any;
+  if(p.status!=='pending')continue;
+  const modelId=aliasByName.get(normaliseAnswer(p.name))??(p.pandIds??[]).map((id:string)=>pandModel.get(String(id).slice(-16))).find(Boolean);
+  if(modelId){Object.assign(p,{status:heldIds.has(modelId)&&!placedIds.has(modelId)?'held-model':recipeIds.has(modelId)?'recipe-model':'manual-model',modelId});continue;}
+  if(p.treatment==='sculpture'||p.treatment==='memorial'){dropped.push(p.name);destinations.splice(i,1);continue;}
+  if(['skip','area','duplicate'].includes(p.treatment))p.status='no-building';
+}
+destinations.forEach((p,i)=>{p.queueRank=i+1;});
 const counts=destinations.reduce((a:any,p)=>{a[p.status]=(a[p.status]||0)+1;return a;},{});
 fs.writeFileSync('public/canal-drive/landmark-backlog.json',JSON.stringify({version:1,cityId:'amsterdam',
   generatedBy:'scripts/landmarks/build-poi-backlog.ts',rules:'Same teachable-card gate, 4 km city-centre radius, name deduplication and prominence order as game-route.js. Requested additions and completed original assets may lie outside this pool; their origin records this.',
-  statusMeaning:{'manual-model':'Original flat-colour GLB placed in the live game','procedural-kit':'Existing authored procedural landmark geometry','catalogue-model':'Imported reference model in the development gallery; review live-game/licence status before calling complete','pending':'Needs a distinctive building or place treatment','landscape':'A park or outdoor place; landscape pass instead of a single building'},
+  statusMeaning:{'manual-model':'Original flat-colour GLB placed in the live game','procedural-kit':'Existing authored procedural landmark geometry','catalogue-model':'Imported reference model in the development gallery; review live-game/licence status before calling complete','pending':'Needs a distinctive building or place treatment','landscape':'A park or outdoor place; landscape pass instead of a single building','recipe-model':'Drawn by a large-building recipe on its BAG pand','held-model':'Modelled, but held from the game until reviewed','no-building':'An area, organisation or duplicate with no building of its own to model'},
+  droppedSmallMonuments:{note:'Unbuilt statues, memorials and plaques removed from the queue 2026-12-06 (too small to do well as boxes); the SCULPTURES list above keeps their names.',names:dropped.reverse()},
   discoverySources:[{title:'Arcam architecture guide',url:'https://arcam.nl/architectuur-gids/'},{title:'Amsterdam architectural styles',url:'https://www.iamsterdam.com/en/see-and-do/attractions-and-sights/amsterdams-architectural-style'}],counts,destinations},null,2)+'\n');
 console.log(JSON.stringify({destinations:destinations.length,counts,next:destinations.filter(p=>p.status==='pending').slice(0,35).map(p=>p.name)},null,2));

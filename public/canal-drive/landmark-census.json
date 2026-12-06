@@ -1,46 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-11-09T22:30:06.953Z",
+ "generatedAt": "2026-12-06T10:20:04.386Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 599,
- "strict": 167,
+ "headline": 739,
+ "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 428,
-   "counts": 420,
+   "models": 595,
+   "counts": 581,
    "strict": 0,
    "unreviewed": 0
   },
   "ordinary": {
-   "models": 70,
+   "models": 72,
    "counts": 12,
    "strict": 0,
    "unreviewed": 0
   },
   "largeRecipe": {
-   "models": 119,
-   "counts": 58,
-   "strict": 58,
-   "unreviewed": 14
+   "models": 178,
+   "counts": 37,
+   "strict": 37,
+   "unreviewed": 86
   },
   "landmarkKit": {
-   "models": 413,
+   "models": 407,
    "counts": 109,
    "strict": 109,
-   "unreviewed": 304
+   "unreviewed": 298
   },
   "streetFurniture": {
-   "models": 11,
+   "models": 12,
    "counts": 0,
    "strict": 0,
-   "unreviewed": 11
+   "unreviewed": 12
   }
  },
  "byReview": {
-  "legacy-gallery": 498,
-  "likeness-gate": 105,
-  "none": 329,
+  "legacy-gallery": 667,
+  "none": 396,
+  "likeness-gate": 92,
   "strip-review": 109
  },
  "rows": [
@@ -291,6 +291,18 @@
    "pands": [
     "0363100012168684"
    ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:homo-sapiens-colonnade",
+   "name": "Homo Sapiens Non Urinat In Ventum colonnade",
+   "tier": "bespoke",
+   "pands": [],
    "namedPoi": true,
    "rideVisible": false,
    "held": false,
@@ -1090,6 +1102,18 @@
    "countsStrict": false
   },
   {
+   "key": "model:belle",
+   "name": "Belle",
+   "tier": "bespoke",
+   "pands": [],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
    "key": "model:willet-holthuysen",
    "name": "Willet-Holthuysen House",
    "tier": "bespoke",
@@ -1576,7 +1600,11 @@
    "key": "model:silodam",
    "name": "Silodam",
    "tier": "bespoke",
-   "pands": [],
+   "pands": [
+    "0363100012149391",
+    "0363100012187517",
+    "0363100012187451"
+   ],
    "namedPoi": true,
    "rideVisible": false,
    "held": false,
@@ -3475,7 +3503,7 @@
    ],
    "namedPoi": false,
    "rideVisible": false,
-   "held": true,
+   "held": false,
    "review": "legacy-gallery",
    "counts": false,
    "countsStrict": false
@@ -3503,7 +3531,7 @@
    ],
    "namedPoi": false,
    "rideVisible": false,
-   "held": true,
+   "held": false,
    "review": "legacy-gallery",
    "counts": false,
    "countsStrict": false
@@ -3517,7 +3545,7 @@
    ],
    "namedPoi": false,
    "rideVisible": false,
-   "held": true,
+   "held": false,
    "review": "legacy-gallery",
    "counts": false,
    "countsStrict": false
@@ -6496,6 +6524,2372 @@
    "countsStrict": false
   },
   {
+   "key": "model:raadhuisstraat-galerij",
+   "name": "Winkelgalerij Raadhuisstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012177549",
+    "0363100012177548",
+    "0363100012176351",
+    "0363100012176350",
+    "0363100012176349",
+    "0363100012176348",
+    "0363100012176347",
+    "0363100012176346",
+    "0363100012169576",
+    "0363100012169304",
+    "0363100012172351",
+    "0363100012172350",
+    "0363100012172312"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuw-engeland",
+   "name": "Nieuw Engeland, Koningsplein / Singel",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165080"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-bonte-zwaan",
+   "name": "De Bonte Zwaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012240915"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hotel-boat-and-co",
+   "name": "Hotel Boat&Co",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012250188"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:lofi",
+   "name": "Lofi",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012092649"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:radion",
+   "name": "RADION (former ACTA building)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012114496",
+    "0363100012188556"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:toekomstmuziek",
+   "name": "Toekomstmuziek",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012110275"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:the-other-side",
+   "name": "The Other Side",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012133795"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:morgan-mees",
+   "name": "Morgan & Mees, Tweede Hugo de Grootstraat 2",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012236197"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:club-raum",
+   "name": "Club RAUM, Humberweg 3",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012134632"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sameplace",
+   "name": "Sameplace, Nassaukade 120",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012156534"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:blok0-ij4you",
+   "name": "Houthaven Blok 0, plots 8 and 9 (IJ4you)",
+   "tier": "ordinary",
+   "pands": [
+    "0363100012242823"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-rede",
+   "name": "De Rede",
+   "tier": "ordinary",
+   "pands": [
+    "0363100012243292"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:oba-spaarndammerbuurt",
+   "name": "OBA Spaarndammerbuurt",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012127052"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:schutterstoren",
+   "name": "Schutterstoren",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012123932"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:pont-13",
+   "name": "Pont 13",
+   "tier": "bespoke",
+   "pands": [],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:asscher-diamantslijperij",
+   "name": "Diamantslijperij Asscher",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012237135"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:tolstraat-160-tempel",
+   "name": "Tolstraat 160 (former theosophical temple, Cinétol)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012155412"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-nieuwe-liefde",
+   "name": "De Nieuwe Liefde",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012236796"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rijksakademie",
+   "name": "Rijksakademie van beeldende kunsten (Cavaleriekazerne)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165748"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:werf-kromhout",
+   "name": "Werf 't Kromhout",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180688"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:conservatorium-van-amsterdam",
+   "name": "Conservatorium van Amsterdam",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012164965"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:arti-et-amicitiae",
+   "name": "Arti et Amicitiae, Rokin 112",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165109"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:industrieele-groote-club",
+   "name": "Industrieele Groote Club, Dam 27",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165129"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-uitkijk",
+   "name": "Filmtheater De Uitkijk, Prinsengracht 452",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169642"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:splendor",
+   "name": "Splendor, Nieuwe Uilenburgerstraat 116",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171998"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:escape-rembrandtplein",
+   "name": "Escape, Rembrandtplein 11",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171128"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:bitterzoet",
+   "name": "Bitterzoet, Spuistraat 2",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171035"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:skatecafe",
+   "name": "Skatecafe",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012122913"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:garage-noord",
+   "name": "Garage Noord",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012079768"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:theater-bellevue",
+   "name": "Theater Bellevue, Leidsekade 90",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169852"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:q-factory",
+   "name": "Q-Factory, Atlantisplein 1",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012158881"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:westergas-bazenwoning-west",
+   "name": "Westergasfabriek, western foremen's house (Gosschalklaan 8)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012161595"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:westergas-gosschalklaan-12",
+   "name": "Westergasfabriek, Gosschalklaan 12 (1885)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012166024"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:meervaart",
+   "name": "De Meervaart, Meer en Vaart 300",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012085435"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:universiteitstheater",
+   "name": "Universiteitstheater, Nieuwe Doelenstraat 16",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180412"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:perdu",
+   "name": "Perdu, Kloveniersburgwal 86",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169332"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:crea",
+   "name": "CREA, Nieuwe Achtergracht 170",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012164972"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:roode-bioscoop",
+   "name": "De Roode Bioscoop, Haarlemmerplein 7",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169536"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:cristofori",
+   "name": "Cristofori, Prinsengracht 581-583",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253896"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:afas-live",
+   "name": "AFAS Live, Johan Cruijff Boulevard 590",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012123240"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:zaal-100",
+   "name": "Zaal 100, De Wittenstraat 100",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012158161"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:diamant-museum",
+   "name": "Diamant Museum Amsterdam, Paulus Potterstraat 8",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076129"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:politiebureau-raampoort",
+   "name": "Politiebureau Raampoort, Marnixstraat 148",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169781"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:banks-mansion",
+   "name": "Banks Mansion, Herengracht 519-525",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165078"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:schiller-rembrandtplein",
+   "name": "Hotel Schiller, Rembrandtplein 26",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178854"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:reinwardt-academie",
+   "name": "Reinwardt Academie, Hortusplantsoen 2",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012181859"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-jaren",
+   "name": "Grand Cafe De Jaren, Nieuwe Doelenstraat 20-22",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180413"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:handelsbank-singel-250",
+   "name": "Former Nederlandsch-Indische Handelsbank, Singel 250",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012167627"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:holland-casino-amsterdam",
+   "name": "Holland Casino Amsterdam, Max Euweplein 62",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012173447"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:port-van-cleve",
+   "name": "Hotel Die Port van Cleve, Nieuwezijds Voorburgwal 176-180",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012175580"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:mauritskade-61",
+   "name": "Former laboratory, Mauritskade 61",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012153693"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-mirandabad",
+   "name": "De Mirandabad, De Mirandalaan 9",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012107139",
+    "0363100012140021",
+    "0363100012208431",
+    "0363100012208430"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sportplaza-mercator",
+   "name": "Sportplaza Mercator, Jan van Galenstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012092403"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:flevoparkbad",
+   "name": "Flevoparkbad, Zeeburgerdijk",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012186770",
+    "0363100012109701",
+    "0363100012113073",
+    "0363100012186773",
+    "0363100012186782",
+    "0363100012124231",
+    "0363100012186783",
+    "0363100012186779",
+    "0363100012186774",
+    "0363100012186772",
+    "0363100012186768",
+    "0363100012186771",
+    "0363100012186769"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:brediusbad",
+   "name": "Brediusbad, Spaarndammerdijk",
+   "tier": "bespoke",
+   "pands": [],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:noorderparkbad",
+   "name": "Noorderparkbad, Noorderpark",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012241531"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sloterparkbad",
+   "name": "Sloterparkbad, President Allendelaan 3",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012084387"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:zwembad-bijlmer",
+   "name": "Zwembad Bijlmer, Bijlmer Sportcentrum",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012103346"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:victoriabad",
+   "name": "Victoriabad, Weesp",
+   "tier": "bespoke",
+   "pands": [
+    "0457100000062818"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:wilhelminatoren",
+   "name": "Wilhelminatoren",
+   "tier": "bespoke",
+   "pands": [],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:oba-staatsliedenbuurt",
+   "name": "OBA Staatsliedenbuurt block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012069991"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:room-mate-aitana",
+   "name": "Room Mate Aitana",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012239296"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:park-centraal-stadhouderskade",
+   "name": "Park Centraal and MOMO, Stadhouderskade 25",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012233471"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-ateliers",
+   "name": "De Ateliers (former Quellinusschool), Stadhouderskade 86",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012119240"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:houthavenkade-26",
+   "name": "Houthavenkade 26 block, Houthavens",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012247232"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": true,
+   "review": "legacy-gallery",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:roode-leeuw-damrak",
+   "name": "Hotel De Roode Leeuw, Damrak",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012168115"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-kroon-rembrandtplein",
+   "name": "Café-Restaurant De Kroon, Rembrandtplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171127"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:school-marnixstraat-2",
+   "name": "School, Marnixstraat 2",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012168723"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:oranjekerk-pijp",
+   "name": "Oranjekerk, Van Ostadestraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012237071"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:utrechtsestraat-9-17",
+   "name": "Utrechtsestraat 9-17, Rembrandtplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169214"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kadijksplein-17-18",
+   "name": "Former Zeemanshuis, Kadijksplein 17-18",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012164985"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:pentagon",
+   "name": "Het Pentagon",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171628",
+    "0363100012178153"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:spiegelhof",
+   "name": "Spiegelhof, Nieuwe Spiegelstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012167897"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:technische-school-meeuwenlaan",
+   "name": "Vijfde Technische School, Meeuwenlaan 132",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012101771"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kramatplantsoen",
+   "name": "Flevopoort, Kramatplantsoen",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012098925"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwe-achtergracht-129",
+   "name": "Former Geological Institute and Chemistry Laboratory, Nieuwe Achtergracht 129",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253754",
+    "0363100012185420"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kramatplantsoen-203",
+   "name": "Flevohuis, Kramatplantsoen 203-263",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012087570"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:oostenburgergracht-15",
+   "name": "Former St. Willibrordusschool, Oostenburgergracht 15-17",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180539"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:valkenburgerstraat-69",
+   "name": "Valkenburgerstraat 69-165 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012185504"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:erotic-museum",
+   "name": "Erotic Museum, Oudezijds Achterburgwal 54",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012172007"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:condomerie",
+   "name": "Condomerie, Warmoesstraat 141",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171794"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:red-light-secrets",
+   "name": "Red Light Secrets, Oudezijds Achterburgwal 60",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012172006",
+    "0363100012171848"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:banana-bar",
+   "name": "Bananenbar, Oudezijds Achterburgwal 37",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012177954"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:bulldog-first",
+   "name": "The Bulldog The First, Oudezijds Voorburgwal 90",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178229"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:in-t-aepjen",
+   "name": "In 't Aepjen, Zeedijk 1",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012177880"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rinus-michelslaan-1",
+   "name": "Rinus Michelslaan 1-343 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012252166"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:pieter-de-hoochstraat-13",
+   "name": "Pieter de Hoochstraat 13-25 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012121704"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:tweede-atjehstraat-2",
+   "name": "Tweede Atjehstraat 2-10 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012243154"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:wiborgeiland-76",
+   "name": "Wiborgeiland 76-171 housing row",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012249707"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:albatrospad-1",
+   "name": "Albatrospad 1-144 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012150906"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:revaleiland-121",
+   "name": "Revaleiland 121-286 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253889"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rapenburgerstraat-220",
+   "name": "Rapenburgerstraat 220-326 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165616"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rapenburgerstraat-4",
+   "name": "Rapenburgerstraat 4-94 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170563"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:westerdoksdijk-215",
+   "name": "Westerdoksdijk 215-421 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012186086"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sumatrakade-1101",
+   "name": "Sumatrakade 1101-1247 housing slab",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012077391"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:casa-rosso",
+   "name": "Casa Rosso, Oudezijds Achterburgwal 106-108",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178727"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:moulin-rouge-amsterdam",
+   "name": "Theater Moulin Rouge, Oudezijds Achterburgwal 5-7",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012177983"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kweekschool-machinisten",
+   "name": "Former Kweekschool voor Machinisten, Plantage Muidergracht 14",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012164973"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:muziekschool-jacob-van-campen",
+   "name": "Former Openbare Muziekschool, Eerste Jacob van Campenstraat 59",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012228680"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:maison-de-vries-leidseplein",
+   "name": "Former Maison De Vries, Leidseplein 1-3",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012174479"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:broekmans-koningsplein",
+   "name": "Winkelhuis Broekmans, Koningsplein 16-20",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253807"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:spaarbank-singel-548",
+   "name": "Former Spaarbank voor de Stad Amsterdam, Singel 542-548",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012175216"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:pakhuis-afrika",
+   "name": "Pakhuis Afrika",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012087187"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rioolgemaal-zeeburgerdijk",
+   "name": "Former Hoofdrioleringsgemaal (Pompstation), Zeeburgerdijk 50-52",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012108874"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:aurora-overtoom",
+   "name": "Kantoorgebouw Aurora, Stadhouderskade / Overtoom",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012233556"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:commandementsgebouw",
+   "name": "Commandementsgebouw, Marineterrein (Kattenburgerstraat 5)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012164987"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:generator-mauritskade",
+   "name": "Generator hostel, former Laboratorium voor Gezondheidsleer (Mauritskade 57)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012235952"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:wonderkamer-kanaalstraat",
+   "name": "Wonderkamer, former Cornelisschool (Kanaalstraat 149)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165328"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:tugelahuis-tugelaweg",
+   "name": "Tugelahuis, Tugelaweg 59A",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012240693"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-coenen-coenenstraat",
+   "name": "De Coenen (former school), Johannes M. Coenenstraat 4",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012085712"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-kandelaar-vening-meineszlaan",
+   "name": "De Kandelaar (Salvation Army corps building), Burgemeester Vening Meineszlaan 64",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012149095"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:witte-boei-wittenburg",
+   "name": "De Witte Boei, Kleine Wittenburgerstraat 201",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180557"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:henrick-de-keijser-buurtgebouw",
+   "name": "Buurtgebouw Henrick de Keijser, Henrick de Keijserplein 45",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012068612"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:archipel-makassarplein",
+   "name": "Buurthuis Archipel, Makassarplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012161696"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:depot-scheepvaartmuseum",
+   "name": "Depot Scheepvaartmuseum, Kattenburgerstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169346"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:jungle-swindenstraat",
+   "name": "Jungle Amsterdam (former Muiderpoorttheater and De Dapper school), Tweede van Swindenstraat 26",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012112062"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:olympus-hygieaplein",
+   "name": "Europaschool and Buurtcentrum Olympus (former Montessori school), Hygiëaplein 8-10",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012109215"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:krakeling-passeerdersstraat",
+   "name": "Former Turnzaal (De Krakeling theatre 1978-2020), Nieuwe Passeerdersstraat 1",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012174374"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hans-en-grietje-spiegelgracht",
+   "name": "Café Hans en Grietje, Spiegelgracht 27",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169479"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwe-doelenstraat-12",
+   "name": "Kantoorgebouw Labouchere Oyens, Nieuwe Doelenstraat 12",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180414"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:school-raamplein-1",
+   "name": "Openbare Handelsschool, Raamplein 1",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012165430"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hotel-notting-hill",
+   "name": "Hotel Notting Hill, Westeinde 26",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178268"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hotel-v-frederiksplein",
+   "name": "Hotel V Frederiksplein, Weteringschans 136",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012253826"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sarphatistraat-47",
+   "name": "citizenM, Sarphatistraat 47-55 (former Amsterdamsche Bank)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170759"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:klapmutsenveem-30",
+   "name": "Klapmutsenveem 30-62 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012239386",
+    "0363100012239387",
+    "0363100012239388"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:koetshuis-keizersgracht-607",
+   "name": "Koetshuis, Keizersgracht 607",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012167905"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:uva-binnengasthuisstraat-9",
+   "name": "UvA, Binnengasthuisstraat 9",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012180195"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:westerdok-4",
+   "name": "Westerdok 4-318 housing block",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012184746"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:huis-fuld",
+   "name": "Huis Fuld, Keizersgracht 452",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012174769"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:tweede-hugo-de-grootstraat-43",
+   "name": "Tweede Hugo de Grootstraat 43, Dirk van den Broek and housing",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012148379"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:panamalaan-10",
+   "name": "Panamalaan 10-186 housing slab",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012141142"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sphinx-hotel",
+   "name": "Hotel Sphinx, Weteringschans",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012179513"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sofitel-the-grand-1926",
+   "name": "Sofitel The Grand, 1924-26 wing (Oudezijds Achterburgwal)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012250983"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sweederijck",
+   "name": "Sweederijck, Herengracht",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012176171"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:koningsplein-1",
+   "name": "Verzekeringsbank Kosmos, Koningsplein 1",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012176247"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:muntplein-1",
+   "name": "Muntplein 1 / Amstel 2 (Volharding)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012179461"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:welgelegen",
+   "name": "Welgelegen, Plantage Middenlaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012181157"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:weltevreden",
+   "name": "Weltevreden, Plantage Middenlaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012181160"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:cafe-riche-rokin",
+   "name": "Former Café-Restaurant Riche, Rokin",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012168347"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:old-bell-rembrandtplein",
+   "name": "The Old Bell, Rembrandtplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178852"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:sluyswacht",
+   "name": "De Sluyswacht",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012182908"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:damrak-37",
+   "name": "Damrak 37",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012178237"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leidsestraat-1",
+   "name": "Leidsestraat 1 (Kreymborg store)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012177446"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leidsestraat-40",
+   "name": "Leidsestraat 40",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012176402"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:lloyd-prins-hendrikkade-33",
+   "name": "Prins Hendrikkade 33 (art'otel)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170961"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:batavia-prins-hendrikkade",
+   "name": "Gebouw Batavia",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171926"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:metz-keizersgracht-455",
+   "name": "Metz & Co, Keizersgracht 455",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012176395"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hajenius-rokin",
+   "name": "Hajenius, Rokin 92-96",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012168350"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:passage-central",
+   "name": "Passage Central, Prins Hendrikkade",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170968"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kweekschool-zeevaart",
+   "name": "Kweekschool voor de Zeevaart, Prins Hendrikkade",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012181563"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:dikker-thijs-leidsestraat",
+   "name": "Dikker & Thijs, Leidsestraat / Prinsengracht",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012169650"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:raadhuisstraat-52",
+   "name": "Raadhuisstraat 52, corner of the Herengracht",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012172357"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:weesperplein-4",
+   "name": "Diamantbeurs (Weesperplein 4)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170849"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:de-zonne-wijzer",
+   "name": "De Zonne-Wijzer, Valeriusplein 13",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012134352"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:monument-indie-nederland",
+   "name": "Monument Indië-Nederland",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012186954",
+    "0363100012570748"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:amstel-179",
+   "name": "Amstel 179 / Sarphatistraat 23 (Bar Lempicka)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012170755"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:herengracht-179",
+   "name": "Herengracht 179-189 (Associatie Cassa bank)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012176936"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:weesperzijde-23",
+   "name": "Café De IJsbreker (Weesperzijde 23)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012127170"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:prinsengracht-808",
+   "name": "Onder de Ooievaar (Prinsengracht 808 / Utrechtsestraat 119)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012182664"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:vondelstraat-39",
+   "name": "Freemasons' lodge (Vondelstraat 39-41)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012235904"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:rokin-102-leesmuseum",
+   "name": "Het Leesmuseum, Rokin 102",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012168349"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:spuistraat-172",
+   "name": "Spuistraat 172 (former bank, W Amsterdam The Bank)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012175847"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:eden-hotel",
+   "name": "Eden Hotel (Amstel 144)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012186290"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:herengracht-475",
+   "name": "Herengracht 475 (with 473)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012167962"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:herengracht-476",
+   "name": "Herengracht 476",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012167903"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:kleine-trippenhuis",
+   "name": "Kleine Trippenhuis",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012171633"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
    "key": "model:olvg-west",
    "name": "OLVG West",
    "tier": "bespoke",
@@ -7056,7 +9450,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7098,9 +9492,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012130580",
@@ -7112,9 +9506,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012169471",
@@ -7182,7 +9576,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7196,7 +9590,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7210,7 +9604,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7224,9 +9618,9 @@
    "namedPoi": true,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012143903",
@@ -7266,7 +9660,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7308,9 +9702,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012126319",
@@ -7322,9 +9716,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012164930",
@@ -7364,9 +9758,9 @@
    "namedPoi": true,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012180196",
@@ -7378,9 +9772,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012186086",
@@ -7392,9 +9786,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012253754",
@@ -7406,9 +9800,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012202176",
@@ -7434,9 +9828,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012238726",
@@ -7448,9 +9842,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012073586",
@@ -7462,9 +9856,9 @@
    "namedPoi": true,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012122086",
@@ -7476,7 +9870,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7490,7 +9884,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7504,7 +9898,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7518,7 +9912,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7560,7 +9954,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7602,9 +9996,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012169214",
@@ -7616,9 +10010,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012185422",
@@ -7658,9 +10052,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012202381",
@@ -7686,7 +10080,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7700,9 +10094,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012169564",
@@ -7714,9 +10108,9 @@
    "namedPoi": true,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012096365",
@@ -7728,7 +10122,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7770,9 +10164,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012109375",
@@ -7812,9 +10206,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012137990",
@@ -7826,9 +10220,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012091631",
@@ -7868,7 +10262,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -7882,9 +10276,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012201637",
@@ -7952,9 +10346,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012112128",
@@ -7980,9 +10374,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012239388",
@@ -8008,9 +10402,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012093853",
@@ -8022,9 +10416,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012147097",
@@ -8036,7 +10430,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -8078,9 +10472,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012236799",
@@ -8176,9 +10570,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012129127",
@@ -8190,9 +10584,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012201629",
@@ -8260,9 +10654,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012129398",
@@ -8274,9 +10668,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012137280",
@@ -8288,7 +10682,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -8302,7 +10696,7 @@
    "namedPoi": false,
    "rideVisible": false,
    "held": false,
-   "review": "likeness-gate",
+   "review": "none",
    "counts": false,
    "countsStrict": false
   },
@@ -8638,9 +11032,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012250971",
@@ -8652,9 +11046,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012250972",
@@ -8666,9 +11060,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012066028",
@@ -8680,9 +11074,9 @@
    "namedPoi": false,
    "rideVisible": true,
    "held": false,
-   "review": "likeness-gate",
-   "counts": true,
-   "countsStrict": true
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
   },
   {
    "key": "model:ordinary-0363100012094874",
@@ -8704,6 +11098,832 @@
    "tier": "largeRecipe",
    "pands": [
     "0363100012137174"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012250155",
+   "name": "Narva-eiland, Houthavens: 2019 perimeter block of five storeys, a row of separately designed fronts on one BAG pand (red brick with white speklagen, dark brown brick, yellow brick with a glass erker, dark red brick with tall pale frames), a one-storey ground podium with terraces on the north-west, a set-back top storey",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012250155"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012247037",
+   "name": "Narva-eiland, Houthavens: 2018 block of four storeys and a set-back fifth, a row of separately designed fronts on one BAG pand (yellow brick with tall narrow windows, dark grey brick, red brick, yellow brick with wide windows; dark brick with pale bands; red brick with patterned brick panels)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012247037"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012252366",
+   "name": "Narva-eiland, Houthavens: 2021 perimeter block of five storeys and a set-back sixth, about fourteen separately designed fronts along a 105 m quay front on one BAG pand (grey, dark, yellow, red-brown and pale brick; pale window surrounds on one, white frames on others), missing from the building tiles, drawn there as two OSM outlines",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012252366"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012251849",
+   "name": "Memeleiland, Houthavens: 2020 pair of five-storey blocks on one BAG pand, the north-west street face a row of separately designed fronts (dark purple-grey brick with pale stone surrounds and heads, red brick with pale stone strips beside the windows, buff brick with pale stone pilasters, dark purple-red brick with pale surrounds); balconies and set-back terraces on the water side",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012251849"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012249707",
+   "name": "Wiborgeiland, Houthavens: 2020 block whose 150 m north-west street face is a row of separately designed fronts on one BAG pand (brown brick with a balcony column, four red brick spout-gabled houses, dark brick houses with white window bays, two warehouse fronts of mixed brown brick with round-arched windows and loggias, three red gabled houses, red brick with white bays, a dark spout-gabled pair, buff brick with brick pilasters)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012249707"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012170498",
+   "name": "Zeemanlaboratorium, Plantage Muidergracht 4 / Roetersstraat (1921-1923, rijksmonument 518497): red-brick physics laboratory, two tall storeys of white-framed grouped windows over a striped (street) or stone (canal) plinth, a stone head band under a plain parapet; entrance risalit with a raised parapet and the name plaque; a modern glazed/concrete-frame infill bay at the east end",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012170498"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012169740",
+   "name": "Weesperflat, Weesperstraat 1966 (Herman Hertzberger; rijksmonument 2764/2765): a 76 m concrete student slab on pilotis, shops recessed between the columns, three storeys of continuous balcony bands, a recessed open storey under a heavy slab, three more balcony storeys",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012169740"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012247551",
+   "name": "Wiborgeiland 1-72, Houthavens: 2018 perimeter block of five- and six-storey fronts on one BAG pand: dark brick spout-gabled houses with a white strip on the NW quay, red brick with white balcony columns and a dark six-storey front with balconies on the SW, the SE row with orange shutters on one gable, a grey four-storey wing on the NE",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012247551"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012247676",
+   "name": "Wiborgeiland 177-193, Houthavens: 2018 block of four storeys and a set-back fifth, dark solar-panel cladding in vertical fields between white-framed windows over a buff brick plinth, cantilevered glass-railed balconies at the corners; the west end in dark brown brick",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012247676"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253602",
+   "name": "Wiborgeiland, Houthavens: 2021 row of five dark brick spout-gabled houses on one BAG pand (three with small windows, pale sill bands and a blind arch in the gable, two with a large four-light window per storey)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253602"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253889",
+   "name": "Revaleiland, Houthavens: 2023 perimeter block, buff brick on the SE quay with a glazed shop ground floor and projecting brick-fronted balconies, grey brick on the NE with timber-framed galleries",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253889"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012233471",
+   "name": "Stadhouderskade 25 (Park Centraal Amsterdam hotel and the MOMO corner), Amsterdam-Zuid: 1930 block with a stone-and-brick arched corner range on Stadhouderskade, a dark stone balcony range and a bowed hotel front with continuous glazed balconies",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012233471"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012249737",
+   "name": "Danzigerbocht 45, Houthavens: 2018 office building, a windowless black-panelled base of three storeys (painted number 45) carrying a timber-boarded box and a glazed office block with balconies and canopy roofs",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012249737"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012249736",
+   "name": "Koivistokade, Houthavens: 2018 office building, a windowless black-panelled base of two tall storeys under two glazed storeys with balconies and a thin projecting roof",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012249736"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012249741",
+   "name": "Houthavens, 2018 office building (Pontsteiger side): five storeys of dark glazing behind projecting grey concrete floor galleries with mesh rails, on concrete columns",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012249741"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012250251",
+   "name": "SALT, Houthavens, 2018: a six-storey pale concrete grid frame of square bays, each a large mullioned window or a blank concrete square, lettered S A / L T in one bay; a dark boarded west front",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012250251"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012252692",
+   "name": "Houthavens, 2022 office building: six storeys of full-height curtain-wall glazing between dark floor-slab bands with glass and bar rails, a dark projecting roof canopy and a set-back top storey",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012252692"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012252532",
+   "name": "The Student Hotel / Student Experience, Houthavens, 2020: stepped blocks of up to ten storeys clad in blue-grey metal panels with staggered square windows over a fully glazed ground storey",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012252532"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012250187",
+   "name": "Revaleiland 58, Houthavens: 2019 block of buff brick over a dark brick shop plinth, white-framed windows, stacked glass-railed balconies cantilevered from the front, a set-back top floor in vertical ribbed cladding",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012250187"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012253947",
+   "name": "Keizersgracht 359-371 (+ Huidenstraat), Amsterdam-Centrum: late-1930s office block in brown brick on the canal, six storeys of cream-framed windows over a stone ground storey, a tall stair light and a carved entrance",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253947"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012181841",
+   "name": "Weesperstraat 100-282 (+ Nieuwe Prinsengracht), Amsterdam-Centrum: 1993 housing block, a grey concrete frame grid of nine to ten storeys over a five-storey range, with a dark-brick end wall over an open ground floor",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012181841"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012165490",
+   "name": "Weesperstraat 107-121 (+ Nieuwe Keizersgracht), Amsterdam-Centrum: 1990s eight-storey office in maroon-brown panels with punched window rows, a glazed plinth and glazed stair bays, a low glazed pavilion on the east, and a four-storey brick wing",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012165490"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012238475",
+   "name": "Houthavens, 2013 school building: a glazed ground storey under four storeys clad in red-brown copper tiles with scattered window groups, the white cut-out numerals 57 at the corner, beige blank flanks",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012238475"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012090765",
+   "name": "Stadhouderskade 12 (+ Leidsekade), Amsterdam-Centrum: 1974 hotel block, a six-storey buff-brick base of paired windows with French balconies and grey floor bands, red-capped dormer bays, and a brick tower of the same windows to about 33 m",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012090765"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012068169",
+   "name": "Veemkade 1106-1210, Amsterdam-Centrum (Oostelijke Handelskade): 1995 housing block, grey fibre-cement panel storey between two recessed balcony storeys with mesh balustrades over a tall glazed raised ground on the street side, ribbed grey metal bands and ribbon windows over the same glazed ground on the quay side (kit batch kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012068169"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012099696",
+   "name": "Veemkade 1000-1104, Amsterdam-Centrum (Oostelijke Handelskade): 1995 housing block, twin of Veemkade 1106-1210, grey fibre-cement panel storey between two recessed balcony storeys with mesh balustrades over a tall glazed raised ground on the street side, ribbed grey metal bands and ribbon windows over the same glazed ground on the quay side (kit batch kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012099696"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012104501",
+   "name": "Celebesstraat 125-185 (+2 streets), Amsterdam-Oost (Indische Buurt): 1998 housing block in salmon brick, French-window stacks with glass rail balconettes on the south half of the Celebesstraat front, thin staggered strip windows and the yellow Indonesian-archipelago relief on the north half, a grey metal-clad bay at its foot and a grey metal-clad set-back top volume (kit batch kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012104501"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012167466",
+   "name": "Lijnbaansgracht 208-210 (+ Looiersgracht), Amsterdam-Centrum: 1991 housing block in grey-beige brick, glazed bay-window stacks alternating with loggias over a red brick plinth (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012167466"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012097332",
+   "name": "Bos en Lommerplein 2-136, Amsterdam-West: 2003 housing in dark brown brick over shops, continuous balcony bands with bar rails on the square front and a taller corner tower with white-framed windows (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012097332"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012170653",
+   "name": "Grote Wittenburgerstraat 210-258, Amsterdam-Centrum (Wittenburg): 1992 housing, two offset five-storey slabs in buff-orange brick, two-storey loggias with curved balconies on the long fronts, gallery fronts with glazed stair towers and a set-back penthouse storey on the other sides (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012170653"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012169221",
+   "name": "Windroosplein 2-220, Amsterdam-Centrum (Kattenburg): 1989 housing block round the square, purple-brown brick, a six-storey front with two stacks of recessed loggias, a seven-storey tower over a glass-block ground and a low wing with a grey metal-clad box (kit batch 8504, lane kit-batch-8504-20261121: not installed; only the NE square front is described)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012169221"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012180754",
+   "name": "Windrooskade 2-70, Amsterdam-Centrum (Oostelijke Eilanden): 1989 housing, a five-storey buff-orange brick block bent round the quay, punched white-framed windows under concrete lintels, a stack of curved balconies in a recess on the east end, glass-block stair columns (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012180754"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012136169",
+   "name": "Flevoparkweg 2-72, Amsterdam-Oost: 2002 housing, a long bent three-storey slab with a glazed attic, grey weathered timber boarding in units between white joints over a dark brick ground with blue front doors (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012136169"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012128179",
+   "name": "Laanweg 92-131, Amsterdam: 1987 L-shaped terrace of family houses, red-brown brick ground with white storage and blue front doors, grey-beige brick first floor, set-back top storey with small white and blue windows, gallery balcony at the back (kit2 recipe, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012128179"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012094223",
+   "name": "Lucien Gaudinstraat 144-332, Amsterdam-Noord: 1996 bent housing slab of seven to ten storeys, buff brick, access galleries with frosted glass balustrades on the north side, window-and-balcony stacks on the south side, a buff brick end wall with one window column over a grey stone plinth (kit2 recipe, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012094223"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012131508",
+   "name": "Jesse Owenshof 1-89, Amsterdam Nieuw-West: 1995 U-shaped courtyard block over a car park deck, pale grey-cream brick wings of four and five storeys with punched white windows and stacked loggias, a darker brick top storey on the five-storey side, glazed stair towers with blue spandrels at the wing ends, red brick end walls under a ribbon-window top storey (kit2 recipe, lane kit-batch-8504-20261121: not installed)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012131508"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012247342",
+   "name": "Nida Senffstraat 5-201 / Mary van der Sluisstraat, Zeeburgereiland: 2017 housing block in brown-mix brick with pale jamb panels beside French windows, staggered deep cantilever slab balconies with glass rails, a dark brick shop plinth and an eight-storey corner tower (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012247342"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012080943",
+   "name": "Bos en Lommerplein 73-175 / Hoofdweg, Bos en Lommer: 2009 housing block in brown brick, a punched grid of white-framed windows under a crenellated parapet, taller brick towers with one window column, a pale stone shop plinth on Hoofdweg and a pilotis ground on the north (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012080943"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012145730",
+   "name": "Veemkade 366-556 / Piet Heinkade / Purperhoedenveem, Oostelijk Havengebied: 2005 block in dark blue-grey brick with a punched grid of transom windows, a ten-storey tower over Piet Heinkade, six-storey wings and a two-storey stone colonnade of glazed shops and offices (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012145730"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012105724",
+   "name": "Hoofdweg 458-576 / Elckerlijcstraat / Erasmusgracht, Bos en Lommer: 2008 courtyard block in dark red-brown brick with narrow French windows on dark vertical strips, staggered projecting glass-box loggias on alternate storeys, a crown frieze of white fins and a ground storey of shops on the Hoofdweg (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012105724"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012111255",
+   "name": "Hoofdweg 578-720 / Postjeskade side, De Baarsjes: 2008 perimeter block in pale buff brick; on Hoofdweg seven storeys of wide multi-light windows with staggered and stacked deep cantilevered balconies behind frosted glass rails over a continuous shop plinth, ribbon windows under a high parapet on the north end, and in the courtyard deep wide loggias with brick parapets over a storey of paired windows and the ground-floor front doors (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012111255"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012243817",
+   "name": "Cornelis Vermuydenstraat 1-103 / Czaar Peterstraat / Eerste Coehoornstraat, Oostelijke Eilanden: 2016 neo-traditional housing block in red-brown brick with grey stone string courses, a white cornice under a tiled mansard with dormers, three-storey pavilions of recessed loggias with iron railings under white pedimented top loggias, a grey-stone colonnade with shops along Czaar Peterstraat and shopfronts and stone entrance portals on Cornelis Vermuydenstraat (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012243817"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012080532",
+   "name": "Leeuwendalersweg 400-732 / Bos en Lommerweg / Dirk Deutekompad, Bos en Lommer: 2009 housing slab of four repeated modules, a dark brick ground and first storey with deep white window surrounds under three orange-red brick storeys of a loggia grid with white slit windows, dark seven-storey stair stubs between modules, a red-brick tower at the south end and a dark brick north head with a grid of deep white surrounds (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012080532"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012242963",
+   "name": "Polderweg 502-646 (Hof van Eden), Oost: 2015 housing block in a red brick frame (end piers, piers at the stair joints, a red parapet band) round buff brick infill with two-light windows, stacked angled cantilever balconies in pairs and a glazed central stair in a stepped red frame (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012242963"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253645",
+   "name": "Vlaardingenlaan 158-440 / Overschiestraat / Rodenrijsstraat, Nieuw-Sloten: 2022 L-shaped housing pand of three parts, a nine-storey east wing in orange-brown brick with a grid frame of piers and floor bands round dark glazed infill (a two-storey plinth frame, a two-storey crown frame) and a plain brick end bay, a five-storey cream brick middle block on Vlaardingenlaan, a ten-storey pale ochre tower with loggias in every frame cell at the west end, and a white-brick slab-balcony block over a pilotis passage at the north end of Overschiestraat (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253645"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012240382",
+   "name": "Rinus Michelslaan 2-26 / Jan van Galenstraat / Laan van Spartaan, Bos en Lommer: 2013 housing block in orange-brown strip brick with white-framed loggia-and-window units, cantilevered over a recessed glazed plinth of shops and the Laan van Spartaan sports hall behind grey concrete columns, a 27 m slab on Jan van Galenstraat (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012240382"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012247952",
+   "name": "Poeldijkstraat 14-1018 / Rijswijkstraat, Slotervaart: 2021 housing block clad in timber-look panels between grey floor-edge bands, windows staggered half a bay from storey to storey, a recessed glazed attic storey, grey fins on the Rijswijkstraat front, pale grey panel ends and a timber ground with commercial glazing (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012247952"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253816",
+   "name": "Borneostraat 42-70 / Madurastraat / Sumatrastraat, Indische Buurt: 2022 housing block in dark brown brick, raised brick bays with paired slot windows rising through a zinc mansard with dormers, French windows with iron balconettes between them, residential doors on a banded brick ground (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253816"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012239704",
+   "name": "Van Kinsbergenstraat 54-156 / Witte de Withplein / Admiralengracht, Kinkerbuurt: 2011 housing block in dark red-purple brick with regular white-framed French windows, a continuous brick balcony parapet over the ground storey, stacked deep cantilever brick-parapet balconies at the Admiralengracht corners and on Witte de Withplein, shops on the square (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012239704"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012241221",
+   "name": "Laing's Nekstraat 1-17 / Retiefstraat / Tugelaweg / Hertzogstraat, Transvaalbuurt: 2015 four-storey housing block in red-brown mixed brick under a thin pale canopy eave, recessed loggias and projecting brick-parapet balconies by house, zinc dormers on the roof, residential doors with louvred storage doors on the ground (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012241221"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": true,
+   "countsStrict": true
+  },
+  {
+   "key": "model:ordinary-0363100012249646",
+   "name": "Soendastraat 1-127 / Molukkenstraat / Billitonstraat / Madurastraat, Indische Buurt Oost: 2017 closed housing block in red-brown brick with white frames, a four-storey middle on each long side with two storeys of deep barred loggias, brick stair towers with gateways, a zinc-and-glass penthouse storey on the wings and staggered cantilever balconies with vertical slat balustrades on the short ends (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012249646"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012252986",
+   "name": "Spadinalaan 351-471 / Sausalitolaan / Batteryparkstraat, Zuidas: two pale precast-concrete housing blocks (2019-2024) wrapped in staggered deep cantilever slab balconies with white bar railings, floor-to-ceiling glazing in bronze frames, a lobby and ground-floor flats behind garden walls (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012252986"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012238346",
+   "name": "Piri Reisplein 1-81 / Van Speijkstraat / Witte de Withstraat, De Baarsjes: 2011 neoclassical pastiche housing round the Piri Reisplein square in red-brown brick with white cornices, storey bands and frames, cast-iron balconies, a domed pedimented corner pavilion and a colonnade, shops, the Hotel Not Hotel arch and a garage gateway on the ground (kit batch 2005+, lane kit-batch-2005-20261121)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012238346"
+   ],
+   "namedPoi": false,
+   "rideVisible": true,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012251336",
+   "name": "Rode Kruisstraat 2, Amsterdam-Noord: 2019 care home (Philarood) in red-brown brick, two storeys of grey-framed French windows and casements under black pantile pitched roofs, gabled ends, a glazed entrance bay, all on a one-storey brick podium whose roof is a railed terrace (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012251336"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012251650",
+   "name": "Krommeniestraat 1-135, Houthavens-west/Spaarndammerbuurt: 2021 courtyard block in buff-brown brick, a two-storey base of four-light windows over glazed ground doors pierced by two great round-arched gateways, stepped back above in two storeys of deep brick-framed window recesses (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012251650"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012240261",
+   "name": "Carolina MacGillavrylaan 2082-3198, Science Park: 2017 student housing, a 52 m tower and lower blocks clad in khaki metal panels with ribbon window groups and deep dark-framed windows over a glazed SPAR plinth, beside two black steel-framed blocks of loggias with green and grey glass rails (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012240261"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253686",
+   "name": "Akbarstraat 165-217, Overtoomse Veld (De Aker): 2017 four-storey housing in orange-red brick, tall narrow white-framed windows, paired dark front doors in brick portals, stacked brick-clad cantilever balconies with glass tops on storeys 2 and 3, and a five-storey head at the south end with a garage door (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253686"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012251618",
+   "name": "Ringslangpad 1-364, Science Park: four-storey modular student housing in pale grey panel cladding, a white-framed window pair (a wide light beside a narrow one) in every 3 m module on every storey including the ground, spiral escape stairs on the gable ends (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012251618"
+   ],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "likeness-gate",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "model:ordinary-0363100012253708",
+   "name": "Klaprozenweg 35-37, Buiksloterham (Ymere): 2022 housing in pale grey brick with bronze-framed windows, a stepped tower of up to eight storeys whose upper floors carry projecting bronze-framed glazed box windows in a staggered pattern, over a two-storey wing with a glazed ground and perforated brick screens (kit batch 2005+ b, lane kit-batch-2005b-20261122)",
+   "tier": "largeRecipe",
+   "pands": [
+    "0363100012253708"
    ],
    "namedPoi": false,
    "rideVisible": true,
@@ -10849,18 +14069,6 @@
    "countsStrict": true
   },
   {
-   "key": "kit:Generic cinema NL.IMBAG.Pand.0363100012085435",
-   "name": "Generic cinema NL.IMBAG.Pand.0363100012085435",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
-  },
-  {
    "key": "kit:Generic cinema NL.IMBAG.Pand.0363100012085618",
    "name": "Generic cinema NL.IMBAG.Pand.0363100012085618",
    "tier": "landmarkKit",
@@ -11206,18 +14414,6 @@
    "countsStrict": false
   },
   {
-   "key": "kit:Generic school NL.IMBAG.Pand.0363100012101771",
-   "name": "Generic school NL.IMBAG.Pand.0363100012101771",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
-  },
-  {
    "key": "kit:Generic school NL.IMBAG.Pand.0363100012102419",
    "name": "Generic school NL.IMBAG.Pand.0363100012102419",
    "tier": "landmarkKit",
@@ -11341,18 +14537,6 @@
    "countsStrict": true
   },
   {
-   "key": "kit:Generic school NL.IMBAG.Pand.0363100012109215",
-   "name": "Generic school NL.IMBAG.Pand.0363100012109215",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
-  },
-  {
    "key": "kit:Generic school NL.IMBAG.Pand.0363100012109431",
    "name": "Generic school NL.IMBAG.Pand.0363100012109431",
    "tier": "landmarkKit",
@@ -11401,18 +14585,6 @@
    "reviewDate": "2026-10-24",
    "counts": true,
    "countsStrict": true
-  },
-  {
-   "key": "kit:Generic school NL.IMBAG.Pand.0363100012112062",
-   "name": "Generic school NL.IMBAG.Pand.0363100012112062",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
   },
   {
    "key": "kit:Generic school NL.IMBAG.Pand.0363100012112226",
@@ -11703,18 +14875,6 @@
   {
    "key": "kit:Generic school NL.IMBAG.Pand.0363100012123040",
    "name": "Generic school NL.IMBAG.Pand.0363100012123040",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
-  },
-  {
-   "key": "kit:Generic cinema NL.IMBAG.Pand.0363100012123240",
-   "name": "Generic cinema NL.IMBAG.Pand.0363100012123240",
    "tier": "landmarkKit",
    "pands": [],
    "namedPoi": true,
@@ -12678,18 +15838,6 @@
    "reviewDate": "2026-10-24",
    "counts": true,
    "countsStrict": true
-  },
-  {
-   "key": "kit:Generic cinema NL.IMBAG.Pand.0363100012180412",
-   "name": "Generic cinema NL.IMBAG.Pand.0363100012180412",
-   "tier": "landmarkKit",
-   "pands": [],
-   "namedPoi": true,
-   "rideVisible": false,
-   "held": false,
-   "review": "none",
-   "counts": false,
-   "countsStrict": false
   },
   {
    "key": "kit:Generic school NL.IMBAG.Pand.0363100012180757",
@@ -13900,6 +17048,18 @@
   {
    "key": "furniture:ad-column",
    "name": "Advertising column (reclamezuil)",
+   "tier": "streetFurniture",
+   "pands": [],
+   "namedPoi": false,
+   "rideVisible": false,
+   "held": false,
+   "review": "none",
+   "counts": false,
+   "countsStrict": false
+  },
+  {
+   "key": "furniture:urinal-krul",
+   "name": "Amsterdamse krul (urinal)",
    "tier": "streetFurniture",
    "pands": [],
    "namedPoi": false,
