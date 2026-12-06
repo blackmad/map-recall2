@@ -1,0 +1,219 @@
+{
+ "schemaVersion": 1,
+ "id": "weesperstraat-284",
+ "pand": "0363100012169731",
+ "brief": "scripts/landmarks/weesperstraat-284-brief.md",
+ "signature": [
+  "ws-grid",
+  "ws-stair-slot",
+  "ws-colonnade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 21.9,
+   "centre": [
+    4.90568,
+    52.363939
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track06_Sphere_00125",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 21.2,
+   "centre": [
+    4.9059545,
+    52.36404
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03116",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws-grid",
+     "kind": "window-shape",
+     "where": "pale grey precast grid: 3.1 m bays, 2.75 m storeys, one wide window per bay",
+     "approxSizeM": [
+      21.2,
+      35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03591",
+     "how": "cut into the shell with reveals, glass set back, framed with a mullion"
+    },
+    {
+     "id": "ws-stair-slot",
+     "kind": "other",
+     "where": "a vertical slot of narrow louvred openings up the street front, right of centre (the stair)",
+     "approxSizeM": [
+      0.6,
+      30
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03591",
+     "how": "a column of 0.6 m openings with dark louvre backs, one per storey"
+    },
+    {
+     "id": "ws-colonnade",
+     "kind": "colonnade",
+     "where": "the ground floor set back behind a row of square columns",
+     "approxSizeM": [
+      21.2,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03591",
+     "how": "one 2.2 m deep glazed recess across the front, 0.45 m square columns at every bay line"
+    }
+   ]
+  },
+  {
+   "tag": "w03-150",
+   "bearing": 150,
+   "lengthM": 20.6,
+   "centre": [
+    4.9058575,
+    52.3638915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03123",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws-south",
+     "kind": "window-shape",
+     "where": "the south front: the same precast grid with wide windows",
+     "approxSizeM": [
+      20.6,
+      35
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00455",
+     "how": "same grid as the street front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 16.3,
+   "centre": [
+    4.905705,
+    52.3641535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02542",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws-wing",
+     "kind": "other",
+     "where": "the five-storey red-brown brick wing on the north side with wide windows",
+     "approxSizeM": [
+      16.3,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02546",
+     "how": "brick walls (all shell walls under 17 m) with 2.8 m windows on a 3 m storey"
+    }
+   ]
+  },
+  {
+   "tag": "w05-326",
+   "bearing": 326,
+   "lengthM": 8.8,
+   "centre": [
+    4.9058545,
+    52.3641085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02542",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-330",
+   "bearing": 330,
+   "lengthM": 8.3,
+   "centre": [
+    4.9056855,
+    52.3640515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02544",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-72",
+   "bearing": 72,
+   "lengthM": 5.8,
+   "centre": [
+    4.9058325,
+    52.3641505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03113",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-164",
+   "bearing": 164,
+   "lengthM": 5,
+   "centre": [
+    4.905688,
+    52.3640955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03118",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 4.2,
+   "centre": [
+    4.9058165,
+    52.3641205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03119",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG",
+   "url": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012169731",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -7927,5 +7927,41 @@
    "bytes": 29660,
    "triangles": 1463
   }
+ },
+ "oosterdokseiland-wonen": {
+  "sourceHash": "d4a247332c96f347",
+  "buildVersion": 2,
+  "bytes": 342876,
+  "triangles": 24280,
+  "lod2": {
+   "sourceHash": "d4a247332c96f347",
+   "buildVersion": 6,
+   "bytes": 58916,
+   "triangles": 3178
+  }
+ },
+ "john-blankenstein-toren": {
+  "sourceHash": "f22001e1db3ea546",
+  "buildVersion": 2,
+  "bytes": 189888,
+  "triangles": 12398,
+  "lod2": {
+   "sourceHash": "f22001e1db3ea546",
+   "buildVersion": 6,
+   "bytes": 32920,
+   "triangles": 1401
+  }
+ },
+ "weesperstraat-284": {
+  "sourceHash": "01fe6f7043ec94b0",
+  "buildVersion": 2,
+  "bytes": 67216,
+  "triangles": 4220,
+  "lod2": {
+   "sourceHash": "01fe6f7043ec94b0",
+   "buildVersion": 6,
+   "bytes": 30348,
+   "triangles": 1418
+  }
  }
 }

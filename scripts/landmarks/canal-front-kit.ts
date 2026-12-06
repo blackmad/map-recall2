@@ -211,6 +211,51 @@ export function oculus(b: BuildingTools, F: Frame, t: number, y: number, r: numb
 
 export type Surf = {type: string; rings: number[][][]};
 /**
+ * Weld T-junctions: insert into every ring edge of every surface the vertices of the other surfaces that lie on that edge's
+ * interior (within `tol` m), so neighbouring 3DBAG pieces share their edges. LoD2.2 leaves a wall's 32 m edge whole where its
+ * neighbour is split at a roof step; the mesh then has a zero-width crack the audit counts as a 64 m open boundary loop
+ * (Oosterdokseiland, 2026-12-06). Only adds collinear vertices: a shell without T-junctions comes back with equal rings. Pure.
+ */
+export function weldTJunctions(surfaces: Surf[], tol = 0.002): Surf[] {
+  const pts: number[][] = [];
+  const seen = new Set<string>();
+  for (const s of surfaces) for (const r of s.rings) for (const p of r) { const k = p.map(v => v.toFixed(4)).join(','); if (!seen.has(k)) { seen.add(k); pts.push(p); } }
+  const onSeg = (a: number[], b: number[], p: number[]): number | null => {
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    if (L2 < 1e-12) return null;
+    const u = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / L2, L = Math.sqrt(L2);
+    if (u * L <= tol || (1 - u) * L <= tol) return null;
+    const q = [a[0] + d[0] * u - p[0], a[1] + d[1] * u - p[1], a[2] + d[2] * u - p[2]];
+    return Math.hypot(q[0], q[1], q[2]) <= tol ? u : null;
+  };
+  return surfaces.map(s => {
+    let changed = false;
+    const rings = s.rings.map(r => {
+      const out: number[][] = [];
+      const n = r.length, closed = n > 1 && r[0].every((v, i) => v === r[n - 1][i]);
+      const m = closed ? n - 1 : n;
+      for (let i = 0; i < m; i++) {
+        const a = r[i], b = r[(i + 1) % m];
+        out.push(a);
+        const lo = [Math.min(a[0], b[0]) - tol, Math.min(a[1], b[1]) - tol, Math.min(a[2], b[2]) - tol], hi = [Math.max(a[0], b[0]) + tol, Math.max(a[1], b[1]) + tol, Math.max(a[2], b[2]) + tol];
+        const ins: [number, number[]][] = [];
+        for (const p of pts) {
+          if (p[0] < lo[0] || p[0] > hi[0] || p[1] < lo[1] || p[1] > hi[1] || p[2] < lo[2] || p[2] > hi[2]) continue;
+          const u = onSeg(a, b, p);
+          if (u !== null) ins.push([u, p]);
+        }
+        ins.sort((x, y) => x[0] - y[0]);
+        for (const [, p] of ins) out.push(p);
+        if (ins.length) changed = true;
+      }
+      if (closed) out.push(out[0]);
+      return out;
+    });
+    return changed ? {...s, rings} : s;
+  });
+}
+
+/**
  * Cut every hole-free wall surface that crosses the vertical plane t = `t` of frame F into its two sides, so a 3DBAG front
  * spanning two houses of one pand can take a different colour per house (Herengracht 473 / 475). Roofs and walls that do
  * not cross are returned unchanged. Pure.

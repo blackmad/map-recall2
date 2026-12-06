@@ -1,0 +1,43 @@
+{
+ "id": "oosterdokseiland-wonen",
+ "name": "Oosterdokseiland housing block (Oosterdokskade / Harry Banninkstraat)",
+ "heightMetres": 45,
+ "bagYear": 2012,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012237413 (3DBAG CC BY 4.0, BAG CC0: Oosterdokskade, Harry Banninkstraat 1-129, Simon Carmiggeltstraat, Oosterdoksstraat) in native east/south metres (scripts/landmarks/oosterdokseiland-wonen-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0): TMX7316010203-001982_pano_0000_000093 and _000100 (the Oosterdok water front, 2021-01-26), TMX7316010203-000354_pano_0001_000574 and _000864 (2017-07-06), recording_2025-06-17_09-10-34_00838, _00842, _00846, _00853 and _00860 (west and water-front plinth, 2025-06-17), b_20241211_1256_Track04_Sphere_00024 and TMX7316010203-002632_pano_0000_000328 (the east front, 2024 and 2022); window systems in scripts/landmarks/oosterdokseiland-wonen-builder.ts. Per wall in scripts/landmarks/oosterdokseiland-wonen-inventory.json.",
+ "materialOverrides": {
+  "greyBrick": "#464c51",
+  "sandstone": "#9c978b",
+  "white": "#adb0ae",
+  "stone": "#8d8f8b",
+  "dark": "#2c2e30",
+  "blue": "#1f8ccc",
+  "glass": "#3d5463",
+  "frame": "#3b3f42",
+  "concrete": "#8e908c"
+ },
+ "attribution": {
+  "title": "Oosterdokseiland housing block, Oosterdokskade / Harry Banninkstraat, Amsterdam (2012), between the DoubleTree and the OBA",
+  "author": "Map Recall",
+  "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012237413",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the stepped perimeter ring round its courtyard deck, dark grey brick fronts with wide windows over beige panels, the two-storey glazed shop plinth, the pale balcony block on the water with slab balconies and dark posts, the precast concrete grid with deep loggias on the east front, and the TRAIN MORE and Albert Heijn signs. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "extraSuppressOsmIds": [
+  "w1487606274",
+  "w1487606275",
+  "w1487606276",
+  "w1487606277",
+  "w1487606279",
+  "w1487606280",
+  "w1487606281",
+  "w1487606282",
+  "w1487606283",
+  "w1487606284",
+  "w1487606285"
+ ]
+}

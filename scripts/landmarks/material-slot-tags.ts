@@ -1408,6 +1408,37 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames (all crops)'},
   },
+  // Lane big-centre-east-20261206b: Oosterdokseiland housing block (pand 0363100012237413). Crops in artifacts/tall/oosterdokseiland-wonen
+  // (20 px/m) and artifacts/landmark-briefs/pand-0363100012237413; the 2021 water-front captures are at dusk, the 2017 ones overcast.
+  'oosterdokseiland-wonen': {
+    greyBrick: {slot: 'brick', measured: '#464c51', why: 'the dark blue-grey brick of the west and water fronts (2017 overcast w04 #313331-#404341, 2025 west in shade #454748, blue-grey in the sunlit 2025 crops); set a step cooler than the crops: at #4b4c49 the camera-matched sheet drew it warm brown next to the photo'},
+    sandstone: {slot: 'stucco', measured: '#9c978b', why: 'palette name only: the beige panels under the windows of the brick fronts (2017 w04 #575955 against brick #404341, the same lift)'},
+    white: {slot: 'stucco', measured: '#adb0ae', why: 'palette name only: the pale grey balcony block and its slab balconies on the water (2021 w06 pale against the brick; the 2025 sheet photo reads near white-grey); cool, as the sheet drew #aeaba2 beige'},
+    stone: {slot: 'stucco', measured: '#8d8f8b', why: 'palette name only: the light grey precast concrete grid of the east front (2022 overcast crop #71726c lifted)'},
+    dark: {slot: 'paint', measured: '#2c2e30', why: 'palette name only: the thin dark balcony posts of the balcony block'},
+    blue: {slot: 'paint', measured: '#1f8ccc', why: 'palette name only: the Albert Heijn sign letters (2025 crop)'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs and the courtyard deck'},
+    glass: {slot: 'glass', why: 'window and shop glass'},
+    frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames and shop mullions (all crops)'},
+  },
+  // Lane big-centre-east-20261206b: housing tower, John Blankensteinstraat 1-29 (Zeeburgereiland). Crops in artifacts/tall/john-blankenstein (20 px/m).
+  'john-blankenstein-toren': {
+    brick: {slot: 'brick', measured: '#4a4b4a', why: 'the dark grey brick of the north-east and north-west fronts and the low wing (2025 rectified crops, warm-pixel medians #3f473f-#454a43 against the sky, lifted a step; #4f4c47 drew brown on the camera-matched sheet)'},
+    stone: {slot: 'brick', measured: '#d8dcde', why: 'palette name only (cooled and lifted until the sunlit camera-matched sheet matched the photo; #a7a7a2 drew mid brown-grey): the pale grey brick of the tower\'s south-east and south-west fronts (2025 sunlit SE crop, sheet wall-131-35m: sky-cast medians #bdcfd4-#c6d7db, neutralised; #a7a7a2 read mid grey-brown on the sheet)'},
+    concrete: {slot: 'stucco', measured: '#d6d9da', why: 'palette name only (cooled and lifted against the sheet): the pale concrete balcony slabs, and the light railings of the south-front balconies (2025 SE crop; white and dark read as window parts in the openings gate)'},
+    bronze: {slot: 'paint', measured: '#2a2b2c', why: 'palette name only: the dark steel bar railings (not dark: the openings gate reads dark as window parts)'},
+    slate: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark window frames'},
+  },
+  // Lane big-centre-east-20261206b: Weesperstraat 284-386 (1992 precast slab). Crops in artifacts/tall/weesperstraat (20 px/m).
+  'weesperstraat-284': {
+    stone: {slot: 'stucco', measured: '#dde1e3', why: 'palette name only (cooled and lifted until the sunlit sheet matched the photo): the pale grey-white precast concrete of the slab (2024-12 and 2025-06 street-front crops read #d3f9f9 to blown white; #b8b7b0 drew mid grey on sheet wall-73-21m)'},
+    brick: {slot: 'brick', measured: '#8a5a48', why: 'the red-brown brick of the north wing (2025 north-west crop, sunlit)'},
+    slate: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark window frames and the stair-slot louvres'},
+  },
   // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
   volewijkshof: {
     brick: {slot: 'brick', measured: '#6a4f49', why: 'the dark red-brown brick (2024 overcast crops w01/w02 warm-pixel medians #6c635e-#676360, low saturation; 2025 sunlit panoramas read it red-brown, the tower in shade #4b3035)'},
