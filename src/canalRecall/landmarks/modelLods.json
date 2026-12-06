@@ -7999,5 +7999,29 @@
    "bytes": 26412,
    "triangles": 1495
   }
+ },
+ "zaandammerplein-blok-c-dijk": {
+  "sourceHash": "a63b40dee2de600c",
+  "buildVersion": 2,
+  "bytes": 101668,
+  "triangles": 6465,
+  "lod2": {
+   "sourceHash": "a63b40dee2de600c",
+   "buildVersion": 6,
+   "bytes": 23364,
+   "triangles": 1342
+  }
+ },
+ "zaandammerplein-blok-c-houtrijk": {
+  "sourceHash": "656637cb1419df25",
+  "buildVersion": 2,
+  "bytes": 106568,
+  "triangles": 6640,
+  "lod2": {
+   "sourceHash": "656637cb1419df25",
+   "buildVersion": 6,
+   "bytes": 26520,
+   "triangles": 1488
+  }
  }
 }

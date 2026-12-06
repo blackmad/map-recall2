@@ -39,6 +39,15 @@ const ZAANDAMMERPLEIN_A: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'paint', why: 'palette name only: the grey bar rails of the loggias, not bronze'},
 };
 
+/** Woonblok C of the same complex (two parts, one palette; lane blocks-spaarndam2-20261206): its brick reads warmer and
+ * lighter than blok A's on the 2025 crops. Measured on the sun=camera sheet of the Houtrijkstraat fronts: photo brick
+ * #77644e-#ac8d77 (median #8a7766) against #6d5a4c rendered from blok A's #7d6558, scaled per channel. */
+const ZAANDAMMERPLEIN_C: Readonly<Record<string, SlotTag>> = {
+  ...ZAANDAMMERPLEIN_A,
+  brick: {slot: 'brick', measured: '#9c8170', why: 'the brown brick above the plinth: w02-182/w01-142/w04-244 photo tiles of the sun=camera sheet #77644e-#ac8d77 (median #8a7766), model #6d5a4c from #7d6558, scaled by 1.27/1.32/1.34'},
+  greyBrick: {slot: 'brick', measured: '#8f857a', why: 'the banded grey plinth read as a whole (grey brick with dark courses): photo #8a7b6b against model #5e5e59 on w02-182'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -547,6 +556,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'zaandammerplein-blok-a-zuid': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-west': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-oost': ZAANDAMMERPLEIN_A,
+  'zaandammerplein-blok-c-dijk': ZAANDAMMERPLEIN_C,
+  'zaandammerplein-blok-c-houtrijk': ZAANDAMMERPLEIN_C,
   'stadhouderskade-105-114': {
     brick: {slot: 'brick', why: 'red-brown brick of the eastern block on the Stadhouderskade, the school\'s two lower storeys and its lintels (w01-6, w02-155)'},
     sandstone: {slot: 'stucco', why: 'palette name only: white stucco ground storey, string courses, cornices, pilasters and window heads'},

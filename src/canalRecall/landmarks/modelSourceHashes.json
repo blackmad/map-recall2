@@ -1,5 +1,5 @@
 {
-  "toolchain": "e231391e7944970eace6764dac4f6e58060c8cde0953f8c18949f2f4b6742c7f",
+  "toolchain": "568579c4a74566a32e561cadd2eb8286cbaec248e3adb70a0c591b4c0252d8ea",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -638,9 +638,11 @@
     "xavier-zuidas": "b029c5b56ab7e76541120894d2b7d005886514d11dfa0ea5d0229614dbe487fa",
     "y-helling": "178be6095043bd4f6ca4a11cae49631f6da98146bbe6ca0646b38e0408dffd2b",
     "zaal-100": "1ae91b4102dc7f987e7d907ec792b211c5f474ca189ed74e3484aacd71b6b136",
-    "zaandammerplein-blok-a-oost": "be34e7c7b5480f598bca31473c32889ef753510cba2af6ff68faa8a095f94aae",
-    "zaandammerplein-blok-a-west": "76a815ca79fe4b843163dfde6ea29a9c85d179bbc0b2c8795b6e25c2c1e5668f",
-    "zaandammerplein-blok-a-zuid": "b34cffc2fd905c25a2439cd9b8afb8c945ce55bf584244d24ab3fdba0deba1d8",
+    "zaandammerplein-blok-a-oost": "dbac592c710e7597d2a0fa9c34d42ac00937cb753a894deff86bef32f6dae9fb",
+    "zaandammerplein-blok-a-west": "fa35a23b3dc9be149ae6a0d0ffa3b458ae79b84f9fd8e8b4976da06df70d4a38",
+    "zaandammerplein-blok-a-zuid": "329ab436a0eaf567fefb8257e5603371dd1e5399d6924b56c288c5435c191588",
+    "zaandammerplein-blok-c-dijk": "8d43b35084e27680b9e15108039c1e77af4fe952d78fc950e16c1b898cb0ed7d",
+    "zaandammerplein-blok-c-houtrijk": "43381ee2c781a3ec09905a9aa0aa13100a40248032056095a14e5cd3d1717781",
     "zevenlandenhuizen": "62f9f6d8d75c8568b8c9720ff159105ca078455512c79929150d1f6db64be2df",
     "ziggo-dome": "28f1436dd80ebd9f8a82053c730bb3af737380ef48667e46cafb61bfbb71cafb",
     "zonnehuis": "f78ca3261101b3820d4fbf7d4c79a6204c553ddbcd47f8d13d533b01d1bdfb36",

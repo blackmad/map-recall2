@@ -9322,48 +9322,78 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost": {
-      "updatedAt": "2026-12-06T19:44:00.160Z",
+      "updatedAt": "2026-12-06T20:13:12.912Z",
       "version": "ecaf2982dedd1d91",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.655Z",
-      "version": "d560cdf0690c8b5c",
+      "updatedAt": "2026-12-06T19:48:19.829Z",
+      "version": "eda6699b73fa0850",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-oost.lod2": {
-      "updatedAt": "2026-12-06T19:42:27.038Z",
-      "version": "0f1bda041ea457d6",
+      "updatedAt": "2026-12-06T19:48:19.830Z",
+      "version": "daecde6915c76044",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west": {
-      "updatedAt": "2026-12-06T19:43:56.767Z",
+      "updatedAt": "2026-12-06T20:13:10.732Z",
       "version": "1e94871057779e86",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.622Z",
-      "version": "8fbab1de1b422949",
+      "updatedAt": "2026-12-06T19:48:19.831Z",
+      "version": "f7b12e6daf95b01a",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-west.lod2": {
-      "updatedAt": "2026-12-06T19:42:25.934Z",
-      "version": "16839a82732fced7",
+      "updatedAt": "2026-12-06T19:48:19.831Z",
+      "version": "8829c043bc6b61b9",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid": {
-      "updatedAt": "2026-12-06T19:43:53.287Z",
+      "updatedAt": "2026-12-06T20:13:07.560Z",
       "version": "ffe130605cb6b971",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid.lod1": {
-      "updatedAt": "2026-12-06T19:42:22.583Z",
-      "version": "8412384ebe2757a1",
+      "updatedAt": "2026-12-06T19:48:19.832Z",
+      "version": "c01f139ab305d968",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-a-zuid.lod2": {
-      "updatedAt": "2026-12-06T19:42:24.324Z",
-      "version": "2fdc92ed5468cfad",
+      "updatedAt": "2026-12-06T19:48:19.832Z",
+      "version": "9554fda19bb9a48d",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-dijk": {
+      "updatedAt": "2026-12-06T20:30:52.356Z",
+      "version": "a63b40dee2de600c",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-dijk.lod1": {
+      "updatedAt": "2026-12-06T20:24:51.897Z",
+      "version": "4534d8c5b8c76343",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-dijk.lod2": {
+      "updatedAt": "2026-12-06T20:24:54.238Z",
+      "version": "f7ed430ee0d7dd0e",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-houtrijk": {
+      "updatedAt": "2026-12-06T20:30:52.460Z",
+      "version": "656637cb1419df25",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-houtrijk.lod1": {
+      "updatedAt": "2026-12-06T20:24:51.932Z",
+      "version": "c736b2b97ddfba04",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-c-houtrijk.lod2": {
+      "updatedAt": "2026-12-06T20:24:57.012Z",
+      "version": "a0ab483605ab78df",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
