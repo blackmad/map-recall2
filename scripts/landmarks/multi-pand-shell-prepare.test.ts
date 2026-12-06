@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dropPartyWalls, toRing} from './multi-pand-shell-prepare.ts';
 import {bays} from './harmoniehof-builder.ts';
-import {nudgeColumns, roofAt, towerTop} from './harmoniehof-flats-builder.ts';
+import {nudgeColumns, roofAt, towerColumns, towerTop} from './harmoniehof-flats-builder.ts';
 import {moduleKinds} from './cooperatiehof-builder.ts';
 import {fitOn, kindOf, lowModules, pandSpans, stairAxes} from './cooperatiehof-outer-builder.ts';
 
@@ -130,4 +130,10 @@ test('Coöperatiehof outer block: pand spans along a run; fitOn slides an openin
   assert.equal(slid.k, 0);
   assert.ok(Math.abs(slid.s - 7.35) < 1e-9);   // 0.05 m steps: the first centre with the light 0.12 m inside the seam
   assert.equal(fitOn(pieces, 8, 3, 0.2), null);
+});
+
+test('Harmoniehof Coenen tower grid: columns symmetric about the tower, first 3.2 m out, inside the run', () => {
+  const g = {pitch: 3.4, w: 2.1, first: 3.2};
+  assert.deepEqual(towerColumns(28.19, [6.99], g).map(v => +v.toFixed(2)), [3.79, 10.19, 13.59, 16.99, 20.39, 23.79]);
+  assert.deepEqual(towerColumns(6, [3], g), []);
 });

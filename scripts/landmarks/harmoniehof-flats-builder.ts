@@ -55,6 +55,28 @@ type Style = {
   /** storey windows: reveal depth and frame width (absent: 16 cm and 8 cm) */ winDepth?: number; winEdge?: number;
   /** a stone canopy over the tower doors (Staal: the white luifel at the head of the ground storey): width, height of its top */
   canopy?: [number, number];
+  /** On a run carrying a canted or round tower: the window columns stand symmetric about the tower, the first `first` m from its
+   * axis, then every `pitch` m, `w` wide with `cols` lights (Coenen hc0: three three-light windows a storey either side). Absent:
+   * the run's own centred grid with the columns near the tower dropped. */
+  towerGrid?: {pitch: number; w: number; first: number; cols: number};
+  /** shortest run (a facet of a curved front) that takes one window, of its length less 0.6 m (absent: 1.9 m) */
+  facetMin?: number;
+  /** the ground windows on their own pitch along the run, clear of the doors and towers, `w` wide with frames in `frame` and a
+   * transom (Coenen hc0: a row of tall dark sashes); absent: one ground window under each storey column */
+  groundGrid?: {pitch: number; w: number; frame: Col};
+  /** the tower door's width and how far it may slide onto a 3DBAG wall piece, in a stone surround (jambs and lintel, 0.25 m,
+   * 0.1 m proud; Coenen hc0: the white stone doorway with a dark door); its foot at 0.2 m, clear of the 0.1 m plinth band (a
+   * door from 0.1 m crosses the band edge and the openings kit drops it); absent: the 1.5 m paired door, unmoved, no surround */
+  towerDoor?: {w: number; nudge: number};
+  /** the canted tower's brick (absent: greyBrick) */
+  towerBrick?: Col;
+  /** the storey windows' transom (fraction of the window height) and mullion width (absent: 0.72 and 7 cm; West hw2: the
+   * white casements' top lights are shallower and their bars broader) */
+  transom?: number; mullion?: number;
+  /** how far a door bay may slide along the run so its 1.5 m paired doors clear a 3DBAG wall seam; set, the doors stand from
+   * 0.2 m (clear of the 0.1 m plinth band, which the openings kit needs 5 cm under an opening) in a 12 cm white frame. Absent:
+   * unmoved doors from 0.1 m, which the kit drops (West hw2 w01-326 had no doors; Staal's tower doors are still missing) */
+  doorNudge?: number;
 };
 
 /**
@@ -139,8 +161,8 @@ function runOf(runs: Run[], t: {p: P2; n: P2}): {i: number; s: number} | null {
 }
 
 /** Column centres of a run: as many `pitch` bays as fit with 0.3 m of brick at the ends, centred. */
-export function columns(len: number, pitch: number, w: number): number[] {
-  if (len < w + 0.6) return len >= 1.9 ? [len / 2] : [];   // a facet of a curved front: one narrower window (front() narrows it)
+export function columns(len: number, pitch: number, w: number, facetMin = 1.9): number[] {
+  if (len < w + 0.6) return len >= facetMin ? [len / 2] : [];   // a facet of a curved front: one narrower window (front() narrows it)
   const n = Math.max(1, Math.floor((len - 0.6 - w) / pitch) + 1), s0 = (len - (n - 1) * pitch) / 2;
   return Array.from({length: n}, (_, k) => s0 + k * pitch);
 }
@@ -183,11 +205,22 @@ export function roofAt(src: Shell, x: number, z: number): number {
   return best;
 }
 
+/** Column centres symmetric about the towers at `axes` on a run of length `len`: `first` m from each axis, then every `pitch` m,
+ * kept where a `w`-wide window stands 0.3 m inside the run and `first - w / 2` clear of every axis (towerGrid). */
+export function towerColumns(len: number, axes: number[], g: {pitch: number; w: number; first: number}): number[] {
+  const out: number[] = [];
+  for (const t of axes) for (const sg of [-1, 1]) for (let s = t + sg * g.first; s - g.w / 2 >= 0.3 && s + g.w / 2 <= len - 0.3; s += sg * g.pitch) {
+    if (axes.some(a => Math.abs(s - a) < g.first - 1e-6) || out.some(o => Math.abs(o - s) < g.w + 0.3)) break;
+    out.push(s);
+  }
+  return out.sort((x, y) => x - y);
+}
+
 /** The canted stair tower (Coenen): a half-hexagon prism of dark brick, oriel lights per storey, a glazed lantern above the roof. */
 function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, rows: Row[], roof = -Infinity) {
   const W = 1.8, D = 0.85, h = towerTop(top + 2.6, roof) - y0, sh = (pts: [number, number][]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z)));
   const prism = (pts: [number, number][], hh: number) => new T.ExtrudeGeometry(sh(pts), {depth: hh, bevelEnabled: false}).rotateX(-Math.PI / 2);
-  put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, 'greyBrick');
+  put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, st.towerBrick ?? 'greyBrick');
   slab(b, F, s, y0 - 0.22, W + 2 * D + 0.2, 0.22, D + 0.12, 'stone');                    // the white soffit the tower stands on
   slab(b, F, s, y0 + h, W + 2 * D + 0.1, 0.14, D + 0.06, 'slate');                        // its coping
   // oriel lights on the front face, one per storey, and the lantern band under the coping (6 cm proud of the dark brick)
@@ -223,34 +256,50 @@ function stairBox(b: BuildingTools, F: Frame, s: number, top: number, y0: number
 
 function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean): Front {
   const wins: Win[] = [], rows = st.rows.map(([a, c]): Row => [a * top, c * top]);
-  const facet = e.len < st.winW + 0.6, winW = facet ? Math.min(st.winW, e.len - 0.6) : st.winW, groundW = Math.min(st.groundW, winW);
+  const tg = st.towerGrid && towers.some(t => t.kind !== 'box') ? st.towerGrid : undefined;
+  const runW = tg ? tg.w : st.winW;
+  const facet = e.len < runW + 0.6, winW = facet ? Math.min(runW, e.len - 0.6) : runW, groundW = Math.min(st.groundW, winW);
   // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const spans = (e.pieces ?? []).filter(pc => st.lowPieces || pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
   const fits = (w: Win) => spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
-  const grid = columns(e.len, st.pitch, st.winW), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
-  const cols = placedCols.filter(c => towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
+  const grid = tg ? towerColumns(e.len, towers.filter(t => t.kind !== 'box').map(t => t.s), tg) : columns(e.len, st.pitch, st.winW, st.facetMin), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
+  const cols = placedCols.filter(c => (tg || towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2)) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
   const doors: number[] = [], roundDoors: number[] = [];
   cols.forEach((c, k) => {
     const door = !!st.doorEvery && cols.length >= st.doorEvery && k % st.doorEvery === st.doorEvery - 1;
     if (door) {
-      doors.push(c);
-      wins.push({s: c, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
+      // the door bay slides (stair light with it) until its paired doors stand on one wall piece (doorNudge)
+      const cd = st.doorNudge ? nudgeColumns([c], 1.5, st.doorNudge, x => fits({s: x, w: 1.5, y: [0.2, 2.3]}), 0)[0] : c;
+      doors.push(cd);
+      wins.push({s: cd, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
       return;
     }
-    wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
-    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, st.cols - 2) : st.cols, ...(st.lean ? {} : {bars: [0.72 * (y[1] - y[0])], sill: 'slate' as Col})})});
+    if (!st.groundGrid) wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
+    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, (tg?.cols ?? st.cols) - 2) : (tg?.cols ?? st.cols), ...(st.mullion ? {bar: st.mullion} : {}), ...(st.lean ? {} : {bars: [(st.transom ?? 0.72) * (y[1] - y[0])], sill: 'slate' as Col})})});
     if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.16})});
   });
   for (const t of towers) {
     if (t.kind === 'box') continue;
     // the door under a tower at a run's end slides inward (up to 1 m) onto the wall piece (Staal hs0: the tower stands on the step)
-    const door = (w: number) => ({s: w, w: 1.5, y: [0.1, 2.3] as Row});
-    const at = st.nudge ? nudgeColumns([t.s], 1.5, 1.0, x => fits(door(x)), 0)[0] : t.s;
+    const dw = st.towerDoor?.w ?? 1.5, door = (w: number) => ({s: w, w: dw, y: [st.towerDoor ? 0.2 : 0.1, 2.3] as Row});
+    const at = st.towerDoor ? nudgeColumns([t.s], dw, st.towerDoor.nudge, x => fits(door(x)), 0)[0] : st.nudge ? nudgeColumns([t.s], 1.5, 1.0, x => fits(door(x)), 0)[0] : t.s;
     doors.push(at);
     roundDoors.push(...(t.kind === 'round' ? [at] : []));
   }
-  for (const d of doors) wins.push({s: d, w: 1.5, y: [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: 'dark', cols: 2, bar: 0.12}});
+  const towerDoors = new Set(doors.slice(doors.length - towers.filter(t => t.kind !== 'box').length));
+  for (const d of doors) wins.push(st.towerDoor && towerDoors.has(d) ? {s: d, w: st.towerDoor.w, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: 'dark', cols: 1, bar: 0.12, bars: [1.75]}}
+    : st.doorNudge !== undefined ? {s: d, w: 1.5, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.12, back: 'dark', cols: 2, bar: 0.14}}
+      : {s: d, w: 1.5, y: [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: 'dark', cols: 2, bar: 0.12}});
+  // the ground row on its own pitch (groundGrid), clear of the doors and the towers
+  if (st.groundGrid) {
+    const gg = st.groundGrid, n = Math.floor((e.len - 0.6) / gg.pitch);
+    for (let k = 0; k < n; k++) {
+      const s = (e.len - n * gg.pitch) / 2 + (k + 0.5) * gg.pitch;
+      if (doors.some(d => Math.abs(s - d) < 1.3 + gg.w / 2) || towers.some(t => Math.abs(s - t.s) < 1.3 + gg.w / 2)) continue;
+      wins.push({s, w: gg.w, y: rows[0], o: WIN({frame: gg.frame, cols: 1, bars: [0.7 * (rows[0][1] - rows[0][0])]})});
+    }
+  }
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
@@ -265,6 +314,12 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
         for (const d of [...doors.filter(d => kept.has(Math.round(d * 100))).sort((x, y) => x - y), e.len + 1]) { const p1 = Math.min(e.len - 0.1, d - 0.85); if (p1 - p0 > 0.2 && ph > 0.3) longBand(b, F, p0, p1, 0.1, ph, pp, st.plinth); p0 = d + 0.85; }
       }
       for (const d of doors) if (kept.has(Math.round(d * 100))) slab(b, F.f, d, 0, 2.0, 0.1, 0.45, st.plinth);   // the brick step
+      // the white stone doorway round a tower door: jambs and a lintel 0.25 m wide, 0.1 m proud
+      if (st.towerDoor) for (const d of towerDoors) if (kept.has(Math.round(d * 100))) {
+        const hw = st.towerDoor.w / 2;
+        for (const sg of [-1, 1]) slab(b, F.f, d + sg * (hw + 0.125), 0.1, 0.25, 2.2, 0.1, 'stone');
+        slab(b, F.f, d, 2.3, 2 * hw + 0.5, 0.3, 0.1, 'stone');
+      }
       // the white canopy over each tower door, offset to the tower's left as in hs0 (from 0.7 of its width left of the door)
       if (st.canopy) for (const d of roundDoors) if (kept.has(Math.round(d * 100))) {
         const [cw, cy] = st.canopy, c0 = Math.max(0.2, d - 0.7 * cw), c1 = Math.min(e.len - 0.2, c0 + cw);
@@ -347,12 +402,17 @@ function build(b: BuildingTools, raw: Shell, st: Style) {
 const WEST: Style = {
   tag: 'w', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
   pitch: 4.0, winW: 2.0, cols: 4, groundW: 2.0, doorEvery: 3,
+  // hw2 w01-326 (integrator photo review 2026-12-06): white casements with shallow top lights and broad white bars
+  winEdge: 0.11, transom: 0.83, mullion: 0.09, doorNudge: 1.0,
   rows: [[0.073, 0.168], [0.267, 0.369], [0.471, 0.571], [0.675, 0.773]], attic: [0.868, 0.912], towers: [],
 };
 const COENEN: Style = {
   tag: 'c', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'dark', trim: 'stone', roof: 'slate',
   pitch: 4.25, winW: 2.6, cols: 4, groundW: 1.2,
-  rows: [[0.1, 0.195], [0.293, 0.41], [0.53, 0.645], [0.77, 0.885]],
+  rows: [[0.08, 0.215], [0.293, 0.41], [0.53, 0.645], [0.77, 0.885]],
+  // hc0 (integrator photo review 2026-12-06): three three-light windows a storey either side of the tower on a 3.4 m pitch, a
+  // row of tall dark sashes on the ground storey, the white stone doorway at the tower foot, the tower in a darker red brick
+  towerGrid: {pitch: 3.4, w: 2.1, first: 3.2, cols: 3}, facetMin: 1.6, groundGrid: {pitch: 1.7, w: 1.0, frame: 'dark'}, towerDoor: {w: 1.1, nudge: 0.5}, towerBrick: 'red',
   // hc0: pand 070818's Gerard Terborgstraat front (NE, 0.44 of 15.8 m); hc1: pand 149357's court front (SW, 0.30 of 15 m)
   towers: [{pand: 0, bearing: 56, frac: 0.44, kind: 'poly', len: 15.8}, {pand: 8, bearing: 234, frac: 0.3, kind: 'poly', len: 15}],
 };
