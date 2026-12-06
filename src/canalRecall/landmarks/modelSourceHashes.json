@@ -1,5 +1,5 @@
 {
-  "toolchain": "6c95e4f1bc795db02f00a334eb2abdeb308a2c07532d902828bfc7e839575c05",
+  "toolchain": "6794fdf86eb310530d02f7e2020c77ceae7327e6dc75022c3e27d46ebac64178",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -145,6 +145,7 @@
     "de-schreeuw-oosterpark": "d2adf113771b792de7a426ef5755a37cc714bddf476103fa32b1dfbb0e518e95",
     "de-uitkijk": "988f0a01635d51805e0e9f0f25ce7cecd41a2100e1fa12133c6a14d0ee8e4750",
     "de-valerius": "9c7ad9e04d7f12b7dc378178e3cb0bab7d8d24f9f488cf63c0be287078299bf0",
+    "de-walvis": "1a3f4480ad13879a5a814c6bcc83cf55491651cce664a6631970ffd45708b38f",
     "de-wester": "3f2480334e56ac7f7dd4222a8857bf1ddafee09e97f04dda72438fb75a1b1a2d",
     "de-zonne-wijzer": "1d498378915f6a85898d913c300bbed997e188bd28733ce3798c4b9ddbda5f01",
     "delamar": "021838f514be487045219c6b5aca7f35b0d576ea05e547d8cc7216b253be73d4",

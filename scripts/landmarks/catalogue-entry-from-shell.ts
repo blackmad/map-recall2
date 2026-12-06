@@ -11,6 +11,8 @@
  * gets `pandParts`, suppresses the `landmark-part:` feature instead of the pand, and its footprint is clipped to the ring.
  * A model over several whole panden (footprints `extraBagIds` + `nativeRings`, one ring per pand in the anchor's frame, e.g.
  * pentagon-prepare.ts) suppresses every pand and gets a MultiPolygon footprint; extents span all rings. Absent = unchanged.
+ * `extraSuppressOsmIds` in the spec appends tile features that draw the same building from OSM instead of BAG (De Walvis: the
+ * OSM relation and its passage parts; the pand is not in the building tiles). Absent = unchanged.
  */
 import fs from 'node:fs';
 import {rdToLngLat} from '../../src/canalRecall/facade/rdNew.ts';
@@ -39,7 +41,7 @@ const zs = part ? ll.map(p => (src.anchor[1] - p[1]) * kz) : allRings.flat().map
 const entry: Record<string, unknown> = {
   id, name: spec.name, ...(spec.landmarkId ? {landmarkId: spec.landmarkId} : {}),
   modelUrl: `./models/${id}.glb`,
-  suppressOsmIds: [part ? partFeatureId(id, part.pand) : `NL.IMBAG.Pand.${src.bagId}`, ...extraIds.map(p => `NL.IMBAG.Pand.${p}`)],
+  suppressOsmIds: [part ? partFeatureId(id, part.pand) : `NL.IMBAG.Pand.${src.bagId}`, ...extraIds.map(p => `NL.IMBAG.Pand.${p}`), ...((spec.extraSuppressOsmIds ?? []) as string[])],
   ...(part ? {pandParts: [part]} : {}),
   spatialSuppression: false,
   footprint: {centre: src.anchor, headingDegrees: heading, lengthMetres: Math.round((Math.max(...zs) - Math.min(...zs)) * 10) / 10, widthMetres: Math.round((Math.max(...xs) - Math.min(...xs)) * 10) / 10},
