@@ -118657,7 +118657,17 @@
   "name": "Paleis van Justitie (IJdock)",
   "modelUrl": "./models/gerechtshof-ijdok.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012239299"
+   "NL.IMBAG.Pand.0363100012239299",
+   "w1088847349",
+   "w1088847350",
+   "w1088847351",
+   "w1088847352",
+   "w1088847353",
+   "w1088847354",
+   "w1088847355",
+   "w1088847356",
+   "w1088847357",
+   "w1089102573"
   ],
   "spatialSuppression": false,
   "surveyed": {
@@ -118812,7 +118822,10 @@
   "name": "IJdock office block",
   "modelUrl": "./models/ijdock-office.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012239298"
+   "NL.IMBAG.Pand.0363100012239298",
+   "w1088842130",
+   "w1088842131",
+   "w1088842132"
   ],
   "spatialSuppression": false,
   "surveyed": {

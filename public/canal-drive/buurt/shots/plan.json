@@ -2637,6 +2637,17 @@
    "name": "Sporenburg",
    "shots": [
     {
+     "label": "De Walvis (The Whale)",
+     "lat": 52.3733075,
+     "lng": 4.94161837,
+     "view": "chase",
+     "at": [
+      4.940329,
+      52.373897,
+      127
+     ]
+    },
+    {
      "label": "Sporenburg centre",
      "lat": 52.37396662857144,
      "lng": 4.943669442857143,

@@ -367,19 +367,30 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
-## Window set-in pass (P1; batch 1 merged 2026-12-05, 12 models; further batches wait on David: set-in yield 12/36 and a subtle gain, against re-gridding the ten long modern fronts)
+## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; further set-in batches only alongside other work on a model)
 
 - **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
   - Use `wallRunOpenings`' `openingBlocked` rule.
   - Ratchet a per-model sticker baseline that only goes down (proposed: ≤ 20 % for new or rebuilt models).
   - Give each converted model a flat lod1 source, so lod1 does not balloon.
-- **Re-grid with the helper, per model:** valley, hva-wibautstraat-3, houthavenkade-26, pulitzer-amsterdam, pakhuis-afrika, westerdoksdijk-215, oranje-nassau-kazerne, wiborgeiland-76, rapenburgerstraat-220, valkenburgerstraat-69.
+- **Re-grid leftovers (2026-12-06):**
+  - hva-wibautstraat-3's lod1 doubled (9.9k triangles, above p90); give it a flat lod1 source.
+  - Kit gaps: arched openings in `holeShellWalls`/hand-block-kit (wiborgeiland's warehouse arches are still slabs), glazing behind piers or louvres, and strips that step a few cm (three wiborgeiland columns stay clipped).
+  - Skipped by design: valley, pulitzer-amsterdam, pakhuis-afrika, oranje-nassau-kazerne.
 - **Historic or irregular fronts** (wine-guildhall, de-rede, ljg-synagoge, schreierstoren, trippenhuis, beurs-van-berlage): set-in only; do not re-grid.
 - **ATD leftovers:**
   - tighten its row in `geometry-audit-baseline.json` (overhang 5 → 3, zfight 488 → 23 m²);
   - serif lettering and curved glazing are kit gaps.
 - **Stopera leftovers:** the pale wing's shutters and louvres, a pale-panel curtain grid, and the windows under the glass street canopy.
 - **Hash debt:** `modelSourceHashes.json` per-model hashes do not match `computeSourceHashes` on main either (630 of 630 differ), so the next full `build-manual-landmarks` rebuilds every model. Scoping the hash of a shared module to the builders that import it would limit this (see manual-source-hash.ts `sharedNames`).
+
+## New landmarks 2026-12-06: leftovers (P2)
+
+- **paleis-van-justitie:** the back-street brick reads lighter than the photo; there are no carved letters for the dedication; the mansard is not curved; the courtyard walls are generic.
+- **IJdock:** IJdok 161/185 (45 m mixed block) and the stepped housing at IJdok 51–181 are still generic. The court's box soffit and the entrance screen are missing. ijdock-office lod1 barely simplifies (13.3k vs 14.1k); give it a flat lod1 source.
+- **hotel-arena:** a sliver of the scanned ridge still shows beside the turret; the round corner tower's windows and cone are missing; the chapel windows are generic; the modern south-west wing should be light ribbed brick.
+- **de-walvis:** the zinc shingle joints are missing. It declares `throughPassages` for the open undercrofts (audit see-through exemption); confirm in a ride that it reads right.
+- **Burgerziekenhuis** (Linnaeusstraat 89) is unstarted (the east lane's stretch goal).
 
 ## Glass leftovers (P2, after city glass 2026-12-02)
 

@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Five new landmarks and the modern-front re-grid (2026-12-06)
+
+- **New models:**
+  - paleis-van-justitie (Prinsengracht 434–436): the 3DBAG shell with its fronts cut out (`cutWallBand`) and redrawn. Pilasters, balustrades, arched doors, the 19th-century wing and tower.
+  - gerechtshof-ijdok and ijdock-office: the IJdock court and office tower. The hotel there was already room-mate-aitana. Kit: `holeShellWalls`, `mergePlaneWalls`, `fitWallPlane` in canal-front-kit.
+  - hotel-arena ('s-Gravesandestraat 51): stepped gables with scrolls (`scrollStepGable.ts`), porch, turret. It shadows the recipe building `ordinary-0363100012236788`.
+  - de-walvis (Sporenburg): zinc ring on stilts with lifted ends; `outlineHoledWall.ts` cuts set-in openings in non-rectangular walls.
+  - Not built: the Pintohuis, which already existed as huis-de-pinto.
+- **Re-grid:**
+  - `planeRuns.ts` lays one window grid per straight wall across 3DBAG pieces; hand-block-kit gained `runGrid` and `wallFor`.
+  - hva-wibautstraat-3 window-grid score 0.96 → 0.13. houthavenkade-26's street fronts are cut into the brick (stickers 0.83 → 0.11).
+  - Rapenburgerstraat 220, Valkenburgerstraat 69, Wiborgeiland 76 and Westerdoksdijk 215: inferred walls only.
+  - Skipped by design (irregular): valley, pulitzer, pakhuis-afrika, oranje-nassau-kazerne.
+- **Budgets:** all within 500 KB / 40k triangles. Two sticker baselines were lowered; none were raised.
+
 ## Landmark queue page refreshed; small monuments dropped (2026-12-06)
 
 - **Why:** David found `landmark-queue.html` stale. Its data dated from 2026-11-07, so built landmarks (De Bazel, Huis met de Hoofden, OBA Oosterdok, the police and school recipes) still showed as work.

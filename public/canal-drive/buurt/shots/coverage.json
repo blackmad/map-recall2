@@ -490,7 +490,7 @@
  },
  {
   "slug": "oostelijk-havengebied",
-  "buildings": 24,
+  "buildings": 25,
   "kits": 29,
   "facts": 69,
   "origins": 117,
@@ -720,13 +720,13 @@
  },
  {
   "slug": "sporenburg",
-  "buildings": 0,
+  "buildings": 1,
   "kits": 29,
   "facts": 20,
   "origins": 20,
   "bridges": 1,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": []
  },
  {
