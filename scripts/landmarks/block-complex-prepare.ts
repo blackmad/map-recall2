@@ -26,6 +26,10 @@
  *
  * --foot-to-ground (same lane): a member standing higher than the complex's mean ground (woonblok C's dike corner, 02016,
  * 1.6 m up) has the feet of its walls brought down to y = 0, so it does not float over the flat game ground. Absent: unchanged.
+ *
+ * --surface-pand (lane blocks-epen-diamant-20261206): also write `surfacePand`, the member index of every surface, so a
+ * builder can close the seams between members (multi-pand-shell-prepare's snapAcrossPands). The surfaces are already on the
+ * complex's common ground: the builder must not level them again. Absent: unchanged.
  */
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -33,7 +37,7 @@ import {rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
 import {mergeCoplanar} from '../pand-reference/union-footprint.ts';
 
 const ID = process.argv[2], PANDS = (process.argv[3] ?? '').split(',').filter(Boolean);
-const MERGE = process.argv.includes('--merge-coplanar'), FOOT = process.argv.includes('--foot-to-ground');
+const MERGE = process.argv.includes('--merge-coplanar'), FOOT = process.argv.includes('--foot-to-ground'), PAND_OF = process.argv.includes('--surface-pand');
 const COMPLEX = (process.argv.find(a => a.startsWith('--complex='))?.slice(10) ?? '').split(',').filter(Boolean);
 const ALL = [...PANDS, ...COMPLEX.filter(p => !PANDS.includes(p))];
 if (!ID || !PANDS.length) { console.error('usage: block-complex-prepare.ts <id> <pand>,<pand>,...'); process.exit(2); }
@@ -64,12 +68,13 @@ const toRing = (ring: number[][], x: number, z: number) => Math.min(...ring.map(
 }));
 const moved = movedAll.slice(0, PANDS.length);
 let dropped = 0;
+const surfacePand: number[] = [];
 const surfaces = moved.flatMap((s, k) => s.surfaces.filter(f => {
   if (f.type !== 'WallSurface') return true;
   const party = moved.some((o, j) => j !== k && f.rings[0].every(p => toRing(o.nativeRing, p[0], p[2]) < 0.3));
   if (party) dropped++;
   return !party;
-}));
+}).map(f => { surfacePand.push(k); return f; }));
 const mergedWalls = MERGE ? mergeCoplanar(surfaces) : null;
 const out = {
   id: ID, bagId: PANDS[0], extraBagIds: PANDS.slice(1),
@@ -81,6 +86,8 @@ const out = {
   facadeRing: moved[0].facadeRing, facadeRings: moved.map(s => s.facadeRing),
   ...(COMPLEX.length ? {complexBagIds: ALL, complexRings: movedAll.map(s => s.nativeRing)} : {}),
   surfaces: mergedWalls ? mergedWalls.surfaces : surfaces,
+  // the member each surface came from (snapAcrossPands closes the seams between members); not after --merge-coplanar
+  ...(PAND_OF && !mergedWalls ? {surfacePand} : {}),
 };
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
 const gs = parts.map(s => s.groundNAP);

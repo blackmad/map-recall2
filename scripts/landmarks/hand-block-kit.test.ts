@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {risesAtBothEnds} from './hand-block-kit';
+import {hexOutline, risesAtBothEnds} from './hand-block-kit';
 
 test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end does not', () => {
   // Valkenburgerstraat-style step: flat foot 0..10 m, tops at 6 m (left) and 9 m (right)
@@ -231,4 +231,19 @@ test('ownEdge absent or false keeps the coping; true leaves it off the front wal
   const ledge = (r: ReturnType<typeof recorder>) => r.log.filter(l => l.includes(':concrete:')).length;
   assert.ok(ledge(a) > ledge(t) && ledge(t) > 0, 'the other walls keep their coping');
   assert.deepEqual(t.log.filter(l => !l.includes(':concrete:')), a.log.filter(l => !l.includes(':concrete:')));
+});
+
+test('hexOutline: an elongated hexagon with H/2 tapers, counter-clockwise; a narrow one is a diamond', () => {
+  const h = hexOutline(1.4, 0.6);
+  assert.equal(h.length, 6);
+  assert.deepEqual(h[0], [-0.7, 0]);
+  assert.deepEqual(h[3], [0.7, 0]);
+  // flat top and bottom between the tapers
+  assert.ok(Math.abs(h[1][0] - -0.4) < 1e-9 && h[1][1] === -0.3 && Math.abs(h[2][0] - 0.4) < 1e-9);
+  let area = 0;
+  for (let i = 0; i < h.length; i++) { const a = h[i], c = h[(i + 1) % h.length]; area += a[0] * c[1] - c[0] * a[1]; }
+  assert.ok(area > 0, 'counter-clockwise');
+  assert.ok(Math.abs(area / 2 - (1.4 * 0.6 - 0.3 * 0.6)) < 1e-9, 'rectangle less the four corner triangles');
+  const d = hexOutline(0.4, 0.6);
+  assert.deepEqual([d[1][0], d[2][0]], [0, 0]);
 });

@@ -21,6 +21,15 @@ test('a shared wall of equal height is dropped from both panden; outer walls sta
   assert.deepEqual(r.pandOf, [0, 1]);
 });
 
+test('a party wall the neighbour covers only in part stays (3DBAG stopped the neighbour 1.3 m short of the shared corner)', () => {
+  // pand B's 3DBAG party wall runs only z 0..6.7 of the shared 8 m line: A's full wall keeps the uncovered end closed
+  const r = dropPartyWalls([A, B], [[wall(10, 0, 10, 8, 9)], [wall(10, 6.7, 10, 0, 9)]]);
+  assert.equal(r.dropped, 1);
+  assert.deepEqual(r.pandOf, [0]);
+  // covered to within 0.3 m it still goes
+  assert.equal(dropPartyWalls([A, B], [[wall(10, 0, 10, 8, 9)], [wall(10, 7.8, 10, 0, 9)]]).dropped, 2);
+});
+
 test('the taller side of a step keeps its party wall (the face above the lower roof)', () => {
   const r = dropPartyWalls([A, B], [[wall(10, 0, 10, 8, 12)], [wall(10, 8, 10, 0, 9)]]);
   assert.equal(r.dropped, 1);

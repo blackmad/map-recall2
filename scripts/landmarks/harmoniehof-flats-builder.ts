@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {toRing} from './multi-pand-shell-prepare';
 import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import westSource from './harmoniehof-west-footprints.json';
 import coenenSource from './harmoniehof-coenen-footprints.json';
@@ -30,9 +31,9 @@ import staalSource from './harmoniehof-staal-footprints.json';
  * Not modelled: the rounded and chamfered corners beyond what the 3DBAG outline has, Coenen's second brick colour on the
  * set-back parts, Staal's concave wall round the stair lights and its "rolled-up" dark corner, ivy, downpipes.
  */
-type Row = [number, number];
-type Tower = {pand: number; bearing: number; frac: number; kind: 'poly' | 'round' | 'box'; len?: number};
-type Style = {
+export type Row = [number, number];
+export type Tower = {pand: number; bearing: number; frac: number; kind: 'poly' | 'round' | 'box'; len?: number};
+export type Style = {
   tag: string; brick: Col; plinth: Col; frame: Col; groundFrame: Col; trim: Col; roof: Col;
   /** column pitch, window width and lights of the storey windows; ground-row width */ pitch: number; winW: number; cols: number; groundW: number;
   /** storey rows as fractions of the eaves height, the ground row first */ rows: Row[];
@@ -77,6 +78,32 @@ type Style = {
    * 0.2 m (clear of the 0.1 m plinth band, which the openings kit needs 5 cm under an opening) in a 12 cm white frame. Absent:
    * unmoved doors from 0.1 m, which the kit drops (West hw2 w01-326 had no doors; Staal's tower doors are still missing) */
   doorNudge?: number;
+  /**
+   * Lane blocks-epen-diamant-20261206 (Van Epen's Diamantbuurt blocks; every field absent: the Harmoniehof drawing, unchanged).
+   * absRows: storey rows in metres instead of fractions of the eaves: the ground row, then `first` repeated every `pitch` m while
+   * its head stays `clear` m under the run's eaves (a four- and a five-storey run of one block take their own row counts).
+   */
+  absRows?: {ground: Row; first: Row; pitch: number; clear: number};
+  /** the openings of a door column's stair bay above the door, in place of the slender stair light (and its pointed ends and
+   * hoist beam): Van Epen's twin stair lights or stacked hexagon landing lights */
+  stairBay?: (c: number, top: number, rows: Row[]) => Win[];
+  /** the entrance door: width, glazing columns, door colour, sill and head (absent: 1.5 m, 2, 'dark', 0.1-2.3 m) */
+  door?: {w: number; cols: number; back: Col; y?: Row};
+  /** extra parts drawn on each front after the kit's (porches, crowns, hoist beams, hexagon surrounds), on the front's frame */
+  /** outlines of the other parts of a complex split into several models: walls on them are drawn plain (no front) */
+  seam?: number[][][];
+  /** an opening may straddle the seam between two wall pieces of its run (3DBAG cuts these fronts into 1.5-5 m pieces; the
+   * kit cuts the opening on each piece, the seam reads as a mullion) as long as pieces tall enough cover its whole width;
+   * absent: an opening stands on one piece, 0.12 m clear of its ends */
+  straddle?: boolean;
+  /** window and door columns of a run from its pand seams (`seams`: where the BAG outlines of the panden meet along the run,
+   * interior only, metres from its start; `i` the run's index), in place of the centred `pitch` grid with a door every
+   * `doorEvery`-th column; null: the grid */
+  /** a second design on some fronts (by the run's facing and length): fields that replace the style's on that run; null: the
+   * style as it is */
+  variant?: (e: Run) => Partial<Style> | null;
+  layout?: (e: Run, seams: number[], i: number) => {cols: number[]; doors: number[]} | null;
+  decor?: (b: BuildingTools, F: FR, at: {len: number; top: number; rows: Row[]; doors: number[]; cols: number[]; kept: Set<number>}) => void;
 };
 
 /**
@@ -96,6 +123,13 @@ export function nudgeColumns(cols: number[], w: number, max: number, fit: (s: nu
     out.push(hit ?? c);
     if (hit !== undefined) prev = hit;
   }
+  return out;
+}
+
+/** Storey rows in metres (Style.absRows): the ground row, then `first` every `pitch` m while its head is `clear` m under `top`. */
+export function absRows(r: {ground: Row; first: Row; pitch: number; clear: number}, top: number): Row[] {
+  const out: Row[] = [r.ground];
+  for (let k = 0; r.first[1] + k * r.pitch <= top - r.clear + 1e-9 && k < 12; k++) out.push([r.first[0] + k * r.pitch, r.first[1] + k * r.pitch]);
   return out;
 }
 
@@ -254,25 +288,37 @@ function stairBox(b: BuildingTools, F: Frame, s: number, top: number, y0: number
   for (let k = 1; k * 0.55 < h; k++) ledgeStrip(b, F, s, y0 + k * 0.55, w, 0.05, 0.03, st.trim, d);
 }
 
-function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean): Front {
-  const wins: Win[] = [], rows = st.rows.map(([a, c]): Row => [a * top, c * top]);
+/** Interior pand seams along run `e`: the ends of each pand outline's stretch on the run line (within 0.6 m), metres from its start. */
+export function runSeams(rings: number[][][], e: Run): number[] {
+  const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len], out: number[] = [];
+  for (const r of rings) {
+    const on = r.filter(p => Math.abs((p[0] - e.a[0]) * e.n[0] + (p[1] - e.a[1]) * e.n[1]) < 0.6).map(p => (p[0] - e.a[0]) * u[0] + (p[1] - e.a[1]) * u[1]).filter(v => v > -0.5 && v < e.len + 0.5);
+    if (on.length >= 2) for (const v of [Math.min(...on), Math.max(...on)]) if (v > 1 && v < e.len - 1 && !out.some(o => Math.abs(o - v) < 0.5)) out.push(v);
+  }
+  return out.sort((x, y) => x - y);
+}
+
+function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean, seams: number[] = []): Front {
+  const wins: Win[] = [], rows = st.absRows ? absRows(st.absRows, top) : st.rows.map(([a, c]): Row => [a * top, c * top]);
   const tg = st.towerGrid && towers.some(t => t.kind !== 'box') ? st.towerGrid : undefined;
   const runW = tg ? tg.w : st.winW;
   const facet = e.len < runW + 0.6, winW = facet ? Math.min(runW, e.len - 0.6) : runW, groundW = Math.min(st.groundW, winW);
   // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const spans = (e.pieces ?? []).filter(pc => st.lowPieces || pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
-  const fits = (w: Win) => spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
-  const grid = tg ? towerColumns(e.len, towers.filter(t => t.kind !== 'box').map(t => t.s), tg) : columns(e.len, st.pitch, st.winW, st.facetMin), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
+  const fits = (w: Win) => st.straddle ? covered(spans, w.s - w.w / 2, w.s + w.w / 2, w.y[1] + 0.25) : spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
+  const lay = st.layout?.(e, seams, i) ?? null;
+  const grid = lay ? lay.cols : tg ? towerColumns(e.len, towers.filter(t => t.kind !== 'box').map(t => t.s), tg) : columns(e.len, st.pitch, st.winW, st.facetMin), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
   const cols = placedCols.filter(c => (tg || towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2)) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
   const doors: number[] = [], roundDoors: number[] = [];
   cols.forEach((c, k) => {
-    const door = !!st.doorEvery && cols.length >= st.doorEvery && k % st.doorEvery === st.doorEvery - 1;
+    const door = lay ? lay.doors.includes(c) : !!st.doorEvery && cols.length >= st.doorEvery && k % st.doorEvery === st.doorEvery - 1;
     if (door) {
       // the door bay slides (stair light with it) until its paired doors stand on one wall piece (doorNudge)
       const cd = st.doorNudge ? nudgeColumns([c], 1.5, st.doorNudge, x => fits({s: x, w: 1.5, y: [0.2, 2.3]}), 0)[0] : c;
       doors.push(cd);
-      wins.push({s: cd, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
+      if (st.stairBay) wins.push(...st.stairBay(cd, top, rows));
+      else wins.push({s: cd, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
       return;
     }
     if (!st.groundGrid) wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
@@ -287,10 +333,11 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
     doors.push(at);
     roundDoors.push(...(t.kind === 'round' ? [at] : []));
   }
+  const dw = st.door?.w ?? 1.5;
   const towerDoors = new Set(doors.slice(doors.length - towers.filter(t => t.kind !== 'box').length));
   for (const d of doors) wins.push(st.towerDoor && towerDoors.has(d) ? {s: d, w: st.towerDoor.w, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: 'dark', cols: 1, bar: 0.12, bars: [1.75]}}
     : st.doorNudge !== undefined ? {s: d, w: 1.5, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.12, back: 'dark', cols: 2, bar: 0.14}}
-      : {s: d, w: 1.5, y: [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: 'dark', cols: 2, bar: 0.12}});
+      : {s: d, w: dw, y: st.door?.y ?? [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: st.door?.back ?? 'dark', cols: st.door?.cols ?? 2, bar: 0.12}});
   // the ground row on its own pitch (groundGrid), clear of the doors and the towers
   if (st.groundGrid) {
     const gg = st.groundGrid, n = Math.floor((e.len - 0.6) / gg.pitch);
@@ -332,15 +379,16 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
         put(b, F.f, polyRing(6, 0.5, 0.11, 0.05), s, y, 0, 'stone');
       });
       // hoist beams under the roof edge over the door bays (west: 25 in all)
-      if (st.doorEvery) for (const d of doors) slab(b, F.f, d, top - 0.75, 0.16, 0.18, 0.7, 'slate');
+      if (st.doorEvery && !st.stairBay) for (const d of doors) slab(b, F.f, d, top - 0.75, 0.16, 0.18, 0.7, 'slate');
       // the stair light's pointed white ends (west)
-      if (st.doorEvery) for (const d of doors) for (const y of [0.25 * top - 0.3, 0.8 * top]) if (kept.has(Math.round(d * 100))) put(b, F.f, new T.BoxGeometry(0.42, 0.42, 0.06).rotateZ(Math.PI / 4).translate(0, 0.15, 0.03), d, y, 0, 'stone');
+      if (st.doorEvery && !st.stairBay) for (const d of doors) for (const y of [0.25 * top - 0.3, 0.8 * top]) if (kept.has(Math.round(d * 100))) put(b, F.f, new T.BoxGeometry(0.42, 0.42, 0.06).rotateZ(Math.PI / 4).translate(0, 0.15, 0.03), d, y, 0, 'stone');
       // the slightly projecting roof edge: a brick soldier course and the grey coping
       // closed boxes in pieces of at most 12 m (longBand): open-backed bands share their end caps and chain into one boundary loop
       if (F.len > 0.5) {
         longBand(b, F, 0.1, F.len - 0.1, top - 0.45, top - 0.2, 0.08, st.brick);
         longBand(b, F, 0.1, F.len - 0.1, top - 0.2, top + 0.02, 0.14, 'slate');
       }
+      st.decor?.(b, F, {len: e.len, top, rows, doors, cols, kept});
     },
   };
 }
@@ -362,14 +410,29 @@ function inFront(src: Shell, e: Run, w: Win): boolean {
 
 const garden = (st: Style, yt: number): Zone => ({
   bands: [[0.6, st.plinth], [99, st.brick]],
-  rows: st.rows.slice(1).map(([a, c]): Row => [a * yt, c * yt]).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.16, frame: st.frame, edge: 0.05}})),
+  rows: (st.absRows ? absRows(st.absRows, yt) : st.rows.map(([a, c]): Row => [a * yt, c * yt])).slice(1).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.16, frame: st.frame, edge: 0.05}})),
 });
 
-function build(b: BuildingTools, raw: Shell, st: Style) {
+/** True when pieces `spans` ([s0, s1, top] along the run) at least `minTop` tall cover [a, b] with gaps under 5 cm and `end` m
+ * clear of the outermost pieces' ends (Style.straddle). */
+export function covered(spans: number[][], a: number, b: number, minTop: number, end = 0.12): boolean {
+  const ps = spans.filter(([, , h]) => h >= minTop).sort((x, y) => x[0] - y[0]);
+  let at = a - end, started = false;
+  for (const [p, q] of ps) {
+    if (q <= at) continue;
+    if (p > at + (started ? 0.05 : 0)) return false;
+    started = true; at = Math.max(at, q);
+    if (at >= b + end) return true;
+  }
+  return false;
+}
+
+export function build(b: BuildingTools, raw: Shell, st: Style) {
   const src = healShell(raw);
   const pts = st.towers.map(t => ({...towerPoint(src.nativeRings, t.pand, t.bearing, t.frac, t.len)!, kind: t.kind})).filter(t => t.p);
   const placed: {F: Frame; s: number; top: number; kind: Tower['kind']}[] = [];
-  const runs = outerRuns(src), owners = pts.map(t => runOf(runs, t));
+  const seamAt = (x: number, z: number) => !!st.seam?.some(r => toRing(r, x, z) < 0.3);
+  const runs = st.seam ? outerRuns(src).filter(e => !seamAt((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) : outerRuns(src), owners = pts.map(t => runOf(runs, t));
   const fronts = runs.map((e, i) => {
     const top = runTop(e) ?? eaves(src, e), on = pts.flatMap((t, k) => (owners[k]?.i === i ? [{s: owners[k]!.s, kind: t.kind}] : []));
     const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
@@ -380,14 +443,14 @@ function build(b: BuildingTools, raw: Shell, st: Style) {
     });
     // a column within reach of a tower standing on a neighbouring run goes too (its cylinder or prism would bury it)
     const nearTower = (w: Win) => pts.some((t, k) => owners[k] && owners[k]!.i !== i && Math.hypot(e.a[0] + u[0] * w.s - t.p[0], e.a[1] + u[1] * w.s - t.p[1]) < (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + w.w / 2);
-    return front(st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w));
+    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
   });
   buildHandBlock(b, {
     src, fronts, wall: st.brick, roof: st.roof, ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
     // 16 cm reveals: at 12 cm the frame face stands 3 cm behind the brick, in the audit's tight z-fight band
     gridDefaults: {depth: 0.16, edge: 0.05, frame: st.frame},
     zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
-    plain: w => w.yt - w.yb < 6 || w.len < 2.0,
+    plain: w => w.yt - w.yb < 6 || w.len < 2.0 || (!!st.seam && seamAt(w.cx, w.cz)),
   });
   const rows = st.rows;
   for (const t of placed) {

@@ -65,13 +65,24 @@ export function dropPartyWalls(rings: number[][][], surfaces: Surf[][]): {surfac
       // and pand j's matching wall must stand on this wall's own line, not on another edge of k's outline whose box overlaps
       // (harmoniehof-staal, 2026-12-06: a 9.8 m party wall dropped against a set-back upper wall, open from 0 to 12.8 m)
       const onLine = (o: Surf) => !fl || o.rings[0].every(p => Math.abs((p[0] - fa[0]) * nx + (p[2] - fa[2]) * nz) < 0.15);
-      const inside = rings.some((ring, j) => j !== k && onRing(s, ring) && behind(ring) && surfaces[j].some(o => {
-        if (!onRing(o, rings[k]) || !onLine(o)) return false;
-        const ox = o.rings[0].map(p => p[0]), oz = o.rings[0].map(p => p[2]);
-        const overlap = Math.min(Math.max(...xs), Math.max(...ox)) - Math.max(Math.min(...xs), Math.min(...ox)) > -0.05
-          && Math.min(Math.max(...zs), Math.max(...oz)) - Math.max(Math.min(...zs), Math.min(...oz)) > -0.05;
-        return overlap && Math.max(...o.rings[0].map(p => p[1])) >= top - 0.2;
-      }));
+      // and pand j's matching walls must cover this one along its line (to 0.3 m): 3DBAG simplifies an outline, so a neighbour's
+      // wall can stop 1.3 m short of the shared BAG corner and the uncovered end, dropped, opened a 16.8 m slot to the sky
+      // (diamantbuurt-smaragdstraat, 2026-12-06, panden 105798 / 130964)
+      const along = (p: number[]) => fl ? ((p[0] - fa[0]) * (fb[0] - fa[0]) + (p[2] - fa[2]) * (fb[2] - fa[2])) / fl : 0;
+      const inside = rings.some((ring, j) => {
+        if (j === k || !onRing(s, ring) || !behind(ring)) return false;
+        const spans = surfaces[j].filter(o => {
+          if (!onRing(o, rings[k]) || !onLine(o)) return false;
+          const ox = o.rings[0].map(p => p[0]), oz = o.rings[0].map(p => p[2]);
+          const overlap = Math.min(Math.max(...xs), Math.max(...ox)) - Math.max(Math.min(...xs), Math.min(...ox)) > -0.05
+            && Math.min(Math.max(...zs), Math.max(...oz)) - Math.max(Math.min(...zs), Math.min(...oz)) > -0.05;
+          return overlap && Math.max(...o.rings[0].map(p => p[1])) >= top - 0.2;
+        }).map(o => { const t = o.rings[0].map(along); return [Math.max(0, Math.min(...t)), Math.min(fl, Math.max(...t))]; }).sort((a, b) => a[0] - b[0]);
+        if (!spans.length) return false;
+        let at = 0, gap = 0;
+        for (const [a, b] of spans) { if (a > at) gap += a - at; at = Math.max(at, b); }
+        return gap + Math.max(0, fl - at) <= 0.3;
+      });
       if (inside) { dropped++; return; }
     }
     out.push(s); pandOf.push(k);

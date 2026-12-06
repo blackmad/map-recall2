@@ -8270,5 +8270,53 @@
    "triangles": 797,
    "cap": 800
   }
+ },
+ "diamantbuurt-granaatstraat": {
+  "sourceHash": "70014814a235ad8b",
+  "buildVersion": 2,
+  "bytes": 121060,
+  "triangles": 8112,
+  "lod2": {
+   "sourceHash": "70014814a235ad8b",
+   "buildVersion": 6,
+   "bytes": 28248,
+   "triangles": 1499
+  }
+ },
+ "diamantbuurt-israelskade": {
+  "sourceHash": "a1433ddea1539e36",
+  "buildVersion": 2,
+  "bytes": 103456,
+  "triangles": 6779,
+  "lod2": {
+   "sourceHash": "a1433ddea1539e36",
+   "buildVersion": 6,
+   "bytes": 27236,
+   "triangles": 1500
+  }
+ },
+ "diamantbuurt-amsteldijk": {
+  "sourceHash": "44a2c3d9bd62fd8b",
+  "buildVersion": 2,
+  "bytes": 170160,
+  "triangles": 12290,
+  "lod2": {
+   "sourceHash": "44a2c3d9bd62fd8b",
+   "buildVersion": 6,
+   "bytes": 26848,
+   "triangles": 1493
+  }
+ },
+ "diamantbuurt-smaragdstraat": {
+  "sourceHash": "7ad47154b608c020",
+  "buildVersion": 2,
+  "bytes": 133580,
+  "triangles": 9057,
+  "lod2": {
+   "sourceHash": "7ad47154b608c020",
+   "buildVersion": 6,
+   "bytes": 27464,
+   "triangles": 1498
+  }
  }
 }

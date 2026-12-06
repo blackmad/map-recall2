@@ -161,6 +161,15 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
   opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o});
 }
+/**
+ * An elongated hexagon W wide and H tall, centred, its pointed ends tapering over H/2 (Van Epen's landing lights in the
+ * Diamantbuurt, lane blocks-epen-diamant-20261206): six (x, y) points counter-clockwise from the left point. A hexagon
+ * narrower than H comes back as a diamond (the tapers meet).
+ */
+export function hexOutline(W: number, H: number): [number, number][] {
+  const t = Math.min(H / 2, W / 2), hw = W / 2, hh = H / 2;
+  return [[-hw, 0], [-hw + t, -hh], [hw - t, -hh], [hw, 0], [hw - t, hh], [-hw + t, hh]];
+}
 /** `band` closed at the back too (a box), so it leaves no open boundary loop for the GLB audit. */
 export function boxBand(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, proj: number, c: Col) {
   band(b, F, t0, t1, y0, y1, proj, c);
