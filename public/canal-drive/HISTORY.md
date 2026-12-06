@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Round 5: seven big buildings in Zuidas, the east, Noord and Bos en Lommer (2026-12-06)
+
+- **parnassusweg-220:** the former kantongerecht "gebouw E" (Loerakker, 1972–75), now becoming the Hartwig Museum. Drawn as it stood in 2025: the concrete tower with dark stair slots and the "E" sign, the hall, the wings, and the demolished atrium as hoarding.
+- **strawinskylaan-10:** a 1988 white-panelled office with a blue stair slot and the charcoal Freshfields east end with its lettering.
+- **strawinskypad-100:** PI59, the Philips headquarters (2023–25). A deep pale concrete frame over teal glass, and PHILIPS on the roof.
+- **oosterdokseiland-wonen:** the 2012 housing block between the DoubleTree and the OBA. Dark blue-grey brick, the glazed shop plinth, a balcony block and the east precast grid. The backlog had it labelled as the DoubleTree.
+- **john-blankenstein-toren:** a 46 m stepped tower. Dark brick on the NE/NW fronts, pale brick on SE/SW, and scattered balconies. Kit addition: `joinCoplanar` for setback faces.
+- **weesperstraat-284:** a pale precast slab with a louvred stair slot, plus the brick north wing.
+- **republica:** Marc Koehler, 2023. The recycled-brick café block, the Superlofts tower, the hotel, the corten hall rebuilt by hand, and the plaza deck.
+- **bos-en-lommerplein-kantoor:** the office over the A10, with its pale-blue Warren truss on the ring-road face. The A10 `passage:` ids are suppressed.
+- **Kit addition:** `weldTJunctions` in canal-front-kit closes T-junction cracks in 3DBAG shells.
+- **Tint lesson:** sheets render with a fixed south-west sun, so sunlit pale fronts can look dark and neutral greys warm. Check pale tints with `review-sheet.ts --sun=camera`; two of today's tints were mis-set because the fixed-sun sheets made them look dark.
+- **Skipped, from the backlog:** AkzoNobel 0363100012240015 (the garage under an existing model), Weesperplein w268998785 (the metro box) and the Papaverweg 28/33/48 sheds.
+
 ## IJdock housing and Volewijkshof (2026-12-06)
 
 - **ijdock-wonen** (IJdok 51–181; Zeinstra van Gelderen, 2012):

@@ -395,6 +395,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The voussoirs are flat; the north wing's grey courses are drawn cream.
   - audit:glb warns about blank east and south walls that are not tagged as party walls.
 - **openbaar-ministerie-ijdok:** the lettering renders brownish; a white jamb shows under the soffit at the east corner; the corner voids read as recesses.
+- **parnassusweg-220:** the 2025 blue boarding is not drawn; update the model when the Hartwig Museum opens.
+- **strawinskypad-100:** the canopy is 1.55 m deep where the real one is ~4 m (the see-through gate limits it); the glass corners are square where the real ones are rounded.
+- **oosterdokseiland-wonen:** no glass balustrades; curved corner facets have no windows; the loggia pattern is approximate.
+- **republica:** the north-strip balconies fail the overhang gate; the outside stair and roof railings are missing.
+- **bos-en-lommerplein-kantoor:** the tower's metal-panel face is drawn as brick, and the low east part is not separated from the tower.
+- **Molenwerf 2–10 and 12–24** (Sloterdijk): in progress in lane big-molenwerf-20261206.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.
   - The doors behind the boxes are not cut.
