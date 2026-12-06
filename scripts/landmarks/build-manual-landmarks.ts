@@ -394,6 +394,7 @@ import {buildWesterdoksdijk215} from './westerdoksdijk-215-builder';
 import {buildRapenburgerstraat4} from './rapenburgerstraat-4-builder';
 import {buildSintJacobPlantage} from './sint-jacob-plantage-builder';
 import {buildStadhouderskade105} from './stadhouderskade-105-114-builder';
+import {buildZaandammerpleinBlokA} from './zaandammerplein-de-bazel-builder';
 import {buildSumatrakade1101} from './sumatrakade-1101-builder';
 import {buildKlapmutsenveem30} from './klapmutsenveem-30-builder';
 import {buildWesterdok4} from './westerdok-4-builder';
@@ -1373,6 +1374,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='rapenburgerstraat-4')buildRapenburgerstraat4(w,d,helpers);
     else if(id==='sint-jacob-plantage')buildSintJacobPlantage(w,d,helpers);
     else if(id==='stadhouderskade-105-114')buildStadhouderskade105(w,d,helpers);
+    else if(id==='zaandammerplein-blok-a-zuid'||id==='zaandammerplein-blok-a-west'||id==='zaandammerplein-blok-a-oost')buildZaandammerpleinBlokA(id.slice(23) as 'zuid'|'west'|'oost',helpers);
     else if(id==='sumatrakade-1101')buildSumatrakade1101(w,d,helpers);
     else if(id==='klapmutsenveem-30')buildKlapmutsenveem30(w,d,helpers);
     else if(id==='westerdok-4')buildWesterdok4(w,d,helpers);

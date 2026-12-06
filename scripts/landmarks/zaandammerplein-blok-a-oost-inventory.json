@@ -1,0 +1,883 @@
+{
+ "schemaVersion": 1,
+ "id": "zaandammerplein-blok-a-oost",
+ "pand": "0363100012072006",
+ "brief": "scripts/landmarks/zaandammerplein-de-bazel-brief.md",
+ "signature": [
+  "banded-plinth",
+  "cream-eaves",
+  "window-axes",
+  "round-lights",
+  "loggia-stacks",
+  "polanenhof-gateway",
+  "eaves-gablets"
+ ],
+ "walls": [
+  {
+   "tag": "w02-182",
+   "bearing": 182,
+   "lengthM": 66,
+   "centre": [
+    4.8747165,
+    52.392396
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00631",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      66,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "cream-eaves",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      66,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "window-axes",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      66,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "loggia-stacks",
+     "kind": "balcony-ironwork",
+     "where": "stacks of recessed loggias with cream slabs and grey bar rails, French doors at the back",
+     "approxSizeM": [
+      2.6,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "1.2 m deep openings per storey with a cream slab and bar rail (balcony)"
+    },
+    {
+     "id": "eaves-gablets",
+     "kind": "other",
+     "where": "six low cream gablets: the zigzag eaves of the square",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "gablet() without pedestal"
+    },
+    {
+     "id": "dormers-w02-182",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00631",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w05-182",
+   "bearing": 182,
+   "lengthM": 48.1,
+   "centre": [
+    4.873791,
+    52.392411
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00643",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w05-182",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      48.1,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w05-182",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      48.1,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w05-182",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      48.1,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights-w05-182",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "loggias-w05-182",
+     "kind": "balcony-ironwork",
+     "where": "stacks of recessed loggias with cream slabs and grey bar rails, French doors at the back",
+     "approxSizeM": [
+      2.6,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "1.2 m deep openings per storey with a cream slab and bar rail (balcony)"
+    },
+    {
+     "id": "gablets-w05-182",
+     "kind": "other",
+     "where": "four low gablets of the zigzag eaves",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "gablet() without pedestal"
+    },
+    {
+     "id": "dormers-w05-182",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00643",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w06-2",
+   "bearing": 2,
+   "lengthM": 37.4,
+   "centre": [
+    4.8749405,
+    52.3927515
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00733",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w06-2",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      37.4,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w06-2",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      37.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w06-2",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      37.4,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights-w06-2",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "gablets-w06-2",
+     "kind": "other",
+     "where": "four small gablets",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "gablet() without pedestal"
+    },
+    {
+     "id": "dormers-w06-2",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00733",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w10-2",
+   "bearing": 2,
+   "lengthM": 29.5,
+   "centre": [
+    4.874355,
+    52.3927085
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00741",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w10-2",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      29.5,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w10-2",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      29.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w10-2",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      29.5,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights-w10-2",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "gablets-w10-2",
+     "kind": "other",
+     "where": "two small gablets",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "gablet() without pedestal"
+    },
+    {
+     "id": "dormers-w10-2",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00741",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w11-92",
+   "bearing": 92,
+   "lengthM": 12.7,
+   "centre": [
+    4.8752816,
+    52.392567
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000073_pano_0007_001026",
+   "capturedAt": "2016-06-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w11-92",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      12.7,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7315120208-000073_pano_0007_001026",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w11-92",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      12.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7315120208-000073_pano_0007_001026",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w11-92",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      12.7,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7315120208-000073_pano_0007_001026",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights-w11-92",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7315120208-000073_pano_0007_001026",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "dormers-w11-92",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7315120208-000073_pano_0007_001026",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w15-92",
+   "bearing": 92,
+   "lengthM": 7.9,
+   "centre": [
+    4.8752975,
+    52.3926585
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00985",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w15-92",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      7.9,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00985",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w15-92",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      7.9,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00985",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w15-92",
+     "kind": "window-shape",
+     "where": "window axes as the long fronts",
+     "approxSizeM": [
+      7.9,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00985",
+     "how": "the block storey style (bazelZone): four rows of two-light windows at the measured sill heights, evenly spaced"
+    },
+    {
+     "id": "dormers-w15-92",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00985",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w16-91",
+   "bearing": 91,
+   "lengthM": 7.9,
+   "centre": [
+    4.87529,
+    52.3924745
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00676",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w16-91",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      7.9,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00676",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w16-91",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      7.9,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00676",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w16-91",
+     "kind": "window-shape",
+     "where": "window axes as the long fronts",
+     "approxSizeM": [
+      7.9,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00676",
+     "how": "the block storey style (bazelZone): four rows of two-light windows at the measured sill heights, evenly spaced"
+    },
+    {
+     "id": "dormers-w16-91",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00676",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w18-181",
+   "bearing": 181,
+   "lengthM": 6,
+   "centre": [
+    4.874188,
+    52.3924135
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00639",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w18-181",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      6,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w18-181",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w18-181",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom, four storeys; staircase axes with a green door and three small-paned half-landing windows",
+     "approxSizeM": [
+      6,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "bay list read off the crop (zaandammerplein-de-bazel-builder.ts), openings set in 0.2 m with frame, mullions and transom"
+    },
+    {
+     "id": "round-lights-w18-181",
+     "kind": "window-shape",
+     "where": "columns of round lights (0.55 m) flanking the staircases on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "square hole with a roundLight mask (octagonal reveal and white ring, src/canalRecall/landmarks/roundLight.ts)"
+    },
+    {
+     "id": "polanenhof-gateway",
+     "kind": "other",
+     "where": "the round-arched passage between two doors on the Zaandammerplein",
+     "approxSizeM": [
+      3.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "5 m deep opening to 3.3 m with spandrel masks giving the round head and a dark brick rowlock ring"
+    },
+    {
+     "id": "dormers-w18-181",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00639",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w22-317",
+   "bearing": 317,
+   "lengthM": 4.6,
+   "centre": [
+    4.8746405,
+    52.392719
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00740",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w22-317",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      4.6,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00740",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w22-317",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      4.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00740",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w22-317",
+     "kind": "window-shape",
+     "where": "window axes as the long fronts",
+     "approxSizeM": [
+      4.6,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00740",
+     "how": "the block storey style (bazelZone): four rows of two-light windows at the measured sill heights, evenly spaced"
+    },
+    {
+     "id": "dormers-w22-317",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00740",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w23-46",
+   "bearing": 46,
+   "lengthM": 4.5,
+   "centre": [
+    4.8752375,
+    52.3927095
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00980",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w23-46",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      4.5,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00980",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w23-46",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      4.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00980",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w23-46",
+     "kind": "window-shape",
+     "where": "window axes as the long fronts",
+     "approxSizeM": [
+      4.5,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_08_29_07_00980",
+     "how": "the block storey style (bazelZone): four rows of two-light windows at the measured sill heights, evenly spaced"
+    },
+    {
+     "id": "dormers-w23-46",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00980",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  },
+  {
+   "tag": "w25-138",
+   "bearing": 138,
+   "lengthM": 4.5,
+   "centre": [
+    4.8752265,
+    52.3924245
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00671",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-w25-138",
+     "kind": "other",
+     "where": "near-black footing to 0.75 m and grey brick plinth to 3.4 m banded with dark courses",
+     "approxSizeM": [
+      4.5,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00671",
+     "how": "plinth band face (greyBrick) with the footing and three dark courses as proud ledge strips, broken at doors and gateways (de-bazel-block-kit bazelDetails)"
+    },
+    {
+     "id": "eaves-w25-138",
+     "kind": "other",
+     "where": "deep cream eaves; the soffit reads as a cream band over the top storey",
+     "approxSizeM": [
+      4.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00671",
+     "how": "cream band from 11.8 m and a 1.0 m projecting cream box at the 3DBAG wall top"
+    },
+    {
+     "id": "windows-w25-138",
+     "kind": "window-shape",
+     "where": "window axes as the long fronts",
+     "approxSizeM": [
+      4.5,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00671",
+     "how": "the block storey style (bazelZone): four rows of two-light windows at the measured sill heights, evenly spaced"
+    },
+    {
+     "id": "dormers-w25-138",
+     "kind": "other",
+     "where": "white dormers in the tiled roof",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00671",
+     "how": "bazelDormers(): box dormers on the 3DBAG roof behind the window axes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 526721 (RCE)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/526721",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 14348)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

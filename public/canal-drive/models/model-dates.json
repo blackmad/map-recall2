@@ -1006,6 +1006,21 @@
       "version": "1e712d7828280bc8",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerplein-kantoor": {
+      "updatedAt": "2026-12-06T17:54:28.848Z",
+      "version": "c088464ab003c4a4",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-kantoor.lod1": {
+      "updatedAt": "2026-12-06T17:54:52.859Z",
+      "version": "734f60f151abab97",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-kantoor.lod2": {
+      "updatedAt": "2026-12-06T17:54:53.956Z",
+      "version": "42608b592d1f1915",
+      "dateSource": "asset-update"
+    },
     "brakke-grond": {
       "updatedAt": "2026-12-02T01:25:40.950Z",
       "version": "26b869d033203dff",
@@ -4086,6 +4101,21 @@
       "version": "082d28bbc6a56a56",
       "dateSource": "asset-update"
     },
+    "john-blankenstein-toren": {
+      "updatedAt": "2026-12-06T18:16:19.132Z",
+      "version": "f22001e1db3ea546",
+      "dateSource": "asset-update"
+    },
+    "john-blankenstein-toren.lod1": {
+      "updatedAt": "2026-12-06T18:57:18.039Z",
+      "version": "0958ba537edef441",
+      "dateSource": "asset-update"
+    },
+    "john-blankenstein-toren.lod2": {
+      "updatedAt": "2026-12-06T18:57:18.039Z",
+      "version": "b0c05fafc53d2ded",
+      "dateSource": "asset-update"
+    },
     "johnny-jordaan-groep": {
       "updatedAt": "2026-10-17T12:49:20.887Z",
       "version": "8a8093a144c3965a",
@@ -6021,6 +6051,21 @@
       "version": "0f29b9240ee6a613",
       "dateSource": "asset-update"
     },
+    "oosterdokseiland-wonen": {
+      "updatedAt": "2026-12-06T17:02:34.008Z",
+      "version": "d4a247332c96f347",
+      "dateSource": "asset-update"
+    },
+    "oosterdokseiland-wonen.lod1": {
+      "updatedAt": "2026-12-06T17:01:32.137Z",
+      "version": "90073e1c7ad1b1d9",
+      "dateSource": "asset-update"
+    },
+    "oosterdokseiland-wonen.lod2": {
+      "updatedAt": "2026-12-06T17:01:34.582Z",
+      "version": "69052129f28e1a47",
+      "dateSource": "asset-update"
+    },
     "oosterkerk": {
       "updatedAt": "2026-10-20T10:17:05.205Z",
       "version": "35e0014538b7aa5d",
@@ -6919,6 +6964,21 @@
     "rembrandtmonument.lod2": {
       "updatedAt": "2026-11-07T14:08:58.180Z",
       "version": "21a619b2d9750317",
+      "dateSource": "asset-update"
+    },
+    "republica": {
+      "updatedAt": "2026-12-06T17:22:06.815Z",
+      "version": "051827c27bc2a2ff",
+      "dateSource": "asset-update"
+    },
+    "republica.lod1": {
+      "updatedAt": "2026-12-06T17:24:22.132Z",
+      "version": "0f16a7a71aa0849b",
+      "dateSource": "asset-update"
+    },
+    "republica.lod2": {
+      "updatedAt": "2026-12-06T17:24:24.236Z",
+      "version": "4dfd09957b497a7d",
       "dateSource": "asset-update"
     },
     "revaleiland-121": {
@@ -7822,13 +7882,13 @@
       "dateSource": "asset-update"
     },
     "strawinskypad-100.lod1": {
-      "updatedAt": "2026-12-06T15:36:07.091Z",
-      "version": "d35c5133dbf94f69",
+      "updatedAt": "2026-12-06T18:57:18.840Z",
+      "version": "8778364b498a7ea4",
       "dateSource": "asset-update"
     },
     "strawinskypad-100.lod2": {
-      "updatedAt": "2026-12-06T15:36:07.186Z",
-      "version": "c55d1c8fde301865",
+      "updatedAt": "2026-12-06T18:57:18.840Z",
+      "version": "15ab4800b880166d",
       "dateSource": "asset-update"
     },
     "studiok": {
@@ -8776,6 +8836,21 @@
       "version": "2f5ef645c22ebab2",
       "dateSource": "asset-update"
     },
+    "weesperstraat-284": {
+      "updatedAt": "2026-12-06T18:16:22.327Z",
+      "version": "01fe6f7043ec94b0",
+      "dateSource": "asset-update"
+    },
+    "weesperstraat-284.lod1": {
+      "updatedAt": "2026-12-06T18:57:18.894Z",
+      "version": "537b54f994fab66f",
+      "dateSource": "asset-update"
+    },
+    "weesperstraat-284.lod2": {
+      "updatedAt": "2026-12-06T18:57:18.894Z",
+      "version": "9ab54b131df50067",
+      "dateSource": "asset-update"
+    },
     "weesperzijde-23": {
       "updatedAt": "2026-11-29T03:20:53.294Z",
       "version": "c1a25a4b8f8406b9",
@@ -9246,6 +9321,51 @@
       "version": "cd02fb88a5abd9c2",
       "dateSource": "asset-update"
     },
+    "zaandammerplein-blok-a-oost": {
+      "updatedAt": "2026-12-06T19:44:00.160Z",
+      "version": "ecaf2982dedd1d91",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-oost.lod1": {
+      "updatedAt": "2026-12-06T19:42:22.655Z",
+      "version": "d560cdf0690c8b5c",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-oost.lod2": {
+      "updatedAt": "2026-12-06T19:42:27.038Z",
+      "version": "0f1bda041ea457d6",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-west": {
+      "updatedAt": "2026-12-06T19:43:56.767Z",
+      "version": "1e94871057779e86",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-west.lod1": {
+      "updatedAt": "2026-12-06T19:42:22.622Z",
+      "version": "8fbab1de1b422949",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-west.lod2": {
+      "updatedAt": "2026-12-06T19:42:25.934Z",
+      "version": "16839a82732fced7",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-zuid": {
+      "updatedAt": "2026-12-06T19:43:53.287Z",
+      "version": "ffe130605cb6b971",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-zuid.lod1": {
+      "updatedAt": "2026-12-06T19:42:22.583Z",
+      "version": "8412384ebe2757a1",
+      "dateSource": "asset-update"
+    },
+    "zaandammerplein-blok-a-zuid.lod2": {
+      "updatedAt": "2026-12-06T19:42:24.324Z",
+      "version": "2fdc92ed5468cfad",
+      "dateSource": "asset-update"
+    },
     "zevenlandenhuizen": {
       "updatedAt": "2026-10-20T10:16:34.312Z",
       "version": "150229fdc5785de5",
@@ -9349,81 +9469,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-kantoor": {
-      "updatedAt": "2026-12-06T17:54:28.848Z",
-      "version": "c088464ab003c4a4",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-kantoor.lod1": {
-      "updatedAt": "2026-12-06T17:54:52.859Z",
-      "version": "734f60f151abab97",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-kantoor.lod2": {
-      "updatedAt": "2026-12-06T17:54:53.956Z",
-      "version": "42608b592d1f1915",
-      "dateSource": "asset-update"
-    },
-    "republica": {
-      "updatedAt": "2026-12-06T17:22:06.815Z",
-      "version": "051827c27bc2a2ff",
-      "dateSource": "asset-update"
-    },
-    "republica.lod1": {
-      "updatedAt": "2026-12-06T17:24:22.132Z",
-      "version": "0f16a7a71aa0849b",
-      "dateSource": "asset-update"
-    },
-    "republica.lod2": {
-      "updatedAt": "2026-12-06T17:24:24.236Z",
-      "version": "4dfd09957b497a7d",
-      "dateSource": "asset-update"
-    },
-    "john-blankenstein-toren": {
-      "updatedAt": "2026-12-06T18:16:19.132Z",
-      "version": "f22001e1db3ea546",
-      "dateSource": "asset-update"
-    },
-    "john-blankenstein-toren.lod1": {
-      "updatedAt": "2026-12-06T18:15:41.291Z",
-      "version": "14d420439280878f",
-      "dateSource": "asset-update"
-    },
-    "john-blankenstein-toren.lod2": {
-      "updatedAt": "2026-12-06T18:15:41.984Z",
-      "version": "c77b53cbe2899151",
-      "dateSource": "asset-update"
-    },
-    "oosterdokseiland-wonen": {
-      "updatedAt": "2026-12-06T17:02:34.008Z",
-      "version": "d4a247332c96f347",
-      "dateSource": "asset-update"
-    },
-    "oosterdokseiland-wonen.lod1": {
-      "updatedAt": "2026-12-06T17:01:32.137Z",
-      "version": "90073e1c7ad1b1d9",
-      "dateSource": "asset-update"
-    },
-    "oosterdokseiland-wonen.lod2": {
-      "updatedAt": "2026-12-06T17:01:34.582Z",
-      "version": "69052129f28e1a47",
-      "dateSource": "asset-update"
-    },
-    "weesperstraat-284": {
-      "updatedAt": "2026-12-06T18:16:22.327Z",
-      "version": "01fe6f7043ec94b0",
-      "dateSource": "asset-update"
-    },
-    "weesperstraat-284.lod1": {
-      "updatedAt": "2026-12-06T18:15:41.308Z",
-      "version": "99273f8d31877583",
-      "dateSource": "asset-update"
-    },
-    "weesperstraat-284.lod2": {
-      "updatedAt": "2026-12-06T18:15:42.294Z",
-      "version": "98a51ccbe498414e",
       "dateSource": "asset-update"
     }
   }

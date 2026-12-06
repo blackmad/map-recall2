@@ -1,0 +1,31 @@
+{
+ "id": "zaandammerplein-blok-a-oost",
+ "name": "Woonblok A, Zaandammerplein (K.P.C. de Bazel): east Spaarndammerdijk and Zaandammerplein",
+ "heightMetres": 18.5,
+ "bagYear": 1923,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.0
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells of the 31 BAG panden of ordekaart object 14348 (3DBAG CC BY 4.0, BAG CC0), merged by block-complex-prepare.ts --complex into scripts/landmarks/zaandammerplein-blok-a-oost-footprints.json (this part's panden in the frame of the whole complex: the block is three models, zuid/west/oost, for the landmark budget); the street fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts --pands: 2025_10_02_08_47_34_00406 (Zaandammerweg w01), _00631 (Zaandammerplein w02), _00657 (Uitgeeststraat w03), _00389 (Zaandammerweg w04), _00643 (Zaandammerplein w05), 2025_09_29_08_29_07_00733 and _00756 (Spaarndammerdijk w06, w07), 2025_10_02_09_32_34_00571 (w08), 2025_10_02_08_47_34_00592 (Polanenstraat w09), 2025_09_29_08_29_07_00741 (w10), and the corner walls listed in scripts/landmarks/zaandammerplein-de-bazel-inventory.json. Rijksmonument 526721 (RCE register text: woonblok A, L-shaped, round-arched gateway to the Polanenhof).",
+ "materialOverrides": {
+  "brick": "#7d6558",
+  "greyBrick": "#706f6a",
+  "blue": "#2c2f31",
+  "stone": "#d9cfb8",
+  "frame": "#ebe9e2",
+  "green": "#2f4a3e",
+  "red": "#9a5a44",
+  "bronze": "#7d8487",
+  "glass": "#48545b",
+  "concrete": "#e6e3da"
+ },
+ "attribution": {
+  "title": "Woonblok A of K.P.C. de Bazel's Zaandammerplein housing (east Spaarndammerdijk and Zaandammerplein), Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_08_47_34_00631/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the merged 3DBAG LoD2.2 shells (CC BY 4.0) of 31 BAG panden (CC0): the banded plinth, window axes, staircases with round lights, loggia stacks, gateways and cream eaves gablets read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}

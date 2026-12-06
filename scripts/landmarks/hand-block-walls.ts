@@ -1,7 +1,7 @@
 /**
  * Crop-to-native wall lines for a hand-modelled block (lane hand-blocks-a-20261121).
  *
- *   node --import tsx scripts/landmarks/hand-block-walls.ts <id> [--min-len=4] [--setback[=<min m>]]
+ *   node --import tsx scripts/landmarks/hand-block-walls.ts <id> [--min-len=4] [--setback[=<min m>]] [--union]
  *
  * Recomputes the exposed walls exactly as landmark-brief.ts tags them (w<NN>-<bearing>, longest first) and prints, per wall,
  * its end points in the native frame of scripts/landmarks/<id>-footprints.json (x east, z south, metres from the anchor),
@@ -17,16 +17,26 @@ import sharp from 'sharp';
 import {findPands, neighbourhood, normId, rdToLngLat} from '../pand-reference/core.ts';
 import {exposedWalls, type Wall} from '../pand-reference/select.ts';
 import {setbackWallsForPand} from '../pand-reference/setback-walls.ts';
+import {unionFootprint, withoutMembers} from '../pand-reference/union-footprint.ts';
 
 const id = process.argv[2];
 if (!id) throw new Error('usage: hand-block-walls.ts <id> [--min-len=4]');
 const minLen = Number(process.argv.find(a => a.startsWith('--min-len='))?.slice(10) ?? 4);
 const src = JSON.parse(fs.readFileSync(`scripts/landmarks/${id}-footprints.json`, 'utf8'));
 const pand = normId(String(src.bagId));
-const fp = (await findPands([pand])).get(pand);
+// --union: a complex over many panden (footprints `extraBagIds`), its walls those of the union outline, as
+// landmark-brief.ts --pands crops them
+const union = process.argv.includes('--union') && Array.isArray(src.extraBagIds);
+let members = new Set<string>();
+let fp = (await findPands([pand])).get(pand);
+if (union) {
+  const ids = [pand, ...src.extraBagIds.map((x: unknown) => normId(String(x)))];
+  const u = unionFootprint(pand, [...(await findPands(ids)).values()]);
+  fp = u.fp; members = u.members;
+}
 if (!fp) throw new Error(`pand ${pand} not in the building tiles`);
 const centre = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};
-const walls = exposedWalls(fp, await neighbourhood(centre)).sort((a, b) => b.len - a.len).filter(w => w.len >= minLen).slice(0, 30);
+const walls = exposedWalls(fp, withoutMembers(await neighbourhood(centre), members)).sort((a, b) => b.len - a.len).filter(w => w.len >= minLen).slice(0, 30);
 const ll = (p: {x: number; y: number}) => rdToLngLat(p).map(v => v.toFixed(7)).join(',');
 const nat = (p: {x: number; y: number}) => [+(p.x - src.anchorRD[0]).toFixed(2), +(src.anchorRD[1] - p.y).toFixed(2)];
 const setbackArg = process.argv.find(a => a === '--setback' || a.startsWith('--setback='));
