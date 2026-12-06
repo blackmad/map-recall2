@@ -2,7 +2,7 @@
 
 ## Three centre blocks: Krasnapolsky's Damstraat wing, De Nieuwe Sint Jacob, Stadhouderskade 105–114 (2026-12-06)
 
-- **krasnapolsky:** the 46 m Damstraat front was a blank stone party wall. It now has ten bays of curved-glass oriels over a bronze shop base and a passage under a concrete canopy. Kit: `roundedGlassJamb` in glazing-systems-kit. The other painted Damstraat fronts of the pand are still plain shell.
+- **krasnapolsky:** the 46 m Damstraat front was a blank stone party wall. It now has ten bays of curved-glass oriels over a bronze shop base and a passage under a concrete canopy. Kit: `roundedGlassJamb` in glazing-systems-kit. The other painted Damstraat fronts of the pand are still plain shell. The model is still held (since 2026-10-13), so the wing is not in the game yet.
 - **sint-jacob-plantage** (Pi de Bruijn, 2022, 325 flats; pand 0363100012186093):
   - 7.05 m units: a brick pier base with loggias, a white band, stepped slabs, balcony stacks and a zinc mansard band.
   - Cream fronts face the Middenlaan and SE, dark brick faces SW and NW. Pale walls need a measured tint in `material-slot-tags.ts`, or the city look pulls them into its brick range.

@@ -1,0 +1,58 @@
+{
+ "about": "What's New 2026-12-06 round 2 (tests/e2e/whats-new-pair.spec.ts). before.ref 1f510ca6fe is main before the round-2 build. Own engine, cockpit view, HUD off; standpoints on streets-routing.json ways (off-road standpoints get pushed onto the nearest path and turned along it). Sint Jacob from the Plantage Middenlaan in front of the NE (30 deg) front at zoom 0.55, target widened to the whole block (it fills the frame, so the default box called its own front changed context); Stadhouderskade 105-114 from the Nicolaas Witsenkade across the Singelgracht, facing its north (6 deg) front. Krasnapolsky not shot: its catalogue entry is status held, so the game never places the GLB (stripping it changed 0.0-0.1 % at seven Damstraat and Dam poses).",
+ "pairs": [
+  {
+   "name": "sint-jacob-plantage",
+   "centre": [
+    4.91455519,
+    52.36487254
+   ],
+   "standDeg": 30.11,
+   "standM": 55.3,
+   "before": {
+    "ref": "1f510ca6fe"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.85
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.55
+  },
+  {
+   "name": "stadhouderskade-105-114",
+   "centre": [
+    4.89706293,
+    52.35731165
+   ],
+   "standDeg": 10.39,
+   "standM": 95.8,
+   "before": {
+    "ref": "1f510ca6fe"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit"
+  }
+ ]
+}

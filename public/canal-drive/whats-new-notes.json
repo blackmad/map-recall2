@@ -3,6 +3,42 @@
   "notes": [
     {
       "date": "2026-12-06",
+      "title": "De Nieuwe Sint Jacob on the Plantage Middenlaan",
+      "text": "The big housing block at Plantage Middenlaan 50–54 was a generic brown block with curved bays. It now has its cream fronts with rows of balconies, the brick pier base with deep loggias, the white band, the zinc mansard and the old chapel in the courtyard.",
+      "where": [
+        4.9146,
+        52.3649
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-sint-jacob-plantage.jpg",
+          "alt": "De Nieuwe Sint Jacob before and after",
+          "caption": "Before | after: the Plantage Middenlaan front.",
+          "guard": {
+            "panels": 2,
+            "reason": "before | after; the dark gutter is not detected against the grey roof"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Stadhouderskade 105–114 gets its separate fronts",
+      "text": "The stretch of the Stadhouderskade by the Albert Cuyp end was one long generic brick block. It is now the row it really is: the red-brick block with white courses, the narrow dark and pale fronts over their shops, and the Albert Heijn passage through to the Gerard Doustraat.",
+      "where": [
+        4.8971,
+        52.3573
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-stadhouderskade-105-114.jpg",
+          "alt": "Stadhouderskade 105–114 before and after, across the Singelgracht",
+          "caption": "Before | after: from the Nicolaas Witsenkade."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "title": "The Paleis van Justitie on the Prinsengracht",
       "text": "The long former courthouse on the Prinsengracht, between the Leidsegracht and the Leidsestraat, was a row of plain dark houses. It now has its pale stone pavilions with tall pilasters, balustrades along the roof, three arched doors in the middle, and the red-brick 19th-century wing with its tower at the end.",
       "where": [
