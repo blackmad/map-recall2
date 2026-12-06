@@ -2852,13 +2852,13 @@
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod1": {
-      "updatedAt": "2026-12-06T11:07:16.228Z",
-      "version": "29c3414911cc0246",
+      "updatedAt": "2026-12-06T15:02:26.588Z",
+      "version": "cd4dc152280e841a",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod2": {
-      "updatedAt": "2026-12-06T11:07:16.731Z",
-      "version": "d2199bb02decbb12",
+      "updatedAt": "2026-12-06T15:02:26.588Z",
+      "version": "7a8b048203f26045",
       "dateSource": "asset-update"
     },
     "gerrit-rietveld-academie": {
@@ -3972,13 +3972,13 @@
       "dateSource": "asset-update"
     },
     "ijdock-wonen.lod1": {
-      "updatedAt": "2026-12-06T14:15:39.958Z",
-      "version": "ef58642b1784f62a",
+      "updatedAt": "2026-12-06T15:02:26.634Z",
+      "version": "f982bbabefa45d0b",
       "dateSource": "asset-update"
     },
     "ijdock-wonen.lod2": {
-      "updatedAt": "2026-12-06T14:15:40.596Z",
-      "version": "aebb2c0f6279cf92",
+      "updatedAt": "2026-12-06T15:02:26.635Z",
+      "version": "1ff741414d291e47",
       "dateSource": "asset-update"
     },
     "in-t-aepjen": {
@@ -4632,13 +4632,13 @@
       "dateSource": "asset-update"
     },
     "krasnapolsky.lod1": {
-      "updatedAt": "2026-10-13T14:31:00.080Z",
-      "version": "bde599187a2dd27a",
+      "updatedAt": "2026-12-06T15:02:26.661Z",
+      "version": "3b2536f5d18ed159",
       "dateSource": "asset-update"
     },
     "krasnapolsky.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.166Z",
-      "version": "1752d11e4189d762",
+      "updatedAt": "2026-12-06T15:02:26.661Z",
+      "version": "a23522a92519b99c",
       "dateSource": "asset-update"
     },
     "krijtberg": {
@@ -4782,13 +4782,13 @@
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod1": {
-      "updatedAt": "2026-12-06T11:10:33.588Z",
-      "version": "b7af8b0549ec4ea6",
+      "updatedAt": "2026-12-06T15:02:26.667Z",
+      "version": "bf468e89e4117a7c",
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod2": {
-      "updatedAt": "2026-12-06T11:10:34.961Z",
-      "version": "b5313ce0c2c6a29c",
+      "updatedAt": "2026-12-06T15:02:26.667Z",
+      "version": "902d53c782a4a6bf",
       "dateSource": "asset-update"
     },
     "levend-paardenmuseum": {
@@ -6021,6 +6021,21 @@
       "version": "0f29b9240ee6a613",
       "dateSource": "asset-update"
     },
+    "oosterdokseiland-wonen": {
+      "updatedAt": "2026-12-06T17:02:34.008Z",
+      "version": "d4a247332c96f347",
+      "dateSource": "asset-update"
+    },
+    "oosterdokseiland-wonen.lod1": {
+      "updatedAt": "2026-12-06T17:01:32.137Z",
+      "version": "90073e1c7ad1b1d9",
+      "dateSource": "asset-update"
+    },
+    "oosterdokseiland-wonen.lod2": {
+      "updatedAt": "2026-12-06T17:01:34.582Z",
+      "version": "69052129f28e1a47",
+      "dateSource": "asset-update"
+    },
     "oosterkerk": {
       "updatedAt": "2026-10-20T10:17:05.205Z",
       "version": "35e0014538b7aa5d",
@@ -6807,13 +6822,13 @@
       "dateSource": "asset-update"
     },
     "rechtbank-amsterdam.lod1": {
-      "updatedAt": "2026-12-06T11:10:33.626Z",
-      "version": "8444a2cee585184c",
+      "updatedAt": "2026-12-06T15:02:27.158Z",
+      "version": "6635d0ac7fbe5b3a",
       "dateSource": "asset-update"
     },
     "rechtbank-amsterdam.lod2": {
-      "updatedAt": "2026-12-06T11:10:35.581Z",
-      "version": "040b7d121205a9ba",
+      "updatedAt": "2026-12-06T15:02:27.158Z",
+      "version": "d5f99b23d3d20e47",
       "dateSource": "asset-update"
     },
     "red-light-secrets": {
@@ -7402,13 +7417,13 @@
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage.lod1": {
-      "updatedAt": "2026-12-06T11:23:57.328Z",
-      "version": "c23589addb65a5a3",
+      "updatedAt": "2026-12-06T15:02:27.192Z",
+      "version": "360acf49b9298b7e",
       "dateSource": "asset-update"
     },
     "sint-jacob-plantage.lod2": {
-      "updatedAt": "2026-12-06T11:23:59.368Z",
-      "version": "4a9e53b566de5409",
+      "updatedAt": "2026-12-06T15:02:27.192Z",
+      "version": "301049c8c0f22b76",
       "dateSource": "asset-update"
     },
     "sint-jorishof": {
@@ -7702,13 +7717,13 @@
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod1": {
-      "updatedAt": "2026-12-06T11:35:28.755Z",
-      "version": "01d3d49e3a8989d5",
+      "updatedAt": "2026-12-06T15:02:27.206Z",
+      "version": "274df911b56f91ed",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod2": {
-      "updatedAt": "2026-12-06T11:35:29.948Z",
-      "version": "e28dfbb6342c49bc",
+      "updatedAt": "2026-12-06T15:02:27.206Z",
+      "version": "c57968f1c52a6373",
       "dateSource": "asset-update"
     },
     "stadhuis": {

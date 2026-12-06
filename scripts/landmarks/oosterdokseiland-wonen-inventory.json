@@ -1,0 +1,284 @@
+{
+ "schemaVersion": 1,
+ "id": "oosterdokseiland-wonen",
+ "pand": "0363100012237413",
+ "brief": "scripts/landmarks/oosterdokseiland-wonen-brief.md",
+ "signature": [
+  "odw-brick",
+  "odw-balcony-block",
+  "odw-east-grid",
+  "odw-plinth",
+  "odw-ah-sign"
+ ],
+ "walls": [
+  {
+   "tag": "w01-72",
+   "bearing": 72,
+   "lengthM": 53.9,
+   "centre": [
+    4.9067698,
+    52.3762358
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track04_Sphere_00024",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-east-grid",
+     "kind": "other",
+     "where": "the east front on the Simon Carmiggeltstraat: a light grey-beige precast concrete grid on a ~2.9 m bay, deep loggias in alternate bays, window pairs in the rest",
+     "approxSizeM": [
+      53.9,
+      44
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track04_Sphere_00024",
+     "how": "shell wall in the measured precast tone (stone slot); a 2.9 m grid of openings cut in with reveals, every other one a 1.2 m deep loggia"
+    },
+    {
+     "id": "odw-east-base",
+     "kind": "window-shape",
+     "where": "glazed lobby bays, a garage door and blank precast piers in the 4.6 m base",
+     "approxSizeM": [
+      53.9,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002632_pano_0000_000328",
+     "how": "two of every three bays cut as framed glass (one as a door from 0.15 m), the third left blank pier"
+    }
+   ]
+  },
+  {
+   "tag": "w02-251",
+   "bearing": 251,
+   "lengthM": 34.1,
+   "centre": [
+    4.905903,
+    52.3765624
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00856",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-brick",
+     "kind": "other",
+     "where": "dark grey brick over the west front, wide windows over beige panels on a 3 m storey grid",
+     "approxSizeM": [
+      34.1,
+      40
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_00860",
+     "how": "shell wall in the measured brick tone; per 3.2 m column a 2.4 x 1.65 m framed window over a beige panel, both cut in with reveals"
+    },
+    {
+     "id": "odw-plinth",
+     "kind": "window-shape",
+     "where": "two-storey shop plinth: tall glass bays between dark brick piers with a transom (Lobby bar, shops)",
+     "approxSizeM": [
+      34.1,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_00856",
+     "how": "framed glass bays 0.15-3.5 m and 3.7-5.1 m between 0.9 m piers, glass 0.3 m back"
+    }
+   ]
+  },
+  {
+   "tag": "w03-206",
+   "bearing": 206,
+   "lengthM": 21.6,
+   "centre": [
+    4.906226,
+    52.3761998
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00846",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-water-brick",
+     "kind": "other",
+     "where": "the water front west half: the same brick, wider windows grouped with beige panels; rounded corners to the west front",
+     "approxSizeM": [
+      21.6,
+      40
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000354_pano_0001_000574",
+     "how": "same brick window system as the west front; the rounded corners follow the 3DBAG shell facets (no windows on facets under 2.5 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w04-206",
+   "bearing": 206,
+   "lengthM": 21.2,
+   "centre": [
+    4.9067576,
+    52.3760472
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00838",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-balcony-block",
+     "kind": "balcony-ironwork",
+     "where": "the pale grey balcony block on the water: storey-high glass behind slab balconies with thin dark posts",
+     "approxSizeM": [
+      21.2,
+      42
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001982_pano_0000_000093",
+     "how": "pale walls with storey-high framed glass per 3.5 m bay, 1.3 m deep white slab balconies on every floor, dark 0.1 m posts at every bay edge"
+    },
+    {
+     "id": "odw-ah-sign",
+     "kind": "sign",
+     "where": "Albert Heijn lettering over the shop glass of the balcony block",
+     "approxSizeM": [
+      6,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_00838",
+     "how": "ALBERT HEIJN in pixel letters 5 cm proud over the transom, measured AH blue"
+    }
+   ]
+  },
+  {
+   "tag": "w05-251",
+   "bearing": 251,
+   "lengthM": 16.3,
+   "centre": [
+    4.9060439,
+    52.3763108
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00851",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-west-south",
+     "kind": "other",
+     "where": "the west front south part: brick, windows and balconies continuing round the rounded corner",
+     "approxSizeM": [
+      16.3,
+      40
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_00851",
+     "how": "same brick window system as w02"
+    }
+   ]
+  },
+  {
+   "tag": "w06-71",
+   "bearing": 71,
+   "lengthM": 11.9,
+   "centre": [
+    4.9066146,
+    52.3765162
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00425",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-east-glass",
+     "kind": "window-shape",
+     "where": "glass entrance hall and a precast column at the north-east corner",
+     "approxSizeM": [
+      11.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_00425",
+     "how": "the precast grid of the east front continued; the glazed base bays as on w01"
+    }
+   ]
+  },
+  {
+   "tag": "w07-206",
+   "bearing": 206,
+   "lengthM": 9.3,
+   "centre": [
+    4.9064627,
+    52.3761307
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00842",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-trainmore",
+     "kind": "sign",
+     "where": "TRAIN MORE white letters over the curved shop glass of the gym",
+     "approxSizeM": [
+      4,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_00842",
+     "how": "TRAIN MORE in white pixel letters 5 cm proud over the transom of e15"
+    }
+   ]
+  },
+  {
+   "tag": "w08-251",
+   "bearing": 251,
+   "lengthM": 6.8,
+   "centre": [
+    4.906601,
+    52.3761168
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00842",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "odw-jog",
+     "kind": "other",
+     "where": "a short jog of the balcony block with the same slab balconies",
+     "approxSizeM": [
+      6.8,
+      40
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_00842",
+     "how": "balcony block system"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG",
+   "url": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012237413",
+   "licence": "CC0"
+  }
+ ]
+}

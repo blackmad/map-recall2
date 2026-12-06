@@ -153,3 +153,17 @@ test('fitWallPlane recovers a tilted wall plane', async () => {
   const [a, b, c] = fitWallPlane([[0, 0, 0.1], [10, 0, 0.15], [10, 12, 0.03], [0, 12, -0.02]]);
   assert.ok(Math.abs(a - 0.1) < 1e-9 && Math.abs(b - 0.005) < 1e-9 && Math.abs(c + 0.01) < 1e-9, `${a} ${b} ${c}`);
 });
+
+test('weldTJunctions inserts a neighbour vertex lying on an edge, and leaves a welded shell equal', async () => {
+  const {weldTJunctions} = await import('./canal-front-kit');
+  // a 4 m tall wall at x = 0 and two stacked walls beside it at z = 0..1, split at y = 1.5
+  const tall = {type: 'WallSurface', rings: [[[0, 0, 0], [0, 0, 1], [0, 4, 1], [0, 4, 0]]]};
+  const low = {type: 'WallSurface', rings: [[[0, 0, 1], [1, 0, 1], [1, 1.5, 1], [0, 1.5, 1]]]};
+  const high = {type: 'WallSurface', rings: [[[0, 1.5, 1], [1, 1.5, 1], [1, 4, 1], [0, 4, 1]]]};
+  const out = weldTJunctions([tall, low, high]);
+  assert.deepEqual(out[0].rings[0], [[0, 0, 0], [0, 0, 1], [0, 1.5, 1], [0, 4, 1], [0, 4, 0]]);
+  assert.equal(out[1], low);
+  assert.equal(out[2], high);
+  const again = weldTJunctions(out);
+  assert.deepEqual(again.map(s => s.rings), out.map(s => s.rings));
+});

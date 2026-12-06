@@ -1,5 +1,5 @@
 {
-  "toolchain": "9f0a8598b4ba13021c24800e609b7a25d773845f4976dbbe0a5dfde85bbb6d60",
+  "toolchain": "454a3cdd65de1288b879f8fdce274fbde75cbf71118bc94d3d0cc760c1e9f28c",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -412,6 +412,7 @@
     "oost-indisch-huis": "24f20e0546123a8157e5286a216895c076ac16cdad2330478a61d374549de471",
     "oostenburgergracht-15": "be629b0cecf030a7bc4afcdc81e71120cb8573e4ebbfe8439d88c0dac69faf15",
     "oostenburgermiddenstraat-228": "eff6abec29950bcb2cb4cd84b9d9a0c13dbcdbd5809ad72b3a97439ef5eaffbc",
+    "oosterdokseiland-wonen": "1923d57764090cef539d9f47ab7d8d5b998db73a23aa01c57a03d83d8781e6be",
     "oosterkerk": "153371ca2b2bfb0248b2e4ca90a805315923273aaa1007854d142acb39075bd1",
     "oosterparkkerk": "6b20dcda82e5ffa0325cdd57d4b591853ce3c5792efc213cead3cf23a56dd0bd",
     "openbaar-ministerie-ijdok": "bbaf963725013b940bce8fb0b1063bfcd6921bb581299a8a4be63d304cf8a905",

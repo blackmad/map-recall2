@@ -7867,5 +7867,17 @@
    "bytes": 29836,
    "triangles": 1444
   }
+ },
+ "oosterdokseiland-wonen": {
+  "sourceHash": "d4a247332c96f347",
+  "buildVersion": 2,
+  "bytes": 342876,
+  "triangles": 24280,
+  "lod2": {
+   "sourceHash": "d4a247332c96f347",
+   "buildVersion": 6,
+   "bytes": 58916,
+   "triangles": 3178
+  }
  }
 }

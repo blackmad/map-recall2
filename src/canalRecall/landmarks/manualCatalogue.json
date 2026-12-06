@@ -120880,5 +120880,276 @@
     ]
    ]
   }
+ },
+ {
+  "id": "oosterdokseiland-wonen",
+  "name": "Oosterdokseiland housing block (Oosterdokskade / Harry Banninkstraat)",
+  "modelUrl": "./models/oosterdokseiland-wonen.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012237413",
+   "w1487606274",
+   "w1487606275",
+   "w1487606276",
+   "w1487606277",
+   "w1487606279",
+   "w1487606280",
+   "w1487606281",
+   "w1487606282",
+   "w1487606283",
+   "w1487606284",
+   "w1487606285"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.9063567,
+    52.37625399
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 78.5,
+   "widthMetres": 72.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.9063567,
+    52.37625399
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012237413 (3DBAG CC BY 4.0, BAG CC0: Oosterdokskade, Harry Banninkstraat 1-129, Simon Carmiggeltstraat, Oosterdoksstraat) in native east/south metres (scripts/landmarks/oosterdokseiland-wonen-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0): TMX7316010203-001982_pano_0000_000093 and _000100 (the Oosterdok water front, 2021-01-26), TMX7316010203-000354_pano_0001_000574 and _000864 (2017-07-06), recording_2025-06-17_09-10-34_00838, _00842, _00846, _00853 and _00860 (west and water-front plinth, 2025-06-17), b_20241211_1256_Track04_Sphere_00024 and TMX7316010203-002632_pano_0000_000328 (the east front, 2024 and 2022); window systems in scripts/landmarks/oosterdokseiland-wonen-builder.ts. Per wall in scripts/landmarks/oosterdokseiland-wonen-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 45,
+  "galleryView": {
+   "theta": 3.6,
+   "phi": 1.1
+  },
+  "bagYear": 2012,
+  "materialOverrides": {
+   "greyBrick": "#464c51",
+   "sandstone": "#9c978b",
+   "white": "#adb0ae",
+   "stone": "#8d8f8b",
+   "dark": "#2c2e30",
+   "blue": "#1f8ccc",
+   "glass": "#3d5463",
+   "frame": "#3b3f42",
+   "concrete": "#8e908c"
+  },
+  "attribution": {
+   "title": "Oosterdokseiland housing block, Oosterdokskade / Harry Banninkstraat, Amsterdam (2012), between the DoubleTree and the OBA",
+   "author": "Map Recall",
+   "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012237413",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the stepped perimeter ring round its courtyard deck, dark grey brick fronts with wide windows over beige panels, the two-storey glazed shop plinth, the pale balcony block on the water with slab balconies and dark posts, the precast concrete grid with deep loggias on the east front, and the TRAIN MORE and Albert Heijn signs. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9066417,
+      52.3764652
+     ],
+     [
+      4.906643,
+      52.3764654
+     ],
+     [
+      4.9065863,
+      52.3765669
+     ],
+     [
+      4.9065745,
+      52.3765691
+     ],
+     [
+      4.9065763,
+      52.376565
+     ],
+     [
+      4.9058364,
+      52.376701
+     ],
+     [
+      4.9058341,
+      52.376705
+     ],
+     [
+      4.9058219,
+      52.3767072
+     ],
+     [
+      4.9059841,
+      52.3764176
+     ],
+     [
+      4.9059951,
+      52.3764155
+     ],
+     [
+      4.9060139,
+      52.3763819
+     ],
+     [
+      4.9060052,
+      52.3763801
+     ],
+     [
+      4.9060087,
+      52.3763737
+     ],
+     [
+      4.9060302,
+      52.3763355
+     ],
+     [
+      4.9060338,
+      52.3763291
+     ],
+     [
+      4.9060552,
+      52.3762908
+     ],
+     [
+      4.9060587,
+      52.3762844
+     ],
+     [
+      4.9060802,
+      52.3762463
+     ],
+     [
+      4.9060827,
+      52.3762416
+     ],
+     [
+      4.9060898,
+      52.3762395
+     ],
+     [
+      4.9061494,
+      52.376222
+     ],
+     [
+      4.9061594,
+      52.3762192
+     ],
+     [
+      4.9062191,
+      52.3762018
+     ],
+     [
+      4.9062292,
+      52.3761989
+     ],
+     [
+      4.9062886,
+      52.3761814
+     ],
+     [
+      4.9062986,
+      52.3761786
+     ],
+     [
+      4.906359,
+      52.376161
+     ],
+     [
+      4.9063692,
+      52.376158
+     ],
+     [
+      4.9063616,
+      52.3761712
+     ],
+     [
+      4.9063853,
+      52.3761763
+     ],
+     [
+      4.9064011,
+      52.3761486
+     ],
+     [
+      4.9064115,
+      52.3761457
+     ],
+     [
+      4.9064577,
+      52.3761321
+     ],
+     [
+      4.9064679,
+      52.3761292
+     ],
+     [
+      4.9065142,
+      52.3761156
+     ],
+     [
+      4.9065243,
+      52.3761128
+     ],
+     [
+      4.9065141,
+      52.3761309
+     ],
+     [
+      4.906525,
+      52.3761332
+     ],
+     [
+      4.906528,
+      52.3761276
+     ],
+     [
+      4.9065773,
+      52.3761378
+     ],
+     [
+      4.9065743,
+      52.3761434
+     ],
+     [
+      4.9065848,
+      52.3761456
+     ],
+     [
+      4.9066172,
+      52.376088
+     ],
+     [
+      4.9066526,
+      52.3760773
+     ],
+     [
+      4.9068514,
+      52.3760192
+     ],
+     [
+      4.9068518,
+      52.3760197
+     ],
+     [
+      4.9068979,
+      52.3760064
+     ],
+     [
+      4.9068777,
+      52.3760415
+     ],
+     [
+      4.9068786,
+      52.3760417
+     ],
+     [
+      4.9066417,
+      52.3764652
+     ]
+    ]
+   ]
+  }
  }
 ]
