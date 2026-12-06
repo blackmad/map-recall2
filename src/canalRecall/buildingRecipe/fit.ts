@@ -7,7 +7,7 @@
  * width and the 3DBAG front eaves/top profile with fixed proportion rules,
  * so the same intent always fits the same geometry.
  */
-import type {CanalHouseRecipe, CanalhouseDoorPanel, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
+import type {CanalHouseRecipe, CanalhouseDoorPanel, CanalhouseDormer, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
 import type {CanalhouseGlazedBay} from '../canalhouseGlazedBay.ts';
 import {brickStripeBlocks} from './brickStripes.ts';
 import {curvedErkerDepth, curvedErkerPlan} from './erkerPlan.ts';
@@ -23,7 +23,7 @@ import {unobservedHouse, type GableType} from '../facade/houseRecord.ts';
 import {measured, type Observation} from '../facade/evidence.ts';
 import type {BuildingFacts, FrontFacts} from './facts.ts';
 import {pointInRing, roofHeightAt} from './facts.ts';
-import {PARTY_DORMER_FASCIA, PLATFORM_BALCONY_STYLES, groundPaint, ZINC_BAND, swatch, DIMINISHING_WINDOW_HEIGHTS, DARK_TYMPANUM_K, ORIEL, TIMBER_DORMER, type CanalHouseIntent, type OrielConsoleCorbel, type FrontIntent, type GableIntent, type ShopSign} from './intent.ts';
+import {DORMER_CREST, PARTY_DORMER_FASCIA, PLATFORM_BALCONY_STYLES, groundPaint, ZINC_BAND, swatch, DIMINISHING_WINDOW_HEIGHTS, DARK_TYMPANUM_K, ORIEL, TIMBER_DORMER, type CanalHouseIntent, type OrielConsoleCorbel, type FrontIntent, type GableIntent, type ShopSign} from './intent.ts';
 import {cleanRoof, type RoofCleanupReport} from './roofCleanup.ts';
 import {gableOrnaments} from './gableOrnament.ts';
 import {entablatureCornice} from './entablature.ts';
@@ -1298,7 +1298,11 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const style = front.dormerStyle ?? 'plain';
       // Pediment: a triangular trim pediment over a projecting frame. Pointed: a tall pointed roof. On a mansard the dormer
       // stands on the roof face, its front just behind the cornice.
-      const shape = (w: number) => style === 'pediment' ? {roofRiseM: round(clamp(w * 0.32, 0.4, 0.6)), frontOverhangM: 0.12} : style === 'pointed' ? {roofRiseM: round(clamp(w * 0.85, 0.8, 1.4))} : style === 'arched' ? {roofRiseM: round(clamp(w * 0.5, 0.45, 1)), frontOverhangM: 0.12, roofProfile: 'arch' as const} : style === 'box' || style === 'flat' ? {roofRiseM: 0} : {roofRiseM: 0.45};
+      const styleShape = (w: number) => style === 'pediment' ? {roofRiseM: round(clamp(w * 0.32, 0.4, 0.6)), frontOverhangM: 0.12} : style === 'pointed' ? {roofRiseM: round(clamp(w * 0.85, 0.8, 1.4))} : style === 'arched' ? {roofRiseM: round(clamp(w * 0.5, 0.45, 1)), frontOverhangM: 0.12, roofProfile: 'arch' as const} : style === 'box' || style === 'flat' ? {roofRiseM: 0} : {roofRiseM: 0.45};
+      // `dormerCrest` (Hugo de Grootkade 2-10): the measured upswept cap replaces the style's rise and pitched planes, with
+      // its finials; absent = the style's shape, byte-identical.
+      const crest = front.dormerCrest;
+      const shape = (w: number) => crest ? {...styleShape(w), roofRiseM: crest.rise, roofProfile: 'upswept' as const, ...(crest.finials ? {finials: {count: crest.finials, riseM: crest.finialRise ?? DORMER_CREST.finialRise}} : {})} : styleShape(w);
       // A brick roof box (`box`) is low: 0.75 m over the wall top, its front 5 cm behind the facade (Kinkerstraat 109-161 strip: 0.6-0.8 m).
       // A stone or timber dormer front is host material (posts, apron, head): 5 cm behind the cornice its head stands in the
       // cornice's plane and its glass was judged against the cornice (H7 r3, clercq-236681 installed: 2 parts, 0.51 m2).
@@ -1319,7 +1323,30 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const mansardCross = mansard && mansard.setbackM > 0 ? round(Math.min(mansard.heightM, (dormerSetback - 0.02) / mansard.setbackM * mansard.heightM) - (dormerFoot - mansard.bottomM)) : 0;
       const clearRoof = (fw: {apronM: number; sideM: number; headM?: number} | undefined) => mansardCross <= (fw?.apronM ?? 0) + DORMER_CLEAR_M ? fw : {...(fw ?? {sideM: DORMER_CLEAR_SIDE_M}), apronM: round(mansardCross + DORMER_CLEAR_M)};
       // A `dormerAt` span ending on the party wall keeps inside the front after rounding (bellamy-127-141 108097: 12.184 + 1.506 over 13.68993 m).
-      if (onTower.size < k) elevation.dormers = seen(Array.from({length: k * count}, (_, j) => { const {left, w} = span(j % k), sh = shape(w), lm = round(flipX(place(Math.floor(j / k), left, w), w)), wr = round(w); return {id: `dormer-${j}`, leftM: lm, widthM: lm + wr > width ? Math.floor((width - lm) * 1000) / 1000 : wr, bottomM: round(Math.max(eaves, survey.shellTopM) + (front.dormerSize?.sill ?? 0.05)), heightM: dormerHeight(sh.roofRiseM), depthM: 1.3, roofRiseM: sh.roofRiseM, ...('frontOverhangM' in sh ? {frontOverhangM: sh.frontOverhangM} : {}), ...('roofProfile' in sh ? {roofProfile: sh.roofProfile} : {}), setbackM: front.dormerSize?.setback ?? placeOnMansard.setbackM, trimWidthM: 0.07, verticalBars: front.dormerBody === 'zinc-band' ? [1 / 3, 2 / 3] : front.dormerParty ? [] : front.dormerLights ? Array.from({length: front.dormerLights - 1}, (_, i) => round((i + 1) / front.dormerLights!)) : [.5], ...(front.dormerBody === 'zinc-band' ? {bodyColour: ZINC_BAND.cheek, capColour: ZINC_BAND.cap, frontOverhangM: ZINC_BAND.capOverhangM} : {}), ...(front.dormerParty ? {partyEdge: lm + w / 2 > mw / 2 ? 'right' as const : 'left' as const, frontOverhangM: 0.12, fasciaColour: PARTY_DORMER_FASCIA.colour, fasciaHeightM: PARTY_DORMER_FASCIA.heightM} : {}), ...((fw => fw ? {frontWall: fw} : {})(clearRoof(front.dormerWindow ? {apronM: front.dormerWindow.apron, sideM: round(Math.max(0.1, (w - front.dormerWindow.light) / 2)), ...(front.dormerWindow.tall !== undefined ? {headM: round(Math.max(0, dormerHeight(sh.roofRiseM) - front.dormerWindow.apron - front.dormerWindow.tall))} : {})} : front.dormerBody === 'timber' ? {apronM: TIMBER_DORMER.apronM, sideM: round(clamp(w * TIMBER_DORMER.sideShare, TIMBER_DORMER.sideMinM, TIMBER_DORMER.sideMaxM))} : undefined))), ...(front.dormerBody === 'stone' && front.dormerWindow && style === 'pediment' ? {aedicule: true} : {}), wallSurface: front.dormerBody === 'zinc-band' ? 'stone' as const : front.dormerBody === 'zinc' ? 'roof' as const : style === 'box' && front.dormerBody !== 'stone' || front.dormerBody === 'brick' ? 'wall' as const : front.dormerBody === 'stone' || front.dormerBody === 'timber' ? 'stone' as const : 'trim' as const, roofSurface: 'roof' as const}; }).filter((_, j) => !onTower.has(j % k)));
+      if (onTower.size < k) elevation.dormers = seen(Array.from({length: k * count}, (_, j) => { const {left, w} = span(j % k), sh = shape(w), lm = round(flipX(place(Math.floor(j / k), left, w), w)), wr = round(w); return {id: `dormer-${j}`, leftM: lm, widthM: lm + wr > width ? Math.floor((width - lm) * 1000) / 1000 : wr, bottomM: round(Math.max(eaves, survey.shellTopM) + (front.dormerSize?.sill ?? 0.05)), heightM: dormerHeight(sh.roofRiseM), depthM: 1.3, roofRiseM: sh.roofRiseM, ...('frontOverhangM' in sh ? {frontOverhangM: sh.frontOverhangM} : {}), ...('roofProfile' in sh ? {roofProfile: sh.roofProfile} : {}), ...('finials' in sh ? {finials: sh.finials} : {}), setbackM: front.dormerSize?.setback ?? placeOnMansard.setbackM, trimWidthM: 0.07, verticalBars: front.dormerBody === 'zinc-band' ? [1 / 3, 2 / 3] : front.dormerParty ? [] : front.dormerLights ? Array.from({length: front.dormerLights - 1}, (_, i) => round((i + 1) / front.dormerLights!)) : [.5], ...(front.dormerBody === 'zinc-band' ? {bodyColour: ZINC_BAND.cheek, capColour: ZINC_BAND.cap, frontOverhangM: ZINC_BAND.capOverhangM} : {}), ...(front.dormerParty ? {partyEdge: lm + w / 2 > mw / 2 ? 'right' as const : 'left' as const, frontOverhangM: 0.12, fasciaColour: PARTY_DORMER_FASCIA.colour, fasciaHeightM: PARTY_DORMER_FASCIA.heightM} : {}), ...((fw => fw ? {frontWall: fw} : {})(clearRoof(front.dormerWindow ? {apronM: front.dormerWindow.apron, sideM: round(Math.max(0.1, (w - front.dormerWindow.light) / 2)), ...(front.dormerWindow.tall !== undefined ? {headM: round(Math.max(0, dormerHeight(sh.roofRiseM) - front.dormerWindow.apron - front.dormerWindow.tall))} : {})} : front.dormerBody === 'timber' ? {apronM: TIMBER_DORMER.apronM, sideM: round(clamp(w * TIMBER_DORMER.sideShare, TIMBER_DORMER.sideMinM, TIMBER_DORMER.sideMaxM))} : undefined))), ...(front.dormerBody === 'stone' && front.dormerWindow && style === 'pediment' ? {aedicule: true} : {}), wallSurface: front.dormerBody === 'zinc-band' ? 'stone' as const : front.dormerBody === 'zinc' ? 'roof' as const : style === 'box' && front.dormerBody !== 'stone' || front.dormerBody === 'brick' ? 'wall' as const : front.dormerBody === 'stone' || front.dormerBody === 'timber' ? 'stone' as const : 'trim' as const, roofSurface: 'roof' as const}; }).filter((_, j) => !onTower.has(j % k)));
+    }
+    // A dormer raised by `dormerSize.sill` stands on the roof only where the roof rises to its foot (a slope: Gorontalostraat
+    // 25-45, the front set back up the slope). Over a roof that stays under the raised foot (a flat roof behind a cornice:
+    // hdgkade-2-10, lane face-dacosta 2026-12-02, sill 0.4 m) it hovered the sill over it (GLB audit `detached`, 19 m2 parts,
+    // gap 0.28 m). There the body stands on the default foot (5 cm over the eaves) and the drop is front-wall apron, so the
+    // window sill stays where stated. A roof reaching the raised foot anywhere under the dormer: byte-identical.
+    if (elevation.dormers && front.dormerSize && front.dormerSize.sill > 0.05) {
+      const foot0 = round(Math.max(eaves, survey.shellTopM) + 0.05);
+      const roofUnder = (d: CanalhouseDormer) => {
+        let top = -Infinity;
+        for (const fx of [0.1, 0.5, 0.9]) for (const fz of [0.05, 0.5, 0.95]) {
+          const x = d.leftM + d.widthM * fx, z = -((d.setbackM ?? 0) + d.depthM * fz), lx = a[0] + ux * x + nx * z, lz = a[1] + uz * x + nz * z;
+          const h = roofHeightAt(facts.roofsRD, [lx + anchor[0], anchor[1] - lz], facts.heights.groundNAP);
+          if (h !== null) top = Math.max(top, h);
+        }
+        return top;
+      };
+      elevation.dormers = seen(elevation.dormers.value.map(d => {
+        const drop = round(d.bottomM - foot0);
+        if (drop <= 0.02 || roofUnder(d) >= d.bottomM - 0.02) return d;
+        const fw = d.frontWall ?? {apronM: 0, sideM: 0};
+        return {...d, bottomM: foot0, heightM: round(d.heightM + drop), frontWall: {...fw, apronM: round(fw.apronM + drop)}};
+      }));
     }
     // `dormerHoist`: one beam per dormer, over its frame in the pediment, from inside the dormer to `reach` in front of it.
     if (front.dormerHoist && elevation.dormers) {
@@ -1579,7 +1606,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     roof: surveyed(survey.roof), elevations, ...(intent.roof.stepWeld ? {stepWeld: true} : {}),
     simplifications: ['Facade metres fitted from intent counts and 3DBAG heights by fixed proportion rules; not rectified from photos.', ...warnings],
   };
-  return {recipe, anchorRD: anchor, facts, report: {fronts: reports, warnings, roofAllowanceM: intent.fronts.some(f => f.dormers) ? 1.9 : 0, ...(cleanup.report.actions.length ? {roofCleanup: cleanup.report} : {})}};
+  return {recipe, anchorRD: anchor, facts, report: {fronts: reports, warnings, roofAllowanceM: intent.fronts.some(f => f.dormers) ? (intent.fronts.some(f => f.dormers && f.dormerCrest) ? DORMER_CREST.allowanceM : 1.9) : 0, ...(cleanup.report.actions.length ? {roofCleanup: cleanup.report} : {})}};
 }
 
 /**

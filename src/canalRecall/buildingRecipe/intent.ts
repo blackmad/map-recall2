@@ -235,6 +235,17 @@ export type GroundBay = typeof GROUND_BAYS[number];
 /** `arched` (Kinkerstraat 22-24, 1890): a dormer under a round hood, half an ellipse as high as half its width (0.45..1 m), its round front in the dormer body colour (white with `dormerBody: "stone"`). */
 export const DORMER_STYLES = ['plain', 'pediment', 'pointed', 'box', 'flat', 'arched'] as const;
 /**
+ * `dormerCrest` (FrontIntent): the upswept cap's rise range (m) and the default
+ * finial height (m); the cap's shape is the library's DORMER_UPSWEPT. Hugo de Grootkade 4-10 on the 2022-04-29 strip: caps 0.4-0.7 m, horns and spikes 0.3-0.45 m over them.
+ */
+export const DORMER_CREST = {minRise: 0.25, maxRise: 1.4, finialRise: 0.35,
+  /**
+   * The roof gate's dormer allowance (m over the crown line + 0.3, compile `height-vs-3dbag`) for a front whose dormers carry a
+   * measured crest, instead of 1.9: on Hugo de Grootkade 4-10 the cornice projects 0.4 m and hides the dormers' lower 0.8 m,
+   * so the horns stand 2.6-2.7 m over the wall-plane eaves (16.2 m; horn tips 18.85 m as seen on the strip).
+   */
+  allowanceM: 2.6} as const;
+/**
  * Dormer body materials (`FrontIntent.dormerBody`); absent = the trim slot. `timber` (Transvaalbuurt 1911-1914,
  * Transvaalstraat 39-45, #156): a white-painted timber dormer (the trim colour) whose window sits in its own front wall, an
  * apron under it and posts beside it (library `CanalhouseDormer.frontWall`), so the glass stands clear of the roof plane
@@ -1021,6 +1032,15 @@ export interface FrontIntent {
    * Not on a mansard. Absent = byte-identical.
    */
   dormerSize?: {sill: number; rise: number; setback: number};
+  /**
+   * The upswept crest of a late-19th-c. ornate dormer (Hugo de Grootkade 2-10, about 1890: white stone dormers on the
+   * cornice under a zinc cap whose two planes sag and whose eaves flick up, the "pagoda" roof, with two horns on its ridge
+   * on 4-10 or a spike on 4-6): the pediment or pointed cap is drawn `rise` m high (0.25..1.4, instead of the style's
+   * width-derived rise) as concave planes whose eave tips flick up (canalhouseRecipes DORMER_UPSWEPT), and `finials` (1: a spike,
+   * 2: two horns leaning apart) stand `finialRise` m (0.15..0.8, default DORMER_CREST.finialRise) over the ridge. With
+   * `dormerStyle` "pediment" or "pointed". Absent = byte-identical.
+   */
+  dormerCrest?: {rise: number; finials?: 1 | 2; finialRise?: number};
   /**
    * A hoist beam out of every dormer (De Pijp 1875-1893 shop rows: Ferdinand Bolstraat 12-54, Albert Cuypstraat 138-162,
    * Van Woustraat 32-72): a timber beam painted with the dormer (the stone colour with `dormerBody: "stone"`, else the
@@ -2785,6 +2805,14 @@ function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where
     if (!f.dormers) problems.push(`${at}.dormerSize: only with dormers`);
     else if (f.roofFront === 'mansard') problems.push(`${at}.dormerSize: not on a mansard (its dormers stand on the roof face)`);
     else if (!z || typeof z !== 'object' || Object.keys(z).some(k => !['sill', 'rise', 'setback'].includes(k)) || !(typeof z.sill === 'number' && z.sill >= 0.05 && z.sill <= 2) || !(typeof z.rise === 'number' && z.rise >= 0.6 && z.rise <= 2.5) || !(typeof z.setback === 'number' && z.setback >= 0.05 && z.setback <= 2)) problems.push(`${at}.dormerSize: {sill 0.05..2 m over the eaves, rise (dormer height) 0.6..2.5 m, setback 0.05..2 m behind the facade}`);
+  }
+  if (f.dormerCrest !== undefined) {
+    const c = f.dormerCrest as {rise?: unknown; finials?: unknown; finialRise?: unknown};
+    if (!f.dormers) problems.push(`${at}.dormerCrest: only with dormers`);
+    else if (f.dormerStyle !== 'pediment' && f.dormerStyle !== 'pointed') problems.push(`${at}.dormerCrest: with dormerStyle "pediment" or "pointed"`);
+    if (!c || typeof c !== 'object' || Object.keys(c).some(k => !['rise', 'finials', 'finialRise'].includes(k)) || !(typeof c.rise === 'number' && c.rise >= DORMER_CREST.minRise && c.rise <= DORMER_CREST.maxRise)
+      || (c.finials !== undefined && c.finials !== 1 && c.finials !== 2) || (c.finialRise !== undefined && !(typeof c.finialRise === 'number' && c.finialRise >= 0.15 && c.finialRise <= 0.8)) || (c.finialRise !== undefined && c.finials === undefined))
+      problems.push(`${at}.dormerCrest: {rise ${DORMER_CREST.minRise}..${DORMER_CREST.maxRise} m, finials? 1 | 2, finialRise? 0.15..0.8 m (with finials)}`);
   }
   return problems;
 }

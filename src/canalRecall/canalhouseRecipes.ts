@@ -74,6 +74,14 @@ export function archPoints(x:number,w:number,ys:number,rise:number,inset:number,
 }
 /** A stone aedicule dormer's parts (`CanalhouseDormer.aedicule`, m): the ledge under the pediment (`lipM` past each side, `ledgeOutM` in front of the cap's front), pilasters on the front corners. */
 export const DORMER_AEDICULE={ledgeM:.2,lipM:.14,ledgeDepthM:.32,ledgeOutM:.08,pilasterM:.16,pilasterOutM:.03,pilasterDepthM:.1} as const;
+/**
+ * The upswept ("pagoda") dormer cap (`CanalhouseDormer.roofProfile: 'upswept'`, Hugo de Grootkade 2-10, about 1890): each
+ * plane's height over the body top is rise * t^sag + rise * tipLift * (1 - t)^3 (t = 0 at the eave tip, 1 at the ridge), so
+ * the planes sag and the eaves flick up; the eaves run `flareM` (at most `flareShare` of the width) past the body each side.
+ * Finials: 4-sided spikes `finialRadiusM` wide at the foot, `finialInM` behind the cap's front, horns `hornGapM` off the
+ * ridge leaning `hornLeanRad` apart.
+ */
+export const DORMER_UPSWEPT={segments:4,sag:1.7,tipLift:.3,flareM:.2,flareShare:.12,finialRadiusM:.08,finialInM:.2,hornGapM:.08,hornLeanRad:.3} as const;
 /** Strips of an arched dormer roof (`CanalhouseDormer.roofProfile: 'arch'`). */
 export const ARCH_SEGMENTS = 8;
 export interface CanalhouseDormer {
@@ -83,7 +91,9 @@ export interface CanalhouseDormer {
   /** Explicit source-visible opening in a native wall covering this dormer. */
   hostAperture?:{depthM:number};
   /** `arch`: a round (half-elliptic, `roofRiseM` high) roof over the dormer and a matching round front and back, instead of the two pitched planes (Kinkerstraat 22-24 round-hooded dormers). Absent = pitched, byte-identical. */
-  roofProfile?:'arch';
+  roofProfile?:'arch'|'upswept';
+  /** With `roofProfile: 'upswept'` (DORMER_UPSWEPT, Hugo de Grootkade 2-10): one spike or two horns standing `riseM` over the ridge. Absent = none, byte-identical. */
+  finials?:{count:1|2;riseM:number};
   /**
    * A timber dormer whose window sits in its own front wall (Transvaalbuurt 1911-1914, Transvaalstraat 39-45, #156): a solid
    * front in the body colour, `apronM` high under the window (its foot then clears the roof and the facade top it stands
@@ -840,8 +850,29 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         const overhang=d.frontOverhangM??0;finite(overhang);if(overhang<0||overhang>.3)throw Error('Unsupported dormer front overhang');
         const roofValues:number[]=[],mid=(x0+x1)/2;
         const quad=(p:number[],q:number[],r:number[],s:number[])=>roofValues.push(...p,...q,...r,...p,...r,...s);
-        if(d.roofProfile!==undefined&&d.roofProfile!=='arch')throw Error('Invalid dormer roof profile');
-        if(d.roofProfile==='arch'&&d.roofRiseM>0){
+        if(d.roofProfile!==undefined&&d.roofProfile!=='arch'&&d.roofProfile!=='upswept')throw Error('Invalid dormer roof profile');
+        if(d.finials!==undefined&&(d.roofProfile!=='upswept'||(d.finials.count!==1&&d.finials.count!==2)||!(d.finials.riseM>0&&d.finials.riseM<=1)))throw Error('Invalid dormer finials');
+        if(d.roofProfile==='upswept'&&d.roofRiseM>0){
+          // DORMER_UPSWEPT: two concave planes from the ridge to eave tips that flick up `tipLift` of the rise, `flare` past the
+          // body each side, in `segments` strips per side; the front and back gables fill from the body top to 4 cm under them.
+          const u=DORMER_UPSWEPT,rise=d.roofRiseM,flare=Math.min(u.flareM,d.widthM*u.flareShare),run=d.widthM/2+flare,n=u.segments;
+          const yAt=(t:number)=>top+rise*t**u.sag+rise*u.tipLift*(1-t)**3;
+          const pt=(k:number):[number,number]=>{const t=k<=n?k/n:(2*n-k)/n;return[x0-flare+run*k/n,yAt(t)];};
+          for(let k=0;k<2*n;k++){const [xa,ya]=pt(k),[xb,yb]=pt(k+1);quad([xa,ya,overhang],[xb,yb,overhang],[xb,yb,-d.depthM],[xa,ya,-d.depthM]);}
+          const under=(x:number)=>yAt(1-Math.abs(x-mid)/run)-.04,pts=[new T.Vector2(x0,top-.005)];
+          for(let k=0;k<=2*n;k++){const x=pt(k)[0];if(x>x0+1e-3&&x<x1-1e-3)pts.push(new T.Vector2(x,Math.max(top-.005,under(x))));}
+          pts.splice(1,0,new T.Vector2(x0,Math.max(top-.005,under(x0))));pts.push(new T.Vector2(x1,Math.max(top-.005,under(x1))),new T.Vector2(x1,top-.005));
+          const g=new T.ExtrudeGeometry(new T.Shape(pts),{depth:wall,bevelEnabled:false});g.translate(0,0,overhang-wall);add(g,wallSurface,`${label}/front-gable`,facade);
+          const back=g.clone();back.translate(0,0,-d.depthM+wall-overhang);add(back,wallSurface,`${label}/back-gable`,facade);
+          // Finials: one spike on the ridge, or two horns leaning apart, near the front of the ridge.
+          if(d.finials){
+            const {count,riseM}=d.finials,zf=overhang-Math.min(u.finialInM,d.depthM*.25);
+            for(const side of count===1?[0]:[-1,1]){
+              const g=new T.ConeGeometry(u.finialRadiusM,riseM,4);g.translate(0,riseM/2,0);g.rotateZ(-side*u.hornLeanRad);g.translate(mid+side*u.hornGapM,top+rise-.03,zf);
+              add(g,roofSurface,`${label}/finial`,facade);
+            }
+          }
+        }else if(d.roofProfile==='arch'&&d.roofRiseM>0){
           // Half-ellipse over the frame in ARCH_SEGMENTS strips; the round front and back sit 4 cm inside it (as the pitched cap below).
           const n=ARCH_SEGMENTS,hw=d.widthM/2,at=(k:number,inset:number):[number,number]=>{const a=Math.PI*(1-k/n);return[mid+Math.cos(a)*(hw-inset),top+Math.sin(a)*Math.max(.01,d.roofRiseM-inset)];};
           for(let k=0;k<n;k++){const [xa,ya]=at(k,0),[xb,yb]=at(k+1,0);quad([xa,ya,overhang],[xb,yb,overhang],[xb,yb,-d.depthM],[xa,ya,-d.depthM]);}
@@ -864,7 +895,7 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         }
         // `aedicule`: pilasters on the front corners and the entablature ledge under the pediment (DORMER_AEDICULE).
         if(d.aedicule){
-          if(!(d.roofRiseM>0)||d.roofProfile!==undefined||!d.frontWall)throw Error('Dormer aedicule needs a pitched cap and a front wall');
+          if(!(d.roofRiseM>0)||d.roofProfile==='arch'||!d.frontWall)throw Error('Dormer aedicule needs a pitched cap and a front wall');
           const a=DORMER_AEDICULE,lh=Math.min(a.ledgeM,d.heightM*.2);
           box(x0-a.lipM,top-lh,d.widthM+2*a.lipM,lh-.005,a.ledgeDepthM,overhang+a.ledgeOutM-a.ledgeDepthM/2,wallSurface,`${label}/aedicule-ledge`);
           for(const [x,side] of [[x0-a.pilasterOutM,'left'],[x1-a.pilasterM+a.pilasterOutM,'right']] as const)box(x,d.bottomM,a.pilasterM,d.heightM-lh,a.pilasterDepthM,a.pilasterDepthM/2-.02,wallSurface,`${label}/aedicule-pilaster-${side}`);

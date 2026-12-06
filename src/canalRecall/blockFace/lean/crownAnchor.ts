@@ -67,7 +67,7 @@ export const CROWN_ANCHOR = {
 export const CROWN_STRUCTURE = ['gable', 'crownAt', 'crownRise', 'crownHalf', 'crownGroups', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck',
   'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownCapRatio', 'crownCapWidth', 'crownCapCornice', 'crownBays',
   'crownEdge', 'shouldered', 'tower', 'towers'] as const;
-const DORMER_KIND = ['dormerStyle', 'dormerBody', 'dormerSize', 'dormerCap', 'dormerWindow', 'dormerLights', 'dormerHoist'] as const;
+const DORMER_KIND = ['dormerStyle', 'dormerBody', 'dormerSize', 'dormerCrest', 'dormerCap', 'dormerWindow', 'dormerLights', 'dormerHoist'] as const;
 
 type Obj = Record<string, any>;
 const q = (v: number[], p: number) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : NaN; };

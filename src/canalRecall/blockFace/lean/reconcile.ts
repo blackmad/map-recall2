@@ -114,7 +114,7 @@ const STEP_ONLY = ['crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownSte
 const CURVE_ONLY = ['crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth'];
 const GABLE_ONLY = ['crownAt', 'crownRise', 'crownFinial', 'gableOrnament', 'crownBays', 'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'atticWindowWidth', 'shouldered', 'crownEdge', 'crownHalf', ...STEP_ONLY, ...CURVE_ONLY];
 const CROWN_COPY = ['gable', 'cornice', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'crownFinial',
-  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'hoist', 'parapet', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'shouldered', 'atticWindowWidth', 'windowHead', 'windowSurround'];
+  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'hoist', 'parapet', 'dormerSize', 'dormerCrest', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'shouldered', 'atticWindowWidth', 'windowHead', 'windowSurround'];
 
 /** The gable fields of a crown moved to another kind: fields of the old kind dropped, the new kind's defaults where needed. */
 export function regable(c: Obj, read: FrontReadFields, fullWidth: boolean | undefined): Obj {
@@ -132,7 +132,7 @@ export function regable(c: Obj, read: FrontReadFields, fullWidth: boolean | unde
     // dormer gable over the middle third standing on the cornice; its rise is then measured off the strip (measuredCrown).
     if (fullWidth) { delete o.crownAt; o.cornice = 'none'; } else o.crownAt = {from: 0.33, to: 0.67};
     if (o.crownRise === undefined && read.gable !== 'shouldered') o.crownRise = 0.6;
-    delete o.dormers; delete o.dormerStyle; delete o.dormerSize; delete o.dormerBody;
+    delete o.dormers; delete o.dormerStyle; delete o.dormerSize; delete o.dormerCrest; delete o.dormerBody;
     if (o.atticWindows === undefined) o.atticWindows = 1;
   }
   return o;
