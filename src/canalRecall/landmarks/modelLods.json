@@ -7879,5 +7879,17 @@
    "bytes": 58916,
    "triangles": 3178
   }
+ },
+ "john-blankenstein-toren": {
+  "sourceHash": "9abd3436dfd87b97",
+  "buildVersion": 2,
+  "bytes": 195116,
+  "triangles": 12680,
+  "lod2": {
+   "sourceHash": "9abd3436dfd87b97",
+   "buildVersion": 6,
+   "bytes": 32920,
+   "triangles": 1401
+  }
  }
 }

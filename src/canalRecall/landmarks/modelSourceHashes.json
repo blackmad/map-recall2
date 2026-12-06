@@ -1,5 +1,5 @@
 {
-  "toolchain": "454a3cdd65de1288b879f8fdce274fbde75cbf71118bc94d3d0cc760c1e9f28c",
+  "toolchain": "f8699c67ea1970feb2b1b473be1d10a306d11c3892a1eaea1b5087d7f99cda96",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -277,6 +277,7 @@
     "jeruzalemkerk": "71d3cf882f86e59ae8388b4c62b174f186476ac1b686bece87218b2dc6d911e7",
     "jewish-museum": "3aba4ddc6b94eb7b28ab62438cb8deef3492ca29a6cdc5f73c422341f27af685",
     "jodenbreestraat-11": "9704edab02bea0c80f1a8001486fe4bf01d44cf29afda27694a976a6efec4704",
+    "john-blankenstein-toren": "fa7262d61e9c6b8c7294f65a28995dad82837dba6ccfc6be25d29462a21b644d",
     "johnny-jordaan-groep": "028104b66c70a715eb23cacfc36b5b53714f75e23894c812a192094b83d726ae",
     "joods-verzetsmonument": "0eb4e6bc79dae452ee8efbb891817efcf9cdd02bbfa7c7d5e69571e40219d4dd",
     "joodse-invalide": "1766fecb10f2c89fd676455d531568fcfe627abfdf27b967df9aeefcbea3f10c",

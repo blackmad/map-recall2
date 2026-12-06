@@ -4086,6 +4086,21 @@
       "version": "082d28bbc6a56a56",
       "dateSource": "asset-update"
     },
+    "john-blankenstein-toren": {
+      "updatedAt": "2026-12-06T17:50:18.622Z",
+      "version": "9abd3436dfd87b97",
+      "dateSource": "asset-update"
+    },
+    "john-blankenstein-toren.lod1": {
+      "updatedAt": "2026-12-06T17:29:30.325Z",
+      "version": "e6ed236d9d4c7112",
+      "dateSource": "asset-update"
+    },
+    "john-blankenstein-toren.lod2": {
+      "updatedAt": "2026-12-06T17:29:31.108Z",
+      "version": "b63fb12ed924f7a6",
+      "dateSource": "asset-update"
+    },
     "johnny-jordaan-groep": {
       "updatedAt": "2026-10-17T12:49:20.887Z",
       "version": "8a8093a144c3965a",

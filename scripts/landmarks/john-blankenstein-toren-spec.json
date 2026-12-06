@@ -1,0 +1,28 @@
+{
+ "id": "john-blankenstein-toren",
+ "name": "Housing tower, John Blankensteinstraat 1-29 (Zeeburgereiland)",
+ "heightMetres": 46,
+ "bagYear": 2017,
+ "galleryView": {
+  "theta": 0.8,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012246291 (3DBAG CC BY 4.0, BAG CC0: John Blankensteinstraat 1-29) in native east/south metres (scripts/landmarks/john-blankenstein-toren-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m: recording_2025-09-25_09-56-37_01340 (north-east), recording_2025-09-25_08-33-01_02561 (north-west), recording_2025-09-25_09-56-37_00216 (south-west), recording_2025-09-25_09-56-37_00360 (south-east), and the 2024-09-19 captures recording_2024-09-19_07-10-09_02529 and _00356; window system in scripts/landmarks/john-blankenstein-toren-builder.ts. Per wall in scripts/landmarks/john-blankenstein-toren-inventory.json.",
+ "materialOverrides": {
+  "brick": "#4a4b4a",
+  "stone": "#a7a7a2",
+  "concrete": "#a3a29c",
+  "bronze": "#2a2b2c",
+  "slate": "#8e908c",
+  "glass": "#3d5463",
+  "frame": "#3b3f42"
+ },
+ "attribution": {
+  "title": "Housing tower, John Blankensteinstraat 1-29, Zeeburgereiland, Amsterdam (2017)",
+  "author": "Map Recall",
+  "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012246291",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the 45.9 m brick tower with its 25.8 m and 13.8 m wings, the dense punched window grid of narrow pairs and wide windows, the glazed ground storey, and the scattered concrete balconies with dark bar railings cantilevered past the corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

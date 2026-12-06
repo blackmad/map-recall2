@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "id": "john-blankenstein-toren",
+ "pand": "0363100012246291",
+ "brief": "scripts/landmarks/john-blankenstein-toren-brief.md",
+ "signature": [
+  "jbt-grid-01340",
+  "jbt-balconies",
+  "jbt-setbacks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-131",
+   "bearing": 131,
+   "lengthM": 34.7,
+   "centre": [
+    4.964953,
+    52.375864
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00247",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "jbt-grid-00360",
+     "kind": "window-shape",
+     "where": "dense punched grid of dark grey-brown brick: per ~2.6 m bay a pair of narrow windows or one wide window, ~3 m storeys",
+     "approxSizeM": [
+      34.7,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00360",
+     "how": "cut into the shell walls with reveals, glass 0.2 m back; pair / wide alternating by bay and storey; frames on the wide windows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-311",
+   "bearing": 311,
+   "lengthM": 34.7,
+   "centre": [
+    4.964691,
+    52.3760035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00231",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "jbt-grid-02561",
+     "kind": "window-shape",
+     "where": "dense punched grid of dark grey-brown brick: per ~2.6 m bay a pair of narrow windows or one wide window, ~3 m storeys",
+     "approxSizeM": [
+      34.7,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_08-33-01_02561",
+     "how": "cut into the shell walls with reveals, glass 0.2 m back; pair / wide alternating by bay and storey; frames on the wide windows"
+    },
+    {
+     "id": "jbt-balconies",
+     "kind": "balcony-ironwork",
+     "where": "concrete balcony slabs about 2.8 x 1.4 m with dark bar railings, scattered up the fronts, cantilevered past the tower corners",
+     "approxSizeM": [
+      2.8,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_08-33-01_02561",
+     "how": "slab boxes with top rail, end rails and posts; seeded per front, end bays more often, end balconies run 1.1 m past the corner"
+    }
+   ]
+  },
+  {
+   "tag": "w03-221",
+   "bearing": 221,
+   "lengthM": 23.7,
+   "centre": [
+    4.964655,
+    52.375816
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00222",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "jbt-grid-00216",
+     "kind": "window-shape",
+     "where": "dense punched grid of dark grey-brown brick: per ~2.6 m bay a pair of narrow windows or one wide window, ~3 m storeys",
+     "approxSizeM": [
+      23.6,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00216",
+     "how": "cut into the shell walls with reveals, glass 0.2 m back; pair / wide alternating by bay and storey; frames on the wide windows"
+    }
+   ]
+  },
+  {
+   "tag": "w04-41",
+   "bearing": 41,
+   "lengthM": 23.6,
+   "centre": [
+    4.964989,
+    52.3760515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00240",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "jbt-grid-01340",
+     "kind": "window-shape",
+     "where": "dense punched grid of dark grey-brown brick: per ~2.6 m bay a pair of narrow windows or one wide window, ~3 m storeys",
+     "approxSizeM": [
+      23.6,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_01340",
+     "how": "cut into the shell walls with reveals, glass 0.2 m back; pair / wide alternating by bay and storey; frames on the wide windows"
+    },
+    {
+     "id": "jbt-setbacks",
+     "kind": "other",
+     "where": "the tower steps down to a 25.8 m wing on the south-east and a 13.8 m wing on the south-west",
+     "approxSizeM": [
+      23.6,
+      45.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_01340",
+     "how": "3DBAG LoD2.2 shell massing as measured"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG",
+   "url": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012246291",
+   "licence": "CC0"
+  }
+ ]
+}
