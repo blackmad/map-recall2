@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "de-walvis",
+ "pand": "0363100012076936",
+ "signature": ["folded-roof", "lifted-ends", "zinc-skin", "scattered-windows"],
+ "walls": [
+  {
+   "tag": "w-sw-237", "bearing": 237, "lengthM": 102.0, "evidence": "photo",
+   "panoId": "recording_2024-10-23_12-42-53_02784", "capturedAt": "2024-10-23", "checked": true,
+   "note": "Long south-west side on the Baron G.A. Tindalplein, also seen whole from the Ertskade in Commons 'Amsterdam - The Whale (30264491086).jpg'.",
+   "items": [
+    {"id": "folded-roof", "kind": "other", "where": "roof edge: high at both ends (31.7 m north-west, 32.2 m south-east), down to 21 m in a valley across the middle", "approxSizeM": [102, 11], "plan": "modelled", "seenIn": "recording_2024-10-23_12-42-53_02784", "how": "a ruled roof between the two long-side edge profiles, dipping to a shallow valley across the middle (3DBAG corners where the photos agree, storey counts from the 2022 panoramas where they do not); every wall's top follows it (outlineHoledWall)"},
+    {"id": "lifted-ends", "kind": "other", "where": "bottom edge: first floor (4.5 m) in the middle, rising to about three storeys under both end wings", "approxSizeM": [102, 5], "plan": "modelled", "seenIn": "TMX7316010203-002533_pano_0003_000962", "how": "the bottom of every outer wall follows the sloping soffit of the end wings"},
+    {"id": "zinc-skin", "kind": "other", "where": "all walls and the roof: pre-weathered blue-grey zinc", "approxSizeM": [102, 30], "plan": "simplified", "seenIn": "TMX7316010203-002533_pano_0003_001456", "how": "one flat zinc colour (#9aa4a6, sunlit median of the 2022 corner panorama); the shingle joints are not drawn"},
+    {"id": "scattered-windows", "kind": "window-shape", "where": "every storey: narrow lights and wide French-balcony doors in a staggered, irregular rhythm", "approxSizeM": [2.5, 2.2], "plan": "modelled", "seenIn": "recording_2024-10-23_12-42-53_02784", "how": "deterministic per-storey rhythm of 1.3 m lights and 2.5 m doors with a mullion and a rail, cut 0.22 m into the zinc"},
+    {"id": "shop-plinth", "kind": "other", "where": "ground storey under the long wings, glazed shop fronts set back under the overhang", "approxSizeM": [73, 4.5], "plan": "simplified", "seenIn": "TMX7316010203-002533_pano_0004_000123", "how": "zinc plinth wall 0.6 m back with 3.4 m glazed shop bays set in"}
+   ]
+  },
+  {
+   "tag": "w-ne-57", "bearing": 57, "lengthM": 102.0, "evidence": "photo",
+   "panoId": "TMX7316010203-002533_pano_0004_000123", "capturedAt": "2022-04-21", "checked": true,
+   "note": "Long north-east side; the roof here falls from 39.1 m at the north corner to the 21 m valley and rises to 27 m.",
+   "items": [
+    {"id": "ne-plinth", "kind": "other", "where": "ground storey shop and entrance glazing under the overhang", "approxSizeM": [73, 4.5], "plan": "simplified", "seenIn": "TMX7316010203-002533_pano_0004_000123", "how": "as the south-west plinth"}
+   ]
+  },
+  {
+   "tag": "w-nw-327", "bearing": 327, "lengthM": 51.9, "evidence": "photo",
+   "panoId": "recording_2024-10-23_12-42-53_02736", "capturedAt": "2024-10-23", "checked": true,
+   "note": "North-west end over the Ertskade / Baron G.A. Tindalplein corner: the highest end, lifted about three storeys.",
+   "items": [
+    {"id": "nw-columns", "kind": "colonnade", "where": "under the lifted end: slender round steel columns and raked struts", "approxSizeM": [52, 9.5], "plan": "simplified", "seenIn": "recording_2024-10-23_12-42-53_02736", "how": "two rows of six round columns and two raked struts under the soffit"},
+    {"id": "nw-hall", "kind": "other", "where": "glazed two-storey entrance hall under the middle of the lifted end", "approxSizeM": [18, 6], "plan": "simplified", "seenIn": "TMX7316010203-002533_pano_0003_001430", "how": "glass box with a dark frame grid, two tiers of bays"},
+    {"id": "nw-soffit", "kind": "canopy", "where": "dark underside of the lifted end, sloping up to the facade", "approxSizeM": [52, 17], "plan": "modelled", "seenIn": "recording_2024-10-23_12-42-53_02736", "how": "one sloping soffit plane, dark brown-grey"}
+   ]
+  },
+  {
+   "tag": "w-se-147", "bearing": 147, "lengthM": 51.9, "evidence": "photo",
+   "panoId": "recording_2024-10-23_12-42-53_02105", "capturedAt": "2024-10-23", "checked": true,
+   "note": "South-east end over the Ertskade quay, lifted on columns over a glazed hall.",
+   "items": [
+    {"id": "se-columns", "kind": "colonnade", "where": "under the lifted end: round columns and raked struts", "approxSizeM": [52, 8.5], "plan": "simplified", "seenIn": "recording_2024-10-23_12-42-53_02105", "how": "two rows of six round columns and two raked struts"},
+    {"id": "se-hall", "kind": "other", "where": "glazed entrance hall under the lifted end", "approxSizeM": [18, 6], "plan": "simplified", "seenIn": "recording_2024-10-23_12-42-53_02098", "how": "glass box with dark frames"},
+    {"id": "courtyard", "kind": "other", "where": "the courtyard garden, seen under the lifted ends", "approxSizeM": [73, 25], "plan": "simplified", "seenIn": "recording_2024-10-23_12-42-53_02736", "how": "the ring is open to the sky round a 73 x 25 m court (orthophoto); trees not drawn"}
+   ]
+  }
+ ],
+ "sources": [
+  {"name": "BAG pand 0363100012076936", "url": "https://service.pdok.nl/lv/bag/wfs/v2_0", "licence": "CC0"},
+  {"name": "3DBAG LoD2.2", "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012076936", "licence": "CC BY 4.0"},
+  {"name": "PDOK orthophoto Actueel_orthoHR", "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0", "licence": "CC BY 4.0"},
+  {"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/panoramas/", "licence": "CC BY 4.0"},
+  {"name": "2021 The whale,Asd (1).jpg", "url": "https://commons.wikimedia.org/wiki/File:2021_The_whale,Asd_(1).jpg", "licence": "CC BY-SA 4.0"},
+  {"name": "Amsterdam - The Whale (30264491086).jpg", "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_The_Whale_(30264491086).jpg", "licence": "CC BY 2.0"},
+  {"name": "Amsterdam - The Whale (29669094854).jpg", "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_The_Whale_(29669094854).jpg", "licence": "CC BY 2.0"},
+  {"name": "The Whale - panoramio.jpg", "url": "https://commons.wikimedia.org/wiki/File:The_Whale_-_panoramio.jpg", "licence": "CC BY 3.0"}
+ ]
+}

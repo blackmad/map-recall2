@@ -44,6 +44,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     brick: {slot: 'brick', measured: '#745d51', why: 'the dull brown brick panels between the pilasters: 0.51/0.44/0.42 (2023 strips) and 0.47/0.34-0.37/0.30-0.31 (2024 strip and panel) of the frames, mean 0.49/0.40/0.37. Was #6e4238 (0.47/0.28/0.25), far redder than the photo'},
     glass: {slot: 'glass', measured: '#1e2022', why: 'window glass: windows read 0.38-0.42 (upper) and 0.26-0.34 (bel-etage) of the frames; near-black base under the renderer sky tint (see herengracht-475 glass). Was #2f3a44, which read light blue-grey'},
   },
+  'de-walvis': {
+    concrete: {slot: 'stucco', measured: '#9aa4a6', why: 'palette name only: the pre-weathered zinc cladding of walls and roof, a light blue-grey; sunlit median #9fabab in the 2022-04-21 corner panorama TMX7316010203-002533_pano_0003_001456 (the 2024 crops carry a blue cast, #95bcc1 sunlit, #586e7b shade). Smooth sheet, so the stucco cell, not brick'},
+  },
   'kleine-trippenhuis': {
     stone: {slot: 'stone', measured: '#c5c7c5', why: 'the painted front: a light neutral grey. In both overcast crops (2023-02-20 TMX…002973_pano_0000_000115, 2023-01-13 TMX…002930_pano_0002_000000) the wall (#757776-#7d7a78, #686869-#6a6a6b) is as bright as the peak of the white window frames of Kloveniersburgwal 28 beside it (#736e6b, #686764) but neutral where they are warm (1.02/1.08/1.10); the thin frames lose ~10 % to blur, so drawn neutral at 0.92 of the authored white. A first pass at #d4d5d2 rendered in game at 1.0 of the neighbour frame peak and cool (#b1b8b9), so it was lowered to #c5c7c5. Was #e9e6dc, the frame white itself, so the frames vanished into a cream front'},
   },

@@ -1,5 +1,5 @@
 {
-  "toolchain": "91149ba2e0c73b20d0bb7937637972799d1b7bd136f079d66db2ea655fb95eae",
+  "toolchain": "fe8c6cd6f112aa823d26b243b625209a9674193d47c6963b69688a62f9f5721a",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -145,6 +145,7 @@
     "de-schreeuw-oosterpark": "d2adf113771b792de7a426ef5755a37cc714bddf476103fa32b1dfbb0e518e95",
     "de-uitkijk": "988f0a01635d51805e0e9f0f25ce7cecd41a2100e1fa12133c6a14d0ee8e4750",
     "de-valerius": "9c7ad9e04d7f12b7dc378178e3cb0bab7d8d24f9f488cf63c0be287078299bf0",
+    "de-walvis": "ae822fefeba9a82b0ef3742a9cdd4d339fee45e3571630087e72ac352be681d9",
     "de-wester": "3f2480334e56ac7f7dd4222a8857bf1ddafee09e97f04dda72438fb75a1b1a2d",
     "de-zonne-wijzer": "1d498378915f6a85898d913c300bbed997e188bd28733ce3798c4b9ddbda5f01",
     "delamar": "021838f514be487045219c6b5aca7f35b0d576ea05e547d8cc7216b253be73d4",
@@ -243,6 +244,7 @@
     "homomonument": "40ec6ceee5d289115eff4c48fa31295ad44c2697e43e97db2e99c4f176c96c50",
     "hoofdbureau-elandsgracht": "54120706731489f48d0dc499ce0e7c4fa04fc71cd965faf9c06568e72a820e7a",
     "hortus-greenhouses": "0e4554f26662aae343e7b5f17614445ae9382b8dc401db238b3ccf91cc1bf9ac",
+    "hotel-arena": "e6a19964d7f4a78a78d25f6986f01611dfb85512843dacecf8673b6d3c509700",
     "hotel-boat-and-co": "22da52bd7f3b8b5e8e5c8aca26e7336c8310ad58469086d61ac3bd9c99550bdd",
     "hotel-de-l-europe": "b750e35af235e1e9142490653db2dacbee18f7f40f16c75219d738e1ddaabd40",
     "hotel-jakarta": "b8f4f0836d4d6e1d66fbb3104b944a434c0ff076c7aa3997a12979988141bfaa",

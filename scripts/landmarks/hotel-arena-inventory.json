@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "id": "hotel-arena",
+ "pand": "0363100012236788",
+ "signature": [
+  "stepped-scroll-gables",
+  "ridge-turret",
+  "speklagen",
+  "relieving-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w-n-341",
+   "bearing": 341,
+   "lengthM": 120.0,
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002330_pano_0000_000049",
+   "capturedAt": "2021-12-22",
+   "checked": true,
+   "note": "The Mauritskade front: west wing, west pavilion, centre with the entrance risalit, east pavilion, east wing with its round corner tower, the set-back east arm.",
+   "items": [
+    {
+     "id": "stepped-scroll-gables",
+     "kind": "other",
+     "where": "the two pavilions: three-tier stepped gables over the cornice, sandstone scrolls in every step, obelisk pinnacles, three attic lights, a roundel and a crowning pediment with an urn",
+     "approxSizeM": [
+      11,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000049",
+     "how": "steppedGable tiers on the 3DBAG gable wall; scrolls and pinnacles placed by the new scrollStepGable kit (canal-front-kit scrollPlate, obelisk pinnacles)"
+    },
+    {
+     "id": "ridge-turret",
+     "kind": "tower",
+     "where": "the open timber dakruiter on the centre block's ridge over the entrance: four posts, a lead dome and a cross",
+     "approxSizeM": [
+      2,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000052",
+     "how": "the scan's 27 m turret spike replaced by a slate base, four cream posts and cornices, a lathe dome (roundTower domeProfile) and an iron cross; a sliver of the scanned ridge roof still rises beside it"
+    },
+    {
+     "id": "speklagen",
+     "kind": "other",
+     "where": "cream sandstone courses across every front, broken at the windows",
+     "approxSizeM": [
+      120,
+      0.16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000049",
+     "how": "speklagen kit runs between registered openings, a broad floor band at 5.95 m"
+    },
+    {
+     "id": "relieving-arches",
+     "kind": "window-shape",
+     "where": "segmental brick relieving arches over every window, on sandstone springers with a sandstone keystone",
+     "approxSizeM": [
+      2.1,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_11-08-39_00651",
+     "how": "relievingArches kit layout, brick arch faces, sandstone springers and keystones"
+    },
+    {
+     "id": "cross-windows",
+     "kind": "window-shape",
+     "where": "cream timber cross windows (mullion and transom) on sandstone sills",
+     "approxSizeM": [
+      1.5,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_11-08-39_00666",
+     "how": "frame plate, glass, mullion and transom; set into the brick by the window set-in pass"
+    },
+    {
+     "id": "entrance-porch",
+     "kind": "other",
+     "where": "the centre risalit's arched door between two sandstone columns, entablature and segmental pediment, steps",
+     "approxSizeM": [
+      4.2,
+      5.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002330_pano_0000_000052",
+     "how": "columns, entablature and pediment as solids; the carving in the pediment not drawn"
+    },
+    {
+     "id": "centre-dormer-gable",
+     "kind": "other",
+     "where": "the dormer gable over the risalit with scrolls and an urn finial",
+     "approxSizeM": [
+      4.6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000057",
+     "how": "two-tier stepped gable with scrollStepGable scrolls, two lights"
+    },
+    {
+     "id": "scroll-dormers",
+     "kind": "other",
+     "where": "dormers with scroll cheeks and pediments over the centre's flank bays; plain dormers with pediments over the wings",
+     "approxSizeM": [
+      1.6,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002330_pano_0000_000057",
+     "how": "the centre's flank dormers: brick front with scroll plates, a light and a pediment; the wing dormers as slate boxes with a cream front, the light drawn as a dark slate panel (a light behind the eaves line reads to the openings gate as glass buried in the roof), and a pediment"
+    },
+    {
+     "id": "corner-tower",
+     "kind": "tower",
+     "where": "the round corner tower of the east wing and the turret on the east arm, slate cones with finials",
+     "approxSizeM": [
+      4,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002330_pano_0000_000041",
+     "how": "3DBAG shell of the drums and cones; ball and spike finials added; the tower windows not drawn"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "sandstone cornice with consoles under the eaves",
+     "approxSizeM": [
+      120,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_11-08-39_00666",
+     "how": "canal-front-kit cornice and console blocks every 1.15 m"
+    },
+    {
+     "id": "pavilion-niches",
+     "kind": "other",
+     "where": "sandstone-framed blind niches with shell heads at the pavilion corners",
+     "approxSizeM": [
+      0.6,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002330_pano_0000_000049",
+     "how": "framed blind panel with a triangular head"
+    }
+   ]
+  },
+  {
+   "tag": "w-s-161",
+   "bearing": 161,
+   "lengthM": 80.0,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02426",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "The park side: the 6 m glass restaurant pavilions with green roofs and the glass-topped south-west wing.",
+   "items": [
+    {
+     "id": "glass-pavilions",
+     "kind": "other",
+     "where": "the restaurant pavilions: curtain glass between dark posts under a dark fascia",
+     "approxSizeM": [
+      27,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_10-43-25_02426",
+     "how": "glass with dark posts every 2.4 m; the green roofs drawn in slate"
+    },
+    {
+     "id": "glass-storey",
+     "kind": "other",
+     "where": "the south-west wing's curtain-glass top storey over its brick",
+     "approxSizeM": [
+      23.5,
+      5.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_12-01-53_00238",
+     "how": "glass with dark mullions every 1.5 m and a transom; the light ribbed brick below drawn as the old red brick"
+    }
+   ]
+  },
+  {
+   "tag": "w-courts",
+   "bearing": 0,
+   "lengthM": 200.0,
+   "evidence": "photo",
+   "panoId": "Zijgevel_-_Amsterdam_-_20014796_-_RCE.jpg (Commons, RCE 1976)",
+   "capturedAt": "1976",
+   "checked": true,
+   "note": "The courtyards and the 's-Gravesandestraat sides (RCE 20014796, 20014797, 20014798, 20014799).",
+   "items": [
+    {
+     "id": "courtyard-arcades",
+     "kind": "colonnade",
+     "where": "arched loggias with balustrades on the courtyard sides",
+     "approxSizeM": [
+      30,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "Zijgevel_-_Amsterdam_-_20014796_-_RCE.jpg",
+     "how": "the courtyards are closed by the ring and not seen from the street; the shell walls only",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the two courtyards are closed by the ring of wings; no street or park view reaches them"
+     }
+    },
+    {
+     "id": "chapel",
+     "kind": "other",
+     "where": "the chapel's tall arched windows on the garden side",
+     "approxSizeM": [
+      15,
+      8
+     ],
+     "plan": "simplified",
+     "seenIn": "Kapel_-_Amsterdam_-_20014799_-_RCE.jpg",
+     "how": "shell of the 3DBAG with the generic two-storey cross windows"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "BAG pand 0363100012236788",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012236788",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Amsterdam_-_Mauritskade_25_St_ElisabethGesticht.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Mauritskade_25_St_ElisabethGesticht.JPG",
+   "licence": "see file page"
+  },
+  {
+   "name": "Amsterdam_-_Sint_Elisabeth_Gesticht.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Sint_Elisabeth_Gesticht.JPG",
+   "licence": "see file page"
+  },
+  {
+   "name": "Oosterpark_met_Arena,_april_2017.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Oosterpark_met_Arena,_april_2017.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Zijgevel_-_Amsterdam_-_20014796_-_RCE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Zijgevel_-_Amsterdam_-_20014796_-_RCE.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Zijgevel_-_Amsterdam_-_20014798_-_RCE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Zijgevel_-_Amsterdam_-_20014798_-_RCE.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Voorgevel_-_Amsterdam_-_20014791_-_RCE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Voorgevel_-_Amsterdam_-_20014791_-_RCE.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Kapel_-_Amsterdam_-_20014799_-_RCE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kapel_-_Amsterdam_-_20014799_-_RCE.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Bleijs_Sint-Elizabethgesticht_Amsterdam_1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Bleijs_Sint-Elizabethgesticht_Amsterdam_1.jpg",
+   "licence": "see file page"
+  },
+  {
+   "name": "Voorgevel_naar_opnamen_uit_1976_-_Amsterdam_-_20014793_-_RCE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Voorgevel_naar_opnamen_uit_1976_-_Amsterdam_-_20014793_-_RCE.jpg",
+   "licence": "see file page"
+  }
+ ]
+}

@@ -2086,6 +2086,21 @@
       "version": "86c7e7dd4a33d8ec",
       "dateSource": "asset-update"
     },
+    "de-walvis": {
+      "updatedAt": "2026-12-06T10:34:13.671Z",
+      "version": "2ba74d27337d4cbf",
+      "dateSource": "asset-update"
+    },
+    "de-walvis.lod1": {
+      "updatedAt": "2026-12-06T10:34:35.034Z",
+      "version": "a8ebe56d37ece7d3",
+      "dateSource": "asset-update"
+    },
+    "de-walvis.lod2": {
+      "updatedAt": "2026-12-06T10:34:36.303Z",
+      "version": "d0706bdf266dd955",
+      "dateSource": "asset-update"
+    },
     "de-wester": {
       "updatedAt": "2026-10-20T09:59:56.148Z",
       "version": "5ac4f3fd46a8936c",
@@ -3569,6 +3584,21 @@
     "hortus-greenhouses.lod2": {
       "updatedAt": "2026-11-07T14:08:58.158Z",
       "version": "38ed375a7fd56b8d",
+      "dateSource": "asset-update"
+    },
+    "hotel-arena": {
+      "updatedAt": "2026-12-06T11:08:38.819Z",
+      "version": "62e8f086be548e2e",
+      "dateSource": "asset-update"
+    },
+    "hotel-arena.lod1": {
+      "updatedAt": "2026-12-06T11:09:31.661Z",
+      "version": "a34b61a947688fff",
+      "dateSource": "asset-update"
+    },
+    "hotel-arena.lod2": {
+      "updatedAt": "2026-12-06T11:09:32.314Z",
+      "version": "e631c865785a55bc",
       "dateSource": "asset-update"
     },
     "hotel-boat-and-co": {

@@ -32,6 +32,9 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // Hotel Arena, 's-Gravesandestraat 51 (large recipe): the hand landmark (lane landmarks-east-20261206) draws the former
+  // Sint Elisabeth Gesticht on the same 3DBAG shell with its gables, ridge turret and set-in cross windows.
+  'ordinary-0363100012236788': 'hotel-arena',
   // Klapmutsenveem 30-62 (large recipe, mostly blank sides): the hand landmark (lane hand-blocks-c-20261122) draws the
   // arcade warehouses and pilaster blocks of the 192 m quay front over all three 3DBAG parts.
   'ordinary-0363100012239388': 'klapmutsenveem-30',

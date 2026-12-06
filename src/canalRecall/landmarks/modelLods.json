@@ -7733,5 +7733,31 @@
    "bytes": 32240,
    "triangles": 1957
   }
+ },
+ "de-walvis": {
+  "sourceHash": "2ba74d27337d4cbf",
+  "buildVersion": 2,
+  "bytes": 224660,
+  "triangles": 15977,
+  "lod2": {
+   "sourceHash": "2ba74d27337d4cbf",
+   "buildVersion": 6,
+   "bytes": 31260,
+   "triangles": 1451
+  }
+ },
+ "hotel-arena": {
+  "sourceHash": "62e8f086be548e2e",
+  "buildVersion": 2,
+  "bytes": 93012,
+  "triangles": 5569,
+  "lod1SourceHash": "563977335fb89ad0",
+  "lod2": {
+   "sourceHash": "62e8f086be548e2e",
+   "buildVersion": 6,
+   "bytes": 19688,
+   "triangles": 763,
+   "lod1SourceHash": "563977335fb89ad0"
+  }
  }
 }

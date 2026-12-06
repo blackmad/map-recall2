@@ -1,0 +1,126 @@
+{
+ "id": "de-walvis",
+ "name": "De Walvis (The Whale)",
+ "heightMetres": 39,
+ "bagYear": 2001,
+ "galleryView": {
+  "theta": 2.4,
+  "phi": 1.25
+ },
+ "extraSuppressOsmIds": [
+  "r3694002",
+  "passage:r3694002:0",
+  "passage:r3694002:1",
+  "w1080816722",
+  "passage:w1080816722:0",
+  "passage:w1080816722:1",
+  "passage:w1080816722:2",
+  "w1080816723",
+  "w277951577"
+ ],
+ "surveyedSource": "BAG pand 0363100012076936 (BAG CC0, Baron G.A. Tindalplein / Ertskade, Sporenburg) in native east/south metres (scripts/landmarks/de-walvis-footprints.json, bag-shell-prepare.ts); roof corner and valley heights from the 3DBAG LoD2.2 roof (CC BY 4.0); courtyard from the PDOK 2025 orthophoto (Actueel_orthoHR, CC BY 4.0); underside, plinth and window rhythm read from Gemeente Amsterdam panoramas (CC BY 4.0) TMX7316010203-002533_pano_0004_000123, TMX7316010203-002533_pano_0003_001430, TMX7316010203-002533_pano_0003_001456, TMX7316010203-002533_pano_0003_000962 (2022-04-21), recording_2024-10-23_12-42-53_02784, _02736, _02105, _02098 (2024-10-23), and Wikimedia Commons photos listed in scripts/landmarks/de-walvis-inventory.json.",
+ "materialOverrides": {
+  "concrete": "#9aa4a6",
+  "bronze": "#5b5550",
+  "dark": "#2f3336",
+  "glass": "#3a4650"
+ },
+ "attribution": {
+  "title": "De Walvis (The Whale), Sporenburg, Amsterdam: zinc-clad ring of flats lifted at both ends under a folded roof (Frits van Dongen, de Architekten Cie., 2000)",
+  "author": "Map Recall",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/Category:The_Whale",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with 3DBAG roof heights (CC BY 4.0): the folded zinc roof, the lifted ends with their sloping soffits, columns, raked struts and glazed entrance halls, the set-back shop plinths, the courtyard, and windows cut through the zinc in the staggered rhythm of the facades. Read from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons photos for proportion only. No photo pixels or imported meshes."
+ },
+ "throughPassages": [
+  {
+   "axisBearing": 327,
+   "corridor": [
+    [
+     -56.66,
+     -28.342
+    ],
+    [
+     -45.42,
+     -11.2
+    ],
+    [
+     2.996,
+     -42.946
+    ],
+    [
+     -8.245,
+     -60.088
+    ]
+   ],
+   "evidence": "The north-west end is lifted 9.5 m on columns over an open plaza with the glazed entrance hall standing free under it (panoramas TMX7316010203-002533_pano_0003_000962 and _0003_001430, 2022-04-21; Commons 'Amsterdam - The Whale (30264491086).jpg'): street-height rays pass under the soffit."
+  },
+  {
+   "axisBearing": 57,
+   "corridor": [
+    [
+     -56.66,
+     -28.342
+    ],
+    [
+     -45.42,
+     -11.2
+    ],
+    [
+     2.996,
+     -42.946
+    ],
+    [
+     -8.245,
+     -60.088
+    ]
+   ],
+   "evidence": "The north-west end is lifted 9.5 m on columns over an open plaza with the glazed entrance hall standing free under it (panoramas TMX7316010203-002533_pano_0003_000962 and _0003_001430, 2022-04-21; Commons 'Amsterdam - The Whale (30264491086).jpg'): street-height rays pass under the soffit."
+  },
+  {
+   "axisBearing": 147,
+   "corridor": [
+    [
+     -5.943,
+     49.007
+    ],
+    [
+     2.556,
+     61.968
+    ],
+    [
+     50.972,
+     30.221
+    ],
+    [
+     42.473,
+     17.26
+    ]
+   ],
+   "evidence": "The south-east end is lifted 8.5 m on columns over an open plaza with its glazed hall (panoramas recording_2024-10-23_12-42-53_02105 and _02098, 2024-10-23; TMX7316010203-002533_pano_0003_001456): street-height rays pass under the soffit."
+  },
+  {
+   "axisBearing": 57,
+   "corridor": [
+    [
+     -5.943,
+     49.007
+    ],
+    [
+     2.556,
+     61.968
+    ],
+    [
+     50.972,
+     30.221
+    ],
+    [
+     42.473,
+     17.26
+    ]
+   ],
+   "evidence": "The south-east end is lifted 8.5 m on columns over an open plaza with its glazed hall (panoramas recording_2024-10-23_12-42-53_02105 and _02098, 2024-10-23; TMX7316010203-002533_pano_0003_001456): street-height rays pass under the soffit."
+  }
+ ]
+}
