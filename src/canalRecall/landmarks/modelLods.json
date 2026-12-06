@@ -7975,5 +7975,29 @@
    "bytes": 30268,
    "triangles": 1500
   }
+ },
+ "hoofdweg-wijdeveld-west": {
+  "sourceHash": "99d6870576c38d27",
+  "buildVersion": 2,
+  "bytes": 169648,
+  "triangles": 12660,
+  "lod2": {
+   "sourceHash": "99d6870576c38d27",
+   "buildVersion": 6,
+   "bytes": 27176,
+   "triangles": 1496
+  }
+ },
+ "hoofdweg-wijdeveld-oost": {
+  "sourceHash": "1370fa30cebe1229",
+  "buildVersion": 2,
+  "bytes": 154112,
+  "triangles": 10985,
+  "lod2": {
+   "sourceHash": "1370fa30cebe1229",
+   "buildVersion": 6,
+   "bytes": 27520,
+   "triangles": 1499
+  }
  }
 }

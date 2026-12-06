@@ -43,5 +43,5 @@ const out = {
 };
 const OUT = `scripts/landmarks/${id}-footprints.json`;
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
-console.log(OUT, 'panden', pands.length, 'surfaces', m.surfaces.length, 'party walls dropped', m.stats.partyDropped, 'clipped', m.stats.partyClipped,
+console.log(OUT, 'panden', pands.length, 'surfaces', m.surfaces.length, 'party walls dropped', m.stats.partyDropped, 'clipped', m.stats.partyClipped, 'trimmed', m.stats.partyTrimmed,
   'grounds', Math.min(...out.groundsNAP).toFixed(2), '..', Math.max(...out.groundsNAP).toFixed(2), 'datum', m.groundNAP);

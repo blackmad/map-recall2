@@ -9,10 +9,10 @@ import source from './hoofdweg-kramer-footprints.json';
  * Postjesweg to the Willem Schoutenstraat (gemeentelijk monument 200725, "Hoofdweg tussen Postjesweg en Willem
  * Schoutenstraat", with Kramer's matching east-side blocks; ordekaart object 15155, orde 1). Lane blocks-west-20261206.
  *
- * Two models, one per leg of the street wall (the Hoofdweg kinks at the Davisstraat, and the whole 300 m row would not fit
- * one model's budget): hoofdweg-kramer-zuid (Hoofdweg 143-191, the six-storey Postjesweg corner and 22 houses) and
- * hoofdweg-kramer-noord (Hoofdweg 193-241, 21 houses and the five-storey Willem Schoutenstraat corner). Shells: the 3DBAG
- * LoD2.2 of every pand merged by block-pands-prepare.ts (party walls dropped, heights on one datum).
+ * One model with two fronts, one per leg of the street wall (the Hoofdweg kinks at the Davisstraat): 'zuid' (Hoofdweg
+ * 143-191, the six-storey Postjesweg corner and 22 houses) and 'noord' (Hoofdweg 193-241, 21 houses and the five-storey
+ * Willem Schoutenstraat corner). Shell: the 3DBAG LoD2.2 of every pand merged by block-pands-prepare.ts (party walls
+ * dropped, heights on one datum).
  *
  * The street front, read from one rectified elevation of the whole face (block-face intake strip, Gemeente Amsterdam
  * panoramas of 2024-12-06, CC BY 4.0; b_20241206_0806_Track35/Track57 spheres), 40 px/m:
@@ -56,7 +56,7 @@ const WIN: OpenOpts = {depth: 0.16, frame: FRAME, edge: 0.06, cols: 2};
 /** A band window: two lights under a transom (the "hoge bovenlichten"). */
 const bandWin = (s: number, w: number, y: [number, number]): Win => ({s, w, y: [y[0] + 0.08, y[1] - 0.08], o: {...WIN, bars: [(y[1] - y[0] - 0.16) * 0.66]}});
 
-function frontOf(a: P2, b: P2, src: Shell): {a: P2; b: P2; n: P2; L: number} {
+export function frontOf(a: P2, b: P2, src: Shell): {a: P2; b: P2; n: P2; L: number} {
   const toN = (p: P2): P2 => [p[0] - src.anchorRD[0], -(p[1] - src.anchorRD[1])];
   const A = toN(a), B = toN(b), L = Math.hypot(B[0] - A[0], B[1] - A[1]), u: P2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
   // the street is east: the outward normal is the tangent turned right (x east, z south)
@@ -64,7 +64,7 @@ function frontOf(a: P2, b: P2, src: Shell): {a: P2; b: P2; n: P2; L: number} {
 }
 
 /** Each house's span [s0, s1] along the front: its ring vertices within 1 m of the front line. */
-function spans(src: Shell, F: {a: P2; b: P2; n: P2; L: number}): ([number, number] | null)[] {
+export function spans(src: Shell, F: {a: P2; b: P2; n: P2; L: number}): ([number, number] | null)[] {
   const u: P2 = [(F.b[0] - F.a[0]) / F.L, (F.b[1] - F.a[1]) / F.L];
   return src.nativeRings.map(r => {
     const on = r.filter(p => Math.abs((p[0] - F.a[0]) * F.n[0] + (p[1] - F.a[1]) * F.n[1]) < 1.0).map(p => (p[0] - F.a[0]) * u[0] + (p[1] - F.a[1]) * u[1]);
