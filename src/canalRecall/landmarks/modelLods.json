@@ -8203,5 +8203,29 @@
    "bytes": 32808,
    "triangles": 1499
   }
+ },
+ "stuyt-israelskade": {
+  "sourceHash": "3a6a5c75bd3ffff7",
+  "buildVersion": 2,
+  "bytes": 115404,
+  "triangles": 7246,
+  "lod2": {
+   "sourceHash": "3a6a5c75bd3ffff7",
+   "buildVersion": 6,
+   "bytes": 15300,
+   "triangles": 700
+  }
+ },
+ "stuyt-hilligaert-noord": {
+  "sourceHash": "a516a68f768542ac",
+  "buildVersion": 2,
+  "bytes": 118916,
+  "triangles": 7601,
+  "lod2": {
+   "sourceHash": "a516a68f768542ac",
+   "buildVersion": 6,
+   "bytes": 15480,
+   "triangles": 636
+  }
  }
 }

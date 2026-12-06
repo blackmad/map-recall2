@@ -37,7 +37,7 @@ import catalogue from '../../public/canal-drive/ordinary-buildings-data/catalogu
 import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryModels';
 import {
   ORDINARY_LOD1_BUILD_VERSION, ORDINARY_LOD1_MAX_TEXTURE_SIZE, ORDINARY_LOD1_MIN_ATLAS_PX, ORDINARY_LOD2_BUILD_VERSION, ORDINARY_LOD2_MAX_COLOURS,
-  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
+  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MAX_TRIANGLES_BY_ID, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
   lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url,
   type LandmarkLodEntry, type LandmarkLodRecord,
 } from '../../src/canalRecall/landmarks/landmarkLod';
@@ -500,7 +500,7 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
       skipped++; bytes.push(entry.lod2.bytes); continue;
     }
     // a lod1 source (lod1-sources.ts) is the cheap form of the same model: lod2 is baked from it too
-    const result = await bakeLod2(io, id, lod1SimplifySource(id, source), output, ratio, errorM, cap);
+    const result = await bakeLod2(io, id, lod1SimplifySource(id, source), output, ratio, errorM, cap ?? LOD2_MAX_TRIANGLES_BY_ID[id]);
     if (result === 'recipe' || result === null) {
       if (result === 'recipe') recipe++; else empty++;
       if (!stage) { delete entry.lod2; if (fs.existsSync(output)) fs.unlinkSync(output); }

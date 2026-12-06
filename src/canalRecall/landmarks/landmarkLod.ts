@@ -138,6 +138,11 @@ export const LOD2_MAX_ERROR_M = 1.25;
 export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_CAP_ERROR_M = 3;
 /**
+ * Per-model triangle caps under LOD2_MAX_TRIANGLES, for long plain blocks whose stand-in at 1,500 triangles costs twice the set's
+ * average: Stuyt's Jozef Israëlskade blocks (2026-12-07), 140 m fronts of one height, 26 KB each at 1,500 triangles.
+ */
+export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700};
+/**
  * Per-model lod2 error caps, metres, where the default eats a silhouette the user steers by: thin spires and
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */

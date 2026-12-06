@@ -1,0 +1,414 @@
+{
+ "schemaVersion": 1,
+ "id": "stuyt-israelskade",
+ "pand": "0363100012087484",
+ "brief": "scripts/landmarks/stuyt-israelskade-brief.md",
+ "signature": [
+  "portiek",
+  "oval-lights",
+  "canted-bays",
+  "balcony-stack",
+  "living-column",
+  "header-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 15.5,
+   "centre": [
+    4.8900765,
+    52.348561
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00710",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stack",
+     "kind": "balcony-ironwork",
+     "where": "the middle house: three concrete balconies on corbels with steel bar rails, French doors behind",
+     "approxSizeM": [
+      2.2,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00710",
+     "how": "balcony() slabs 2.2 x 0.85 m with bar rails, two concrete corbels under each, two-light French doors"
+    },
+    {
+     "id": "arched-gate",
+     "kind": "window-shape",
+     "where": "the round-arched gate under the balconies, dark door",
+     "approxSizeM": [
+      1.75,
+      2.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00710",
+     "how": "a 1.75 m door hole to 2.75 m with a darker brick arch band over it; the arch head is drawn as the band, the hole stays square"
+    },
+    {
+     "id": "end-portieken",
+     "kind": "window-shape",
+     "where": "single door pairs with ovals above at both ends of the middle house",
+     "approxSizeM": [
+      1.45,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00710",
+     "how": "1.45 m door holes, oval lights over them"
+    }
+   ]
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 13.2,
+   "centre": [
+    4.889586,
+    52.348686
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 12.4,
+   "centre": [
+    4.8906825,
+    52.3485805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00699",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "awnings",
+     "kind": "canopy",
+     "where": "striped and plain fabric awnings over some windows",
+     "approxSizeM": [
+      2.6,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-15_12-19-22_00699",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenants' fabric awnings"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-275",
+   "bearing": 275,
+   "lengthM": 11.5,
+   "centre": [
+    4.889482,
+    52.3486385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00723",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "lamps",
+     "kind": "lamp",
+     "where": "street lamps on poles in front of the block",
+     "approxSizeM": [
+      0.5,
+      5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-15_12-19-22_00723",
+     "skip": {
+      "reason": "not-visible",
+      "note": "street furniture, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-185",
+   "bearing": 185,
+   "lengthM": 9.6,
+   "centre": [
+    4.889793,
+    52.3485705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00715",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek",
+     "kind": "canopy",
+     "where": "the portiek: two pairs of dark doors with transom lights in a grey concrete surround ending in two low gables (shoulders 3.0 m, peaks 3.5 m)",
+     "approxSizeM": [
+      5.0,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "two 1.9 m door holes with 22 cm reveals, dark leaves, white frames and transom bar; concrete piers 8 cm proud and the M-shaped head as one extruded outline"
+    },
+    {
+     "id": "oval-lights",
+     "kind": "window-shape",
+     "where": "a column of upright oval stair lights over each door pair, 0.62 x 0.86 m at 4.8, 7.9 and 10.9 m, each under a brick rowlock arch",
+     "approxSizeM": [
+      0.62,
+      0.86
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "roundLight() masks in 0.62 x 0.86 holes with a white ring on the glass, a darker brick rowlock arch band 3 cm proud"
+    },
+    {
+     "id": "living-column",
+     "kind": "window-shape",
+     "where": "the 2.6 m three-light white window on every storey of the living-room column",
+     "approxSizeM": [
+      2.6,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "flatLayout(): 16 cm reveals, two mullions and a transom at 0.72 of the height"
+    },
+    {
+     "id": "header-band",
+     "kind": "other",
+     "where": "a band of yellow headers laid in a zigzag under the eaves, 12.0-12.5 m",
+     "approxSizeM": [
+      9.6,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "a flush ochre colour band at the average tone of the yellow and red brick; the zigzag itself is not drawn"
+    },
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "the deep white eaves box with rafter ends",
+     "approxSizeM": [
+      9.6,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "a white box 0.55 m proud along every street wall top; the rafter ends are not drawn"
+    },
+    {
+     "id": "dark-courses",
+     "kind": "other",
+     "where": "two dark brick courses over the ground storey (2.95 and 3.25 m) and a dark plinth",
+     "approxSizeM": [
+      9.6,
+      0.13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "flush dark bands in the wall"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "small white dormers with pitched tiled caps on the red roof over the window columns",
+     "approxSizeM": [
+      1.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00715",
+     "how": "de-bazel-block-kit dormer(): white front round a set-in pane, tiled cap, standing on the 3DBAG roof slope"
+    }
+   ]
+  },
+  {
+   "tag": "w06-185",
+   "bearing": 185,
+   "lengthM": 9.4,
+   "centre": [
+    4.8903575,
+    52.3485415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00706",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-6",
+   "bearing": 6,
+   "lengthM": 8.8,
+   "centre": [
+    4.890037,
+    52.3486515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.890592,
+    52.348631
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.890395,
+    52.348623
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.889777,
+    52.348654
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-5",
+   "bearing": 5,
+   "lengthM": 6.9,
+   "centre": [
+    4.8901545,
+    52.3486655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-185",
+   "bearing": 185,
+   "lengthM": 5.8,
+   "centre": [
+    4.8895715,
+    52.348582
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00718",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-185",
+   "bearing": 185,
+   "lengthM": 5.7,
+   "centre": [
+    4.890578,
+    52.34853
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00703",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "canted-bays",
+     "kind": "window-shape",
+     "where": "three-sided canted bays at the pand seams over ground, first and second storey, a balcony with a white rail on top",
+     "approxSizeM": [
+      3.1,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00703",
+     "how": "the 3DBAG bay prisms cut down to 9.65 m (shell-prisms replaceWithPrisms), windows in front and cheeks, a concrete edge and a white bar rail round the top"
+    }
+   ]
+  },
+  {
+   "tag": "w14-5",
+   "bearing": 5,
+   "lengthM": 5.2,
+   "centre": [
+    4.889875,
+    52.34866
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [
+    4.8902337,
+    52.3486515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [
+    4.8899418,
+    52.3486455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

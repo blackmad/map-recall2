@@ -1,0 +1,32 @@
+{
+ "id": "stuyt-israelskade",
+ "name": "Jozef Israëlskade housing, kade front (J. Stuyt)",
+ "heightMetres": 20,
+ "bagYear": 1923,
+ "galleryView": {
+  "theta": 0.1,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 17 BAG panden (CC0) of ordekaart object 10725 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J. Stuyt 1923), the Jozef Israëlskade front of the block between the Amstelkanaal and the Vincent van Goghstraat, merged by multi-pand-shell-prepare.ts into scripts/landmarks/stuyt-israelskade-footprints.json (native east/south metres); the front read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-07-15_12-19-22_00699, _00703, _00706, _00710, _00715, _00718, _00723 and the 2024 views recording_2024-09-04_05-35-54_03975 .. _03999 (scripts/landmarks/stuyt-israelskade-brief.md). Per wall in scripts/landmarks/stuyt-israelskade-inventory.json.",
+ "materialOverrides": {
+  "brick": "#957a70",
+  "greyBrick": "#6e4c40",
+  "blue": "#4a4544",
+  "concrete": "#a7a59d",
+  "frame": "#ebe9e2",
+  "dark": "#2a3538",
+  "stone": "#e4e2da",
+  "ochre": "#a48c68",
+  "red": "#8e4a3a",
+  "pink": "#e6e4dd",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Jozef Israëlskade housing, Amsterdam (J. Stuyt, 1923): the kade front",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of red-brown brick with dark courses, portieken with paired dark doors in a grey concrete surround with two low gables and columns of oval stair lights under rowlock arches, three-light white windows, canted bays over three storeys with balconies on top, the middle house's balcony stack over a round-arched gate, an ochre header band under a deep white eaves box, red tiled roof with white dormers. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
