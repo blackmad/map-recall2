@@ -147850,8 +147850,8 @@
       },
       "bagYear": 2012,
       "materialOverrides": {
-        "greyBrick": "#8e9584",
-        "bronze": "#645a50",
+        "greyBrick": "#5b665e",
+        "bronze": "#4a4846",
         "white": "#aaa49a",
         "blue": "#8a9396",
         "glass": "#3d5463",
@@ -148120,16 +148120,16 @@
         "depthCoverage": 1.0053214530006331
       },
       "triangles": 10097,
-      "bytes": 150036,
+      "bytes": 150040,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a49884fe8cc50773",
+        "sourceHash": "dfc47630d4f2dc66",
         "buildVersion": 2,
-        "bytes": 95060,
+        "bytes": 95064,
         "triangles": 5878
       },
       "lod2": {
-        "sourceHash": "a49884fe8cc50773",
+        "sourceHash": "dfc47630d4f2dc66",
         "buildVersion": 6,
         "bytes": 32288,
         "triangles": 1470

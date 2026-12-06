@@ -7821,12 +7821,12 @@
   }
  },
  "ijdock-wonen": {
-  "sourceHash": "a49884fe8cc50773",
+  "sourceHash": "dfc47630d4f2dc66",
   "buildVersion": 2,
-  "bytes": 95060,
+  "bytes": 95064,
   "triangles": 5878,
   "lod2": {
-   "sourceHash": "a49884fe8cc50773",
+   "sourceHash": "dfc47630d4f2dc66",
    "buildVersion": 6,
    "bytes": 32288,
    "triangles": 1470
