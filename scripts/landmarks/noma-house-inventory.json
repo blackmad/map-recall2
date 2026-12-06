@@ -1,0 +1,200 @@
+{
+ "schemaVersion": 1,
+ "id": "noma-house",
+ "pand": "0363100012247112",
+ "brief": "scripts/landmarks/noma-house-brief.md",
+ "signature": [
+  "e-window-frames",
+  "e-travertine-plinth",
+  "e-stair-slot",
+  "w-blank-end"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 60,
+   "centre": [
+    4.867924,
+    52.3368395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-13-06_01551",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-window-frames",
+     "kind": "window-shape",
+     "where": "south front of the bar: the same two-storey frames over the travertine plinth",
+     "approxSizeM": [
+      60,
+      40
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-13-06_01551",
+     "how": "module2() and plinthOps() on the south face"
+    }
+   ]
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 59.9,
+   "centre": [
+    4.8679205,
+    52.337244
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama: the north side faces the garden deck and the 5 m north range. Inferred as the south front."
+  },
+  {
+   "tag": "w03-270",
+   "bearing": 270,
+   "lengthM": 45.1,
+   "centre": [
+    4.8674825,
+    52.3370405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-13-06_01102",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "w-blank-end",
+     "kind": "window-shape",
+     "where": "west end of the 47 m bar: blank limestone with two narrow slit columns",
+     "approxSizeM": [
+      17,
+      40
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-13-06_01102",
+     "how": "0.45 m slit openings per storey row in two columns"
+    },
+    {
+     "id": "w-loggias",
+     "kind": "window-shape",
+     "where": "upper south corner of the west end: deep two-storey loggias",
+     "approxSizeM": [
+      3.4,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_10-13-06_01102",
+     "how": "two 1.8 m deep openings on the two upper frames"
+    },
+    {
+     "id": "w-low-wing",
+     "kind": "window-shape",
+     "where": "two-storey travertine west wing with tall windows and dark louvred doors",
+     "approxSizeM": [
+      27,
+      10.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_10-13-06_01102",
+     "how": "plinth openings on the 10.4 m wing, one row of upper lights; louvres drawn as glass backs"
+    },
+    {
+     "id": "w-noma-letters",
+     "kind": "lettering",
+     "where": "NoMA letters over the car-park gate, 0.5 m",
+     "approxSizeM": [
+      1.6,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-04_05-35-54_00218",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m letters by the garage door"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 45,
+   "centre": [
+    4.868362,
+    52.337043
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_02417",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-window-frames",
+     "kind": "window-shape",
+     "where": "whole front above the plinth: two-storey limestone frames, a wide and a narrow light per module, dark transom at the floor line",
+     "approxSizeM": [
+      45,
+      37
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_02417",
+     "how": "module2() openings cut with 0.35 m reveals, mirrored per frame; dark transom bars inside the reveal"
+    },
+    {
+     "id": "e-travertine-plinth",
+     "kind": "window-shape",
+     "where": "ground storey, 6.5 m: warm travertine with tall shop windows on a 3.9 m pitch",
+     "approxSizeM": [
+      45,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_02417",
+     "how": "plinth blocks in stone colour with plinthOps() openings 2.0 x 5.75 m"
+    },
+    {
+     "id": "e-stair-slot",
+     "kind": "window-shape",
+     "where": "at the bar / wing junction: a full-height glazed slot",
+     "approxSizeM": [
+      1.8,
+      40
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_02417",
+     "how": "one opening the full height of the bar on its east face at z 5.3-7.1"
+    },
+    {
+     "id": "e-shop-signs",
+     "kind": "sign",
+     "where": "shop fascia boards (Vascobelo, Fietsvoordeelshop) inside the plinth windows",
+     "approxSizeM": [
+      2,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_02417",
+     "skip": {
+      "reason": "too-small",
+      "note": "tenant boards inside the glazing, under 1 m tall"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "zuidas.nl NoMA House",
+   "url": "https://zuidas.nl/en/project/noma-house/",
+   "licence": "facts only"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
