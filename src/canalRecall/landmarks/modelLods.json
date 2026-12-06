@@ -7867,5 +7867,17 @@
    "bytes": 29836,
    "triangles": 1444
   }
+ },
+ "republica": {
+  "sourceHash": "051827c27bc2a2ff",
+  "buildVersion": 2,
+  "bytes": 190560,
+  "triangles": 12662,
+  "lod2": {
+   "sourceHash": "051827c27bc2a2ff",
+   "buildVersion": 6,
+   "bytes": 61200,
+   "triangles": 3173
+  }
  }
 }

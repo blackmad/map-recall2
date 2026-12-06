@@ -1399,6 +1399,24 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window and shop glass'},
     frame: {slot: 'frame', measured: '#2e3133', why: 'the dark aluminium window frames and shop mullions (w01/w02 crops)'},
   },
+  // Lane big-noord-west-20261206b: Republica, Papaverweg 40 (Buiksloterham, 2023). Crops in artifacts/landmark-briefs/republica
+  // (landmark-brief.ts, 33 px/m): w01-213 the plaza front (2025-09-16, sunlit), w02-33 the street front (2025-09-16, shade).
+  republica: {
+    brick: {slot: 'brick', measured: '#866e66', why: 'the recycled multicolour brick of the cafe block: red-brown with pale headers (w01-213 band over the windows #867a75-#8c7e79, piers #737365-#918983, alt crop #968a80); drawn a touch warmer than the mortar-washed mean'},
+    green: {slot: 'paint', measured: '#a3aa9f', why: 'palette name only (paint keeps the measured colour; the stone cell would warm it): the pale green-grey concrete frame of the Superlofts tower (the architects call it soft green; light grey-green in the 2025 thumbnails)'},
+    pink: {slot: 'paint', measured: '#e2e0d9', why: 'palette name only (white is an opening material to the geometry audit): the white profiled concrete of the housing block (near-saturated white in the 2025 thumbnails)'},
+    ochre: {slot: 'paint', measured: '#858582', why: 'palette name only: the weathered grey timber boards of the hotel slab (w01-213 right, boards #7f8284-#858582 between the sky reflections; w02-33 left in shade)'},
+    slate: {slot: 'paint', measured: '#4a4f53', why: 'palette name only: the dark grey panels of the north strip (w02-33 right, shade), also the corten hall\'s dark gabled roofs'},
+    stone: {slot: 'paint', measured: '#a9adae', why: 'palette name only: the light grey panels of the north strip\'s raised ground storey under its dark upper storeys (w02-33)'},
+    copper: {slot: 'paint', measured: '#7a5038', why: 'palette name only: the corten standing panels of the workshop hall (w02-33 shaded panels #615a47-#625444, lifted a step for the sunlit side; rust brown, not copper)'},
+    greyBrick: {slot: 'stone', measured: '#b9b6ae', why: 'palette name only: the light natural-stone plaza deck and the concrete plinth under the corten hall (w01-213 steps, w02-33 plinth)'},
+    bronze: {slot: 'paint', measured: '#2f2d2b', why: 'palette name only (dark is an opening material to the geometry audit): the black-brown cladding of the cafe\'s set-back top storey'},
+    dark: {slot: 'paint', measured: '#2f2d2b', why: 'palette name only: the black-brown frames and piers of the cafe glass storey, and the transom panels'},
+    canopyGlass: {slot: 'glass', measured: '#9fb2b8', why: 'palette name only: the glass balustrades of the tower loggias'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs (gravel and solar panels)'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#2e3133', why: 'the dark window frames, mullions and the corten hall\'s glazing bars (w01/w02 crops)'},
+  },
 };
 
 /**

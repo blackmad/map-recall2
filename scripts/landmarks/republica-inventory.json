@@ -1,0 +1,270 @@
+{
+ "schemaVersion": 1,
+ "id": "republica",
+ "pand": "0363100012253630",
+ "brief": "scripts/landmarks/republica-brief.md",
+ "signature": [
+  "rp-cafe-brick",
+  "rp-tower",
+  "rp-corten-gables",
+  "rp-corten-hall",
+  "rp-cafe-bays",
+  "rp-hotel-timber",
+  "rp-white-block",
+  "rp-cafe-glass-storey"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 76.4,
+   "centre": [
+    4.906763,
+    52.3965342
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-34-18_00048",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rp-cafe-brick",
+     "kind": "other",
+     "where": "the cafe block on the stepped plaza: recycled multicolour brick (red-brown with pale headers) in twelve tall bays, 3.27 m pitch, about 6 m of brick over the terrace",
+     "approxSizeM": [
+      39,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "shell walls of the cafe volume in the measured brick tint"
+    },
+    {
+     "id": "rp-cafe-bays",
+     "kind": "window-shape",
+     "where": "tall bay windows 2.0 m wide in the brick, shop glass to 2.4 m, a black transom panel, an upper light to 4.8 m",
+     "approxSizeM": [
+      2.0,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "one framed opening per bay cut into the brick with reveals, a dark transom panel set in front of the glass"
+    },
+    {
+     "id": "rp-cafe-glass-storey",
+     "kind": "window-shape",
+     "where": "the dark-framed glass storey on top of the brick, glass between narrow black piers on the bay rhythm",
+     "approxSizeM": [
+      39,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "glass per bay cut in, dark overlay on the piers and the fascia"
+    },
+    {
+     "id": "rp-cafe-top",
+     "kind": "window-shape",
+     "where": "the set-back top storey in dark cladding with glass and a railing on the roof edge",
+     "approxSizeM": [
+      30,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "dark shell walls with glass per bay; the roof-edge railing left out"
+    },
+    {
+     "id": "rp-plaza-steps",
+     "kind": "other",
+     "where": "the wide stone seating steps (\"Spanish steps\") from the street up to the plaza in front of the cafe",
+     "approxSizeM": [
+      40,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "skip": {
+      "reason": "not-visible",
+      "note": "ground works outside the BAG outline; the city ground draws the plaza"
+     }
+    },
+    {
+     "id": "rp-awnings",
+     "kind": "canopy",
+     "where": "two small dark red awnings over the cafe doors",
+     "approxSizeM": [
+      2.5,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "skip": {
+      "reason": "too-small",
+      "note": "2.5 m awnings at riding distance"
+     }
+    },
+    {
+     "id": "rp-hotel-timber",
+     "kind": "other",
+     "where": "the hotel slab at the south end of the plaza: weathered grey timber boards in storey frames, wide two-light windows staggered storey by storey, glazed ground floor under a cantilever on columns",
+     "approxSizeM": [
+      30,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "shell walls of the hotel volume in the measured timber tint, staggered framed windows, light grey storey bands, glazed ground floor"
+    },
+    {
+     "id": "rp-hotel-lettering",
+     "kind": "lettering",
+     "where": "hotel name in metal letters along the roof edge (\"STRETCH &...\", the rest cut off in the crop)",
+     "approxSizeM": [
+      10,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "skip": {
+      "reason": "temporary",
+      "note": "operator name; only partly legible in the panoramas"
+     }
+    },
+    {
+     "id": "rp-tower",
+     "kind": "tower",
+     "where": "the Superlofts tower behind the cafe: pale green-grey concrete frame, deep loggias with glass rails, the glazed rooftop sauna pavilion with a round balcony",
+     "approxSizeM": [
+      20,
+      34
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00048",
+     "how": "shell of the tower volume in the measured tint, 1.0 m deep loggias with glass rail panels per storey, glass ribbon round the 27-34 m pavilion"
+    }
+   ]
+  },
+  {
+   "tag": "w02-33",
+   "bearing": 33,
+   "lengthM": 76.4,
+   "centre": [
+    4.9073508,
+    52.3971067
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-53-44_00097",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rp-corten-hall",
+     "kind": "other",
+     "where": "the corten-steel workshop hall on the street: rust-brown standing panels on a concrete plinth",
+     "approxSizeM": [
+      24,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00097",
+     "how": "shell walls of the hall in the measured corten tint, a light concrete plinth band"
+    },
+    {
+     "id": "rp-corten-gables",
+     "kind": "crest",
+     "where": "three steep gables in the hall front, rising about 2 m over the eaves",
+     "approxSizeM": [
+      24,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00097",
+     "how": "three corten gable plates on the front over the flat 3DBAG roof"
+    },
+    {
+     "id": "rp-corten-windows",
+     "kind": "window-shape",
+     "where": "tall black-gridded workshop windows, about 3 x 6 m",
+     "approxSizeM": [
+      3,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00097",
+     "how": "framed openings cut in with reveals, mullions every 1.5 m"
+    },
+    {
+     "id": "rp-north-strip",
+     "kind": "balcony-ironwork",
+     "where": "the north strip: dark grey panels, large windows, black balconies and an outside stair on the street front",
+     "approxSizeM": [
+      30,
+      18
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-16_07-53-44_00097",
+     "how": "dark grey shell with framed windows over a light grey panelled ground storey; the slab-and-screen balconies and the outside stair left out (the balconies read as overhangs to the openings gate on this set-back shell)"
+    },
+    {
+     "id": "rp-white-block",
+     "kind": "window-shape",
+     "where": "the white concrete housing block behind (visible over the hall): a regular grid of tall windows",
+     "approxSizeM": [
+      29,
+      28
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00097",
+     "how": "shell in the measured white tint, 2.7 m grid of tall framed windows with a few dark loggias"
+    }
+   ]
+  },
+  {
+   "tag": "w03-123",
+   "bearing": 123,
+   "lengthM": 75.2,
+   "centre": [
+    4.9075321,
+    52.3966378
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-303",
+   "bearing": 303,
+   "lengthM": 36.2,
+   "centre": [
+    4.9066302,
+    52.3970254
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Republica project text (Marc Koehler Architects), e-architect",
+   "url": "https://www.e-architect.com/amsterdam/republica-buiksloterham-amsterdam-noord-housing",
+   "licence": "quoted facts only"
+  }
+ ]
+}
