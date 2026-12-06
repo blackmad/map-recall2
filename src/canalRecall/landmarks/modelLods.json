@@ -7709,5 +7709,17 @@
    "bytes": 25632,
    "triangles": 1451
   }
+ },
+ "stadhouderskade-105-114": {
+  "sourceHash": "c683f1232d344e61",
+  "buildVersion": 2,
+  "bytes": 104040,
+  "triangles": 6536,
+  "lod2": {
+   "sourceHash": "c683f1232d344e61",
+   "buildVersion": 6,
+   "bytes": 31876,
+   "triangles": 1500
+  }
  }
 }

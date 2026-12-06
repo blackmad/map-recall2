@@ -7531,6 +7531,21 @@
       "version": "4c694db9c51f2bcf",
       "dateSource": "asset-update"
     },
+    "stadhouderskade-105-114": {
+      "updatedAt": "2026-12-06T11:35:18.245Z",
+      "version": "c683f1232d344e61",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-105-114.lod1": {
+      "updatedAt": "2026-12-06T11:33:29.578Z",
+      "version": "779fbf00ac45c9f0",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-105-114.lod2": {
+      "updatedAt": "2026-12-06T11:33:30.769Z",
+      "version": "b4f614d5721640b2",
+      "dateSource": "asset-update"
+    },
     "stadhuis": {
       "updatedAt": "2026-12-05T15:52:23.185Z",
       "version": "9c2dbf672421e4d3",

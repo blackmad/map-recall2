@@ -11,7 +11,7 @@
  "materialOverrides": {
   "greyBrick": "#8d847a",
   "brick": "#ddd7cb",
-    "red": "#4e4844",
+  "red": "#4e4844",
   "stone": "#efede6",
   "dark": "#2f3336",
   "glass": "#4f5a60",
