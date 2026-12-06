@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "harmoniehof-west",
+ "pand": "0363100012147406",
+ "brief": "scripts/landmarks/harmoniehof-west-brief.md",
+ "signature": [
+  "window-grid",
+  "attic-hexagons",
+  "stair-lights",
+  "paired-doors",
+  "hoist-beams"
+ ],
+ "walls": [
+  {
+   "tag": "w-street",
+   "bearing": 326,
+   "lengthM": 10.5,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-09-29_08-09-56_00252",
+   "capturedAt": "2025-09-29",
+   "items": [
+    {
+     "id": "window-grid",
+     "kind": "window-shape",
+     "where": "wide four-light windows with a transom on a 4 m pitch, four storeys, white frames set into the brown brick",
+     "approxSizeM": [
+      2.0,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "columns() on each outer front; openings cut into the shell walls with 16 cm reveals"
+    },
+    {
+     "id": "attic-hexagons",
+     "kind": "window-shape",
+     "where": "the attic storey: small square windows paired with six-sided windows in white surrounds",
+     "approxSizeM": [
+      0.8,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "a small set-in window beside every column, every other one with a white six-sided surround (polyRing)"
+    },
+    {
+     "id": "stair-lights",
+     "kind": "window-shape",
+     "where": "tall slender stair lights of stacked small panes over the entrances, pointed white ends",
+     "approxSizeM": [
+      0.6,
+      8.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "an 8-pane opening from 0.25 to 0.8 of the eaves in every third column, white diamonds at both ends"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "paired black doors in a white surround",
+     "approxSizeM": [
+      1.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "one opening with a dark back and white frame under each stair light, a brick step"
+    },
+    {
+     "id": "hoist-beams",
+     "kind": "other",
+     "where": "hoist beams under the roof edge (register: 25)",
+     "approxSizeM": [
+      0.2,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "a grey beam 70 cm proud over every door bay"
+    },
+    {
+     "id": "roof-edge",
+     "kind": "other",
+     "where": "slightly projecting roof edge over a soldier course",
+     "approxSizeM": [
+      10,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "two bands: brick 8 cm and grey coping 14 cm proud"
+    },
+    {
+     "id": "dark-plinth",
+     "kind": "other",
+     "where": "low dark brick plinth",
+     "approxSizeM": [
+      10,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00252",
+     "how": "a dark band 8 cm proud to 0.6 m, broken at the doors"
+    }
+   ]
+  },
+  {
+   "tag": "w-court",
+   "bearing": 197,
+   "lengthM": 7,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-07-30_09-27-21_00029",
+   "capturedAt": "2025-07-30",
+   "items": [
+    {
+     "id": "rounded-corners",
+     "kind": "other",
+     "where": "the rounded corner where the court front turns",
+     "approxSizeM": [
+      3,
+      15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-27-21_00029",
+     "how": "the 3DBAG outline facets carry it; no extra rounding"
+    },
+    {
+     "id": "ivy",
+     "kind": "other",
+     "where": "ivy over the court front",
+     "approxSizeM": [
+      8,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_09-27-21_00029",
+     "skip": {
+      "reason": "temporary",
+      "note": "planting, not the building"
+     }
+    },
+    {
+     "id": "arched-entrance",
+     "kind": "other",
+     "where": "an arched entrance up a flight of steps on the court corner",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_09-27-21_00029",
+     "skip": {
+      "reason": "not-visible",
+      "note": "seen once behind a skip; position on the outline not pinned"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w-gardens",
+   "bearing": 0,
+   "lengthM": 300,
+   "evidence": "inferred",
+   "checked": true,
+   "items": [
+    {
+     "id": "garden-grid",
+     "kind": "window-shape",
+     "where": "back walls to the inner court (no photograph)",
+     "approxSizeM": [
+      300,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "3DBAG LoD2.2 shell (no photograph reaches the back walls)",
+     "how": "a plain window grid per storey"
+    }
+   ]
+  }
+ ]
+}

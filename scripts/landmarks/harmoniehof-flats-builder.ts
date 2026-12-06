@@ -1,0 +1,295 @@
+import * as T from 'three';
+import type {BuildingTools} from './cultural-builders';
+import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
+import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
+import westSource from './harmoniehof-west-footprints.json';
+import coenenSource from './harmoniehof-coenen-footprints.json';
+import staalSource from './harmoniehof-staal-footprints.json';
+
+/**
+ * The flat-roofed blocks that close the Harmoniehof court on the west and north-west (Amsterdam-Zuid), each a merged 3DBAG
+ * LoD2.2 shell of its ordekaart object's BAG panden (multi-pand-shell-prepare.ts, healed as harmoniehof-builder.ts heals the
+ * north and south blocks):
+ *  - harmoniehof-west (ordekaart 10108, rijksmonument 527817; J.C. van Epen with M.J.E. Lippits, 1922-23; 20 panden): five
+ *    storeys in brown brick under a flat roof, the top one an attic of small square windows paired with six-sided windows;
+ *    wide four-light windows on a 4 m pitch; paired black doors under tall slender stair lights with pointed ends; hoist
+ *    beams under the slightly projecting roof edge; a low dark plinth (register 527817, verbatim in hw0-brief.md).
+ *  - harmoniehof-coenen (ordekaart 10109, rijksmonument 527816; B. van den Nieuwen Amstel jr., 1925-26; 9 panden): the "red
+ *    block", four storeys of orange-red brick; wide four-light windows on a 4.25 m pitch, dark-framed basement windows; the
+ *    dark-brick canted stair towers with stacked oriels and a glazed lantern above the roof over the entrances.
+ *  - harmoniehof-staal (ordekaart 10121, rijksmonument 505677; J.F. Staal jr., 1922-24; 15 panden): four storeys in light
+ *    brown brick over a dark ground storey (register: "beganegronds donker gekleurd; de verdiepingen lichtbruin"), a modular
+ *    grid of small two-light windows on a 1.6 m pitch, round stair towers corbelled out over the entrances on the Joh. M.
+ *    Coenenstraat and rising above the roof, the block stair lights (cementijzer and wired glass) on the court side.
+ * Heights are read off the rectified Gemeente Amsterdam panoramas (CC BY 4.0, 50 px/m) as fractions of the eaves, so they
+ * follow each pand's 3DBAG wall top: hw2 w01-326 (recording_2025-09-29_08-09-56_00252), hw0 (recording_2025-07-30_09-27-21_00029),
+ * hc0 w01-56 (recording_2025-07-30_09-09-11_00341), hc1 w01-234 (_00313), hs0 w01-326 (recording_2025-09-29_08-09-56_00175),
+ * hs2 w01-326, hs1 w01-146 (recording_2025-07-30_09-09-11_00326).
+ * Not modelled: the rounded and chamfered corners beyond what the 3DBAG outline has, Coenen's second brick colour on the
+ * set-back parts, Staal's concave wall round the stair lights and its "rolled-up" dark corner, ivy, downpipes.
+ */
+type Row = [number, number];
+type Tower = {pand: number; bearing: number; frac: number; kind: 'poly' | 'round' | 'box'; len?: number};
+type Style = {
+  tag: string; brick: Col; plinth: Col; frame: Col; groundFrame: Col; trim: Col; roof: Col;
+  /** column pitch, window width and lights of the storey windows; ground-row width */ pitch: number; winW: number; cols: number; groundW: number;
+  /** storey rows as fractions of the eaves height, the ground row first */ rows: Row[];
+  /** the attic row of small windows (fraction), every other one six-sided */ attic?: Row;
+  /** a door bay (paired doors and a stair light above) every `doorEvery`-th column, counted from 1 */ doorEvery?: number;
+  /** dark brick to this height (m) over the whole ground storey; absent: a 0.6 m plinth only */ groundBand?: number;
+  towers: Tower[];
+  /** 3DBAG wall pieces left without openings (end points in plan): the openings gate reads every opening cut in these two
+   * plain 7 m pieces as outside the wall, for a reason not found in this lane, and one top light that pierces a lower roof (staal; reported) */ holdOn?: [P2, P2][];
+  /** the small grid windows: no transom bar or tiled sill drawn (Staal's 1.6 m grid, for the triangle budget) */ lean?: boolean;
+};
+
+const WIN = (o: Partial<OpenOpts>): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.07, ...o});
+
+/**
+ * A point `frac` along the longest wall of pand `k` whose outward bearing is within 12 deg of `bearing`, from the viewer's left.
+ * Consecutive ring edges in one line (0.3 m, over steps under 0.4 m) count as one wall; with `len` (the brief's wall length) the
+ * single edge or chain closest to it is taken instead of the longest.
+ */
+export function towerPoint(rings: number[][][], k: number, bearing: number, frac: number, len?: number): {p: P2; n: P2} | null {
+  const ring = rings[k];
+  let area = 0;
+  for (let i = 0; i < ring.length; i++) { const a = ring[i], c = ring[(i + 1) % ring.length]; area += a[0] * c[1] - c[0] * a[1]; }
+  const outward = (a: number[], c: number[]): P2 => { const dx = c[0] - a[0], dz = c[1] - a[1], L = Math.hypot(dx, dz) || 1; return area > 0 ? [dz / L, -dx / L] : [-dz / L, dx / L]; };
+  const bearingOf = (n: P2) => (Math.atan2(n[0], -n[1]) * 180 / Math.PI + 360) % 360;
+  const near = (n: P2, b: number, tol: number) => Math.abs(((bearingOf(n) - b + 540) % 360) - 180) <= tol;
+  let best: {p: P2; n: P2; len: number} | null = null;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], c = ring[(i + 1) % ring.length];
+    if (Math.hypot(c[0] - a[0], c[1] - a[1]) < 0.5) continue;
+    const n = outward(a, c);
+    if (!near(n, bearing, 12)) continue;
+    // grow the wall forward over short steps and collinear edges
+    let j = i + 1, end = c;
+    for (let g = 0; g < ring.length; g++) {
+      const p = ring[j % ring.length], q = ring[(j + 1) % ring.length], off = Math.abs((q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1]);
+      if (off > 0.3 && !(Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.4)) break;
+      if (off > 0.3) { j++; continue; }
+      end = q; j++;
+    }
+    for (const e of [c, end]) {
+      const L = Math.hypot(e[0] - a[0], e[1] - a[1]), score = len ? -Math.abs(L - len) : L;
+      if (best && best.len >= score) continue;
+      const t: P2 = [-n[1], n[0]], left = (a[0] - e[0]) * t[0] + (a[1] - e[1]) * t[1] > 0 ? a : e, right = left === a ? e : a;
+      best = {p: [left[0] + (right[0] - left[0]) * frac, left[1] + (right[1] - left[1]) * frac], n, len: score};
+    }
+  }
+  return best && {p: best.p, n: best.n};
+}
+
+/** A run's eaves: the length-weighted median of its wall pieces' tops (a flat-roofed front stands at one height; the lowest
+ * top, as on the hipped north and south blocks, picks a porch or a stepped corner piece). */
+export function runTop(e: Run): number | null {
+  const ps = (e.pieces ?? []).map(([p, q, h]) => ({h, l: Math.hypot(q[0] - p[0], q[1] - p[1])})).sort((x, y) => x.h - y.h);
+  const L = ps.reduce((a, v) => a + v.l, 0);
+  let acc = 0;
+  for (const v of ps) { acc += v.l; if (acc >= L / 2) return v.h; }
+  return null;
+}
+
+/** The tower's run: the outer run nearest its point (within 0.6 m of the plane, up to 1.5 m past an end; the longest on a tie). */
+function runOf(runs: Run[], t: {p: P2; n: P2}): {i: number; s: number} | null {
+  let best: {i: number; s: number; d: number; len: number} | null = null;
+  runs.forEach((e, i) => {
+    if (t.n[0] * e.n[0] + t.n[1] * e.n[1] < 0.97) return;
+    const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
+    const s = (t.p[0] - e.a[0]) * u[0] + (t.p[1] - e.a[1]) * u[1], d = Math.abs((t.p[0] - e.a[0]) * e.n[0] + (t.p[1] - e.a[1]) * e.n[1]);
+    if (d > 0.6 || s < -1.5 || s > e.len + 1.5 || e.len < 3) return;
+    if (!best || e.len > best.len) best = {i, s: Math.max(0.8, Math.min(e.len - 0.8, s)), d, len: e.len};
+  });
+  return best && {i: (best as {i: number}).i, s: (best as {s: number}).s};
+}
+
+/** Column centres of a run: as many `pitch` bays as fit with 0.3 m of brick at the ends, centred. */
+export function columns(len: number, pitch: number, w: number): number[] {
+  if (len < w + 0.6) return len >= 1.9 ? [len / 2] : [];   // a facet of a curved front: one narrower window (front() narrows it)
+  const n = Math.max(1, Math.floor((len - 0.6 - w) / pitch) + 1), s0 = (len - (n - 1) * pitch) / 2;
+  return Array.from({length: n}, (_, k) => s0 + k * pitch);
+}
+
+/** A ring of `sides` sides (outer radius r, band width wb) in a face's plane: the white six-sided window surround. */
+function polyRing(sides: number, r: number, wb: number, depth: number): T.BufferGeometry {
+  const pt = (rr: number, k: number) => new T.Vector2(rr * Math.sin(k * 2 * Math.PI / sides), rr * Math.cos(k * 2 * Math.PI / sides));
+  const outer = new T.Shape(Array.from({length: sides}, (_, k) => pt(r, k)));
+  outer.holes.push(new T.Path(Array.from({length: sides}, (_, k) => pt(r - wb, sides - k))));
+  return new T.ExtrudeGeometry(outer, {depth, bevelEnabled: false});
+}
+
+/** The canted stair tower (Coenen): a half-hexagon prism of dark brick, oriel lights per storey, a glazed lantern above the roof. */
+function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, rows: Row[]) {
+  const W = 1.8, D = 0.85, h = top + 2.6 - y0, sh = (pts: [number, number][]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z)));
+  const prism = (pts: [number, number][], hh: number) => new T.ExtrudeGeometry(sh(pts), {depth: hh, bevelEnabled: false}).rotateX(-Math.PI / 2);
+  put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, 'greyBrick');
+  slab(b, F, s, y0 - 0.22, W + 2 * D + 0.2, 0.22, D + 0.12, 'stone');                    // the white soffit the tower stands on
+  slab(b, F, s, y0 + h, W + 2 * D + 0.1, 0.14, D + 0.06, 'slate');                        // its coping
+  // oriel lights on the front face, one per storey, and the lantern band under the coping (6 cm proud of the dark brick)
+  for (const [f0, f1] of [...rows.slice(1).map(([a, c]): Row => [a * top, c * top]), [top + 0.9, top + 2.2] as Row]) {
+    slab(b, F, s, f0 + 0.08, 0.95, f1 - f0 - 0.16, 0.06, 'glass', D);
+    for (const y of [f0, f1 - 0.08]) ledgeStrip(b, F, s, y, 1.15, 0.08, 0.1, st.frame, D);
+    for (const x of [-0.535, 0.535]) ledgeStrip(b, F, s + x, f0 + 0.08, 0.08, f1 - f0 - 0.16, 0.1, st.frame, D);
+    ledgeStrip(b, F, s, f0 + 0.08, 0.06, f1 - f0 - 0.16, 0.1, st.frame, D);
+    ledgeStrip(b, F, s, f0 + (f1 - f0) * 0.72, 0.95, 0.06, 0.1, st.frame, D);
+  }
+}
+
+/** Staal's round stair tower: corbelled out over the entrance from the first floor and rising above the roof, a slit of glass. */
+function roundTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style) {
+  const r = 1.35, z = 0.25, h = top + 2.9 - y0;
+  put(b, F, new T.CylinderGeometry(r, r, h, 20, 1, false).translate(0, h / 2, z), s, y0, 0, st.brick);
+  put(b, F, new T.CylinderGeometry(r + 0.12, r + 0.12, 0.2, 20).translate(0, -0.1, z), s, y0, 0, 'stone');   // the white base ring
+  put(b, F, new T.CylinderGeometry(r + 0.04, r + 0.04, 0.12, 20).translate(0, h + 0.06, z), s, y0, 0, 'slate');
+  // the tall slit of glass on the tower's right flank, 5 cm proud of the curve
+  const a = Math.PI * 0.32, gx = Math.sin(a) * (r + 0.02), gz = z + Math.cos(a) * (r + 0.02);
+  put(b, F, new T.BoxGeometry(0.28, h - 1.6, 0.06).rotateY(a).translate(gx, (h - 1.6) / 2 + 0.9, gz), s, y0, 0, 'glass');
+}
+
+/** Staal's block stair light: a cementijzer box of small wired panes standing out of the wall over the entrance. */
+function stairBox(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style) {
+  const w = 1.3, d = 0.45, h = 0.9 * top - y0;
+  slab(b, F, s, y0, w, h, d, 'glass');
+  slab(b, F, s, y0 - 0.15, w + 0.2, 0.15, d + 0.1, st.trim);
+  slab(b, F, s, y0 + h, w + 0.2, 0.15, d + 0.1, st.trim);
+  for (let k = 1; k < 3; k++) ledgeStrip(b, F, s - w / 2 + k * w / 3, y0, 0.06, h, 0.03, st.trim, d);
+  for (let k = 1; k * 0.55 < h; k++) ledgeStrip(b, F, s, y0 + k * 0.55, w, 0.05, 0.03, st.trim, d);
+}
+
+function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean): Front {
+  const wins: Win[] = [], rows = st.rows.map(([a, c]): Row => [a * top, c * top]);
+  const facet = e.len < st.winW + 0.6, winW = facet ? Math.min(st.winW, e.len - 0.6) : st.winW, groundW = Math.min(st.groundW, winW);
+  const cols = columns(e.len, st.pitch, st.winW).filter(c => towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
+  const doors: number[] = [];
+  cols.forEach((c, k) => {
+    const door = !!st.doorEvery && cols.length >= st.doorEvery && k % st.doorEvery === st.doorEvery - 1;
+    if (door) {
+      doors.push(c);
+      wins.push({s: c, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
+      return;
+    }
+    wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, cols: Math.max(1, st.cols - 1)})});
+    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, cols: facet ? Math.max(1, st.cols - 2) : st.cols, ...(st.lean ? {} : {bars: [0.72 * (y[1] - y[0])], sill: 'slate' as Col})})});
+    if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.12})});
+  });
+  for (const t of towers) {
+    if (t.kind !== 'box') doors.push(t.s);
+  }
+  for (const d of doors) wins.push({s: d, w: 1.5, y: [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: 'dark', cols: 2, bar: 0.12}});
+  // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
+  const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
+  const spans = (e.pieces ?? []).filter(pc => pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
+  const fits = (w: Win) => spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
+  for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
+  const kept = new Set(wins.map(w => Math.round(w.s * 100)));
+  return {
+    tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n,
+    segs: [{s: [0, e.len], bands: st.groundBand ? [[st.groundBand, st.plinth], [99, st.brick]] : [[0.1, st.plinth], [99, st.brick]], wins}],
+    extra: (b: BuildingTools, F: FR) => {
+      if (!st.groundBand && e.len >= 5) {   // the low dark plinth, 8 cm proud, broken at the doors (not on short facets and returns)
+        // ends 10 cm short of the run's ends: a band end in a neighbouring front's plane z-fights it at an inside corner
+        let p0 = 0.1;
+        for (const d of [...doors.filter(d => kept.has(Math.round(d * 100))).sort((x, y) => x - y), e.len + 1]) { const p1 = Math.min(e.len - 0.1, d - 0.85); if (p1 - p0 > 0.2) longBand(b, F, p0, p1, 0.1, 0.6, 0.08, st.plinth); p0 = d + 0.85; }
+      }
+      for (const d of doors) if (kept.has(Math.round(d * 100))) slab(b, F.f, d, 0, 2.0, 0.1, 0.45, st.plinth);   // the brick step
+      // the attic's six-sided windows: a white surround round every other small window (west)
+      if (st.attic) cols.forEach((c, k) => {
+        const s = c + (k % 2 ? 0.45 : -0.45), y = (st.attic![0] + st.attic![1]) / 2 * top;
+        if (!kept.has(Math.round(s * 100)) || k % 2) return;
+        put(b, F.f, polyRing(6, 0.5, 0.11, 0.05), s, y, 0, 'stone');
+      });
+      // hoist beams under the roof edge over the door bays (west: 25 in all)
+      if (st.doorEvery) for (const d of doors) slab(b, F.f, d, top - 0.75, 0.16, 0.18, 0.7, 'slate');
+      // the stair light's pointed white ends (west)
+      if (st.doorEvery) for (const d of doors) for (const y of [0.25 * top - 0.3, 0.8 * top]) if (kept.has(Math.round(d * 100))) put(b, F.f, new T.BoxGeometry(0.42, 0.42, 0.06).rotateZ(Math.PI / 4).translate(0, 0.15, 0.03), d, y, 0, 'stone');
+      // the slightly projecting roof edge: a brick soldier course and the grey coping
+      if (F.len > 0.5) {
+        // in pieces of at most 12 m: one open-backed band along a 92 m front is a 92 m boundary loop to the audit
+        const n = Math.ceil((F.len - 0.2) / 12), step = (F.len - 0.2) / n;
+        for (let k = 0; k < n; k++) {
+          band(b, F, 0.1 + k * step, 0.1 + (k + 1) * step, top - 0.45, top - 0.2, 0.08, st.brick);
+          band(b, F, 0.1 + k * step, 0.1 + (k + 1) * step, top - 0.2, top + 0.02, 0.14, 'slate');
+        }
+      }
+    },
+  };
+}
+
+/**
+ * True when another shell wall stands 3 cm to 1.2 m in front of run `e` across the opening (a lower porch or shop piece the run
+ * passes behind): an opening cut there would hide behind it (openings gate: poke).
+ */
+function inFront(src: Shell, e: Run, w: Win): boolean {
+  const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
+  return src.surfaces.some(sf => {
+    if (sf.type !== 'WallSurface') return false;
+    const r = sf.rings[0], ds = r.map(p => (p[0] - e.a[0]) * e.n[0] + (p[2] - e.a[1]) * e.n[1]), ss = r.map(p => (p[0] - e.a[0]) * u[0] + (p[2] - e.a[1]) * u[1]);
+    const d = ds.reduce((a, v) => a + v, 0) / ds.length, ys = r.map(p => p[1]);
+    return d > 0.03 && d < 1.2 && Math.max(...ds) - Math.min(...ds) < 1.3 && Math.min(...ss) < w.s + w.w / 2 && Math.max(...ss) > w.s - w.w / 2
+      && Math.min(...ys) < w.y[1] && Math.max(...ys) > w.y[0];
+  });
+}
+
+const garden = (st: Style, yt: number): Zone => ({
+  bands: [[0.6, st.plinth], [99, st.brick]],
+  rows: st.rows.slice(1).map(([a, c]): Row => [a * yt, c * yt]).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.12, frame: st.frame, edge: 0.05}})),
+});
+
+function build(b: BuildingTools, raw: Shell, st: Style) {
+  const src = healShell(raw);
+  const pts = st.towers.map(t => ({...towerPoint(src.nativeRings, t.pand, t.bearing, t.frac, t.len)!, kind: t.kind})).filter(t => t.p);
+  const placed: {F: Frame; s: number; top: number; kind: Tower['kind']}[] = [];
+  const runs = outerRuns(src), owners = pts.map(t => runOf(runs, t));
+  const fronts = runs.map((e, i) => {
+    const top = runTop(e) ?? eaves(src, e), on = pts.flatMap((t, k) => (owners[k]?.i === i ? [{s: owners[k]!.s, kind: t.kind}] : []));
+    const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
+    for (const t of on) placed.push({F: {origin: e.a, tangent: u, n: e.n}, s: t.s, top, kind: t.kind});
+    const nearHeld = (w: Win) => (st.holdOn ?? []).some(([p, q]) => {
+      const x = e.a[0] + u[0] * w.s, z = e.a[1] + u[1] * w.s, L = Math.hypot(q[0] - p[0], q[1] - p[1]), f = ((x - p[0]) * (q[0] - p[0]) + (z - p[1]) * (q[1] - p[1])) / (L * L);
+      return f > -0.15 && f < 1.15 && Math.abs((x - p[0]) * (q[1] - p[1]) - (z - p[1]) * (q[0] - p[0])) / L < 0.5;
+    });
+    // a column within reach of a tower standing on a neighbouring run goes too (its cylinder or prism would bury it)
+    const nearTower = (w: Win) => pts.some((t, k) => owners[k] && owners[k]!.i !== i && Math.hypot(e.a[0] + u[0] * w.s - t.p[0], e.a[1] + u[1] * w.s - t.p[1]) < (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + w.w / 2);
+    return front(st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w));
+  });
+  buildHandBlock(b, {
+    src, fronts, wall: st.brick, roof: st.roof, ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
+    gridDefaults: {depth: 0.12, edge: 0.05, frame: st.frame},
+    zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
+    plain: w => w.yt - w.yb < 6 || w.len < 2.0,
+  });
+  const rows = st.rows;
+  for (const t of placed) {
+    if (t.kind === 'poly') polyTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.6, st, rows);
+    else if (t.kind === 'round') roundTower(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.4, st);
+    else stairBox(b, t.F, t.s, t.top, rows[1][0] * t.top - 0.5, st);
+  }
+}
+
+const WEST: Style = {
+  tag: 'w', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
+  pitch: 4.0, winW: 2.0, cols: 4, groundW: 2.0, doorEvery: 3,
+  rows: [[0.073, 0.168], [0.267, 0.369], [0.471, 0.571], [0.675, 0.773]], attic: [0.868, 0.912], towers: [],
+};
+const COENEN: Style = {
+  tag: 'c', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'dark', trim: 'stone', roof: 'slate',
+  pitch: 4.25, winW: 2.6, cols: 4, groundW: 1.2,
+  rows: [[0.1, 0.195], [0.293, 0.41], [0.53, 0.645], [0.77, 0.885]],
+  // hc0: pand 070818's Gerard Terborgstraat front (NE, 0.44 of 15.8 m); hc1: pand 149357's court front (SW, 0.30 of 15 m)
+  towers: [{pand: 0, bearing: 56, frac: 0.44, kind: 'poly', len: 15.8}, {pand: 8, bearing: 234, frac: 0.3, kind: 'poly', len: 15}],
+};
+const STAAL: Style = {
+  tag: 's', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
+  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, groundBand: 3.3, lean: true, holdOn: [[[77.52, -13.45], [71.88, -9.58]], [[38.98, -33.48], [32.57, -29.12]], [[84.1, -19.19], [84.26, -19.29]]],
+  rows: [[0.078, 0.2], [0.317, 0.439], [0.545, 0.675], [0.789, 0.92]],
+  // hs0 / hs2: the round towers over the entrances of panden 065812 and 112467 (NW, 0.53 of 17.3 m); hs1: the stair light of
+  // pand 134792's court front (SE, 0.6 of 19.5 m)
+  towers: [{pand: 0, bearing: 326, frac: 0.53, kind: 'round', len: 17.3}, {pand: 10, bearing: 326, frac: 0.55, kind: 'round', len: 17.3}, {pand: 12, bearing: 146, frac: 0.6, kind: 'box', len: 19.5}],
+};
+
+export const buildHarmoniehofWest = (_w: number, _d: number, b: BuildingTools) => build(b, westSource as unknown as Shell, WEST);
+export const buildHarmoniehofCoenen = (_w: number, _d: number, b: BuildingTools) => build(b, coenenSource as unknown as Shell, COENEN);
+export const buildHarmoniehofStaal = (_w: number, _d: number, b: BuildingTools) => build(b, staalSource as unknown as Shell, STAAL);

@@ -52,3 +52,13 @@ test('snapAcrossPands closes a seam between panden but never moves one pand on i
   const same = [wall(0, 0, 10, 0, 9), wall(10.04, 0, 20, 0, 9)];
   assert.deepEqual(snapAcrossPands(same, [0, 0]), same);
 });
+
+test('a step wall at a seam faces the street and stays, though it lies on the neighbour\'s outline', () => {
+  // A stands 0.12 m ahead of B (inside the 0.15 m outline tolerance): A's step wall at x = 10 lies on B's outline but has the
+  // street behind it, so it stays; the shared walls further back are dropped from both
+  const A2 = [[0, -0.12], [10, -0.12], [10, 8], [0, 8]];
+  const r = dropPartyWalls([A2, B], [[wall(10, -0.12, 10, 0, 9), wall(10, 0, 10, 8, 9)], [wall(10, 8, 10, 0, 9)]]);
+  assert.equal(r.dropped, 2);
+  assert.deepEqual(r.pandOf, [0]);
+  assert.equal(r.surfaces[0].rings[0][0][2], -0.12);
+});

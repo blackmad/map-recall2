@@ -36,7 +36,7 @@ import zuidSource from './harmoniehof-zuid-footprints.json';
  * Not modelled: the tapering corner buttresses, window bars in the fanlights, the grey gutter, downpipes, the ivy, and one
  * first-floor light (GATE_HOLDOUTS).
  */
-type Shell = Src & {nativeRings: number[][][]; facadeRings: number[][][]; surfacePand: number[]; groundsNAP?: number[]};
+export type Shell = Src & {nativeRings: number[][][]; facadeRings: number[][][]; surfacePand: number[]; groundsNAP?: number[]};
 
 /** The merged shell on one ground with its T-junctions welded, so neighbouring panden share their seam edges. */
 export function healShell(src: Shell): Shell {
@@ -75,7 +75,7 @@ function inRing(ring: number[][], x: number, z: number): boolean {
   return c;
 }
 
-type Run = {a: P2; b: P2; n: P2; len: number; top?: number; pieces?: [P2, P2, number][]};
+export type Run = {a: P2; b: P2; n: P2; len: number; top?: number; pieces?: [P2, P2, number][]};
 /** A point in the enclosed back gardens: rays in sixteen directions all meet a pand of the block within 80 m. */
 export function enclosed(rings: number[][][], x: number, z: number): boolean {
   for (let k = 0; k < 16; k++) {
@@ -215,7 +215,7 @@ const garden = (yt: number): Zone => ({
 });
 
 /** The eaves height of a front: the lowest top among the shell walls standing on its line (the soffit runs level). */
-function eaves(src: Shell, e: {a: P2; n: P2; len: number}): number {
+export function eaves(src: Shell, e: {a: P2; n: P2; len: number}): number {
   const t: P2 = [e.n[1], -e.n[0]];
   const tops = src.surfaces.filter(s => s.type === 'WallSurface').map(s => s.rings[0]).filter(r => {
     const cx = r.reduce((a, p) => a + p[0], 0) / r.length, cz = r.reduce((a, p) => a + p[2], 0) / r.length;

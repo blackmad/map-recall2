@@ -8,7 +8,7 @@
  * them into scripts/landmarks/<id>-footprints.json in the frame of the first pand: x east, z south, y above each pand's own
  * 3DBAG ground. `nativeRings` / `facadeRings` hold one ring per pand, `extraBagIds` the panden after the first (so
  * catalogue-entry-from-shell.ts suppresses them all), `facadeRing` the first pand's.
- * Party walls: a wall whose every vertex lies on another pand's BAG outline (< 0.3 m) is inside the block and dropped,
+ * Party walls: a wall whose every vertex lies on another pand's BAG outline (< 0.15 m) is inside the block and dropped,
  * unless it stands higher than the other side's walls on that line (the step where a taller house meets a lower one):
  * those keep their shell wall, as the exterior face above the lower roof.
  */
@@ -31,21 +31,42 @@ export function toRing(ring: number[][], x: number, z: number): number {
   return best;
 }
 
+function inRing(ring: number[][], x: number, z: number): boolean {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c;
+  }
+  return c;
+}
+
 /**
  * The surfaces of every pand with party walls dropped. `rings[k]` is pand k's BAG ring, `surfaces[k]` its shell, both in one
- * frame. A wall of pand k on pand j's outline is dropped when j has a wall on the same line (every vertex within 0.3 m of
+ * frame. A wall of pand k on pand j's outline, with pand j behind it, is dropped when j has a wall on the same line (every vertex within 0.3 m of
  * pand k's outline, overlapping in plan) whose top reaches within 0.2 m of this wall's top.
  */
 export function dropPartyWalls(rings: number[][][], surfaces: Surf[][]): {surfaces: Surf[]; pandOf: number[]; dropped: number} {
-  const onRing = (s: Surf, ring: number[][]) => s.type === 'WallSurface' && s.rings[0].every(p => toRing(ring, p[0], p[2]) < 0.3);
+  // 0.15 m: BAG neighbours share their edges to the centimetre; at 0.3 m a wall across a 0.22 m wedge between two outlines
+  // counted as shared and the wedge opened as a 0.7 x 15.8 m slot (harmoniehof-west, 2026-12-06)
+  const onRing = (s: Surf, ring: number[][]) => s.type === 'WallSurface' && s.rings[0].every(p => toRing(ring, p[0], p[2]) < 0.15);
   const out: Surf[] = [], pandOf: number[] = [];
   let dropped = 0;
   surfaces.forEach((list, k) => list.forEach(s => {
     if (s.type === 'WallSurface') {
       const top = Math.max(...s.rings[0].map(p => p[1]));
       const xs = s.rings[0].map(p => p[0]), zs = s.rings[0].map(p => p[2]);
-      const inside = rings.some((ring, j) => j !== k && onRing(s, ring) && surfaces[j].some(o => {
-        if (!onRing(o, rings[k])) return false;
+      // the wall must also have pand j behind it: a short step wall at a seam (one front 0.6 m ahead of the next) lies on
+      // the neighbour's outline too, but faces the street (harmoniehof-west, 2026-12-06: a 0.6 x 15.8 m slot open to the sky)
+      const r0 = s.rings[0];
+      let fa = r0[0], fb = r0[0], fl = 0;
+      for (const u of r0) for (const v of r0) { const l = Math.hypot(u[0] - v[0], u[2] - v[2]); if (l > fl) { fl = l; fa = u; fb = v; } }
+      const mx = (fa[0] + fb[0]) / 2, mz = (fa[2] + fb[2]) / 2, nx = fl ? -(fb[2] - fa[2]) / fl : 0, nz = fl ? (fb[0] - fa[0]) / fl : 0;
+      const behind = (ring: number[][]) => !fl || inRing(ring, mx + nx * 0.3, mz + nz * 0.3) || inRing(ring, mx - nx * 0.3, mz - nz * 0.3);
+      // and pand j's matching wall must stand on this wall's own line, not on another edge of k's outline whose box overlaps
+      // (harmoniehof-staal, 2026-12-06: a 9.8 m party wall dropped against a set-back upper wall, open from 0 to 12.8 m)
+      const onLine = (o: Surf) => !fl || o.rings[0].every(p => Math.abs((p[0] - fa[0]) * nx + (p[2] - fa[2]) * nz) < 0.15);
+      const inside = rings.some((ring, j) => j !== k && onRing(s, ring) && behind(ring) && surfaces[j].some(o => {
+        if (!onRing(o, rings[k]) || !onLine(o)) return false;
         const ox = o.rings[0].map(p => p[0]), oz = o.rings[0].map(p => p[2]);
         const overlap = Math.min(Math.max(...xs), Math.max(...ox)) - Math.max(Math.min(...xs), Math.min(...ox)) > -0.05
           && Math.min(Math.max(...zs), Math.max(...oz)) - Math.max(Math.min(...zs), Math.min(...oz)) > -0.05;

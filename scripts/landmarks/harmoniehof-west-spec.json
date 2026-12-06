@@ -1,0 +1,28 @@
+{
+ "id": "harmoniehof-west",
+ "name": "Harmoniehof (west block)",
+ "heightMetres": 17,
+ "bagYear": 1923,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of ordekaart object 10108 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/), merged by multi-pand-shell-prepare.ts into scripts/landmarks/harmoniehof-west-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): hw2 w01-326 (recording_2025-09-29_08-09-56_00252), hw0 w03-197 (recording_2025-07-30_09-27-21_00029), hw2 w02-145 (recording_2025-07-30_09-09-11_00308); the register description of rijksmonument 527817 (https://monumentenregister.cultureelerfgoed.nl/monumenten/527817). Per wall in scripts/landmarks/harmoniehof-west-inventory.json.",
+ "materialOverrides": {
+  "brick": "#7d6a60",
+  "greyBrick": "#4f433e",
+  "stone": "#e6e3da",
+  "frame": "#ebe9e2",
+  "slate": "#6f7376",
+  "dark": "#222527",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Harmoniehof, west block on the Daniël de Langestraat, Amsterdam (J.C. van Epen with M.J.E. Lippits, 1922-23)",
+  "author": "Map Recall",
+  "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527817",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): five storeys of brown brick under a flat roof, wide four-light windows set into the brick on a 4 m pitch, the attic of small windows with white six-sided surrounds, paired black doors under tall slender stair lights with pointed white ends, hoist beams under the projecting roof edge, a low dark plinth. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

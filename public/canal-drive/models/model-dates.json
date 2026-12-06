@@ -3221,19 +3221,64 @@
       "version": "a294dca92b24c655",
       "dateSource": "asset-update"
     },
+    "harmoniehof-coenen": {
+      "updatedAt": "2026-12-06T20:00:55.057Z",
+      "version": "f8c5e2b817b8abd4",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod1": {
+      "updatedAt": "2026-12-06T19:57:18.413Z",
+      "version": "2c08c49d4eae833b",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod2": {
+      "updatedAt": "2026-12-06T19:57:20.963Z",
+      "version": "d2d3193b3e18cd0c",
+      "dateSource": "asset-update"
+    },
     "harmoniehof-noord": {
       "updatedAt": "2026-12-06T19:41:03.940Z",
       "version": "c1f4f65291579725",
       "dateSource": "asset-update"
     },
     "harmoniehof-noord.lod1": {
-      "updatedAt": "2026-12-06T19:30:17.465Z",
-      "version": "0f92d6e742c89a37",
+      "updatedAt": "2026-12-06T19:41:56.460Z",
+      "version": "40099567ead8c959",
       "dateSource": "asset-update"
     },
     "harmoniehof-noord.lod2": {
-      "updatedAt": "2026-12-06T19:30:20.396Z",
-      "version": "0167bff37fd54df1",
+      "updatedAt": "2026-12-06T19:41:59.168Z",
+      "version": "d4be2dba30734d2e",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal": {
+      "updatedAt": "2026-12-06T19:59:59.420Z",
+      "version": "7f4d6b28460e2b38",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod1": {
+      "updatedAt": "2026-12-06T19:57:18.455Z",
+      "version": "0c32767697008fed",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod2": {
+      "updatedAt": "2026-12-06T19:57:23.292Z",
+      "version": "6274a7a8338fe85f",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west": {
+      "updatedAt": "2026-12-06T20:00:54.878Z",
+      "version": "63454ae45d1a8c8a",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod1": {
+      "updatedAt": "2026-12-06T19:57:18.384Z",
+      "version": "4dac035fc1bb454a",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod2": {
+      "updatedAt": "2026-12-06T19:57:20.202Z",
+      "version": "7750b37073641482",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid": {
@@ -3242,13 +3287,13 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid.lod1": {
-      "updatedAt": "2026-12-06T19:30:17.499Z",
-      "version": "6d9d8567127764c0",
+      "updatedAt": "2026-12-06T19:41:56.492Z",
+      "version": "cf2037e621c8021e",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid.lod2": {
-      "updatedAt": "2026-12-06T19:30:23.755Z",
-      "version": "63259f04420c68d1",
+      "updatedAt": "2026-12-06T19:42:01.711Z",
+      "version": "9e7529d75aa0b9c1",
       "dateSource": "asset-update"
     },
     "hart-museum": {

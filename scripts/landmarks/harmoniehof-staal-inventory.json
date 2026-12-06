@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "id": "harmoniehof-staal",
+ "pand": "0363100012065812",
+ "brief": "scripts/landmarks/harmoniehof-staal-brief.md",
+ "signature": [
+  "round-towers",
+  "window-grid",
+  "dark-ground-storey",
+  "stair-light-box"
+ ],
+ "walls": [
+  {
+   "tag": "w-street",
+   "bearing": 326,
+   "lengthM": 17.3,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-09-29_08-09-56_00175",
+   "capturedAt": "2025-09-29",
+   "items": [
+    {
+     "id": "round-towers",
+     "kind": "other",
+     "where": "round stair towers corbelled out over the entrances from the first floor and rising about 3 m above the roof, a slit of glass, a white base ring",
+     "approxSizeM": [
+      2.7,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00175",
+     "how": "roundTower: a 20-sided cylinder r 1.35 m, white base ring, grey cap, a framed glass slit on its flank"
+    },
+    {
+     "id": "window-grid",
+     "kind": "window-shape",
+     "where": "a modular grid of small two-light windows with a transom on a 1.6 m pitch, cream frames set into the light brown brick",
+     "approxSizeM": [
+      1.0,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00175",
+     "how": "columns() on each outer front, cut into the shell walls"
+    },
+    {
+     "id": "dark-ground-storey",
+     "kind": "other",
+     "where": "dark brick on the ground storey (register: beganegronds donker gekleurd)",
+     "approxSizeM": [
+      17,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_08-09-56_00175",
+     "how": "a colour band to 3.3 m"
+    },
+    {
+     "id": "curved-oriel",
+     "kind": "window-shape",
+     "where": "the swung, curved window beside the tower on the first and second floors",
+     "approxSizeM": [
+      1.5,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-09-56_00175",
+     "how": "the grid window stands in its place on the straight wall"
+    }
+   ]
+  },
+  {
+   "tag": "w-court",
+   "bearing": 146,
+   "lengthM": 19.5,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-07-30_09-09-11_00326",
+   "capturedAt": "2025-07-30",
+   "items": [
+    {
+     "id": "stair-light-box",
+     "kind": "other",
+     "where": "the block stair light of cementijzer and small wired panes standing out of the wall over the entrance",
+     "approxSizeM": [
+      1.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00326",
+     "how": "stairBox: a glass box 0.45 m proud with a three-by-n grid and white caps"
+    },
+    {
+     "id": "concave-wall",
+     "kind": "other",
+     "where": "the concave wall the stair light stands in",
+     "approxSizeM": [
+      3,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00326",
+     "how": "drawn as the straight 3DBAG wall behind the stair light"
+    }
+   ]
+  },
+  {
+   "tag": "w-gardens",
+   "bearing": 0,
+   "lengthM": 200,
+   "evidence": "inferred",
+   "checked": true,
+   "items": [
+    {
+     "id": "garden-grid",
+     "kind": "window-shape",
+     "where": "back walls and balconies (no photograph)",
+     "approxSizeM": [
+      200,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "3DBAG LoD2.2 shell (no photograph reaches the back walls)",
+     "how": "a plain window grid per storey; the cementijzer balconies are not drawn"
+    }
+   ]
+  }
+ ]
+}
