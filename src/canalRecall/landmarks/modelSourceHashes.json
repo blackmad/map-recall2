@@ -1,5 +1,5 @@
 {
-  "toolchain": "6c95e4f1bc795db02f00a334eb2abdeb308a2c07532d902828bfc7e839575c05",
+  "toolchain": "5806dc06c5d4781f5eef375a4b64cd896472dac3ea807085b509634a5b3fc5ae",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -420,6 +420,7 @@
     "pakhuis-australie": "22b0d7b883295200e2bdb6c36164a777e41cf53a4f7b5ebbcfd7fbbc4b588a52",
     "pakhuis-de-zwijger": "6ee8be52e5b5a7e45d2ab0e20a3000bcff046c94e474f1ae8dfea07576bd76ae",
     "palace-on-the-dam": "4d431ad8535ef66ec3d0148a389c729a8c4b80fd90b40ef114520dd6e4832009",
+    "paleis-van-justitie": "6d8fd93aa779696704f3ee6294a3fe95371b4182766c114bb666c7b484b764c9",
     "panamalaan-10": "7dd48aa7b6fa2c772a6982d7764d80d34fd1f60ace4001ecdae217038cbf18a6",
     "paradiso": "bc8059cfa139be4dba4ddbea7e053fb8c15e162a77e9dac1e5a9e14eb09c74bf",
     "park-centraal-stadhouderskade": "a8fa2b016eb13a2dbd56701b9fcf3cb19d555cc776fa784985c31ad8be4af098",

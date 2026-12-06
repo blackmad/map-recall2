@@ -233,6 +233,56 @@ export function splitWallsAt(surfaces: Surf[], F: Frame, t: number): Surf[] {
   return out;
 }
 
+/** Half-plane clip of a planar ring: keep the points where f >= 0, interpolating every coordinate on crossing edges. */
+function clipRing(r: number[][], f: (p: number[]) => number): number[][] {
+  const out: number[][] = [];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length], da = f(a), db = f(b);
+    if (da >= 0) out.push(a);
+    if ((da >= 0) !== (db >= 0)) { const u = da / (da - db); out.push(a.map((v, k) => v + (b[k] - v) * u)); }
+  }
+  return out;
+}
+
+/** A wall piece that `cutWallBand` kept: which side of the removed band it lies on. */
+export type CutSurf = Surf & {part?: 'left' | 'right' | 'below' | 'above'};
+
+/**
+ * Remove the band t0..t1 (along frame F) x y0..y1 from every hole-free 3DBAG wall that lies on F's plane (every vertex within
+ * `maxOff` m of it), so a bespoke front with real openings can take that band's place and the shell keeps what lies outside
+ * it: the walls round the corner, a gable or attic over the cut, the neighbouring part of a long wall. Pieces are tagged
+ * `part` (left/right of the band, below/above it). Roofs, walls off the plane and walls with holes are returned unchanged.
+ * Pure.
+ *
+ * Why (Paleis van Justitie, 2026-12-06): the courthouse's 125 m Prinsengracht front is ten 3DBAG wall pieces whose tops step
+ * between the 19.0 m attic and the 20.5 m pavilion balustrades; the openings are drawn from the pavement to the attic and the
+ * shell's own pieces above stay, so the roofs still meet a wall everywhere.
+ */
+export function cutWallBand(surfaces: Surf[], F: Frame, t0: number, t1: number, y0: number, y1: number, maxOff = 0.35): CutSurf[] {
+  const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1];
+  const off = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
+  const out: CutSurf[] = [];
+  const E = 1e-6;
+  for (const s of surfaces) {
+    const r = s.rings[0];
+    const onPlane = s.type === 'WallSurface' && s.rings.length === 1 && r.every(p => Math.abs(off(p)) < maxOff);
+    const touches = onPlane && r.some(p => along(p) > t0 + E) && r.some(p => along(p) < t1 - E) && r.some(p => p[1] > y0 + E) && r.some(p => p[1] < y1 - E);
+    if (!touches) { out.push(s); continue; }
+    const pieces: [CutSurf['part'], number[][]][] = [];
+    pieces.push(['left', clipRing(r, p => t0 - along(p))], ['right', clipRing(r, p => along(p) - t1)]);
+    const mid = clipRing(clipRing(r, p => along(p) - t0), p => t1 - along(p));
+    if (mid.length >= 3) pieces.push(['below', clipRing(mid, p => y0 - p[1])], ['above', clipRing(mid, p => p[1] - y1)]);
+    for (const [part, ring] of pieces) {
+      if (ring.length < 3) continue;
+      // drop slivers: a piece without area in the wall plane (either extent under a millimetre)
+      const ts = ring.map(along), ys = ring.map(p => p[1]);
+      if (Math.max(...ts) - Math.min(...ts) < 1e-3 || Math.max(...ys) - Math.min(...ys) < 1e-3) continue;
+      out.push({...s, rings: [ring], part});
+    }
+  }
+  return out;
+}
+
 /*
  * Low-relief carving as shaped plates (2026-12-01 review: ellipsoid clusters read as eggs or beads at street distance).
  * Carved stone on these fronts reads as a silhouette with one or two depth steps, so each ornament is an outline

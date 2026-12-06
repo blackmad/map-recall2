@@ -63,3 +63,29 @@ test('relief outlines: scroll band spans its box, swag sags in the middle, drop 
   assert.equal(Math.min(...d.map(p => p[1])), -1);
   assert.ok(Math.abs(Math.max(...d.map(p => p[0])) - 0.2) < 1e-9 && Math.abs(Math.min(...d.map(p => p[0])) + 0.2) < 1e-9, 'symmetric');
 });
+
+test('cutWallBand removes the band from walls on the plane and keeps the rest, tagged', async () => {
+  const {cutWallBand} = await import('./canal-front-kit');
+  const F = {origin: [0, 0] as [number, number], tangent: [1, 0] as [number, number], n: [0, 1] as [number, number]};
+  // a 10 m wall with a gable to 16 m at x 5, a wall round the corner, a roof
+  const wall = {type: 'WallSurface', rings: [[[0, 0, 0.1], [10, 0, 0.1], [10, 12, 0.1], [5, 16, 0.1], [0, 12, 0.1]]]};
+  const side = {type: 'WallSurface', rings: [[[10, 0, 0], [10, 0, -5], [10, 12, -5], [10, 12, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 12, 0], [10, 12, 0], [10, 12, -5]]]};
+  const out = cutWallBand([wall, side, roof], F, 2, 8, 0, 11);
+  assert.ok(out.includes(side) && out.includes(roof), 'off-plane walls and roofs untouched');
+  const parts = out.filter(s => s.part).map(s => s.part).sort();
+  assert.deepEqual(parts, ['above', 'left', 'right']);
+  const above = out.find(s => s.part === 'above')!.rings[0];
+  assert.ok(above.every(p => p[1] >= 11 - 1e-9 && p[0] >= 2 - 1e-9 && p[0] <= 8 + 1e-9));
+  assert.ok(Math.abs(Math.max(...above.map(p => p[1])) - 16) < 1e-9, 'gable apex kept');
+  assert.ok(above.every(p => p[2] === 0.1), 'stays on the wall plane');
+  // area is conserved: removed band 6 x 11 = 66
+  const area = (r: number[][]) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  const kept = out.filter(s => s.part).reduce((s, x) => s + area(x.rings[0]), 0);
+  assert.ok(Math.abs(area(wall.rings[0]) - 66 - kept) < 1e-6);
+  // a band clear of the wall leaves it as it was
+  assert.deepEqual(cutWallBand([wall], F, 12, 14, 0, 5), [wall]);
+  // a band from y0 > 0 keeps the piece below
+  const two = cutWallBand([wall], F, 0, 10, 4, 11);
+  assert.deepEqual(two.map(s => s.part).sort(), ['above', 'below']);
+});

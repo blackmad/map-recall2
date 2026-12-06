@@ -144981,6 +144981,476 @@
         "bytes": 4568,
         "triangles": 122
       }
+    },
+    "paleis-van-justitie": {
+      "id": "paleis-van-justitie",
+      "name": "Paleis van Justitie",
+      "modelUrl": "./models/paleis-van-justitie.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012165427"
+      ],
+      "spatialSuppression": false,
+      "surveyed": {
+        "anchor": [
+          4.88299461,
+          52.36539697
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012165427 (3DBAG CC BY 4.0, BAG CC0: Prinsengracht 434-436) in native east/south metres (scripts/landmarks/paleis-van-justitie-footprints.json, bag-shell-prepare.ts); the street fronts cut from the shell to the cornice and redrawn with set-in openings, read from Gemeente Amsterdam panoramas (CC BY 4.0) rectified onto the BAG edges: the Prinsengracht front from across the canal b_20241203_0939_Track09_Sphere_00278-00296 (2024-12-03), its renovated joinery and colours recording_2025-06-16_04-42-37_02409-02430, the Leidsegracht end b_20241203_0939_Track06_Sphere_00746, the back street TMX7316010203-002306_pano_0001_000424/000962/000981 and TMX7316010203-002537_pano_0001_002520/002527 (2021-22). Per wall in scripts/landmarks/paleis-van-justitie-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21,
+      "galleryView": {
+        "theta": 2.36,
+        "phi": 1.15
+      },
+      "bagYear": 1633,
+      "materialOverrides": {
+        "brick": "#998872",
+        "red": "#8a6553",
+        "stone": "#cdc8b8",
+        "white": "#e2ddd0",
+        "glass": "#2e363b",
+        "dark": "#2a2c2d",
+        "ochre": "#5a3a2e",
+        "slate": "#5a5856",
+        "concrete": "#6f6c68",
+        "greyBrick": "#3b3936",
+        "pink": "#a0403a"
+      },
+      "attribution": {
+        "title": "Former Paleis van Justitie, Prinsengracht 434-436, Amsterdam: Jan de Greef's 1825-29 courthouse on the 1663-65 Aalmoezeniersweeshuis, a hotel since 2025",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/Paleis_van_Justitie_(Amsterdam)",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012165427 (CC0): the 125 m Prinsengracht front with its stone ground storey, three projecting pavilions with giant Corinthian pilasters, balconied round-headed windows, attic balustrades, the arched doors, crowned arms, dedication panel and festoons of the centre pavilion, the seven-bay brick wings, the dentil course and cornice; the 19th-century brick wing with its tower, mansard dormers and corner gable on the Prinsengracht and Leidsegracht; the two-storey back wings. Openings are cut into the walls with reveals. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No photo pixels or imported meshes."
+      },
+      "footprint": {
+        "centre": [
+          4.88299461,
+          52.36539697
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 120.79,
+        "widthMetres": 123.51
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8820833,
+              52.3657238
+            ],
+            [
+              4.8821322,
+              52.3656901
+            ],
+            [
+              4.8821334,
+              52.3656908
+            ],
+            [
+              4.8821648,
+              52.3656696
+            ],
+            [
+              4.8821635,
+              52.365669
+            ],
+            [
+              4.8822112,
+              52.3656348
+            ],
+            [
+              4.8822125,
+              52.3656354
+            ],
+            [
+              4.8823859,
+              52.3655184
+            ],
+            [
+              4.8823847,
+              52.3655178
+            ],
+            [
+              4.882434,
+              52.365484
+            ],
+            [
+              4.8824352,
+              52.3654846
+            ],
+            [
+              4.8824391,
+              52.365482
+            ],
+            [
+              4.8824385,
+              52.3654816
+            ],
+            [
+              4.8825021,
+              52.3654379
+            ],
+            [
+              4.8825033,
+              52.3654386
+            ],
+            [
+              4.88263,
+              52.3653515
+            ],
+            [
+              4.8826303,
+              52.3653517
+            ],
+            [
+              4.8826443,
+              52.3653593
+            ],
+            [
+              4.8826546,
+              52.3653649
+            ],
+            [
+              4.8828739,
+              52.3652235
+            ],
+            [
+              4.8828667,
+              52.3652195
+            ],
+            [
+              4.882846,
+              52.3652078
+            ],
+            [
+              4.8829733,
+              52.3651212
+            ],
+            [
+              4.8829973,
+              52.3651344
+            ],
+            [
+              4.8830037,
+              52.3651379
+            ],
+            [
+              4.8832248,
+              52.3649939
+            ],
+            [
+              4.8832201,
+              52.3649913
+            ],
+            [
+              4.8831902,
+              52.3649745
+            ],
+            [
+              4.8832625,
+              52.3649262
+            ],
+            [
+              4.883314,
+              52.3648917
+            ],
+            [
+              4.8833128,
+              52.3648911
+            ],
+            [
+              4.8833674,
+              52.3648549
+            ],
+            [
+              4.8833763,
+              52.3648489
+            ],
+            [
+              4.8833775,
+              52.3648496
+            ],
+            [
+              4.883417,
+              52.3648233
+            ],
+            [
+              4.8835178,
+              52.3648716
+            ],
+            [
+              4.8835577,
+              52.3648907
+            ],
+            [
+              4.8835071,
+              52.3649242
+            ],
+            [
+              4.8835494,
+              52.3649482
+            ],
+            [
+              4.8835716,
+              52.3649608
+            ],
+            [
+              4.883512,
+              52.3650004
+            ],
+            [
+              4.8836303,
+              52.365068
+            ],
+            [
+              4.8836286,
+              52.3650692
+            ],
+            [
+              4.8837256,
+              52.3651246
+            ],
+            [
+              4.8837883,
+              52.3650837
+            ],
+            [
+              4.8838614,
+              52.3651252
+            ],
+            [
+              4.8838635,
+              52.3651264
+            ],
+            [
+              4.8838339,
+              52.3651457
+            ],
+            [
+              4.8838328,
+              52.3651451
+            ],
+            [
+              4.8838028,
+              52.3651644
+            ],
+            [
+              4.8838199,
+              52.3651742
+            ],
+            [
+              4.8838183,
+              52.3651753
+            ],
+            [
+              4.8836893,
+              52.3652598
+            ],
+            [
+              4.8836722,
+              52.36525
+            ],
+            [
+              4.8834826,
+              52.3653738
+            ],
+            [
+              4.8834514,
+              52.3653941
+            ],
+            [
+              4.8834725,
+              52.3654061
+            ],
+            [
+              4.8834652,
+              52.3654109
+            ],
+            [
+              4.883351,
+              52.3654863
+            ],
+            [
+              4.8833433,
+              52.3654914
+            ],
+            [
+              4.8833222,
+              52.3654795
+            ],
+            [
+              4.8832928,
+              52.3654988
+            ],
+            [
+              4.8832938,
+              52.3654994
+            ],
+            [
+              4.8832933,
+              52.3654997
+            ],
+            [
+              4.8831326,
+              52.3656044
+            ],
+            [
+              4.8831315,
+              52.3656038
+            ],
+            [
+              4.8831017,
+              52.3656232
+            ],
+            [
+              4.8831188,
+              52.3656331
+            ],
+            [
+              4.8829883,
+              52.3657177
+            ],
+            [
+              4.8829713,
+              52.3657079
+            ],
+            [
+              4.8829405,
+              52.3657274
+            ],
+            [
+              4.8829416,
+              52.365728
+            ],
+            [
+              4.8829149,
+              52.365745
+            ],
+            [
+              4.8829115,
+              52.3657471
+            ],
+            [
+              4.8829097,
+              52.3657461
+            ],
+            [
+              4.8828935,
+              52.3657566
+            ],
+            [
+              4.882871,
+              52.3657712
+            ],
+            [
+              4.8828544,
+              52.365782
+            ],
+            [
+              4.8828343,
+              52.3657951
+            ],
+            [
+              4.8826268,
+              52.36593
+            ],
+            [
+              4.8823896,
+              52.3658435
+            ],
+            [
+              4.8823888,
+              52.3658443
+            ],
+            [
+              4.8823883,
+              52.3658442
+            ],
+            [
+              4.8823023,
+              52.3658138
+            ],
+            [
+              4.8823031,
+              52.3658129
+            ],
+            [
+              4.8822272,
+              52.3657864
+            ],
+            [
+              4.882228,
+              52.3657856
+            ],
+            [
+              4.8821512,
+              52.3657587
+            ],
+            [
+              4.8821503,
+              52.3657595
+            ],
+            [
+              4.8820868,
+              52.3657372
+            ],
+            [
+              4.8820833,
+              52.3657238
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -62.15473175048828,
+          -5.9604645663569045e-9,
+          -59.827674865722656
+        ],
+        "max": [
+          59.40575408935547,
+          23.225000381469727,
+          64.32813262939453
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88299461,
+          52.36539697
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 124.15580749511719,
+        "heightMetres": 23.225000387430192,
+        "depthMetres": 121.56048583984375,
+        "depthCoverage": 0.9842157383195186
+      },
+      "triangles": 33635,
+      "bytes": 396832,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ff44f004da525a5c",
+        "buildVersion": 2,
+        "bytes": 145400,
+        "triangles": 8890
+      },
+      "lod2": {
+        "sourceHash": "ff44f004da525a5c",
+        "buildVersion": 6,
+        "bytes": 24364,
+        "triangles": 1203
+      }
     }
   }
 }

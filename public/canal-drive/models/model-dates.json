@@ -1657,13 +1657,13 @@
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-02T07:32:59.973Z",
-      "version": "b8e1bd2226441aab",
+      "updatedAt": "2026-12-06T10:12:20.768Z",
+      "version": "ff3444221efe32b4",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-02T07:33:00.259Z",
-      "version": "78181923dd89d471",
+      "updatedAt": "2026-12-06T10:12:20.768Z",
+      "version": "1faffb464a508f40",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -6141,6 +6141,21 @@
       "version": "3fc70b1e1fb33916",
       "dateSource": "asset-update"
     },
+    "paleis-van-justitie": {
+      "updatedAt": "2026-12-06T10:44:14.774Z",
+      "version": "ff44f004da525a5c",
+      "dateSource": "asset-update"
+    },
+    "paleis-van-justitie.lod1": {
+      "updatedAt": "2026-12-06T10:39:29.729Z",
+      "version": "732e280bb67c02fd",
+      "dateSource": "asset-update"
+    },
+    "paleis-van-justitie.lod2": {
+      "updatedAt": "2026-12-06T10:39:32.006Z",
+      "version": "0cd80c2509bbdb64",
+      "dateSource": "asset-update"
+    },
     "panamalaan-10": {
       "updatedAt": "2026-11-23T04:03:17.297Z",
       "version": "6b261c0973c477cf",
@@ -7527,8 +7542,8 @@
       "dateSource": "asset-update"
     },
     "stadhuis.lod2": {
-      "updatedAt": "2026-12-05T15:42:42.318Z",
-      "version": "fc4a115544cf9ba5",
+      "updatedAt": "2026-12-06T10:12:21.420Z",
+      "version": "f36893a7deb689d8",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {

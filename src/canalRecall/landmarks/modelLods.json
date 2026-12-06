@@ -7697,5 +7697,17 @@
    "bytes": 4568,
    "triangles": 122
   }
+ },
+ "paleis-van-justitie": {
+  "sourceHash": "ff44f004da525a5c",
+  "buildVersion": 2,
+  "bytes": 145400,
+  "triangles": 8890,
+  "lod2": {
+   "sourceHash": "ff44f004da525a5c",
+   "buildVersion": 6,
+   "bytes": 24364,
+   "triangles": 1203
+  }
  }
 }
