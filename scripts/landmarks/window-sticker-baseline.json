@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -269,7 +269,7 @@
   "huize-frankendael": 0.971,
   "huize-lydia": 0.912,
   "hva-rhijnspoorplein-2": 1,
-  "hva-wibautstraat-3": 1,
+  "hva-wibautstraat-3": 0,
   "ibis-city-west": 0,
   "idfa-pavilion": 0.881,
   "ij-toren": 1,

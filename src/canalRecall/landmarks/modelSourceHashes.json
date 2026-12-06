@@ -1,5 +1,5 @@
 {
-  "toolchain": "6c95e4f1bc795db02f00a334eb2abdeb308a2c07532d902828bfc7e839575c05",
+  "toolchain": "5eaa10a70ecc54faa429ff9274b11c587a613dec62c36d52a8562a47eb7081ef",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -260,7 +260,7 @@
     "huize-frankendael": "32c168c6929a7b1b3c5c1354440320c859ca6bad9a47750eabf1ad4c935a69ec",
     "huize-lydia": "4360b4b474eb2919fe33bbbf65ca58f2853efcd52162f0e4398141e0f5a660e4",
     "hva-rhijnspoorplein-2": "2d988dfc661f0aed8ae5966350df7416749b68bdf74c5009fd478f9cf1bf7b53",
-    "hva-wibautstraat-3": "e165d6da85f62ed9aef071717e36fda499b29312a8d2e3c9665db819b00524cf",
+    "hva-wibautstraat-3": "dd0d5ab9af12badcf8de7247ff385fbde1873b1d53b0ad28b951d9020a9de467",
     "ibis-city-west": "21b88b31696b6e64df6d0eccaa6e6c15a63e623240e007f38dfc8f50ef4f4e0b",
     "idfa-pavilion": "9ed4eb53b4d5518095c72a644fc1625aff7fe9f08e9364d9810c2a60e9b57977",
     "ij-toren": "394cbaabf7c4d8a75b73adec76799da93b418494c04d90a4a6680186770a071e",

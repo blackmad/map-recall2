@@ -88,3 +88,54 @@ test('opening bar width: absent equals 6 cm; a heavier bar changes only the mull
   assert.notDeepEqual(heavy.log, a.log);
   assert.equal(heavy.log.length, a.log.length, 'same parts, wider bars');
 });
+
+// ---- run grid (lane regrid-modern-20261206) --------------------------------------------------------------------------
+/** The 12 m x 6 m box with its 12 m south wall (z = 0) cut into three collinear 3DBAG pieces of 4.3, 3.1 and 4.6 m. */
+function splitSrc(): Src {
+  const s = boxSrc() as unknown as {surfaces: {type: string; rings: number[][][]}[]; nativeRing: number[][]};
+  const h = 8, wall = (a: number, b: number) => ({type: 'WallSurface', rings: [[[a, 0, 0], [b, 0, 0], [b, h, 0], [a, h, 0]]]});
+  return {...s, surfaces: [wall(0, 4.3), wall(4.3, 7.4), wall(7.4, 12), ...s.surfaces.slice(1)]} as unknown as Src;
+}
+/** x of every opening's centre on the z = 0 wall, per row height (rounded), from a recorder log; the two parts of a column split at
+ * a seam (glass quads under 0.3 m apart) count as one opening, and only openings of the full 1.5 m grid width are listed. */
+function glassXs(log: string[]): Map<number, number[]> {
+  const rows = new Map<number, [number, number][]>();
+  for (const line of log) {
+    const [, c, pos] = line.split(':');
+    if (c !== 'glass' || !pos) continue;
+    // flushFaces adds a face's glass backs as one geometry: two triangles (18 numbers) per opening
+    const v = pos.split(',').map(Number);
+    for (let q = 0; q + 18 <= v.length; q += 18) {
+      const xs: number[] = [], ys: number[] = [], zs: number[] = [];
+      for (let i = q; i < q + 18; i += 3) { xs.push(v[i]); ys.push(v[i + 1]); zs.push(v[i + 2]); }
+      if (Math.max(...zs) > 0.5) continue;
+      const y = Math.round((Math.min(...ys) + Math.max(...ys)) / 2 * 10) / 10;
+      rows.set(y, [...(rows.get(y) ?? []), [Math.min(...xs), Math.max(...xs)]]);
+    }
+  }
+  const out = new Map<number, number[]>();
+  for (const [y, spans] of rows) {
+    spans.sort((p, q) => p[0] - q[0]);
+    const merged: [number, number][] = [];
+    for (const sp of spans) { const last = merged[merged.length - 1]; if (last && sp[0] - last[1] < 0.3) last[1] = Math.max(last[1], sp[1]); else merged.push([...sp]); }
+    // a column clipped at a seam (its sliver on the other piece left out) is narrower: only full-width openings mark the grid
+    out.set(y, merged.filter(([a, b]) => b - a > 1.3).map(([a, b]) => (a + b) / 2));
+  }
+  return out;
+}
+
+test('run grid absent: the inferred grid is unchanged; present: one pitch along a wall cut into pieces', () => {
+  const plain = recorder(), again = recorder(), runs = recorder();
+  const o: BlockOpts = {...base(), src: splitSrc()};
+  buildHandBlock(plain.b, o);
+  buildHandBlock(again.b, {...o, runGrid: undefined});
+  assert.deepEqual(again.log, plain.log);
+  buildHandBlock(runs.b, {...o, runGrid: {bay: 2.7}});
+  const before = glassXs(plain.log), after = glassXs(runs.log);
+  const gaps = (m: Map<number, number[]>) => [...m.values()].flatMap(xs => xs.slice(1).map((x, i) => +(x - xs[i]).toFixed(3)));
+  // per piece: 4.3 m -> one column, 3.1 m -> one, 4.6 m -> one; the gaps between them are not one pitch
+  assert.ok(new Set(gaps(before)).size > 1, `per-piece gaps ${gaps(before)}`);
+  assert.ok(after.size > 0);
+  for (const g of gaps(after)) assert.ok(Math.abs(g / 2.7 - Math.round(g / 2.7)) < 0.01, `run-grid gap ${g} is whole bays`);
+  assert.ok(Math.max(...[...after.values()].map(xs => xs.length)) >= 3, 'at least three columns along the 12 m wall');
+});

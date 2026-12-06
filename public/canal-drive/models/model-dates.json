@@ -1657,13 +1657,13 @@
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-02T07:32:59.973Z",
-      "version": "b8e1bd2226441aab",
+      "updatedAt": "2026-12-06T10:12:11.247Z",
+      "version": "ff3444221efe32b4",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-02T07:33:00.259Z",
-      "version": "78181923dd89d471",
+      "updatedAt": "2026-12-06T10:12:11.248Z",
+      "version": "1faffb464a508f40",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -3832,18 +3832,18 @@
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3": {
-      "updatedAt": "2026-10-13T20:11:21.915Z",
-      "version": "92671806852d1fa7",
+      "updatedAt": "2026-12-06T10:26:08.988Z",
+      "version": "3e989ec7c3a23d0d",
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3.lod1": {
-      "updatedAt": "2026-10-13T20:21:25.565Z",
-      "version": "85f91a73c0bcd84a",
+      "updatedAt": "2026-12-06T10:24:28.132Z",
+      "version": "82168851de0731ca",
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "a083ef36994cf333",
+      "updatedAt": "2026-12-06T10:24:28.133Z",
+      "version": "df706eea4973f6e8",
       "dateSource": "asset-update"
     },
     "ibis-city-west": {
@@ -7527,8 +7527,8 @@
       "dateSource": "asset-update"
     },
     "stadhuis.lod2": {
-      "updatedAt": "2026-12-05T15:42:42.318Z",
-      "version": "fc4a115544cf9ba5",
+      "updatedAt": "2026-12-06T10:12:12.179Z",
+      "version": "f36893a7deb689d8",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {

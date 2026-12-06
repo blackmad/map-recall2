@@ -3863,14 +3863,14 @@
   }
  },
  "hva-wibautstraat-3": {
-  "sourceHash": "92671806852d1fa7",
+  "sourceHash": "3e989ec7c3a23d0d",
   "buildVersion": 2,
-  "bytes": 57832,
-  "triangles": 4833,
+  "bytes": 139136,
+  "triangles": 9877,
   "lod2": {
-   "sourceHash": "92671806852d1fa7",
+   "sourceHash": "3e989ec7c3a23d0d",
    "buildVersion": 6,
-   "bytes": 20712,
+   "bytes": 28472,
    "triangles": 1500
   }
  },
