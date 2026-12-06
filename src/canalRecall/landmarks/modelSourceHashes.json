@@ -1,5 +1,5 @@
 {
-  "toolchain": "8e1c1d37f927f709197059652ae298df4a021888db9cbff91c34e4e024f4b992",
+  "toolchain": "b0bacf708bd4e0cbb7db30f4e7de89e15cabc88745ba77977c8270f5ff04d8a6",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -253,8 +253,8 @@
     "homomonument": "40ec6ceee5d289115eff4c48fa31295ad44c2697e43e97db2e99c4f176c96c50",
     "hoofdbureau-elandsgracht": "54120706731489f48d0dc499ce0e7c4fa04fc71cd965faf9c06568e72a820e7a",
     "hoofdweg-kramer": "f2b53265486ab659b09fba4c360e25216caf703150ff9670bf8491f3eab1cfa7",
-    "hoofdweg-wijdeveld-oost": "772642c887001aa2e297142edb13a5c96843c1cb56955cf26092a91542b4a615",
-    "hoofdweg-wijdeveld-west": "4d14b2c1bc8ed256d4a80c174768ae11081297eefe43402fff2101dc225163dd",
+    "hoofdweg-wijdeveld-oost": "95767a1c12f51eb69c933d0675eb51816df34358dd0508d27458ad4a4ba72fef",
+    "hoofdweg-wijdeveld-west": "c082a68f3e9443347800b680a51107fe9dcc28749f1e83176f176f89a310af86",
     "hortus-greenhouses": "0e4554f26662aae343e7b5f17614445ae9382b8dc401db238b3ccf91cc1bf9ac",
     "hotel-arena": "e6a19964d7f4a78a78d25f6986f01611dfb85512843dacecf8673b6d3c509700",
     "hotel-boat-and-co": "22da52bd7f3b8b5e8e5c8aca26e7336c8310ad58469086d61ac3bd9c99550bdd",

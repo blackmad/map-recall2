@@ -23,7 +23,7 @@ import oostSource from './hoofdweg-wijdeveld-oost-footprints.json';
  *    grey concrete piers between them;
  *  - a concrete ledge (9.45 m), a tile-hung fascia and the projecting sill of the attic storey: one continuous glazed band
  *    (10.4-12.3 m) of narrow white-framed windows between white posts, running round the rounded row ends;
- *  - over it the steep tiled roof face (3DBAG wall to 15.6 m), with one pointed zinc vent per house standing above it;
+ *  - over it the steep tiled roof face (3DBAG wall to 15.6 m), with one small pointed zinc vent per house just above it;
  *  - the Jan van Galenstraat corner (Hoofdweg 399-403): shops, a glass band over them, a projecting white window band
  *    round the rounded end, two storeys of windows and a tall blank parapet (16.5 m) with three vents;
  *  - Jan van Galenstraat 293: the 21 m staircase tower, wide windows and a glazed lantern.
@@ -73,12 +73,13 @@ function upperOf(s0: number, w: number): Win[] {
   return out;
 }
 
-/** A zinc roof vent: a dark flue up the face of the roof and a pointed cap over it. */
+/** A zinc roof vent: a thin grey flue up the top of the roof face and a small pointed cap, about 1 m over the roof (the
+ * 2024-12-06 strip: flue 0.12 m, cap 0.35 m wide and 0.55 m tall, grey zinc, lighter than the tiles). */
 function vent(b: BuildingTools, R: FR, s: number, y0: number, y1: number) {
-  slab(b, R.f, s, y0, 0.22, y1 - y0, 0.28, DARK);
-  const g = new T.ConeGeometry(0.3, 1.0, 4).rotateY(Math.PI / 4).scale(1, 1, 0.35);
+  slab(b, R.f, s, y0, 0.12, y1 - y0, 0.14, ZINC);
+  const g = new T.ConeGeometry(0.18, 0.55, 4).rotateY(Math.PI / 4).scale(1, 1, 0.4);
   g.rotateY(Math.atan2(R.f.n[0], R.f.n[1]));
-  const p = at(R, s, 0.14, y1 + 0.45);
+  const p = at(R, s, 0.07, y1 + 0.27);
   g.translate(p[0], p[1], p[2]);
   b.add(g, ZINC as never);
 }
@@ -137,11 +138,11 @@ function streetFront(side: Side, src: Shell): Front {
       longBand(b, R, rowS[0], rowS[1], 9.45, 9.65, 0.12, GREY);
       longBand(b, R, rowS[0], rowS[1], 10.15, 10.4, 0.22, GREY);
       for (const [t, w] of piers) slab(b, R.f, t, 0, w, 2.9, 0.12, GREY);
-      for (let k = r0; k <= r1; k++) { const s = sp[k]; if (s) vent(b, R, s[0] + 0.48 * (s[1] - s[0]), 13.7, 16.3); }
+      for (let k = r0; k <= r1; k++) { const s = sp[k]; if (s) vent(b, R, s[0] + 0.48 * (s[1] - s[0]), 14.6, 16.0); }
       if (corner) {
         // the projecting window band's head and sill, the parapet's vents
         for (const [y0, y1] of [[4.7, 4.85], [6.75, 6.9]] as [number, number][]) longBand(b, R, corner[0] + 2.05, F.L, y0, y1, 0.55, WHITE);
-        for (const t of [240.1, 246.2, 252.4]) vent(b, R, t, 14.6, 16.9);
+        for (const t of [240.1, 246.2, 252.4]) vent(b, R, t, 15.6, 16.9);
         // the small white bay over Hoofdweg 397-399, the half on the corner block's wall
         slab(b, R.f, corner[0] + 1.05, 8.0, 1.9, 1.55, 0.8, WHITE);
       }

@@ -8037,27 +8037,27 @@
   }
  },
  "hoofdweg-wijdeveld-west": {
-  "sourceHash": "99d6870576c38d27",
+  "sourceHash": "ebe273fc065021a0",
   "buildVersion": 2,
-  "bytes": 169648,
+  "bytes": 169424,
   "triangles": 12660,
   "lod2": {
-   "sourceHash": "99d6870576c38d27",
+   "sourceHash": "ebe273fc065021a0",
    "buildVersion": 6,
    "bytes": 27176,
    "triangles": 1496
   }
  },
  "hoofdweg-wijdeveld-oost": {
-  "sourceHash": "1370fa30cebe1229",
+  "sourceHash": "e55ecd038a4aca86",
   "buildVersion": 2,
-  "bytes": 154112,
-  "triangles": 10985,
+  "bytes": 152444,
+  "triangles": 10987,
   "lod2": {
-   "sourceHash": "1370fa30cebe1229",
+   "sourceHash": "e55ecd038a4aca86",
    "buildVersion": 6,
-   "bytes": 27520,
-   "triangles": 1499
+   "bytes": 27476,
+   "triangles": 1498
   }
  },
  "zaandammerplein-blok-c-dijk": {
