@@ -7831,5 +7831,17 @@
    "bytes": 32288,
    "triangles": 1470
   }
+ },
+ "volewijkshof": {
+  "sourceHash": "131a74838b6327ae",
+  "buildVersion": 2,
+  "bytes": 63628,
+  "triangles": 3804,
+  "lod2": {
+   "sourceHash": "131a74838b6327ae",
+   "buildVersion": 6,
+   "bytes": 29836,
+   "triangles": 1444
+  }
  }
 }

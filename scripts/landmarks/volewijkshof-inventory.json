@@ -1,0 +1,630 @@
+{
+ "schemaVersion": 1,
+ "id": "volewijkshof",
+ "pand": "0363100012243823",
+ "brief": "scripts/landmarks/volewijkshof-brief.md",
+ "signature": [
+  "vw-tower",
+  "vw-brick",
+  "vw-curved-shopfront",
+  "vw-shop-plinth",
+  "vw-windows",
+  "vw-glass-shop",
+  "vw-tower-holes",
+  "vw-loggias"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 95.3,
+   "centre": [
+    4.9135375,
+    52.391042
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_10-32-24_00471",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-brick",
+     "kind": "other",
+     "where": "dark red-brown brick over the whole block",
+     "approxSizeM": [
+      95.3,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00471",
+     "how": "shell walls in the measured brick tint"
+    },
+    {
+     "id": "vw-shop-plinth",
+     "kind": "other",
+     "where": "the glazed shop plinth along the south-west street front, about 4 m high, shop names on the fascia",
+     "approxSizeM": [
+      95.3,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00471",
+     "how": "one framed opening per ~5.4 m bay, 0.3 m deep, mullions every 1.5 m"
+    },
+    {
+     "id": "vw-windows",
+     "kind": "window-shape",
+     "where": "tall punched windows about 1.0 x 2.3 m in rows over the plinth, a few wide windows",
+     "approxSizeM": [
+      1.0,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00471",
+     "how": "cut into the shell with reveals, glass 0.2 m back, frame; seeded column layout"
+    },
+    {
+     "id": "vw-loggias",
+     "kind": "balcony-ironwork",
+     "where": "recessed loggias about 4.5 m wide with black railings",
+     "approxSizeM": [
+      4.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00471",
+     "how": "1.4 m deep dark recesses with a top and bottom rail"
+    },
+    {
+     "id": "vw-shop-signs",
+     "kind": "sign",
+     "where": "shop names on the plinth fascia (Vomar, Kruidvat and others)",
+     "approxSizeM": [
+      3,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-30_10-32-24_00471",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant signage changes"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-216",
+   "bearing": 216,
+   "lengthM": 64.6,
+   "centre": [
+    4.9145295,
+    52.390659
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00596",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-curved-shopfront",
+     "kind": "other",
+     "where": "the shop front sweeps round in a curve along the south-west street (the plinth glass follows the curve)",
+     "approxSizeM": [
+      64.6,
+      4.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_07-34-08_00596",
+     "how": "the BAG/3DBAG outline draws the front as straight chords; the plinth glass is cut along those chords, not a true curve"
+    },
+    {
+     "id": "vw-w02-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys, loggias with black railings",
+     "approxSizeM": [
+      64.6,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_07-34-08_00596",
+     "how": "housing front system over the shop plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w03-33",
+   "bearing": 33,
+   "lengthM": 59.1,
+   "centre": [
+    4.914358,
+    52.3909965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_11-02-55_00245",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-car-park",
+     "kind": "other",
+     "where": "the roof car park: a brick parapet wall round the raised deck, the housing wings rising behind it with rows of punched windows",
+     "approxSizeM": [
+      59.1,
+      7.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_11-02-55_00245",
+     "how": "parapet walls left plain brick; the housing walls behind get the housing front system"
+    }
+   ]
+  },
+  {
+   "tag": "w04-33",
+   "bearing": 33,
+   "lengthM": 39.3,
+   "centre": [
+    4.915394,
+    52.3906445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01500",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w04-33-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      39.3,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01500",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w05-298",
+   "bearing": 298,
+   "lengthM": 38.6,
+   "centre": [
+    4.9130605,
+    52.3914105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_10-32-24_00388",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-tower",
+     "kind": "tower",
+     "where": "the chimney-like brick tower at the north-west corner, about 21 m (half again the 14 m block), plumb on the north-east edge, leaning out on the south-west, sloping top",
+     "approxSizeM": [
+      4.6,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00388",
+     "how": "a bespoke brick slab, 4.6 m at the base flaring to 6.5 m from 12 m up, 2.6 m thick, top falling from 21 to 19 m; replaces the 3DBAG tower pieces above 14.5 m"
+    },
+    {
+     "id": "vw-tower-holes",
+     "kind": "other",
+     "where": "oval holes through the top of the tower (the perforated brick)",
+     "approxSizeM": [
+      0.9,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_10-32-24_00388",
+     "how": "three oval holes (0.8 x 1.1 m) cut right through the slab near the top, lined with brick"
+    },
+    {
+     "id": "vw-nw-shops",
+     "kind": "other",
+     "where": "glazed shop plinth under the low north-west wing (Pizza Brothers)",
+     "approxSizeM": [
+      38.6,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00388",
+     "how": "shop plinth system"
+    }
+   ]
+  },
+  {
+   "tag": "w06-122",
+   "bearing": 122,
+   "lengthM": 37.4,
+   "centre": [
+    4.915492,
+    52.3904075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00492",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w06-122-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      37.4,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_07-34-08_00492",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  },
+  {
+   "tag": "w07-213",
+   "bearing": 213,
+   "lengthM": 35.1,
+   "centre": [
+    4.915128,
+    52.390349
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00607",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-glass-shop",
+     "kind": "window-shape",
+     "where": "the single-storey shop front: one ribbon of glass along its whole length",
+     "approxSizeM": [
+      35.1,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_07-34-08_00607",
+     "how": "one framed opening 0.3 m deep, mullions every 1.5 m"
+    }
+   ]
+  },
+  {
+   "tag": "w08-123",
+   "bearing": 123,
+   "lengthM": 21.8,
+   "centre": [
+    4.9136375,
+    52.391509
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01819",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w08-123-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      21.8,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01819",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  },
+  {
+   "tag": "w09-302",
+   "bearing": 302,
+   "lengthM": 21.3,
+   "centre": [
+    4.913459,
+    52.391581
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01831",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w09-302-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      21.3,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01831",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  },
+  {
+   "tag": "w10-33",
+   "bearing": 33,
+   "lengthM": 18.2,
+   "centre": [
+    4.915002,
+    52.3907495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01494",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w10-33-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      18.2,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01494",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w11-32",
+   "bearing": 32,
+   "lengthM": 16.1,
+   "centre": [
+    4.9136525,
+    52.3913875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01822",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w11-32-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      16.1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01822",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w12-33",
+   "bearing": 33,
+   "lengthM": 14.6,
+   "centre": [
+    4.913286,
+    52.3915355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01828",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w12-33-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      14.6,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01828",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w13-33",
+   "bearing": 33,
+   "lengthM": 14.6,
+   "centre": [
+    4.9136325,
+    52.391627
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00438",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w13-33-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      14.6,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_07-34-08_00438",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w14-32",
+   "bearing": 32,
+   "lengthM": 13.2,
+   "centre": [
+    4.9139165,
+    52.391177
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01477",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w14-32-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      13.2,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01477",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w15-33",
+   "bearing": 33,
+   "lengthM": 13.1,
+   "centre": [
+    4.9148145,
+    52.3908315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01491",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w15-33-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      13.1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01491",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w16-32",
+   "bearing": 32,
+   "lengthM": 13.1,
+   "centre": [
+    4.9137455,
+    52.391233
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01474",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w16-32-front",
+     "kind": "other",
+     "where": "housing front: dark red-brown brick, tall punched windows on three storeys (seen across the car park)",
+     "approxSizeM": [
+      13.1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01474",
+     "how": "housing front system without the plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w17-123",
+   "bearing": 123,
+   "lengthM": 11.2,
+   "centre": [
+    4.9137085,
+    52.3913065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01477",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w17-123-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      11.2,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01477",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  },
+  {
+   "tag": "w18-302",
+   "bearing": 302,
+   "lengthM": 6.5,
+   "centre": [
+    4.914935,
+    52.390458
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00597",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w18-302-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      6.5,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_07-34-08_00597",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  },
+  {
+   "tag": "w19-303",
+   "bearing": 303,
+   "lengthM": 4.5,
+   "centre": [
+    4.915132,
+    52.390722
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_11-38-09_01492",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vw-w19-303-front",
+     "kind": "other",
+     "where": "brick end wall / wing front with punched windows",
+     "approxSizeM": [
+      4.5,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_11-38-09_01492",
+     "how": "housing front system (or plain brick where the wall is a parapet)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

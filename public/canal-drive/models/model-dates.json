@@ -8406,6 +8406,21 @@
       "version": "c07c801022580a39",
       "dateSource": "asset-update"
     },
+    "volewijkshof": {
+      "updatedAt": "2026-12-06T14:12:26.880Z",
+      "version": "131a74838b6327ae",
+      "dateSource": "asset-update"
+    },
+    "volewijkshof.lod1": {
+      "updatedAt": "2026-12-06T14:07:26.647Z",
+      "version": "a68e19d68f42e507",
+      "dateSource": "asset-update"
+    },
+    "volewijkshof.lod2": {
+      "updatedAt": "2026-12-06T14:07:27.997Z",
+      "version": "7295a5a6da2a5a63",
+      "dateSource": "asset-update"
+    },
     "volkshotel": {
       "updatedAt": "2026-11-05T20:22:01.830Z",
       "version": "19a4a6dae2dcf93e",

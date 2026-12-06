@@ -148134,6 +148134,351 @@
         "bytes": 32288,
         "triangles": 1470
       }
+    },
+    "volewijkshof": {
+      "id": "volewijkshof",
+      "name": "Volewijkshof (Amsterdam-Noord)",
+      "modelUrl": "./models/volewijkshof.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012243823"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91431354,
+          52.39102771
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 156.3,
+        "widthMetres": 183.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.91431354,
+          52.39102771
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012243823 (3DBAG CC BY 4.0, BAG CC0: Volewijkshof 1-45) in native east/south metres (scripts/landmarks/volewijkshof-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-06-30_10-32-24_00471 and _00388, recording_2025-06-30_07-34-08_00596 and _00607, recording_2025-10-01_11-02-55_00245, recording_2025-06-30_11-38-09_01500, _01822 and _01828 (2025), recording_2024-10-21_11-57-59_01423 and _01375 (2024); the tower above the 3DBAG roof read off the w05-298 panorama thumbnail. Window system in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21,
+      "galleryView": {
+        "theta": 0.9,
+        "phi": 1.1
+      },
+      "bagYear": 2016,
+      "materialOverrides": {
+        "brick": "#6a4f49",
+        "glass": "#3d5463",
+        "frame": "#2e3133",
+        "dark": "#26282a",
+        "concrete": "#8e908c",
+        "slate": "#5d5f5c"
+      },
+      "attribution": {
+        "title": "Volewijkshof 1-45, Amsterdam-Noord (2016): shops and housing with its brick tower",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): dark red-brown brick, the glazed shop plinth and the all-glass shop front, tall punched windows, recessed loggias and wide windows set into the walls with reveals, and the flared brick tower with its sloping top and oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9137503,
+              52.3913466
+            ],
+            [
+              4.9135497,
+              52.3914236
+            ],
+            [
+              4.9135645,
+              52.391438
+            ],
+            [
+              4.9135676,
+              52.3914411
+            ],
+            [
+              4.9135706,
+              52.3914439
+            ],
+            [
+              4.9135786,
+              52.3914518
+            ],
+            [
+              4.9136495,
+              52.3915208
+            ],
+            [
+              4.9136604,
+              52.3915315
+            ],
+            [
+              4.9137148,
+              52.3915845
+            ],
+            [
+              4.9137206,
+              52.3915902
+            ],
+            [
+              4.9136616,
+              52.3916129
+            ],
+            [
+              4.9135392,
+              52.39166
+            ],
+            [
+              4.9133887,
+              52.3915142
+            ],
+            [
+              4.9133813,
+              52.3915065
+            ],
+            [
+              4.9133731,
+              52.391498
+            ],
+            [
+              4.913368,
+              52.3914997
+            ],
+            [
+              4.9131929,
+              52.3915684
+            ],
+            [
+              4.9131873,
+              52.3915631
+            ],
+            [
+              4.9131871,
+              52.3915628
+            ],
+            [
+              4.9130136,
+              52.3913559
+            ],
+            [
+              4.9130129,
+              52.3913551
+            ],
+            [
+              4.9130018,
+              52.3913419
+            ],
+            [
+              4.9129569,
+              52.3912883
+            ],
+            [
+              4.9129279,
+              52.391254
+            ],
+            [
+              4.9141418,
+              52.3908257
+            ],
+            [
+              4.9149125,
+              52.3904878
+            ],
+            [
+              4.9149215,
+              52.3904965
+            ],
+            [
+              4.9149575,
+              52.3904807
+            ],
+            [
+              4.9149069,
+              52.3904306
+            ],
+            [
+              4.9153432,
+              52.3902626
+            ],
+            [
+              4.9153672,
+              52.390286
+            ],
+            [
+              4.9154552,
+              52.3903718
+            ],
+            [
+              4.9156224,
+              52.3905347
+            ],
+            [
+              4.9156354,
+              52.3905474
+            ],
+            [
+              4.9156282,
+              52.3905502
+            ],
+            [
+              4.9156232,
+              52.3905521
+            ],
+            [
+              4.9155695,
+              52.3905731
+            ],
+            [
+              4.915478,
+              52.3906087
+            ],
+            [
+              4.9153903,
+              52.3906429
+            ],
+            [
+              4.9153839,
+              52.3906454
+            ],
+            [
+              4.9153467,
+              52.3906599
+            ],
+            [
+              4.9153338,
+              52.3906649
+            ],
+            [
+              4.915298,
+              52.3906789
+            ],
+            [
+              4.915297,
+              52.3906792
+            ],
+            [
+              4.9152904,
+              52.3906818
+            ],
+            [
+              4.9151596,
+              52.3907324
+            ],
+            [
+              4.9151474,
+              52.3907372
+            ],
+            [
+              4.9151116,
+              52.3907027
+            ],
+            [
+              4.914887,
+              52.3907913
+            ],
+            [
+              4.9148936,
+              52.3907975
+            ],
+            [
+              4.9147303,
+              52.3908605
+            ],
+            [
+              4.9147225,
+              52.3908529
+            ],
+            [
+              4.9144883,
+              52.3909432
+            ],
+            [
+              4.9142483,
+              52.3910362
+            ],
+            [
+              4.9139885,
+              52.3911361
+            ],
+            [
+              4.913996,
+              52.3911433
+            ],
+            [
+              4.9138312,
+              52.3912061
+            ],
+            [
+              4.9138247,
+              52.3911996
+            ],
+            [
+              4.9136996,
+              52.3912475
+            ],
+            [
+              4.9136618,
+              52.391262
+            ],
+            [
+              4.9137503,
+              52.3913466
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -94,
+          0,
+          -34.924800872802734
+        ],
+        "max": [
+          77.36399841308594,
+          21,
+          84.92900085449219
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91431354,
+          52.39102771
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 171.36399841308594,
+        "heightMetres": 21,
+        "depthMetres": 119.85380172729492,
+        "depthCoverage": 0.6520881486795154
+      },
+      "triangles": 6208,
+      "bytes": 89648,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "131a74838b6327ae",
+        "buildVersion": 2,
+        "bytes": 63628,
+        "triangles": 3804
+      },
+      "lod2": {
+        "sourceHash": "131a74838b6327ae",
+        "buildVersion": 6,
+        "bytes": 29836,
+        "triangles": 1444
+      }
     }
   }
 }

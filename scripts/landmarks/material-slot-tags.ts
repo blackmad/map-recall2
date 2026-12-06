@@ -1362,7 +1362,15 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames (all crops)'},
   },
-
+  // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
+  volewijkshof: {
+    brick: {slot: 'brick', measured: '#6a4f49', why: 'the dark red-brown brick (2024 overcast crops w01/w02 warm-pixel medians #6c635e-#676360, low saturation; 2025 sunlit panoramas read it red-brown, the tower in shade #4b3035)'},
+    dark: {slot: 'paint', measured: '#26282a', why: 'palette name only: the black loggia railings, the shadowed loggia recesses and the oval holes through the tower top'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs and the roof car park deck'},
+    slate: {slot: 'bitumen', measured: '#5d5f5c', why: 'palette name only: the sloped ramp roof on the east side'},
+    glass: {slot: 'glass', why: 'window and shop glass'},
+    frame: {slot: 'frame', measured: '#2e3133', why: 'the dark aluminium window frames and shop mullions (w01/w02 crops)'},
+  },
 };
 
 /**
