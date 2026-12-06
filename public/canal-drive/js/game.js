@@ -250,7 +250,10 @@ class Game {
     // and the fixed-step accumulator; the game hands it its per-frame body
     // (`_frame`). Without the engine bundle the game keeps its own rAF.
     if (this.vectorMap && typeof this.vectorMap.setLoop === 'function') {
-      this.vectorMap.setLoop({ frame: dt => this._frame(dt) });
+      const fixedStepOn = !/[?&]fixedStep=0\b/.test(location.search || '');
+      this.vectorMap.setLoop(fixedStepOn
+        ? { tick: dtFixed => this._tickFixed(dtFixed), frame: (dt, alpha) => this._frame(dt, alpha) }
+        : { frame: dt => this._frame(dt) });
     } else {
       requestAnimationFrame(t => this._loop(t));
     }
@@ -355,10 +358,21 @@ class Game {
     try { this._frame(dt); } finally { requestAnimationFrame(t => this._loop(t)); }
   }
 
+  /** Fixed-step simulation tick (1/120 s from FrameHost StepClock, Lane 5). */
+  _tickFixed(dtFixed) {
+    if (this.state !== GameState.RACING || this._feedbackOpen || this._utilityOpen || !this.player) return;
+    if (this._intro || this._quizFreezesRide()) return;
+    if (this.track && this.track.clearFrameCache) this.track.clearFrameCache();
+    this._prevPose = { x: this.player.x, y: this.player.y, angle: this.player.angle };
+    this._stepPlayerPhysics(dtFixed);
+    this._fixedStepped = true;
+  }
+
   /** One game frame of `rawDt` seconds: caches, update, render, input clear. Called by the frame host, or `_loop` without the engine bundle. */
-  _frame(rawDt) {
+  _frame(rawDt, alpha) {
     let dt = rawDt;
     this._cameraDt = dt > 0 ? dt : 1 / 60;
+    this._frameAlpha = typeof alpha === 'number' && alpha >= 0 && alpha < 1 ? alpha : null;
     dt = Math.min(dt, 0.05);
     if (dt <= 0) dt = 1/60;
 
@@ -370,12 +384,32 @@ class Game {
     // The next frame is always scheduled, even when this one throws: one bad
     // frame instead of a game frozen behind a live map (Android emulator pass,
     // 2026-10-23). The error is reported once per message, not once per frame.
+    let savedPose = null;
     try {
       this._update(dt);
+      // Interpolate visual pose by StepClock alpha for smooth 60/120 Hz rendering, restoring authoritative pose after render.
+      if (this._frameAlpha !== null && this._prevPose && this.state === GameState.RACING && this.player && !this._intro && !this._quizFreezesRide()) {
+        const a = this._frameAlpha, p = this.player, prev = this._prevPose;
+        const dx = p.x - prev.x, dy = p.y - prev.y;
+        // Skip interpolation across teleports (> 80 px in one 1/120 s step).
+        if (dx * dx + dy * dy < 6400) {
+          savedPose = { x: p.x, y: p.y, angle: p.angle };
+          const da = Math.atan2(Math.sin(p.angle - prev.angle), Math.cos(p.angle - prev.angle));
+          p.x = prev.x + dx * a;
+          p.y = prev.y + dy * a;
+          p.angle = prev.angle + da * a;
+        }
+      }
       this._render();
     } catch (error) {
       this._reportFrameError(error);
     } finally {
+      if (savedPose && this.player) {
+        this.player.x = savedPose.x;
+        this.player.y = savedPose.y;
+        this.player.angle = savedPose.angle;
+      }
+      this._fixedStepped = false;
       this.input.clear();
     }
   }
@@ -518,119 +552,12 @@ class Game {
       return;
     }
 
-    // Player boat update (Smokey's original vehicle controller)
-    const previousPlayerPosition = { x: this.player.x, y: this.player.y };
-    this.sound.resume();
-    this.player.handleInput(this.input);
-    const ferry = window.CanalRecallFerryTravel;
-    const onFerry = !!ferry && ferry.beginFrame(this);
-    this.player.update(dt, onFerry ? ferry.motionTrack(this) : this.track);
-    if (onFerry) {
-      ferry.afterMove(this, previousPlayerPosition);
-    } else if (this.travelMode === 'car' || this.travelMode === 'transit') {
-      const guardRoad = (x, y) => (this.track.getGuardRoad
-        ? this.track.getGuardRoad(x, y, this.player.angle)
-        : this.track.getNearestRoad(x, y, this.player.angle));
-      const road = guardRoad(this.player.x, this.player.y);
-      const previousRoad = guardRoad(previousPlayerPosition.x, previousPlayerPosition.y);
-      const excessAt = (x, y) => {
-        const contact = guardRoad(x, y);
-        return contact ? contact.dist - contact.width : Infinity;
-      };
-      const guardOpts = this.travelMode === 'transit'
-        ? {
-          edgeTolerance: CAR_ROAD_EDGE_TOLERANCE,
-          softPullFactor: 0.36,
-          softPullLimit: 5.5,
-          blockedFrames: this._blockedCarFrames,
-          unwedgeAfter: 4,
-          excessAt,
-        }
-        : {
-          edgeTolerance: CAR_ROAD_EDGE_TOLERANCE,
-          blockedFrames: this._blockedCarFrames,
-          // A hard stick steer (or a turn-around in progress) is the rider's
-          // call; the guard still keeps the bike on the road. Keyboard steering
-          // is always full lock and keeps the kerb-gliding heading ease.
-          // Stalled at the edge with the arrows held: the shoulder's heading
-          // ease (12% a frame) exactly cancelled keyboard steering, so a bike
-          // nosed into the end of Zanddwarsstraat by Sint Antoniessluis could
-          // neither turn nor move (keyboard-ride.spec.ts, 2026-10-01). After
-          // 0.2 s of that, steering wins.
-          holdHeading: !!this.player._stickHardSteer || this.player._uTurnHeading != null
-            || (this._edgeStallFrames || 0) > 12,
-          excessAt,
-        };
-      const guard = CanalRecallCar.constrainCarToRoad(
-        this.player,
-        previousPlayerPosition,
-        road,
-        previousRoad,
-        guardOpts,
-      );
-      this._blockedCarFrames = guard === 'rolled-back' ? this._blockedCarFrames + 1 : 0;
-      // Judged on net movement since the stall began: on the shoulder the bike
-      // can shuffle ~1 px a frame and go nowhere (Melkwegbrug's dead end).
-      if (!this._edgeStall) this._edgeStall = { frames: 0, anchorX: 0, anchorY: 0 };
-      this._edgeStallFrames = CanalRecallCar.trackEdgeStall(
-        this._edgeStall, guard, this.player.steerInput, this.player.x, this.player.y,
-      );
-      // A cul-de-sac whose real exit is steps or a footway (Javaplantsoen,
-      // 2026-11-09, #317): forward held and going nowhere, turn round after 1.5 s.
-      if (this.travelMode === 'car' && CanalRecallCar.trackDeadEnd) {
-        if (!this._deadEnd) this._deadEnd = { frames: 0, anchorX: 0, anchorY: 0, anchorAngle: 0 };
-        if (CanalRecallCar.trackDeadEnd(this._deadEnd, {
-          wantsForward: this.player.throttle > 0,
-          guard, x: this.player.x, y: this.player.y, angle: this.player.angle,
-          turning: this.player._uTurnHeading != null,
-        })) {
-          this.player._uTurnHeading = window.CanalRecallUi.turnAroundHeading(this.player.angle, road ? road.angle : null);
-        }
-      }
-    } else if (this.travelMode === 'boat' && !this._boatFitsRenderedWater(this.player)) {
-      this._blockedBoatFrames++;
-      // Do not let a fast frame step carry the boat across a quay. The old
-      // surface correction merely nudged it back toward a centreline, which
-      // could leave it visibly embedded in a block.
-      this.player.x = previousPlayerPosition.x;
-      this.player.y = previousPlayerPosition.y;
-      const road = this.track.getNearestRoad(this.player.x, this.player.y);
-      if (road) {
-        const inwardX = road.x - this.player.x;
-        const inwardY = road.y - this.player.y;
-        const inwardDistance = Math.hypot(inwardX, inwardY) || 1;
-        const recovering = this._blockedBoatFrames > 10;
-        const correction = recovering ? inwardDistance : Math.min(3, inwardDistance);
-        this.player.x += inwardX / inwardDistance * correction;
-        this.player.y += inwardY / inwardDistance * correction;
-        const tangentX = Math.cos(road.angle), tangentY = Math.sin(road.angle);
-        const inwardUnitX = inwardX / inwardDistance, inwardUnitY = inwardY / inwardDistance;
-        const tangentVelocity = (this.player.vx * tangentX + this.player.vy * tangentY) * 0.92;
-        const inwardVelocity = this.player.vx * inwardUnitX + this.player.vy * inwardUnitY;
-        const reflectedInward = inwardVelocity < 0 ? -inwardVelocity * 0.32 : inwardVelocity;
-        this.player.vx = tangentX * tangentVelocity + inwardUnitX * reflectedInward;
-        this.player.vy = tangentY * tangentVelocity + inwardUnitY * reflectedInward;
-        const reflectedSpeed = Math.hypot(this.player.vx, this.player.vy);
-        if (recovering) {
-          const forwardDot = Math.cos(this.player.angle) * tangentX + Math.sin(this.player.angle) * tangentY;
-          this.player.angle = road.angle + (forwardDot < 0 ? Math.PI : 0);
-          this.player.vx = Math.cos(this.player.angle) * Math.min(reflectedSpeed, 35);
-          this.player.vy = Math.sin(this.player.angle) * Math.min(reflectedSpeed, 35);
-          this._blockedBoatFrames = 0;
-        } else if (reflectedSpeed > 0.1) {
-          const reflectedAngle = Math.atan2(this.player.vy, this.player.vx);
-          const angleDelta = normalizeAngle(reflectedAngle - this.player.angle);
-          const maxDeflection = Math.abs(this.player.speed) > this.player.maxSpeed * 0.6 ? 0.08 : 0.16;
-          this.player.angle += clamp(angleDelta, -maxDeflection, maxDeflection);
-        }
-        this.player.speed = Math.min(this.player.maxSpeed, reflectedSpeed);
-      } else {
-        this.player.speed = 0;
-        this.player.vx = 0;
-        this.player.vy = 0;
-      }
-    } else {
-      this._blockedBoatFrames = 0;
+    // Player vehicle update: already stepped at fixed 1/120 s in _tickFixed when StepClock is active.
+    const previousPlayerPosition = this._prevPose
+      ? { x: this._prevPose.x, y: this._prevPose.y }
+      : { x: this.player.x, y: this.player.y };
+    if (!this._fixedStepped) {
+      this._stepPlayerPhysics(dt);
     }
     if (this._zoomBadgeTimer > 0) this._zoomBadgeTimer -= dt;
     if (this._rerouteTimer > 0) this._rerouteTimer -= dt;
@@ -692,6 +619,107 @@ class Game {
     } else {
       this.player.finished = false;
       this._reviewStopWait = 0;
+    }
+  }
+
+  _stepPlayerPhysics(dt) {
+    const previousPlayerPosition = { x: this.player.x, y: this.player.y };
+    this.sound.resume();
+    this.player.handleInput(this.input);
+    const ferry = window.CanalRecallFerryTravel;
+    const onFerry = !!ferry && ferry.beginFrame(this);
+    this.player.update(dt, onFerry ? ferry.motionTrack(this) : this.track);
+    if (onFerry) {
+      ferry.afterMove(this, previousPlayerPosition);
+    } else if (this.travelMode === 'car' || this.travelMode === 'transit') {
+      const guardRoad = (x, y) => (this.track.getGuardRoad
+        ? this.track.getGuardRoad(x, y, this.player.angle)
+        : this.track.getNearestRoad(x, y, this.player.angle));
+      const road = guardRoad(this.player.x, this.player.y);
+      const previousRoad = guardRoad(previousPlayerPosition.x, previousPlayerPosition.y);
+      const excessAt = (x, y) => {
+        const contact = guardRoad(x, y);
+        return contact ? contact.dist - contact.width : Infinity;
+      };
+      const guardOpts = this.travelMode === 'transit'
+        ? {
+          edgeTolerance: CAR_ROAD_EDGE_TOLERANCE,
+          softPullFactor: 0.36,
+          softPullLimit: 5.5,
+          blockedFrames: this._blockedCarFrames,
+          unwedgeAfter: 4,
+          excessAt,
+        }
+        : {
+          edgeTolerance: CAR_ROAD_EDGE_TOLERANCE,
+          blockedFrames: this._blockedCarFrames,
+          holdHeading: !!this.player._stickHardSteer || this.player._uTurnHeading != null
+            || (this._edgeStallFrames || 0) > 12,
+          excessAt,
+        };
+      const guard = CanalRecallCar.constrainCarToRoad(
+        this.player,
+        previousPlayerPosition,
+        road,
+        previousRoad,
+        guardOpts,
+      );
+      this._blockedCarFrames = guard === 'rolled-back' ? this._blockedCarFrames + 1 : 0;
+      if (!this._edgeStall) this._edgeStall = { frames: 0, anchorX: 0, anchorY: 0 };
+      this._edgeStallFrames = CanalRecallCar.trackEdgeStall(
+        this._edgeStall, guard, this.player.steerInput, this.player.x, this.player.y,
+      );
+      if (this.travelMode === 'car' && CanalRecallCar.trackDeadEnd) {
+        if (!this._deadEnd) this._deadEnd = { frames: 0, anchorX: 0, anchorY: 0, anchorAngle: 0 };
+        if (CanalRecallCar.trackDeadEnd(this._deadEnd, {
+          wantsForward: this.player.throttle > 0,
+          guard, x: this.player.x, y: this.player.y, angle: this.player.angle,
+          turning: this.player._uTurnHeading != null,
+        })) {
+          this.player._uTurnHeading = window.CanalRecallUi.turnAroundHeading(this.player.angle, road ? road.angle : null);
+        }
+      }
+    } else if (this.travelMode === 'boat' && !this._boatFitsRenderedWater(this.player)) {
+      this._blockedBoatFrames++;
+      this.player.x = previousPlayerPosition.x;
+      this.player.y = previousPlayerPosition.y;
+      const road = this.track.getNearestRoad(this.player.x, this.player.y);
+      if (road) {
+        const inwardX = road.x - this.player.x;
+        const inwardY = road.y - this.player.y;
+        const inwardDistance = Math.hypot(inwardX, inwardY) || 1;
+        const recovering = this._blockedBoatFrames > 10;
+        const correction = recovering ? inwardDistance : Math.min(3, inwardDistance);
+        this.player.x += inwardX / inwardDistance * correction;
+        this.player.y += inwardY / inwardDistance * correction;
+        const tangentX = Math.cos(road.angle), tangentY = Math.sin(road.angle);
+        const inwardUnitX = inwardX / inwardDistance, inwardUnitY = inwardY / inwardDistance;
+        const tangentVelocity = (this.player.vx * tangentX + this.player.vy * tangentY) * 0.92;
+        const inwardVelocity = this.player.vx * inwardUnitX + this.player.vy * inwardUnitY;
+        const reflectedInward = inwardVelocity < 0 ? -inwardVelocity * 0.32 : inwardVelocity;
+        this.player.vx = tangentX * tangentVelocity + inwardUnitX * reflectedInward;
+        this.player.vy = tangentY * tangentVelocity + inwardUnitY * reflectedInward;
+        const reflectedSpeed = Math.hypot(this.player.vx, this.player.vy);
+        if (recovering) {
+          const forwardDot = Math.cos(this.player.angle) * tangentX + Math.sin(this.player.angle) * tangentY;
+          this.player.angle = road.angle + (forwardDot < 0 ? Math.PI : 0);
+          this.player.vx = Math.cos(this.player.angle) * Math.min(reflectedSpeed, 35);
+          this.player.vy = Math.sin(this.player.angle) * Math.min(reflectedSpeed, 35);
+          this._blockedBoatFrames = 0;
+        } else if (reflectedSpeed > 0.1) {
+          const reflectedAngle = Math.atan2(this.player.vy, this.player.vx);
+          const angleDelta = normalizeAngle(reflectedAngle - this.player.angle);
+          const maxDeflection = Math.abs(this.player.speed) > this.player.maxSpeed * 0.6 ? 0.08 : 0.16;
+          this.player.angle += clamp(angleDelta, -maxDeflection, maxDeflection);
+        }
+        this.player.speed = Math.min(this.player.maxSpeed, reflectedSpeed);
+      } else {
+        this.player.speed = 0;
+        this.player.vx = 0;
+        this.player.vy = 0;
+      }
+    } else {
+      this._blockedBoatFrames = 0;
     }
   }
 

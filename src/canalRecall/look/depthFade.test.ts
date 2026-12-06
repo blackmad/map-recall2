@@ -18,21 +18,22 @@ test('the range scales with the eye-to-centre distance and never starts inside 2
   assert.deepEqual(depthFadeRange(Number.NaN), { near: DEPTH_FADE_MIN_NEAR_M, far: DEPTH_FADE_MIN_NEAR_M * 2 });
 });
 
-test('the near field is unchanged; far colour loses saturation and contrast but is not the haze', () => {
-  const haze: [number, number, number] = [0.63, 0.78, 0.9];
+test('the near field is unchanged; far colour loses saturation and contrast gently without washing out', () => {
+  const haze: [number, number, number] = [0.85, 0.90, 0.94];
   const brick: [number, number, number] = [0.6, 0.3, 0.2], pane: [number, number, number] = [0.1, 0.1, 0.12];
   const r = depthFadeRange(40);
-  assert.deepEqual(depthFadeColour(brick, haze, 199, r), brick, 'nothing fades inside 200 m');
+  assert.deepEqual(depthFadeColour(brick, haze, 499, r), brick, 'nothing fades inside 500 m');
   const fb = depthFadeColour(brick, haze, r.far, r), fp = depthFadeColour(pane, haze, r.far, r);
   const chroma = (c: number[]) => Math.max(...c) - Math.min(...c);
-  assert.ok(chroma(fb) < chroma(brick) * 0.6, 'saturation fades');
-  assert.ok(Math.abs(fb[1] - fp[1]) < Math.abs(brick[1] - pane[1]) * 0.8, 'contrast compresses');
-  assert.ok(Math.abs(fb[1] - fp[1]) > Math.abs(brick[1] - pane[1]) * 0.6, 'gently (2026-11-05): most of the contrast survives');
+  assert.ok(chroma(fb) < chroma(brick), 'saturation fades gently');
+  assert.ok(chroma(fb) > chroma(brick) * 0.7, 'brick keeps most of its warmth');
+  assert.ok(Math.abs(fb[1] - fp[1]) < Math.abs(brick[1] - pane[1]), 'contrast compresses gently');
+  assert.ok(Math.abs(fb[1] - fp[1]) > Math.abs(brick[1] - pane[1]) * 0.8, 'most contrast survives');
   assert.notDeepEqual(fb.map(x => x.toFixed(2)), haze.map(x => x.toFixed(2)), 'not a fog to one colour');
-  assert.equal(depthFadeDetail(249, r), 0);
-  assert.equal(depthFadeDetail(600, r), 1);
+  assert.equal(depthFadeDetail(499, r), 0);
+  assert.equal(depthFadeDetail(1200, r), 1);
   const high = depthFadeRange(600);
-  assert.equal(depthFadeDetail(450, high), 0, 'a high camera keeps detail up to its fade start');
+  assert.equal(depthFadeDetail(800, high), 0, 'a high camera keeps detail up to its fade start');
 });
 
 test('?fadeStrength scales the desaturation, the haze and the detail blend together; 0 is no fade', () => {
@@ -47,9 +48,9 @@ test('?fadeStrength scales the desaturation, the haze and the detail blend toget
   assert.deepEqual(depthFadeColour(brick, haze, r.far, r, 0), brick);
   const half = depthFadeColour(brick, haze, r.far, r, 0.5), full = depthFadeColour(brick, haze, r.far, r, 1);
   assert.ok(Math.abs(half[0] - brick[0]) < Math.abs(full[0] - brick[0]));
-  assert.equal(depthFadeDetail(600, r, 0.5), 0.5);
-  assert.match(depthFadeFogFragment(0.5), /fogFactor \* 0\.25 \)/);
-  assert.match(depthFadeFogFragment(0.5), /fogFactor \* 0\.19 \)/);
+  assert.equal(depthFadeDetail(1200, r, 0.5), 0.5);
+  assert.match(depthFadeFogFragment(0.5), /fogFactor \* 0\.06 \)/);
+  assert.match(depthFadeFogFragment(0.5), /fogFactor \* 0\.07 \)/);
   assert.match(DEPTH_FADE_DETAIL_GLSL('d', 1.5), /^1\.0 \* smoothstep/, 'the detail blend never passes the mean tint');
   assert.match(DEPTH_FADE_DETAIL_GLSL('d', 0.5), /^0\.5 \* smoothstep/);
 });

@@ -48,16 +48,16 @@ export const GAP_MS = 1000;
 export const FEED_SETTLE_MS = 1500;
 /**
  * After a large declared upload, frames whose interval starts within this many target periods of the upload frame's
- * end are not judged (with the upload's own frame). cp1 §4 proposed a flat 250 ms; on the pijp-kinker ride that left
- * 43 % of frames unjudged and `?gpuBurn=1500` short of today's end state, so the coordinator narrowed it (2026-11-29).
+ * end are not judged (with the upload's own frame).
  */
 export const UPLOAD_QUIET_PERIODS = 2;
 /**
- * A declared upload this large in one frame's interval starts the quiet period (16 MiB). cp1 §4 said 4 MiB, but chunk,
- * ground and baked installs declare ~8 MB each (1.4 GB in a 1.9 min ride), so 4 MiB caught nearly every install; in
- * an open-loop replay of a `?gpuBurn=1500` ride, 4 MiB reached the end state two windows late, 16 MiB one window late.
+ * A declared upload this large in one frame's interval starts the quiet period (2 MiB, lowered from 16 MiB now that
+ * UploadCoordinator caps steady uploads and 2+ MiB uploads can still trigger asynchronous GPU process drains).
  */
-export const UPLOAD_QUIET_BYTES = 16 * 1024 * 1024;
+export const UPLOAD_QUIET_BYTES = 2 * 1024 * 1024;
+/** Default sustained render-load threshold (ms) required before high-tier feedback steps past notch 1. */
+export const HIGH_TIER_RENDER_LOAD_MS = 11;
 /** A window with under this share of its frames judged gives no verdict. */
 export const MIN_JUDGED_SHARE = 0.5;
 /** Refresh periods the learned cadence snaps to (Hz). */
@@ -113,6 +113,17 @@ export interface DetailGovernorOptions {
   /** The tier's weighted budget for the feed-forward; null: feedback only. */
   budget?: () => TierBudget | null;
   settleMs?: number;
+  /** Override the upload quiet duration in ms (e.g. 250 ms for async GPU drain); null uses UPLOAD_QUIET_PERIODS * target. */
+  uploadQuietMs?: number | null;
+  /**
+   * Optional sustained render-load estimate (e.g. predictedMs(census)). When provided alongside `softMaxNotch`,
+   * automatic feedback will not step past `softMaxNotch` (nor drop to the pixel-ratio ladder on mild slow windows)
+   * unless render load exceeds `renderLoadThresholdMs` (default 11 ms).
+   */
+  renderLoadMs?: () => number | null;
+  /** Cap automatic feedback notch when render load is below `renderLoadThresholdMs` (e.g. 1 on high-tier desktop). */
+  softMaxNotch?: number | null;
+  renderLoadThresholdMs?: number;
 }
 
 export class DetailGovernor {
@@ -187,9 +198,10 @@ export class DetailGovernor {
     const target = this.targetMs();
     if (target == null) return null;
     this.winMs += intervalMs; this.winAll++;
-    // The upload quiet period: this frame and those starting within UPLOAD_QUIET_PERIODS periods after it.
+    // The upload quiet period: this frame and those starting within uploadQuietMs (or UPLOAD_QUIET_PERIODS periods) after it.
     const quiet = this.quietLeft > 0 || uploadBytes >= UPLOAD_QUIET_BYTES;
-    this.quietLeft = uploadBytes >= UPLOAD_QUIET_BYTES ? UPLOAD_QUIET_PERIODS * target : Math.max(0, this.quietLeft - intervalMs);
+    const quietDuration = this.options.uploadQuietMs != null ? this.options.uploadQuietMs : UPLOAD_QUIET_PERIODS * target;
+    this.quietLeft = uploadBytes >= UPLOAD_QUIET_BYTES ? quietDuration : Math.max(0, this.quietLeft - intervalMs);
     const limit = MISS_FACTOR * target;
     if (quiet) this.stats.quiet++;
     else if (intervalMs > limit && excusedMs > 0 && intervalMs - excusedMs <= limit) this.stats.excused++;
@@ -223,21 +235,34 @@ export class DetailGovernor {
     return null;
   }
 
+  private renderLoadHigh(): boolean {
+    const fn = this.options.renderLoadMs;
+    if (!fn) return true;
+    const load = fn();
+    if (load == null) return false;
+    return load > (this.options.renderLoadThresholdMs ?? HIGH_TIER_RENDER_LOAD_MS);
+  }
+
   private down(share: number): DetailStep | null {
     // A step down straight after a step up: that level is too much for this machine now; stay down for the ride.
     if (this.lastUp) this.upLocked = true;
     this.lastUp = false;
     const from = this.notch;
-    if (from < this.maxNotch) {
+    const softCap = this.options.softMaxNotch;
+    const capNotch = softCap != null && !this.renderLoadHigh() ? Math.min(this.maxNotch, Math.max(0, softCap)) : this.maxNotch;
+    if (from < capNotch) {
       this.feedbackNotch = from + 1;
       this.sinceChangeMs = 0;
       return this.push({ kind: 'notch', from, to: this.notch, by: 'feedback', missedShare: share });
     }
+    if (softCap != null && !this.renderLoadHigh()) return null;
     return this.ladderDown(share);
   }
 
   /** One rung of today's ladder (pixel ratio, then shadows), or null when it has none left. */
   private ladderDown(share: number): DetailStep | null {
+    // On soft-capped high-tier machines, only drop pixel ratio when render load is genuinely high (or severe sustained fill-bound).
+    if (this.options.softMaxNotch != null && !this.renderLoadHigh() && share < SEVERE_SHARE) return null;
     const step = this.ladder?.stepDown(this.p75Guess(share)) ?? null;
     if (!step) return null;
     if (this.lastUp) this.upLocked = true;

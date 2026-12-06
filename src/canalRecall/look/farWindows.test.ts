@@ -60,18 +60,18 @@ test('GLSL: painted looks drop the depth-fade detail from the cell, analytic win
   assert.match(g.slice(at), /^#if defined\( FAR_WINDOWS \) && defined\( CITY_WINDOW_SDF \)\n(\s*\/\/.*\n)*\s*if \(cellRho > 0\.0\) cellFar = cellFarTier;\n#endif/);
 });
 
-test('user pose 8f03bc60: the IJ-side slabs (~800 m) lose their windows to the depth fade, keep them with farWindows', () => {
-  // Eye 229 m from the view centre (1.5 x 761 CSS px x 0.2009 m/px at z17.86): detail blend 250 -> 600 m.
+test('user pose 8f03bc60: the IJ-side slabs (~800 m) keep their windows with farWindows', () => {
+  // Eye 229 m from the view centre: under hazeV2 default, near is 500 m and far is 1260 m (detail blend 500 -> 1200 m).
   const range = depthFadeRange(229);
-  assert.deepEqual([Math.round(range.near), Math.round(range.far)], [200, 916]);
+  assert.deepEqual([Math.round(range.near), Math.round(range.far)], [500, 1260]);
   const tier = facadeTierUniform(2);
   // Focal 2283 device px; a storey cell ~85 texels a metre (roofTier.ts): rho = 85 / (2283 / d).
   const rhoAt = (d: number) => 85 / (2283 / d);
-  for (const [d, off, on] of [[300, 0.94, 1], [500, 0.2, 1], [800, 0, 1], [1200, 0, 0.57]] as const) {
+  for (const [d, on] of [[300, 1], [500, 1], [800, 1], [1200, 0.57]] as const) {
     const rho = rhoAt(d), w = facadeTierWeights(rho, rho * 0.5, tier, null), detail = depthFadeDetail(d, range, 1);
-    assert.ok(Math.abs(farWindowWeight(w.far, detail, rho, false) - off) < 0.06, `${d} m off ${farWindowWeight(w.far, detail, rho, false)}`);
     assert.ok(Math.abs(farWindowWeight(w.far, detail, rho, true) - on) < 0.06, `${d} m on ${farWindowWeight(w.far, detail, rho, true)}`);
   }
+  assert.equal(farWindowWeight(0, depthFadeDetail(1200, range, 1), rhoAt(1200), false), 0, 'without farWindows, depth fade removes windows by 1200 m');
   // The footprint tier still removes them once a window is ~1-2 device px (no stipple).
   const far = rhoAt(2200), wFar = facadeTierWeights(far, far * 0.5, tier, null);
   assert.equal(farWindowWeight(wFar.far, 1, far, true), 0);

@@ -171,3 +171,18 @@ test('desktop high reports its feed-forward and never steps on counts alone', ()
   assert.equal(g.notch, 0);
   assert.deepEqual(g.feedForwardReport, { weighted: 4_000_000, wouldStep: true, overCensuses: 1 });
 });
+
+test('high-tier softMaxNotch caps mild feedback at notch 1 when renderLoadMs is low, and allows deeper notches when renderLoadMs is high', () => {
+  const ladder = new RenderGovernor({ initialPixelRatio: 2, shadows: true, maxPixelRatio: 2 });
+  let renderLoad = 7.0; // M4 Pro typical load
+  const g = new DetailGovernor({ capFps: () => 60, ladder, softMaxNotch: 1, renderLoadMs: () => renderLoad });
+  let k = 0;
+  // Mild missed frames (20 % missed) while renderLoad is 7 ms: caps at notch 1 and never drops DPR.
+  ride(g, 60, () => ((k++ % 5 === 0) ? 34 : 6), { ladder });
+  assert.equal(g.notch, 1);
+  assert.equal(ladder.pixelRatio, 2);
+  // Once sustained renderLoad exceeds 11 ms, governor is free to step deeper.
+  renderLoad = 14.0;
+  ride(g, 30, () => ((k++ % 5 === 0) ? 34 : 6), { ladder });
+  assert.ok(g.notch >= 2, `expected notch >= 2 under high render load, got ${g.notch}`);
+});

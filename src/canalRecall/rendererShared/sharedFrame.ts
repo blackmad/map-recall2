@@ -22,9 +22,10 @@
 import { SHADOW_STAND_IN_SOURCE, shadowOnlyLayerPass } from './shadowStandIns.js';
 import { frameMatrices, mercatorOfLngLat, mercatorUnitsPerMetre, worldOfMercator, type FrameMatrices, type Mat4, type Vec3 } from './frameMath.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
-import { mapLibreSky, SKY } from '../look/sunny.js';
+import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
-import { drawLimitFlag, drawLimitFogRange, drawLimitM, publishDrawLimit } from '../engine/drawLimit.js';
+import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, publishDrawLimit } from '../engine/drawLimit.js';
+import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
 import { LayerRegistry, type FramePass } from './layerRegistry.js';
@@ -232,7 +233,9 @@ export class SharedFrame {
       installDepthIgnoresInstanceColor(THREE, g.__canalRecallDepthInstanceColor ?? /[?&]depthInstanceColor=([^&]*)/.exec(g.location?.search ?? '')?.[1]); }
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
-    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(SKY.horizon, 1e7, 2e7); }
+    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
+    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
     // lives in its projection).
@@ -253,6 +256,7 @@ export class SharedFrame {
   }
 
   private readonly host: FrameRendererHost | null;
+  private readonly skyGradient: SkyGradientHandle | null = null;
 
   private contextLost(): void {
     this.contextEvents.lost++;
@@ -423,9 +427,11 @@ export class SharedFrame {
         let pitch = 0;
         try { pitch = (this.worldCamera as { pitch?: () => number }).pitch?.() ?? 0; } catch { /* a camera without pitch (tests): flat */ }
         const aerial = isAerialView(view.zoom, pitch, view.center().lat);
-        const limit = drawLimitM(aerial, d);
-        r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * 0.44, far: limit * 0.44 * 1.01 }, limit, aerial);
-        publishDrawLimit({ from: Math.round(limit * 0.45), to: limit, aerial, eyeToCentreM: Math.round(d) });
+        const touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
+        const limit = drawLimitM(aerial, d, drawLimitStreetM(touch));
+        const rampFrom = activeDrawLimitRampFrom();
+        r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * (rampFrom - 0.01), far: limit * (rampFrom - 0.01) * 1.01 }, limit, aerial);
+        publishDrawLimit({ from: Math.round(limit * rampFrom), to: limit, aerial, eyeToCentreM: Math.round(d) });
       }
       this.scene.fog.near = r.near;
       this.scene.fog.far = r.far;
@@ -814,6 +820,10 @@ export class SharedFrame {
     this.lastFrame = fm;
     this.camera.projectionMatrix.fromArray(fm.clipFromWorld);
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+    if (this.skyGradient) {
+      this.skyGradient.mesh.visible = pass === 'main';
+      if (pass === 'main') this.skyGradient.update(this.camera.projectionMatrixInverse);
+    }
     this.worldFromMercatorM.fromArray(fm.worldFromMercator);
     const phases = framePhases();
     if (phases && !this.shadowPhaseWrapped) this.wrapShadowPhase(renderer, phases);

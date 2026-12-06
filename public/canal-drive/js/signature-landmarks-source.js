@@ -14,7 +14,11 @@
 import { createRecipeLook, RECIPE_LOOK_SHARED } from '../../../src/canalRecall/buildingRecipe/recipeLook.ts';
 import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldStreamer.ts';
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
-import { attachRetailFit } from '../../../src/canalRecall/retailFit/three.ts';
+import { attachRetailFit, installRetailApertures } from '../../../src/canalRecall/retailFit/three.ts';
+import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
+import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
+import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
+import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -149,6 +153,8 @@ export class SignatureLandmarks {
      */
     this._requestRev = 0;
     this._pending = this._tracked(new Map());
+    this._installQueue = [];
+    this._maxFetchPending = (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches) ? 4 : 8;
     this._failed = this._tracked(new Set());
     /** One decoded GLB per shared-mesh URL (recipe-pipeline houses); instances clone it and share geometry and materials. */
     this._sharedAssets = new window.CanalRecallSignatureLandmarks.SharedAssetCache();
@@ -243,6 +249,10 @@ export class SignatureLandmarks {
    * `buildingTypes: false` under `?recipeTiles=1`, whose tiles carry the types.
    */
   _loadBuildingTypes() {
+    if (!this._aperturesRequested && typeof window !== 'undefined' && typeof fetch === 'function') {
+      this._aperturesRequested = true;
+      fetch(new URL('./retail-apertures.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertures(d); }).catch(() => {});
+    }
     if (this.streetChunks !== true || !this.buildingTypes) return;
     const script = document.createElement('script');
     script.src = new URL('./js/building-types.bundle.js', window.location.href).href;
@@ -311,7 +321,17 @@ export class SignatureLandmarks {
         this._rebuildShadowStandIns(); this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
       },
       beforeRender: ctx => {
-        if (this._removed || !this.enabled || !this._entries.length) return false;
+        if (this._removed || !this.enabled) return false;
+        if (this._installQueue?.length) {
+          const coord = globalThis.__canalUploadCoordinator;
+          const next = this._installQueue[0];
+          if (!coord || coord.tryConsume(next.bytes ?? 512 * 1024)) {
+            this._installQueue.shift();
+            next.run();
+          }
+          if (this._installQueue.length) this.map.triggerRepaint();
+        }
+        if (!this._entries.length) return false;
         let any = false;
         for (const entry of this._entries) {
           const show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
@@ -343,9 +363,11 @@ export class SignatureLandmarks {
     this.onHostWallOpeningsChanged();
     this._offView?.(); this._offView = null;
     this._pending.clear();
+    if (this._installQueue) this._installQueue.length = 0;
     this._levelFades?.flush();
     for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
+    this._apertureBatch = null;
     this._entries = [];
     this.shown.clear();
     this._loader = null;
@@ -839,7 +861,8 @@ export class SignatureLandmarks {
 
   /** One request walk; `reveal` (the reveal hand-over) lets it run while suspended, for its remaining budget. */
   _requestModelsPass(reveal) {
-    if (this._removed || !this.enabled || (this._suspended && !reveal) || !this._loader || this._pending.size >= 2) return;
+    const maxPending = this._maxFetchPending || 8;
+    if (this._removed || !this.enabled || (this._suspended && !reveal) || !this._loader || this._pending.size >= maxPending) return;
     if (reveal && reveal.left <= 0) return;
     if (this.loadVisibleOnly && this.camera.zoom() < this.minLoadZoom) return;
     // One view for the whole list (the camera cannot move inside this loop).
@@ -872,12 +895,24 @@ export class SignatureLandmarks {
     this.cooldownSkips = (this.cooldownSkips || 0) + cooling;
     this._requestIdle = view && !reveal && !candidates.length && !cooling ? { rev: this._requestRev, models: this.models, generation: this._generation, view: { ...view }, slack: this._loadableSlack(view) } : null;
     const center = this.camera.center();
-    const distance = spec => {
+    const cosLat = Math.cos(center.lat * Math.PI / 180);
+    let fwdX = 0, fwdY = 0, hasFwd = false;
+    try {
+      const b = typeof this.camera.bearing === 'function' ? this.camera.bearing() : null;
+      if (Number.isFinite(b)) { const rad = b * Math.PI / 180; fwdX = Math.sin(rad); fwdY = Math.cos(rad); hasFwd = true; }
+    } catch (_) { /* no bearing */ }
+    const rankScore = spec => {
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre;
-      return anchor ? ((anchor[0] - center.lng) * Math.cos(center.lat * Math.PI / 180)) ** 2 + (anchor[1] - center.lat) ** 2 : Infinity;
+      if (!anchor) return Infinity;
+      const dxM = (anchor[0] - center.lng) * 111320 * cosLat;
+      const dyM = (anchor[1] - center.lat) * 110574;
+      const d = Math.hypot(dxM, dyM);
+      // Forward +-60 deg cone within 600 m jumps ahead of behind-camera or peripheral loads.
+      if (hasFwd && d > 1 && d <= 600 && (dxM * fwdX + dyM * fwdY) / d >= 0.5) return d * 0.35;
+      return d;
     };
-    if (this.loadVisibleOnly) candidates.sort((a, b) => distance(a) - distance(b));
-    while (this._pending.size < 2 && candidates.length && (!reveal || reveal.left > 0)) {
+    if (this.loadVisibleOnly) candidates.sort((a, b) => rankScore(a) - rankScore(b));
+    while (this._pending.size < maxPending && candidates.length && (!reveal || reveal.left > 0)) {
       const spec = candidates.shift(), generation = this._generation;
       if (this._pending.has(spec.id) || this.shown.has(spec.id)) continue;
       this._pending.set(spec.id, generation);
@@ -921,7 +956,19 @@ export class SignatureLandmarks {
         (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
-          place();
+          if (reveal || !this._installQueue) { place(); return; }
+          let estBytes = 0;
+          gltf.scene?.traverse?.(o => {
+            if (!o.isMesh || !o.geometry) return;
+            for (const a of Object.values(o.geometry.attributes || {})) estBytes += a?.array?.byteLength || 0;
+            estBytes += o.geometry.index?.array?.byteLength || 0;
+          });
+          this._installQueue.push({ bytes: estBytes || 512 * 1024, run: () => {
+            if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
+            if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
+            place();
+          } });
+          this.map.triggerRepaint();
         });
       };
       // The flight recorder (hitchRecorder.ts): the main-thread work after the GLB arrives (dress, shade, merge, LOD
@@ -1378,10 +1425,11 @@ export class SignatureLandmarks {
       enuFromWorld = new THREE.Matrix3().setFromMatrix4(transform);
       enuFromWorld.premultiply(new THREE.Matrix3().set(1, 0, 0, 0, -1, 0, 0, 0, 1)).multiplyScalar(1 / units);
     }
-    // Lane retail-fit (`?retailFit=1`): tenants inside the model's own ground openings (retailFit/three.ts), full level only.
+    // Storefronts 2.0 (`?retailFit=1`): zero-scan custom-window parallax interiors via shared ApertureBatch (<= 2 draws).
     if (level === 'full') {
       group.updateMatrix();
-      attachRetailFit(THREE, spec, imported, new THREE.Matrix4().copy(transform).multiply(group.matrix), (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0));
+      const apBatch = this._ensureApertureBatch(transform);
+      attachRetailFit(THREE, spec, imported, new THREE.Matrix4().copy(transform).multiply(group.matrix), (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0), apBatch);
     }
     holder.matrix.copy(transform);
     holder.matrixWorldNeedsUpdate = true;
@@ -1712,6 +1760,23 @@ export class SignatureLandmarks {
     return isDepthFadeOptOut(material) ? 'noFade' : 'fade';
   }
 
+  _ensureApertureBatch(transform) {
+    if (this._apertureBatch) return this._apertureBatch;
+    if (!this._sharedRoot || !this.cityLook) return null;
+    const t = transform.elements;
+    const lo = retailLogoLayer() + shopRoomBase();
+    this._apertureBatch = new ApertureBatch(THREE, {
+      parent: this._sharedRoot,
+      origin: [t[12], t[13], t[14]],
+      material: () => {
+        const mat = this.cityLook.material({ lit: this._lit, kind: 'chunk', side: THREE.FrontSide });
+        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + SHOP_ROOM_LAYERS];
+        return mat;
+      },
+    });
+    return this._apertureBatch;
+  }
+
   _landmarkBatch(entry) {
     if (this._batch) return this._batch;
     const t = entry.transform.elements, api = lodApi();
@@ -1774,6 +1839,8 @@ export class SignatureLandmarks {
   _unbatch(entry) {
     for (const mesh of entry.batched || []) mesh.visible = true;
     for (const id of entry.batchIds || []) this._batch?.remove(id);
+    if (entry.level !== 'full') this._apertureBatch?.setVisible(entry.spec.id, false);
+    else this._apertureBatch?.setVisible(entry.spec.id, true);
     entry.batched = null; entry.batchIds = null;
   }
 

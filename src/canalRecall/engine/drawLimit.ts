@@ -12,20 +12,27 @@
 // `?drawLimit=0` (or `window.__canalRecallDrawLimit = false`) turns it off; `?drawLimitM=` sets the street limit and
 // `?drawLimitAirM=` the aerial floor, for look review.
 
+import { hazeV2Flag } from '../look/sunny.js';
+
 export const DRAW_LIMIT_DEFAULT = true;
-/** Street: the haze is opaque at this eye distance, metres. */
-export const DRAW_LIMIT_STREET_M = 2000;
-/** Street: the gentle fade starts here (the detail swap at 250-300 m sits inside it; the depth fade's own floor is 200). */
-export const DRAW_LIMIT_STREET_NEAR_M = 180;
+/** Street: the haze is opaque at this eye distance, metres (desktop; touch uses DRAW_LIMIT_STREET_TOUCH_M). */
+export const DRAW_LIMIT_STREET_M = 2800;
+export const DRAW_LIMIT_STREET_TOUCH_M = 2200;
+/** Street: the gentle fade starts here (0-500 m completely haze-free). */
+export const DRAW_LIMIT_STREET_NEAR_M = 500;
 /** From the air: the limit is this multiple of the eye-to-centre distance... */
 export const DRAW_LIMIT_AIR_MULT = 6;
 /** ...never under this and never over this, metres. */
 export const DRAW_LIMIT_AIR_MIN_M = 4000;
 export const DRAW_LIMIT_AIR_MAX_M = 9000;
-/** The opaque ramp: the full-haze share climbs from this fraction of the limit to the limit. */
-export const DRAW_LIMIT_RAMP_FROM = 0.45;
+/** The opaque ramp: the full-haze share climbs from this fraction of the limit to the limit (~2016 m on desktop). */
+export const DRAW_LIMIT_RAMP_FROM = 0.72;
 /** The gentle fade's far/near ratio is packed in [1, 1 + RATIO_SPAN). */
 export const DRAW_LIMIT_RATIO_SPAN = 8;
+
+/** Active street near / ramp / limit values honoring `?hazeV2=0` for A/B comparison. */
+export const activeDrawLimitStreetNearM = (): number => (hazeV2Flag() ? DRAW_LIMIT_STREET_NEAR_M : 180);
+export const activeDrawLimitRampFrom = (): number => (hazeV2Flag() ? DRAW_LIMIT_RAMP_FROM : 0.45);
 
 type G = { __canalRecallDrawLimit?: boolean | string; __canalRecallDrawLimitM?: number | string; __canalRecallDrawLimitAirM?: number | string; location?: { search?: string } };
 const param = (name: string): string | null => {
@@ -44,7 +51,12 @@ export function drawLimitFlag(): boolean {
 }
 
 const num = (v: unknown): number => { const n = Number(v); return v === null || v === undefined || v === '' || !Number.isFinite(n) || n <= 0 ? NaN : n; };
-export function drawLimitStreetM(): number { const n = num((globalThis as G).__canalRecallDrawLimitM ?? param('drawLimitM')); return Number.isFinite(n) ? Math.max(400, n) : DRAW_LIMIT_STREET_M; }
+export function drawLimitStreetM(touch = false): number {
+  const n = num((globalThis as G).__canalRecallDrawLimitM ?? param('drawLimitM'));
+  if (Number.isFinite(n)) return Math.max(400, n);
+  if (!hazeV2Flag()) return 2000;
+  return touch ? DRAW_LIMIT_STREET_TOUCH_M : DRAW_LIMIT_STREET_M;
+}
 export function drawLimitAirMinM(): number { const n = num((globalThis as G).__canalRecallDrawLimitAirM ?? param('drawLimitAirM')); return Number.isFinite(n) ? Math.max(1000, n) : DRAW_LIMIT_AIR_MIN_M; }
 
 /**
@@ -62,8 +74,9 @@ export function drawLimitM(aerial: boolean, eyeToCentreM: number, streetM = draw
  * fade's own start from the air), `far` the packed limit + gentle ratio. `gentle` is the depth fade's range for the view.
  */
 export function drawLimitFogRange(gentle: { near: number; far: number }, limitM: number, aerial: boolean): { near: number; far: number } {
-  const near = Math.min(aerial ? gentle.near : Math.min(gentle.near, DRAW_LIMIT_STREET_NEAR_M), limitM * DRAW_LIMIT_RAMP_FROM);
-  // The street keeps the depth fade's gentle far (the haze it reached by ~400 m); the ratio is from the new start.
+  const streetNear = activeDrawLimitStreetNearM(), rampFrom = activeDrawLimitRampFrom();
+  const near = Math.min(aerial ? gentle.near : Math.min(gentle.near, streetNear), limitM * rampFrom);
+  // The street keeps the depth fade's gentle far; the ratio is from the new start.
   const ratio = Math.max(1.01, Math.min(1 + DRAW_LIMIT_RATIO_SPAN - 0.01, gentle.far / near));
   return { near, far: packFogFar(limitM, ratio) };
 }
@@ -84,7 +97,7 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math
 /** The weights at `dist`: the gentle fade (desaturation and part haze, as the depth fade) and the opaque ramp to the limit. */
 export function drawLimitWeights(dist: number, fogNear: number, fogFar: number): { gentle: number; opaque: number; gentleFar: number; limitM: number } {
   const { limitM, ratio } = unpackFogFar(fogFar), gentleFar = fogNear * ratio;
-  return { gentle: smooth(fogNear, gentleFar, dist), opaque: smooth(limitM * DRAW_LIMIT_RAMP_FROM, limitM, dist), gentleFar, limitM };
+  return { gentle: smooth(fogNear, gentleFar, dist), opaque: smooth(limitM * activeDrawLimitRampFrom(), limitM, dist), gentleFar, limitM };
 }
 
 /** The CPU twin of the fragment (output-space colour 0..1): the depth fade's two mixes, then the opaque mix. */
@@ -98,16 +111,21 @@ const g = (x: number) => (Number.isInteger(x) ? `${x}.0` : `${x}`);
 /** GLSL: the gentle fade's far edge, from the packed fogFar (needs fogNear / fogFar declared). */
 export const DRAW_LIMIT_GENTLE_FAR_GLSL = `(fogNear * (1.0 + fract(fogFar) * ${g(DRAW_LIMIT_RATIO_SPAN)}))`;
 /** fog_fragment with the limit: `desaturate` and `haze` the depth fade's shares (strength applied). */
-export const drawLimitFogFragment = (desaturate: number, haze: number): string => /* glsl */`#ifdef USE_FOG
+export const drawLimitFogFragment = (desaturate: number, haze: number): string => {
+  const rampFrom = activeDrawLimitRampFrom();
+  const heightAtten = hazeV2Flag()
+    ? '\n\tfloat heightAtten = 1.0 - smoothstep( 15.0, 90.0, max( 0.0, vFogEye.z ) ) * 0.28;\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( limitFar * ' + g(rampFrom) + ', limitFar, vFogDepth ) * heightAtten );'
+    : '\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( limitFar * ' + g(rampFrom) + ', limitFar, vFogDepth ) );';
+  return /* glsl */`#ifdef USE_FOG
 #ifndef DEPTH_FADE_LIMIT_ONLY
 	float fogFactor = smoothstep( fogNear, ${DRAW_LIMIT_GENTLE_FAR_GLSL}, vFogDepth );
 	float fadeLuma = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g(desaturate)} );
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g(haze)} );
 #endif
-	float limitFar = floor( fogFar );
-	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( limitFar * ${g(DRAW_LIMIT_RAMP_FROM)}, limitFar, vFogDepth ) );
+	float limitFar = floor( fogFar );${heightAtten}
 #endif`;
+};
 
 /**
  * Landmarks under the limit (lane P3, #328): a landmark's materials opt out of the depth fade (look/depthFade.ts, #161:

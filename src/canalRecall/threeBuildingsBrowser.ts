@@ -8,6 +8,7 @@ import { footprintTone } from './overviewTransition/basemapOverview.js';
 import { ChunkBuildQueue } from './engine/worldStreamer.js';
 import { poolWorkerUrl, sharedWorkerPool, type WorkerPool } from './engine/workerPool.js';
 import { FrameBudget } from './engine/worldStreamer.js';
+import { uploadCoordinator } from './engine/uploadCoordinator.js';
 import { farPartHidden, nearTileCells } from './engine/farHandover.js';
 import { buildSpecialKits, buildSpecialBoats } from './buildingSpecialChunks.js';
 import {buildTransportedEnvelopeChunk,diagnosticEnvelopeTransport,EMPTY_ENVELOPE_TRANSPORT,type EnvelopeTransport} from './surveyedEnvelopeTransport.js';
@@ -73,6 +74,9 @@ import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
+import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
+import { shopRoomBase, retailRealOn } from './retailPages.js';
+import { retailLogoLayer } from './retailLogos.js';
 import { SLOT_LAYER_COUNT, cityLookEnabled, createCityLookMaterial, createCityUniforms, getCityLook, loadCityBrick, paintSlotLayers } from './look/cityLook.js';
 import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
@@ -251,6 +255,11 @@ const exceptLandmarks = <T extends { properties: Record<string, unknown>; type: 
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
+const KIT_PREFIX = 'kit:';
+const isKitKey = (key: string): boolean => key === KIT_KEY || key.startsWith(KIT_PREFIX);
+const KIT_SHARDED = (() => {
+  try { return new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('kitShard') !== '0'; } catch { return true; }
+})();
 /** `?kitFade` under `?popFade` (lanes P2 #325, P3 #328): the kit chunk's rebuilds cross-fade like any other chunk's. Default on. */
 const KIT_FADE = kitFadeFlag();
 /** chunkRank: an uninstalled coarse shell builds before detail up to this much nearer (metres of ahead rank). */
@@ -270,7 +279,7 @@ const CHUNK_FADE = (() => {
  * which shares the program (no link in the frame).
  */
 /** Arriving chunks dissolve in over this long (fadeIn); `?chunkFade=0` or `window.__canalRecallChunkFade = false` turns it off. */
-const CHUNK_FADE_MS = 700;
+const CHUNK_FADE_MS = 360;
 /**
  * Complementary dissolve (swapComplement.ts, lane R1-A #223): the mesh a dissolving chunk replaces (the coarse shells
  * under a detail chunk, a rebuilt chunk's old mesh) draws only where the newcomer does not, on the city look's
@@ -1171,7 +1180,14 @@ export class ThreeBuildings {
       groups = new Map<string, Feature[]>();
       const kitParts: Feature[] = [];
       this.groupCached(features, groups, kitParts);
-      if (kitParts.length) groups.set(KIT_KEY, kitParts);
+      if (kitParts.length) {
+        if (KIT_SHARDED) {
+          for (const f of kitParts) {
+            const k = KIT_PREFIX + (this.groupOf(f).tile ?? 'other');
+            const l = groups.get(k); if (l) l.push(f); else groups.set(k, [f]);
+          }
+        } else groups.set(KIT_KEY, kitParts);
+      }
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
@@ -1212,7 +1228,7 @@ export class ThreeBuildings {
     const same = sameList;
     const contextKey = key.startsWith(EXTRAS_PREFIX) ? `near:${key.slice(EXTRAS_PREFIX.length)}` : key;
     let context = contexts.get(contextKey);
-    if (!context) { context = key === KIT_KEY || key.startsWith(BOAT_PREFIX) ? [] : this.cachedContextFor(contextKey, list); contexts.set(contextKey, context); }
+    if (!context) { context = isKitKey(key) || key.startsWith(BOAT_PREFIX) ? [] : this.cachedContextFor(contextKey, list); contexts.set(contextKey, context); }
     const previousContext=this.contextGroups.get(key);
     this.contextGroups.set(key,context);
     const flying = this.inflight.get(key);
@@ -1259,7 +1275,7 @@ export class ThreeBuildings {
       while (job.i < n) {
         const [key, list] = job.entries[job.i];
         const contextKey = key.startsWith(EXTRAS_PREFIX) ? `near:${key.slice(EXTRAS_PREFIX.length)}` : key;
-        if (!job.contexts.has(contextKey) && key !== KIT_KEY && !key.startsWith(BOAT_PREFIX)) {
+        if (!job.contexts.has(contextKey) && !isKitKey(key) && !key.startsWith(BOAT_PREFIX)) {
           const held = this.heldContext(contextKey, list);
           if (held) job.contexts.set(contextKey, held);
           else if (!(this.contextIndex ??= new BuildingContextIndex(this.contextFeatures, f => this.boundsFor(f), true)).complete) {
@@ -1308,7 +1324,7 @@ export class ThreeBuildings {
   /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
   private readonly tilesPublish = tilesPublishEnabled();
   private grouper: SegmentedGrouper<Feature> | null = null;
-  private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE, this.regroupSliced); }
+  private segmentGrouper(): SegmentedGrouper<Feature> { return this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_SHARDED ? KIT_PREFIX : KIT_KEY, BOAT_PREFIX, NO_SOURCE, this.regroupSliced); }
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
   private groupOf(feature: Feature): FeatureGroupInfo {
     const held = this.groupInfo.get(feature);
@@ -1474,7 +1490,7 @@ export class ThreeBuildings {
       if (!this.hostWallOpenings.some(c => c.hostIdentity === config.hostIdentity)) return false;
       let resident = false;
       for (const [key, source] of this.sourceGroups) {
-        if (key === KIT_KEY || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
+        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
         resident = true;
         const entry = this.chunks.get(key);
         if (!entry?.mesh || entry.mesh.userData.hostOpeningRevision !== this.openingRevision(key, source)
@@ -1486,7 +1502,7 @@ export class ThreeBuildings {
   }
 
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
-    if (key === KIT_KEY || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX)) return [];
+    if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX)) return [];
     const ids = new Set(source.map(f => String(f.properties.id)));
     // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
@@ -1676,16 +1692,15 @@ export class ThreeBuildings {
     };
   }
   private farHost: FarShellHostView | null = null;
-  /** z14 tiles with an installed `near:` chunk, re-read at most every 200 ms (the far tier asks per part per frame). */
-  private nearTilesAt = -Infinity;
+  /** z14 tiles with an installed `near:` chunk, event-driven on near chunk install/drop (Lane 3). */
+  private nearTilesDirty = true;
   private nearTiles = new Map<string, Set<string>>();
   /** The world cells the drawn near chunks touch (lane R4-K). */
   private readonly nearCells = new Set<string>();
   /** A drawn near chunk in z14 tile `tile` (and, given `cell`, inside that world cell: farShells.ts nearTileCells). */
   private nearDrawnIn(tile: string, cell?: string): boolean {
-    const now = performance.now();
-    if (now - this.nearTilesAt > 200) {
-      this.nearTilesAt = now;
+    if (this.nearTilesDirty) {
+      this.nearTilesDirty = false;
       const keys: string[] = [];
       for (const [k, c] of this.chunks) if (k.startsWith('near:') && c?.mesh) keys.push(k.slice(5));
       this.nearTiles = nearTileCells(keys, this.detailZoom, TILE_ZOOM);
@@ -1714,7 +1729,7 @@ export class ThreeBuildings {
     }
     const info = this.renderer?.info?.render;
     return {
-      kitVertices: this.chunks.get(KIT_KEY)?.info.vertexCount ?? 0, chunks: this.chunks.size, buildings, walls, quads, vertices,
+      kitVertices: [...this.chunks.entries()].reduce((s, [k, e]) => s + (isKitKey(k) ? e.info.vertexCount : 0), 0), chunks: this.chunks.size, buildings, walls, quads, vertices,
       geometryMB: bytes / 1048576, textureMB: this.textureMB,
       drawCalls: info?.calls ?? 0, triangles: info?.triangles ?? 0, buildMs: this.lastBuildMs, detail: this.detail,
     };
@@ -1842,7 +1857,8 @@ export class ThreeBuildings {
     if (!at) return 0;
     let zoom = TILE_ZOOM, tile = key, extra = 0;
     let box: [number, number, number, number] | null = null;
-    if (key.startsWith(COARSE_PREFIX)) { box = coarseBoxOf(key); if (!box) return 0; }
+    if (key.startsWith(KIT_PREFIX)) { tile = key.slice(KIT_PREFIX.length); extra = -1000; }
+    else if (key.startsWith(COARSE_PREFIX)) { box = coarseBoxOf(key); if (!box) return 0; }
     else if (key.startsWith('near:')) { zoom = this.detailZoom; tile = key.slice(5); }
     else if (key.startsWith(EXTRAS_PREFIX)) { zoom = this.detailZoom; tile = key.slice(EXTRAS_PREFIX.length); extra = 60; }
     else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
@@ -1873,7 +1889,7 @@ export class ThreeBuildings {
   setStreets(ways: ReadonlyArray<{ highway?: string; nodes?: ReadonlyArray<{ lat: number; lon: number }> }>): void {
     const segs = streetSegments(ways.map(w => ({ highway: w.highway, points: (w.nodes ?? []).map(n => [n.lon, n.lat] as const) })), ORIGIN);
     this.streets = segs.length ? new SegmentGrid(segs, 200) : null;
-    for (const [key, entry] of [...this.chunks]) if (key !== KIT_KEY && !key.startsWith(BOAT_PREFIX)) this.pending.push(key, () => this.rebuild(key, entry.source));
+    for (const [key, entry] of [...this.chunks]) if (!isKitKey(key) && !key.startsWith(BOAT_PREFIX)) this.pending.push(key, () => this.rebuild(key, entry.source));
     this.pump();
   }
 
@@ -2015,18 +2031,18 @@ export class ThreeBuildings {
       const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
       this.inflightOptions.set(key, options);
       this.busy.set(w, key);
-      const mode = this.modeFor(key), special = key === KIT_KEY || key.startsWith(BOAT_PREFIX);
+      const mode = this.modeFor(key), special = isKitKey(key) || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
       pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
-        special: key === KIT_KEY ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
+        special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [] : undefined,
         layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES });
       return;
     }
     const t0 = performance.now();
     const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
-    const result = key === KIT_KEY ? {chunk:this.buildKits(source),boundParentIds:[]}
+    const result = isKitKey(key) ? {chunk:this.buildKits(source),boundParentIds:[]}
       : key.startsWith(BOAT_PREFIX) ? {chunk:this.buildBoats(key.slice(BOAT_PREFIX.length)),boundParentIds:[]}
       : buildTransportedEnvelopeChunk(source,{...options,mode:this.modeFor(key),shellRoofs:true});
     this.install(key, source, result.chunk, performance.now() - t0, options, result.boundParentIds);
@@ -2095,7 +2111,7 @@ export class ThreeBuildings {
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.
     if (fn && !had) {
       let queued = 0;
-      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && key !== KIT_KEY && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
+      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && !isKitKey(key) && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
       this.groundLateRebuilds += queued;
       if (queued) this.pump();
     }
@@ -2253,9 +2269,10 @@ export class ThreeBuildings {
         hitchBegin(); this.applyGroundLift(job.chunk.positions, job.ranges!, lift, deadline); hitchEnd('chunk-stage', 0, job.key);
         if (lift.todo?.length) break; // out of budget: carry on next frame
       }
-      // Installs per frame within the upload budget (the first always): the geometry upload follows at the next render.
+      // Installs per frame within the local + shared cross-layer GPU upload budget.
       const bytes = chunkBytes(job.chunk);
       if (!this.uploadBudget.take(bytes)) break;
+      if (!uploadCoordinator().tryConsume(bytes, this.installHurried)) break;
       this.staged.shift();
       hitchBegin(); this.install(job.key, job.source, job.chunk, job.ms, job.options, job.boundParentIds, lift); hitchEnd('chunk-install', bytes, job.key);
       if (performance.now() > deadline) break;
@@ -2280,7 +2297,7 @@ export class ThreeBuildings {
     }
     this.dropChunk(key, false, crossFade);
     if (key.startsWith('near:')) this.detailInstalls++;
-    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) this.refreshDetailOwnership(); return; }
+    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) { this.nearTilesDirty = true; this.refreshDetailOwnership(); } return; }
     const THREE = this.THREE;
     const geometry = new THREE.BufferGeometry();
     // The GPU holds the copy that draws; the CPU array is freed once uploaded
@@ -2372,6 +2389,7 @@ export class ThreeBuildings {
     if (key.startsWith(BOAT_PREFIX)) mesh.position.z = this.waterLevel;
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
+    if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
@@ -2513,7 +2531,7 @@ export class ThreeBuildings {
    * whole as kits come and go) cross-fades too with `?kitFade` (default on since P3 #328) (engine/popFade.ts, lane P2 #325): its rebuilds were the
    * aerial pan's largest unfaded swap, 29 a minute beyond 1.2 km.
    */
-  private fades(key: string): boolean { return CHUNK_FADE && (key !== KIT_KEY || KIT_FADE) && !this.basemapHeld; }
+  private fades(key: string): boolean { return CHUNK_FADE && (!isKitKey(key) || KIT_FADE) && !this.basemapHeld; }
 
   /** SWAP_FADE: dissolve a leaving chunk's mesh out (removed when it has gone); false when its material cannot. */
   private fadeOut(mesh: any, ids?: ReadonlySet<string>): boolean {
@@ -2606,6 +2624,7 @@ export class ThreeBuildings {
    * vanishing. `keepOutgoing` (a rebuild cross-fading): the mesh kept under the new one stays.
    */
   private dropChunk(key: string, fadeOut = false, keepOutgoing = false): void {
+    if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.endFade(key, false);
     if (!keepOutgoing) this.dropOutgoing(key);
     const held = this.chunks.get(key);
@@ -2823,6 +2842,7 @@ export class ThreeBuildings {
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
+        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + SHOP_ROOM_LAYERS] : [-1, -1] },
       }));
     }
     if (this.lit) {

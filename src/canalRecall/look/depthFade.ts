@@ -26,25 +26,29 @@
 // recompile: the fog range moves out of reach (`distanceHazeOn`).
 
 import { DEPTH_FADE_LIMIT_ONLY, DRAW_LIMIT_GENTLE_FAR_GLSL, drawLimitFlag, drawLimitFogFragment, landmarkHazeFlag } from '../engine/drawLimit';
+import { hazeV2Flag } from './sunny';
 
 export const DEPTH_FADE_DEFAULT = true;
 /** The fade starts at this multiple of the eye-to-centre distance... */
-export const DEPTH_FADE_NEAR = 0.8;
+export const DEPTH_FADE_NEAR = 1.35;
 /** ...and is full at this multiple. */
-export const DEPTH_FADE_FAR = 4.0;
-/** Never fade closer than this, metres: the street ahead stays exactly as drawn. */
-export const DEPTH_FADE_MIN_NEAR_M = 200;
+export const DEPTH_FADE_FAR = 5.5;
+/** Never fade closer than this, metres: the foreground and mid-ground stay 100 % crisp. */
+export const DEPTH_FADE_MIN_NEAR_M = 500;
 /** At full fade: share of the saturation removed... */
-export const DEPTH_FADE_DESATURATE = 0.5;
-/** ...and the share of the way to the haze tone (the rest of the contrast survives: not a fog to one colour). */
-export const DEPTH_FADE_HAZE = 0.38;
+export const DEPTH_FADE_DESATURATE = 0.12;
+/** ...and the share of the way to the haze tone (light sunlit aerial perspective). */
+export const DEPTH_FADE_HAZE = 0.14;
+/** Legacy pre-Lane-1 constants for `?hazeV2=0` A/B comparison. */
+const LEGACY_NEAR = 0.8, LEGACY_FAR = 4.0, LEGACY_MIN_NEAR_M = 200, LEGACY_DESATURATE = 0.5, LEGACY_HAZE = 0.38;
+export const depthFadeDesaturate = (): number => (hazeV2Flag() ? DEPTH_FADE_DESATURATE : LEGACY_DESATURATE);
+export const depthFadeHaze = (): number => (hazeV2Flag() ? DEPTH_FADE_HAZE : LEGACY_HAZE);
 /**
- * Facade cell detail (panes, trim) blends to the cell's mean tint from the later of 250 m and the fade's start, and is
- * gone at the later of 600 m and 40 % of the way to the fade's end: the chase cam keeps the street's windows, a high
- * camera's whole frame does not lose them at once.
+ * Facade cell detail (panes, trim) blends to the cell's mean tint from the later of 500 m and the fade's start, and is
+ * gone at the later of 1200 m and 40 % of the way to the fade's end.
  */
-export const DEPTH_FADE_DETAIL_FROM_M = 250;
-export const DEPTH_FADE_DETAIL_FULL_M = 600;
+export const DEPTH_FADE_DETAIL_FROM_M = 500;
+export const DEPTH_FADE_DETAIL_FULL_M = 1200;
 export const DEPTH_FADE_DETAIL_SPAN = 0.4;
 
 export function depthFadeFlag(): boolean {
@@ -86,14 +90,15 @@ export const DEPTH_FADE_OFF_RANGE = { near: 1e7, far: 2e7 } as const;
 export function depthFadeMultiples(): [number, number] {
   const gl = globalThis as { __canalRecallDepthFadeRange?: string; location?: { search?: string } };
   const asked = (gl.__canalRecallDepthFadeRange ?? new URLSearchParams(gl.location?.search ?? '').get('depthFadeRange') ?? '').split(',').map(Number);
-  return asked.length === 2 && asked.every(x => Number.isFinite(x) && x > 0) && asked[0] < asked[1] ? [asked[0], asked[1]] : [DEPTH_FADE_NEAR, DEPTH_FADE_FAR];
+  if (asked.length === 2 && asked.every(x => Number.isFinite(x) && x > 0) && asked[0] < asked[1]) return [asked[0], asked[1]];
+  return hazeV2Flag() ? [DEPTH_FADE_NEAR, DEPTH_FADE_FAR] : [LEGACY_NEAR, LEGACY_FAR];
 }
 
 /** The closest start, metres; `?depthFadeMinNear=120` (or `__canalRecallDepthFadeMinNear`) tunes it for look review. */
 export function depthFadeMinNear(): number {
   const gl = globalThis as { __canalRecallDepthFadeMinNear?: number | string; location?: { search?: string } };
   const n = Number(gl.__canalRecallDepthFadeMinNear ?? new URLSearchParams(gl.location?.search ?? '').get('depthFadeMinNear') ?? NaN);
-  return Number.isFinite(n) && n > 0 ? n : DEPTH_FADE_MIN_NEAR_M;
+  return Number.isFinite(n) && n > 0 ? n : (hazeV2Flag() ? DEPTH_FADE_MIN_NEAR_M : LEGACY_MIN_NEAR_M);
 }
 
 /** The fade range, metres of eye distance, for an eye `eyeToCentreM` from the view centre. */
@@ -109,7 +114,7 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math
 export function depthFadeColour(rgb: readonly [number, number, number], haze: readonly [number, number, number], dist: number, range: { near: number; far: number }, strength = depthFadeStrength()): [number, number, number] {
   const f = smooth(range.near, range.far, dist);
   const l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  const de = DEPTH_FADE_DESATURATE * strength, hz = DEPTH_FADE_HAZE * strength;
+  const de = depthFadeDesaturate() * strength, hz = depthFadeHaze() * strength;
   return rgb.map((c, i) => { const d = c + (l - c) * f * de; return d + (haze[i] - d) * f * hz; }) as [number, number, number];
 }
 
@@ -147,8 +152,8 @@ export const DEPTH_FADE_FOG_PARS_VERTEX = /* glsl */`#ifdef USE_FOG
 export const depthFadeFogFragment = (strength = depthFadeStrength()): string => /* glsl */`#ifdef USE_FOG
 	float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
 	float fadeLuma = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
-	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g(DEPTH_FADE_DESATURATE * strength)} );
-	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g(DEPTH_FADE_HAZE * strength)} );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g(depthFadeDesaturate() * strength)} );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g(depthFadeHaze() * strength)} );
 #endif`;
 /** The fragment at full strength (the default). */
 export const DEPTH_FADE_FOG_FRAGMENT = depthFadeFogFragment(1);
@@ -191,7 +196,7 @@ export function installDepthFade(THREE: { ShaderChunk: Record<string, string> })
   THREE.ShaderChunk.fog_vertex = DEPTH_FADE_FOG_VERTEX;
   THREE.ShaderChunk.fog_pars_vertex = DEPTH_FADE_FOG_PARS_VERTEX;
   // `?drawLimit` (engine/drawLimit.ts, lane P2 #325): the same fade, then opaque haze at the draw limit.
-  if (drawLimitFlag()) { const strength = depthFadeStrength(); THREE.ShaderChunk.fog_fragment = drawLimitFogFragment(DEPTH_FADE_DESATURATE * strength, DEPTH_FADE_HAZE * strength); }
+  if (drawLimitFlag()) { const strength = depthFadeStrength(); THREE.ShaderChunk.fog_fragment = drawLimitFogFragment(depthFadeDesaturate() * strength, depthFadeHaze() * strength); }
   else THREE.ShaderChunk.fog_fragment = depthFadeFogFragment();
   THREE.ShaderChunk.fog_pars_fragment = DEPTH_FADE_FOG_PARS_FRAGMENT;
 }

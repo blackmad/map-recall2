@@ -27,6 +27,7 @@ import { drapeRange } from '../ownGround/placement.js';
 import type { HeightFn } from '../ownGround/surface.js';
 import { LeavingFades, popFadeFlag } from './popFade.js';
 import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
+import { uploadCoordinator } from './uploadCoordinator.js';
 import { CELL_GRID, cellBounds, cellOf, parseCellKey } from '../world/cellGrid.js';
 import { shellOrigin } from '../world/shellMesh.js';
 import type { BakedRange } from '../world/bakedCellArrays.js';
@@ -418,7 +419,7 @@ export class BakedCoarse {
   update(lng: number, lat: number, street: boolean): void {
     this.liftOn = street;
     if (!this.enabled) return;
-    const moved = !this.at || Math.hypot((lng - this.at[0]) * CELL_GRID.metresPerDegree[0], (lat - this.at[1]) * CELL_GRID.metresPerDegree[1]) >= 200;
+    const moved = !this.at || Math.hypot((lng - this.at[0]) * CELL_GRID.metresPerDegree[0], (lat - this.at[1]) * CELL_GRID.metresPerDegree[1]) >= 80;
     if (!this.at) this.at = [lng, lat];
     if (!moved) return;
     this.at = [lng, lat];
@@ -518,7 +519,8 @@ export class BakedCoarse {
       if (this.inflight.get(key) !== controller) return;
       this.inflight.delete(key);
       if (this.enabled && this.covered.has(key) && !this.released.has(key)) {
-        if (this.admit) { this.ready.push({ data, relift }); this.host.repaint(); } else this.install(data, relift);
+        const estBytes = data.positions.byteLength + data.indices.byteLength + (isRecordCell(data) ? data.walls.byteLength + data.recs.byteLength + data.wallKinds.byteLength : data.uvs.byteLength + data.layers.byteLength + data.tints.byteLength + data.accents.byteLength);
+        if (this.admit || !uploadCoordinator().tryConsume(estBytes)) { this.ready.push({ data, relift }); this.host.repaint(); } else this.install(data, relift);
       }
       this.pump();
     }, error => {
@@ -787,11 +789,17 @@ export class BakedCoarse {
   /** Per frame: a paced install (`?arrivalPace`), then the dissolves. */
   frame(now = performance.now()): void {
     let repaint = false;
-    if (this.admit && this.ready.length) {
+    if (this.ready.length) {
       // Nearest the anchor first; a cell no longer covered (re-planned away while it waited) is dropped unread.
       this.ready = this.ready.filter(r => this.enabled && this.covered.has(r.data.key) && !this.released.has(r.data.key));
       if (this.at) { const at = this.at; this.ready.sort((a, b) => cellDistanceM(a.data.key, at[0], at[1]) - cellDistanceM(b.data.key, at[0], at[1])); }
-      while (this.ready.length && this.admit.admit(now)) { const r = this.ready.shift()!; this.install(r.data, r.relift); }
+      while (this.ready.length && (!this.admit || this.admit.admit(now))) {
+        const next = this.ready[0];
+        const estBytes = next.data.positions.byteLength + next.data.indices.byteLength + (isRecordCell(next.data) ? next.data.walls.byteLength + next.data.recs.byteLength + next.data.wallKinds.byteLength : next.data.uvs.byteLength + next.data.layers.byteLength + next.data.tints.byteLength + next.data.accents.byteLength);
+        if (!uploadCoordinator().tryConsume(estBytes)) break;
+        this.ready.shift();
+        this.install(next.data, next.relift);
+      }
       if (this.ready.length) repaint = true;
     }
     const shared = this.host.material();

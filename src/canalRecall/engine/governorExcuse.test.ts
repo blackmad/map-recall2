@@ -183,3 +183,12 @@ test('measure: a render outside a callback reads no stale row; upload bytes summ
   // No recorder (?hitchRecorder=0): nothing excused.
   assert.equal(new GovernorExcuse(() => null).measure(40, 5000), 0);
 });
+
+test('measure: full label-place pass (>= 4 ms) is excused', () => {
+  const { rec, ex, at } = rig();
+  at(100); rec.frameBegin(100);
+  rec.mark('label-place', 102, 18);
+  const excused = ex.measure(25, 125);
+  assert.equal(ex.arrivalMs, 18);
+  assert.equal(excused, 18);
+});

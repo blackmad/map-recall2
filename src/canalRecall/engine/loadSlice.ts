@@ -31,8 +31,8 @@
  */
 export type LoadSlicePart = 'ground' | 'trees' | 'bases' | 'publish' | 'regroup';
 const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish', 'regroup'];
-/** The parts on when nothing says otherwise (`?loadSlice=ground,trees,publish` is the default before `regroup`). */
-export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees', 'publish', 'regroup'];
+/** The parts on when nothing says otherwise (includes `bases` since Lane 5: checks clock every 4 buildings). */
+export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish', 'regroup'];
 
 /** The parts on for `search` (and a page override `w`, false or a part list). */
 export function loadSliceParts(search: string, w?: unknown): Set<LoadSlicePart> {

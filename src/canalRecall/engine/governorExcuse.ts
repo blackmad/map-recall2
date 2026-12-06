@@ -13,15 +13,18 @@
 // Only public recorder fields are read, so a recorder created by another bundle's (older) copy of hitchRecorder.ts works
 // the same; kind indices are append-only across copies.
 
-import { EVENT_SLOTS, FRAME_SLOTS, HITCH_KINDS, HR_WHERE, PH, isArrivalKind } from './hitchRecorder.js';
+import { EVENT_SLOTS, FRAME_SLOTS, HITCH_KINDS, HR_WHERE, PH, isArrivalKind, kindIndex } from './hitchRecorder.js';
 
 /** Phase time above this many times its running median is excess. */
 export const PHASE_EXCESS_FACTOR = 1.5;
 /** Running-median ring per phase slot; the median counts once the ring is full (no partial views on the frame path). */
 export const PHASE_RING = 32;
+/** Full label-place passes at or above this ms are excused (CPU text layout cannot be bought back by GPU notches). */
+export const LABEL_PLACE_EXCUSE_MS = 4;
 /** Phase slots that may be excused: every slot but submit and post (post is not closed at the render event). */
 const EXCUSABLE_SLOTS = [PH.sim, PH.game, PH.sync, PH.beforeRender, PH.shadow, PH.labels] as const;
 const ARRIVAL_BY_INDEX: boolean[] = HITCH_KINDS.map(k => isArrivalKind(k));
+const LABEL_PLACE_INDEX = kindIndex('label-place');
 
 /** The recorder fields read here (a HitchRecorder, or a test double). */
 export interface ExcuseSource {
@@ -67,7 +70,8 @@ export class GovernorExcuse {
       const t0 = rec.et[i], ms = rec.ems[i], t1 = t0 + ms;
       if (!(t1 > start) || t0 > now) continue;
       bytes += rec.ebytes[i];
-      if (!ARRIVAL_BY_INDEX[rec.ekind[i]]) continue;
+      const kindIdx = rec.ekind[i];
+      if (!ARRIVAL_BY_INDEX[kindIdx] && !(kindIdx === LABEL_PLACE_INDEX && ms >= LABEL_PLACE_EXCUSE_MS)) continue;
       const over = Math.min(t1, now) - Math.max(t0, start);
       if (!(over > 0)) continue;
       if (rec.ewhere[i] === HR_WHERE.offFrame || rec.ewhere[i] === HR_WHERE.idle) offArr += over; else inArr += over;

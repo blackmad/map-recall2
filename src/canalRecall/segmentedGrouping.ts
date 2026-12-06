@@ -97,7 +97,9 @@ export interface Grouping<T> {
 /** The whole-set grouping, exactly as ThreeBuildings did it before (kept for `?tilesPublish=0` and as the test oracle). */
 export function groupWhole<T>(features: readonly T[], info: (f: T) => GroupInfoLike, inputs: GroupingInputs, kitKey: string, boatPrefix: string, boatSource: T[]): Grouping<T> {
   const groups = new Map<string, T[]>();
+  const kitSharded = kitKey.endsWith(':');
   const kitParts: T[] = [];
+  const kitByTile = new Map<string, T[]>();
   const bakedSources = new Map<string, T[]>();
   const push = (m: Map<string, T[]>, k: string, f: T) => { const l = m.get(k); if (l) l.push(f); else m.set(k, [f]); };
   const gate = inputs.gate;
@@ -108,13 +110,17 @@ export function groupWhole<T>(features: readonly T[], info: (f: T) => GroupInfoL
   }
   for (const f of features) {
     const g = info(f);
-    if (g.kit) kitParts.push(f);
+    if (g.kit) {
+      if (kitSharded) push(kitByTile, kitKey + (g.tile ?? 'other'), f);
+      else kitParts.push(f);
+    }
     if (inputs.hidden.has(g.id) || inputs.boatIds.has(g.id) || g.coarse === null) continue;
     if (gate && g.cell !== null && gate.covers(g.cell)) push(bakedSources, g.cell, f);
     else push(groups, g.coarse, f);
     if (inputs.detailTiles.has(g.near)) { push(groups, g.nearKey, f); push(groups, g.extrasKey, f); }
   }
-  if (kitParts.length) groups.set(kitKey, kitParts);
+  if (kitSharded) { for (const [k, l] of kitByTile) groups.set(k, l); }
+  else if (kitParts.length) groups.set(kitKey, kitParts);
   if (inputs.boatTiles.size) for (const f of features) { const g = info(f); if (g.tile !== null && inputs.boatTiles.has(g.tile)) groups.set(boatPrefix + g.tile, boatSource); }
   return { groups, bakedSources };
 }
@@ -130,7 +136,9 @@ interface SegmentGrouping<T> {
   lists: Map<string, T[]>;
   /** Near tile -> [its `near:` list, its `extras:` list] (same buildings, separate arrays as before). */
   nearLists: Map<string, [T[], T[]]>;
-  kit: T[]; cellKeys: string[]; baked: Map<string, T[]>;
+  kit: T[];
+  kitByTile: Map<string, T[]>;
+  cellKeys: string[]; baked: Map<string, T[]>;
   /** Distinct `g.tile` values in order (boat keys are picked at merge time). */
   tiles: string[];
   /** Cells read through the gate, and whether each was covered. */
@@ -149,6 +157,7 @@ export class SegmentedGrouper<T> {
   private merged = new Map<string, { parts: T[][]; list: T[] }>();
   private mergedBaked = new Map<string, { parts: T[][]; list: T[] }>();
   private mergedKit: { parts: T[][]; list: T[] } | null = null;
+  private mergedKitByTile = new Map<string, { parts: T[][]; list: T[] }>();
   /** Segments regrouped by the last call (for tests and diagnostics). */
   lastRegrouped = 0;
 
@@ -203,7 +212,9 @@ export class SegmentedGrouper<T> {
     let regrouped = 0;
     const parts = new Map<string, T[][]>();
     const bakedParts = new Map<string, T[][]>();
+    const kitSharded = this.kitKey.endsWith(':');
     const kitParts: T[][] = [];
+    const kitTileParts = new Map<string, T[][]>();
     const add = (k: string, l: T[]) => { const p = parts.get(k); if (p) p.push(l); else parts.set(k, [l]); };
     for (const s of segments) {
       let sg = this.bySegment.get(s);
@@ -213,7 +224,9 @@ export class SegmentedGrouper<T> {
         else if (inputs.detailTiles.has(e.near)) { const pair = sg.nearLists.get(e.near)!; add(e.key, pair[e.slot]); }
       }
       for (const c of sg.cellKeys) { const l = bakedParts.get(c); if (l) l.push(sg.baked.get(c)!); else bakedParts.set(c, [sg.baked.get(c)!]); }
-      if (sg.kit.length) kitParts.push(sg.kit);
+      if (kitSharded) {
+        for (const [k, l] of sg.kitByTile) { const p = kitTileParts.get(k); if (p) p.push(l); else kitTileParts.set(k, [l]); }
+      } else if (sg.kit.length) kitParts.push(sg.kit);
     }
     this.lastRegrouped = regrouped;
     const t3 = now();
@@ -225,7 +238,12 @@ export class SegmentedGrouper<T> {
     const nextBaked = new Map<string, { parts: T[][]; list: T[] }>();
     for (const [c, p] of bakedParts) bakedSources.set(c, SegmentedGrouper.join(c, p, this.mergedBaked, nextBaked));
     this.mergedBaked = nextBaked;
-    if (kitParts.length) {
+    if (kitSharded) {
+      const nextKitTile = new Map<string, { parts: T[][]; list: T[] }>();
+      for (const [k, p] of kitTileParts) groups.set(k, SegmentedGrouper.join(k, p, this.mergedKitByTile, nextKitTile));
+      this.mergedKitByTile = nextKitTile;
+      this.mergedKit = null;
+    } else if (kitParts.length) {
       const held = this.mergedKit;
       const list = kitParts.length === 1 ? kitParts[0] : held && sameParts(held.parts, kitParts) ? held.list : ([] as T[]).concat(...kitParts);
       this.mergedKit = { parts: kitParts, list };
@@ -284,14 +302,18 @@ export class SegmentedGrouper<T> {
   }
 
   private groupSegment(s: readonly T[], inputs: GroupingInputs): SegmentGrouping<T> {
-    const lists = new Map<string, T[]>(), baked = new Map<string, T[]>(), kit: T[] = [];
+    const lists = new Map<string, T[]>(), baked = new Map<string, T[]>(), kit: T[] = [], kitByTile = new Map<string, T[]>();
+    const kitSharded = this.kitKey.endsWith(':');
     const nearLists = new Map<string, [T[], T[]]>(), events: { key: string; near: string | null; slot: 0 | 1 }[] = [];
     const cellAt = new Map<string, boolean>(), tiles = new Set<string>();
     const gate = inputs.gate;
     for (const f of s) {
       const g = this.info(f);
       if (g.tile !== null) tiles.add(g.tile);
-      if (g.kit) kit.push(f);
+      if (g.kit) {
+        if (kitSharded) { const k = this.kitKey + (g.tile ?? 'other'); const l = kitByTile.get(k); if (l) l.push(f); else kitByTile.set(k, [f]); }
+        else kit.push(f);
+      }
       if (inputs.hidden.has(g.id) || inputs.boatIds.has(g.id) || g.coarse === null) continue;
       let covered = false;
       if (gate && g.cell !== null) {
@@ -306,7 +328,7 @@ export class SegmentedGrouper<T> {
       else { nearLists.set(g.near, [[f], [f]]); events.push({ key: g.nearKey, near: g.near, slot: 0 }, { key: g.extrasKey, near: g.near, slot: 1 }); }
     }
     return {
-      events, lists, nearLists, kit, cellKeys: [...baked.keys()], baked, tiles: [...tiles],
+      events, lists, nearLists, kit, kitByTile, cellKeys: [...baked.keys()], baked, tiles: [...tiles],
       cells: [...cellAt.keys()], cellOn: [...cellAt.values()], boatIds: inputs.boatIds, gated: !!gate,
     };
   }
