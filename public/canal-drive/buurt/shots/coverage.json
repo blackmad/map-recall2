@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 47,
+  "buildings": 48,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -118,7 +118,7 @@
  },
  {
   "slug": "diamantbuurt",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 11,
   "origins": 45,
@@ -430,7 +430,7 @@
  },
  {
   "slug": "museumkwartier",
-  "buildings": 58,
+  "buildings": 63,
   "kits": 0,
   "facts": 69,
   "origins": 84,
@@ -536,7 +536,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 82,
+  "buildings": 87,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -707,7 +707,7 @@
  },
  {
   "slug": "spaarndammerbuurt",
-  "buildings": 19,
+  "buildings": 21,
   "kits": 0,
   "facts": 14,
   "origins": 35,
@@ -742,7 +742,7 @@
  },
  {
   "slug": "staatsliedenbuurt",
-  "buildings": 17,
+  "buildings": 21,
   "kits": 0,
   "facts": 29,
   "origins": 43,
