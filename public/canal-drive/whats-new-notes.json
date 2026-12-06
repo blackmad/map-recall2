@@ -2,6 +2,127 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-06",
+      "title": "The Paleis van Justitie on the Prinsengracht",
+      "text": "The long former courthouse on the Prinsengracht, between the Leidsegracht and the Leidsestraat, was a row of plain dark houses. It now has its pale stone pavilions with tall pilasters, balustrades along the roof, three arched doors in the middle, and the red-brick 19th-century wing with its tower at the end.",
+      "where": [
+        4.883,
+        52.3654
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-paleis-van-justitie.jpg",
+          "alt": "The Paleis van Justitie on the Prinsengracht before and after",
+          "caption": "Before | after: the Prinsengracht front."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "IJdock's courthouse and office tower",
+      "text": "On the island west of Centraal, the courthouse now has its pale stone front with scattered windows, the slanted dark roof face, the dark recessed court near the top and the glass box over the water. The striped office tower behind it is new too.",
+      "where": [
+        4.8949,
+        52.384
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-ijdok.jpg",
+          "alt": "The IJdock courthouse before and after, from the cycle bridge",
+          "caption": "Before | after: IJdock from the Vluchthavenbrug."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Hotel Arena by the Oosterpark",
+      "text": "The former orphanage on the 's-Gravesandestraat was a cluster of plain red boxes. It now has its stepped gables with scrolls and pinnacles, white stone bands and arches over the windows, dormers, the porch with columns and the turret on the ridge.",
+      "where": [
+        4.9164,
+        52.3613
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-hotel-arena.jpg",
+          "alt": "Hotel Arena before and after",
+          "caption": "Before | after: Hotel Arena from the Mauritskade."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The Whale on Sporenburg",
+      "text": "The zinc apartment block on Sporenburg now stands as it does: a grey ring with scattered windows, lifted at the ends on slim columns, with the glazed hall underneath.",
+      "where": [
+        4.9416,
+        52.3733
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-de-walvis.jpg",
+          "alt": "The Whale on Sporenburg before and after",
+          "caption": "Before | after: the Whale from the Verbindingsdam.",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.6,
+              0.5
+            ],
+            "reason": "the Whale fills the upper middle of the frame; the rest is unchanged street"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The new courthouse at Zuidas",
+      "text": "Rechtbank Amsterdam on the Parnassusweg was a generic white office grid. It now has its two big glass blocks in a dark bronze frame that gets finer towards the top, with the garden and pond in front.",
+      "where": [
+        4.8675,
+        52.34
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-rechtbank-amsterdam.jpg",
+          "alt": "Rechtbank Amsterdam before and after",
+          "caption": "Before | after: the courthouse from the Fred. Roeskestraat."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The Leonardo tower at Rembrandtpark",
+      "text": "The 1972 tower on the Staalmeesterslaan by the A10 now has a deep concrete band at every storey and its glazed lobby, with the low Hotelschool building around its courtyards beside it.",
+      "where": [
+        4.844,
+        52.3685
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-leonardo-rembrandtpark.jpg",
+          "alt": "The Leonardo Hotel tower before and after",
+          "caption": "Before | after: the tower from the Rembrandtpark side."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "NoMA House at Zuidas",
+      "text": "The office block on the Gustav Mahlerlaan now has pale limestone piers with tall two-storey window frames over a travertine shop base.",
+      "where": [
+        4.8678,
+        52.337
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-noma-house.jpg",
+          "alt": "NoMA House before and after",
+          "caption": "Before | after: NoMA House from the Parnassusweg."
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "title": "The Stopera windows line up and sit in the wall",
       "text": "The city hall wing of the Stopera on the Amstel and Waterlooplein used to have square windows stuck on the face of the wall, with columns that jumped wherever the map split a wall. Each long wall now has one window grid, and the glass is set back into the stone with real frames around it. The brick upper storeys and the tall wing keep their windows.",

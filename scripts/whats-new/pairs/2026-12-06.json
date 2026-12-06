@@ -1,0 +1,219 @@
+{
+ "about": "What's New 2026-12-06, integration round 20261206 (tests/e2e/whats-new-pair.spec.ts). before.ref c453a75d0f is main before the round (none of these landmarks installed; hva-wibautstraat-3 before its window re-grid), so the before frame shows the generic building each replaced. Own engine (?engine=own), street pose (view cockpit), HUD off. standDeg is the outward bearing of the photographed front (scripts/landmarks/<id>-inventory.json / spec walls; IJdok poses follow the panorama cameras in the lane review meta.json); Leonardo is centred on its tower (builder TOWER ring), not the BAG vertex average. Off-road standpoints get pushed onto the nearest path and turned along it, so every pose except Paleis van Justitie and HvA (first-run poses) sits on a streets-routing.json way: IJdok from the Vluchthavenbrug cycleway (the gerechtshof SW front with ijdock-office behind, zoom 0.6), Hotel Arena from Mauritskade (zoom 0.8), De Walvis from the Verbindingsdam cycleway turned to 138 deg, Rechtbank from Fred. Roeskestraat (zoom 0.6), Leonardo from Staalmeesterslaan (zoom 0.6), NoMA House from Parnassusweg (zoom 0.7). De Walvis needs guard.target [0.1,0,0.6,0.5] in its note (whole-panel diff 2.9 %, 7.7 % on the building).",
+ "pairs": [
+  {
+   "name": "paleis-van-justitie",
+   "centre": [
+    4.88299461,
+    52.36539697
+   ],
+   "standDeg": 47,
+   "standM": 62,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit"
+  },
+  {
+   "name": "ijdok",
+   "centre": [
+    4.89485144,
+    52.38403316
+   ],
+   "standDeg": 224.39,
+   "standM": 73.1,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "hotel-arena",
+   "centre": [
+    4.9164096,
+    52.36128166
+   ],
+   "standDeg": 337.06,
+   "standM": 59.8,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.8
+  },
+  {
+   "name": "de-walvis",
+   "centre": [
+    4.94161837,
+    52.3733075
+   ],
+   "standDeg": 311.77,
+   "standM": 117.2,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 138
+  },
+  {
+   "name": "rechtbank-amsterdam",
+   "centre": [
+    4.86752788,
+    52.34003762
+   ],
+   "standDeg": 267.18,
+   "standM": 130.3,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "leonardo-rembrandtpark",
+   "centre": [
+    4.8440001,
+    52.36812179
+   ],
+   "standDeg": 232.84,
+   "standM": 85.5,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "noma-house",
+   "centre": [
+    4.86780524,
+    52.33703721
+   ],
+   "standDeg": 142.68,
+   "standM": 93.5,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.7
+  },
+  {
+   "name": "hva-wibautstraat-3",
+   "centre": [
+    4.909941442933944,
+    52.35919528611765
+   ],
+   "standDeg": 250,
+   "standM": 55,
+   "before": {
+    "ref": "c453a75d0f"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit"
+  }
+ ]
+}
