@@ -1,0 +1,39 @@
+{
+ "id": "ijdock-wonen",
+ "name": "IJdock housing (IJdok 51-181)",
+ "heightMetres": 46,
+ "bagYear": 2012,
+ "galleryView": {
+  "theta": 5.2,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012241985 (3DBAG CC BY 4.0, BAG CC0: IJdok 51-181/71) in native east/south metres (scripts/landmarks/ijdock-wonen-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m on the facade-ring frames: recording_2025-06-17_09-10-34_01846, _01854, _01857 and _01865 (south-west street fronts and the south front, 2025-06-17), b_20241211_1256_Track08_Sphere_00385 and _00403 (2024-12-11), TMX7316010203-001587_pano_0000_000072 and _000068 (the east-north-east water front, 2020-01-23), TMX7316010203-001587_pano_0000_000064 (north-north-east, 2020-01-23); window system in scripts/landmarks/ijdock-wonen-builder.ts. Per wall in scripts/landmarks/ijdock-wonen-inventory.json.",
+ "materialOverrides": {
+  "greyBrick": "#5b665e",
+  "bronze": "#4a4846",
+  "white": "#aaa49a",
+  "blue": "#8a9396",
+  "glass": "#3d5463",
+  "frame": "#3b3f42",
+  "slate": "#4f524f",
+  "concrete": "#8e908c"
+ },
+ "attribution": {
+  "title": "IJdock housing, IJdok 51-181, Amsterdam (Zeinstra van Gelderen, 2012), on the IJdock island west of Centraal",
+  "author": "Map Recall",
+  "sourceUrl": "https://nl.wikipedia.org/wiki/IJDock",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the two pointed gables with their steep inner flanks, grey-green brick with punched French windows, brown sliding shutters and stacked brown balcony boxes, the two-storey shopfront plinth with lattice screens, and the water front's light floor bands with ribbon glazing. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "extraSuppressOsmIds": [
+  "w1088839235",
+  "w1088839236",
+  "w1088839237",
+  "w1088839238",
+  "w1088839239",
+  "w1088839240",
+  "w1088839241",
+  "w1088839242"
+ ]
+}

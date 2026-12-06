@@ -1,0 +1,27 @@
+{
+ "id": "volewijkshof",
+ "name": "Volewijkshof (Amsterdam-Noord)",
+ "heightMetres": 21,
+ "bagYear": 2016,
+ "galleryView": {
+  "theta": 0.9,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012243823 (3DBAG CC BY 4.0, BAG CC0: Volewijkshof 1-45) in native east/south metres (scripts/landmarks/volewijkshof-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-06-30_10-32-24_00471 and _00388, recording_2025-06-30_07-34-08_00596 and _00607, recording_2025-10-01_11-02-55_00245, recording_2025-06-30_11-38-09_01500, _01822 and _01828 (2025), recording_2024-10-21_11-57-59_01423 and _01375 (2024); the tower above the 3DBAG roof read off the w05-298 panorama thumbnail. Window system in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6a4f49",
+  "glass": "#3d5463",
+  "frame": "#2e3133",
+  "dark": "#26282a",
+  "concrete": "#8e908c",
+  "slate": "#5d5f5c"
+ },
+ "attribution": {
+  "title": "Volewijkshof 1-45, Amsterdam-Noord (2016): shops and housing with its brick tower",
+  "author": "Map Recall",
+  "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): dark red-brown brick, the glazed shop plinth and the all-glass shop front, tall punched windows, recessed loggias and wide windows set into the walls with reveals, and the flared brick tower with its sloping top and oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

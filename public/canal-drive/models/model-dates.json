@@ -3966,6 +3966,21 @@
       "version": "bb22fcc79bb01665",
       "dateSource": "asset-update"
     },
+    "ijdock-wonen": {
+      "updatedAt": "2026-12-06T14:16:06.827Z",
+      "version": "dfc47630d4f2dc66",
+      "dateSource": "asset-update"
+    },
+    "ijdock-wonen.lod1": {
+      "updatedAt": "2026-12-06T14:15:39.958Z",
+      "version": "ef58642b1784f62a",
+      "dateSource": "asset-update"
+    },
+    "ijdock-wonen.lod2": {
+      "updatedAt": "2026-12-06T14:15:40.596Z",
+      "version": "aebb2c0f6279cf92",
+      "dateSource": "asset-update"
+    },
     "in-t-aepjen": {
       "updatedAt": "2026-11-27T10:09:41.536Z",
       "version": "40ec7263a0004ec3",
@@ -8419,6 +8434,21 @@
     "voc-kade-600.lod2": {
       "updatedAt": "2026-11-07T14:08:58.196Z",
       "version": "c07c801022580a39",
+      "dateSource": "asset-update"
+    },
+    "volewijkshof": {
+      "updatedAt": "2026-12-06T14:12:26.880Z",
+      "version": "131a74838b6327ae",
+      "dateSource": "asset-update"
+    },
+    "volewijkshof.lod1": {
+      "updatedAt": "2026-12-06T14:12:53.262Z",
+      "version": "fb938ff2dda58b32",
+      "dateSource": "asset-update"
+    },
+    "volewijkshof.lod2": {
+      "updatedAt": "2026-12-06T14:12:54.665Z",
+      "version": "4a4a7ccb90d8c912",
       "dateSource": "asset-update"
     },
     "volkshotel": {
