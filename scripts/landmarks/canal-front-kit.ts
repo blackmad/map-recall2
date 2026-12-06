@@ -1,4 +1,5 @@
 import * as T from 'three';
+import polygonClipping, {type Polygon as PcPolygon} from 'polygon-clipping';
 import type {BuildingTools} from './cultural-builders';
 import {poly, put, slab, type Frame} from './nearbar-kit';
 import {balustrade as balustradeLayout} from '../../src/canalRecall/landmarks/balustrade';
@@ -208,7 +209,7 @@ export function oculus(b: BuildingTools, F: Frame, t: number, y: number, r: numb
   for (let i = 0; i < n / 2; i++) put(b, F, new T.BoxGeometry(2 * r, 0.035, 0.04).rotateZ(Math.PI * i / (n / 2)).translate(0, 0, 0.07), t, y, out, o.frame);
 }
 
-type Surf = {type: string; rings: number[][][]};
+export type Surf = {type: string; rings: number[][][]};
 /**
  * Cut every hole-free wall surface that crosses the vertical plane t = `t` of frame F into its two sides, so a 3DBAG front
  * spanning two houses of one pand can take a different colour per house (Herengracht 473 / 475). Roofs and walls that do
@@ -231,6 +232,195 @@ export function splitWallsAt(surfaces: Surf[], F: Frame, t: number): Surf[] {
     }
   }
   return out;
+}
+
+/** Half-plane clip of a planar ring: keep the points where f >= 0, interpolating every coordinate on crossing edges. */
+export function clipRing(r: number[][], f: (p: number[]) => number): number[][] {
+  const out: number[][] = [];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length], da = f(a), db = f(b);
+    if (da >= 0) out.push(a);
+    if ((da >= 0) !== (db >= 0)) { const u = da / (da - db); out.push(a.map((v, k) => v + (b[k] - v) * u)); }
+  }
+  return out;
+}
+
+/** A wall piece that `cutWallBand` kept: which side of the removed band it lies on. */
+export type CutSurf = Surf & {part?: 'left' | 'right' | 'below' | 'above'};
+
+/**
+ * Remove the band t0..t1 (along frame F) x y0..y1 from every hole-free 3DBAG wall that lies on F's plane (every vertex within
+ * `maxOff` m of it), so a bespoke front with real openings can take that band's place and the shell keeps what lies outside
+ * it: the walls round the corner, a gable or attic over the cut, the neighbouring part of a long wall. Pieces are tagged
+ * `part` (left/right of the band, below/above it). Roofs, walls off the plane and walls with holes are returned unchanged.
+ * Pure.
+ *
+ * Why (Paleis van Justitie, 2026-12-06): the courthouse's 125 m Prinsengracht front is ten 3DBAG wall pieces whose tops step
+ * between the 19.0 m attic and the 20.5 m pavilion balustrades; the openings are drawn from the pavement to the attic and the
+ * shell's own pieces above stay, so the roofs still meet a wall everywhere.
+ */
+export function cutWallBand(surfaces: Surf[], F: Frame, t0: number, t1: number, y0: number, y1: number, maxOff = 0.35): CutSurf[] {
+  const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1];
+  const off = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
+  const out: CutSurf[] = [];
+  const E = 1e-6;
+  for (const s of surfaces) {
+    const r = s.rings[0];
+    const onPlane = s.type === 'WallSurface' && s.rings.length === 1 && r.every(p => Math.abs(off(p)) < maxOff);
+    const touches = onPlane && r.some(p => along(p) > t0 + E) && r.some(p => along(p) < t1 - E) && r.some(p => p[1] > y0 + E) && r.some(p => p[1] < y1 - E);
+    if (!touches) { out.push(s); continue; }
+    const pieces: [CutSurf['part'], number[][]][] = [];
+    pieces.push(['left', clipRing(r, p => t0 - along(p))], ['right', clipRing(r, p => along(p) - t1)]);
+    const mid = clipRing(clipRing(r, p => along(p) - t0), p => t1 - along(p));
+    if (mid.length >= 3) pieces.push(['below', clipRing(mid, p => y0 - p[1])], ['above', clipRing(mid, p => p[1] - y1)]);
+    for (const [part, ring] of pieces) {
+      if (ring.length < 3) continue;
+      // drop slivers: a piece without area in the wall plane (either extent under a millimetre)
+      const ts = ring.map(along), ys = ring.map(p => p[1]);
+      if (Math.max(...ts) - Math.min(...ts) < 1e-3 || Math.max(...ys) - Math.min(...ys) < 1e-3) continue;
+      out.push({...s, rings: [ring], part});
+    }
+  }
+  return out;
+}
+
+/**
+ * Merge the 3DBAG walls lying on F's plane (within `maxOff`, planar within `planeTol`; only walls whose mean offsets agree within
+ * `groupTol` merge, so the parallel faces of a jogged front stay apart) into their union,
+ * one wall per connected outline. LoD2.2 splits one facade at every roof-part boundary (IJdock's west front comes as seven
+ * walls with T-junctions), so an opening across a split would fit no single wall; the union takes it. Walls on the plane that
+ * stand alone are returned as they are; a group whose union has a hole keeps the hole (rings[1..]). Other surfaces untouched.
+ */
+export function mergePlaneWalls(surfaces: Surf[], F: Frame, o: {maxOff?: number; planeTol?: number; groupTol?: number} = {}): Surf[] {
+  const maxOff = o.maxOff ?? 0.35, planeTol = o.planeTol ?? 0.06, groupTol = o.groupTol ?? 0.03;
+  const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1];
+  const offOf = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
+  const out: Surf[] = [];
+  const groups: {off: number; items: Surf[]}[] = [];
+  for (const s of surfaces) {
+    const r = s.rings[0];
+    if (s.type !== 'WallSurface' || s.rings.length !== 1 || r.length < 3) { out.push(s); continue; }
+    const offs = r.map(offOf), off = offs.reduce((a, b) => a + b, 0) / offs.length;
+    if (Math.abs(off) > maxOff || offs.some(v => Math.abs(v - off) > planeTol)) { out.push(s); continue; }
+    // a wall square to the plane (a jog's return, no width along t) has no area to unite: keep it
+    const ts = r.map(along);
+    if (Math.max(...ts) - Math.min(...ts) < 0.01) { out.push(s); continue; }
+    const g = groups.find(x => Math.abs(x.off - off) < groupTol);
+    if (g) g.items.push(s); else groups.push({off, items: [s]});
+  }
+  for (const g of groups) {
+    if (g.items.length < 2) { out.push(...g.items); continue; }
+    const polys: PcPolygon[] = g.items.map(s => { const ring = s.rings[0].map(p => [along(p), p[1]] as [number, number]); return [[...ring, ring[0]]]; });
+    const merged = polygonClipping.union(polys[0], ...polys.slice(1));
+    const [pa, pb, pc] = fitWallPlane(g.items.flatMap(s => s.rings[0].map(p => [along(p), p[1], offOf(p)] as [number, number, number])));
+    const known = new Map<string, number>();
+    for (const s of g.items) for (const p of s.rings[0]) known.set(`${Math.round(along(p) * 1000)},${Math.round(p[1] * 1000)}`, offOf(p));
+    const to3 = ([t, y]: [number, number]) => { const o = known.get(`${Math.round(t * 1000)},${Math.round(y * 1000)}`) ?? pa + pb * t + pc * y; return [F.origin[0] + F.tangent[0] * t + F.n[0] * o, y, F.origin[1] + F.tangent[1] * t + F.n[1] * o]; };
+    for (const poly of merged) out.push({type: 'WallSurface', rings: poly.map(ring => ring.slice(0, -1).map(p => to3(p as [number, number])))});
+  }
+  return out;
+}
+
+/** A rectangular opening in wall-local (t, y): t along F.tangent from F.origin, y up; `depth` m deep (glass back at o = -depth). */
+export type ShellOpening = {t0: number; t1: number; y0: number; y1: number; depth: number};
+/** Wall-local triangle (t, y, o), counter-clockwise seen from where it faces. */
+export type LocalTri = [number, number, number][];
+/**
+ * One shell wall redrawn with openings: face, reveals and backs in (t, y, o) with o measured from F's plane (the wall's own
+ * fitted plane included); `off` is the wall's mean offset from F, for reference.
+ */
+export type HoledShellWall = {surface: Surf; off: number; face: LocalTri[]; reveals: LocalTri[]; backs: {k: number; tris: LocalTri[]}[]};
+
+/**
+ * Least-squares plane o = a + b t + c y through wall points given as (t, y, o): a 3DBAG wall a few centimetres out of true
+ * (tilted) is redrawn on its own plane, so its edges still meet the shell's neighbouring walls and roofs.
+ */
+export function fitWallPlane(pts: [number, number, number][]): [number, number, number] {
+  const n = pts.length;
+  const mt = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n, mo = pts.reduce((a, p) => a + p[2], 0) / n;
+  let stt = 0, sty = 0, syy = 0, sto = 0, syo = 0;
+  for (const [t, y, o] of pts) { const dt = t - mt, dy = y - my, d = o - mo; stt += dt * dt; sty += dt * dy; syy += dy * dy; sto += dt * d; syo += dy * d; }
+  const det = stt * syy - sty * sty;
+  if (Math.abs(det) < 1e-9) return [mo, 0, 0];
+  const b = (sto * syy - syo * sty) / det, c = (syo * stt - sto * sty) / det;
+  return [mo - b * mt - c * my, b, c];
+}
+
+/** Point in polygon (even-odd), polygon in (t, y). */
+function inPoly(poly: [number, number][], t: number, y: number): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ti, yi] = poly[i], [tj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && t < tj + ((y - yi) * (ti - tj)) / (yj - yi)) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Cut rectangular openings into the 3DBAG walls lying on frame F's plane (within `maxOff` of it, parallel, planar within
+ * `planeTol`), whatever their outline: a sloped top, a step, a gable. Each opening goes to the one wall polygon that holds it
+ * with `margin` to spare (corners and edge midpoints inside, no polygon vertex inside it) and clear of openings already taken;
+ * the others are dropped. A wall that takes an opening is removed from `rest` and returned triangulated with its holes (earcut),
+ * with four reveals per opening and the back at -depth; walls that take none stay in `rest` unchanged, so a facade whose
+ * openings all miss is byte-identical to the shell. `taken[k]` says whether opening k was cut.
+ *
+ * Why (2026-12-06, IJdock): modern shells step and slope (IJdock's court rises along a 45-degree roof face), and a rectangular
+ * band cut (cutWallBand) would leave the sloped piece unwindowed or need the slope redrawn by hand.
+ */
+export function holeShellWalls(surfaces: Surf[], F: Frame, openings: ShellOpening[], o: {maxOff?: number; planeTol?: number; margin?: number} = {}):
+    {rest: Surf[]; walls: HoledShellWall[]; taken: boolean[]} {
+  const maxOff = o.maxOff ?? 0.35, planeTol = o.planeTol ?? 0.06, margin = o.margin ?? 0.1;
+  const along = (p: number[]) => (p[0] - F.origin[0]) * F.tangent[0] + (p[2] - F.origin[1]) * F.tangent[1];
+  const offOf = (p: number[]) => (p[0] - F.origin[0]) * F.n[0] + (p[2] - F.origin[1]) * F.n[1];
+  const taken = openings.map(() => false);
+  const rest: Surf[] = [], walls: HoledShellWall[] = [];
+  for (const s of surfaces) {
+    const r = s.rings[0];
+    if (s.type !== 'WallSurface' || s.rings.length !== 1 || r.length < 3) { rest.push(s); continue; }
+    const offs = r.map(offOf), off = offs.reduce((a, b) => a + b, 0) / offs.length;
+    if (Math.abs(off) > maxOff || offs.some(v => Math.abs(v - off) > planeTol)) { rest.push(s); continue; }
+    const poly: [number, number][] = r.map(p => [along(p), p[1]]);
+    // drop a repeated closing vertex
+    if (poly.length > 3 && Math.hypot(poly[0][0] - poly[poly.length - 1][0], poly[0][1] - poly[poly.length - 1][1]) < 1e-6) poly.pop();
+    const mine: number[] = [];
+    openings.forEach((op, k) => {
+      if (taken[k]) return;
+      const a = op.t0 - margin, c = op.t1 + margin, lo = op.y0 - margin, hi = op.y1 + margin;
+      const probes: [number, number][] = [[a, lo], [c, lo], [c, hi], [a, hi], [(a + c) / 2, lo], [(a + c) / 2, hi], [a, (lo + hi) / 2], [c, (lo + hi) / 2]];
+      if (!probes.every(([t, y]) => inPoly(poly, t, y))) return;
+      if (poly.some(([t, y]) => t > a && t < c && y > lo && y < hi)) return;
+      if (mine.some(j => openings[j].t0 < c && a < openings[j].t1 && openings[j].y0 < hi && lo < openings[j].y1)) return;
+      mine.push(k); taken[k] = true;
+    });
+    if (!mine.length) { rest.push(s); continue; }
+    const contour = poly.map(([t, y]) => new T.Vector2(t, y));
+    const holes = mine.map(k => { const q = openings[k]; return [new T.Vector2(q.t0, q.y0), new T.Vector2(q.t1, q.y0), new T.Vector2(q.t1, q.y1), new T.Vector2(q.t0, q.y1)]; });
+    const pts = [...contour, ...holes.flat()];
+    // the wall's own plane (o = a + b t + c y); outline vertices keep their exact 3DBAG offset so the seams with the shell stay shut
+    const [pa, pb, pc] = fitWallPlane(r.map(p => [along(p), p[1], offOf(p)] as [number, number, number]));
+    const ov = (i: number) => i < contour.length ? offs[i] : pa + pb * pts[i].x + pc * pts[i].y;
+    const face: LocalTri[] = T.ShapeUtils.triangulateShape(contour, holes).map(([i, j, k]) => {
+      const A = pts[i], B = pts[j], C = pts[k];
+      const ccw = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x) > 0;
+      const tri: LocalTri = [[A.x, A.y, ov(i)], [B.x, B.y, ov(j)], [C.x, C.y, ov(k)]];
+      return ccw ? tri : [tri[0], tri[2], tri[1]];
+    });
+    const reveals: LocalTri[] = [], backs: {k: number; tris: LocalTri[]}[] = [];
+    const quad = (q: [number, number, number][]) => [[q[0], q[1], q[2]], [q[0], q[2], q[3]]] as LocalTri[];
+    for (const k of mine) {
+      const {t0, t1, y0, y1, depth: d} = openings[k];
+      reveals.push(
+        ...quad([[t0, y0, 0], [t0, y1, 0], [t0, y1, -d], [t0, y0, -d]]),   // left jamb, faces +t
+        ...quad([[t1, y0, 0], [t1, y0, -d], [t1, y1, -d], [t1, y1, 0]]),   // right jamb, faces -t
+        ...quad([[t0, y0, 0], [t0, y0, -d], [t1, y0, -d], [t1, y0, 0]]),   // sill, faces +y
+        ...quad([[t0, y1, 0], [t1, y1, 0], [t1, y1, -d], [t0, y1, -d]]),   // head, faces -y
+      );
+      backs.push({k, tris: quad([[t0, y0, -d], [t1, y0, -d], [t1, y1, -d], [t0, y1, -d]])});
+    }
+    const lift = (tris: LocalTri[]) => tris.map(tr => tr.map(([t, y, o]) => [t, y, o + pa + pb * t + pc * y]) as LocalTri);
+    walls.push({surface: s, off, face, reveals: lift(reveals), backs: backs.map(x => ({k: x.k, tris: lift(x.tris)}))});
+  }
+  return {rest, walls, taken};
 }
 
 /*

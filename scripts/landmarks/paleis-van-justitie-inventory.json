@@ -1,0 +1,693 @@
+{
+ "schemaVersion": 1,
+ "id": "paleis-van-justitie",
+ "pand": "0363100012165427",
+ "brief": "scripts/landmarks/paleis-van-justitie-brief.md",
+ "signature": [
+  "pilasters",
+  "attic-balustrade",
+  "arched-windows",
+  "balconies",
+  "arched-doors",
+  "arms-relief",
+  "dentil-course",
+  "tower-parapet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-228",
+   "bearing": 228,
+   "lengthM": 55.7,
+   "centre": [
+    4.8823568,
+    52.3655381
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002306_pano_0001_000962",
+   "capturedAt": "2021-09-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "sw-back-wings",
+     "kind": "window-shape",
+     "where": "e0, two rows of tall sash windows on a stone plinth, 0-10 m",
+     "approxSizeM": [
+      55.7,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002306_pano_0001_000962",
+     "how": "openWall with 19 bays x 2 rows set in, stone sills, plinth strip, cornice() with console slabs"
+    },
+    {
+     "id": "sw-set-back-gable",
+     "kind": "other",
+     "where": "set-back red-brick block with a centre gable and dentil cornice behind the low wing, 11-18 m",
+     "approxSizeM": [
+      25,
+      8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002306_pano_0001_000962",
+     "how": "kept as the 3DBAG shell above the cut (brick)"
+    }
+   ],
+   "note": "Back street, facadeRing e0: two-storey brick back wings under a bracketed cornice; a set-back 1890s red-brick block with a centre gable rises behind (shell)."
+  },
+  {
+   "tag": "w02-330",
+   "bearing": 330,
+   "lengthM": 42.6,
+   "centre": [
+    4.882357,
+    52.365834
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01659",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nw-dormers",
+     "kind": "other",
+     "where": "mansard over the cornice, four dormers, 15.5-16.8 m",
+     "approxSizeM": [
+      1.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00746",
+     "how": "dormer(): slate box, light front, glass, lid"
+    },
+    {
+     "id": "nw-centre-gable",
+     "kind": "tower",
+     "where": "stepped brick gable with three arched windows over the centre, apex ~19 m",
+     "approxSizeM": [
+      6.8,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00746",
+     "how": "gable kept from the 3DBAG shell above the cut; triple windows set in below"
+    },
+    {
+     "id": "nw-dentil-cornice",
+     "kind": "other",
+     "where": "stone dentil course and cornice at 13.9-15.05 m",
+     "approxSizeM": [
+      31,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00746",
+     "how": "dentil slabs at 0.55 m and cornice()"
+    }
+   ],
+   "note": "Leidsegracht end, e29 + e30 (42.6 m): the 19th-century brick wing."
+  },
+  {
+   "tag": "w03-47",
+   "bearing": 47,
+   "lengthM": 34.1,
+   "centre": [
+    4.8827992,
+    52.3658194
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02409",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-parapet",
+     "kind": "tower",
+     "where": "narrow brick tower (5.8 m) to ~20 m: paired round-headed top windows, stone dots, a pierced parapet of small arches between corner piers",
+     "approxSizeM": [
+      5.8,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00296",
+     "how": "paired openings with archivolts set in, stone dot slabs, five dark arched slabs on the parapet, brick corner piers"
+    },
+    {
+     "id": "tower-doorway",
+     "kind": "other",
+     "where": "arched doorway with alternating rusticated stone blocks, 0.4-3.5 m",
+     "approxSizeM": [
+      2.6,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00296",
+     "how": "arched door opening and nine stone block slabs round it"
+    },
+    {
+     "id": "quoin-pier",
+     "kind": "other",
+     "where": "rusticated pale stone pier between the courthouse and the tower, 5-17 m",
+     "approxSizeM": [
+      3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00296",
+     "how": "alternating long/short stone courses on a stone wall"
+    },
+    {
+     "id": "corner-oculus",
+     "kind": "window-shape",
+     "where": "round window in the corner gable at 15.6 m",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00296",
+     "how": "ring + glass disc"
+    },
+    {
+     "id": "block-dormers",
+     "kind": "other",
+     "where": "three dormers on the mansard over the nine-bay block",
+     "approxSizeM": [
+      1.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00296",
+     "how": "dormer()"
+    }
+   ],
+   "note": "Prinsengracht, e28 (34.1 m): the courthouse end bay with its quoined stone pier, the brick tower, the nine-bay 19th-century block and the corner gable."
+  },
+  {
+   "tag": "w04-228",
+   "bearing": 228,
+   "lengthM": 22.8,
+   "centre": [
+    4.8833037,
+    52.3648993
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002306_pano_0001_000981",
+   "capturedAt": "2021-09-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "e8-windows",
+     "kind": "window-shape",
+     "where": "two rows of sash windows, 0-10 m",
+     "approxSizeM": [
+      22.8,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002306_pano_0001_000981",
+     "how": "openWall 7 bays x 2 rows set in"
+    },
+    {
+     "id": "e8-garage-doors",
+     "kind": "other",
+     "where": "two wide garage doors at ground level (2021)",
+     "approxSizeM": [
+      3,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002306_pano_0001_000981",
+     "skip": {
+      "reason": "gone",
+      "note": "replaced by windows in the 2025 hotel renovation (recording_2025-07-14 views)"
+     }
+    }
+   ],
+   "note": "Back street e8: two brick storeys under a bracketed cornice (2021, before the hotel works)."
+  },
+  {
+   "tag": "w05-47",
+   "bearing": 47,
+   "lengthM": 22,
+   "centre": [
+    4.8835619,
+    52.3653225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02425",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "wing-e20",
+     "kind": "window-shape",
+     "where": "seven bays, four storeys, centre double door; stone ground storey to the 5.2 m string course",
+     "approxSizeM": [
+      22,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00281",
+     "how": "courthouseBands(): stone/brick/stone bands with set-in windows, cream frames and cross bars, mahogany door"
+    },
+    {
+     "id": "dentil-course",
+     "kind": "other",
+     "where": "dentil course and deep cornice along the whole front, 17.75-18.8 m",
+     "approxSizeM": [
+      125,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00281",
+     "how": "dentil slabs at 0.55 m, fillet, cornice() 0.6 m proud"
+    }
+   ],
+   "note": "Prinsengracht e20: seven-bay brick wing on the stone ground storey."
+  },
+  {
+   "tag": "w06-227",
+   "bearing": 227,
+   "lengthM": 22,
+   "centre": [
+    4.8831144,
+    52.3650664
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01698",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "e6-windows",
+     "kind": "window-shape",
+     "where": "two rows of windows under a bracketed cornice",
+     "approxSizeM": [
+      22,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0001_002520",
+     "how": "openWall 7 bays x 2 rows"
+    }
+   ],
+   "note": "Back street e6."
+  },
+  {
+   "tag": "w07-47",
+   "bearing": 47,
+   "lengthM": 21.9,
+   "centre": [
+    4.8832121,
+    52.3655518
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02418",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "wing-e24",
+     "kind": "window-shape",
+     "where": "seven bays, four storeys, centre door",
+     "approxSizeM": [
+      21.9,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00288",
+     "how": "as wing-e20"
+    }
+   ],
+   "note": "Prinsengracht e24: seven-bay wing like e20."
+  },
+  {
+   "tag": "w08-227",
+   "bearing": 227,
+   "lengthM": 21.7,
+   "centre": [
+    4.8827644,
+    52.3652946
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01691",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "e2-windows",
+     "kind": "window-shape",
+     "where": "two rows of windows under a bracketed cornice",
+     "approxSizeM": [
+      21.7,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0001_002527",
+     "how": "openWall 7 bays x 2 rows"
+    }
+   ],
+   "note": "Back street e2."
+  },
+  {
+   "tag": "w09-137",
+   "bearing": 137,
+   "lengthM": 20.1,
+   "centre": [
+    4.8836189,
+    52.3650629
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002364_pano_0000_000009",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "se-entrance",
+     "kind": "other",
+     "where": "rusticated dark stone entrance between the Leidsestraat neighbours",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002364_pano_0000_000009",
+     "skip": {
+      "reason": "not-visible",
+      "note": "stands behind the Leidsestraat houses; only a slot is seen from the street, kept as the 3DBAG shell"
+     }
+    }
+   ],
+   "note": "SE end e13, behind the Leidsestraat houses: dark rusticated stone and a blue hotel door seen between neighbours."
+  },
+  {
+   "tag": "w10-47",
+   "bearing": 47,
+   "lengthM": 13,
+   "centre": [
+    4.8837548,
+    52.3652175
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track22_Sphere_00044",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "pilasters",
+     "kind": "colonnade",
+     "where": "four giant pilasters with Corinthian capitals on pedestals per pavilion, 5.2-16.2 m, 1.0 m wide",
+     "approxSizeM": [
+      1,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "canal-front-kit pilaster() corinthian on a stone pedestal slab, 12 in all"
+    },
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "stone balustrades in front of the round-headed first-floor windows, 5.2-6.2 m",
+     "approxSizeM": [
+      2.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "balustradeRun() per bay between the pedestals"
+    },
+    {
+     "id": "arched-windows",
+     "kind": "window-shape",
+     "where": "round-headed first-floor windows with stone archivolts and keystones, 5.6-9.4 m",
+     "approxSizeM": [
+      1.4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "arched openings set in (archOpeningWall arch 0.5), ring archivolt and keystone slab"
+    },
+    {
+     "id": "attic-balustrade",
+     "kind": "other",
+     "where": "balustrade over the attic between pedestals, 19.45-20.5 m",
+     "approxSizeM": [
+      12.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "balustradeRun() and pedestal slabs; the shell band behind drawn dark so the balusters read against it"
+    }
+   ],
+   "note": "Prinsengracht e18: the south pavilion."
+  },
+  {
+   "tag": "w11-228",
+   "bearing": 228,
+   "lengthM": 13,
+   "centre": [
+    4.8829098,
+    52.3651649
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002306_pano_0001_000424",
+   "capturedAt": "2021-09-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "e4-pediment",
+     "kind": "other",
+     "where": "triangular pediment over the cornice, apex ~14.6 m; pedimented window heads",
+     "approxSizeM": [
+      13,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002306_pano_0001_000424",
+     "how": "main pediment kept from the shell; window pediments as extruded triangles"
+    }
+   ],
+   "note": "Back street e4: pedimented pavilion."
+  },
+  {
+   "tag": "w12-47",
+   "bearing": 47,
+   "lengthM": 13,
+   "centre": [
+    4.8830537,
+    52.3656759
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track22_Sphere_00029",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavilion-e26-door",
+     "kind": "other",
+     "where": "centre door with steps between two windows",
+     "approxSizeM": [
+      1.5,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00292",
+     "how": "door opening set in, mahogany back, stone steps"
+    }
+   ],
+   "note": "Prinsengracht e26: the north pavilion with a centre door."
+  },
+  {
+   "tag": "w13-48",
+   "bearing": 48,
+   "lengthM": 13,
+   "centre": [
+    4.883408,
+    52.3654492
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_001038",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-doors",
+     "kind": "other",
+     "where": "three round-headed doors in the stone ground storey, 0.5-4.1 m, with steps",
+     "approxSizeM": [
+      1.55,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "arched openings, archivolts, keystones, stone steps"
+    },
+    {
+     "id": "arms-relief",
+     "kind": "relief",
+     "where": "crowned arms on a mantle in the centre panel, 10.6-12.1 m",
+     "approxSizeM": [
+      1.7,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "shaped plates: mantle, shield, crown band and points"
+    },
+    {
+     "id": "dedication",
+     "kind": "lettering",
+     "where": "Latin dedication panel in the right-hand bay (HAEC AEDES ... IUSTITIAE ... SACRA)",
+     "approxSizeM": [
+      1.7,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001038",
+     "how": "four raised line strips; the letters are too small to read at riding distance"
+    },
+    {
+     "id": "stone-panels",
+     "kind": "relief",
+     "where": "stone panels between the first and third floors with festoons over them, 10.0-13.2 m",
+     "approxSizeM": [
+      2.6,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00285",
+     "how": "stone slabs and swagPlate() festoons"
+    }
+   ],
+   "note": "Prinsengracht e22: the centre pavilion."
+  },
+  {
+   "tag": "w14-227",
+   "bearing": 227,
+   "lengthM": 6.2,
+   "centre": [
+    4.8837571,
+    52.3651046
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-48",
+   "bearing": 48,
+   "lengthM": 6,
+   "centre": [
+    4.8835419,
+    52.364981
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02430",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "e12-door",
+     "kind": "other",
+     "where": "service door in plain stone",
+     "approxSizeM": [
+      1.5,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_04-42-37_02430",
+     "skip": {
+      "reason": "not-visible",
+      "note": "a 6 m wall in the Leidsestraat side alley, kept as the shell"
+     }
+    }
+   ],
+   "note": "SE end e12 (6 m): plain pale stone with a door."
+  },
+  {
+   "tag": "w16-138",
+   "bearing": 138,
+   "lengthM": 6,
+   "centre": [
+    4.8835395,
+    52.3649429
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01746",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "SE e11: the neighbouring Leidsestraat shop fronts fill the view."
+  },
+  {
+   "tag": "w17-46",
+   "bearing": 46,
+   "lengthM": 5.9,
+   "centre": [
+    4.8838333,
+    52.3651458
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02429",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "e16-bay",
+     "kind": "window-shape",
+     "where": "one bay of the wing storeys",
+     "approxSizeM": [
+      5.9,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00276",
+     "how": "courthouseBands() with one bay"
+    }
+   ],
+   "note": "Prinsengracht e16: the courthouse front returning at the south end, one bay."
+  },
+  {
+   "tag": "w18-48",
+   "bearing": 48,
+   "lengthM": 5.1,
+   "centre": [
+    4.8835326,
+    52.3649079
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001674_pano_0000_002391",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [],
+   "note": "SE e10: neighbouring shop on the Leidsestraat in view."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Paleis van Justitie (Amsterdam), Wikipedia nl",
+   "url": "https://nl.wikipedia.org/wiki/Paleis_van_Justitie_(Amsterdam)",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012165427",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG via PDOK",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  }
+ ]
+}

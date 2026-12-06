@@ -9095,6 +9095,51 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "gerechtshof-ijdok": {
+      "updatedAt": "2026-12-06T11:08:11.471Z",
+      "version": "0ecd3147f8a9fe0c",
+      "dateSource": "asset-update"
+    },
+    "gerechtshof-ijdok.lod1": {
+      "updatedAt": "2026-12-06T11:07:16.228Z",
+      "version": "29c3414911cc0246",
+      "dateSource": "asset-update"
+    },
+    "gerechtshof-ijdok.lod2": {
+      "updatedAt": "2026-12-06T11:07:16.731Z",
+      "version": "d2199bb02decbb12",
+      "dateSource": "asset-update"
+    },
+    "ijdock-office": {
+      "updatedAt": "2026-12-06T11:06:57.727Z",
+      "version": "655fd995df6b0410",
+      "dateSource": "asset-update"
+    },
+    "ijdock-office.lod1": {
+      "updatedAt": "2026-12-06T11:07:16.265Z",
+      "version": "84a51e9880a4eeeb",
+      "dateSource": "asset-update"
+    },
+    "ijdock-office.lod2": {
+      "updatedAt": "2026-12-06T11:07:17.694Z",
+      "version": "bb22fcc79bb01665",
+      "dateSource": "asset-update"
+    },
+    "paleis-van-justitie": {
+      "updatedAt": "2026-12-06T10:44:14.774Z",
+      "version": "ff44f004da525a5c",
+      "dateSource": "asset-update"
+    },
+    "paleis-van-justitie.lod1": {
+      "updatedAt": "2026-12-06T10:44:26.869Z",
+      "version": "9c5bf60c78f28cfa",
+      "dateSource": "asset-update"
+    },
+    "paleis-van-justitie.lod2": {
+      "updatedAt": "2026-12-06T10:44:28.348Z",
+      "version": "7f3337d4a625a849",
+      "dateSource": "asset-update"
     }
   }
 }
