@@ -117631,7 +117631,13 @@
   "name": "Leonardo Hotel Amsterdam Rembrandtpark",
   "modelUrl": "./models/leonardo-rembrandtpark.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012148630"
+   "NL.IMBAG.Pand.0363100012148630",
+   "tower:NL.IMBAG.Pand.0363100012148630",
+   "part:NL.IMBAG.Pand.0363100012148630:1",
+   "part:NL.IMBAG.Pand.0363100012148630:3",
+   "part:NL.IMBAG.Pand.0363100012148630:4",
+   "part:NL.IMBAG.Pand.0363100012148630:5",
+   "part:NL.IMBAG.Pand.0363100012148630:7"
   ],
   "spatialSuppression": false,
   "footprint": {

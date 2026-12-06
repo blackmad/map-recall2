@@ -870,7 +870,7 @@
  },
  {
   "slug": "vu-kwartier",
-  "buildings": 2,
+  "buildings": 3,
   "kits": 0,
   "facts": 23,
   "origins": 13,
@@ -949,7 +949,7 @@
  },
  {
   "slug": "zuidas",
-  "buildings": 18,
+  "buildings": 20,
   "kits": 0,
   "facts": 59,
   "origins": 56,
