@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Round 8: two more De Bazel blocks, the Harmoniehof court and the Coöperatiehof hof (2026-12-06)
+
+- **zaandammerplein-blok-c-{dijk,houtrijk}** (De Bazel, woonblok C, rijksmonument 526722, 24 pands)
+  - The block is one ring round a court; the building tiles had split it in two.
+  - Modelled: canted bays with octagon lights, projecting balconies, gablets and dormers, the stepped dike wing.
+  - The kit cannot draw the dike embankment: the world is flat, so the dike wing stands on a 2.7 m grey base.
+- **van-hallstraat-{west,zuid,oost,noord}** (De Bazel, 1915, gemeentelijk monument 200763, 20 pands)
+  - Each 26.9 m pand repeats one module: two staircases with green doors under a brick gable with cream rake boards.
+  - The rounded NE corner pavilion has its measured bays.
+  - The 2.2 m court sheds stay with the building tiles.
+- **harmoniehof-{noord,zuid,west,coenen,staal}** (Van Epen/Lippits 1920–23 with Van den Nieuwen Amstel and Staal; rijksmonuments 527814, 527816, 527817 and 505677)
+  - Modelled: the whole garden court, its erkers, flower shelves, Staal's corbelled round stair towers and the Coenen corner's canted towers.
+  - Mesh health: `multi-pand-shell-prepare` levels the pands to a common ground and snaps vertices across pands within 8 cm. Without this, the pands' 3DBAG grounds differ by up to 17 cm and the eaves miss each other.
+- **cooperatiehof** (P.L. Kramer, 1925–28, rijksmonument 527805): the 15 two-storey hof houses round the oval garden. The outer block (527804, 39 pands) is in progress.
+- **molenwerf-2-10**: its roofs are now clean flat decks with parapets (`flattenRoofs`, `parapetEdges` in shell-prisms). The 3DBAG shards had made the roof look ragged from the riding camera.
+
 ## Round 7: the Hoofdweg blocks by Kramer and Wijdeveld (2026-12-06)
 
 - **hoofdweg-kramer** (P.L. Kramer, 1923, gemeentelijk monument 200725, ordekaart 15155, Hoofdweg 143–241, 50 pands):

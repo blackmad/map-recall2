@@ -406,15 +406,21 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The plinth bands are simplified.
 - **haarlemmerhof-molenwerf:** a 9 m court wall is blank because the 3DBAG doubles it. The bays rise at full height where the real ones step back above the cornice.
 - **molenwerf-2-10:**
-  - From above, the roof between the pergolas is ragged (leftover 3DBAG roof pieces). It was left out of What's New for that reason; fix in progress.
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - De Bazel 14349/14525 (lane blocks-spaarndam2-20261206).
-  - Harmoniehof mesh health plus the rest of the court, and the Coöperatiehof (lane blocks-zuid-hoven2-20261206). harmoniehof-noord/zuid are not merged yet.
+  - Coöperatiehof outer block (527804), plus window and door fixes on harmoniehof-coenen/west (lane blocks-coop-outer-20261206).
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
+- **harmoniehof:**
+  - On Coenen the windows are sparser than the photo and the tower doorway is missing (fix in progress).
+  - On Staal the windows have no transoms (budget) and one 3.1 m piece has no windows.
+  - The back gardens are inferred.
+- **van-hallstraat:**
+  - The diaper pattern on the stair gables is missing.
+  - The E/W middles and three of the corners use the generic grid.
+- **zaandammerplein-blok-c:** the dike wing stands on a grey base, where the real one sits on the dike; the canted bays' cheeks are brick where the real ones are glazed.
 - **ijdock-wonen:**
   - The balcony boxes are closed, with no perforation.
   - The doors behind the boxes are not cut.
