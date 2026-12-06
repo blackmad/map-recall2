@@ -136,6 +136,15 @@ export const LOD2_MAX_ERROR_M = 1.25;
  * the towers it found at 0.75 m (+0.33 MB); 1,500 pays for that (5.96 MB).
  */
 export const LOD2_MAX_TRIANGLES = 1500;
+/**
+ * Lower lod2 triangle caps by model (lane blocks-gratama-olympia-20261206): whole-block models of a few hundred metres of
+ * plain front hit the 1,500 cap at ~28 KB each and lifted the set's average over its 14 KB budget; from the air the block's
+ * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
+ */
+export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
+  'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+};
 export const LOD2_CAP_ERROR_M = 3;
 /**
  * Per-model lod2 error caps, metres, where the default eats a silhouette the user steers by: thin spires and

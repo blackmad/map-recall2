@@ -401,6 +401,7 @@ import {buildHoofdwegKramer} from './hoofdweg-kramer-builder';
 import {buildHoofdwegWijdeveldOost, buildHoofdwegWijdeveldWest} from './hoofdweg-wijdeveld-builder';
 import {buildZaandammerpleinBlokC} from './zaandammerplein-blok-c-builder';
 import {buildVanHallstraatBlock} from './van-hallstraat-de-bazel-builder';
+import {buildSportstraatGratamaNoord, buildSportstraatGratamaOost, buildSportstraatGratamaWest, buildTheseusstraatGratamaNoord, buildTheseusstraatGratamaZuid} from './gratama-haga-builder';
 import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder';
 import {buildHarmoniehofCoenen, buildHarmoniehofStaal, buildHarmoniehofWest} from './harmoniehof-flats-builder';
 import {buildCooperatiehof} from './cooperatiehof-builder';
@@ -748,6 +749,7 @@ const NORMAL8_IDS=new Set(['stadhuis']);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
 const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof']);
+for(const g of ['sportstraat-gratama-west','sportstraat-gratama-noord','sportstraat-gratama-oost','theseusstraat-gratama-noord','theseusstraat-gratama-zuid'])THIN_SLIVER_IDS.add(g);
 function dropNeedles(id:string){
  if(!THIN_SLIVER_IDS.has(id))return;
  let n=0;
@@ -1409,6 +1411,11 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='hoofdweg-wijdeveld-oost')buildHoofdwegWijdeveldOost(helpers);
     else if(id==='zaandammerplein-blok-c-dijk'||id==='zaandammerplein-blok-c-houtrijk')buildZaandammerpleinBlokC(id.slice(23) as 'dijk'|'houtrijk',helpers);
     else if(/^van-hallstraat-(west|zuid|oost|noord)$/.test(id))buildVanHallstraatBlock(id.slice(15) as 'west'|'zuid'|'oost'|'noord',helpers);
+    else if(id==='sportstraat-gratama-west')buildSportstraatGratamaWest(w,d,helpers);
+    else if(id==='sportstraat-gratama-noord')buildSportstraatGratamaNoord(w,d,helpers);
+    else if(id==='sportstraat-gratama-oost')buildSportstraatGratamaOost(w,d,helpers);
+    else if(id==='theseusstraat-gratama-noord')buildTheseusstraatGratamaNoord(w,d,helpers);
+    else if(id==='theseusstraat-gratama-zuid')buildTheseusstraatGratamaZuid(w,d,helpers);
     else if(id==='harmoniehof-noord')buildHarmoniehofNoord(w,d,helpers);
     else if(id==='harmoniehof-zuid')buildHarmoniehofZuid(w,d,helpers);
     else if(id==='harmoniehof-west')buildHarmoniehofWest(w,d,helpers);

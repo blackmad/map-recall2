@@ -1,0 +1,58 @@
+{
+ "id": "theseusstraat-gratama-zuid",
+ "name": "H.A.G.A. complex, Marathonweg and Theseusstraat south (J. Gratama)",
+ "heightMetres": 19,
+ "bagYear": 1925,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 14 BAG panden (CC0) of ordekaart object 10189 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/): the Marathonweg front, the Olympiakade south front, the Olympiaweg gate over the Theseusstraat and the Theseusstraat south row, merged in the whole complex's frame by block-complex-prepare.ts --complex into scripts/landmarks/theseusstraat-gratama-zuid-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): see the brief; the register description of gemeentelijk monument 222149 (https://api.data.amsterdam.nl/v1/monumenten/monumenten/525b450b-97a6-4a6b-b808-63bf1e5278cc?_format=json). Per wall in scripts/landmarks/theseusstraat-gratama-zuid-inventory.json.",
+ "materialOverrides": {
+  "brick": "#776a64",
+  "greyBrick": "#2e2a29",
+  "pink": "#5a4f55",
+  "ochre": "#b39a62",
+  "stone": "#e9e6dc",
+  "frame": "#ecebe4",
+  "bronze": "#6a2b23",
+  "gold": "#8c3a2c",
+  "red": "#9c4e3a",
+  "slate": "#5f6062",
+  "concrete": "#8b8780",
+  "dark": "#1f2324",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "H.A.G.A. complex, Marathonweg and Theseusstraat south (J. Gratama), Amsterdam (1925)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/525b450b-97a6-4a6b-b808-63bf1e5278cc?_format=json",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): red-grey brick over a dark painted ground storey under a continuous white lintel, white two-light windows set into the brick, stair towers with red-framed stair lights on white square corbels, the attic's white hatches, the inner streets' purple top storey with yellow bands under white eaves and red pantile roofs, the gates with keystone, bollards and canted oriels. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "throughPassages": [
+  {
+   "axisBearing": 123.5,
+   "corridor": [
+    [
+     29.41,
+     22.99
+    ],
+    [
+     37.05,
+     28.04
+    ],
+    [
+     34.62,
+     31.71
+    ],
+    [
+     26.98,
+     26.66
+    ]
+   ],
+   "evidence": "Marathonweg-side gate (pand 0363100012084083), Theseusstraat through the block: the public street runs under the gate building (BAG passage pieces of the pand; streets-routing.json centreline through it); daylight through the arch in the data.amsterdam.nl 2025 panoramas on the review sheet (CC BY 4.0); gemeentelijk monument 222149 register text (poortgebouwen met elliptische boog)."
+  }
+ ]
+}

@@ -8203,5 +8203,65 @@
    "bytes": 32808,
    "triangles": 1499
   }
+ },
+ "sportstraat-gratama-noord": {
+  "sourceHash": "d38dc0e4157de67b",
+  "buildVersion": 2,
+  "bytes": 140484,
+  "triangles": 9166,
+  "lod2": {
+   "sourceHash": "d38dc0e4157de67b",
+   "buildVersion": 6,
+   "bytes": 18928,
+   "triangles": 677
+  }
+ },
+ "sportstraat-gratama-west": {
+  "sourceHash": "1c61afbdffadd6fa",
+  "buildVersion": 2,
+  "bytes": 170220,
+  "triangles": 11376,
+  "lod2": {
+   "sourceHash": "1c61afbdffadd6fa",
+   "buildVersion": 6,
+   "bytes": 18988,
+   "triangles": 695
+  }
+ },
+ "sportstraat-gratama-oost": {
+  "sourceHash": "c344f5d09ab4bd15",
+  "buildVersion": 2,
+  "bytes": 157596,
+  "triangles": 10441,
+  "lod2": {
+   "sourceHash": "c344f5d09ab4bd15",
+   "buildVersion": 6,
+   "bytes": 18292,
+   "triangles": 696
+  }
+ },
+ "theseusstraat-gratama-noord": {
+  "sourceHash": "ccd8d3b42df1acbb",
+  "buildVersion": 2,
+  "bytes": 170168,
+  "triangles": 11526,
+  "lod2": {
+   "sourceHash": "ccd8d3b42df1acbb",
+   "buildVersion": 6,
+   "bytes": 18904,
+   "triangles": 684
+  }
+ },
+ "theseusstraat-gratama-zuid": {
+  "sourceHash": "4d8f020dbc46c185",
+  "buildVersion": 2,
+  "bytes": 150808,
+  "triangles": 10039,
+  "lod2": {
+   "sourceHash": "4d8f020dbc46c185",
+   "buildVersion": 6,
+   "bytes": 18400,
+   "triangles": 691
+  }
  }
 }

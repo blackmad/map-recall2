@@ -55,6 +55,23 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+// Lane blocks-gratama-olympia-20261206: Gratama's H.A.G.A. complex (gemeentelijk monument 222149), five parts, one palette.
+const GRATAMA_HAGA: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#776a64', why: 'the red-grey brick (register 222149 "rood/grauwe baksteen"): sunlit Simsonstraat crop w02-213 light grey-brown, shaded Olympiakade crops #5c5e5c-#616766 cold; a dull grey-brown between them, checked on the sun=camera sheets (wall 216 / 305 / 126)'},
+  greyBrick: {slot: 'paint', measured: '#2e2a29', why: 'the ground storey painted dark brown under the white lintel (Olympiaweg crop w01-123 #242928-#313b39)'},
+  pink: {slot: 'brick', measured: '#5a4f55', why: 'the purple brick of the inner streets\' top storey (register 222149), read darker than the brick below on w02-213'},
+  ochre: {slot: 'brick', measured: '#b39a62', why: 'the narrow yellow brick bands and the gate stair strips (Turnerstraat gate w216)'},
+  stone: {slot: 'stucco', measured: '#e9e6dc', why: 'white lintel, eaves, canopies, dormers, corbels, hatches and the sandstone keystone'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white window frames'},
+  bronze: {slot: 'door', measured: '#6a2b23', why: 'the red-brown house doors (w04-305 #41312f in shade)'},
+  gold: {slot: 'paint', measured: '#8c3a2c', why: 'the red-painted frames of the stair lights (palette name gold: copper is roof-class in the openings audit)'},
+  red: {slot: 'roofTile', measured: '#9c4e3a', why: 'the red hollow concrete pantiles of the broken saddle roofs (w02-213)'},
+  slate: {slot: 'bitumen', measured: '#5f6062', why: 'the flat roofs'},
+  concrete: {slot: 'stone', measured: '#8b8780', why: 'the grey tiled coping, its studs and the granite bollards'},
+  dark: {slot: 'paint', measured: '#1f2324', why: 'palette name only'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -628,6 +645,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'van-hallstraat-zuid': VAN_HALLSTRAAT,
   'van-hallstraat-oost': VAN_HALLSTRAAT,
   'van-hallstraat-noord': VAN_HALLSTRAAT,
+  'sportstraat-gratama-west': GRATAMA_HAGA,
+  'sportstraat-gratama-noord': GRATAMA_HAGA,
+  'sportstraat-gratama-oost': GRATAMA_HAGA,
+  'theseusstraat-gratama-noord': GRATAMA_HAGA,
+  'theseusstraat-gratama-zuid': GRATAMA_HAGA,
   'stadhouderskade-105-114': {
     brick: {slot: 'brick', why: 'red-brown brick of the eastern block on the Stadhouderskade, the school\'s two lower storeys and its lintels (w01-6, w02-155)'},
     sandstone: {slot: 'stucco', why: 'palette name only: white stucco ground storey, string courses, cornices, pilasters and window heads'},
