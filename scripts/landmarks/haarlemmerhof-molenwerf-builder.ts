@@ -33,6 +33,8 @@ const SRC = source as unknown as Src;
 /** Window sills of the four office storeys, the light height, the bay cap. */
 const SILLS = [1.6, 5.5, 9.4, 13.3], WIN_H = 2.4, BAY_TOP = 13.3, CORNICE = 16.8;
 const PITCH = 2.6, WIN_W = 1.8, SURROUND = 0.12;
+/** The court side (w02-358): two-light casements 1.3 m wide every 1.9 m. */
+const COURT_W = 1.3, COURT_PITCH = 1.9;
 
 type XZ = [number, number];
 type ZoneKind = 'bay' | 'bayside' | 'centre' | 'service' | 'east' | 'court';
@@ -148,7 +150,9 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
     const zones: {kind: ZoneKind; t0: number; t1: number}[] = !inCourt ? zonesOn(f)
       : [{kind: Math.abs(mid[0] - 11.9) < 1 && Math.abs(mid[1] + 12.8) < 1 && (brg < 5 || brg > 355) ? 'centre' : 'court', t0: 0, t1: f.len}];
     const rooftop = f.low > 17.5;
-    const wins: Win[] = [], kinds: ('brick' | 'bay' | 'service' | 'east' | 'roof')[] = [];
+    // the north court and its wing ends (w02-358): lighter purple brick, denser two-light casements with white frames
+    const courtSide = !rooftop && mid[1] < -8 && mid[0] > -12 && mid[0] < 36 && !(brg > 120 && brg < 240);
+    const wins: Win[] = [], kinds: ('brick' | 'bay' | 'service' | 'court' | 'east' | 'roof')[] = [];
     const push = (w: Win, k: typeof kinds[number]) => { wins.push(w); kinds.push(k); };
     // recolour the zone stretches of this plane: split at the zone ends (and at the bay cap), colour by band
     for (const z of zones) {
@@ -183,7 +187,7 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
           push({t0: z.t0 + 1.3, t1: z.t1 - 1.3, y0: 0.05, y1: 3.4, depth: 0.25, back: 'white'}, 'service');
         } else if (z.kind === 'court') {
           const n = Math.floor((w - 0.6) / 1.75), c0 = z.t0 + (w - (n - 1) * 1.75) / 2;
-          for (const y of sillsFor(f.low, f.top)) for (let k = 0; k < n; k++) push({t0: c0 + 1.75 * k - 0.62, t1: c0 + 1.75 * k + 0.62, y0: y, y1: y + 2.2, depth: 0.15}, 'service');
+          for (const y of sillsFor(f.low, f.top)) for (let k = 0; k < n; k++) push({t0: c0 + 1.75 * k - 0.62, t1: c0 + 1.75 * k + 0.62, y0: y, y1: y + 2.2, depth: 0.15}, 'court');
         } else if (z.kind === 'east') {
           const n = Math.floor((w - 1) / 3.0), c0 = z.t0 + (w - (n - 1) * 3.0) / 2;
           for (let k = 0; k < n; k++) {
@@ -198,14 +202,15 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
       const w14 = (p: number[]) => p[0] > 21.5 && p[0] < 35 && p[1] > 17.8 && p[1] < 19;
       if (f.top > 6) for (const [a, e] of stretches(surfaces, f, zones)) {
         if (w14([f.F.origin[0] + f.F.tangent[0] * (a + e) / 2, f.F.origin[1] + f.F.tangent[1] * (a + e) / 2])) continue;
-        const L = e - a, n = Math.floor((L - 0.7 - WIN_W) / PITCH) + 1;
+        const ww = courtSide ? COURT_W : WIN_W, pitch = courtSide ? COURT_PITCH : PITCH;
+        const L = e - a, n = Math.floor((L - 0.7 - ww) / pitch) + 1;
         if (n < 1) continue;
-        const c0 = a + (L - (n - 1) * PITCH) / 2;
+        const c0 = a + (L - (n - 1) * pitch) / 2;
         for (let k = 0; k < n; k++) {
-          const tc = c0 + PITCH * k;
+          const tc = c0 + pitch * k;
           // on a wall standing on the podium, the deck-level row keeps 2.7 m clear of the stretch's ends (the gate reads the corner
           // of the west pavilion's north wall, x -67, as starting a storey up)
-          for (const y of sillsFor(f.low, f.top)) if (!(f.low > 1 && y < f.low + 4 && (tc - a < 2.7 || e - tc < 2.7))) push({t0: tc - WIN_W / 2, t1: tc + WIN_W / 2, y0: y, y1: y + WIN_H, depth: 0.18}, 'brick');
+          for (const y of sillsFor(f.low, f.top)) if (!(f.low > 1 && y < f.low + 4 && (tc - a < 2.7 || e - tc < 2.7))) push({t0: tc - ww / 2, t1: tc + ww / 2, y0: y, y1: y + WIN_H, depth: 0.18}, 'brick');
         }
       }
     }
@@ -226,7 +231,7 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
     }
     // each window's back as fitted o(t) = o0 + o1 t (a 3DBAG wall may stand a degree or two off its plane's frame)
     const backs = new Map<number, number[][]>();
-    const res = cut(s, surfaces, f.F, ws, x => colour.get(x) ?? (rooftop ? 'slate' : 'brick'), (k, tris) => { const l = backs.get(k) ?? []; for (const t of tris) l.push(...t); backs.set(k, l); });
+    const res = cut(s, surfaces, f.F, ws, x => colour.get(x) ?? (rooftop ? 'slate' : courtBrick(x) ? 'copper' : 'brick'), (k, tris) => { const l = backs.get(k) ?? []; for (const t of tris) l.push(...t); backs.set(k, l); });
     surfaces = res.rest; dropped += res.dropped;
     ws.forEach((w, k) => {
       const pts = backs.get(k);
@@ -241,7 +246,8 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
         // red sun awnings over some windows of the east pavilions (w05, w06, w08 thumbnails)
         const c = [f.F.origin[0] + f.F.tangent[0] * (w.t0 + w.t1) / 2, f.F.origin[1] + f.F.tangent[1] * (w.t0 + w.t1) / 2];
         if (c[0] > 40 && brg > 60 && brg < 200 && r() < 0.35) awning(s, f, w);
-      } else if (ks[k] === 'bay') casement(s, f, w, back, 'stone');
+      } else if (ks[k] === 'bay') casement(s, f, w, back, zones.some(z => z.kind === 'centre') ? 'white' : 'stone');
+      else if (ks[k] === 'court') casement(s, f, w, back, 'white', false);
       else if (ks[k] === 'service') { if (w.back !== 'white') casement(s, f, w, back, 'dark'); }
       else if (ks[k] === 'east') casement(s, f, w, back, 'frame');
       else rectOff(s, 'frame', f.F, w.t1, w.t1 + 0.15, w.y0, w.y1, back);   // rooftop mullion
@@ -277,7 +283,7 @@ export function buildHaarlemmerhofMolenwerf(_w: number, _d: number, b: BuildingT
       const c = colour.get(w as Surf);
       if (c) return c;
       const ys = w.rings[0].map(p => p[1]);
-      return Math.max(...ys) < 2.2 ? 'ochre' : Math.min(...ys) > 17.5 ? 'slate' : 'brick';
+      return Math.max(...ys) < 2.2 ? 'ochre' : Math.min(...ys) > 17.5 ? 'slate' : courtBrick(w as Surf) ? 'copper' : 'brick';
     },
     roofFor: w => {
       const ys = w.rings[0].map(p => p[1]);
@@ -474,4 +480,12 @@ export function byArea(surfaces: Surf[]): Surf[] {
     return Math.hypot(nx, nz);
   };
   return surfaces.map(x => ({x, a: area(x)})).sort((p, q) => q.a - p.a).map(p => p.x);
+}
+
+/** A wall piece of the north court or its wing ends (w02-358): its centre north of z -8 between x -12 and 36, not facing south. */
+function courtBrick(x: Surf): boolean {
+  const r = x.rings[0], cx = r.reduce((a, p) => a + p[0], 0) / r.length, cz = r.reduce((a, p) => a + p[2], 0) / r.length;
+  let nz = 0;
+  for (let i = 0; i < r.length; i++) { const a = r[i], c = r[(i + 1) % r.length]; nz += (a[0] - c[0]) * (a[1] + c[1]); }
+  return cz < -8 && cx > -12 && cx < 36 && nz <= 0;
 }

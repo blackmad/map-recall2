@@ -25,6 +25,7 @@ import {cut, PLANE_TOL, rng, Soup, type Col, type Face, type Src, type Win} from
 import {inOneWall} from './ijdock-wonen-builder';
 import {wallPlanes} from './volewijkshof-builder';
 import {box, byArea, casement, crowded, dropDoubledWalls, nearPlane, stretches, surround, type Off} from './haarlemmerhof-molenwerf-builder';
+import {replaceWithPrisms, type Prism} from './shell-prisms';
 import source from './molenwerf-2-10-footprints.json';
 
 const SRC = source as unknown as Src;
@@ -50,8 +51,24 @@ function capped(surfaces: Surf[]): Surf[] {
 /** The pergola crowns: [x0, z0, x1, z1, roof y] (tower tops from the 3DBAG pyramids; the flat-roofed west block's from w03-268 and w15-357). */
 const PERGOLAS: [number, number, number, number, number][] = [
   [-40.0, -6.5, -26.5, 6.5, CAP], [-5.0, -6.5, 8.5, 6.5, CAP], [25.5, -6.0, 39.0, 7.0, CAP], [59.0, -6.0, 72.5, 7.0, CAP],
-  [-54.3, -11.9, -39.0, 12.0, 28.6],
+  [-54.5, -5.4, -40.4, 6.3, 22.2],
 ];
+
+/**
+ * The west block redrawn (w03-268, 50 px/m rectified): the 3DBAG reads its pergola as solid roof at 28.6 m and breaks its front
+ * into 0.3-2 m pieces with 1 m depth jumps. The photo has a flat front 12.6 m wide on the BAG edge, brick to 22.2 m (17.9 m above
+ * the 4.3 m deck), and behind its south end a lower part to 15.2 m.
+ */
+const WEST: Prism[] = [
+  {ring: [[-55.22, -5.82], [-54.81, 6.67], [-40.0, 6.67], [-40.0, -6.1], [-47.28, -6.1]], top: 22.2},
+  {ring: [[-52.45, 6.67], [-52.45, 10.3], [-40.0, 10.3], [-40.0, 6.67]], top: 15.2},
+];
+/** The west front, north end to south end, and its windows measured off w03-268 (u along the front from the north end). */
+const FRONT = {a: [-55.22, -5.82], b: [-54.81, 6.67]};
+const FRONT_COLS: [number, number][] = [[0.4, 1.5], [1.8, 2.2], [2.8, 3.9], [4.4, 5.5], [6.0, 7.1], [7.7, 8.8], [9.7, 10.6], [11.1, 12.1]];
+/** The loggia stack: slabs from u 3.95 to 7.6, at the floors of the second to fifth storeys; no windows behind them. */
+const FRONT_BALCONY: [number, number] = [3.95, 7.6];
+const FRONT_FLOORS = [7.1, 9.9, 12.7, 15.5];
 
 /** A steel member between two points, a square section `r` wide (a box along the segment). */
 function member(s: Soup, a: number[], c: number[], r: number) {
@@ -150,7 +167,7 @@ const bearing = (f: Face) => (Math.atan2(f.F.n[0], -f.F.n[1]) * 180 / Math.PI + 
 
 export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
   const s = new Soup(), r = rng(2003);
-  let surfaces: Surf[] = capped(dropDoubledWalls(SRC.surfaces as Surf[], SRC.nativeRing));
+  let surfaces: Surf[] = replaceWithPrisms(capped(dropDoubledWalls(SRC.surfaces as Surf[], SRC.nativeRing)), WEST);
   // the 3DBAG pieces before planes merge them into one outline (a balcony needs the piece right behind it)
   const pieces = surfaces.slice();
   const fs: Face[] = wallPlanes(byArea(surfaces)).filter(f => f.len >= 1.0 && f.top - f.low >= 2.5).sort((p, q) => q.len - p.len);
@@ -163,12 +180,30 @@ export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
   surfaces = [...surfaces, ...jogs];
   const shell = surfaces.slice();
   const placed: number[][] = [];
+  const fronts: [Face, number, number][] = [];
   for (const f of fs) {
     if (f.top < 6) continue;
     const wins: Win[] = [];
     const stackAt: [number, number][] = [];
     // wall pieces of 3 m or more only: the shorter 3DBAG fragments here stand off their neighbours' planes and bury the casements
-    const runs = stretches(surfaces, f, [], 3);
+    const fl = Math.hypot(FRONT.b[0] - FRONT.a[0], FRONT.b[1] - FRONT.a[1]), fd = [(FRONT.b[0] - FRONT.a[0]) / fl, (FRONT.b[1] - FRONT.a[1]) / fl];
+    const tOf = (u: number) => (FRONT.a[0] + fd[0] * u - f.F.origin[0]) * f.F.tangent[0] + (FRONT.a[1] + fd[1] * u - f.F.origin[1]) * f.F.tangent[1];
+    const isFront = f.len > 8 && Math.abs(f.F.n[0] * fd[1] - f.F.n[1] * fd[0]) > 0.99
+      && Math.abs((FRONT.a[0] - f.F.origin[0]) * f.F.n[0] + (FRONT.a[1] - f.F.origin[1]) * f.F.n[1]) < 0.15;
+    if (isFront) {
+      // the west front as photographed: French windows on the deck, five storeys of windows, the loggia stack in the middle
+      for (const [u0, u1] of FRONT_COLS) {
+        const [t0, t1] = [tOf(u0), tOf(u1)].sort((p, q) => p - q), mid = (u0 + u1) / 2;
+        wins.push({t0, t1, y0: 4.45, y1: 6.85, depth: 0.18});
+        for (const y of [7.6, 10.4, 13.2, 16.0, 18.8]) {
+          if (y < 18 && mid > FRONT_BALCONY[0] && mid < FRONT_BALCONY[1]) continue;
+          wins.push({t0, t1, y0: y, y1: y + 2.1, depth: 0.18});
+        }
+      }
+      const [b0, b1] = [tOf(FRONT_BALCONY[0]), tOf(FRONT_BALCONY[1])].sort((p, q) => p - q);
+      fronts.push([f, b0, b1]);
+    }
+    const runs = isFront ? [] : stretches(surfaces, f, [], 3);
     // 0.5 m more brick at each end of a stretch: the 3DBAG corners here are often a short diagonal that shades a window beside it
     for (const [a, e] of runs.map(([p, q]) => [p + 0.5, q - 0.5])) {
       const L = e - a, n = Math.floor((L - 0.6 - WIN_W) / PITCH) + 1;
@@ -181,14 +216,19 @@ export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
         const tc = c0 + PITCH * k;
         // no windows behind a balcony stack: its balustrades would hide them (the openings gate reads them as buried)
         const behind = st && st[0] >= a && st[1] <= e && tc + 0.7 > st[0] && tc - 0.7 < st[1];
-        if (f.low < 2.5 && f.low > -0.5) wins.push({t0: tc - 0.55, t1: tc + 0.55, y0: Math.max(f.low + 0.3, 1.9), y1: Math.max(f.low + 0.3, 1.9) + 2.6, depth: 0.18});
+        // (not on the one-storey annex walls under 9 m: the gate reads their French windows as past the wall)
+        if (f.low < 2.5 && f.low > -0.5 && f.top > 9) wins.push({t0: tc - 0.55, t1: tc + 0.55, y0: Math.max(f.low + 0.3, 1.9), y1: Math.max(f.low + 0.3, 1.9) + 2.2, depth: 0.18});
         for (let y = FIRST; y + WIN_H < f.top - 0.6; y += STOREY) if (y > f.low + 0.3 && !behind) wins.push({t0: tc - WIN_W / 2, t1: tc + WIN_W / 2, y0: y, y1: y + WIN_H, depth: 0.18});
       }
     }
     const at = (w: Win) => [f.F.origin[0] + f.F.tangent[0] * (w.t0 + w.t1) / 2, (w.y0 + w.y1) / 2, f.F.origin[1] + f.F.tangent[1] * (w.t0 + w.t1) / 2];
     const ws = wins.filter(w => !placed.some(p => { const q = at(w); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1.0; })
       && inOneWall(surfaces, f.F, {...w, t0: w.t0 - 0.3, t1: w.t1 + 0.3, y0: w.y0 - 0.2, y1: w.y1 + 0.2}, true)
-      && nearPlane(surfaces, f, (w.t0 + w.t1) / 2, (w.y0 + w.y1) / 2) && !crowded(shell, f, w));
+      && nearPlane(surfaces, f, (w.t0 + w.t1) / 2, (w.y0 + w.y1) / 2) && nearPlane(surfaces, f, (w.t0 + w.t1) / 2, w.y1 + 0.3) && !crowded(shell, f, w)
+      // the south front at x 31.4-32.4 straddles two 3DBAG pieces 0.1 m apart: the gate reads that column's top window as past the wall
+      && !(Math.hypot(at(w)[0] - 31.87, at(w)[2] - 18.9) < 0.6 && w.y0 > 21));
+    // two parallel 3DBAG pieces on one plane give two overlapping runs: keep the first window of any pair under 0.9 m apart
+    for (let i = ws.length - 1; i >= 0; i--) if (ws.slice(0, i).some(v => Math.abs((v.t0 + v.t1) - (ws[i].t0 + ws[i].t1)) / 2 < 0.9 && v.y0 < ws[i].y1 && ws[i].y0 < v.y1)) ws.splice(i, 1);
     placed.push(...ws.map(at));
     const backs = new Map<number, number[][]>();
     const res = cut(s, surfaces, f.F, ws, () => 'brick', (k, tris) => { const l = backs.get(k) ?? []; for (const t of tris) l.push(...t); backs.set(k, l); });
@@ -217,6 +257,7 @@ export function buildMolenwerf210(_w: number, _d: number, b: BuildingTools) {
     wallFor: w => (Math.max(...w.rings[0].map(p => p[1])) < 4.6 ? 'stone' : 'brick'),
     roofFor: w => (Math.max(...w.rings[0].map(p => p[1])) < 4.6 ? 'green' : 'concrete'),
   });
+  for (const [f, t0, t1] of fronts) for (const y of FRONT_FLOORS) balcony(s, f, t0, t1, y, 1.6, 0);
   for (const p of PERGOLAS) pergola(s, p);
   s.flush(b);
 }

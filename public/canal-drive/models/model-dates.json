@@ -2932,18 +2932,18 @@
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf": {
-      "updatedAt": "2026-12-06T19:12:16.929Z",
-      "version": "5866ba8ec7e5477d",
+      "updatedAt": "2026-12-06T19:49:55.053Z",
+      "version": "ebb5b15a4b76da69",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf.lod1": {
-      "updatedAt": "2026-12-06T18:52:36.248Z",
-      "version": "e50ccfd4d9ca1705",
+      "updatedAt": "2026-12-06T19:50:09.979Z",
+      "version": "163e6b90c5be2364",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf.lod2": {
-      "updatedAt": "2026-12-06T18:52:59.478Z",
-      "version": "3cb3ccbff2ffa5bc",
+      "updatedAt": "2026-12-06T19:50:13.495Z",
+      "version": "f96183930b410826",
       "dateSource": "asset-update"
     },
     "haarlemmermeerstation": {
@@ -5247,18 +5247,18 @@
       "dateSource": "asset-update"
     },
     "molenwerf-2-10": {
-      "updatedAt": "2026-12-06T19:29:35.595Z",
-      "version": "48d14ec2b35d82c9",
+      "updatedAt": "2026-12-06T19:42:15.124Z",
+      "version": "c0f445c297dd0b41",
       "dateSource": "asset-update"
     },
     "molenwerf-2-10.lod1": {
-      "updatedAt": "2026-12-06T19:29:41.211Z",
-      "version": "65261fbcf621ba58",
+      "updatedAt": "2026-12-06T19:42:25.786Z",
+      "version": "6920b56c7b042979",
       "dateSource": "asset-update"
     },
     "molenwerf-2-10.lod2": {
-      "updatedAt": "2026-12-06T19:29:43.356Z",
-      "version": "56b2be747970f55e",
+      "updatedAt": "2026-12-06T19:42:33.952Z",
+      "version": "0e784ec27cf1a9a6",
       "dateSource": "asset-update"
     },
     "mondriaan-tower": {

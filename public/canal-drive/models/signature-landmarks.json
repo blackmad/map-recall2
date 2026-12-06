@@ -149001,6 +149001,7 @@
         "glass": "#4a5a63",
         "ochre": "#2f3331",
         "pink": "#e9e6de",
+        "copper": "#573945",
         "concrete": "#8e908c",
         "slate": "#7f8385"
       },
@@ -149720,20 +149721,20 @@
         "depthMetres": 45.803457260131836,
         "depthCoverage": 0.28898080290303996
       },
-      "triangles": 24613,
-      "bytes": 282728,
+      "triangles": 25047,
+      "bytes": 288516,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5866ba8ec7e5477d",
+        "sourceHash": "ebb5b15a4b76da69",
         "buildVersion": 2,
-        "bytes": 139516,
-        "triangles": 10066
+        "bytes": 143392,
+        "triangles": 10290
       },
       "lod2": {
-        "sourceHash": "5866ba8ec7e5477d",
+        "sourceHash": "ebb5b15a4b76da69",
         "buildVersion": 6,
-        "bytes": 48752,
-        "triangles": 2395
+        "bytes": 50524,
+        "triangles": 2473
       }
     },
     "molenwerf-2-10": {
@@ -150217,8 +150218,8 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -55.22462844848633,
-          0.0010000000474974513,
+          -56.689544677734375,
+          0,
           -18.02322006225586
         ],
         "max": [
@@ -150238,25 +150239,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 143.2816276550293,
-        "heightMetres": 33.56370108027477,
+        "widthMetres": 144.74654388427734,
+        "heightMetres": 33.564701080322266,
         "depthMetres": 39.992170333862305,
         "depthCoverage": 0.2790800442000161
       },
-      "triangles": 27749,
-      "bytes": 323060,
+      "triangles": 27966,
+      "bytes": 324088,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "48d14ec2b35d82c9",
+        "sourceHash": "c0f445c297dd0b41",
         "buildVersion": 2,
-        "bytes": 137636,
-        "triangles": 9765
+        "bytes": 137740,
+        "triangles": 9955
       },
       "lod2": {
-        "sourceHash": "48d14ec2b35d82c9",
+        "sourceHash": "c0f445c297dd0b41",
         "buildVersion": 6,
-        "bytes": 29992,
-        "triangles": 1492
+        "bytes": 119428,
+        "triangles": 9297
       }
     }
   }
