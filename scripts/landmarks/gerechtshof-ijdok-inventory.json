@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "id": "gerechtshof-ijdok",
+ "pand": "0363100012239299",
+ "brief": "scripts/landmarks/gerechtshof-ijdok-brief.md",
+ "signature": [
+  "scattered-windows",
+  "panel-bands",
+  "sloped-front",
+  "court-recess",
+  "glass-box"
+ ],
+ "walls": [
+  {
+   "tag": "w01-242",
+   "bearing": 242,
+   "lengthM": 77.5,
+   "centre": [
+    4.8946353,
+    52.3838961
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001182_pano_0000_002744",
+   "capturedAt": "2019-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "scattered-windows",
+     "kind": "window-shape",
+     "where": "west front: windows of every width (0.9-8.8 m) in rows, no two rows alike",
+     "approxSizeM": [
+      77.5,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02799",
+     "how": "54 rectangles segmented from the rectified photo, each cut into the shell wall (holeShellWalls) with reveals, glass 0.2 m back, frame and mullions"
+    },
+    {
+     "id": "panel-bands",
+     "kind": "other",
+     "where": "horizontal grey panel bands (0-9.95, 16.35-18.45, 22.2-26.55 m) on the light cladding",
+     "approxSizeM": [
+      77.5,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02799",
+     "how": "shell walls split at the band lines, bands drawn in a darker panel colour"
+    },
+    {
+     "id": "sloped-front",
+     "kind": "other",
+     "where": "the front steps up along a 45-degree dark roof face to 45 m",
+     "approxSizeM": [
+      20,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02799",
+     "how": "3DBAG roof face kept, drawn in dark slate"
+    },
+    {
+     "id": "court-recess",
+     "kind": "other",
+     "where": "dark brown recessed court in the top storeys (27-45 m) with a regular window grid",
+     "approxSizeM": [
+      22,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02799",
+     "how": "courtyard shell walls in dark brown with a 2.4 m grid of set-in windows"
+    },
+    {
+     "id": "entrance-recess",
+     "kind": "other",
+     "where": "the entrance under the cantilevered south end, glazed lobby behind a perforated screen, 0-8.4 m",
+     "approxSizeM": [
+      20.6,
+      8.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_02799",
+     "how": "one 3 m deep opening with glass back; the perforated screen is not modelled"
+    }
+   ]
+  },
+  {
+   "tag": "w02-56",
+   "bearing": 56,
+   "lengthM": 34.9,
+   "centre": [
+    4.8950721,
+    52.3839418
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01866",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "east-grid",
+     "kind": "window-shape",
+     "where": "east front: a regular grid of 1.5 x 2.1 m windows on five upper storeys, sparser below",
+     "approxSizeM": [
+      34.9,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01866",
+     "how": "windows read by hand from the rectified photo (glare on the left half), cut in"
+    }
+   ]
+  },
+  {
+   "tag": "w03-157",
+   "bearing": 157,
+   "lengthM": 31.9,
+   "centre": [
+    4.8951214,
+    52.3836479
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000091",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-windows",
+     "kind": "window-shape",
+     "where": "south front over the water: rows of narrow paired windows and wide lights",
+     "approxSizeM": [
+      31.9,
+      32
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02763",
+     "how": "segmented from the photo above 13 m; below it the glazed base recessed under the box: one 3 m deep opening"
+    }
+   ]
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 20,
+   "centre": [
+    4.8945096,
+    52.3841945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01855",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "north-curtain",
+     "kind": "window-shape",
+     "where": "north front: a glass curtain wall with horizontal transoms",
+     "approxSizeM": [
+      20,
+      45
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241211_1256_Track08_Sphere_00389",
+     "how": "one light per storey cut in with frame and mullions"
+    }
+   ]
+  },
+  {
+   "tag": "w05-56",
+   "bearing": 56,
+   "lengthM": 14.3,
+   "centre": [
+    4.8952761,
+    52.3837589
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002050_pano_0001_003073",
+   "capturedAt": "2021-03-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-box",
+     "kind": "other",
+     "where": "glass box cantilevered over the water at the south-east corner, 24-38 m, with a sloped soffit",
+     "approxSizeM": [
+      14.3,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002050_pano_0001_003073",
+     "how": "storey-high glass lights cut into the 3DBAG wall from 24.2 m, a 3 m deep glazed recess under it; the sloped soffit is not in the shell and not modelled"
+    }
+   ]
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 9.4,
+   "centre": [
+    4.8947258,
+    52.3841942
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01855",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "short return; generic court window grid"
+  },
+  {
+   "tag": "w07-56",
+   "bearing": 56,
+   "lengthM": 7.9,
+   "centre": [
+    4.89484,
+    52.3841501
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01860",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "short return; generic court window grid"
+  },
+  {
+   "tag": "w08-62",
+   "bearing": 62,
+   "lengthM": 6.4,
+   "centre": [
+    4.8949135,
+    52.3841024
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01863",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "short return; generic court window grid"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "IJdock, Wikipedia nl",
+   "url": "https://nl.wikipedia.org/wiki/IJdock",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012239299",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG via PDOK",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  }
+ ]
+}

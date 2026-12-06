@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "ijdock-office",
+ "pand": "0363100012239298",
+ "brief": "scripts/landmarks/ijdock-office-brief.md",
+ "signature": [
+  "striped-panels",
+  "stripe-windows",
+  "colonnade",
+  "stepped-slope"
+ ],
+ "walls": [
+  {
+   "tag": "w01-205",
+   "bearing": 205,
+   "lengthM": 45,
+   "centre": [
+    4.8944565,
+    52.3849656
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01843",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-front",
+     "kind": "window-shape",
+     "where": "south front on the narrow IJdok street: no clear photo (the ranked panorama shows the building opposite); the stripe system",
+     "approxSizeM": [
+      45,
+      46
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_01843",
+     "how": "as the east front"
+    }
+   ]
+  },
+  {
+   "tag": "w02-62",
+   "bearing": 62,
+   "lengthM": 36.2,
+   "centre": [
+    4.8945791,
+    52.3850866
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000063",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-panels",
+     "kind": "other",
+     "where": "brown-grey panels in irregular vertical stripes, one per 1.2 m",
+     "approxSizeM": [
+      36.2,
+      46
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000063",
+     "how": "shell walls split into 1.2 m stripes shaded light/dark by a seeded sequence"
+    },
+    {
+     "id": "stripe-windows",
+     "kind": "window-shape",
+     "where": "a narrow window (0.8 x 1.45 m) in every stripe on eleven storeys, sills 7.65 m + 3.37 m",
+     "approxSizeM": [
+      0.6,
+      1.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000063",
+     "how": "cut into each stripe with reveals and glass 0.2 m back"
+    },
+    {
+     "id": "colonnade",
+     "kind": "colonnade",
+     "where": "recessed ground storey (0-5.8 m) under the block with round columns every 7 m",
+     "approxSizeM": [
+      36,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000063",
+     "how": "one 3 m deep opening per long front, columns 0.6 m across, 1 m behind the front"
+    },
+    {
+     "id": "stepped-slope",
+     "kind": "other",
+     "where": "the front steps down to the south along a sloped roof face",
+     "approxSizeM": [
+      20,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000063",
+     "how": "3DBAG roof faces kept"
+    }
+   ]
+  },
+  {
+   "tag": "w03-332",
+   "bearing": 332,
+   "lengthM": 28,
+   "centre": [
+    4.8942709,
+    52.3851692
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000048",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "north-front",
+     "kind": "window-shape",
+     "where": "north front: same stripe and window system",
+     "approxSizeM": [
+      28,
+      46
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_02861",
+     "how": "as the east front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-236",
+   "bearing": 236,
+   "lengthM": 8,
+   "centre": [
+    4.8941232,
+    52.3850793
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01837",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "west-glass",
+     "kind": "window-shape",
+     "where": "west return: blue glass with horizontal bands",
+     "approxSizeM": [
+      8,
+      40
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_02267",
+     "how": "storey-high lights cut in with frames"
+    }
+   ]
+  },
+  {
+   "tag": "w05-58",
+   "bearing": 58,
+   "lengthM": 7.7,
+   "centre": [
+    4.8947265,
+    52.3849109
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000065",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [],
+   "note": "short return; the stripe system"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "IJdock, Wikipedia nl",
+   "url": "https://nl.wikipedia.org/wiki/IJdock",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012239298",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG via PDOK",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  }
+ ]
+}

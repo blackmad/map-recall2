@@ -7709,5 +7709,29 @@
    "bytes": 24364,
    "triangles": 1203
   }
+ },
+ "gerechtshof-ijdok": {
+  "sourceHash": "0ecd3147f8a9fe0c",
+  "buildVersion": 2,
+  "bytes": 76944,
+  "triangles": 4721,
+  "lod2": {
+   "sourceHash": "0ecd3147f8a9fe0c",
+   "buildVersion": 6,
+   "bytes": 30520,
+   "triangles": 1337
+  }
+ },
+ "ijdock-office": {
+  "sourceHash": "655fd995df6b0410",
+  "buildVersion": 2,
+  "bytes": 172288,
+  "triangles": 13283,
+  "lod2": {
+   "sourceHash": "655fd995df6b0410",
+   "buildVersion": 6,
+   "bytes": 32240,
+   "triangles": 1957
+  }
  }
 }
