@@ -8035,5 +8035,41 @@
    "bytes": 32808,
    "triangles": 1499
   }
+ },
+ "cooperatiehof-noord": {
+  "sourceHash": "472706a9d383d7f2",
+  "buildVersion": 2,
+  "bytes": 79892,
+  "triangles": 5560,
+  "lod2": {
+   "sourceHash": "472706a9d383d7f2",
+   "buildVersion": 6,
+   "bytes": 29168,
+   "triangles": 1496
+  }
+ },
+ "cooperatiehof-west": {
+  "sourceHash": "60bd6e1205cc2149",
+  "buildVersion": 2,
+  "bytes": 73388,
+  "triangles": 4812,
+  "lod2": {
+   "sourceHash": "60bd6e1205cc2149",
+   "buildVersion": 6,
+   "bytes": 30096,
+   "triangles": 1499
+  }
+ },
+ "cooperatiehof-oost": {
+  "sourceHash": "722f4a2eb6c1eec3",
+  "buildVersion": 2,
+  "bytes": 78328,
+  "triangles": 5261,
+  "lod2": {
+   "sourceHash": "722f4a2eb6c1eec3",
+   "buildVersion": 6,
+   "bytes": 30136,
+   "triangles": 1498
+  }
  }
 }

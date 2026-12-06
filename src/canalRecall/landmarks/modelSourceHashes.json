@@ -1,5 +1,5 @@
 {
-  "toolchain": "3108ebb08620e17b4512da7df9f9af581dc60489eeed6b8cb1305f5e11ff85ca",
+  "toolchain": "2d6d0a1cd9bc2ab86d928e7160cbb52e6d3a39abe616fe5d65639fd01123ade2",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -108,6 +108,9 @@
     "conservatorium": "2b2022a85c4d6285c9dee8f2911666d31dd390f12713ae7d9bb19a368db08fe2",
     "conservatorium-van-amsterdam": "eba3c835d98b2bea3db76c1f258d2586c8d8991d7065c4e6e4ed6128561325b1",
     "cooperatiehof": "c20f9fb226149186dcbc7cc916cbe1f37464251c854c7802ecc6cce999f5b6e8",
+    "cooperatiehof-noord": "7e9396c8d83640d30e7d8af533280265dde526020f084af01ddb275e3c5d7e7f",
+    "cooperatiehof-oost": "568dda86bacf68e6bd5d0a458a3ffb1687a135d572d8120bbdf36ed2aab5d9e3",
+    "cooperatiehof-west": "aa03f6e1b6dc57f78a9ccca4d000a0f05180bc4a068217ea3ced9f2fceecd2b7",
     "coymanshuis": "95e5c5838c2f03fea40598c73e79b9667f4c23d5d48ad769fb953955a625d29b",
     "crea": "544a40a6247495cd9e14bbf9b6c800c6899c9c2fd844e7e8c0a2a474ee3c9a8a",
     "cristofori": "996c2f486b28bc46ac26e0643f4466548c93b6f7720aa2ed1a097a1947e63802",

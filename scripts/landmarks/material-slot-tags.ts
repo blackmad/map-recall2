@@ -1416,6 +1416,37 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'paint', why: 'palette name only: the black doors and basement window frames'},
     glass: {slot: 'glass', why: 'window glass'},
   },
+  // Lane blocks-coop-outer-20261206: the block round the Coöperatiehof (Kramer, 527804), split by front.
+  'cooperatiehof-noord': {
+    brick: {slot: 'brick', measured: '#82706a', why: 'the brown brick (2025 crops: north #7b8a93 in shade, west #8f9297, desaturated): a dull brown at their lightness, a shade lighter than the court houses'},
+    greyBrick: {slot: 'brick', measured: '#5a4c47', why: 'palette name only: dark brick'},
+    stone: {slot: 'stucco', measured: '#e8e5dc', why: 'the white plastered attic, shop fascia, plaster piers, cornices, stair oriels and door surrounds (north w01-347 attic #d5f6f4 overexposed)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#96483a', why: 'palette name only'},
+    slate: {slot: 'paint', measured: '#6f7376', why: 'the grey flat roofs and the stair-oriel slats'},
+    dark: {slot: 'paint', measured: '#1f2a28', why: 'the dark green doors and stair porches (co0 w01-197 doors #243844 in shade)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+  'cooperatiehof-west': {
+    brick: {slot: 'brick', measured: '#82706a', why: 'the brown brick (2025 crops: north #7b8a93 in shade, west #8f9297, desaturated): a dull brown at their lightness, a shade lighter than the court houses'},
+    greyBrick: {slot: 'brick', measured: '#5a4c47', why: 'palette name only: dark brick'},
+    stone: {slot: 'stucco', measured: '#e8e5dc', why: 'the white plastered attic, shop fascia, plaster piers, cornices, stair oriels and door surrounds (north w01-347 attic #d5f6f4 overexposed)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#96483a', why: 'palette name only'},
+    slate: {slot: 'paint', measured: '#6f7376', why: 'the grey flat roofs and the stair-oriel slats'},
+    dark: {slot: 'paint', measured: '#1f2a28', why: 'the dark green doors and stair porches (co0 w01-197 doors #243844 in shade)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+  'cooperatiehof-oost': {
+    brick: {slot: 'brick', measured: '#82706a', why: 'the brown brick (2025 crops: north #7b8a93 in shade, west #8f9297, desaturated): a dull brown at their lightness, a shade lighter than the court houses'},
+    greyBrick: {slot: 'brick', measured: '#5a4c47', why: 'palette name only: dark brick'},
+    stone: {slot: 'stucco', measured: '#e8e5dc', why: 'the white plastered attic, shop fascia, plaster piers, cornices, stair oriels and door surrounds (north w01-347 attic #d5f6f4 overexposed)'},
+    frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
+    red: {slot: 'roofTile', measured: '#96483a', why: 'palette name only'},
+    slate: {slot: 'paint', measured: '#6f7376', why: 'the grey flat roofs and the stair-oriel slats'},
+    dark: {slot: 'paint', measured: '#1f2a28', why: 'the dark green doors and stair porches (co0 w01-197 doors #243844 in shade)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   // Lane blocks-zuid-hoven3-20261206: the Coöperatiehof houses (Kramer). The 2025 recording crops of the court are desaturated
   // and in tree shade (brick #686e70-#7d837f neutral); drawn as a dull brown brick in the Harmoniehof family, a little darker.
   'cooperatiehof': {

@@ -1531,19 +1531,64 @@
       "version": "23e269838cccc977",
       "dateSource": "asset-update"
     },
+    "cooperatiehof-noord": {
+      "updatedAt": "2026-12-06T21:35:55.588Z",
+      "version": "472706a9d383d7f2",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-noord.lod1": {
+      "updatedAt": "2026-12-06T21:33:06.713Z",
+      "version": "6efda3faab39d29d",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-noord.lod2": {
+      "updatedAt": "2026-12-06T21:33:10.536Z",
+      "version": "76bcfbd6a83518b8",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost": {
+      "updatedAt": "2026-12-06T21:35:55.794Z",
+      "version": "722f4a2eb6c1eec3",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost.lod1": {
+      "updatedAt": "2026-12-06T21:19:40.853Z",
+      "version": "613374693561e876",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost.lod2": {
+      "updatedAt": "2026-12-06T21:33:12.526Z",
+      "version": "41506c33902b5422",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west": {
+      "updatedAt": "2026-12-06T21:35:55.694Z",
+      "version": "60bd6e1205cc2149",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west.lod1": {
+      "updatedAt": "2026-12-06T21:19:40.830Z",
+      "version": "dbc9462ba64ff056",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west.lod2": {
+      "updatedAt": "2026-12-06T21:33:11.356Z",
+      "version": "b1498db046a1c2f5",
+      "dateSource": "asset-update"
+    },
     "cooperatiehof": {
       "updatedAt": "2026-12-06T20:52:34.127Z",
       "version": "cb77626dd4d48408",
       "dateSource": "asset-update"
     },
     "cooperatiehof.lod1": {
-      "updatedAt": "2026-12-06T20:49:56.575Z",
-      "version": "3e076bee23cfd3d1",
+      "updatedAt": "2026-12-06T20:57:09.150Z",
+      "version": "fc45af09fd9a04c8",
       "dateSource": "asset-update"
     },
     "cooperatiehof.lod2": {
-      "updatedAt": "2026-12-06T20:49:57.568Z",
-      "version": "24ea76060c6c72c5",
+      "updatedAt": "2026-12-06T20:57:09.152Z",
+      "version": "42b5c3524b1b215c",
       "dateSource": "asset-update"
     },
     "coymanshuis": {

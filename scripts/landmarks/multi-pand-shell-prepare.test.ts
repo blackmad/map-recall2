@@ -4,6 +4,7 @@ import {dropPartyWalls, toRing} from './multi-pand-shell-prepare.ts';
 import {bays} from './harmoniehof-builder.ts';
 import {nudgeColumns, roofAt, towerTop} from './harmoniehof-flats-builder.ts';
 import {moduleKinds} from './cooperatiehof-builder.ts';
+import {fitOn, kindOf, lowModules, pandSpans, stairAxes} from './cooperatiehof-outer-builder.ts';
 
 const wall = (x0: number, z0: number, x1: number, z1: number, top: number) => ({type: 'WallSurface', rings: [[[x0, top, z0], [x0, 0, z0], [x1, 0, z1], [x1, top, z1]]]});
 const A = [[0, 0], [10, 0], [10, 8], [0, 8]], B = [[10, 0], [20, 0], [20, 8], [10, 8]];
@@ -95,4 +96,38 @@ test('Coöperatiehof front module: a door bay at every third column from the sec
   assert.deepEqual(moduleKinds(7), ['wide', 'door', 'wide', 'wide', 'door', 'wide', 'wide']);
   assert.deepEqual(moduleKinds(2), ['wide', 'wide']);
   assert.deepEqual(moduleKinds(0), []);
+});
+
+test('Coöperatiehof outer block: piece kind by its 3DBAG top', () => {
+  assert.equal(kindOf(11.6), 'low');
+  assert.equal(kindOf(14.8), 'tall');
+  assert.equal(kindOf(16.1), 'top');
+  assert.equal(kindOf(18.5), 'top');
+});
+
+test('Coöperatiehof outer block: low modules per house, centred and alternately mirrored; too short for a coupled window: none', () => {
+  assert.deepEqual(lowModules(0, 13.6).map(m => [+m.c.toFixed(2), m.flip]), [[3.4, false], [10.2, true]]);
+  assert.deepEqual(lowModules(2, 7).map(m => +m.c.toFixed(2)), [4.5]);
+  assert.deepEqual(lowModules(2, 6.4), []);
+  assert.deepEqual(lowModules(0, 4.4), []);
+});
+
+test('Coöperatiehof outer block: stair axes every 14.6 m mid-bay, windows 2.25 m and 5.3 m either side, kept inside the span', () => {
+  const {stairs, wins} = stairAxes(0, 30);
+  assert.deepEqual(stairs, [7.5, 22.5]);
+  assert.deepEqual(wins.map(w => +w.s.toFixed(2)).sort((a, b) => a - b), [2.2, 5.25, 9.75, 12.8, 17.2, 20.25, 24.75, 27.8]);
+  assert.ok(wins.every(w => w.s - w.w / 2 >= 0.3 && w.s + w.w / 2 <= 29.7));
+});
+
+test('Coöperatiehof outer block: pand spans along a run; fitOn slides an opening clear of a seam or gives up', () => {
+  const run = {a: [0, 0] as [number, number], b: [20, 0] as [number, number], n: [0, -1] as [number, number], len: 20};
+  // two houses on the run (outline edge on z = 0), one behind it (no vertex near the plane)
+  const spans = pandSpans(run, [[[0, 0], [8, 0], [8, 10], [0, 10]], [[8, 0], [20, 0], [20, 10], [8, 10]], [[0, 12], [20, 12], [20, 20], [0, 20]]]);
+  assert.deepEqual(spans, [[0, 8], [8, 20]]);
+  const pieces = [{p: 0, q: 8}, {p: 8, q: 20}];
+  assert.deepEqual(fitOn(pieces, 4, 2), {s: 4, k: 0});
+  const slid = fitOn(pieces, 7.8, 1.0)!;
+  assert.equal(slid.k, 0);
+  assert.ok(Math.abs(slid.s - 7.35) < 1e-9);   // 0.05 m steps: the first centre with the light 0.12 m inside the seam
+  assert.equal(fitOn(pieces, 8, 3, 0.2), null);
 });

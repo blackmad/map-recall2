@@ -1,0 +1,34 @@
+{
+ "id": "cooperatiehof-west",
+ "name": "Coöperatiehof west block and gate (P.L. Kramer)",
+ "heightMetres": 19,
+ "bagYear": 1928,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 16 BAG panden (CC0) of ordekaart object 10760 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/), the west front with the west gate building and the short south-west front: three storeys with attic of the block round the Coöperatiehof (rijksmonument 527804), merged by multi-pand-shell-prepare.ts into scripts/landmarks/cooperatiehof-west-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): cooperatiehof-west w01-258 (recording_2025-09-29_06-46-33_*), co0 w01-197 (recording_2025-09-29_06-46-33_01282), cow38 w01-257, co42 w02-197 (recording_2025-09-29_06-46-33_01286); the register description of rijksmonument 527804 (https://monumentenregister.cultureelerfgoed.nl/monumenten/527804). Per wall in scripts/landmarks/cooperatiehof-west-inventory.json.",
+ "materialOverrides": {
+  "brick": "#82706a",
+  "greyBrick": "#5a4c47",
+  "stone": "#e8e5dc",
+  "frame": "#ebe9e2",
+  "red": "#96483a",
+  "slate": "#6f7376",
+  "dark": "#1f2a28",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Coöperatiehof west block and gate, Amsterdam (P.L. Kramer, 1925-28)",
+  "author": "Map Recall",
+  "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527804",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): three storeys of brown brick under a plastered attic with a row of small top lights, coupled two- and three-light white windows round a white plaster pier, paired dark doors in white frames, the taller gate building with a passage under a white lintel and a straight top with a white cornice. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012141945:0",
+  "passage:NL.IMBAG.Pand.0363100012141945:1",
+  "passage:NL.IMBAG.Pand.0363100012141945:2"
+ ]
+}
