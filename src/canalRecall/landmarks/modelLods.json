@@ -7903,5 +7903,29 @@
    "bytes": 8036,
    "triangles": 261
   }
+ },
+ "republica": {
+  "sourceHash": "051827c27bc2a2ff",
+  "buildVersion": 2,
+  "bytes": 190560,
+  "triangles": 12662,
+  "lod2": {
+   "sourceHash": "051827c27bc2a2ff",
+   "buildVersion": 6,
+   "bytes": 61200,
+   "triangles": 3173
+  }
+ },
+ "bos-en-lommerplein-kantoor": {
+  "sourceHash": "c088464ab003c4a4",
+  "buildVersion": 2,
+  "bytes": 98584,
+  "triangles": 6898,
+  "lod2": {
+   "sourceHash": "c088464ab003c4a4",
+   "buildVersion": 6,
+   "bytes": 29660,
+   "triangles": 1463
+  }
  }
 }

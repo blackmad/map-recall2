@@ -149678,6 +149678,387 @@
         "bytes": 8036,
         "triangles": 261
       }
+    },
+    "republica": {
+      "id": "republica",
+      "name": "Republica (Buiksloterham)",
+      "modelUrl": "./models/republica.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012253630",
+        "NL.IMBAG.Pand.0363100012253623",
+        "NL.IMBAG.Pand.0363100012253624",
+        "NL.IMBAG.Pand.0363100012253625",
+        "NL.IMBAG.Pand.0363100012253626",
+        "NL.IMBAG.Pand.0363100012253627",
+        "NL.IMBAG.Pand.0363100012253629"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90674139,
+          52.39689543
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 104.5,
+        "widthMetres": 104.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.90674139,
+          52.39689543
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012253630 (3DBAG CC BY 4.0, BAG CC0: Papaverweg 40, one pand for the six volumes on the shared car park) in native east/south metres (scripts/landmarks/republica-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-09-16_07-34-18_00048 (plaza front) and recording_2025-09-16_07-53-44_00097 (street front, corten hall), with aimed thumbnails from recording_2025-09-16_07-34-18_00037/_00041/_00045, recording_2024-10-21_10-00-27_01417/_01421/_01425, recording_2024-10-22_13-14-32_01656 and recording_2025-09-16_07-53-44_00086/_00100; the volume programme (brick cafe, green concrete Superlofts tower, white concrete block, timber hotel, corten workshop, rooftop sauna) from Marc Koehler Architects' project text (e-architect.com). Window systems in scripts/landmarks/republica-builder.ts; per wall in scripts/landmarks/republica-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 34,
+      "galleryView": {
+        "theta": 0.7,
+        "phi": 1.05
+      },
+      "bagYear": 2023,
+      "materialOverrides": {
+        "brick": "#866e66",
+        "green": "#a3aa9f",
+        "ochre": "#858582",
+        "slate": "#4a4f53",
+        "copper": "#7a5038",
+        "greyBrick": "#b9b6ae",
+        "dark": "#2f2d2b",
+        "canopyGlass": "#9fb2b8",
+        "concrete": "#8e908c",
+        "glass": "#3d5463",
+        "frame": "#2e3133",
+        "stone": "#a9adae",
+        "pink": "#e2e0d9",
+        "bronze": "#2f2d2b"
+      },
+      "attribution": {
+        "title": "Republica, Papaverweg 40, Buiksloterham (Marc Koehler Architects, 2023): six volumes on a shared plaza",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the recycled-brick cafe block with its dark glass storeys, the green-grey Superlofts tower with loggias and the rooftop sauna, the white concrete block, the grey timber hotel, the dark north strip over its light panelled ground storey and the corten hall with its gabled front; windows set into the walls with reveals. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9062878,
+              52.3967168
+            ],
+            [
+              4.9072381,
+              52.3963516
+            ],
+            [
+              4.907826,
+              52.3969241
+            ],
+            [
+              4.9068757,
+              52.3972893
+            ],
+            [
+              4.9067533,
+              52.3971701
+            ],
+            [
+              4.9067715,
+              52.3971632
+            ],
+            [
+              4.9064888,
+              52.3968877
+            ],
+            [
+              4.9064705,
+              52.3968948
+            ],
+            [
+              4.906389,
+              52.3968153
+            ],
+            [
+              4.9063131,
+              52.3967414
+            ],
+            [
+              4.9062878,
+              52.3967168
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.0049991607666,
+          0,
+          -43.75899887084961
+        ],
+        "max": [
+          73.84300231933594,
+          34.209999084472656,
+          60.73699951171875
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90674139,
+          52.39689543
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 104.84800148010254,
+        "heightMetres": 34.209999084472656,
+        "depthMetres": 104.49599838256836,
+        "depthCoverage": 0.9970992212077133
+      },
+      "triangles": 19976,
+      "bytes": 272116,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "051827c27bc2a2ff",
+        "buildVersion": 2,
+        "bytes": 190560,
+        "triangles": 12662
+      },
+      "lod2": {
+        "sourceHash": "051827c27bc2a2ff",
+        "buildVersion": 6,
+        "bytes": 61200,
+        "triangles": 3173
+      }
+    },
+    "bos-en-lommerplein-kantoor": {
+      "id": "bos-en-lommerplein-kantoor",
+      "name": "Kantoor over de A10 (Bos en Lommerplein)",
+      "modelUrl": "./models/bos-en-lommerplein-kantoor.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012084286",
+        "passage:NL.IMBAG.Pand.0363100012084286:0",
+        "passage:NL.IMBAG.Pand.0363100012084286:1",
+        "passage:NL.IMBAG.Pand.0363100012084286:2",
+        "passage:NL.IMBAG.Pand.0363100012084286:3",
+        "passage:NL.IMBAG.Pand.0363100012084286:4"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.84400571,
+          52.37756245
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 57.2,
+        "widthMetres": 97.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.84400571,
+          52.37756245
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012084286 (3DBAG CC BY 4.0, BAG CC0: Bos en Lommerplein 281-307, offices, 2004) in native east/south metres (scripts/landmarks/bos-en-lommerplein-kantoor-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2024-12-23_09-14-39_09395 (from the A10 under the deck: the steel truss), recording_2025-06-17_08-04-10_01500/_01491 (plein front), _01483/_01505 (the tower); the deck over the A10-West from the 2002 evaluation of the overbouwing (frw.studenttheses.ub.rug.nl/978/2/05021bijl.pdf). Window system in scripts/landmarks/bos-en-lommerplein-kantoor-builder.ts; per wall in scripts/landmarks/bos-en-lommerplein-kantoor-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 50,
+      "galleryView": {
+        "theta": 3.5,
+        "phi": 1.1
+      },
+      "bagYear": 2004,
+      "materialOverrides": {
+        "blue": "#93b4bf",
+        "stone": "#a9b4bc",
+        "greyBrick": "#3d4450",
+        "concrete": "#8e908c",
+        "glass": "#3d5463",
+        "frame": "#6d747a"
+      },
+      "attribution": {
+        "title": "Office over the A10 at Bos en Lommerplein (2004): a curved slab on a pale-blue steel truss over the ring road, with a dark brick tower",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the light grey panelled slab with ribbon windows, the pale-blue steel truss on its ring-road face, the dark brick tower with ribbon windows and the glazed ground floor; windows set into the walls with reveals. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8432977,
+              52.3777821
+            ],
+            [
+              4.8432994,
+              52.3776539
+            ],
+            [
+              4.8433144,
+              52.3776534
+            ],
+            [
+              4.8433293,
+              52.3776528
+            ],
+            [
+              4.8433423,
+              52.3776515
+            ],
+            [
+              4.8433553,
+              52.3776501
+            ],
+            [
+              4.8433683,
+              52.3776488
+            ],
+            [
+              4.8434099,
+              52.3776416
+            ],
+            [
+              4.8437091,
+              52.377595
+            ],
+            [
+              4.8441324,
+              52.3775287
+            ],
+            [
+              4.8444659,
+              52.3774764
+            ],
+            [
+              4.8444499,
+              52.3774375
+            ],
+            [
+              4.844446,
+              52.377438
+            ],
+            [
+              4.8443921,
+              52.3773089
+            ],
+            [
+              4.8446129,
+              52.377274
+            ],
+            [
+              4.8446316,
+              52.3773189
+            ],
+            [
+              4.844652,
+              52.3773159
+            ],
+            [
+              4.84466,
+              52.3773347
+            ],
+            [
+              4.8446396,
+              52.3773378
+            ],
+            [
+              4.8447351,
+              52.3775663
+            ],
+            [
+              4.844659,
+              52.3775783
+            ],
+            [
+              4.8446417,
+              52.3776092
+            ],
+            [
+              4.8445638,
+              52.3775932
+            ],
+            [
+              4.8441886,
+              52.3776492
+            ],
+            [
+              4.8437515,
+              52.3777174
+            ],
+            [
+              4.8434008,
+              52.3777753
+            ],
+            [
+              4.8433706,
+              52.3777783
+            ],
+            [
+              4.8433404,
+              52.3777812
+            ],
+            [
+              4.8432977,
+              52.3777821
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -48.025001525878906,
+          0,
+          -24.809999465942383
+        ],
+        "max": [
+          49.67100143432617,
+          49.96500015258789,
+          32.391998291015625
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.84400571,
+          52.37756245
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 97.69600296020508,
+        "heightMetres": 49.96500015258789,
+        "depthMetres": 57.20199775695801,
+        "depthCoverage": 0.585486159231914
+      },
+      "triangles": 11408,
+      "bytes": 143100,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c088464ab003c4a4",
+        "buildVersion": 2,
+        "bytes": 98584,
+        "triangles": 6898
+      },
+      "lod2": {
+        "sourceHash": "c088464ab003c4a4",
+        "buildVersion": 6,
+        "bytes": 29660,
+        "triangles": 1463
+      }
     }
   }
 }
