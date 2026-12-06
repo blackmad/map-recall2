@@ -131,6 +131,53 @@ export function snapAcrossPands(surfaces: Surf[], pandOf: number[], tol = 0.08):
   return surfaces.map((s, i) => ({...s, rings: s.rings.map(r => r.map(p => moved.get(index.get(`${pandOf[i]}|${keyOf(p)}`)!) ?? p))}));
 }
 
+/**
+ * Stepped walls into rectangles (lane blocks-gratama-olympia-20261206): 3DBAG draws a one-storey shop annex flush with the
+ * house above it as one stepped wall polygon (foot, 3.3 m over the annex, 13 m over the house). The hand-block kit rebuilds
+ * only the rectangle under a wall's lowest top and leaves the rest as blank shell, so the house's windows were dropped above
+ * the annex. A vertical, orthogonal wall polygon standing on one foot line is cut into one rectangle per run of equal top
+ * (a rectangle carrying an extra vertex on a side, where the annex's roof meets it, comes back as a plain rectangle: the
+ * hand-block kit's run tops read the lowest vertex above the foot); any other wall (sloped tops, gables, non-planar, holes) comes back unchanged, as does every rectangle. Pure.
+ */
+export function splitSteppedWalls(surfaces: Surf[]): Surf[] {
+  return surfaces.flatMap(sf => {
+    if (sf.type !== 'WallSurface' || sf.rings.length !== 1 || sf.rings[0].length <= 4) return [sf];
+    const r = sf.rings[0];
+    let a = r[0], b = r[0], L = 0;
+    for (const u of r) for (const v of r) { const l = Math.hypot(u[0] - v[0], u[2] - v[2]); if (l > L) { L = l; a = u; b = v; } }
+    if (L < 0.5) return [sf];
+    const ux = (b[0] - a[0]) / L, uz = (b[2] - a[2]) / L;
+    if (r.some(p => Math.abs((p[0] - a[0]) * uz - (p[2] - a[2]) * ux) > 0.05)) return [sf];
+    const P = r.map(p => [(p[0] - a[0]) * ux + (p[2] - a[2]) * uz, p[1]]);
+    const E = P.map((p, i) => [p, P[(i + 1) % P.length]]);
+    // horizontal edges within 12 cm over their length (3DBAG tops lean a few cm across a 9 m house), vertical within 3 cm
+    const flat = ([p, q]: number[][]) => Math.abs(p[1] - q[1]) < 0.12 && Math.abs(p[0] - q[0]) >= 0.03;
+    if (!E.every(e => Math.abs(e[0][0] - e[1][0]) < 0.03 || flat(e))) return [sf];
+    const y0 = Math.min(...P.map(p => p[1]));
+    const ts = [...P.map(p => p[0])].sort((x, y) => x - y).filter((t, i, arr) => i === 0 || t - arr[i - 1] > 0.03);
+    const strips: [number, number, number][] = [];
+    for (let i = 0; i + 1 < ts.length; i++) {
+      const tm = (ts[i] + ts[i + 1]) / 2;
+      const ys = E.filter(e => flat(e) && Math.min(e[0][0], e[1][0]) < tm && Math.max(e[0][0], e[1][0]) > tm).map(([p, q]) => (p[1] + q[1]) / 2).sort((x, y) => x - y);
+      if (ys.length !== 2 || Math.abs(ys[0] - y0) > 0.12) return [sf];
+      const last = strips[strips.length - 1];
+      if (last && Math.abs(last[2] - ys[1]) < 0.12) last[1] = ts[i + 1];
+      else strips.push([ts[i], ts[i + 1], ys[1]]);
+    }
+    if (!strips.length) return [sf];
+    // the original's facing (Newell normal, horizontal part), so each rectangle keeps the wall's winding
+    let nx = 0, nz = 0;
+    for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; nx += (p[1] - q[1]) * (p[2] + q[2]); nz += (p[0] - q[0]) * (p[1] + q[1]); }
+    const at = (t: number, y: number) => [r3(a[0] + ux * t), y, r3(a[2] + uz * t)];
+    return strips.map(([t0, t1, top]): Surf => {
+      const q = [at(t0, y0), at(t1, y0), at(t1, r3(top)), at(t0, r3(top))];
+      let mx = 0, mz = 0;
+      for (let i = 0; i < 4; i++) { const p = q[i], c = q[(i + 1) % 4]; mx += (p[1] - c[1]) * (p[2] + c[2]); mz += (p[0] - c[0]) * (p[1] + c[1]); }
+      return {type: sf.type, rings: [mx * nx + mz * nz < 0 ? q.reverse() : q]};
+    });
+  });
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const ID = process.argv[2], PANDS = (process.argv[3] ?? '').split(',').filter(Boolean), OUT = process.argv[4] ?? `scripts/landmarks/${ID}-footprints.json`;
   if (!ID || !PANDS.length) { console.error('usage: multi-pand-shell-prepare.ts <id> <pand,...> [out.json]'); process.exit(2); }

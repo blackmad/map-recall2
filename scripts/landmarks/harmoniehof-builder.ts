@@ -92,8 +92,10 @@ export function enclosed(rings: number[][][], x: number, z: number): boolean {
  * enclosed by the block (`enclosed`) faces the back gardens and is left out, as are the party walls (every vertex
  * on another pand's outline). The runs are the erker faces (two half-faces of ~1.4 m on either side of a pand seam, 0.75 m
  * proud, with chamfered cheeks), the recessed middles of ~8.2 m between them, and the plain ends of the blocks.
+ * `isCourt` (lane blocks-gratama-olympia-20261206) replaces the `enclosed` test: a block whose inner streets pass under gate
+ * buildings encloses its streets as much as its courts. Absent: `enclosed` on the shell's rings, as before.
  */
-export function outerRuns(src: Shell): Run[] {
+export function outerRuns(src: Shell, isCourt?: (x: number, z: number) => boolean): Run[] {
   const rings = src.nativeRings, pieces: Run[] = [];
   for (const sf of src.surfaces) {
     if (sf.type !== 'WallSurface') continue;
@@ -107,7 +109,7 @@ export function outerRuns(src: Shell): Run[] {
     if (rings.some(g => inRing(g, mx + n[0] * 0.3, mz + n[1] * 0.3))) n = [-n[0], -n[1]];
     if (rings.some(g => inRing(g, mx + n[0] * 0.3, mz + n[1] * 0.3))) continue;          // inside on both sides
     if (rings.filter(g => toRing(g, mx, mz) < 0.3).length > 1) continue;                    // party wall: its middle on two outlines
-    if (enclosed(rings, mx + n[0] * 1.5, mz + n[1] * 1.5)) continue;
+    if ((isCourt ?? ((x: number, z: number) => enclosed(rings, x, z)))(mx + n[0] * 1.5, mz + n[1] * 1.5)) continue;
     const fwd = t[0] * n[1] - t[1] * n[0] > 0;
     pieces.push({a: fwd ? [p[0], p[2]] : [q[0], q[2]], b: fwd ? [q[0], q[2]] : [p[0], p[2]], n, len: best, top: Math.min(...r.filter(v => v[1] > 1).map(v => v[1]))});
   }

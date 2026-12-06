@@ -96,3 +96,45 @@ test('Coöperatiehof front module: a door bay at every third column from the sec
   assert.deepEqual(moduleKinds(2), ['wide', 'wide']);
   assert.deepEqual(moduleKinds(0), []);
 });
+
+// ---- outerRuns isCourt (lane blocks-gratama-olympia-20261206) --------------------------------------------------------
+import {outerRuns, type Shell} from './harmoniehof-builder.ts';
+
+test('outerRuns: isCourt absent keeps the enclosed test; present decides which runs face a court', () => {
+  // a closed ring of four 10 m deep blocks round a 20 x 20 m court: four street runs out, four court runs in
+  const wall = (a: number[], b: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 9, b[1]], [a[0], 9, a[1]]]]});
+  const rings = [[[0, 0], [40, 0], [40, 10], [0, 10]], [[0, 30], [40, 30], [40, 40], [0, 40]], [[0, 10], [10, 10], [10, 30], [0, 30]], [[30, 10], [40, 10], [40, 30], [30, 30]]];
+  const surfaces = [wall([0, 0], [40, 0]), wall([40, 40], [0, 40]), wall([0, 40], [0, 0]), wall([40, 0], [40, 40]),
+    wall([10, 10], [30, 10]), wall([30, 30], [10, 30]), wall([10, 30], [10, 10]), wall([30, 10], [30, 30])];
+  const src = {surfaces, nativeRing: rings[0], nativeRings: rings, facadeRings: rings, surfacePand: surfaces.map(() => 0)} as unknown as Shell;
+  const len = (r: {len: number}[]) => r.reduce((s, x) => s + x.len, 0);
+  assert.equal(len(outerRuns(src)), 160);
+  assert.deepEqual(outerRuns(src, (x, z) => x > 10 && x < 30 && z > 10 && z < 30), outerRuns(src));
+  // an inner street: nothing counts as court, the court walls come back as runs too
+  assert.equal(len(outerRuns(src, () => false)), 160 + 80);
+});
+
+// ---- splitSteppedWalls (lane blocks-gratama-olympia-20261206) ----------------------------------------------------------
+import {splitSteppedWalls} from './multi-pand-shell-prepare.ts';
+
+test('splitSteppedWalls: a shop annex step becomes two rectangles; rectangles and gables come back unchanged', () => {
+  // along x: 0-4 m at 3.3 m (the annex), 4-10 m at 13 m (the house), facing -z
+  const stepped = {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 13, 0], [4, 13, 0], [4, 3.3, 0], [0, 3.3, 0]]]};
+  const out = splitSteppedWalls([stepped]);
+  assert.equal(out.length, 2);
+  const span = (s: {rings: number[][][]}) => [Math.min(...s.rings[0].map(p => p[0])), Math.max(...s.rings[0].map(p => p[0])), Math.max(...s.rings[0].map(p => p[1]))];
+  assert.deepEqual(out.map(span).sort((x, y) => x[0] - y[0]), [[0, 4, 3.3], [4, 10, 13]]);
+  // same winding as the original (Newell z component keeps its sign)
+  const nz = (r: number[][]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + (p[0] - q[0]) * (p[1] + q[1]); }, 0);
+  for (const s of out) assert.ok(nz(s.rings[0]) * nz(stepped.rings[0]) > 0);
+  const rect = {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 9, 0], [0, 9, 0]]]};
+  const gable = {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 9, 0], [5, 13, 0], [0, 9, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 9, 0], [10, 9, 0], [10, 9, 5], [0, 9, 5]]]};
+  assert.deepEqual(splitSteppedWalls([rect, gable, roof]), [rect, gable, roof]);
+  // a rectangle with a vertex on its side (where an annex roof meets it) is the plain rectangle
+  const kinked = {type: 'WallSurface', rings: [[[0, 0, 0], [9, 0, 0], [9, 13, 0], [0, 13, 0], [0, 3.3, 0]]]};
+  const k = splitSteppedWalls([kinked]);
+  assert.equal(k.length, 1);
+  assert.equal(k[0].rings[0].length, 4);
+  assert.deepEqual(span(k[0]), [0, 9, 13]);
+});

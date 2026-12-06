@@ -26,6 +26,9 @@
  *
  * --foot-to-ground (same lane): a member standing higher than the complex's mean ground (woonblok C's dike corner, 02016,
  * 1.6 m up) has the feet of its walls brought down to y = 0, so it does not float over the flat game ground. Absent: unchanged.
+ *
+ * `surfacePand` (lane blocks-gratama-olympia-20261206): the index of the member each surface came from, for
+ * multi-pand-shell-prepare's snapAcrossPands on the merged shell; written unless --merge-coplanar.
  */
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -64,10 +67,12 @@ const toRing = (ring: number[][], x: number, z: number) => Math.min(...ring.map(
 }));
 const moved = movedAll.slice(0, PANDS.length);
 let dropped = 0;
+const surfacePand: number[] = [];
 const surfaces = moved.flatMap((s, k) => s.surfaces.filter(f => {
-  if (f.type !== 'WallSurface') return true;
+  if (f.type !== 'WallSurface') { surfacePand.push(k); return true; }
   const party = moved.some((o, j) => j !== k && f.rings[0].every(p => toRing(o.nativeRing, p[0], p[2]) < 0.3));
   if (party) dropped++;
+  else surfacePand.push(k);
   return !party;
 }));
 const mergedWalls = MERGE ? mergeCoplanar(surfaces) : null;
@@ -81,6 +86,8 @@ const out = {
   facadeRing: moved[0].facadeRing, facadeRings: moved.map(s => s.facadeRing),
   ...(COMPLEX.length ? {complexBagIds: ALL, complexRings: movedAll.map(s => s.nativeRing)} : {}),
   surfaces: mergedWalls ? mergedWalls.surfaces : surfaces,
+  // the member each surface came from (snapAcrossPands): not with --merge-coplanar, whose merged walls span two members
+  ...(mergedWalls ? {} : {surfacePand}),
 };
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
 const gs = parts.map(s => s.groundNAP);
