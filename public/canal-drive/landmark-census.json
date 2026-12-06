@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T21:37:32.497Z",
+ "generatedAt": "2026-12-06T22:54:38.877Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 781,
+ "headline": 784,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 637,
-   "counts": 623,
+   "models": 640,
+   "counts": 626,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 709,
+  "legacy-gallery": 712,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -9409,6 +9409,84 @@
     "0363100012109662",
     "0363100012144332",
     "0363100012150156"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:cooperatiehof-noord",
+   "name": "Coöperatiehof north block (P.L. Kramer)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012107140",
+    "0363100012154433",
+    "0363100012082713",
+    "0363100012062120",
+    "0363100012069405",
+    "0363100012136508",
+    "0363100012111393"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:cooperatiehof-west",
+   "name": "Coöperatiehof west block and gate (P.L. Kramer)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012131125",
+    "0363100012085323",
+    "0363100012122233",
+    "0363100012128110",
+    "0363100012115475",
+    "0363100012141945",
+    "0363100012119571",
+    "0363100012137541",
+    "0363100012072859",
+    "0363100012133789",
+    "0363100012061585",
+    "0363100012071313",
+    "0363100012067830",
+    "0363100012139985",
+    "0363100012133185",
+    "0363100012135547"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:cooperatiehof-oost",
+   "name": "Coöperatiehof east block and gate (P.L. Kramer)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012075029",
+    "0363100012085547",
+    "0363100012127281",
+    "0363100012067432",
+    "0363100012109756",
+    "0363100012098746",
+    "0363100012072869",
+    "0363100012151609",
+    "0363100012126661",
+    "0363100012110143",
+    "0363100012067087",
+    "0363100012113883",
+    "0363100012065496",
+    "0363100012115826",
+    "0363100012078929",
+    "0363100012084096"
    ],
    "namedPoi": true,
    "rideVisible": false,
