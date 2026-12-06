@@ -1,0 +1,420 @@
+{
+ "schemaVersion": 1,
+ "id": "strawinskypad-100",
+ "pand": "0363100012084650",
+ "brief": "scripts/landmarks/strawinskypad-100-brief.md",
+ "signature": [
+  "all-concrete-frame",
+  "all-glazing",
+  "top-storey",
+  "philips-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 42,
+   "centre": [
+    4.8702085,
+    52.341041
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01809",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "all-concrete-frame",
+     "kind": "other",
+     "where": "deep pale concrete frame round the whole block: slab edges every floor, columns on a ~5.5 m bay 0.5-0.6 m proud of the glass, down to the ground on free columns",
+     "approxSizeM": [
+      102,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01809",
+     "how": "frame(): slab-edge and column bars on every face of the BAG ring"
+    },
+    {
+     "id": "all-glazing",
+     "kind": "window-shape",
+     "where": "full-height glazing behind the frame with slender mullions and a low transom (green-tinted on the south)",
+     "approxSizeM": [
+      6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01809",
+     "how": "glass wall with mullion and transom bars per bay"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 31,
+   "centre": [
+    4.869484,
+    52.3410135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01799",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-87",
+   "bearing": 87,
+   "lengthM": 31,
+   "centre": [
+    4.8705735,
+    52.341277
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 31,
+   "centre": [
+    4.868999,
+    52.341167
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01885",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "philips-roof",
+     "kind": "lettering",
+     "where": "PHILIPS on the roof edge over the west end",
+     "approxSizeM": [
+      9,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_01885",
+     "how": "blockLetters pixel capitals in Philips blue on the top storey, not the wordmark typeface"
+    },
+    {
+     "id": "w-portico",
+     "kind": "colonnade",
+     "where": "west end: frame on free columns in front of a recessed glazed ground floor",
+     "approxSizeM": [
+      31,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_01885",
+     "how": "the frame columns run to the ground; ground glass not set further back"
+    }
+   ]
+  },
+  {
+   "tag": "w05-357",
+   "bearing": 357,
+   "lengthM": 23.8,
+   "centre": [
+    4.8700995,
+    52.3413325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01560",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "top-storey",
+     "kind": "other",
+     "where": "recessed dark glazed top storey under a thin dark cornice",
+     "approxSizeM": [
+      95,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_01560",
+     "how": "penthouse blocks set 3 m in, cornice bar and slim mullions"
+    },
+    {
+     "id": "n-fence",
+     "kind": "other",
+     "where": "timber site fence along the north forecourt",
+     "approxSizeM": [
+      40,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-29_10-56-07_01560",
+     "skip": {
+      "reason": "temporary",
+      "note": "construction fence 2025"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-357",
+   "bearing": 357,
+   "lengthM": 20,
+   "centre": [
+    4.8691315,
+    52.341312
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01777",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-357",
+   "bearing": 357,
+   "lengthM": 19.9,
+   "centre": [
+    4.8704135,
+    52.3414105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01555",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-357",
+   "bearing": 357,
+   "lengthM": 18.5,
+   "centre": [
+    4.8697845,
+    52.34137
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01564",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-philips-sign",
+     "kind": "sign",
+     "where": "free-standing blue PHILIPS sign and flagpoles at the north entrance",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-29_10-56-07_01564",
+     "skip": {
+      "reason": "too-small",
+      "note": "ground-level sign and flags in the forecourt, not on the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w09-177",
+   "bearing": 177,
+   "lengthM": 16.5,
+   "centre": [
+    4.8691335,
+    52.341033
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01795",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-176",
+   "bearing": 176,
+   "lengthM": 12.9,
+   "centre": [
+    4.8698015,
+    52.341075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01804",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-357",
+   "bearing": 357,
+   "lengthM": 12.8,
+   "centre": [
+    4.869376,
+    52.34129
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01717",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-87",
+   "bearing": 87,
+   "lengthM": 9.1,
+   "centre": [
+    4.870512,
+    52.341094
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01819",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-roof-garden",
+     "kind": "other",
+     "where": "low planted roof terrace and fence on the east side",
+     "approxSizeM": [
+      20,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_01819",
+     "skip": {
+      "reason": "not-visible",
+      "note": "outside the BAG ring, a low podium of the neighbour garden"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w13-357",
+   "bearing": 357,
+   "lengthM": 7.6,
+   "centre": [
+    4.86952,
+    52.34136
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01715",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-canopy",
+     "kind": "canopy",
+     "where": "dark cantilevered entrance canopy over revolving doors on the north side",
+     "approxSizeM": [
+      9,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_10-56-07_01715",
+     "how": "dark slab at 4.0-4.4 m over the rounded north bay, 1.55 m deep (the real one is deeper; the see-through gate counts a deeper low canopy as a gap)"
+    }
+   ]
+  },
+  {
+   "tag": "w14-267",
+   "bearing": 267,
+   "lengthM": 7.4,
+   "centre": [
+    4.870271,
+    52.341372
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01562",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-267",
+   "bearing": 267,
+   "lengthM": 7.2,
+   "centre": [
+    4.869467,
+    52.3413255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01777",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-267",
+   "bearing": 267,
+   "lengthM": 5.6,
+   "centre": [
+    4.8698985,
+    52.341054
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01801",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-87",
+   "bearing": 87,
+   "lengthM": 5.5,
+   "centre": [
+    4.8699225,
+    52.3413505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01558",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-177",
+   "bearing": 177,
+   "lengthM": 5.5,
+   "centre": [
+    4.870548,
+    52.3411365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01814",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-88",
+   "bearing": 88,
+   "lengthM": 5.5,
+   "centre": [
+    4.869709,
+    52.3410465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01806",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "zuidas.nl: temporary layout around PI59",
+   "url": "https://zuidas.nl/en/blog/2025/08/14/temporary-layout-for-area-around-pi59/",
+   "licence": "fact citation"
+  },
+  {
+   "name": "Lindner: new global headquarters for Philips",
+   "url": "https://lindner-group.com/en/references/new-global-headquarters-for-philips-in-amsterdam",
+   "licence": "fact citation"
+  }
+ ]
+}

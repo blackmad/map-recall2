@@ -149423,6 +149423,261 @@
         "bytes": 11388,
         "triangles": 488
       }
+    },
+    "strawinskypad-100": {
+      "id": "strawinskypad-100",
+      "name": "PI59 (Philips headquarters)",
+      "modelUrl": "./models/strawinskypad-100.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012084650",
+        "tower:NL.IMBAG.Pand.0363100012084650"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86979975,
+          52.34120054
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.2,
+        "widthMetres": 109.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.86979975,
+          52.34120054
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of the BAG 0363100012084650 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/strawinskypad-100-footprints.json, bag-shell-prepare.ts), authored in the building frame 3.1 deg off the RD grid; heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0, before the 2023-2025 rebuild). Fronts from 2025 Gemeente Amsterdam panoramas on every wall (CC BY 4.0). Per wall in scripts/landmarks/strawinskypad-100-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.15
+      },
+      "bagYear": 1974,
+      "materialOverrides": {
+        "concrete": "#dcdcd6",
+        "glass": "#466a72",
+        "canopyGlass": "#2d3c48",
+        "frame": "#5b6266",
+        "dark": "#2f3337",
+        "slate": "#6b6c6a",
+        "blue": "#1f4fa0"
+      },
+      "attribution": {
+        "title": "PI59, Prinses Irenestraat 59 / Strawinskypad 100, Zuidas (office 1974; rebuilt 2023-2025 as the Philips global headquarters)",
+        "author": "Map Recall",
+        "sourceUrl": "https://zuidas.nl/en/blog/2025/08/14/temporary-layout-for-area-around-pi59/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry: the stepped block wrapped in a deep pale concrete frame of slab edges and columns in front of full-height glazing with mullions and transoms, the recessed dark top storey and cornice, PHILIPS on the roof and the north entrance canopy. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8689821,
+              52.3413044
+            ],
+            [
+              4.8690101,
+              52.3410265
+            ],
+            [
+              4.8691974,
+              52.3410337
+            ],
+            [
+              4.8692513,
+              52.3410357
+            ],
+            [
+              4.8692529,
+              52.3410199
+            ],
+            [
+              4.8692547,
+              52.3410026
+            ],
+            [
+              4.8695988,
+              52.341016
+            ],
+            [
+              4.8697088,
+              52.34102
+            ],
+            [
+              4.869704,
+              52.3410695
+            ],
+            [
+              4.869893,
+              52.3410767
+            ],
+            [
+              4.8698979,
+              52.3410274
+            ],
+            [
+              4.8700013,
+              52.3410313
+            ],
+            [
+              4.870179,
+              52.341038
+            ],
+            [
+              4.8703015,
+              52.3410427
+            ],
+            [
+              4.8704031,
+              52.3410465
+            ],
+            [
+              4.8705138,
+              52.3410507
+            ],
+            [
+              4.8705056,
+              52.3411327
+            ],
+            [
+              4.8705136,
+              52.341133
+            ],
+            [
+              4.8705487,
+              52.3411344
+            ],
+            [
+              4.870585,
+              52.3411358
+            ],
+            [
+              4.8705568,
+              52.3414142
+            ],
+            [
+              4.870265,
+              52.3414031
+            ],
+            [
+              4.8702716,
+              52.3413375
+            ],
+            [
+              4.869922,
+              52.3413241
+            ],
+            [
+              4.8699169,
+              52.3413732
+            ],
+            [
+              4.8696463,
+              52.3413629
+            ],
+            [
+              4.8696373,
+              52.341368
+            ],
+            [
+              4.8696265,
+              52.3413714
+            ],
+            [
+              4.8696146,
+              52.3413729
+            ],
+            [
+              4.8696024,
+              52.3413724
+            ],
+            [
+              4.8695909,
+              52.34137
+            ],
+            [
+              4.8695809,
+              52.3413657
+            ],
+            [
+              4.8695731,
+              52.34136
+            ],
+            [
+              4.8694613,
+              52.3413558
+            ],
+            [
+              4.8694678,
+              52.3412908
+            ],
+            [
+              4.8692789,
+              52.3412849
+            ],
+            [
+              4.8692757,
+              52.3413157
+            ],
+            [
+              4.8689821,
+              52.3413044
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -56.16539001464844,
+          0,
+          -23.990747451782227
+        ],
+        "max": [
+          54.0098991394043,
+          22.850000381469727,
+          22.283405303955078
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86979975,
+          52.34120054
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 110.17528915405273,
+        "heightMetres": 22.850000381469727,
+        "depthMetres": 46.274152755737305,
+        "depthCoverage": 0.4241443882285729
+      },
+      "triangles": 6277,
+      "bytes": 91644,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7ea747bf7461b229",
+        "buildVersion": 2,
+        "bytes": 32192,
+        "triangles": 1858
+      },
+      "lod2": {
+        "sourceHash": "7ea747bf7461b229",
+        "buildVersion": 6,
+        "bytes": 8036,
+        "triangles": 261
+      }
     }
   }
 }

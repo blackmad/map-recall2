@@ -1,5 +1,5 @@
 {
-  "toolchain": "e7ddb7e666dc33b1adefb17b70ec2fe65a4258187f8e878611e0be107e727ff9",
+  "toolchain": "19ea02214a6f9bbc1b8922c6150714f6ca964d085c87b4aa834acbf216493515",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -534,6 +534,7 @@
     "stedelijk-museum": "98b3328f48b6572eed2e8e37fef52d11f19cf775d672f02a6d6b99b64b9073c6",
     "straat-museum": "bb86ae45be19ed83688e12382fdc6b34b1317762f4dc862b36ce40124d6adc37",
     "strawinskylaan-10": "5aead96d6c91f4774454acdbad4c75898ef94dd7e9e6e5be054d380a55d9ab24",
+    "strawinskypad-100": "706bcf3b868b0b3f99cf1ff267cd6c17297707baea8c65643fd7a39790b68a35",
     "studiok": "061769615e4c9607ad53be5ff5fae3e4508bb5e605d20e2077c181d32cc2d8b9",
     "sumatrakade-1101": "08be0e671085a8e39becfba6704aa114a7141ca45ba8a6a96e42834ddbdfa710",
     "sweederijck": "8011dc10c92b414addbccb8220bc31dc07dd15b90c65e5dcdeaa18320ac34475",

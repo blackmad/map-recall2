@@ -7807,13 +7807,28 @@
       "dateSource": "asset-update"
     },
     "strawinskylaan-10.lod1": {
-      "updatedAt": "2026-12-06T15:22:50.259Z",
-      "version": "1c37acbdddb98c8c",
+      "updatedAt": "2026-12-06T15:24:46.839Z",
+      "version": "3a7f0dfc2844e006",
       "dateSource": "asset-update"
     },
     "strawinskylaan-10.lod2": {
-      "updatedAt": "2026-12-06T15:22:50.425Z",
-      "version": "180c4d84302f1aef",
+      "updatedAt": "2026-12-06T15:24:47.004Z",
+      "version": "33ff12e198f2edd4",
+      "dateSource": "asset-update"
+    },
+    "strawinskypad-100": {
+      "updatedAt": "2026-12-06T15:37:25.418Z",
+      "version": "7ea747bf7461b229",
+      "dateSource": "asset-update"
+    },
+    "strawinskypad-100.lod1": {
+      "updatedAt": "2026-12-06T15:36:07.091Z",
+      "version": "d35c5133dbf94f69",
+      "dateSource": "asset-update"
+    },
+    "strawinskypad-100.lod2": {
+      "updatedAt": "2026-12-06T15:36:07.186Z",
+      "version": "c55d1c8fde301865",
       "dateSource": "asset-update"
     },
     "studiok": {

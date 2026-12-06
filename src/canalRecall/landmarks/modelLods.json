@@ -7891,5 +7891,17 @@
    "bytes": 11388,
    "triangles": 488
   }
+ },
+ "strawinskypad-100": {
+  "sourceHash": "7ea747bf7461b229",
+  "buildVersion": 2,
+  "bytes": 32192,
+  "triangles": 1858,
+  "lod2": {
+   "sourceHash": "7ea747bf7461b229",
+   "buildVersion": 6,
+   "bytes": 8036,
+   "triangles": 261
+  }
  }
 }

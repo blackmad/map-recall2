@@ -463,6 +463,7 @@ import {buildNomaHouse} from './noma-house-builder';
 import {buildRechtbankAmsterdam} from './rechtbank-amsterdam-builder';
 import {buildParnassusweg220} from './parnassusweg-220-builder';
 import {buildStrawinskylaan10} from './strawinskylaan-10-builder';
+import {buildStrawinskypad100} from './strawinskypad-100-builder';
 import {buildLeonardoRembrandtpark} from './leonardo-rembrandtpark-builder';
 import {buildSintNicolaaslyceum} from './sint-nicolaaslyceum-builder';
 import {buildWolkenkrabber} from './wolkenkrabber-builder';
@@ -1206,6 +1207,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='rechtbank-amsterdam')buildRechtbankAmsterdam(w,d,helpers);
     else if(id==='parnassusweg-220')buildParnassusweg220(w,d,helpers);
     else if(id==='strawinskylaan-10')buildStrawinskylaan10(w,d,helpers);
+    else if(id==='strawinskypad-100')buildStrawinskypad100(w,d,helpers);
     else if(id==='leonardo-rembrandtpark')buildLeonardoRembrandtpark(w,d,helpers);
   else if(id==='sint-nicolaaslyceum')buildSintNicolaaslyceum(w,d,helpers);
     else if(id==='wolkenkrabber')buildWolkenkrabber(w,d,helpers);

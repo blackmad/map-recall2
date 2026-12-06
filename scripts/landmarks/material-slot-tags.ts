@@ -498,6 +498,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     stone: {slot: 'paint', why: 'palette name only: the pale window reveals of the charcoal end'},
     canopyGlass: {slot: 'glass', why: 'the blue glass of the stair slot and its heads'},
   },
+  'strawinskypad-100': {
+    concrete: {slot: 'stone', measured: '#dcdcd6', why: 'palette name only: the pale concrete frame of slab edges and columns (sunlit near-white on the south and west 2025 crops, mid grey in the shaded north crops)'},
+    canopyGlass: {slot: 'glass', why: 'the dark glass of the recessed top storey'},
+    dark: {slot: 'frame', why: 'dark cornice, top-storey mullions and the entrance canopy'},
+    blue: {slot: 'paint', why: 'the blue PHILIPS roof letters'},
+  },
   'sint-jacob-plantage': {
     greyBrick: {slot: 'brick', measured: '#9c9488', why: 'buff-grey brick piers of the two-storey base: 2025 crops w02-30 #98a096/#90988e and w06-120 #8f9999/#949e9b (bluish cast), the alt crop of w06-120 #a79172 (warm); drawn between'},
     brick: {slot: 'brick', measured: '#ddd6c9', why: 'the near-white cream brick of the upper storeys on the Middenlaan and SE fronts: the 2025 crops w02-30 and w06-120 saturate (#fbfbf5-#ffffff), the alt crop of w06-120 reads #e7ddcf; drawn #ddd6c9 so the city look keeps it pale instead of mapping it into the brick range'},
