@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {corniceUnderCrown, outlineAt, settleCrownOutlines, simplify, traceOutline, twinOutlines, type TraceCol} from './crownTrace.ts';
-import {settleWindowLines, storeyHead} from './topWindowLine.ts';
+import {settleWindowLines, skippedLines, storeyHead} from './topWindowLine.ts';
 import type {FaceDesigns} from './designs.ts';
 import type {FrontWindowReading, StoreyReading} from './windowSize.ts';
 
@@ -38,9 +38,16 @@ test('trace: a symmetric point from the strip, a lone tooth out, the peak and th
 
 test('trace: one half behind a tree takes the other half mirrored; under 60% read is no trace', () => {
   const t = traceOutline(gable(0, 4, 2, {tree: [2.3, 3.9]}), 0, 4, E)!;
-  assert.equal(t.mirrored, 'left');
+  assert.equal(t.mirrored, 'paired');
   assert.ok(Math.abs(outlineAt(t.points, 0.8) - outlineAt(t.points, 0.2)) < 1e-9);
   assert.equal(traceOutline(gable(0, 4, 2, {tree: [0.5, 3.5]}), 0, 4, E), null);
+});
+
+test('trace: bare branches over one rake (hasebroek-90-98 117879: read as spikes, not leaves) come off', () => {
+  const cols = gable(0, 4, 2.3).map(c => c.xM > 0.4 && c.xM < 1.0 ? {...c, top: E + 2.6} : c);
+  const t = traceOutline(cols, 0, 4, E)!;
+  assert.ok(outlineAt(t.points, 0.15) < 1.2 && outlineAt(t.points, 0.85) < 1.2, JSON.stringify(t.points));
+  assert.ok(Math.abs(outlineAt(t.points, 0.5) - 2.3) < 0.15);
 });
 
 test('trace: an asymmetric outline (both halves read, 0.6 m apart) is drawn as read', () => {
@@ -126,4 +133,12 @@ test('window lines: heads within 0.25 m of the drawn line, or too few reads, lea
     assert.equal(settleWindowLines(d, resolved, rs).length, 0);
     assert.equal(JSON.stringify(d), before);
   }
+});
+
+test('window lines: the strip\'s window not fitting under its head (hasebroek-105-115 storey 3: heads 0.49, windows 0.53) moves nothing', () => {
+  const rs = [reading('p1', [[0.7, 0.85], [0.7, 0.85], [0.53, 0.49]]), reading('p2', [[0.7, 0.85], [0.7, 0.85], [0.52, 0.47]]), reading('p3', [[0.7, 0.85], [0.7, 0.85], [0.53, 0.5]])];
+  const {fd: d, resolved} = fd(), before = JSON.stringify(d);
+  const out = settleWindowLines(d, resolved, rs);
+  assert.equal(out.length, 0); assert.equal(JSON.stringify(d), before);
+  assert.match(skippedLines(out)[0], /storey 3 .* not moved/);
 });

@@ -28,7 +28,7 @@ import {crownSettlesFromRound, stripCameras} from './skyline.ts';
 import {settleTowerLine} from '../../../src/canalRecall/blockFace/lean/towerLine.ts';
 import {photoTopM} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {settleSeriesWindows} from '../../../src/canalRecall/blockFace/lean/seriesWindow.ts';
-import {settleWindowLines} from '../../../src/canalRecall/blockFace/lean/topWindowLine.ts';
+import {settleWindowLines, skippedLines} from '../../../src/canalRecall/blockFace/lean/topWindowLine.ts';
 
 /** A face's plot facts for the Round C settles: the run record's storeys and eaves, 3DBAG's roof max per pand. */
 function plotFacts(face: string, strip: any) {
@@ -57,7 +57,7 @@ export const RESETTLE_HOOKS: ((c: HookContext) => string[] | Promise<string[]>)[
   // Round E 2 (seriesWindow.ts): one window cell per series where the strip's windows stand off the drawn ones.
   c => settleSeriesWindows(c.fd, houseIntents(c.intent), c.windows).map(x => x.receipt),
   // Round E 3 (topWindowLine.ts): each upper storey's head line where the strip's heads stand off the drawn line.
-  c => settleWindowLines(c.fd, houseIntents(c.intent), c.windows).map(x => x.receipt),
+  c => { const o = settleWindowLines(c.fd, houseIntents(c.intent), c.windows); return [...o.map(x => x.receipt), ...skippedLines(o)]; },
   c => settleGlassTones(c.fd, glassReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleFrameColours(c.fd, frameReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd})).map(x => x.receipt),
   c => settleArchTones(c.fd, archToneReads(c.raw, {plots: c.strip.spans, ppm: c.strip.pixelsPerMetre, fc: c.fc, windows: c.windows, fd: c.fd, resolved: houseIntents(c.intent)})).map(x => x.receipt),
