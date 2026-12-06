@@ -6341,6 +6341,16 @@
       "version": "5a9d5f10b23f5ea2",
       "dateSource": "asset-update"
     },
+    "parnassusweg-220.lod1": {
+      "updatedAt": "2026-12-06T15:16:07.871Z",
+      "version": "1a6b2a9390f0e872",
+      "dateSource": "asset-update"
+    },
+    "parnassusweg-220.lod2": {
+      "updatedAt": "2026-12-06T15:16:16.404Z",
+      "version": "749cc62af69ca804",
+      "dateSource": "asset-update"
+    },
     "passage-central": {
       "updatedAt": "2026-11-27T21:52:13.592Z",
       "version": "38683e5799de02d6",
@@ -7789,6 +7799,21 @@
     "straat-museum.lod2": {
       "updatedAt": "2026-11-07T14:08:58.190Z",
       "version": "3ac085da4978cd2d",
+      "dateSource": "asset-update"
+    },
+    "strawinskylaan-10": {
+      "updatedAt": "2026-12-06T15:24:37.026Z",
+      "version": "789f64405680b9ea",
+      "dateSource": "asset-update"
+    },
+    "strawinskylaan-10.lod1": {
+      "updatedAt": "2026-12-06T15:22:50.259Z",
+      "version": "1c37acbdddb98c8c",
+      "dateSource": "asset-update"
+    },
+    "strawinskylaan-10.lod2": {
+      "updatedAt": "2026-12-06T15:22:50.425Z",
+      "version": "180c4d84302f1aef",
       "dateSource": "asset-update"
     },
     "studiok": {

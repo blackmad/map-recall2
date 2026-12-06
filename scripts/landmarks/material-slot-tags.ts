@@ -492,6 +492,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     frame: {slot: 'frame', why: 'dark grey aluminium window frames'},
     dark: {slot: 'glass', why: 'palette name only: the dark glazed stair strips in the slots and the recessed doors'},
   },
+  'strawinskylaan-10': {
+    white: {slot: 'stucco', measured: '#e6e9e8', why: 'the white enamelled panels of the 1988 block: blown out in the sunlit 2025 south crop (#f3f6f6), shaded west crops #94969b / #8d908a (0.6 of sunlit); drawn near-white cool grey (#dcdedb rendered cream on the camera-matched sheet) so the city look keeps it pale'},
+    dark: {slot: 'stone', measured: '#474c50', why: 'palette name only: the charcoal cladding of the east end, sunlit #55646a in the south crop'},
+    stone: {slot: 'paint', why: 'palette name only: the pale window reveals of the charcoal end'},
+    canopyGlass: {slot: 'glass', why: 'the blue glass of the stair slot and its heads'},
+  },
   'sint-jacob-plantage': {
     greyBrick: {slot: 'brick', measured: '#9c9488', why: 'buff-grey brick piers of the two-storey base: 2025 crops w02-30 #98a096/#90988e and w06-120 #8f9999/#949e9b (bluish cast), the alt crop of w06-120 #a79172 (warm); drawn between'},
     brick: {slot: 'brick', measured: '#ddd6c9', why: 'the near-white cream brick of the upper storeys on the Middenlaan and SE fronts: the 2025 crops w02-30 and w06-120 saturate (#fbfbf5-#ffffff), the alt crop of w06-120 reads #e7ddcf; drawn #ddd6c9 so the city look keeps it pale instead of mapping it into the brick range'},

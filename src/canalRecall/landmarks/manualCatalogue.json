@@ -121006,5 +121006,260 @@
     ]
    ]
   }
+ },
+ {
+  "id": "strawinskylaan-10",
+  "name": "Strawinskylaan 10",
+  "modelUrl": "./models/strawinskylaan-10.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012070306",
+   "tower:NL.IMBAG.Pand.0363100012070306"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87214346,
+    52.34127761
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46.8,
+   "widthMetres": 70.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87214346,
+    52.34127761
+   ],
+   "northOffsetDegrees": 0,
+   "source": "Vertex average of the BAG 0363100012070306 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/strawinskylaan-10-footprints.json, bag-shell-prepare.ts), authored in the building frame 3.1 deg off the RD grid; heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts from Gemeente Amsterdam panoramas recording_2025-09-29_14-53-32_01833 (south), recording_2025-07-29_10-56-07_01442 (north), TMX7316010203-000255_pano_0000_003242 (west), recording_2025-07-29_10-56-07_01187 and _01125 (east) (CC BY 4.0). Per wall in scripts/landmarks/strawinskylaan-10-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.15
+  },
+  "bagYear": 1988,
+  "materialOverrides": {
+   "white": "#e6e9e8",
+   "dark": "#474c50",
+   "glass": "#4f6677",
+   "canopyGlass": "#6f9fc0",
+   "frame": "#8c9296",
+   "stone": "#c9cac6",
+   "slate": "#6b6c6a"
+  },
+  "attribution": {
+   "title": "Strawinskylaan 10, Zuidas (office block, 1988; charcoal east end with the Freshfields office)",
+   "author": "Map Recall",
+   "sourceUrl": "https://europe-re.com/aviva-investors-acquires-amsterdam-office-building-nl/68122",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry: the white-panelled block with its glazed storey and punched window module, the blue glass stair slot, the glazed bay on the south front, the glazed atrium roof, the charcoal east end with deep-set windows and the FRESHFIELDS parapet lettering. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8723995,
+      52.3413468
+     ],
+     [
+      4.8723862,
+      52.3414799
+     ],
+     [
+      4.8721823,
+      52.3414722
+     ],
+     [
+      4.8721798,
+      52.3414721
+     ],
+     [
+      4.8721479,
+      52.3414709
+     ],
+     [
+      4.8721178,
+      52.3414697
+     ],
+     [
+      4.8713847,
+      52.3414418
+     ],
+     [
+      4.8713908,
+      52.3413818
+     ],
+     [
+      4.8713903,
+      52.3413818
+     ],
+     [
+      4.8713976,
+      52.3413092
+     ],
+     [
+      4.8713982,
+      52.3413092
+     ],
+     [
+      4.8714105,
+      52.341188
+     ],
+     [
+      4.8714099,
+      52.341188
+     ],
+     [
+      4.8714173,
+      52.3411154
+     ],
+     [
+      4.8714178,
+      52.3411154
+     ],
+     [
+      4.871424,
+      52.3410548
+     ],
+     [
+      4.8714723,
+      52.3410566
+     ],
+     [
+      4.8714774,
+      52.3410568
+     ],
+     [
+      4.8723204,
+      52.3410884
+     ],
+     [
+      4.8724251,
+      52.3410923
+     ],
+     [
+      4.872419,
+      52.341153
+     ],
+     [
+      4.8724117,
+      52.3412256
+     ],
+     [
+      4.8724141,
+      52.34123
+     ],
+     [
+      4.8724163,
+      52.3412344
+     ],
+     [
+      4.8724183,
+      52.3412389
+     ],
+     [
+      4.87242,
+      52.3412434
+     ],
+     [
+      4.8724216,
+      52.3412479
+     ],
+     [
+      4.8724229,
+      52.3412525
+     ],
+     [
+      4.872424,
+      52.341257
+     ],
+     [
+      4.8724248,
+      52.3412616
+     ],
+     [
+      4.8724255,
+      52.3412662
+     ],
+     [
+      4.8724259,
+      52.3412708
+     ],
+     [
+      4.8724261,
+      52.3412754
+     ],
+     [
+      4.8724261,
+      52.3412801
+     ],
+     [
+      4.8724259,
+      52.3412847
+     ],
+     [
+      4.8724254,
+      52.3412893
+     ],
+     [
+      4.8724247,
+      52.3412939
+     ],
+     [
+      4.8724238,
+      52.3412985
+     ],
+     [
+      4.8724227,
+      52.3413031
+     ],
+     [
+      4.8724214,
+      52.3413076
+     ],
+     [
+      4.8724198,
+      52.3413121
+     ],
+     [
+      4.872418,
+      52.3413166
+     ],
+     [
+      4.872416,
+      52.3413211
+     ],
+     [
+      4.8724138,
+      52.3413255
+     ],
+     [
+      4.8724113,
+      52.3413299
+     ],
+     [
+      4.8724087,
+      52.3413342
+     ],
+     [
+      4.8724058,
+      52.3413385
+     ],
+     [
+      4.8724028,
+      52.3413427
+     ],
+     [
+      4.8723995,
+      52.3413468
+     ]
+    ]
+   ]
+  }
  }
 ]

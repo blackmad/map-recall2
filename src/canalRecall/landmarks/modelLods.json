@@ -7879,5 +7879,17 @@
    "bytes": 20924,
    "triangles": 1391
   }
+ },
+ "strawinskylaan-10": {
+  "sourceHash": "789f64405680b9ea",
+  "buildVersion": 2,
+  "bytes": 53616,
+  "triangles": 3215,
+  "lod2": {
+   "sourceHash": "789f64405680b9ea",
+   "buildVersion": 6,
+   "bytes": 11388,
+   "triangles": 488
+  }
  }
 }
