@@ -8477,28 +8477,28 @@
       "dateSource": "asset-update"
     },
     "van-hallstraat-noord.lod1": {
-      "updatedAt": "2026-12-06T20:47:40.751Z",
-      "version": "0950ec172145c2d3",
+      "updatedAt": "2026-12-06T20:52:37.044Z",
+      "version": "db6dc6c4a36baba9",
       "dateSource": "asset-update"
     },
     "van-hallstraat-noord.lod2": {
-      "updatedAt": "2026-12-06T20:47:52.158Z",
-      "version": "1f367fecec882c7b",
+      "updatedAt": "2026-12-06T20:52:40.609Z",
+      "version": "aee413c851806cd0",
       "dateSource": "asset-update"
     },
     "van-hallstraat-oost": {
-      "updatedAt": "2026-12-06T20:52:10.063Z",
-      "version": "7084f10ed4f442a3",
+      "updatedAt": "2026-12-06T21:13:05.166Z",
+      "version": "54cb9eaa97a75254",
       "dateSource": "asset-update"
     },
     "van-hallstraat-oost.lod1": {
-      "updatedAt": "2026-12-06T20:47:40.683Z",
-      "version": "6834bcaa2e88300b",
+      "updatedAt": "2026-12-06T20:52:37.016Z",
+      "version": "c9e9b391f6d1c40b",
       "dateSource": "asset-update"
     },
     "van-hallstraat-oost.lod2": {
-      "updatedAt": "2026-12-06T20:47:49.788Z",
-      "version": "1ac59448b417d59d",
+      "updatedAt": "2026-12-06T20:52:39.759Z",
+      "version": "f452578a2448b0d4",
       "dateSource": "asset-update"
     },
     "van-hallstraat-west": {
@@ -8507,13 +8507,13 @@
       "dateSource": "asset-update"
     },
     "van-hallstraat-west.lod1": {
-      "updatedAt": "2026-12-06T20:47:40.537Z",
-      "version": "a1215daac2cba0f8",
+      "updatedAt": "2026-12-06T20:52:36.968Z",
+      "version": "3759bf5ab462d9f7",
       "dateSource": "asset-update"
     },
     "van-hallstraat-west.lod2": {
-      "updatedAt": "2026-12-06T20:47:44.864Z",
-      "version": "64ea8b59912e1ed2",
+      "updatedAt": "2026-12-06T20:52:38.281Z",
+      "version": "5e1b06c1bfcff348",
       "dateSource": "asset-update"
     },
     "van-hallstraat-zuid": {
@@ -8522,13 +8522,13 @@
       "dateSource": "asset-update"
     },
     "van-hallstraat-zuid.lod1": {
-      "updatedAt": "2026-12-06T20:47:40.640Z",
-      "version": "0eb000faa8f8d29e",
+      "updatedAt": "2026-12-06T20:52:36.996Z",
+      "version": "a783d83c233dcba9",
       "dateSource": "asset-update"
     },
     "van-hallstraat-zuid.lod2": {
-      "updatedAt": "2026-12-06T20:47:47.986Z",
-      "version": "72d3faee50b2f879",
+      "updatedAt": "2026-12-06T20:52:39.307Z",
+      "version": "3d68062e4fc2e70a",
       "dateSource": "asset-update"
     },
     "victoria-hotel": {

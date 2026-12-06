@@ -8049,15 +8049,15 @@
   }
  },
  "van-hallstraat-oost": {
-  "sourceHash": "7084f10ed4f442a3",
+  "sourceHash": "54cb9eaa97a75254",
   "buildVersion": 2,
-  "bytes": 41600,
-  "triangles": 2346,
+  "bytes": 42372,
+  "triangles": 2406,
   "lod2": {
-   "sourceHash": "7084f10ed4f442a3",
+   "sourceHash": "54cb9eaa97a75254",
    "buildVersion": 6,
-   "bytes": 23056,
-   "triangles": 1085
+   "bytes": 24128,
+   "triangles": 1125
   }
  },
  "van-hallstraat-noord": {

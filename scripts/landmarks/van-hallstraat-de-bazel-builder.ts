@@ -40,9 +40,17 @@ const BAYS: Bay[] = [W(0.9, 3.1), W(4.3, 5.2), D(6.1, 7.2), W(8.1, 8.9), W(10.0,
 const STAIRS = [6.65, 20.65];
 /** The 14.5 m middle of the north and south sides (2025_10_02_08_06_04_00243, 25.2 px/m): one staircase between a narrow and a three-light window each side. */
 const HALF = 14.5;
+/**
+ * The 8.4 m faces of the rounded corner pavilions (2025_10_02_08_06_04_00237 north face, _00106 east face, 27 px/m): a
+ * narrow and a three-light window over four storeys, the narrow one on the north face's left and the east face's right.
+ * Measured on the north-east pavilion (pand 0363100012152192) only; drawn on the oost model's corners.
+ */
+const CORNER = 8.4;
+const CORNER_N: Bay[] = [W(2.9, 3.7), W(4.9, 7.0)];
+const CORNER_E: Bay[] = [W(1.6, 3.6), W(4.8, 5.6)];
 const HALF_BAYS: Bay[] = [W(1.8, 4.0), W(5.2, 6.0), D(6.75, 7.85), W(8.8, 9.6), W(10.7, 12.9)];
 
-function geometry(src: Part) {
+function geometry(src: Part, corners = false) {
   const polys: Polygon[] = src.complexRings.map(r => [r.map(p => [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100] as [number, number])]);
   const outer = polygonClipping.union(polys[0], ...polys.slice(1)).map(p => p[0]);
   const inRing = (r: number[][], x: number, z: number) => {
@@ -65,22 +73,23 @@ function geometry(src: Part) {
       const prev = r[(i - 1 + N) % N];
       if (near(prev, r[i], r[j % N]) < 0.4 && Math.hypot(prev[0] - r[i][0], prev[1] - r[i][1]) > 0.01 && j - i < N - 1) continue;
       const a = r[i], c = r[j % N], L = Math.hypot(c[0] - a[0], c[1] - a[1]);
-      if (L < 10 || L > 32 || (L > 17 && L < 20)) continue;
+      const corner = corners && L > 7.5 && L < 9.5;
+      if (!corner && (L < 10 || L > 32 || (L > 17 && L < 20))) continue;
       const u: P2 = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], mx = (a[0] + c[0]) / 2, mz = (a[1] + c[1]) / 2;
       let n: P2 = [u[1], -u[0]];
       if (inRing(r, mx + n[0] * 0.5, mz + n[1] * 0.5)) n = [-n[0], -n[1]];
       if (inBlock(mx + n[0] * 3, mz + n[1] * 3) || inPand(mx + n[0] * 3, mz + n[1] * 3)) continue; // court or neighbour
       // a: the viewer's left, facing the wall from the street (direction n.z, -n.x)
       const [A, B] = (c[0] - a[0]) * n[1] - (c[1] - a[1]) * n[0] > 0 ? [a, c] : [c, a];
-      const half = L < 20, f = L / (half ? HALF : MODULE);
+      const half = L < 20, f = L / (corner ? CORNER : half ? HALF : MODULE);
       // the outline's jogs along the run (s from A): a window may not straddle one (it would hang past its wall's edge)
       const ua: P2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
       const jogs = Array.from({length: j - i - 1}, (_, t) => r[(i + 1 + t) % N]).map(p => (p[0] - A[0]) * ua[0] + (p[1] - A[1]) * ua[1]);
       const clearOfJogs = (b: Bay) => b.k !== 'w' || !jogs.some(q => q > b.s0 - 0.1 && q < b.s1 + 0.1);
       fronts.push({
         tag: `p${k}-${i}`, a: [A[0], A[1]], b: [B[0], B[1]], n, levels: VH_LV, dormers: [],
-        bays: (half ? HALF_BAYS : BAYS).map(b => (b.k === 'w' || b.k === 'd' ? {...b, s0: b.s0 * f, s1: b.s1 * f} : b)).filter(clearOfJogs),
-        gablets: (half ? [7.3] : STAIRS).map(s => ({s: s * f, w: 3.2, rise: 1.8, ped: 0.8, brick: true})),
+        bays: (corner ? (Math.abs(n[1]) > Math.abs(n[0]) ? CORNER_N : CORNER_E) : half ? HALF_BAYS : BAYS).map(b => (b.k === 'w' || b.k === 'd' ? {...b, s0: b.s0 * f, s1: b.s1 * f} : b)).filter(clearOfJogs),
+        gablets: (corner ? [] : half ? [7.3] : STAIRS).map(s => ({s: s * f, w: 3.2, rise: 1.8, ped: 0.8, brick: true})),
       });
     }
   });
@@ -96,6 +105,6 @@ export const _geometry = geometry;
 const PARTS = {west, zuid, oost, noord} as unknown as Record<'west' | 'zuid' | 'oost' | 'noord', Part>;
 export function buildVanHallstraatBlock(part: 'west' | 'zuid' | 'oost' | 'noord', b: BuildingTools) {
   const src = PARTS[part];
-  const {fronts, court, seam} = geometry(src);
+  const {fronts, court, seam} = geometry(src, part === 'oost');
   buildBazelBlock(b, {src, fronts, court, seam, levels: VH_LV});
 }
