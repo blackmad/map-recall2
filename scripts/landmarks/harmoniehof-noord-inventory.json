@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "harmoniehof-noord",
+ "pand": "0363100012133960",
+ "brief": "scripts/landmarks/harmoniehof-noord-brief.md",
+ "signature": [
+  "five-bay-module",
+  "white-eaves",
+  "red-pantile-roof",
+  "paired-doors",
+  "flower-shelves"
+ ],
+ "walls": [
+  {
+   "tag": "w-court",
+   "bearing": 197,
+   "lengthM": 16,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00276",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "five-bay-module",
+     "kind": "window-shape",
+     "where": "each pand front of ~16 m: wide / narrow / wide / narrow / wide bays; three-light windows on the ground and first floors and four-light windows on the second in the wide bays, two-light windows over the doors in the narrow bays, all white-framed and set into the brick",
+     "approxSizeM": [
+      16,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "bays(): 2k+1 bays centred on each outer front, openings cut into the shell walls with 16 cm reveals"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "paired black panelled doors with a barred fanlight in one white surround, on a small brick stoop",
+     "approxSizeM": [
+      1.9,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "one opening per narrow bay, dark back, white frame and mullion, fanlight bar; a dark-brick stoop slab"
+    },
+    {
+     "id": "flower-shelves",
+     "kind": "other",
+     "where": "white timber flower shelves under the first-floor windows of the wide bays",
+     "approxSizeM": [
+      2.4,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "slab 2.4 x 0.12 m, 32 cm proud"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "the deep white soffit of the overhanging hipped roof with the grey zinc gutter along its edge",
+     "approxSizeM": [
+      16,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "boxBand 75 cm proud at the 3DBAG wall top, a grey gutter band over it"
+    },
+    {
+     "id": "red-pantile-roof",
+     "kind": "other",
+     "where": "the overhanging hipped roof of red pantiles with squat brick chimneys on the ridge (register 527814)",
+     "approxSizeM": [
+      16,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527814",
+     "how": "3DBAG roof planes in the red tile tint; two brick chimneys with white caps per pand on the ridge line"
+    },
+    {
+     "id": "hoist-beams",
+     "kind": "other",
+     "where": "hoist beams with a grey hood between the first and second floor",
+     "approxSizeM": [
+      0.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "one grey beam 65 cm proud over the middle bay of each front"
+    },
+    {
+     "id": "dark-plinth",
+     "kind": "other",
+     "where": "the high plinth of dark brick (trasraam)",
+     "approxSizeM": [
+      16,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527814",
+     "how": "a dark-brick band to 0.9 m on every front"
+    },
+    {
+     "id": "header-courses",
+     "kind": "other",
+     "where": "brick header courses over the windows",
+     "approxSizeM": [
+      2.2,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00276",
+     "how": "5 cm proud brick strips over the first- and second-floor windows"
+    }
+   ]
+  },
+  {
+   "tag": "w-street",
+   "bearing": 16,
+   "lengthM": 16,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00363",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-ivy",
+     "kind": "other",
+     "where": "ivy over much of the outer street front",
+     "approxSizeM": [
+      16,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_09-09-11_00363",
+     "skip": {
+      "reason": "temporary",
+      "note": "seasonal planting, not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w-east",
+   "bearing": 107,
+   "lengthM": 10,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00154",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-buttresses",
+     "kind": "other",
+     "where": "tapering brick buttresses with a slanted stone cap at the block corners (register 527814)",
+     "approxSizeM": [
+      0.6,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527814",
+     "how": "not drawn as separate masses: the 3DBAG corner pieces carry the brick; the module windows stop short of the corners"
+    }
+   ]
+  },
+  {
+   "tag": "w-gardens",
+   "bearing": 0,
+   "lengthM": 300,
+   "evidence": "inferred",
+   "checked": true,
+   "items": []
+  }
+ ]
+}

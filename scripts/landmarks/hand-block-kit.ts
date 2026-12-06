@@ -15,7 +15,10 @@ import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/pla
 export type P2 = [number, number];
 export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts};
 export type Seg = {s: [number, number]; bands: [number, Col][]; wins: Win[]};
-export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: BuildingTools, F: FR) => void};
+export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: BuildingTools, F: FR) => void;
+  /** The front draws its own roof edge in `extra`: the kit's coping is left off its walls (a second band on a wall piece standing
+   * a few cm proud of the run line lies in the plane of the front's own coping and z-fights it). Absent: the coping as before. */
+  ownEdge?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]};
 
 export const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
@@ -194,7 +197,7 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]);
   if (s0 < 0) bandFaces(w, 0, Math.min(w.len, -s0), F.segs[0].bands);
   if (s0 + w.len > L) bandFaces(w, Math.max(0, L - s0), w.len, F.segs[F.segs.length - 1].bands);
-  coping(b, w, o.ledge);
+  if (!F.ownEdge) coping(b, w, o.ledge);
 }
 
 function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols) {

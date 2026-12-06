@@ -1,0 +1,28 @@
+{
+ "id": "harmoniehof-coenen",
+ "name": "Harmoniehof (red block, Joh. M. Coenenstraat)",
+ "heightMetres": 18,
+ "bagYear": 1926,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of ordekaart object 10109 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/), merged by multi-pand-shell-prepare.ts into scripts/landmarks/harmoniehof-coenen-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): hc0 w01-56 (recording_2025-07-30_09-09-11_00341), hc1 w01-234 (recording_2025-07-30_09-09-11_00313), hc1 w03-325 (recording_2025-09-29_08-09-56_00245); the register description of rijksmonument 527816 (https://monumentenregister.cultureelerfgoed.nl/monumenten/527816). Per wall in scripts/landmarks/harmoniehof-coenen-inventory.json.",
+ "materialOverrides": {
+  "brick": "#8a5a48",
+  "greyBrick": "#4a403c",
+  "stone": "#e6e3da",
+  "frame": "#ebe9e2",
+  "slate": "#6f7376",
+  "dark": "#222527",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Harmoniehof, the 'red block' between the court, the Joh. M. Coenenstraat and the Gerard Terborgstraat, Amsterdam (B. van den Nieuwen Amstel jr., 1925-26)",
+  "author": "Map Recall",
+  "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527816",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of orange-red brick under flat roofs, wide four-light windows set into the brick, dark-framed basement windows, the canted dark-brick stair towers with stacked oriel lights, a white soffit and a glazed lantern above the roof. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

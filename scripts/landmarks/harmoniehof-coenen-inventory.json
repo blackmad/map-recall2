@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "id": "harmoniehof-coenen",
+ "pand": "0363100012070818",
+ "brief": "scripts/landmarks/harmoniehof-coenen-brief.md",
+ "signature": [
+  "stair-towers",
+  "window-grid",
+  "tower-lanterns",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w-street",
+   "bearing": 56,
+   "lengthM": 15.8,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-07-30_09-09-11_00341",
+   "capturedAt": "2025-07-30",
+   "items": [
+    {
+     "id": "stair-towers",
+     "kind": "other",
+     "where": "canted dark-brick stair towers over the entrances, oriel lights stacked per storey, a white soffit at their foot",
+     "approxSizeM": [
+      2.4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "how": "polyTower: a half-hexagon prism 0.85 m proud, a lit oriel per storey on its face, white soffit, grey coping"
+    },
+    {
+     "id": "tower-lanterns",
+     "kind": "window-shape",
+     "where": "the glazed lantern of each tower above the roof",
+     "approxSizeM": [
+      1.8,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "how": "a framed light on the tower face between 0.9 and 2.2 m above the eaves"
+    },
+    {
+     "id": "window-grid",
+     "kind": "window-shape",
+     "where": "wide four-light windows with a transom on a 4.25 m pitch, white frames set into the orange-red brick",
+     "approxSizeM": [
+      2.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "how": "columns() on each outer front, cut into the shell walls"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "window-shape",
+     "where": "dark-framed basement windows",
+     "approxSizeM": [
+      1.2,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "how": "the ground row in dark frames"
+    },
+    {
+     "id": "entrance-portal",
+     "kind": "other",
+     "where": "white entrance surround under the tower",
+     "approxSizeM": [
+      1.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "how": "a door opening with a white frame under each tower"
+    },
+    {
+     "id": "green-roof-edge",
+     "kind": "other",
+     "where": "planted roof edge",
+     "approxSizeM": [
+      15,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_09-09-11_00341",
+     "skip": {
+      "reason": "temporary",
+      "note": "planting, not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w-court",
+   "bearing": 234,
+   "lengthM": 15,
+   "evidence": "photo",
+   "checked": true,
+   "panoId": "recording_2025-07-30_09-09-11_00313",
+   "capturedAt": "2025-07-30",
+   "items": [
+    {
+     "id": "brick-colours",
+     "kind": "other",
+     "where": "the second, darker brick on the set-back parts and the higher corner block",
+     "approxSizeM": [
+      10,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-09-56_00245",
+     "how": "the dark brick on the stair towers only; the set-back parts keep the front brick"
+    }
+   ]
+  },
+  {
+   "tag": "w-gardens",
+   "bearing": 0,
+   "lengthM": 200,
+   "evidence": "inferred",
+   "checked": true,
+   "items": [
+    {
+     "id": "garden-grid",
+     "kind": "window-shape",
+     "where": "back walls (no photograph)",
+     "approxSizeM": [
+      200,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "3DBAG LoD2.2 shell (no photograph reaches the back walls)",
+     "how": "a plain window grid per storey"
+    }
+   ]
+  }
+ ]
+}

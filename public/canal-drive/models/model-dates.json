@@ -9605,6 +9605,96 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "cooperatiehof": {
+      "updatedAt": "2026-12-06T20:52:34.127Z",
+      "version": "cb77626dd4d48408",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod1": {
+      "updatedAt": "2026-12-06T20:49:56.575Z",
+      "version": "3e076bee23cfd3d1",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof.lod2": {
+      "updatedAt": "2026-12-06T20:49:57.568Z",
+      "version": "24ea76060c6c72c5",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen": {
+      "updatedAt": "2026-12-06T20:23:53.521Z",
+      "version": "6f554deed8ac6bed",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod1": {
+      "updatedAt": "2026-12-06T20:24:15.162Z",
+      "version": "5bf612d3bc54c29f",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-coenen.lod2": {
+      "updatedAt": "2026-12-06T20:24:21.095Z",
+      "version": "3945d61c377c8f14",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord": {
+      "updatedAt": "2026-12-06T19:41:03.940Z",
+      "version": "c1f4f65291579725",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord.lod1": {
+      "updatedAt": "2026-12-06T19:41:56.460Z",
+      "version": "40099567ead8c959",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-noord.lod2": {
+      "updatedAt": "2026-12-06T19:41:59.168Z",
+      "version": "d4be2dba30734d2e",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal": {
+      "updatedAt": "2026-12-06T20:38:49.724Z",
+      "version": "6504ddddb43bf013",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod1": {
+      "updatedAt": "2026-12-06T20:38:51.493Z",
+      "version": "7ac501b6b9cd59c0",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-staal.lod2": {
+      "updatedAt": "2026-12-06T20:38:53.886Z",
+      "version": "ec6bbe5558aec88b",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west": {
+      "updatedAt": "2026-12-06T20:23:53.396Z",
+      "version": "7323a330d350f634",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod1": {
+      "updatedAt": "2026-12-06T20:24:15.129Z",
+      "version": "39780ec82002a168",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-west.lod2": {
+      "updatedAt": "2026-12-06T20:24:20.373Z",
+      "version": "642ee3318356df96",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid": {
+      "updatedAt": "2026-12-06T19:41:04.328Z",
+      "version": "0e8f157eafc3a61c",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid.lod1": {
+      "updatedAt": "2026-12-06T19:41:56.492Z",
+      "version": "cf2037e621c8021e",
+      "dateSource": "asset-update"
+    },
+    "harmoniehof-zuid.lod2": {
+      "updatedAt": "2026-12-06T19:42:01.711Z",
+      "version": "9e7529d75aa0b9c1",
+      "dateSource": "asset-update"
     }
   }
 }

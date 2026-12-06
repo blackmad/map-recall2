@@ -220,3 +220,15 @@ test('gablet brick: the front and pedestal take the wall colour, the soffit stay
   assert.equal(sum(brick), sum(plain));
   assert.deepEqual(draw({...g}), plain);
 });
+
+test('ownEdge absent or false keeps the coping; true leaves it off the front walls only', () => {
+  const front = (ownEdge?: boolean): BlockOpts => ({...base(), fronts: [{tag: 's', a: [12, 0], b: [0, 0], n: [0, -1], segs: [{s: [0, 12], bands: [[99, 'brick']], wins: []}], ...(ownEdge === undefined ? {} : {ownEdge})}]});
+  const a = recorder(), f = recorder(), t = recorder();
+  buildHandBlock(a.b, front());
+  buildHandBlock(f.b, front(false));
+  assert.deepEqual(f.log, a.log);
+  buildHandBlock(t.b, front(true));
+  const ledge = (r: ReturnType<typeof recorder>) => r.log.filter(l => l.includes(':concrete:')).length;
+  assert.ok(ledge(a) > ledge(t) && ledge(t) > 0, 'the other walls keep their coping');
+  assert.deepEqual(t.log.filter(l => !l.includes(':concrete:')), a.log.filter(l => !l.includes(':concrete:')));
+});
