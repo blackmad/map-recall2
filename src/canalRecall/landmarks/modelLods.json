@@ -7891,5 +7891,17 @@
    "bytes": 32920,
    "triangles": 1401
   }
+ },
+ "weesperstraat-284": {
+  "sourceHash": "2268182227439952",
+  "buildVersion": 2,
+  "bytes": 67216,
+  "triangles": 4220,
+  "lod2": {
+   "sourceHash": "2268182227439952",
+   "buildVersion": 6,
+   "bytes": 30348,
+   "triangles": 1418
+  }
  }
 }

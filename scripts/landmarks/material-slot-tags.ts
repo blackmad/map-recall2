@@ -1413,6 +1413,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark window frames'},
   },
+  // Lane big-centre-east-20261206b: Weesperstraat 284-386 (1992 precast slab). Crops in artifacts/tall/weesperstraat (20 px/m).
+  'weesperstraat-284': {
+    stone: {slot: 'stucco', measured: '#b8b7b0', why: 'palette name only: the pale grey precast concrete of the slab (2024-12 and 2025-06 street-front crops, blown highlights; the shaded 2025 south close crop reads mid grey)'},
+    brick: {slot: 'brick', measured: '#8a5a48', why: 'the red-brown brick of the north wing (2025 north-west crop, sunlit)'},
+    slate: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark window frames and the stair-slot louvres'},
+  },
   // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
   volewijkshof: {
     brick: {slot: 'brick', measured: '#6a4f49', why: 'the dark red-brown brick (2024 overcast crops w01/w02 warm-pixel medians #6c635e-#676360, low saturation; 2025 sunlit panoramas read it red-brown, the tower in shade #4b3035)'},

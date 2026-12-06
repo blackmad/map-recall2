@@ -4092,13 +4092,13 @@
       "dateSource": "asset-update"
     },
     "john-blankenstein-toren.lod1": {
-      "updatedAt": "2026-12-06T17:29:30.325Z",
-      "version": "e6ed236d9d4c7112",
+      "updatedAt": "2026-12-06T17:50:33.745Z",
+      "version": "23a2df19b5ad1414",
       "dateSource": "asset-update"
     },
     "john-blankenstein-toren.lod2": {
-      "updatedAt": "2026-12-06T17:29:31.108Z",
-      "version": "b63fb12ed924f7a6",
+      "updatedAt": "2026-12-06T17:50:34.464Z",
+      "version": "8fd5f508e0b9c92c",
       "dateSource": "asset-update"
     },
     "johnny-jordaan-groep": {
@@ -8759,6 +8759,21 @@
     "weesperplein-4.lod2": {
       "updatedAt": "2026-11-29T01:23:57.716Z",
       "version": "2f5ef645c22ebab2",
+      "dateSource": "asset-update"
+    },
+    "weesperstraat-284": {
+      "updatedAt": "2026-12-06T17:53:45.897Z",
+      "version": "2268182227439952",
+      "dateSource": "asset-update"
+    },
+    "weesperstraat-284.lod1": {
+      "updatedAt": "2026-12-06T17:52:43.236Z",
+      "version": "7be9a93edb26ece9",
+      "dateSource": "asset-update"
+    },
+    "weesperstraat-284.lod2": {
+      "updatedAt": "2026-12-06T17:52:43.619Z",
+      "version": "0b6eaeb31017b3bc",
       "dateSource": "asset-update"
     },
     "weesperzijde-23": {
