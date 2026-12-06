@@ -9622,8 +9622,8 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen": {
-      "updatedAt": "2026-12-06T20:23:53.521Z",
-      "version": "6f554deed8ac6bed",
+      "updatedAt": "2026-12-06T21:31:26.437Z",
+      "version": "3343e0ab1aadd38d",
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen.lod1": {
@@ -9652,7 +9652,7 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-staal": {
-      "updatedAt": "2026-12-06T20:38:49.724Z",
+      "updatedAt": "2026-12-06T21:31:56.198Z",
       "version": "6504ddddb43bf013",
       "dateSource": "asset-update"
     },
@@ -9667,8 +9667,8 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-west": {
-      "updatedAt": "2026-12-06T20:23:53.396Z",
-      "version": "7323a330d350f634",
+      "updatedAt": "2026-12-06T21:29:30.826Z",
+      "version": "dd5818c73421184e",
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod1": {
@@ -9694,6 +9694,51 @@
     "harmoniehof-zuid.lod2": {
       "updatedAt": "2026-12-06T19:42:01.711Z",
       "version": "9e7529d75aa0b9c1",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-noord": {
+      "updatedAt": "2026-12-06T21:35:55.588Z",
+      "version": "472706a9d383d7f2",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-noord.lod1": {
+      "updatedAt": "2026-12-06T21:33:06.713Z",
+      "version": "6efda3faab39d29d",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-noord.lod2": {
+      "updatedAt": "2026-12-06T21:33:10.536Z",
+      "version": "76bcfbd6a83518b8",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost": {
+      "updatedAt": "2026-12-06T21:35:55.794Z",
+      "version": "722f4a2eb6c1eec3",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost.lod1": {
+      "updatedAt": "2026-12-06T21:19:40.853Z",
+      "version": "613374693561e876",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-oost.lod2": {
+      "updatedAt": "2026-12-06T21:33:12.526Z",
+      "version": "41506c33902b5422",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west": {
+      "updatedAt": "2026-12-06T21:35:55.694Z",
+      "version": "60bd6e1205cc2149",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west.lod1": {
+      "updatedAt": "2026-12-06T21:19:40.830Z",
+      "version": "dbc9462ba64ff056",
+      "dateSource": "asset-update"
+    },
+    "cooperatiehof-west.lod2": {
+      "updatedAt": "2026-12-06T21:33:11.356Z",
+      "version": "b1498db046a1c2f5",
       "dateSource": "asset-update"
     }
   }

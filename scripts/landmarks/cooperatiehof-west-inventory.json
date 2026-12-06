@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "cooperatiehof-west",
+ "pand": "0363100012131125",
+ "brief": "scripts/landmarks/cooperatiehof-west-brief.md",
+ "signature": [
+  "gate",
+  "coupled-windows",
+  "attic",
+  "paired-doors",
+  "gate-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-258",
+   "bearing": 258,
+   "lengthM": 6.8,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_01259",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "coupled-windows",
+     "kind": "window-shape",
+     "where": "coupled three-light (2.3 m) and two-light (1.3 m) white windows with a transom either side of a white rounded plaster pier, on two storeys, one pair per 6.8 m",
+     "approxSizeM": [
+      3.95,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_01259",
+     "how": "lowModules(): the lights cut with 16 cm reveals, the pier a white slab 0.35 m wide, 7 cm proud; alternate modules mirrored"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "the plastered attic band with a bead and a slightly concave cornice and a series of small rectangular top-hung lights (register 527804)",
+     "approxSizeM": [
+      30,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_01259",
+     "how": "a white wall band over the top 9-10 % of each wall, 0.62 m lights on a 1.25 m pitch set into it with 10 cm reveals, a white lip 14 cm proud at the top"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "paired dark green doors in a white frame under the two-light window, a wide white-framed window under the three-light (co0 w01-197)",
+     "approxSizeM": [
+      1.95,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_01282",
+     "how": "a two-leaf dark opening with a 10 cm white frame, 20 cm deep"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "the gate building over the passage into the Coöperatiehof: a 3.6 m passage through the block under a white lintel (cow38 w01-257)",
+     "approxSizeM": [
+      3.6,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_01259",
+     "how": "the passage cut through from the street wall to the court wall (passage-pieces.geojson outline), its reveals the passage walls and ceiling; a white lintel beam 0.45 m proud"
+    },
+    {
+     "id": "gate-cornice",
+     "kind": "other",
+     "where": "the taller gate building ends straight under a simple white painted wooden cornice (register 527804)",
+     "approxSizeM": [
+      13,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_01259",
+     "how": "a white band 0.4 m tall, 22 cm proud, on every wall piece over 15.3 m"
+    },
+    {
+     "id": "gate-top-light",
+     "kind": "window-shape",
+     "where": "a small wide window in a white frame at the top of the gate building",
+     "approxSizeM": [
+      1.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_06-46-33_01259",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.4 m tall under the cornice"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-77",
+   "bearing": 77,
+   "lengthM": 4.2,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00024",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "court-side",
+     "kind": "other",
+     "where": "the court side of the block; the crop from the court shows the Coöperatiehof houses standing in front of it",
+     "approxSizeM": [
+      4.2,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00024",
+     "how": "an inferred grid of two-light white windows on three storeys (no public view of it)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

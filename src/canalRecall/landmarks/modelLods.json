@@ -8157,27 +8157,27 @@
   }
  },
  "harmoniehof-west": {
-  "sourceHash": "7323a330d350f634",
+  "sourceHash": "dd5818c73421184e",
   "buildVersion": 2,
-  "bytes": 145212,
-  "triangles": 10250,
+  "bytes": 153684,
+  "triangles": 10581,
   "lod2": {
-   "sourceHash": "7323a330d350f634",
+   "sourceHash": "dd5818c73421184e",
    "buildVersion": 6,
-   "bytes": 25640,
-   "triangles": 1496
+   "bytes": 24928,
+   "triangles": 1494
   }
  },
  "harmoniehof-coenen": {
-  "sourceHash": "6f554deed8ac6bed",
+  "sourceHash": "3343e0ab1aadd38d",
   "buildVersion": 2,
-  "bytes": 87896,
-  "triangles": 5846,
+  "bytes": 100824,
+  "triangles": 6744,
   "lod2": {
-   "sourceHash": "6f554deed8ac6bed",
+   "sourceHash": "3343e0ab1aadd38d",
    "buildVersion": 6,
-   "bytes": 30684,
-   "triangles": 1478
+   "bytes": 30848,
+   "triangles": 1492
   }
  },
  "harmoniehof-staal": {
@@ -8202,6 +8202,42 @@
    "buildVersion": 6,
    "bytes": 32808,
    "triangles": 1499
+  }
+ },
+ "cooperatiehof-noord": {
+  "sourceHash": "472706a9d383d7f2",
+  "buildVersion": 2,
+  "bytes": 79892,
+  "triangles": 5560,
+  "lod2": {
+   "sourceHash": "472706a9d383d7f2",
+   "buildVersion": 6,
+   "bytes": 29168,
+   "triangles": 1496
+  }
+ },
+ "cooperatiehof-west": {
+  "sourceHash": "60bd6e1205cc2149",
+  "buildVersion": 2,
+  "bytes": 73388,
+  "triangles": 4812,
+  "lod2": {
+   "sourceHash": "60bd6e1205cc2149",
+   "buildVersion": 6,
+   "bytes": 30096,
+   "triangles": 1499
+  }
+ },
+ "cooperatiehof-oost": {
+  "sourceHash": "722f4a2eb6c1eec3",
+  "buildVersion": 2,
+  "bytes": 78328,
+  "triangles": 5261,
+  "lod2": {
+   "sourceHash": "722f4a2eb6c1eec3",
+   "buildVersion": 6,
+   "bytes": 30136,
+   "triangles": 1498
   }
  }
 }

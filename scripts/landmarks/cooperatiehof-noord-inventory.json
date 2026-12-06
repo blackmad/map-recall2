@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "cooperatiehof-noord",
+ "pand": "0363100012062120",
+ "brief": "scripts/landmarks/cooperatiehof-noord-brief.md",
+ "signature": [
+  "stair-oriels",
+  "attic",
+  "window-module",
+  "shop-fascia",
+  "stair-porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-347",
+   "bearing": 347,
+   "lengthM": 30,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00490",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-oriels",
+     "kind": "window-shape",
+     "where": "on every stair axis (14.6 m apart) a white three-sided louvred stair oriel at each storey, standing out on corbelled wavy brick",
+     "approxSizeM": [
+      1.8,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "how": "a white box 1.8 x 0.75 m, 0.5 m proud, with three dark slats, on three stepped brick corbels"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "the plastered attic band with a bead and a slightly concave cornice and a series of small rectangular top-hung lights (register 527804)",
+     "approxSizeM": [
+      30,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "how": "a white wall band over the top 9-10 % of each wall, 0.62 m lights on a 1.25 m pitch set into it with 10 cm reveals, a white lip 14 cm proud at the top"
+    },
+    {
+     "id": "window-module",
+     "kind": "window-shape",
+     "where": "white-framed two-light (1.45 m) and three-light (2.1 m) windows with a transom, 2.25 m and 5.3 m either side of each stair axis, on three storeys",
+     "approxSizeM": [
+      2.1,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "how": "stairAxes(): cut into the brick with 16 cm reveals and a bar at 0.72 of the height"
+    },
+    {
+     "id": "shop-fascia",
+     "kind": "other",
+     "where": "a white plaster fascia over the ground floor, white-framed shop windows and doors under it",
+     "approxSizeM": [
+      30,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "how": "a white band 8 cm proud at 0.187-0.223 of the wall top, three-light white-framed shop windows under each window column"
+    },
+    {
+     "id": "stair-porches",
+     "kind": "other",
+     "where": "open stair porches on the stair axes: a recess with steps up to the first floor",
+     "approxSizeM": [
+      1.7,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "how": "a dark 1.2 m deep recess, 1.7 m wide, under the fascia"
+    },
+    {
+     "id": "corner-oriels",
+     "kind": "window-shape",
+     "where": "white-framed three-sided bay windows over three storeys at the west end of 062120",
+     "approxSizeM": [
+      2.6,
+      1.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "skip": {
+      "reason": "too-small",
+      "note": "drawn as the ordinary window module; the bays stand 0.6 m proud over 3 m and the 3DBAG outline does not carry them"
+     }
+    },
+    {
+     "id": "flag-holders",
+     "kind": "other",
+     "where": "dark diagonal flag holders under the attic",
+     "approxSizeM": [
+      0.1,
+      1.0
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_06-46-33_00490",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm rods"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-168",
+   "bearing": 168,
+   "lengthM": 29.9,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00020",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "court-side",
+     "kind": "other",
+     "where": "the court side of the block; the crop from the court shows the Coöperatiehof houses standing in front of it",
+     "approxSizeM": [
+      29.9,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00020",
+     "how": "an inferred grid of two-light white windows on three storeys (no public view of it)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

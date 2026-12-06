@@ -29,7 +29,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-30_09-09-11_00341",
-     "how": "polyTower: a half-hexagon prism 0.85 m proud, a lit oriel per storey on its face, white soffit, grey coping"
+     "how": "polyTower: a half-hexagon prism 0.85 m proud in a darker red-brown brick (towerBrick 'red', #6e4a3e; integrator review 2026-12-06: the tower is brick, not near-black), a lit oriel per storey on its face, white soffit and coping"
     },
     {
      "id": "tower-lanterns",
@@ -53,7 +53,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-30_09-09-11_00341",
-     "how": "columns() on each outer front, cut into the shell walls"
+     "how": "towerColumns() on the tower runs: three-light windows 2.1 m wide on a 3.4 m pitch symmetric about the tower, the first 3.2 m from its axis (hc0: three a storey either side); columns() elsewhere; one narrower light on curve facets of 1.6 m and more"
     },
     {
      "id": "basement-windows",
@@ -65,7 +65,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-30_09-09-11_00341",
-     "how": "the ground row in dark frames"
+     "how": "groundGrid: a row of tall dark-framed sashes 1.0 m wide on a 1.7 m pitch with a transom, clear of the doors and towers"
     },
     {
      "id": "entrance-portal",
@@ -77,7 +77,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-30_09-09-11_00341",
-     "how": "a door opening with a white frame under each tower"
+     "how": "a single dark door 1.1 m wide with a transom at the tower foot (slid onto its 3DBAG wall piece), in a white stone surround of jambs and lintel 0.25 m wide, 0.1 m proud"
     },
     {
      "id": "green-roof-edge",

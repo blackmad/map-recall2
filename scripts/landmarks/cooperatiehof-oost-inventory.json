@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "cooperatiehof-oost",
+ "pand": "0363100012075029",
+ "brief": "scripts/landmarks/cooperatiehof-oost-brief.md",
+ "signature": [
+  "gate",
+  "coupled-windows",
+  "attic",
+  "paired-doors",
+  "gate-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 6.7,
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00359",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "coupled-windows",
+     "kind": "window-shape",
+     "where": "coupled three-light and two-light white windows round a white plaster pier on two storeys (coe16 w01-138 for the south-east front)",
+     "approxSizeM": [
+      3.95,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00359",
+     "how": "lowModules(): as the west block"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "the plastered attic band with a bead and a slightly concave cornice and a series of small rectangular top-hung lights (register 527804)",
+     "approxSizeM": [
+      30,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00359",
+     "how": "a white wall band over the top 9-10 % of each wall, 0.62 m lights on a 1.25 m pitch set into it with 10 cm reveals, a white lip 14 cm proud at the top"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "paired dark green doors in a white frame",
+     "approxSizeM": [
+      1.95,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00359",
+     "how": "a two-leaf dark opening with a 10 cm white frame"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "the east gate building over a 5.4 m passage into the court under a white lintel (coe37 w01-258)",
+     "approxSizeM": [
+      5.4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00359",
+     "how": "the passage cut through the block on the passage-pieces.geojson outline; a white lintel beam 0.45 m proud"
+    },
+    {
+     "id": "gate-cornice",
+     "kind": "other",
+     "where": "the gate building's straight top under a white painted cornice (register 527804)",
+     "approxSizeM": [
+      13,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00359",
+     "how": "a white band 0.4 m tall, 22 cm proud"
+    }
+   ]
+  },
+  {
+   "tag": "w02-258",
+   "bearing": 258,
+   "lengthM": 4.3,
+   "evidence": "photo",
+   "panoId": "recording_2024-09-04_09-37-25_01702",
+   "capturedAt": "2024-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "court-side",
+     "kind": "other",
+     "where": "the court side of the block; the crop from the court shows the Coöperatiehof houses standing in front of it",
+     "approxSizeM": [
+      4.3,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-04_09-37-25_01702",
+     "how": "an inferred grid of two-light white windows on three storeys (no public view of it)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
