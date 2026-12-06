@@ -3,6 +3,38 @@
   "notes": [
     {
       "date": "2026-12-06",
+      "title": "The Burgerziekenhuis on the Linnaeusstraat",
+      "text": "The 1891 city hospital by Dolf van Gendt, now Hotel The Manor, was a plain ochre block. It now has its dark red brick with cream bands, red-and-white striped awnings over the windows, decorated window heads, a mansard roof with dormers and spires, the clock in the middle and the columned porch.",
+      "where": [
+        4.9264,
+        52.3592
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-burgerziekenhuis.jpg",
+          "alt": "The Burgerziekenhuis before and after",
+          "caption": "Before | after: the Linnaeusstraat front."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The Openbaar Ministerie at IJdock",
+      "text": "The prosecutors' building at IJdok 161–185, next to the courthouse, was a generic glass block. It now has its storey bands of pale grey, beige and white cladding, a strict grid of punched windows and the studded street front over a recessed glass base.",
+      "where": [
+        4.8954,
+        52.384
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-openbaar-ministerie-ijdok.jpg",
+          "alt": "The Openbaar Ministerie before and after, looking up the IJdok street",
+          "caption": "Before | after: from the south end of the IJdok street."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "title": "De Nieuwe Sint Jacob on the Plantage Middenlaan",
       "text": "The big housing block at Plantage Middenlaan 50–54 was a generic brown block with curved bays. It now has its cream fronts with rows of balconies, the brick pier base with deep loggias, the white band, the zinc mansard and the old chapel in the courtyard.",
       "where": [

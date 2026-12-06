@@ -1,0 +1,60 @@
+{
+ "about": "What's New 2026-12-06 round 3 (tests/e2e/whats-new-pair.spec.ts). before.ref 5a3c72d7a5 is main before the round-3 build. Own engine, cockpit view, HUD off. Burgerziekenhuis from the Linnaeusstraat in front of the west (248 deg) front, at zoom 0.65 (streets-routing.json lacks this stretch of the Linnaeusstraat; the point is on the street line extrapolated from its southern vertices). Openbaar Ministerie from the south end of the IJdok street looking up it (faceDeg 350, zoom 0.5): the gerechtshof hides it from the Vluchthavenbrug and De Ruijterkade, the east water front has no road within 300 m, and from the north it is hidden behind the IJdok blocks.",
+ "pairs": [
+  {
+   "name": "burgerziekenhuis",
+   "centre": [
+    4.92637789,
+    52.35916618
+   ],
+   "standDeg": 248,
+   "standM": 36.75,
+   "before": {
+    "ref": "5a3c72d7a5"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.65
+  },
+  {
+   "name": "openbaar-ministerie-ijdok",
+   "centre": [
+    4.89539476,
+    52.38396527
+   ],
+   "standDeg": 191.28,
+   "standM": 16.9,
+   "before": {
+    "ref": "5a3c72d7a5"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.5,
+   "faceDeg": 350
+  }
+ ]
+}
