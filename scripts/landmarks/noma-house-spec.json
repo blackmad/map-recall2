@@ -1,0 +1,23 @@
+{
+ "name": "NoMA House",
+ "heightMetres": 49.3,
+ "galleryView": {"theta": 2.3, "phi": 1.15},
+ "bagYear": 2018,
+ "surveyedSource": "Vertex average of the BAG 0363100012247112 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/noma-house-footprints.json, bag-shell-prepare.ts); block plan and heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas recording_2025-09-29_14-53-32_02417 (east), recording_2025-07-29_10-13-06_01102 and recording_2024-09-04_05-35-54_00218 (west), recording_2025-07-29_10-13-06_01551 (south) (CC BY 4.0); identity and dates from zuidas.nl 'NoMA House' (https://zuidas.nl/en/project/noma-house/). Per wall in scripts/landmarks/noma-house-inventory.json.",
+ "materialOverrides": {
+  "white": "#e2dfd6",
+  "stone": "#d3c9b3",
+  "glass": "#5f8aa6",
+  "dark": "#34373a",
+  "slate": "#6b6c6a",
+  "green": "#6f8a55"
+ },
+ "attribution": {
+  "title": "NoMA House, Gustav Mahlerlaan 1200-1244, Zuidas (Dam & Partners Architecten, 2016-2018)",
+  "author": "Map Recall",
+  "sourceUrl": "https://zuidas.nl/en/project/noma-house/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry: the 47 m limestone bar, the 36 m east wing, the low west, north-east and north ranges round the garden deck, the travertine plinth with tall shop windows, the two-storey window frames with wide and narrow lights, the east stair slot and the west-end slits and loggias, all cut into the walls with reveals. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+ }
+}

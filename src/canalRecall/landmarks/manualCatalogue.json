@@ -117521,6 +117521,531 @@
   }
  },
  {
+  "id": "noma-house",
+  "name": "NoMA House",
+  "modelUrl": "./models/noma-house.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247112",
+   "w550460583"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86780524,
+    52.33703721
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.1,
+   "widthMetres": 60.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.86780524,
+    52.33703721
+   ],
+   "northOffsetDegrees": 0,
+   "source": "Vertex average of the BAG 0363100012247112 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/noma-house-footprints.json, bag-shell-prepare.ts); block plan and heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas recording_2025-09-29_14-53-32_02417 (east), recording_2025-07-29_10-13-06_01102 and recording_2024-09-04_05-35-54_00218 (west), recording_2025-07-29_10-13-06_01551 (south) (CC BY 4.0); identity and dates from zuidas.nl 'NoMA House' (https://zuidas.nl/en/project/noma-house/). Per wall in scripts/landmarks/noma-house-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 49.3,
+  "galleryView": {
+   "theta": 2.3,
+   "phi": 1.15
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "white": "#e2dfd6",
+   "stone": "#d3c9b3",
+   "glass": "#5f8aa6",
+   "dark": "#34373a",
+   "slate": "#6b6c6a",
+   "green": "#6f8a55"
+  },
+  "attribution": {
+   "title": "NoMA House, Gustav Mahlerlaan 1200-1244, Zuidas (Dam & Partners Architecten, 2016-2018)",
+   "author": "Map Recall",
+   "sourceUrl": "https://zuidas.nl/en/project/noma-house/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry: the 47 m limestone bar, the 36 m east wing, the low west, north-east and north ranges round the garden deck, the travertine plinth with tall shop windows, the two-storey window frames with wide and narrow lights, the east stair slot and the west-end slits and loggias, all cut into the walls with reveals. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8683582,
+      52.3371902
+     ],
+     [
+      4.8683578,
+      52.3372433
+     ],
+     [
+      4.8675999,
+      52.3372409
+     ],
+     [
+      4.8674783,
+      52.3372405
+     ],
+     [
+      4.8674787,
+      52.3371856
+     ],
+     [
+      4.8674791,
+      52.337122
+     ],
+     [
+      4.867481,
+      52.3368365
+     ],
+     [
+      4.8676883,
+      52.3368369
+     ],
+     [
+      4.8677415,
+      52.3368371
+     ],
+     [
+      4.8678338,
+      52.3368374
+     ],
+     [
+      4.8683611,
+      52.3368388
+     ],
+     [
+      4.8683582,
+      52.3371902
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "leonardo-rembrandtpark",
+  "name": "Leonardo Hotel Amsterdam Rembrandtpark",
+  "modelUrl": "./models/leonardo-rembrandtpark.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012148630"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.84404424,
+    52.36849908
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 134.3,
+   "widthMetres": 130.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.84404424,
+    52.36849908
+   ],
+   "northOffsetDegrees": 0,
+   "source": "Vertex average of the BAG 0363100012148630 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/leonardo-rembrandtpark-footprints.json, bag-shell-prepare.ts); tower, low-rise, courtyards, spine and deck plans and heights from the 3DBAG LoD2.2 shell (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas 2025_09_25_08_37_35_00743 and 2025_09_25_08_37_35_00753 (tower), 2025_09_25_08_03_55_00864 and TMX7316010203-002500_pano_0000_001142 (low-rise) (CC BY 4.0). Identity: skyscraperpage.com b10439, rvo.nl 'Rembrandtpark Building', leonardo-hotels.com. Per wall in scripts/landmarks/leonardo-rembrandtpark-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 71,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1972,
+  "materialOverrides": {
+   "brick": "#6f5c4e",
+   "concrete": "#9a8b78",
+   "glass": "#64798a",
+   "dark": "#3a3632",
+   "slate": "#5f6163",
+   "red": "#c8102e",
+   "greyBrick": "#8a857c",
+   "stone": "#d9d6cd",
+   "sandstone": "#cfccc4",
+   "bronze": "#3a3632"
+  },
+  "attribution": {
+   "title": "Leonardo Hotel Amsterdam Rembrandtpark and Hotelschool The Hague, Staalmeesterslaan 410 (Rembrandtpark Gebouw, ZZDP, 1970-1973; converted by ZZDP Architecten 2010-2012)",
+   "author": "Map Recall",
+   "sourceUrl": "https://www.rvo.nl/transformatievoorbeelden/rembrandtpark-building",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry: the 20-storey tower with a projecting exposed-aggregate band on brackets at every floor over recessed window rows between brown piers, the glazed lobby, entrance canopy and plant crown with the hotel's red logo panels; the low-rise with two rows of deep-framed windows over a recessed glazed ground storey round two courtyards, its HOTELSCHOOL THE HAGUE letters, and the parking deck. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8447685,
+      52.3685045
+     ],
+     [
+      4.8447749,
+      52.3685045
+     ],
+     [
+      4.8447748,
+      52.3685073
+     ],
+     [
+      4.8447746,
+      52.368516
+     ],
+     [
+      4.8447731,
+      52.3685647
+     ],
+     [
+      4.8447664,
+      52.3687822
+     ],
+     [
+      4.844765,
+      52.3688299
+     ],
+     [
+      4.8447647,
+      52.3688405
+     ],
+     [
+      4.8447645,
+      52.3688447
+     ],
+     [
+      4.8447627,
+      52.3689058
+     ],
+     [
+      4.8447625,
+      52.3689099
+     ],
+     [
+      4.8447596,
+      52.3690041
+     ],
+     [
+      4.8447565,
+      52.3691051
+     ],
+     [
+      4.8438877,
+      52.3690952
+     ],
+     [
+      4.8438058,
+      52.3690943
+     ],
+     [
+      4.8433944,
+      52.3690896
+     ],
+     [
+      4.8433133,
+      52.3690887
+     ],
+     [
+      4.8428587,
+      52.3690835
+     ],
+     [
+      4.8428605,
+      52.3690267
+     ],
+     [
+      4.8428609,
+      52.3690151
+     ],
+     [
+      4.842863,
+      52.3689446
+     ],
+     [
+      4.8428646,
+      52.3688944
+     ],
+     [
+      4.8428678,
+      52.3687926
+     ],
+     [
+      4.8428693,
+      52.3687429
+     ],
+     [
+      4.8428735,
+      52.3686071
+     ],
+     [
+      4.8428739,
+      52.3685952
+     ],
+     [
+      4.8428781,
+      52.3684601
+     ],
+     [
+      4.8428796,
+      52.3684099
+     ],
+     [
+      4.8428827,
+      52.3683103
+     ],
+     [
+      4.8428843,
+      52.3682606
+     ],
+     [
+      4.8428863,
+      52.3681936
+     ],
+     [
+      4.8428867,
+      52.3681801
+     ],
+     [
+      4.8428879,
+      52.3681423
+     ],
+     [
+      4.843188,
+      52.3681458
+     ],
+     [
+      4.8432612,
+      52.3681466
+     ],
+     [
+      4.8436125,
+      52.3681507
+     ],
+     [
+      4.843779,
+      52.3681526
+     ],
+     [
+      4.8438155,
+      52.368153
+     ],
+     [
+      4.8438228,
+      52.3678938
+     ],
+     [
+      4.8441962,
+      52.3678982
+     ],
+     [
+      4.8441909,
+      52.3680733
+     ],
+     [
+      4.8441884,
+      52.3681571
+     ],
+     [
+      4.8442008,
+      52.3681573
+     ],
+     [
+      4.8442738,
+      52.3681581
+     ],
+     [
+      4.8443024,
+      52.3681584
+     ],
+     [
+      4.8443809,
+      52.3681594
+     ],
+     [
+      4.8447855,
+      52.3681641
+     ],
+     [
+      4.8447844,
+      52.3682006
+     ],
+     [
+      4.8447829,
+      52.3682479
+     ],
+     [
+      4.8447801,
+      52.3683393
+     ],
+     [
+      4.84478,
+      52.3683415
+     ],
+     [
+      4.8447798,
+      52.3683428
+     ],
+     [
+      4.8447798,
+      52.3683454
+     ],
+     [
+      4.8447789,
+      52.3683728
+     ],
+     [
+      4.8447788,
+      52.3683755
+     ],
+     [
+      4.844778,
+      52.3684024
+     ],
+     [
+      4.8447779,
+      52.3684051
+     ],
+     [
+      4.8447777,
+      52.3684114
+     ],
+     [
+      4.8447713,
+      52.3684114
+     ],
+     [
+      4.8447708,
+      52.3684286
+     ],
+     [
+      4.8447772,
+      52.3684287
+     ],
+     [
+      4.8447754,
+      52.3684872
+     ],
+     [
+      4.844769,
+      52.3684871
+     ],
+     [
+      4.8447685,
+      52.3685045
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rechtbank-amsterdam",
+  "name": "Rechtbank Amsterdam",
+  "modelUrl": "./models/rechtbank-amsterdam.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252557",
+   "w900327567"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86752788,
+    52.34003762
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 93.4,
+   "widthMetres": 112.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.86752788,
+    52.34003762
+   ],
+   "northOffsetDegrees": 0,
+   "source": "Vertex average of the BAG 0363100012252557 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/rechtbank-amsterdam-footprints.json, bag-shell-prepare.ts); the two interlocking blocks, light wells and heights from the 3DBAG LoD2.2 roof (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas recording_2025-09-29_16-00-26_00645 (west), recording_2025-09-29_16-00-26_00668 (north), recording_2025-09-29_14-53-32_02346 and _02354 (east, south-east garden) (CC BY 4.0). Design facts: baunetzwissen.de 'Gerichtsgebäude in Amsterdam', nl.wikipedia 'Rechtbank Amsterdam'. Per wall in scripts/landmarks/rechtbank-amsterdam-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 54.2,
+  "galleryView": {
+   "theta": 2.4,
+   "phi": 1.1
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "bronze": "#3e3d39",
+   "glass": "#6d93a6",
+   "stone": "#d8d6ce",
+   "slate": "#5c5e60",
+   "green": "#71885a",
+   "blue": "#5c7f93"
+  },
+  "attribution": {
+   "title": "Rechtbank Amsterdam, Parnassusweg 280, Zuidas (KAAN Architecten, completed 2020, in use 2021)",
+   "author": "Map Recall",
+   "sourceUrl": "https://nl.wikipedia.org/wiki/Rechtbank_Amsterdam",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry: the two interlocking 54 m blocks with their light wells, the dark bronze frame grid that densifies upwards in three sections (wide public-floor panes, half-bay transition floors, narrow office fins), the pale stone fins on the south-east garden, the stone parapet round the open corners, the pond and a simplified stooping figure for Nicole Eisenman's 'Love or Generosity'. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8681363,
+      52.3400209
+     ],
+     [
+      4.8680961,
+      52.3404115
+     ],
+     [
+      4.86809,
+      52.3404113
+     ],
+     [
+      4.8680896,
+      52.3404151
+     ],
+     [
+      4.8671354,
+      52.3403782
+     ],
+     [
+      4.8665192,
+      52.3403548
+     ],
+     [
+      4.8665999,
+      52.3395692
+     ],
+     [
+      4.8668991,
+      52.3395806
+     ],
+     [
+      4.8675372,
+      52.339605
+     ],
+     [
+      4.8681762,
+      52.3396295
+     ],
+     [
+      4.8681363,
+      52.3400209
+     ]
+    ]
+   ]
+  }
+ },
+ {
   "id": "de-walvis",
   "name": "De Walvis (The Whale)",
   "modelUrl": "./models/de-walvis.glb",

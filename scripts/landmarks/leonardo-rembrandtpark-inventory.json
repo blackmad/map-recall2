@@ -1,0 +1,326 @@
+{
+ "schemaVersion": 1,
+ "id": "leonardo-rembrandtpark",
+ "pand": "0363100012148630",
+ "brief": "scripts/landmarks/leonardo-rembrandtpark-brief.md",
+ "signature": [
+  "t-storey-bands",
+  "t-brackets",
+  "t-window-rows",
+  "l-window-rows",
+  "t-lobby"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 129.3,
+   "centre": [
+    4.8438076,
+    52.3690943
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00864",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "l-window-rows",
+     "kind": "window-shape",
+     "where": "low-rise north front: two rows of windows in deep square concrete frames on a 2.5 m bay, tall blank parapet",
+     "approxSizeM": [
+      100,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00864",
+     "how": "gridOpenings() 0.45 m deep, pier 0.6 m"
+    },
+    {
+     "id": "l-ground-glazing",
+     "kind": "window-shape",
+     "where": "recessed glazed ground storey",
+     "approxSizeM": [
+      100,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00864",
+     "how": "ground row openings 1.2 m deep"
+    },
+    {
+     "id": "l-lettering",
+     "kind": "lettering",
+     "where": "HOTELSCHOOL THE HAGUE letters over the entrance, about 0.8 m tall",
+     "approxSizeM": [
+      20,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_03_55_00864",
+     "how": "tier-kit flatLetters, 0.12 m pixels, on the north front at 4.35 m"
+    },
+    {
+     "id": "t-crown-logo",
+     "kind": "sign",
+     "where": "the hotel logo on the tower crown, red square",
+     "approxSizeM": [
+      2.4,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_03_55_00864",
+     "how": "two red panels on the north and south faces of the plant crown"
+    }
+   ]
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 104.7,
+   "centre": [
+    4.8428733,
+    52.3686129
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002500_pano_0000_001142",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "l-west-rows",
+     "kind": "window-shape",
+     "where": "low-rise west front: the same two rows over a dark ground storey with a service door",
+     "approxSizeM": [
+      61,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002500_pano_0000_001142",
+     "how": "as the north front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-89",
+   "bearing": 89,
+   "lengthM": 66.8,
+   "centre": [
+    4.8447657,
+    52.3688048
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00708",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [],
+   "note": "Tower east side and the deck seen past trees; same system as the west side."
+  },
+  {
+   "tag": "w04-179",
+   "bearing": 179,
+   "lengthM": 63.2,
+   "centre": [
+    4.8433517,
+    52.3681477
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00757",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "l-deck",
+     "kind": "other",
+     "where": "the parking deck south and east of the low-rise behind a low concrete wall",
+     "approxSizeM": [
+      80,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00757",
+     "how": "deck block 0.9 m high on the BAG ring south of the low-rise"
+    }
+   ]
+  },
+  {
+   "tag": "w05-179",
+   "bearing": 179,
+   "lengthM": 40.7,
+   "centre": [
+    4.8444869,
+    52.3681606
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama; inferred from the matching fronts."
+  },
+  {
+   "tag": "w06-89",
+   "bearing": 89,
+   "lengthM": 37.9,
+   "centre": [
+    4.844777,
+    52.3683343
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00698",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [],
+   "note": "Tower east side and the deck seen past trees; same system as the west side."
+  },
+  {
+   "tag": "w07-269",
+   "bearing": 269,
+   "lengthM": 28.8,
+   "centre": [
+    4.8438192,
+    52.3680234
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00753",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "t-west-rows",
+     "kind": "window-shape",
+     "where": "west long side: the same bands, brackets and 23 bays",
+     "approxSizeM": [
+      49,
+      61
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00753",
+     "how": "as the south end, gridOpenings() 2.1 m bay"
+    }
+   ]
+  },
+  {
+   "tag": "w08-89",
+   "bearing": 89,
+   "lengthM": 28.8,
+   "centre": [
+    4.8441923,
+    52.3680277
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama; inferred from the matching fronts."
+  },
+  {
+   "tag": "w09-179",
+   "bearing": 179,
+   "lengthM": 25.4,
+   "centre": [
+    4.8440095,
+    52.367896
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00743",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "t-storey-bands",
+     "kind": "other",
+     "where": "every storey of the tower: projecting brown exposed-aggregate band, 1.15 m deep, 0.9 m out",
+     "approxSizeM": [
+      25,
+      1.15
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "how": "towerBands(): one closed bar per storey per face, corner squares closed once"
+    },
+    {
+     "id": "t-brackets",
+     "kind": "other",
+     "where": "pale brackets under every band at every pier line",
+     "approxSizeM": [
+      0.25,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "how": "towerBands(): one open bar under each band per pier"
+    },
+    {
+     "id": "t-window-rows",
+     "kind": "window-shape",
+     "where": "a window row between brown piers on a 2.1 m bay, 12 bays on the end fronts",
+     "approxSizeM": [
+      25,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "how": "gridOpenings() cut 0.3 m into the brown pier wall"
+    },
+    {
+     "id": "t-lobby",
+     "kind": "window-shape",
+     "where": "glazed double-height lobby under the first band",
+     "approxSizeM": [
+      25,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "how": "lobby block with full-height openings on a 2.1 m bay"
+    },
+    {
+     "id": "t-canopy",
+     "kind": "canopy",
+     "where": "flat dark entrance canopy on the south end",
+     "approxSizeM": [
+      12,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "how": "one dark slab at 3.6 m"
+    },
+    {
+     "id": "t-flags",
+     "kind": "other",
+     "where": "three flagpoles before the entrance",
+     "approxSizeM": [
+      0.2,
+      9
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_25_08_37_35_00743",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin poles"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "skyscraperpage.com Leonardo Hotel (b10439)",
+   "url": "https://skyscraperpage.com/b10439",
+   "licence": "facts only"
+  },
+  {
+   "name": "RVO transformatievoorbeelden Rembrandtpark Building",
+   "url": "https://www.rvo.nl/transformatievoorbeelden/rembrandtpark-building",
+   "licence": "facts only"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

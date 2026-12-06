@@ -9170,6 +9170,51 @@
       "updatedAt": "2026-12-06T10:44:28.348Z",
       "version": "7f3337d4a625a849",
       "dateSource": "asset-update"
+    },
+    "leonardo-rembrandtpark": {
+      "updatedAt": "2026-12-06T11:12:54.362Z",
+      "version": "b91159745dd11fa1",
+      "dateSource": "asset-update"
+    },
+    "leonardo-rembrandtpark.lod1": {
+      "updatedAt": "2026-12-06T11:10:33.588Z",
+      "version": "b7af8b0549ec4ea6",
+      "dateSource": "asset-update"
+    },
+    "leonardo-rembrandtpark.lod2": {
+      "updatedAt": "2026-12-06T11:10:34.961Z",
+      "version": "b5313ce0c2c6a29c",
+      "dateSource": "asset-update"
+    },
+    "noma-house": {
+      "updatedAt": "2026-12-06T11:10:46.071Z",
+      "version": "bc668f1b7b2a46ee",
+      "dateSource": "asset-update"
+    },
+    "noma-house.lod1": {
+      "updatedAt": "2026-12-06T11:10:47.300Z",
+      "version": "b73cea839590c076",
+      "dateSource": "asset-update"
+    },
+    "noma-house.lod2": {
+      "updatedAt": "2026-12-06T11:10:47.462Z",
+      "version": "a8f99b27950e6c10",
+      "dateSource": "asset-update"
+    },
+    "rechtbank-amsterdam": {
+      "updatedAt": "2026-12-06T11:12:40.172Z",
+      "version": "f0e92931eddadb4d",
+      "dateSource": "asset-update"
+    },
+    "rechtbank-amsterdam.lod1": {
+      "updatedAt": "2026-12-06T11:10:33.626Z",
+      "version": "8444a2cee585184c",
+      "dateSource": "asset-update"
+    },
+    "rechtbank-amsterdam.lod2": {
+      "updatedAt": "2026-12-06T11:10:35.581Z",
+      "version": "040b7d121205a9ba",
+      "dateSource": "asset-update"
     }
   }
 }

@@ -7759,5 +7759,41 @@
    "triangles": 763,
    "lod1SourceHash": "563977335fb89ad0"
   }
+ },
+ "noma-house": {
+  "sourceHash": "bc668f1b7b2a46ee",
+  "buildVersion": 2,
+  "bytes": 78228,
+  "triangles": 5238,
+  "lod2": {
+   "sourceHash": "bc668f1b7b2a46ee",
+   "buildVersion": 6,
+   "bytes": 15056,
+   "triangles": 829
+  }
+ },
+ "leonardo-rembrandtpark": {
+  "sourceHash": "b91159745dd11fa1",
+  "buildVersion": 2,
+  "bytes": 263696,
+  "triangles": 19736,
+  "lod2": {
+   "sourceHash": "b91159745dd11fa1",
+   "buildVersion": 6,
+   "bytes": 27840,
+   "triangles": 1500
+  }
+ },
+ "rechtbank-amsterdam": {
+  "sourceHash": "f0e92931eddadb4d",
+  "buildVersion": 2,
+  "bytes": 258088,
+  "triangles": 17101,
+  "lod2": {
+   "sourceHash": "f0e92931eddadb4d",
+   "buildVersion": 6,
+   "bytes": 27336,
+   "triangles": 1500
+  }
  }
 }
