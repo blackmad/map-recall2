@@ -1,0 +1,398 @@
+{
+ "schemaVersion": 1,
+ "id": "burgerziekenhuis",
+ "pand": "0363100012233501",
+ "brief": "scripts/landmarks/burgerziekenhuis-brief.md",
+ "signature": [
+  "bz-striped-awnings",
+  "bz-polychrome-heads",
+  "bz-mansard-dormers",
+  "bz-porch",
+  "bz-clock",
+  "bz-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-248",
+   "bearing": 248,
+   "lengthM": 27.3,
+   "centre": [
+    4.926131,
+    52.3592785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_00575",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-striped-awnings",
+     "kind": "canopy",
+     "where": "red-and-cream striped awnings over almost every front window: straight on the top floor, bowed on the first floor, on most ground windows",
+     "approxSizeM": [
+      1.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "how": "eight alternating strips per awning, three facets for the bowed ones, cheeks",
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    },
+    {
+     "id": "bz-polychrome-heads",
+     "kind": "window-shape",
+     "where": "segmental heads of alternating cream and brick voussoirs over the ground and first-floor windows, a small cream pediment over each first-floor head",
+     "approxSizeM": [
+      1.8,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "seven voussoir faces per head in two colours; the pediment a triangular slab; windows cut into the brick with reveals",
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    },
+    {
+     "id": "bz-porch",
+     "kind": "colonnade",
+     "where": "the centre risalit's white porch: four columns, an entablature lettered AMSTERDAM MANOR HOTEL, a terrace with an iron railing and urns",
+     "approxSizeM": [
+      12,
+      5.6
+     ],
+     "plan": "modelled",
+     "how": "columns, entablature and railing panels; the lettering in 5x7 capitals",
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    },
+    {
+     "id": "bz-clock",
+     "kind": "clock",
+     "where": "a clock aedicule with a pediment over the risalit's wide centre dormer",
+     "approxSizeM": [
+      1.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "white box, pediment, dark ring with a cream face",
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    },
+    {
+     "id": "bz-sign-nume",
+     "kind": "sign",
+     "where": "the NUME bistro board beside the north door",
+     "approxSizeM": [
+      3.2,
+      0.8
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's board"
+     },
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    },
+    {
+     "id": "bz-wall-anchors",
+     "kind": "other",
+     "where": "cast-iron ornamental wall anchors between the windows",
+     "approxSizeM": [
+      0.3,
+      0.45
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m iron fittings"
+     },
+     "seenIn": "recording_2025-06-20_09-22-37_00575"
+    }
+   ]
+  },
+  {
+   "tag": "w02-250",
+   "bearing": 250,
+   "lengthM": 27.3,
+   "centre": [
+    4.9263405,
+    52.358949
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_00567",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-mansard-dormers",
+     "kind": "other",
+     "where": "the dark tiled mansard with white dormers alternating with pedimented dormers under slender spires, wide twin-light dormers on the end pavilions",
+     "approxSizeM": [
+      1.5,
+      3.4
+     ],
+     "plan": "modelled",
+     "how": "white boxes on the 3DBAG roof with recessed lights; spires as four-sided cones with a ball",
+     "seenIn": "recording_2025-06-20_09-22-37_00567"
+    },
+    {
+     "id": "bz-cornice",
+     "kind": "other",
+     "where": "the white cornice on a frieze of paired consoles under the eaves",
+     "approxSizeM": [
+      67,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stepped cornice profile, a frieze strip and consoles every 0.95 m",
+     "seenIn": "recording_2025-06-20_09-22-37_00567"
+    },
+    {
+     "id": "bz-speklagen",
+     "kind": "other",
+     "where": "cream sandstone courses at the plinth, the first-floor level and the top-floor sills",
+     "approxSizeM": [
+      67,
+      0.15
+     ],
+     "plan": "modelled",
+     "how": "projecting strips over every face",
+     "seenIn": "recording_2025-06-20_09-22-37_00567"
+    },
+    {
+     "id": "bz-balconies",
+     "kind": "balcony-ironwork",
+     "where": "small first-floor balconies on stone brackets with iron railings, two per long wing",
+     "approxSizeM": [
+      2.2,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "stone slab and brackets, the railing as a dark panel",
+     "seenIn": "recording_2025-06-20_09-22-37_00567"
+    }
+   ]
+  },
+  {
+   "tag": "w03-68",
+   "bearing": 68,
+   "lengthM": 23.5,
+   "centre": [
+    4.926557,
+    52.358982
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_02157",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-rear",
+     "kind": "window-shape",
+     "where": "the courtyard side: the same storeys of windows under segmental heads, no awnings",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "the front's rows and heads on a 3.7 m pitch",
+     "seenIn": "recording_2025-09-26_09-39-19_02157"
+    }
+   ]
+  },
+  {
+   "tag": "w04-70",
+   "bearing": 70,
+   "lengthM": 23.5,
+   "centre": [
+    4.926327,
+    52.359345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-339",
+   "bearing": 339,
+   "lengthM": 15.6,
+   "centre": [
+    4.926161,
+    52.359418
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_01921",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-north-end",
+     "kind": "window-shape",
+     "where": "the north end of the front block: windows under polychrome heads, cream courses",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "as the front, no awnings",
+     "seenIn": "recording_2025-09-26_09-39-19_01921"
+    }
+   ]
+  },
+  {
+   "tag": "w06-159",
+   "bearing": 159,
+   "lengthM": 15.5,
+   "centre": [
+    4.926516,
+    52.358859
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_02164",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-south-end",
+     "kind": "canopy",
+     "where": "the south end: windows under polychrome heads, a few striped awnings",
+     "approxSizeM": [
+      1.7,
+      1.2
+     ],
+     "plan": "simplified",
+     "how": "windows and heads as the front; the end walls' few awnings left out (the front carries the motif)",
+     "seenIn": "recording_2025-09-26_09-39-19_02164"
+    }
+   ]
+  },
+  {
+   "tag": "w07-249",
+   "bearing": 249,
+   "lengthM": 12.2,
+   "centre": [
+    4.9262295,
+    52.359112
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00940",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-pavilion",
+     "kind": "window-shape",
+     "where": "the end pavilion's front: two axes and a wide twin-light dormer",
+     "approxSizeM": [
+      8.2,
+      15
+     ],
+     "plan": "modelled",
+     "how": "two axes with awnings and heads, the wide dormer centred",
+     "seenIn": "recording_2025-06-19_10-17-35_00940"
+    }
+   ]
+  },
+  {
+   "tag": "w08-70",
+   "bearing": 70,
+   "lengthM": 11.9,
+   "centre": [
+    4.926576,
+    52.359195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-336",
+   "bearing": 336,
+   "lengthM": 8.2,
+   "centre": [
+    4.92649,
+    52.35923
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-162",
+   "bearing": 162,
+   "lengthM": 8.1,
+   "centre": [
+    4.9265505,
+    52.3591335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-69",
+   "bearing": 69,
+   "lengthM": 4.3,
+   "centre": [
+    4.9265055,
+    52.359104
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-69",
+   "bearing": 69,
+   "lengthM": 4.3,
+   "centre": [
+    4.9264235,
+    52.359233
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "x01-339",
+   "bearing": 339,
+   "lengthM": 22.1,
+   "centre": [
+    4.9264,
+    52.3595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_01918",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bz-wing",
+     "kind": "window-shape",
+     "where": "the north wing (pand 0363100012061730) on the side street: five axes of white windows under polychrome segmental heads, grey courses, two dormers",
+     "approxSizeM": [
+      22.1,
+      13.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-26_09-39-19_01918",
+     "how": "the generic rows and heads of the block on a 3.7 m pitch; courses drawn cream, not the wing's grey"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

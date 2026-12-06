@@ -1,0 +1,259 @@
+{
+ "schemaVersion": 1,
+ "id": "openbaar-ministerie-ijdok",
+ "pand": "0363100012239300",
+ "brief": "scripts/landmarks/openbaar-ministerie-ijdok-brief.md",
+ "signature": [
+  "om-banded-cladding",
+  "om-cantilever-glass-base",
+  "om-corner-voids",
+  "om-silver-studded-front",
+  "om-lettering"
+ ],
+ "walls": [
+  {
+   "tag": "w01-62",
+   "bearing": 62,
+   "lengthM": 43.1,
+   "centre": [
+    4.895565,
+    52.3839782
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000079",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-banded-cladding",
+     "kind": "other",
+     "where": "the whole north-east water front: tiled panels in storey bands, light grey / beige / light grey / beige / grey-green / white from the top down",
+     "approxSizeM": [
+      43.1,
+      42
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000079",
+     "how": "shell walls split at the measured band heights (2.9, 9.75, 15.0, 25.75, 29.75, 36.75 m), each band its measured tone"
+    },
+    {
+     "id": "om-ne-windows",
+     "kind": "window-shape",
+     "where": "two groups of 1.65 x 2.25 m windows (9 + 6 columns, 2.4 m pitch) on ten storeys, two storeys mostly blind",
+     "approxSizeM": [
+      1.65,
+      2.25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000079",
+     "how": "cut into the shell with reveals, glass 0.2 m back, frame and mullion"
+    },
+    {
+     "id": "om-corner-voids",
+     "kind": "other",
+     "where": "the dark two-storey cut-out at the east corner (23.6-29.7 m), and the terrace void under the south corner on the south-east front, and the top-storey void at the west corner of the street front",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000079",
+     "how": "deep openings (4-6 m) with dark backs cut into both fronts' shell walls"
+    },
+    {
+     "id": "om-quay-plinth",
+     "kind": "other",
+     "where": "the dark basalt quay wall under the building on the water, with barred vents",
+     "approxSizeM": [
+      43.1,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001587_pano_0000_000079",
+     "how": "the lowest 2.9 m of the shell wall in the measured basalt tone; the vents are left out (under 1 m)"
+    },
+    {
+     "id": "om-restaurant-glazing",
+     "kind": "window-shape",
+     "where": "the restaurant's long glazing on the quay (14.5 x 5.6 m) and two lower windows",
+     "approxSizeM": [
+      14.5,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000079",
+     "how": "cut in with reveals and mullions every 1.5 m"
+    }
+   ]
+  },
+  {
+   "tag": "w02-242",
+   "bearing": 242,
+   "lengthM": 35.9,
+   "centre": [
+    4.8952261,
+    52.3840221
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01866",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-silver-studded-front",
+     "kind": "other",
+     "where": "the street front clad in silver metal panels with a pyramid stud texture, square windows on a 2.6 m grid on nine storeys",
+     "approxSizeM": [
+      35.9,
+      36
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_09-10-34_01866",
+     "how": "the shell wall in the measured silver tone; the stud relief is too fine to draw (a 0.15 m texture); windows cut in with reveals"
+    },
+    {
+     "id": "om-cantilever-glass-base",
+     "kind": "canopy",
+     "where": "the block cantilevers over a recessed glass ground storey (to 8.3 m) along the whole street front",
+     "approxSizeM": [
+      53,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01866",
+     "how": "one 3 m deep glazed opening under the soffit on both collinear edges"
+    },
+    {
+     "id": "om-lettering",
+     "kind": "lettering",
+     "where": "OPENBAAR MINISTERIE in dark capitals on the recessed glass, over the entrance",
+     "approxSizeM": [
+      14,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01866",
+     "how": "5x7 pixel capitals on the glass plane"
+    },
+    {
+     "id": "om-wall-lamps",
+     "kind": "lamp",
+     "where": "two small round lamps on the silver front above the soffit",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m fittings"
+     },
+     "seenIn": "recording_2025-06-17_09-10-34_01875"
+    }
+   ]
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 21.4,
+   "centre": [
+    4.895257,
+    52.3841561
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000074",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-white-shingles",
+     "kind": "other",
+     "where": "the north front clad in small white shingles, pairs of windows on ten storeys",
+     "approxSizeM": [
+      21.4,
+      42
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001587_pano_0000_000072",
+     "how": "the shell wall in the measured white over the basalt plinth; window pairs cut in; the shingle grain is too fine to draw"
+    },
+    {
+     "id": "om-bike-sign",
+     "kind": "sign",
+     "where": "a brown bicycle-and-arrow sign on the north front at 3-4 m",
+     "approxSizeM": [
+      2.4,
+      1.0
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a thin metal cut-out sign, under 0.05 m deep"
+     },
+     "seenIn": "TMX7316010203-001587_pano_0000_000074"
+    }
+   ]
+  },
+  {
+   "tag": "w04-156",
+   "bearing": 156,
+   "lengthM": 18,
+   "centre": [
+    4.8955956,
+    52.3837749
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000088",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-se-windows",
+     "kind": "window-shape",
+     "where": "windows scattered over the bands of the south-east front: single, paired, one tall and one long",
+     "approxSizeM": [
+      1.7,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001973_pano_0000_000000",
+     "how": "each rectangle read off the crop and cut in with reveals"
+    }
+   ]
+  },
+  {
+   "tag": "w05-242",
+   "bearing": 242,
+   "lengthM": 17.5,
+   "centre": [
+    4.8954134,
+    52.383811
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01875",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-sw-grid",
+     "kind": "window-shape",
+     "where": "the street front's south end: the same 2.6 m grid of square windows, one storey half blind",
+     "approxSizeM": [
+      1.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01875",
+     "how": "cut in with reveals on the collinear edge"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

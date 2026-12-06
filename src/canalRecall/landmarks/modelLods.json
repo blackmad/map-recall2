@@ -7819,5 +7819,29 @@
    "bytes": 31976,
    "triangles": 1500
   }
+ },
+ "openbaar-ministerie-ijdok": {
+  "sourceHash": "e94969f306156a07",
+  "buildVersion": 2,
+  "bytes": 101216,
+  "triangles": 6186,
+  "lod2": {
+   "sourceHash": "e94969f306156a07",
+   "buildVersion": 6,
+   "bytes": 32848,
+   "triangles": 1415
+  }
+ },
+ "burgerziekenhuis": {
+  "sourceHash": "53110478a6707711",
+  "buildVersion": 2,
+  "bytes": 88572,
+  "triangles": 4612,
+  "lod2": {
+   "sourceHash": "53110478a6707711",
+   "buildVersion": 6,
+   "bytes": 32440,
+   "triangles": 1481
+  }
  }
 }
