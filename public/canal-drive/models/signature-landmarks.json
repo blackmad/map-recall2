@@ -148954,6 +148954,730 @@
         "bytes": 29836,
         "triangles": 1444
       }
+    },
+    "parnassusweg-220": {
+      "id": "parnassusweg-220",
+      "name": "Parnassusweg 220 (former Kantongerecht)",
+      "modelUrl": "./models/parnassusweg-220.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012153698",
+        "tower:NL.IMBAG.Pand.0363100012153698"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86767094,
+          52.34107816
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 77.9,
+        "widthMetres": 71.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.86767094,
+          52.34107816
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of the BAG 0363100012153698 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/parnassusweg-220-footprints.json, bag-shell-prepare.ts), authored in the building frame 3.3 deg off the RD grid; block plan and heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts from Gemeente Amsterdam panoramas recording_2024-09-02_09-15-33_01030 and recording_2025-09-29_14-53-32_02332 (east), recording_2024-09-02_09-15-33_00549 and recording_2025-09-29_16-00-26_00671 (south), recording_2024-09-02_06-51-56_00563 and recording_2025-07-30_06-59-28_00243 (north) (CC BY 4.0); the demolished atrium and F block from those and the PDOK 2024 and current orthophotos. Per wall in scripts/landmarks/parnassusweg-220-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 32.9,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.15
+      },
+      "bagYear": 1975,
+      "materialOverrides": {
+        "concrete": "#aeab9c",
+        "glass": "#4f6f86",
+        "frame": "#555c5e",
+        "dark": "#3f4a50",
+        "slate": "#6b6c6a",
+        "white": "#e4e4de"
+      },
+      "attribution": {
+        "title": "Parnassusweg 220, Zuidas: the former Amsterdam kantongerecht (Ben Loerakker, Verster Dijkstra Loerakker, 1972-1975; gemeentelijk monument; becoming the Hartwig Museum)",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/Parnassusweg_220",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry: the board-marked concrete office tower in three bays split by deep slots with dark glazed stair strips, square corner windows and four-light ribbons set into the wall with grey frames, the entrance canopy with the E sign, the low hall with its roof lantern, the west wing and the closed courtroom block, and the site hoarding round the demolished atrium and F block. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8670668,
+              52.340607
+            ],
+            [
+              4.8679755,
+              52.3406431
+            ],
+            [
+              4.8679376,
+              52.3410019
+            ],
+            [
+              4.8679048,
+              52.3410006
+            ],
+            [
+              4.8679026,
+              52.3410207
+            ],
+            [
+              4.8680554,
+              52.3410267
+            ],
+            [
+              4.8680447,
+              52.3411275
+            ],
+            [
+              4.8678952,
+              52.3411216
+            ],
+            [
+              4.8678921,
+              52.3411511
+            ],
+            [
+              4.8678284,
+              52.3411486
+            ],
+            [
+              4.8678112,
+              52.3413108
+            ],
+            [
+              4.8674374,
+              52.341296
+            ],
+            [
+              4.8674547,
+              52.3411317
+            ],
+            [
+              4.8672713,
+              52.3411244
+            ],
+            [
+              4.8672554,
+              52.3412745
+            ],
+            [
+              4.8670018,
+              52.3412645
+            ],
+            [
+              4.8670668,
+              52.340607
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -45.5,
+          0,
+          -25.849611282348633
+        ],
+        "max": [
+          26.17158317565918,
+          32.900001525878906,
+          52.1074104309082
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86767094,
+          52.34107816
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 77.95702171325684,
+        "heightMetres": 32.900001525878906,
+        "depthMetres": 71.67158317565918,
+        "depthCoverage": 1.000999765023173
+      },
+      "triangles": 10856,
+      "bytes": 146776,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5a9d5f10b23f5ea2",
+        "buildVersion": 2,
+        "bytes": 69220,
+        "triangles": 4745
+      },
+      "lod2": {
+        "sourceHash": "5a9d5f10b23f5ea2",
+        "buildVersion": 6,
+        "bytes": 20924,
+        "triangles": 1391
+      }
+    },
+    "strawinskylaan-10": {
+      "id": "strawinskylaan-10",
+      "name": "Strawinskylaan 10",
+      "modelUrl": "./models/strawinskylaan-10.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012070306",
+        "tower:NL.IMBAG.Pand.0363100012070306"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87214346,
+          52.34127761
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 46.8,
+        "widthMetres": 70.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87214346,
+          52.34127761
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of the BAG 0363100012070306 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/strawinskylaan-10-footprints.json, bag-shell-prepare.ts), authored in the building frame 3.1 deg off the RD grid; heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0). Fronts from Gemeente Amsterdam panoramas recording_2025-09-29_14-53-32_01833 (south), recording_2025-07-29_10-56-07_01442 (north), TMX7316010203-000255_pano_0000_003242 (west), recording_2025-07-29_10-56-07_01187 and _01125 (east) (CC BY 4.0). Per wall in scripts/landmarks/strawinskylaan-10-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.6,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.15
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "white": "#e6e9e8",
+        "dark": "#474c50",
+        "glass": "#4f6677",
+        "canopyGlass": "#6f9fc0",
+        "frame": "#8c9296",
+        "stone": "#c9cac6",
+        "slate": "#6b6c6a"
+      },
+      "attribution": {
+        "title": "Strawinskylaan 10, Zuidas (office block, 1988; charcoal east end with the Freshfields office)",
+        "author": "Map Recall",
+        "sourceUrl": "https://europe-re.com/aviva-investors-acquires-amsterdam-office-building-nl/68122",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry: the white-panelled block with its glazed storey and punched window module, the blue glass stair slot, the glazed bay on the south front, the glazed atrium roof, the charcoal east end with deep-set windows and the FRESHFIELDS parapet lettering. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8723995,
+              52.3413468
+            ],
+            [
+              4.8723862,
+              52.3414799
+            ],
+            [
+              4.8721823,
+              52.3414722
+            ],
+            [
+              4.8721798,
+              52.3414721
+            ],
+            [
+              4.8721479,
+              52.3414709
+            ],
+            [
+              4.8721178,
+              52.3414697
+            ],
+            [
+              4.8713847,
+              52.3414418
+            ],
+            [
+              4.8713908,
+              52.3413818
+            ],
+            [
+              4.8713903,
+              52.3413818
+            ],
+            [
+              4.8713976,
+              52.3413092
+            ],
+            [
+              4.8713982,
+              52.3413092
+            ],
+            [
+              4.8714105,
+              52.341188
+            ],
+            [
+              4.8714099,
+              52.341188
+            ],
+            [
+              4.8714173,
+              52.3411154
+            ],
+            [
+              4.8714178,
+              52.3411154
+            ],
+            [
+              4.871424,
+              52.3410548
+            ],
+            [
+              4.8714723,
+              52.3410566
+            ],
+            [
+              4.8714774,
+              52.3410568
+            ],
+            [
+              4.8723204,
+              52.3410884
+            ],
+            [
+              4.8724251,
+              52.3410923
+            ],
+            [
+              4.872419,
+              52.341153
+            ],
+            [
+              4.8724117,
+              52.3412256
+            ],
+            [
+              4.8724141,
+              52.34123
+            ],
+            [
+              4.8724163,
+              52.3412344
+            ],
+            [
+              4.8724183,
+              52.3412389
+            ],
+            [
+              4.87242,
+              52.3412434
+            ],
+            [
+              4.8724216,
+              52.3412479
+            ],
+            [
+              4.8724229,
+              52.3412525
+            ],
+            [
+              4.872424,
+              52.341257
+            ],
+            [
+              4.8724248,
+              52.3412616
+            ],
+            [
+              4.8724255,
+              52.3412662
+            ],
+            [
+              4.8724259,
+              52.3412708
+            ],
+            [
+              4.8724261,
+              52.3412754
+            ],
+            [
+              4.8724261,
+              52.3412801
+            ],
+            [
+              4.8724259,
+              52.3412847
+            ],
+            [
+              4.8724254,
+              52.3412893
+            ],
+            [
+              4.8724247,
+              52.3412939
+            ],
+            [
+              4.8724238,
+              52.3412985
+            ],
+            [
+              4.8724227,
+              52.3413031
+            ],
+            [
+              4.8724214,
+              52.3413076
+            ],
+            [
+              4.8724198,
+              52.3413121
+            ],
+            [
+              4.872418,
+              52.3413166
+            ],
+            [
+              4.872416,
+              52.3413211
+            ],
+            [
+              4.8724138,
+              52.3413255
+            ],
+            [
+              4.8724113,
+              52.3413299
+            ],
+            [
+              4.8724087,
+              52.3413342
+            ],
+            [
+              4.8724058,
+              52.3413385
+            ],
+            [
+              4.8724028,
+              52.3413427
+            ],
+            [
+              4.8723995,
+              52.3413468
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -51.59157180786133,
+          0,
+          -22.387496948242188
+        ],
+        "max": [
+          19.285202026367188,
+          18.600000381469727,
+          24.922754287719727
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87214346,
+          52.34127761
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 70.87677383422852,
+        "heightMetres": 18.600000381469727,
+        "depthMetres": 47.310251235961914,
+        "depthCoverage": 0.6682238875135864
+      },
+      "triangles": 7499,
+      "bytes": 103764,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "789f64405680b9ea",
+        "buildVersion": 2,
+        "bytes": 53616,
+        "triangles": 3215
+      },
+      "lod2": {
+        "sourceHash": "789f64405680b9ea",
+        "buildVersion": 6,
+        "bytes": 11388,
+        "triangles": 488
+      }
+    },
+    "strawinskypad-100": {
+      "id": "strawinskypad-100",
+      "name": "PI59 (Philips headquarters)",
+      "modelUrl": "./models/strawinskypad-100.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012084650",
+        "tower:NL.IMBAG.Pand.0363100012084650"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86979975,
+          52.34120054
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.2,
+        "widthMetres": 109.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.86979975,
+          52.34120054
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of the BAG 0363100012084650 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/strawinskypad-100-footprints.json, bag-shell-prepare.ts), authored in the building frame 3.1 deg off the RD grid; heights from the 3DBAG LoD2.2 roof parts (CC BY 4.0, before the 2023-2025 rebuild). Fronts from 2025 Gemeente Amsterdam panoramas on every wall (CC BY 4.0). Per wall in scripts/landmarks/strawinskypad-100-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.15
+      },
+      "bagYear": 1974,
+      "materialOverrides": {
+        "concrete": "#dcdcd6",
+        "glass": "#466a72",
+        "canopyGlass": "#2d3c48",
+        "frame": "#5b6266",
+        "dark": "#2f3337",
+        "slate": "#6b6c6a",
+        "blue": "#1f4fa0"
+      },
+      "attribution": {
+        "title": "PI59, Prinses Irenestraat 59 / Strawinskypad 100, Zuidas (office 1974; rebuilt 2023-2025 as the Philips global headquarters)",
+        "author": "Map Recall",
+        "sourceUrl": "https://zuidas.nl/en/blog/2025/08/14/temporary-layout-for-area-around-pi59/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry: the stepped block wrapped in a deep pale concrete frame of slab edges and columns in front of full-height glazing with mullions and transoms, the recessed dark top storey and cornice, PHILIPS on the roof and the north entrance canopy. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8689821,
+              52.3413044
+            ],
+            [
+              4.8690101,
+              52.3410265
+            ],
+            [
+              4.8691974,
+              52.3410337
+            ],
+            [
+              4.8692513,
+              52.3410357
+            ],
+            [
+              4.8692529,
+              52.3410199
+            ],
+            [
+              4.8692547,
+              52.3410026
+            ],
+            [
+              4.8695988,
+              52.341016
+            ],
+            [
+              4.8697088,
+              52.34102
+            ],
+            [
+              4.869704,
+              52.3410695
+            ],
+            [
+              4.869893,
+              52.3410767
+            ],
+            [
+              4.8698979,
+              52.3410274
+            ],
+            [
+              4.8700013,
+              52.3410313
+            ],
+            [
+              4.870179,
+              52.341038
+            ],
+            [
+              4.8703015,
+              52.3410427
+            ],
+            [
+              4.8704031,
+              52.3410465
+            ],
+            [
+              4.8705138,
+              52.3410507
+            ],
+            [
+              4.8705056,
+              52.3411327
+            ],
+            [
+              4.8705136,
+              52.341133
+            ],
+            [
+              4.8705487,
+              52.3411344
+            ],
+            [
+              4.870585,
+              52.3411358
+            ],
+            [
+              4.8705568,
+              52.3414142
+            ],
+            [
+              4.870265,
+              52.3414031
+            ],
+            [
+              4.8702716,
+              52.3413375
+            ],
+            [
+              4.869922,
+              52.3413241
+            ],
+            [
+              4.8699169,
+              52.3413732
+            ],
+            [
+              4.8696463,
+              52.3413629
+            ],
+            [
+              4.8696373,
+              52.341368
+            ],
+            [
+              4.8696265,
+              52.3413714
+            ],
+            [
+              4.8696146,
+              52.3413729
+            ],
+            [
+              4.8696024,
+              52.3413724
+            ],
+            [
+              4.8695909,
+              52.34137
+            ],
+            [
+              4.8695809,
+              52.3413657
+            ],
+            [
+              4.8695731,
+              52.34136
+            ],
+            [
+              4.8694613,
+              52.3413558
+            ],
+            [
+              4.8694678,
+              52.3412908
+            ],
+            [
+              4.8692789,
+              52.3412849
+            ],
+            [
+              4.8692757,
+              52.3413157
+            ],
+            [
+              4.8689821,
+              52.3413044
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -56.16539001464844,
+          0,
+          -23.990747451782227
+        ],
+        "max": [
+          54.0098991394043,
+          22.850000381469727,
+          22.283405303955078
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86979975,
+          52.34120054
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 110.17528915405273,
+        "heightMetres": 22.850000381469727,
+        "depthMetres": 46.274152755737305,
+        "depthCoverage": 0.4241443882285729
+      },
+      "triangles": 6277,
+      "bytes": 91644,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7ea747bf7461b229",
+        "buildVersion": 2,
+        "bytes": 32192,
+        "triangles": 1858
+      },
+      "lod2": {
+        "sourceHash": "7ea747bf7461b229",
+        "buildVersion": 6,
+        "bytes": 8036,
+        "triangles": 261
+      }
     }
   }
 }

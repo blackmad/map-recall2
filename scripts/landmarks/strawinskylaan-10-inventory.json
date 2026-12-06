@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "id": "strawinskylaan-10",
+ "pand": "0363100012070306",
+ "brief": "scripts/landmarks/strawinskylaan-10-brief.md",
+ "signature": [
+  "s-white-module",
+  "s-stair-slot",
+  "s-charcoal-end",
+  "s-freshfields"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 68.4,
+   "centre": [
+    4.871888,
+    52.341463
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01442",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-white-module",
+     "kind": "window-shape",
+     "where": "north front: the same white module and glazed storey; charcoal end at the east",
+     "approxSizeM": [
+      68,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_01442",
+     "how": "whiteOps() and the dark block"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 68.3,
+   "centre": [
+    4.8719275,
+    52.3410755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01833",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-white-module",
+     "kind": "window-shape",
+     "where": "white-panelled Strawinskylaan front: glazed storey, two punched storeys in a 7.3 m module of narrow light, four-light window, narrow light; blank attic band",
+     "approxSizeM": [
+      54,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "whiteOps(): set-in openings with grey frames"
+    },
+    {
+     "id": "s-stair-slot",
+     "kind": "other",
+     "where": "full-height blue glass stair slot between the white block and the charcoal end, rising over the roof",
+     "approxSizeM": [
+      2.7,
+      18.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "opening with canopyGlass back and transoms; glass stair head above the roof"
+    },
+    {
+     "id": "s-glazed-bay",
+     "kind": "window-shape",
+     "where": "white-framed glazed bay standing out of the south front at its west end, glazed storey to parapet",
+     "approxSizeM": [
+      4.5,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "glazedBay(): 1.2 m white box with glass front and floor bands"
+    },
+    {
+     "id": "s-charcoal-end",
+     "kind": "window-shape",
+     "where": "charcoal east end: large deep-set windows with pale reveals in a two-column grid",
+     "approxSizeM": [
+      14,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "dark block, 1.0 m deep openings, stone reveals"
+    },
+    {
+     "id": "s-freshfields",
+     "kind": "lettering",
+     "where": "FRESHFIELDS in white capitals on the parapet of the charcoal end",
+     "approxSizeM": [
+      6,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "blockLetters pixel capitals, not the firm typeface"
+    },
+    {
+     "id": "s-semi-basement",
+     "kind": "window-shape",
+     "where": "low semi-basement windows behind the Strawinskylaan railings",
+     "approxSizeM": [
+      54,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "how": "one row of low openings"
+    },
+    {
+     "id": "s-graffiti-wall",
+     "kind": "other",
+     "where": "graffiti-covered retaining wall and railings of the raised Strawinskylaan in front",
+     "approxSizeM": [
+      68,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_01833",
+     "skip": {
+      "reason": "not-visible",
+      "note": "part of the street embankment outside the BAG ring, not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 43.1,
+   "centre": [
+    4.871407,
+    52.3412505
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000255_pano_0000_003242",
+   "capturedAt": "2017-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "w-white-module",
+     "kind": "window-shape",
+     "where": "west end: the white module over the glazed storey",
+     "approxSizeM": [
+      43,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000255_pano_0000_003242",
+     "how": "whiteOps()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 14.9,
+   "centre": [
+    4.872421,
+    52.341161
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01187",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-bow",
+     "kind": "other",
+     "where": "charcoal east front with a shallow bow in the middle",
+     "approxSizeM": [
+      14,
+      15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_10-56-07_01187",
+     "how": "BAG ring bow points, plain charcoal on the bow"
+    }
+   ]
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 14.8,
+   "centre": [
+    4.8723955,
+    52.3414155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01125",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-charcoal",
+     "kind": "window-shape",
+     "where": "charcoal east front with deep-set windows",
+     "approxSizeM": [
+      15,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_01125",
+     "how": "dark block grid"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "europe-re.com: Aviva Investors acquires Strawinskylaan 10",
+   "url": "https://europe-re.com/aviva-investors-acquires-amsterdam-office-building-nl/68122",
+   "licence": "fact citation"
+  }
+ ]
+}

@@ -7867,5 +7867,41 @@
    "bytes": 29836,
    "triangles": 1444
   }
+ },
+ "parnassusweg-220": {
+  "sourceHash": "5a9d5f10b23f5ea2",
+  "buildVersion": 2,
+  "bytes": 69220,
+  "triangles": 4745,
+  "lod2": {
+   "sourceHash": "5a9d5f10b23f5ea2",
+   "buildVersion": 6,
+   "bytes": 20924,
+   "triangles": 1391
+  }
+ },
+ "strawinskylaan-10": {
+  "sourceHash": "789f64405680b9ea",
+  "buildVersion": 2,
+  "bytes": 53616,
+  "triangles": 3215,
+  "lod2": {
+   "sourceHash": "789f64405680b9ea",
+   "buildVersion": 6,
+   "bytes": 11388,
+   "triangles": 488
+  }
+ },
+ "strawinskypad-100": {
+  "sourceHash": "7ea747bf7461b229",
+  "buildVersion": 2,
+  "bytes": 32192,
+  "triangles": 1858,
+  "lod2": {
+   "sourceHash": "7ea747bf7461b229",
+   "buildVersion": 6,
+   "bytes": 8036,
+   "triangles": 261
+  }
  }
 }
