@@ -2,6 +2,8 @@ import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab} from './nearbar-kit';
 import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {boxBand, buildHandBlock, longBand, type Front, type P2, type Seg, type Src, type Win, type Zone} from './hand-block-kit';
+import {weldTJunctions} from './canal-front-kit';
+import {levelToCommonGround, snapAcrossPands} from './multi-pand-shell-prepare';
 import noordSource from './harmoniehof-noord-footprints.json';
 import zuidSource from './harmoniehof-zuid-footprints.json';
 
@@ -34,7 +36,13 @@ import zuidSource from './harmoniehof-zuid-footprints.json';
  * Not modelled: the tapering corner buttresses, window bars in the fanlights, the grey gutter, downpipes, the ivy, and one
  * first-floor light (GATE_HOLDOUTS).
  */
-type Shell = Src & {nativeRings: number[][][]; facadeRings: number[][][]; surfacePand: number[]};
+type Shell = Src & {nativeRings: number[][][]; facadeRings: number[][][]; surfacePand: number[]; groundsNAP?: number[]};
+
+/** The merged shell on one ground with its T-junctions welded, so neighbouring panden share their seam edges. */
+export function healShell(src: Shell): Shell {
+  const level = src.groundsNAP ? levelToCommonGround(src.surfaces, src.surfacePand, src.groundsNAP) : src.surfaces;
+  return {...src, surfaces: weldTJunctions(snapAcrossPands(level, src.surfacePand) as never) as never};
+}
 
 const BRICK: Col = 'brick', PLINTH: Col = 'greyBrick', WHITE: Col = 'stone', FRAME: Col = 'frame', TILE: Col = 'red', ZINC: Col = 'slate', DOOR: Col = 'dark';
 const PLINTH_TOP = 0.9;
@@ -235,7 +243,8 @@ function chimneys(b: BuildingTools, src: Shell) {
   });
 }
 
-function buildHarmoniehof(b: BuildingTools, src: Shell, tag: string) {
+function buildHarmoniehof(b: BuildingTools, raw: Shell, tag: string) {
+  const src = healShell(raw);
   const fronts = outerRuns(src).map((e, i) => front(`${tag}${i + 1}`, e, eaves(src, e)));
   buildHandBlock(b, {
     src, fronts, wall: BRICK, roof: TILE, ledge: BRICK, setbackAbove: 9.0, setbackColour: BRICK,

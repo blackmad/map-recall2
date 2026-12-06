@@ -58,6 +58,58 @@ export function dropPartyWalls(rings: number[][][], surfaces: Surf[][]): {surfac
   return {surfaces: out, pandOf, dropped};
 }
 
+/**
+ * Put every pand's surfaces on the first pand's ground: the merged source keeps y above each pand's own 3DBAG ground, which
+ * differs by up to 17 cm along a Harmoniehof block, so the eaves, roofs and seam walls of neighbours missed by that much and
+ * the mesh opened along every pand seam (2026-12-06: 1,934 open loops on harmoniehof-zuid). Vertices above `foot` m are
+ * raised by the pand's ground minus the reference ground; the foot stays at 0 so the block still stands on the pavement.
+ * With one ground (or equal grounds) the surfaces come back unchanged. Pure.
+ */
+export function levelToCommonGround(surfaces: Surf[], pandOf: number[], groundsNAP: number[], foot = 0.5): Surf[] {
+  const ref = groundsNAP[0] ?? 0;
+  return surfaces.map((s, i) => {
+    const dy = r3((groundsNAP[pandOf[i]] ?? ref) - ref);
+    if (!dy) return s;
+    return {...s, rings: s.rings.map(r => r.map(p => (p[1] > foot ? [p[0], r3(p[1] + dy), p[2]] : p)))};
+  });
+}
+
+/**
+ * Close the seams between panden: 3DBAG models every pand on its own, so where two meet their wall ends, eaves and hip
+ * corners sit a few centimetres apart and the merged mesh shows a sliver crack (harmoniehof-zuid's 12.5 m vertical loops at
+ * the ridge-height party walls, 2026-12-06). Vertices of different panden within `tol` m of each other (in 3D) are moved to
+ * their common mean; vertices of one pand alone are never moved. Pure.
+ */
+export function snapAcrossPands(surfaces: Surf[], pandOf: number[], tol = 0.08): Surf[] {
+  const pts: {p: number[]; k: number}[] = [];
+  const keyOf = (p: number[]) => p.map(v => v.toFixed(4)).join(',');
+  const index = new Map<string, number>();
+  surfaces.forEach((s, i) => s.rings.forEach(r => r.forEach(p => { const key = `${pandOf[i]}|${keyOf(p)}`; if (!index.has(key)) { index.set(key, pts.length); pts.push({p, k: pandOf[i]}); } })));
+  const parent = pts.map((_, i) => i);
+  const find = (i: number): number => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const grid = new Map<string, number[]>(), cell = (v: number) => Math.floor(v / tol);
+  pts.forEach(({p}, i) => { const g = `${cell(p[0])},${cell(p[1])},${cell(p[2])}`; (grid.get(g) ?? grid.set(g, []).get(g)!).push(i); });
+  pts.forEach(({p, k}, i) => {
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+      for (const j of grid.get(`${cell(p[0]) + dx},${cell(p[1]) + dy},${cell(p[2]) + dz}`) ?? []) {
+        if (j <= i || pts[j].k === k) continue;
+        const q = pts[j].p;
+        if (Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) <= tol) parent[find(i)] = find(j);
+      }
+    }
+  });
+  const groups = new Map<number, number[]>();
+  pts.forEach((_, i) => { const r = find(i); (groups.get(r) ?? groups.set(r, []).get(r)!).push(i); });
+  const moved = new Map<number, number[]>();
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    const m = [0, 1, 2].map(c => r3(g.reduce((a, i) => a + pts[i].p[c], 0) / g.length));
+    for (const i of g) moved.set(i, m);
+  }
+  if (!moved.size) return surfaces;
+  return surfaces.map((s, i) => ({...s, rings: s.rings.map(r => r.map(p => moved.get(index.get(`${pandOf[i]}|${keyOf(p)}`)!) ?? p))}));
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const ID = process.argv[2], PANDS = (process.argv[3] ?? '').split(',').filter(Boolean), OUT = process.argv[4] ?? `scripts/landmarks/${ID}-footprints.json`;
   if (!ID || !PANDS.length) { console.error('usage: multi-pand-shell-prepare.ts <id> <pand,...> [out.json]'); process.exit(2); }

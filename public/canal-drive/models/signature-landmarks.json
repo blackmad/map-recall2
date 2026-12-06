@@ -153083,13 +153083,13 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -8.684782981872559,
+          -8.686760902404785,
           -5.9604645663569045e-9,
           -19.99659538269043
         ],
         "max": [
-          169.9008026123047,
-          14.071000099182129,
+          169.90003967285156,
+          13.92300033569336,
           68.01722717285156
         ]
       },
@@ -153104,25 +153104,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 178.58558559417725,
-        "heightMetres": 14.071000105142593,
+        "widthMetres": 178.58680057525635,
+        "heightMetres": 13.923000341653823,
         "depthMetres": 88.01382255554199,
         "depthCoverage": 0.4964118587453017
       },
-      "triangles": 26926,
-      "bytes": 357936,
+      "triangles": 26112,
+      "bytes": 352244,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "96ab6a43eefc41c2",
+        "sourceHash": "c1f4f65291579725",
         "buildVersion": 2,
-        "bytes": 98808,
-        "triangles": 6417
+        "bytes": 95544,
+        "triangles": 6146
       },
       "lod2": {
-        "sourceHash": "96ab6a43eefc41c2",
+        "sourceHash": "c1f4f65291579725",
         "buildVersion": 6,
-        "bytes": 29320,
-        "triangles": 1491
+        "bytes": 30320,
+        "triangles": 1499
       }
     },
     "harmoniehof-zuid": {
@@ -155617,11 +155617,11 @@
         "min": [
           -8.555513381958008,
           -5.9604645663569045e-9,
-          -19.81689453125
+          -19.81700897216797
         ],
         "max": [
           170.56494140625,
-          13.961999893188477,
+          13.932000160217285,
           68.15153503417969
         ]
       },
@@ -155637,24 +155637,24 @@
       },
       "extent": {
         "widthMetres": 179.120454788208,
-        "heightMetres": 13.96199989914894,
-        "depthMetres": 87.96842956542969,
-        "depthCoverage": 0.49392717330392866
+        "heightMetres": 13.93200016617775,
+        "depthMetres": 87.96854400634766,
+        "depthCoverage": 0.49392781586944223
       },
-      "triangles": 28023,
-      "bytes": 371972,
+      "triangles": 27347,
+      "bytes": 368224,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9e2c31eb2507db52",
+        "sourceHash": "0e8f157eafc3a61c",
         "buildVersion": 2,
-        "bytes": 103572,
-        "triangles": 6788
+        "bytes": 101780,
+        "triangles": 6564
       },
       "lod2": {
-        "sourceHash": "9e2c31eb2507db52",
+        "sourceHash": "0e8f157eafc3a61c",
         "buildVersion": 6,
-        "bytes": 29292,
-        "triangles": 1500
+        "bytes": 30332,
+        "triangles": 1499
       }
     }
   }

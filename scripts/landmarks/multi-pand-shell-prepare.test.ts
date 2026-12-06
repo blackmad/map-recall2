@@ -32,3 +32,23 @@ test('Harmoniehof bays: an erker face carries one wide bay, a recess door / wide
   assert.deepEqual(five.map(b => b.wide), [true, false, true, false, true]);
   assert.ok(Math.abs(five[2].s - 8) < 1e-9);
 });
+
+test('levelToCommonGround raises a pand above its foot by its ground difference; equal grounds change nothing', async () => {
+  const {levelToCommonGround} = await import('./multi-pand-shell-prepare.ts');
+  const s = [wall(0, 0, 10, 0, 9), wall(10, 0, 20, 0, 9)];
+  assert.deepEqual(levelToCommonGround(s, [0, 1], [0.4, 0.4]), s);
+  const out = levelToCommonGround(s, [0, 1], [0.4, 0.5]);
+  assert.equal(out[0], s[0]);
+  assert.deepEqual(out[1].rings[0].map(p => p[1]), [9.1, 0, 0, 9.1]);
+});
+
+test('snapAcrossPands closes a seam between panden but never moves one pand on its own', async () => {
+  const {snapAcrossPands} = await import('./multi-pand-shell-prepare.ts');
+  const a = wall(0, 0, 10, 0, 9), b = wall(10.04, 0, 20, 0, 9);
+  const [sa, sb] = snapAcrossPands([a, b], [0, 1]);
+  assert.deepEqual(sa.rings[0][2], [10.02, 0, 0]);
+  assert.deepEqual(sb.rings[0][0], [10.02, 9, 0]);
+  assert.deepEqual(sa.rings[0][0], [0, 9, 0]);
+  const same = [wall(0, 0, 10, 0, 9), wall(10.04, 0, 20, 0, 9)];
+  assert.deepEqual(snapAcrossPands(same, [0, 0]), same);
+});

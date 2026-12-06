@@ -736,8 +736,28 @@ function snapPartOpenings(id:string){
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
 const NORMAL8_IDS=new Set(['stadhuis']);
+// Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
+// (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
+const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid']);
+function dropNeedles(id:string){
+ if(!THIN_SLIVER_IDS.has(id))return;
+ let n=0;
+ for(const part of parts){
+  const g=part.g.index?part.g.toNonIndexed():part.g,p=g.getAttribute('position').array,keep:number[]=[];
+  for(let t=0;t<p.length/9;t++){const a=t*9,ux=p[a+3]-p[a],uy=p[a+4]-p[a+1],uz=p[a+5]-p[a+2],vx=p[a+6]-p[a],vy=p[a+7]-p[a+1],vz=p[a+8]-p[a+2];
+   const area2=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx),edge=Math.max(Math.hypot(ux,uy,uz),Math.hypot(vx,vy,vz),Math.hypot(vx-ux,vy-uy,vz-uz));
+   if(area2>=1e-3*edge)keep.push(t);}
+  if(keep.length===p.length/9)continue;
+  n+=p.length/9-keep.length;
+  const ng=new T.BufferGeometry();
+  for(const name of Object.keys(g.attributes)){const at=g.getAttribute(name),arr:number[]=[];for(const t of keep)for(let k=0;k<3;k++)for(let c=0;c<at.itemSize;c++)arr.push(at.array[(t*3+k)*at.itemSize+c]);ng.setAttribute(name,new T.Float32BufferAttribute(arr,at.itemSize));}
+  ng.computeBoundingBox();ng.computeBoundingSphere();part.g=ng;
+ }
+ console.log(id,'needles dropped',n);
+}
 async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true){
  triReport(id);
+ if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
