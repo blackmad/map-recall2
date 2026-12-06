@@ -1,0 +1,221 @@
+{
+ "about": "What's New 2026-12-06 round 5 (tests/e2e/whats-new-pair.spec.ts). before.ref 0d00e9f4f0 is main before the round-5 build. Own engine, cockpit view, HUD off; every standpoint is on a streets-routing.json way, faced at the model centre. Parnassusweg 220 from the Parnassusweg SE of its east front; Strawinskylaan 10 and Strawinskypad 100 from the Strawinskylaan to their SE; Oosterdokseiland wonen from the Oosterdoksstraat to the NE (from the Oosterdokskade the DoubleTree block hides most of it); John Blankenstein toren from the Zuider IJdijk to its east; Weesperstraat 284 from the Weesperstraat to its north; Republica from the Papaverweg to its west; Bos en Lommerplein kantoor from the A10 (Ringweg-West) south of it, so the truss front faces the camera (the north side, from the Bos en Lommerplein, shows a plain slab).",
+ "pairs": [
+  {
+   "name": "parnassusweg-220",
+   "centre": [
+    4.86767094,
+    52.34107816
+   ],
+   "standDeg": 105.27,
+   "standM": 59.6,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.55
+  },
+  {
+   "name": "strawinskylaan-10",
+   "centre": [
+    4.87214346,
+    52.34127761
+   ],
+   "standDeg": 140.97,
+   "standM": 62.6,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "strawinskypad-100",
+   "centre": [
+    4.86979975,
+    52.34120054
+   ],
+   "standDeg": 137.79,
+   "standM": 63.8,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "oosterdokseiland-wonen",
+   "centre": [
+    4.9063567,
+    52.37625399
+   ],
+   "standDeg": 42.72,
+   "standM": 51.5,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.5
+  },
+  {
+   "name": "john-blankenstein-toren",
+   "centre": [
+    4.96481926,
+    52.37593175
+   ],
+   "standDeg": 80.34,
+   "standM": 87.6,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.55
+  },
+  {
+   "name": "weesperstraat-284",
+   "centre": [
+    4.90578792,
+    52.36404709
+   ],
+   "standDeg": 1.03,
+   "standM": 58.7,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "republica",
+   "centre": [
+    4.90674139,
+    52.39689543
+   ],
+   "standDeg": 263.32,
+   "standM": 88.1,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  },
+  {
+   "name": "bos-en-lommerplein-kantoor",
+   "centre": [
+    4.84400571,
+    52.37756245
+   ],
+   "standDeg": 192.71,
+   "standM": 67.7,
+   "before": {
+    "ref": "0d00e9f4f0"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.6
+  }
+ ]
+}
