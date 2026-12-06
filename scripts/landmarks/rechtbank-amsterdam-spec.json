@@ -1,0 +1,23 @@
+{
+ "name": "Rechtbank Amsterdam",
+ "heightMetres": 54.2,
+ "galleryView": {"theta": 2.4, "phi": 1.1},
+ "bagYear": 2021,
+ "surveyedSource": "Vertex average of the BAG 0363100012252557 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/rechtbank-amsterdam-footprints.json, bag-shell-prepare.ts); the two interlocking blocks, light wells and heights from the 3DBAG LoD2.2 roof (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas recording_2025-09-29_16-00-26_00645 (west), recording_2025-09-29_16-00-26_00668 (north), recording_2025-09-29_14-53-32_02346 and _02354 (east, south-east garden) (CC BY 4.0). Design facts: baunetzwissen.de 'Gerichtsgebäude in Amsterdam', nl.wikipedia 'Rechtbank Amsterdam'. Per wall in scripts/landmarks/rechtbank-amsterdam-inventory.json.",
+ "materialOverrides": {
+  "bronze": "#3e3d39",
+  "glass": "#6d93a6",
+  "stone": "#d8d6ce",
+  "slate": "#5c5e60",
+  "green": "#71885a",
+  "blue": "#5c7f93"
+ },
+ "attribution": {
+  "title": "Rechtbank Amsterdam, Parnassusweg 280, Zuidas (KAAN Architecten, completed 2020, in use 2021)",
+  "author": "Map Recall",
+  "sourceUrl": "https://nl.wikipedia.org/wiki/Rechtbank_Amsterdam",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry: the two interlocking 54 m blocks with their light wells, the dark bronze frame grid that densifies upwards in three sections (wide public-floor panes, half-bay transition floors, narrow office fins), the pale stone fins on the south-east garden, the stone parapet round the open corners, the pond and a simplified stooping figure for Nicole Eisenman's 'Love or Generosity'. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+ }
+}

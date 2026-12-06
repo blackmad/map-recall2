@@ -1,0 +1,217 @@
+{
+ "schemaVersion": 1,
+ "id": "rechtbank-amsterdam",
+ "pand": "0363100012252557",
+ "brief": "scripts/landmarks/rechtbank-amsterdam-brief.md",
+ "signature": [
+  "grid-densifies",
+  "interlocking-blocks",
+  "stone-fins",
+  "eisenman-sculpture"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 107.6,
+   "centre": [
+    4.867391,
+    52.339601
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama: south front inferred as the same grid."
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 107.2,
+   "centre": [
+    4.867307,
+    52.340387
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_16-00-26_00668",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-grid",
+     "kind": "window-shape",
+     "where": "north front: the same three-section grid",
+     "approxSizeM": [
+      63,
+      54
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_16-00-26_00668",
+     "how": "as the west front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 87.6,
+   "centre": [
+    4.8665625,
+    52.339964
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_16-00-26_00645",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "grid-densifies",
+     "kind": "window-shape",
+     "where": "whole front: dark bronze frame grid in three sections, wide panes low, half-bay transition rows, narrow fins at the top",
+     "approxSizeM": [
+      64,
+      54
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_16-00-26_00645",
+     "how": "gridOpenings() rows BASE (4.5 m bay), MID (2.25 m), UPPER (1.125 m) cut 0.35-0.6 m into the bronze frame wall"
+    },
+    {
+     "id": "interlocking-blocks",
+     "kind": "other",
+     "where": "the south-west block stands forward of the north-east block on the west side",
+     "approxSizeM": [
+      85,
+      54
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_16-00-26_00645",
+     "how": "one union block with the 3DBAG outline, two light wells"
+    },
+    {
+     "id": "stone-parapet",
+     "kind": "other",
+     "where": "pale stone parapet wall round the open north-west corner",
+     "approxSizeM": [
+      60,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_16-00-26_00645",
+     "how": "parcel block 1.8 m on the BAG ring, green top"
+    }
+   ]
+  },
+  {
+   "tag": "w04-86",
+   "bearing": 86,
+   "lengthM": 44,
+   "centre": [
+    4.8681155,
+    52.34022
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_02346",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-grid",
+     "kind": "window-shape",
+     "where": "east front of the north-east block: the same grid",
+     "approxSizeM": [
+      44,
+      54
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_02346",
+     "how": "as the west front"
+    }
+   ]
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 43.7,
+   "centre": [
+    4.868159,
+    52.339827
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_02354",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-fins",
+     "kind": "colonnade",
+     "where": "pale stone fins over the public floors on the fronts facing the south-east garden",
+     "approxSizeM": [
+      40,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_02354",
+     "how": "stoneFins(): 0.6 m bars on every pier line, 0.55 m proud, to 21.9 m, the public floors"
+    },
+    {
+     "id": "eisenman-sculpture",
+     "kind": "sculpture",
+     "where": "Nicole Eisenman's bronze 'Love or Generosity', a stooping figure about 5 m tall by the pond",
+     "approxSizeM": [
+      3,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_02354",
+     "how": "five bronze boxes: legs, hips, bent torso, low head"
+    },
+    {
+     "id": "pond",
+     "kind": "other",
+     "where": "rectangular pond on the garden terrace",
+     "approxSizeM": [
+      16,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_14-53-32_02354",
+     "how": "flat blue slab on the terrace"
+    },
+    {
+     "id": "bagel-sign",
+     "kind": "sign",
+     "where": "a café sign on a lamp post",
+     "approxSizeM": [
+      1,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_14-53-32_02354",
+     "skip": {
+      "reason": "too-small",
+      "note": "street furniture"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "baunetzwissen Gerichtsgebäude in Amsterdam",
+   "url": "https://www.baunetzwissen.de/drucken/gerichtsgebaeude-in-amsterdam-8231951",
+   "licence": "facts only"
+  },
+  {
+   "name": "Wikipedia Rechtbank Amsterdam",
+   "url": "https://nl.wikipedia.org/wiki/Rechtbank_Amsterdam",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
