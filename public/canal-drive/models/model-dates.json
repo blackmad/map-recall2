@@ -2931,6 +2931,21 @@
       "version": "344d8660b596c5ec",
       "dateSource": "asset-update"
     },
+    "haarlemmerhof-molenwerf": {
+      "updatedAt": "2026-12-06T19:12:16.929Z",
+      "version": "5866ba8ec7e5477d",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerhof-molenwerf.lod1": {
+      "updatedAt": "2026-12-06T18:52:36.248Z",
+      "version": "e50ccfd4d9ca1705",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerhof-molenwerf.lod2": {
+      "updatedAt": "2026-12-06T18:52:59.478Z",
+      "version": "3cb3ccbff2ffa5bc",
+      "dateSource": "asset-update"
+    },
     "haarlemmermeerstation": {
       "updatedAt": "2026-10-20T10:12:58.022Z",
       "version": "97b1826e46a10dff",

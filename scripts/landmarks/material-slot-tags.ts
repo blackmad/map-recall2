@@ -1390,6 +1390,24 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#3b3f42', why: 'the dark grey window frames (all crops)'},
   },
+  // Lane big-molenwerf-20261206: Haarlemmerhof, Molenwerf 12-24 (1992). Crops in artifacts/landmark-briefs/haarlemmerhof-molenwerf.
+  'haarlemmerhof-molenwerf': {
+    brick: {slot: 'brick', measured: '#4f3734', why: 'the dark purple-red brick (2022 overcast w19 thumbnail #55423e-#5a443e, 2018 dusk w30 #3a2a29-#433332; the first camera-matched render at #5a443e read lighter and browner than the sunlit 2025 w28 photo)'},
+    stone: {slot: 'stone', measured: '#b5aa94', why: 'the cream stone bays, panel bands and window surrounds (w19 overcast #b1a48c; w28 sunlit reads bluish)'},
+    white: {slot: 'frame', measured: '#d9d5c8', why: 'palette name only: the white window casements'},
+    pink: {slot: 'paint', measured: '#e9e6de', why: 'palette name only: the white letters of the Kennedy Van der Laan sign (w19/w28), a cover on the cornice band'},
+    greyBrick: {slot: 'stucco', measured: '#6b605c', why: 'palette name only: the grey-brown cladding of the service recess (w30: 1.3x lighter, less red than the brick)'},
+    bronze: {slot: 'brick', measured: '#5d6466', why: 'palette name only: the grey brick of the re-clad east end (w05 2025 #46585c-#485a5d in sun-shade)'},
+    frame: {slot: 'frame', measured: '#4f5a3e', why: 'the olive window frames of the re-clad east end (w05)'},
+    ochre: {slot: 'paint', measured: '#2f3331', why: 'palette name only: the dark parking podium walls (w01/w02/w11 crops)'},
+    dark: {slot: 'paint', measured: '#2f3331', why: 'palette name only: dark frames of the service recess'},
+    red: {slot: 'paint', measured: '#9c3a3c', why: 'palette name only: the red sun awnings (w05/w06/w08)'},
+    green: {slot: 'paint', measured: '#5d6b45', why: 'palette name only: the grass on the podium deck'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    slate: {slot: 'slate', measured: '#7f8385', why: 'the grey zinc hipped roofs (w19 #848990, w30 #7a7d7d)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+
   // Lane big-r4-20261206: Volewijkshof (Noord, 2016). Crops in artifacts/landmark-briefs/volewijkshof (landmark-brief.ts).
   volewijkshof: {
     brick: {slot: 'brick', measured: '#6a4f49', why: 'the dark red-brown brick (2024 overcast crops w01/w02 warm-pixel medians #6c635e-#676360, low saturation; 2025 sunlit panoramas read it red-brown, the tower in shade #4b3035)'},

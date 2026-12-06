@@ -129,8 +129,8 @@ export function split(surfaces: Surf[], F: Frame, key: 'y' | 't', cuts: number[]
   return out;
 }
 
-/** Cut `wins` into the walls of F; emits faces in their piece colour, reveals the same, backs, frames and mullions. */
-export function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: (w: Surf) => Col): {rest: Surf[]; dropped: number; missed: number[][]} {
+/** Cut `wins` into the walls of F; emits faces in their piece colour, reveals the same, backs, frames and mullions (`onBack`: per drawn back, its window index and triangles). */
+export function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: (w: Surf) => Col, onBack?: (k: number, back: LocalTri[]) => void): {rest: Surf[]; dropped: number; missed: number[][]} {
   // a window with a roof standing in front of it (a lower volume, a setback's terrace above its sill) is not drawn
   const blocked = (w: Win) => [0.3, 0.8].some(k => {
     const t = (w.t0 + w.t1) / 2, h = roofHeightAt(surfaces as Surface[], F.origin[0] + F.tangent[0] * t + F.n[0] * k, F.origin[1] + F.tangent[1] * t + F.n[1] * k);
@@ -147,6 +147,8 @@ export function cut(s: Soup, surfaces: Surf[], F: Frame, wins: Win[], colourOf: 
       s.local(win.back ?? 'glass', F, 0, tris);
       // the frame 4.5 cm proud of the back, on the back's own offset (the wall's fitted plane at the window centre)
       if (win.frame) frame(s, F, 0, win, tris[0][0][2] + 0.045);
+      // `onBack` (optional): the caller draws its own joinery on the back's fitted offset
+      onBack?.(k, tris);
     }
   }
   return {rest, dropped: taken.filter(t => !t).length, missed: wins.filter((_, k) => !taken[k]).map(w => [w.t0, w.t1, w.y0, w.y1])};

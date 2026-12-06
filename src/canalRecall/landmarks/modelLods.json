@@ -7867,5 +7867,17 @@
    "bytes": 29836,
    "triangles": 1444
   }
+ },
+ "haarlemmerhof-molenwerf": {
+  "sourceHash": "5866ba8ec7e5477d",
+  "buildVersion": 2,
+  "bytes": 139516,
+  "triangles": 10066,
+  "lod2": {
+   "sourceHash": "5866ba8ec7e5477d",
+   "buildVersion": 6,
+   "bytes": 48752,
+   "triangles": 2395
+  }
  }
 }

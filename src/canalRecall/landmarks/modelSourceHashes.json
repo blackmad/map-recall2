@@ -1,5 +1,5 @@
 {
-  "toolchain": "9f0a8598b4ba13021c24800e609b7a25d773845f4976dbbe0a5dfde85bbb6d60",
+  "toolchain": "0eee9986aac332a2485a8c9921b23a1a09d917c5d3f954336a225aa5c0ad7ebb",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -204,6 +204,7 @@
     "grasweg-116": "2a09ad936dcfce98b615577c4d06a26fc04118da736fa57ddc0893012cc1f13f",
     "groot-melkhuis": "207228b45667d7a686ea9f833ccfa54d5172ab1ec639333772a7382be285f54c",
     "groote-museum": "40f46a1f96c267961c8cc337767d411ed01f5be457e20ca97b9bf2df73f6d5b2",
+    "haarlemmerhof-molenwerf": "facf825cdbccec9d9e1a70f110111bdf3d81225fd510fc1326cc9889edd6c5d3",
     "haarlemmermeerstation": "d3756b1d9d996e5a17543738cfc701413207dc87dda7b51165c2e8b443a9efb5",
     "haarlemmerpoort": "fdf2370e4bb5cf0a51082f30f4d500736b36acf073f77e53a9772bb8c29a8c78",
     "haarlemmerweg-333": "20ab8f1fc3112749cd976b07b3a840204756031cd22ec6aa8b3b775a695135da",
