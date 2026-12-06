@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "hoofdweg-wijdeveld-west",
+ "signature": [
+  "attic-band",
+  "roof-vents",
+  "paired-doors",
+  "jvg-corner",
+  "stair-tower"
+ ],
+ "walls": [
+  {
+   "tag": "hoofdweg-73",
+   "bearing": 73,
+   "lengthM": 257,
+   "evidence": "photo",
+   "panoId": "b_20241206_1245_Track05_Sphere_00164",
+   "capturedAt": "2024-12-06",
+   "checked": true,
+   "note": "Hoofdweg 321-403: read from the block-face intake strip of the whole west side (staging/block-face/bw-wijd-w/strip.jpg, 40 px/m, panoramas of 2024-12-06)",
+   "items": [
+    {
+     "id": "attic-band",
+     "kind": "window-shape",
+     "where": "one continuous glazed attic storey (10.4-12.3 m) of narrow white-framed lights between white posts, a rail at 11.15 m, over the whole row and round its rounded ends",
+     "approxSizeM": [
+      222,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "white band with set-in 0.9 m lights at 1.2 m pitch (transom at the rail line); the rounded ends take the same band (zoned walls)"
+    },
+    {
+     "id": "roof-vents",
+     "kind": "other",
+     "where": "one pointed zinc vent per house standing over the steep tiled roof face, its dark flue running down the face",
+     "approxSizeM": [
+      0.6,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "dark flue box and a flattened four-sided pointed cap, one per house"
+    },
+    {
+     "id": "roof-face",
+     "kind": "other",
+     "where": "the steep tile-hung roof face over the attic band (12.3-15.6 m), drawn by 3DBAG as wall",
+     "approxSizeM": [
+      222,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "tile-coloured band on the rebuilt front wall"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "double teal doors in pairs either side of the party wall, wide three-light windows, grey concrete piers between",
+     "approxSizeM": [
+      12,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "set-in doors (teal back) and windows by house parity, concrete pier slabs 0.12 m proud"
+    },
+    {
+     "id": "cornice-ledge",
+     "kind": "other",
+     "where": "concrete ledge at 9.45 m, the tile-hung fascia and the attic storey's projecting sill (shadow line)",
+     "approxSizeM": [
+      222,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "grey ledge band 0.12 m proud, tile band, dark sill box 0.3 m proud"
+    },
+    {
+     "id": "window-rows",
+     "kind": "window-shape",
+     "where": "two storeys of two-light windows with top lights, three per 6 m house",
+     "approxSizeM": [
+      222,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "set-in 1.3 m windows (2 lights, transom) at 2 m pitch"
+    },
+    {
+     "id": "rounded-ends",
+     "kind": "other",
+     "where": "the row ends round over the low links, the attic band and roof face curving with it",
+     "approxSizeM": [
+      3,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "3DBAG massing; the curve is the shell's facets, the end walls take the attic band"
+    },
+    {
+     "id": "jvg-corner",
+     "kind": "tower",
+     "where": "Hoofdweg 399-403: shops, a glass band over them (2.3-3.5 m), a projecting white window band (4.9-6.7 m) round the rounded end, two storeys of windows, a tall blank parapet to 16.5 m with three vents",
+     "approxSizeM": [
+      20,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00133",
+     "how": "corner segment bands with shop openings, glass-band and window-band openings, white head and sill bands 0.55 m proud, vents"
+    },
+    {
+     "id": "link-bay",
+     "kind": "balcony-ironwork",
+     "where": "a small projecting white glazed bay over Hoofdweg 397-399 at the second floor",
+     "approxSizeM": [
+      3.4,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00133",
+     "how": "drawn on the corner block's wall only (237.3-239.2 m): a white box 0.8 m proud, 8.0-9.55 m, its glazing not cut; the half over the link (set back in 3DBAG) is left out"
+    },
+    {
+     "id": "shop-signs",
+     "kind": "sign",
+     "where": "shop names and posters in the corner shops",
+     "approxSizeM": [
+      6,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00133",
+     "skip": {
+      "reason": "too-small",
+      "note": "lettering unreadable at street distance"
+     }
+    },
+    {
+     "id": "links",
+     "kind": "other",
+     "where": "low links at Hoofdweg 321 and 397: two storeys at the street, a set-back third with small windows",
+     "approxSizeM": [
+      9,
+      10.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_1245_Track05_Sphere_00164",
+     "how": "front to the 3DBAG wall top (7 m) with the row's ground and first-floor openings; the set-back storey takes the inferred grid"
+    }
+   ]
+  },
+  {
+   "tag": "jvg-343",
+   "bearing": 343,
+   "lengthM": 16,
+   "evidence": "photo",
+   "panoId": "b_20250114_1307_Track15_Sphere_00411",
+   "capturedAt": "2025-01-14",
+   "checked": true,
+   "note": "Jan van Galenstraat 291-293: block-face intake strip staging/block-face/bw-wijd-jvg/strip.jpg (2025-01-14); Jan van Galenstraat 295-297 (BAG 0363100012121983, ordekaart 14940) is a different, later building with balconies and is not modelled",
+   "items": [
+    {
+     "id": "stair-tower",
+     "kind": "tower",
+     "where": "Jan van Galenstraat 293: the 21 m staircase tower with five wide three-light windows over a shop and a glazed lantern at the top",
+     "approxSizeM": [
+      6.1,
+      21.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1307_Track15_Sphere_00411",
+     "how": "front with set-in 2.9 m windows and a 3.3 m lantern opening of small panes"
+    },
+    {
+     "id": "corner-end",
+     "kind": "window-shape",
+     "where": "the corner block's Jan van Galenstraat end: four windows on each upper floor, shops below",
+     "approxSizeM": [
+      10,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1307_Track15_Sphere_00411",
+     "how": "front with set-in windows and shop openings"
+    }
+   ]
+  },
+  {
+   "tag": "garden",
+   "bearing": 253,
+   "lengthM": 257,
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "note": "garden fronts inside the block: no panorama; inferred window grid",
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (block-face intake strips, 2024-12-06 and 2025-01-14)",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241206_1245_Track05_Sphere_00164/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 200053, Hoofdweg 321 t/m 403, 308 t/m 386, Jan van Galenstraat 283-293 (H.Th. Wijdeveld, 1927)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/f084083e-7ad5-4ee0-9f30-dd260ec27f06?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://api.3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "schemaVersion": 1,
+ "id": "hoofdweg-kramer",
+ "signature": [
+  "window-bands",
+  "postjesweg-corner",
+  "stair-risaliet",
+  "schoutenstraat-corner",
+  "coupled-doors"
+ ],
+ "walls": [
+  {
+   "tag": "hoofdweg-89",
+   "bearing": 89,
+   "lengthM": 150,
+   "evidence": "photo",
+   "panoId": "b_20241206_0806_Track35_Sphere_00142",
+   "capturedAt": "2024-12-06",
+   "checked": true,
+   "note": "Hoofdweg 143-191 (south leg, Postjesweg to the Davisstraat kink): read from the block-face intake strip of the whole west side (staging/block-face/bw-kramer-k/strip.jpg, 40 px/m, panoramas of 2024-12-06)",
+   "items": [
+    {
+     "id": "window-bands",
+     "kind": "window-shape",
+     "where": "one continuous light rendered band per storey (0.98-2.6, 3.85-5.73, 6.98-8.85, 9.98-11.85 m) with three two-light windows under transoms per 6 m house, brick courses between",
+     "approxSizeM": [
+      150,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "hand-block segment bands (cream / grey) with set-in 1.25-1.3 m windows (2 lights, transom bar) at 2.0 m pitch"
+    },
+    {
+     "id": "stair-risaliet",
+     "kind": "other",
+     "where": "staircase strips of plain brick every sixth house, paired stair windows, portiek with white canopy, proud curled edges and top over the parapet",
+     "approxSizeM": [
+      4.8,
+      13.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "brick segment without bands, paired 1.05 m windows, 1.4 m deep portiek; the curled (concave/convex) edges drawn as proud square brick piers, the crown as a raised box band"
+    },
+    {
+     "id": "coupled-doors",
+     "kind": "canopy",
+     "where": "four front doors coupled under one white concrete canopy between brick piers (luifel), twice between staircase strips",
+     "approxSizeM": [
+      5.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "door openings 0.82 m with white frames, white canopy slab 0.75 m deep, brick piers"
+    },
+    {
+     "id": "wooden-ornaments",
+     "kind": "relief",
+     "where": "small carved timber elements on the brick piers beside the canopies",
+     "approxSizeM": [
+      0.3,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "skip": {
+      "reason": "too-small",
+      "note": "dark timber brackets about 0.3 m wide, unreadable at street distance"
+     }
+    },
+    {
+     "id": "parapet-spouts",
+     "kind": "other",
+     "where": "small rainwater spouts in the parapet every house",
+     "approxSizeM": [
+      0.2,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "skip": {
+      "reason": "too-small",
+      "note": "spouts about 0.2 m"
+     }
+    },
+    {
+     "id": "postjesweg-corner",
+     "kind": "tower",
+     "where": "six-storey corner block at the Postjesweg in dark brown brick: the bands run on, a blank corner strip, set-back top storey with white-framed windows",
+     "approxSizeM": [
+      18.4,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "corner segments: dark brick over the fifth band, blank 4.25 m strip, fifth band 4.25-16.75 m, top windows with white hoods; 3DBAG shell massing"
+    },
+    {
+     "id": "rounded-parapets",
+     "kind": "other",
+     "where": "the curved ends of the corner block's parapet (gebogen daklijsten)",
+     "approxSizeM": [
+      1.2,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "the corner's 3DBAG massing is square; the curve is not cut"
+    },
+    {
+     "id": "corner-shops",
+     "kind": "sign",
+     "where": "bicycle shops in the corner's ground floor with a dark fascia",
+     "approxSizeM": [
+      18,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "shop glass in three bays and a dark fascia band; signs and lettering not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "hoofdweg-75",
+   "bearing": 75,
+   "lengthM": 149,
+   "evidence": "photo",
+   "panoId": "b_20241206_0806_Track35_Sphere_00142",
+   "capturedAt": "2024-12-06",
+   "checked": true,
+   "note": "Hoofdweg 193-241 (north leg, the Davisstraat kink to the Willem Schoutenstraat); the bands, staircase strips and doors as on hoofdweg-89: read from the block-face intake strip of the whole west side (staging/block-face/bw-kramer-k/strip.jpg, 40 px/m, panoramas of 2024-12-06)",
+   "items": [
+    {
+     "id": "schoutenstraat-corner",
+     "kind": "tower",
+     "where": "Hoofdweg 233-241: no bands; white-framed windows punched into brick on every storey, a fifth storey with small windows, a round end, shopfronts between brick piers under a thin canopy",
+     "approxSizeM": [
+      18,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "corner segment of plain brick with the windows set in, shop openings (dark frames) between brick piers, a dark canopy 0.6 m proud at 2.62-2.74 m, the round end as a brick pier"
+    },
+    {
+     "id": "glazed-loggias",
+     "kind": "balcony-ironwork",
+     "where": "two storeys of white glazed loggia enclosures projecting on Hoofdweg 239",
+     "approxSizeM": [
+      5,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "white (#faf9f5) slab, parapet band and head band 0.9 m proud; the glazing between them is open"
+    },
+    {
+     "id": "grey-infill",
+     "kind": "window-shape",
+     "where": "north of Hoofdweg 213 the panels between the windows are grey and the windows single tall lights",
+     "approxSizeM": [
+      90,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track35_Sphere_00142",
+     "how": "grey panel bands from house 36 (Hoofdweg 213)"
+    }
+   ]
+  },
+  {
+   "tag": "garden",
+   "bearing": 269,
+   "lengthM": 300,
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "note": "garden fronts inside the block: no panorama; inferred window grid",
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (block-face intake strip, 2024-12-06)",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241206_0806_Track35_Sphere_00142/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 200725, Hoofdweg tussen Postjesweg en Willem Schoutenstraat (P. Kramer, 1923)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/37ce335d-2af4-49d5-b4cd-8f10bf2ebab7?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://api.3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

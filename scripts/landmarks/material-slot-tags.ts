@@ -45,6 +45,38 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'hoofdweg-wijdeveld-west': {
+    brick: {slot: 'brick', measured: '#9a5d46', why: 'dark red-brown brick of Wijdeveld\'s Hoofdweg rows: camera-matched sheet (2025 panorama, sun behind the camera) reads #915941 on the west row; the east row is the same brick in shade'},
+    bronze: {slot: 'roofTile', measured: '#8f6c55', why: 'the steep tile-hung roof face over the attic band (3DBAG draws it as wall) and the tile fascia: sheet #8a6951 in sun'},
+    slate: {slot: 'roofTile', measured: '#7d6350', why: 'the flat top and back slope of the same tiled roof, seen from above'},
+    sandstone: {slot: 'stucco', why: 'palette name only: the white posts of the glazed attic band and the corner block\'s white window band'},
+    concrete: {slot: 'stone', measured: '#b4b0a4', why: 'grey concrete door piers, ledge and attic sill (2024-12-06 strip, overcast)'},
+    green: {slot: 'door', measured: '#2f625d', why: 'the teal double front doors of the row (2024-12-06 strip)'},
+    stone: {slot: 'paint', measured: '#9aa0a2', why: 'zinc caps of the roof vents'},
+    dark: {slot: 'door', why: 'palette name only: vent flues, shop frames'},
+    frame: {slot: 'frame', why: 'white window frames'},
+  },
+  'hoofdweg-wijdeveld-oost': {
+    brick: {slot: 'brick', measured: '#9a5d46', why: 'dark red-brown brick of Wijdeveld\'s Hoofdweg rows: camera-matched sheet (2025 panorama, sun behind the camera) reads #915941 on the west row; the east row is the same brick in shade'},
+    bronze: {slot: 'roofTile', measured: '#8f6c55', why: 'the steep tile-hung roof face over the attic band (3DBAG draws it as wall) and the tile fascia: sheet #8a6951 in sun'},
+    slate: {slot: 'roofTile', measured: '#7d6350', why: 'the flat top and back slope of the same tiled roof, seen from above'},
+    sandstone: {slot: 'stucco', why: 'palette name only: the white posts of the glazed attic band and the corner block\'s white window band'},
+    concrete: {slot: 'stone', measured: '#b4b0a4', why: 'grey concrete door piers, ledge and attic sill (2024-12-06 strip, overcast)'},
+    green: {slot: 'door', measured: '#2f625d', why: 'the teal double front doors of the row (2024-12-06 strip)'},
+    stone: {slot: 'paint', measured: '#9aa0a2', why: 'zinc caps of the roof vents'},
+    dark: {slot: 'door', why: 'palette name only: vent flues, shop frames'},
+    frame: {slot: 'frame', why: 'white window frames'},
+  },
+  'hoofdweg-kramer': {
+    brick: {slot: 'brick', why: 'grey-brown (red-brown in sun) brick of the Hoofdweg row, the staircase strips and the courses between the window bands (block-face strip 2024-12-06, 2025 panoramas)'},
+    red: {slot: 'brick', why: 'palette name only: the dark brown brick of the Postjesweg corner\'s upper storeys and blank corner strip'},
+    stone: {slot: 'stucco', measured: '#f8f6f0', why: 'the cream rendered panels of the window bands south of Hoofdweg 213: the overcast 2024-12-06 strip reads #a89d7e against brick #543d24 (yellow cast), the sunlit 2025 crops saturate to #cdcac1; drawn near-white (white frames and pale panels in the sunlit camera-matched sheet, wall-89-22m-3) so the city look keeps the bands pale'},
+    concrete: {slot: 'stucco', measured: '#d2d0c8', why: 'the grey panels of the window bands from Hoofdweg 213 north (strip 2024-12-06 #b4b9a1 beside the cream #a89d7e of the south part); measured so the bands stay light grey'},
+    sandstone: {slot: 'stucco', why: 'palette name only: white concrete canopies, door frames and the shop plinth of the Willem Schoutenstraat corner'},
+    dark: {slot: 'door', why: 'palette name only: dark front doors and the backs of the portieks and shops'},
+    frame: {slot: 'frame', why: 'white window frames'},
+    slate: {slot: 'bitumen', why: 'flat bitumen roofs behind the parapets, drawn in the slate slot'},
+  },
   'haarlemmerhof-molenwerf': {
     brick: {slot: 'brick', measured: '#4f3734', why: 'the dark purple-red brick (2022 overcast w19 thumbnail #55423e-#5a443e, 2018 dusk w30 #3a2a29-#433332; the first camera-matched render at #5a443e read lighter and browner than the sunlit 2025 w28 photo)'},
     stone: {slot: 'stone', measured: '#b5aa94', why: 'the cream stone bays, panel bands and window surrounds (w19 overcast #b1a48c; w28 sunlit reads bluish)'},
