@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## IJdock housing and Volewijkshof (2026-12-06)
+
+- **ijdock-wonen** (IJdok 51–181; Zeinstra van Gelderen, 2012):
+  - The stepped silhouette with steep pointed gables, from the 3DBAG shell.
+  - Dark grey-green brick (#5b665e, measured from the shaded crops), set-in French windows with brown shutters, and staggered grey-brown balcony boxes.
+  - A two-storey shop plinth, and white floor bands with ribbon glass on the water front.
+  - The first tint rendered light beige next to the slate-dark photo and was sent back. A measured wall tint has to be checked in the camera-matched sheet, not just in the spec.
+- **volewijkshof** (Noord, 2016):
+  - Dark red-brown brick, a glazed shop plinth, punched windows and deep loggias.
+  - The perforated brick tower with three oval holes.
+  - A 3DBAG wedge that hid the SW front was replaced by the straight 14 m front.
+
 ## Burgerziekenhuis and the Openbaar Ministerie at IJdock (2026-12-06)
 
 - **burgerziekenhuis** (Linnaeusstraat 89; Dolf van Gendt, 1891; now Hotel The Manor):

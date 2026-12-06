@@ -395,7 +395,14 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The voussoirs are flat; the north wing's grey courses are drawn cream.
   - audit:glb warns about blank east and south walls that are not tagged as party walls.
 - **openbaar-ministerie-ijdok:** the lettering renders brownish; a white jamb shows under the soffit at the east corner; the corner voids read as recesses.
-- **ijdock-wonen** (IJdok 51–181) and **Volewijkshof** (Noord): in progress in lane big-r4-20261206.
+- **ijdock-wonen:**
+  - The balcony boxes are closed, with no perforation.
+  - The doors behind the boxes are not cut.
+  - The window layout per column is seeded, not read from the photo.
+- **volewijkshof:**
+  - The curved shop front is drawn as straight chords.
+  - The low NW wing with the roof car park is a separate shell and isn't modelled.
+  - Some windows are dropped at the joins between wall pieces.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
 - **krasnapolsky:** the model is still `held` (David's gallery review 2026-10-13: "some incorrect windows"; Dam-front row counts, the red-brick middle and the blank Warmoesstraat/OZ Voorburgwal sides), so the new Damstraat oriel wing is not in the game yet. Fix the held list, then ask David to lift the hold. Also, the 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal are still plain shell.
 - **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.
