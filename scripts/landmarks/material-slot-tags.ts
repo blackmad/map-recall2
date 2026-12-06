@@ -48,6 +48,13 @@ const ZAANDAMMERPLEIN_C: Readonly<Record<string, SlotTag>> = {
   greyBrick: {slot: 'brick', measured: '#8f857a', why: 'the banded grey plinth read as a whole (grey brick with dark courses): photo #8a7b6b against model #5e5e59 on w02-182'},
 };
 
+/** De Bazel's Van Hallstraat block (four sides, one palette; lane blocks-spaarndam2-20261206): a purple-brown brick, a
+ * little cooler than woonblok C's, on the 2025 crops (_00707 overcast #7f665a-#8e7465), the rest as blok A. */
+const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
+  ...ZAANDAMMERPLEIN_A,
+  brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -558,6 +565,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'zaandammerplein-blok-a-oost': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-c-dijk': ZAANDAMMERPLEIN_C,
   'zaandammerplein-blok-c-houtrijk': ZAANDAMMERPLEIN_C,
+  'van-hallstraat-west': VAN_HALLSTRAAT,
+  'van-hallstraat-zuid': VAN_HALLSTRAAT,
+  'van-hallstraat-oost': VAN_HALLSTRAAT,
+  'van-hallstraat-noord': VAN_HALLSTRAAT,
   'stadhouderskade-105-114': {
     brick: {slot: 'brick', why: 'red-brown brick of the eastern block on the Stadhouderskade, the school\'s two lower storeys and its lintels (w01-6, w02-155)'},
     sandstone: {slot: 'stucco', why: 'palette name only: white stucco ground storey, string courses, cornices, pilasters and window heads'},

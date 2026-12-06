@@ -1,5 +1,5 @@
 {
-  "toolchain": "568579c4a74566a32e561cadd2eb8286cbaec248e3adb70a0c591b4c0252d8ea",
+  "toolchain": "12b267615272266498e7ae54d1376fdf54701b4c6be996ef93570ec9ea064a2d",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -579,6 +579,10 @@
     "valley": "20fff197b101d7ea60a24e5a0e4d3c5e8f06ace72878f6e1564ff8806bf9d414",
     "van-gendt-hallen": "b9aaded5c5207b9ce7c2d44a958a6b956dc9b8619e833b11b25c80f2bd281d87",
     "van-gogh-museum": "ff81ed8f6cb93368d9ee13332a22a4c23e5e23c3ca5821b350767bdd9e0ef2bb",
+    "van-hallstraat-noord": "8e2b36e6f2d8bed521d688ffb8746937fe57888b3a8445f307a1c9071c82e403",
+    "van-hallstraat-oost": "22bc03609d8df159cc124fb67ba3a7f7185f4b0a22c8383062d8ba44b4ded79d",
+    "van-hallstraat-west": "2fefcca9f10e4139d6eefe70a50262d6054ad428a0e7966372571a84666adb35",
+    "van-hallstraat-zuid": "26cdb6aec25623d7e7ca6ef8ca6b80329a9162c78bedcb188fe6406d7f7e24cc",
     "victoria-hotel": "387cbd27a72a405fe84d03f4dad348aef50857613c458dbd74068d80f9ac0ccf",
     "victoriabad": "38bfca96751f49bdccc9d8084f0d40c759e70d2927fd46584e44236e7f1fe57a",
     "vijzelbank": "0c08ad1bba1f0a5e8888756101ddd2d344a5a08111ec4044e2de63758da9a094",

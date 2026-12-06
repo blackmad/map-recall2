@@ -152,7 +152,7 @@ test('wallFor absent draws as before; present colours each unmeasured wall and i
 });
 
 // De Bazel block kit additions (lane blocks-spaarndam2-20261206, woonblok C), each byte-identical when absent.
-import {bazelFront, LEVELS, plinthBands, shiftLevels, type BazelFront} from './de-bazel-block-kit';
+import {bazelFront, gablet, LEVELS, PALETTE, plinthBands, shiftLevels, type BazelFront, type Gablet} from './de-bazel-block-kit';
 import {mergeCoplanar} from '../pand-reference/union-footprint';
 
 test('shiftLevels lifts every height and the base; stair rows and extra rows can be replaced', () => {
@@ -201,4 +201,22 @@ test('mergeCoplanar joins two in-plane quad walls across a party line and leaves
   assert.deepEqual([Math.min(...xs), Math.max(...xs)], [0, 5.7]);
   assert.equal(mergeCoplanar([q(0, 2.3, 0, 0), q(2.3, 5.7, 0, 1.0)]).merged, 0, 'a 17 degree kink is two walls');
   assert.equal(mergeCoplanar([q(0, 2.3, 0, 0), q(2.3, 5.7, 0, 0, 16, 16)]).merged, 0, 'a 1 m step in the roof foot is two walls');
+});
+
+test('gablet brick: the front and pedestal take the wall colour, the soffit stays cream; absent all cream as before', () => {
+  const draw = (g: Gablet) => {
+    const out: {c: unknown; n: number}[] = [];
+    const b = {add: (geo: {getAttribute: (k: string) => {count: number}}, c: unknown) => out.push({c, n: geo.getAttribute('position').count})} as unknown as BuildingTools;
+    gablet(b, {f: {origin: [0, 0], tangent: [1, 0], n: [0, 1]}, len: 10} as never, g, 12, 0.3);
+    return out;
+  };
+  const g: Gablet = {s: 5, w: 3.2, rise: 1.8, ped: 0.8};
+  const plain = draw(g), brick = draw({...g, brick: true});
+  assert.equal(plain[0].c, PALETTE.cream);
+  assert.equal(brick[0].c, PALETTE.wall);
+  assert.equal(brick[1].c, PALETTE.cream);
+  // the same triangles in all: only their colours split
+  const sum = (o: {n: number}[]) => o.reduce((t, x) => t + x.n, 0);
+  assert.equal(sum(brick), sum(plain));
+  assert.deepEqual(draw({...g}), plain);
 });

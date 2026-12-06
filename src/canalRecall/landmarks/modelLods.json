@@ -8023,5 +8023,53 @@
    "bytes": 26520,
    "triangles": 1488
   }
+ },
+ "van-hallstraat-west": {
+  "sourceHash": "6445d3ba314c58df",
+  "buildVersion": 2,
+  "bytes": 59284,
+  "triangles": 3788,
+  "lod2": {
+   "sourceHash": "6445d3ba314c58df",
+   "buildVersion": 6,
+   "bytes": 29728,
+   "triangles": 1493
+  }
+ },
+ "van-hallstraat-zuid": {
+  "sourceHash": "58728c6d0b5d5305",
+  "buildVersion": 2,
+  "bytes": 68256,
+  "triangles": 4342,
+  "lod2": {
+   "sourceHash": "58728c6d0b5d5305",
+   "buildVersion": 6,
+   "bytes": 30884,
+   "triangles": 1500
+  }
+ },
+ "van-hallstraat-oost": {
+  "sourceHash": "7084f10ed4f442a3",
+  "buildVersion": 2,
+  "bytes": 41600,
+  "triangles": 2346,
+  "lod2": {
+   "sourceHash": "7084f10ed4f442a3",
+   "buildVersion": 6,
+   "bytes": 23056,
+   "triangles": 1085
+  }
+ },
+ "van-hallstraat-noord": {
+  "sourceHash": "bff3a90fe5bec336",
+  "buildVersion": 2,
+  "bytes": 49180,
+  "triangles": 2946,
+  "lod2": {
+   "sourceHash": "bff3a90fe5bec336",
+   "buildVersion": 6,
+   "bytes": 28720,
+   "triangles": 1461
+  }
  }
 }

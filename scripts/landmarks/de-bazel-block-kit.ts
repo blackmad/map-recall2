@@ -68,7 +68,8 @@ export type Bay =
   | {k: 'd'; s0: number; s1: number}
   | {k: 'a'; s0: number; s1: number};
 /** A gablet: centre s, base width w, rise of the triangle, pedestal (a rectangle under the triangle, 0 for the low ones). */
-export type Gablet = {s: number; w: number; rise: number; ped?: number; oculus?: boolean};
+/** `brick`: the front in the wall brick with only the rake boards cream (the Van Hallstraat block's staircase gables). */
+export type Gablet = {s: number; w: number; rise: number; ped?: number; oculus?: boolean; brick?: boolean};
 /** A roof dormer at s: half width `hw` (default 0.65), roof rise over its front (default 0.45), `back`: set further back than 1.6 m (behind a gablet's roof). */
 export type Dormer = {s: number; hw?: number; rise?: number; back?: number};
 /**
@@ -158,7 +159,10 @@ export function gablet(b: BuildingTools, F: FR, g: Gablet, yBase: number, proj: 
   const pent = (o: number): [number, number, number][] => [[g.s - h, yBase, o], [g.s + h, yBase, o], [g.s + h, yt, o], [g.s, yp, o], [g.s - h, yt, o]];
   const f = pent(proj), k = pent(back);
   const quad = (a: number, c: number) => ({pts: [f[a], f[c], k[c], k[a]] as [number, number, number][]});
-  addPolys(b, F.f, [{pts: f}, {pts: k.slice().reverse()}, quad(1, 0), ...(ped > 0 ? [quad(0, 4), quad(2, 1)] : [])], P.cream);
+  if (g.brick) {
+    addPolys(b, F.f, [{pts: f}, {pts: k.slice().reverse()}, ...(ped > 0 ? [quad(0, 4), quad(2, 1)] : [])], P.wall);
+    addPolys(b, F.f, [quad(1, 0)], P.cream);
+  } else addPolys(b, F.f, [{pts: f}, {pts: k.slice().reverse()}, quad(1, 0), ...(ped > 0 ? [quad(0, 4), quad(2, 1)] : [])], P.cream);
   addPolys(b, F.f, [quad(4, 3), quad(3, 2)], P.roof);
   // the rake boards, 12 cm proud of the front: a front and its edges back to the gablet face, so the boards touch the
   // gablet (boards floating 12 cm off it were separate parts, and far outside the main body for the audit)

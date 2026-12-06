@@ -8471,6 +8471,66 @@
       "version": "c02c29e4872ea316",
       "dateSource": "asset-update"
     },
+    "van-hallstraat-noord": {
+      "updatedAt": "2026-12-06T20:52:10.092Z",
+      "version": "bff3a90fe5bec336",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-noord.lod1": {
+      "updatedAt": "2026-12-06T20:47:40.751Z",
+      "version": "0950ec172145c2d3",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-noord.lod2": {
+      "updatedAt": "2026-12-06T20:47:52.158Z",
+      "version": "1f367fecec882c7b",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-oost": {
+      "updatedAt": "2026-12-06T20:52:10.063Z",
+      "version": "7084f10ed4f442a3",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-oost.lod1": {
+      "updatedAt": "2026-12-06T20:47:40.683Z",
+      "version": "6834bcaa2e88300b",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-oost.lod2": {
+      "updatedAt": "2026-12-06T20:47:49.788Z",
+      "version": "1ac59448b417d59d",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-west": {
+      "updatedAt": "2026-12-06T20:52:09.973Z",
+      "version": "6445d3ba314c58df",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-west.lod1": {
+      "updatedAt": "2026-12-06T20:47:40.537Z",
+      "version": "a1215daac2cba0f8",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-west.lod2": {
+      "updatedAt": "2026-12-06T20:47:44.864Z",
+      "version": "64ea8b59912e1ed2",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-zuid": {
+      "updatedAt": "2026-12-06T20:52:10.035Z",
+      "version": "58728c6d0b5d5305",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-zuid.lod1": {
+      "updatedAt": "2026-12-06T20:47:40.640Z",
+      "version": "0eb000faa8f8d29e",
+      "dateSource": "asset-update"
+    },
+    "van-hallstraat-zuid.lod2": {
+      "updatedAt": "2026-12-06T20:47:47.986Z",
+      "version": "72d3faee50b2f879",
+      "dateSource": "asset-update"
+    },
     "victoria-hotel": {
       "updatedAt": "2026-11-30T01:10:33.233Z",
       "version": "b042ae725fb5ece8",
@@ -9372,13 +9432,13 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-dijk.lod1": {
-      "updatedAt": "2026-12-06T20:24:51.897Z",
-      "version": "4534d8c5b8c76343",
+      "updatedAt": "2026-12-06T20:31:04.485Z",
+      "version": "0e13b9a9158f22c7",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-dijk.lod2": {
-      "updatedAt": "2026-12-06T20:24:54.238Z",
-      "version": "f7ed430ee0d7dd0e",
+      "updatedAt": "2026-12-06T20:31:06.544Z",
+      "version": "14eaa7301cd4d306",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-houtrijk": {
@@ -9387,13 +9447,13 @@
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-houtrijk.lod1": {
-      "updatedAt": "2026-12-06T20:24:51.932Z",
-      "version": "c736b2b97ddfba04",
+      "updatedAt": "2026-12-06T20:31:04.521Z",
+      "version": "3ccb5796a03bdae3",
       "dateSource": "asset-update"
     },
     "zaandammerplein-blok-c-houtrijk.lod2": {
-      "updatedAt": "2026-12-06T20:24:57.012Z",
-      "version": "a0ab483605ab78df",
+      "updatedAt": "2026-12-06T20:31:08.805Z",
+      "version": "c9eee9c785ef5695",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
