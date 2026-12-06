@@ -3,6 +3,7 @@ import {addShell, type Surface} from './worship-shell';
 import {ledgeStrip, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {balcony, band, face, flushFaces, opening, resetFaces, strut, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import source from './valkenburgerstraat-69-footprints.json';
+import {runGrid} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
  * VALKENBURGERSTRAAT 69-165 (+ Rapenburgerstraat, Koerierstersplein; BAG pand 0363100012185504, 1998): a courtyard block of
@@ -263,16 +264,20 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number) {
 }
 
 /** Courtyard, SW (no panorama) and set-back faces: inferred window grid, brick below the set-back line, grey glazing over it. */
-function gridWall(b: BuildingTools, w: WallInfo) {
+/** Inferred grid bay along each straight wall (2026-12-06, lane regrid-modern-20261206: one grid per plane run of 3DBAG pieces,
+ * planeRuns.ts; it was len / floor(len / 2.7) per piece, so the columns stepped at every piece). */
+const GRID_BAY = 2.9;
+type Cols = (id: number, bay: number, width: number) => {t: number; w: number; share: number}[];
+function gridWall(b: BuildingTools, w: WallInfo, cols: Cols) {
   const setback = w.yb > 13.5;
   const faceAt = bandFaces(w, 0, w.len, [[99, setback ? MAUVE : BRICK]]);
   if (w.len < 2.2) return;
-  const n = Math.max(1, Math.floor(w.len / 2.7)), pitch = w.len / n;
+  const width = setback ? 2.0 : 1.6, spans = cols(w.i, GRID_BAY, width);
   const floors = setback ? [w.yb + 0.1] : Array.from({length: 7}, (_, k) => 0.6 + 2.7 * k);
   for (const f of floors) {
     const y0 = setback ? f + 1.2 : f + (f < 1 ? 0.2 : 0.9), y1 = setback ? Math.min(w.yt - 0.3, f + 2.6) : f + (f < 1 ? 2.6 : 2.3);
     if (y1 - y0 < 0.8 || y1 > w.yt - 0.4) continue;
-    for (let k = 0; k < n; k++) cut(b, faceAt, (k + 0.5) * pitch, {s: 0, w: Math.min(setback ? 2.0 : 1.6, pitch - 0.6), y: [y0, y1], o: {cols: setback ? 2 : 1}});
+    for (const c of spans) cut(b, faceAt, c.t, {s: 0, w: c.w, y: [y0, y1], o: {cols: setback && c.share > 0.75 ? 2 : 1}});
   }
   if (w.yt - w.yb > 2) eavesBand(b, w);
 }
@@ -288,6 +293,9 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
   });
   resetFaces();
   const planes = new Map<Front, {sum: number; area: number}>();
+  const gridded = infos.filter((w): w is WallInfo => !!w && rebuilt.has(w.i) && !(owner.get(w.i) && w.yb < 13.5));
+  const cols = runGrid(gridded.map(w => ({id: w.i, n: w.f.n, origin: w.f.origin, tangent: w.f.tangent, len: w.len})),
+    {run: {offsetTol: 0.6, gap: 1.0}, minWidth: width => width * 0.6});
   for (const w of infos) {
     if (!w || !rebuilt.has(w.i)) continue;
     const o = owner.get(w.i);
@@ -295,7 +303,7 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
       frontWall(b, w, o.F, o.s0);
       const d = (w.cx - o.F.a[0]) * o.F.n[0] + (w.cz - o.F.a[1]) * o.F.n[1], area = w.len * (w.yt - w.yb), p = planes.get(o.F) ?? {sum: 0, area: 0};
       planes.set(o.F, {sum: p.sum + d * area, area: p.area + area});
-    } else gridWall(b, w);
+    } else gridWall(b, w, cols);
   }
   flushFaces(b);
   // projecting parts on each front's measured plane (area-weighted offset of its rebuilt walls from the crop line)

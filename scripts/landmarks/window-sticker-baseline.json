@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -259,7 +259,7 @@
   "hotel-v-frederiksplein": 0.9,
   "houseboat-museum": 0,
   "houten-huys": 1,
-  "houthavenkade-26": 0.827,
+  "houthavenkade-26": 0.11,
   "huis-aan-drie-grachten": 1,
   "huis-bartolotti": 0.935,
   "huis-de-pinto": 0.938,
@@ -269,7 +269,7 @@
   "huize-frankendael": 0.971,
   "huize-lydia": 0.912,
   "hva-rhijnspoorplein-2": 1,
-  "hva-wibautstraat-3": 1,
+  "hva-wibautstraat-3": 0,
   "ibis-city-west": 0,
   "idfa-pavilion": 0.881,
   "ij-toren": 1,
@@ -608,7 +608,7 @@
   "westerkerk": 0.467,
   "westermoskee": 1,
   "weteringschans-corner-office": 0,
-  "wiborgeiland-76": 0.094,
+  "wiborgeiland-76": 0.092,
   "wilhelmina-ruiterstandbeeld": 0,
   "wilhelminatoren": 1,
   "willem-de-zwijgerkerk": 1,

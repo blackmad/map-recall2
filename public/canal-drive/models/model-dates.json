@@ -1657,13 +1657,13 @@
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-02T07:32:59.973Z",
-      "version": "b8e1bd2226441aab",
+      "updatedAt": "2026-12-06T10:12:11.247Z",
+      "version": "ff3444221efe32b4",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-02T07:33:00.259Z",
-      "version": "78181923dd89d471",
+      "updatedAt": "2026-12-06T10:12:11.248Z",
+      "version": "1faffb464a508f40",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -3682,18 +3682,18 @@
       "dateSource": "asset-update"
     },
     "houthavenkade-26": {
-      "updatedAt": "2026-11-20T06:41:58.606Z",
-      "version": "27b870dee8dfeae6",
+      "updatedAt": "2026-12-06T10:45:08.983Z",
+      "version": "d24603ae880fedc5",
       "dateSource": "asset-update"
     },
     "houthavenkade-26.lod1": {
-      "updatedAt": "2026-11-20T06:57:15.650Z",
-      "version": "5de7416c7ebf0517",
+      "updatedAt": "2026-12-06T10:45:17.707Z",
+      "version": "fa1a02e65506ec4d",
       "dateSource": "asset-update"
     },
     "houthavenkade-26.lod2": {
-      "updatedAt": "2026-11-20T06:57:15.650Z",
-      "version": "6ed25309cff5f78f",
+      "updatedAt": "2026-12-06T10:45:18.357Z",
+      "version": "009a2dd0c3d22ba6",
       "dateSource": "asset-update"
     },
     "huis-aan-drie-grachten": {
@@ -3832,18 +3832,18 @@
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3": {
-      "updatedAt": "2026-10-13T20:11:21.915Z",
-      "version": "92671806852d1fa7",
+      "updatedAt": "2026-12-06T10:43:02.089Z",
+      "version": "3e989ec7c3a23d0d",
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3.lod1": {
-      "updatedAt": "2026-10-13T20:21:25.565Z",
-      "version": "85f91a73c0bcd84a",
+      "updatedAt": "2026-12-06T10:26:58.569Z",
+      "version": "7a7ec44ce221afbb",
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "a083ef36994cf333",
+      "updatedAt": "2026-12-06T10:26:59.302Z",
+      "version": "9324c3adff945d37",
       "dateSource": "asset-update"
     },
     "ibis-city-west": {
@@ -6607,18 +6607,18 @@
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220": {
-      "updatedAt": "2026-11-22T17:53:55.544Z",
-      "version": "f8aad2537ef68d7e",
+      "updatedAt": "2026-12-06T10:43:02.089Z",
+      "version": "4424ee255e243f61",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod1": {
-      "updatedAt": "2026-11-22T18:36:47.144Z",
-      "version": "c7747f9e0e2ad212",
+      "updatedAt": "2026-12-06T10:30:44.893Z",
+      "version": "a562156b205f0d7d",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220.lod2": {
-      "updatedAt": "2026-11-22T18:36:47.144Z",
-      "version": "2c610f594b9a423d",
+      "updatedAt": "2026-12-06T10:30:44.893Z",
+      "version": "e47135bbd4c49d4c",
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-4": {
@@ -7527,8 +7527,8 @@
       "dateSource": "asset-update"
     },
     "stadhuis.lod2": {
-      "updatedAt": "2026-12-05T15:42:42.318Z",
-      "version": "fc4a115544cf9ba5",
+      "updatedAt": "2026-12-06T10:12:12.179Z",
+      "version": "f36893a7deb689d8",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {
@@ -8117,18 +8117,18 @@
       "dateSource": "asset-update"
     },
     "valkenburgerstraat-69": {
-      "updatedAt": "2026-11-21T19:00:44.077Z",
-      "version": "4aad9865c1855a73",
+      "updatedAt": "2026-12-06T10:32:17.563Z",
+      "version": "6965e09853ea31f9",
       "dateSource": "asset-update"
     },
     "valkenburgerstraat-69.lod1": {
-      "updatedAt": "2026-11-22T15:06:27.966Z",
-      "version": "e0cfa9fe96f694f8",
+      "updatedAt": "2026-12-06T10:32:23.649Z",
+      "version": "492eb16472d97831",
       "dateSource": "asset-update"
     },
     "valkenburgerstraat-69.lod2": {
-      "updatedAt": "2026-11-22T15:06:27.966Z",
-      "version": "861231156eeedb81",
+      "updatedAt": "2026-12-06T10:32:24.455Z",
+      "version": "237f9bf8aa7a3748",
       "dateSource": "asset-update"
     },
     "valley": {
@@ -8657,18 +8657,18 @@
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215": {
-      "updatedAt": "2026-11-21T16:04:45.204Z",
-      "version": "e3c043513f0eb199",
+      "updatedAt": "2026-12-06T10:43:02.090Z",
+      "version": "6c94bf25c5108300",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod1": {
-      "updatedAt": "2026-11-22T15:06:27.994Z",
-      "version": "599bc0b635a31402",
+      "updatedAt": "2026-12-06T10:38:21.141Z",
+      "version": "5ef57c45d52fc3f5",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod2": {
-      "updatedAt": "2026-11-22T15:06:27.996Z",
-      "version": "151ac026f91aabf9",
+      "updatedAt": "2026-12-06T10:38:21.950Z",
+      "version": "0fa16822673bfece",
       "dateSource": "asset-update"
     },
     "westergas-bazenwoning-west": {
@@ -8742,18 +8742,18 @@
       "dateSource": "asset-update"
     },
     "wiborgeiland-76": {
-      "updatedAt": "2026-11-21T15:36:10.830Z",
-      "version": "420f2f49da79b72b",
+      "updatedAt": "2026-12-06T10:36:49.433Z",
+      "version": "f70eb5bfc81d2e12",
       "dateSource": "asset-update"
     },
     "wiborgeiland-76.lod1": {
-      "updatedAt": "2026-11-22T15:06:28.002Z",
-      "version": "be0453970b861952",
+      "updatedAt": "2026-12-06T10:36:55.538Z",
+      "version": "f19bc9cbc63c2068",
       "dateSource": "asset-update"
     },
     "wiborgeiland-76.lod2": {
-      "updatedAt": "2026-11-22T15:06:28.002Z",
-      "version": "1807d348255fc568",
+      "updatedAt": "2026-12-06T10:36:57.194Z",
+      "version": "6be6b34472d2ece1",
       "dateSource": "asset-update"
     },
     "wilhelmina-ruiterstandbeeld": {

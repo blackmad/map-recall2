@@ -3863,14 +3863,14 @@
   }
  },
  "hva-wibautstraat-3": {
-  "sourceHash": "92671806852d1fa7",
+  "sourceHash": "3e989ec7c3a23d0d",
   "buildVersion": 2,
-  "bytes": 57832,
-  "triangles": 4833,
+  "bytes": 139136,
+  "triangles": 9877,
   "lod2": {
-   "sourceHash": "92671806852d1fa7",
+   "sourceHash": "3e989ec7c3a23d0d",
    "buildVersion": 6,
-   "bytes": 20712,
+   "bytes": 28472,
    "triangles": 1500
   }
  },
@@ -6449,15 +6449,15 @@
   }
  },
  "houthavenkade-26": {
-  "sourceHash": "27b870dee8dfeae6",
+  "sourceHash": "d24603ae880fedc5",
   "buildVersion": 2,
-  "bytes": 67148,
-  "triangles": 2816,
+  "bytes": 100992,
+  "triangles": 5893,
   "lod2": {
-   "sourceHash": "27b870dee8dfeae6",
+   "sourceHash": "d24603ae880fedc5",
    "buildVersion": 6,
-   "bytes": 17108,
-   "triangles": 585
+   "bytes": 30396,
+   "triangles": 1499
   }
  },
  "park-centraal-stadhouderskade": {
@@ -6641,15 +6641,15 @@
   }
  },
  "valkenburgerstraat-69": {
-  "sourceHash": "4aad9865c1855a73",
+  "sourceHash": "6965e09853ea31f9",
   "buildVersion": 2,
-  "bytes": 138840,
-  "triangles": 8797,
+  "bytes": 135884,
+  "triangles": 8517,
   "lod2": {
-   "sourceHash": "4aad9865c1855a73",
+   "sourceHash": "6965e09853ea31f9",
    "buildVersion": 6,
-   "bytes": 31168,
-   "triangles": 1498
+   "bytes": 31080,
+   "triangles": 1499
   }
  },
  "casa-rosso": {
@@ -6677,14 +6677,14 @@
   }
  },
  "rapenburgerstraat-220": {
-  "sourceHash": "f8aad2537ef68d7e",
+  "sourceHash": "4424ee255e243f61",
   "buildVersion": 2,
-  "bytes": 142400,
-  "triangles": 9041,
+  "bytes": 141864,
+  "triangles": 9050,
   "lod2": {
-   "sourceHash": "f8aad2537ef68d7e",
+   "sourceHash": "4424ee255e243f61",
    "buildVersion": 6,
-   "bytes": 32556,
+   "bytes": 32592,
    "triangles": 1498
   }
  },
@@ -6701,15 +6701,15 @@
   }
  },
  "westerdoksdijk-215": {
-  "sourceHash": "e3c043513f0eb199",
+  "sourceHash": "6c94bf25c5108300",
   "buildVersion": 2,
-  "bytes": 293256,
-  "triangles": 20186,
+  "bytes": 303352,
+  "triangles": 20916,
   "lod2": {
-   "sourceHash": "e3c043513f0eb199",
+   "sourceHash": "6c94bf25c5108300",
    "buildVersion": 6,
-   "bytes": 33452,
-   "triangles": 1463
+   "bytes": 33660,
+   "triangles": 1492
   }
  },
  "sumatrakade-1101": {
@@ -6785,15 +6785,15 @@
   }
  },
  "wiborgeiland-76": {
-  "sourceHash": "420f2f49da79b72b",
+  "sourceHash": "f70eb5bfc81d2e12",
   "buildVersion": 2,
-  "bytes": 153716,
-  "triangles": 9508,
+  "bytes": 155776,
+  "triangles": 9676,
   "lod2": {
-   "sourceHash": "420f2f49da79b72b",
+   "sourceHash": "f70eb5bfc81d2e12",
    "buildVersion": 6,
-   "bytes": 31180,
-   "triangles": 1494
+   "bytes": 30996,
+   "triangles": 1496
   }
  },
  "erotic-museum": {

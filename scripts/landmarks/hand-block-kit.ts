@@ -2,6 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {roofHeightAt, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
+import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -42,13 +43,32 @@ export type BlockOpts = {
   /** inferred grid: storey pitch, first upper sill, window width */ storey?: number; firstSill?: number; gridWin?: number;
   /** opening defaults for measured fronts */ defaults?: OpenOpts;
   /** opening defaults for the inferred grid (absent: the opening's own defaults, a 6 cm frame) */ gridDefaults?: OpenOpts;
+  /** Shell colour by wall, in place of `wall` (and of the front's colour on walls a front owns): for a block of several
+   * buildings whose unmeasured walls (courtyard, party lines) each take their building's brick. Rebuilt front walls keep their
+   * segments' bands; set-back walls keep `setbackColour`. Absent: as before. */
+  wallFor?: (w: WallGeom) => Col;
   /** walls left plain (no inferred grid): party walls against a neighbour, blank ends. `n` the outward normal (x, z). */
   plain?: (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) => boolean;
   /** A storey style by height for walls without a measured front, in place of the inferred grid (absent or null: the grid).
    * For curved or faceted fronts cut into many short 3DBAG walls that share one design (a podium of shop glass, a sign band,
    * a glazed storey and a fascia): bands and rows of openings in absolute heights, spaced evenly along each wall. */
   zoned?: (w: WallGeom) => Zone | null;
+  /**
+   * One column grid per straight wall instead of per 3DBAG wall piece (planeRuns.ts, lane regrid-modern-20261206): the
+   * inferred grid and zoned rows of coplanar, touching pieces (and pieces stacked on one plane) share one fixed bay, shifted
+   * clear of the seams between pieces; a column still on a seam is drawn as its part on each piece (a thicker bar at the seam).
+   * Absent: every piece centres its own `floor(len / bay)` columns, as before.
+   * `bay` is the inferred grid's pitch (default 2.7); zoned rows keep their own `pitch` as the bay.
+   */
+  runGrid?: {bay?: number; endClear?: number; seamClear?: number; run?: Partial<PlaneRunOptions>;
+    /** A column clipped at a seam or a wall end is kept when at least this share of it is on the wall (default: 0.45 m or 60 %, the smaller). */
+    minShare?: number};
 };
+/** Run-grid columns for one wall: every column of `bay`/`width` on the wall's plane run that touches it, clipped to it
+ * (`t` in the wall's own t, `w` its width, `share` of the full width; `BlockOpts.runGrid`). */
+type RunCols = (bay: number, width: number) => {t: number; w: number; share: number}[];
+/** Glazing bars of a clipped run-grid column: its share of the full opening's columns (as frontWall clips a window at a wall end). */
+const shareCols = (o: OpenOpts | undefined, share: number): OpenOpts | undefined => (o?.cols && share < 1 - 1e-9 ? {...o, cols: Math.max(1, Math.round(o.cols * share))} : o);
 export type WallGeom = {n: P2; cx: number; cz: number; len: number; yb: number; yt: number};
 /** One row of openings in a `Zone`: `pitch` the target spacing, `w` the opening width (or `gap`: the pier between openings,
  * width = spacing - gap, for continuous glazing); openings outside the wall's height are skipped as everywhere. */
@@ -177,29 +197,39 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
   coping(b, w, o.ledge);
 }
 
-function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts) {
+function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols) {
   const setback = w.yb > o.setbackAbove, storey = o.storey ?? 2.9, first = o.firstSill ?? 3.9;
   if (o.zoned && !o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) {
     const zone = o.zoned({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
-    if (zone) { zonedWall(b, w, zone, o); return; }
+    if (zone) { zonedWall(b, w, zone, o, runCols); return; }
   }
-  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : o.wall]]);
+  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : (o.wallFor?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) ?? o.wall)]]);
   if (w.len < 2.2) return;
   if (o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) { coping(b, w, o.ledge); return; }
   const n = Math.max(1, Math.floor(w.len / 2.7)), pitch = w.len / n;
   const floors = setback ? [w.yb + 0.1] : [0.6, ...Array.from({length: 12}, (_, k) => first + storey * k)];
+  // run grid: one fixed bay along the wall's plane run (the width as the per-piece grid would give at that bay)
+  const bay = o.runGrid?.bay ?? 2.7, runW = Math.min(setback ? 2.0 : (o.gridWin ?? 1.5), bay - 0.6), ts = runCols?.(bay, runW);
   for (const f of floors) {
     const y0 = setback ? f + 1.0 : f < 1 ? 0.6 : f, y1 = setback ? Math.min(w.yt - 0.3, f + 2.5) : f < 1 ? 2.8 : f + 1.5;
     if (y1 - y0 < 0.8 || y1 > w.yt - 0.4 || y0 < w.yb + 0.1) continue;
+    if (ts) { for (const c of ts) cut(b, faceAt, c.t, {s: 0, w: c.w, y: [y0, y1], o: shareCols({cols: setback ? 2 : 1}, c.share)}, o.gridDefaults ?? {}); continue; }
     for (let k = 0; k < n; k++) cut(b, faceAt, (k + 0.5) * pitch, {s: 0, w: Math.min(setback ? 2.0 : (o.gridWin ?? 1.5), pitch - 0.6), y: [y0, y1], o: {cols: setback ? 2 : 1}}, o.gridDefaults ?? {});
   }
   coping(b, w, o.ledge);
 }
 
 /** A wall in a `Zone` style: its bands, then each row's openings spaced evenly (the wall's own length over the pitch). */
-function zonedWall(b: BuildingTools, w: WallInfo, z: Zone, o: BlockOpts) {
+function zonedWall(b: BuildingTools, w: WallInfo, z: Zone, o: BlockOpts, runCols?: RunCols) {
   const faceAt = bandFaces(w, 0, w.len, z.bands);
   for (const r of z.rows) {
+    if (runCols) {
+      // run grid: the row's pitch is the bay along the whole plane run
+      const ow = r.gap !== undefined ? r.pitch - r.gap : Math.min(r.w ?? 1.2, r.pitch - 0.3);
+      if (ow < 0.4) continue;
+      runCols(r.pitch, ow).forEach((c, k) => cut(b, faceAt, c.t, {s: 0, w: c.w, y: r.y, o: shareCols(r.backs?.length ? {...r.o, back: r.backs[k % r.backs.length]} : r.o, c.share)}, o.gridDefaults ?? {}));
+      continue;
+    }
     const n = Math.max(1, Math.round(w.len / r.pitch)), p = w.len / n, ow = r.gap !== undefined ? p - r.gap : Math.min(r.w ?? 1.2, p - 0.3);
     if (ow < 0.4) continue;
     for (let k = 0; k < n; k++) cut(b, faceAt, (k + 0.5) * p, {s: 0, w: ow, y: r.y, o: r.backs?.length ? {...r.o, back: r.backs[k % r.backs.length]} : r.o}, o.gridDefaults ?? {});
@@ -232,10 +262,24 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   addShell(b, src as never, {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
-    wallFor: (_s, i) => { const ow = owner.get(i); return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string; },
+    wallFor: (_s, i) => {
+      const w = infos[i];
+      if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;
+      const ow = owner.get(i);
+      return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string;
+    },
   });
   resetFaces();
   const planes = new Map<Front, {sum: number; area: number}>();
+  // run grid (opt-in): the walls drawn by gridWall, grouped into plane runs; plain walls take no windows and join no run
+  let runColsOf: ((w: WallInfo) => RunCols) | undefined;
+  if (o.runGrid) {
+    const rg = o.runGrid, geom = (w: WallInfo) => ({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
+    const gridded = infos.filter((w): w is WallInfo => !!w && rebuilt.has(w.i) && !(owner.get(w.i) && w.yb < o.setbackAbove) && !o.plain?.(geom(w)));
+    const cols = runGrid(gridded.map(w => ({id: w.i, n: w.f.n, origin: w.f.origin, tangent: w.f.tangent, len: w.len})),
+      {run: rg.run, endClear: rg.endClear ?? 0.6, seamClear: rg.seamClear, minWidth: rg.minShare !== undefined ? width => width * rg.minShare! : undefined});
+    runColsOf = w => (bay, width) => cols(w.i, bay, width);
+  }
   for (const w of infos) {
     if (!w || !rebuilt.has(w.i)) continue;
     const ow = owner.get(w.i);
@@ -243,7 +287,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
       frontWall(b, w, ow.F, ow.s0, o);
       const d = (w.cx - ow.F.a[0]) * ow.F.n[0] + (w.cz - ow.F.a[1]) * ow.F.n[1], area = w.len * (w.yt - w.yb), p = planes.get(ow.F) ?? {sum: 0, area: 0};
       planes.set(ow.F, {sum: p.sum + d * area, area: p.area + area});
-    } else gridWall(b, w, o);
+    } else gridWall(b, w, o, runColsOf?.(w));
   }
   flushFaces(b);
   for (const F of fronts) {

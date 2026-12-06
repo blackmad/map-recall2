@@ -132,5 +132,5 @@ const NW: Front = {
 };
 
 export function buildRapenburgerstraat220(_w: number, _d: number, b: BuildingTools) {
-  buildHandBlock(b, {src, fronts: [SE, SW, SWEND, NW], wall: BRICK, roof: 'slate', ledge: LEDGE, setbackAbove: 13, setbackColour: GREYBROWN, storey: 2.55, firstSill: 4.7, gridWin: 1.6});
+  buildHandBlock(b, {src, fronts: [SE, SW, SWEND, NW], wall: BRICK, roof: 'slate', ledge: LEDGE, setbackAbove: 13, setbackColour: GREYBROWN, storey: 2.55, firstSill: 4.7, gridWin: 1.6, runGrid: {bay: 2.9, run: {offsetTol: 0.6, gap: 1.0}, minShare: 0.6}});
 }
