@@ -1,0 +1,956 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerhof-molenwerf",
+ "pand": "0363100012119260",
+ "brief": "scripts/landmarks/haarlemmerhof-molenwerf-brief.md",
+ "signature": [
+  "hh-sw-bay",
+  "hh-brick-w28-179",
+  "hh-windows-w28-179",
+  "hh-sign",
+  "hh-n-bay",
+  "hh-court-bay",
+  "hh-zinc-roof",
+  "hh-service"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 27,
+   "centre": [
+    4.8478155,
+    52.386248
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00704",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w01-357",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      27,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00704",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w01-357",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00704",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w02-358",
+   "bearing": 358,
+   "lengthM": 21.2,
+   "centre": [
+    4.8488135,
+    52.386213
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00717",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w02-358",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      21.2,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00717",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w02-358",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00717",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-court-bay",
+     "kind": "window-shape",
+     "where": "the cream entrance bay in the middle of the north court, four storeys of large lights, entrance canopy, curved glazed rooftop storey above",
+     "approxSizeM": [
+      6.6,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00717",
+     "how": "flush cream stretch of the court wall with three lights per storey and panel bands; the 3DBAG rooftop box glazed with mullions"
+    },
+    {
+     "id": "hh-podium",
+     "kind": "other",
+     "where": "the low parking podium in front of the north fronts, its deck planted with grass",
+     "approxSizeM": [
+      100,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00717",
+     "how": "3DBAG podium walls dark, its deck roofs green"
+    }
+   ]
+  },
+  {
+   "tag": "w03-178",
+   "bearing": 178,
+   "lengthM": 20.8,
+   "centre": [
+    4.8492765,
+    52.385966
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-268",
+   "bearing": 268,
+   "lengthM": 18.9,
+   "centre": [
+    4.8479745,
+    52.385945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_01584",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w04-268",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      18.9,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01584",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w04-268",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01584",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-zinc-roof",
+     "kind": "other",
+     "where": "grey zinc hipped roofs over the pavilions, glazed top storey with ribbed zinc on the rooftop boxes",
+     "approxSizeM": [
+      20,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01584",
+     "how": "3DBAG hipped roofs in zinc grey; rooftop box walls glazed between mullions"
+    },
+    {
+     "id": "hh-letting-board",
+     "kind": "sign",
+     "where": "temporary 'Te huur' letting board",
+     "approxSizeM": [
+      3,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-01_09-03-48_01584",
+     "skip": {
+      "reason": "temporary",
+      "note": "letting board"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-88",
+   "bearing": 88,
+   "lengthM": 17.2,
+   "centre": [
+    4.8498585,
+    52.386058
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00738",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-east-grey",
+     "kind": "other",
+     "where": "the east end re-clad in 2024-25 in grey brick with olive window frames and tall ground-floor windows",
+     "approxSizeM": [
+      17.2,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00738",
+     "how": "east wall in a measured grey tint, tall ground lights and three upper rows with olive frames"
+    }
+   ]
+  },
+  {
+   "tag": "w06-7",
+   "bearing": 7,
+   "lengthM": 16.3,
+   "centre": [
+    4.849731,
+    52.3861765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00730",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w06-7",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      16.3,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00730",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w06-7",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00730",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w07-358",
+   "bearing": 358,
+   "lengthM": 14.9,
+   "centre": [
+    4.8482005,
+    52.3862605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00709",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w07-358",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      14.9,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00709",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w07-358",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00709",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w08-358",
+   "bearing": 358,
+   "lengthM": 14.4,
+   "centre": [
+    4.849266,
+    52.3862025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00724",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w08-358",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      14.4,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00724",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w08-358",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00724",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-awnings",
+     "kind": "other",
+     "where": "red fabric sun awnings over many windows of the east pavilions",
+     "approxSizeM": [
+      1.8,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-01_09-03-48_00724",
+     "how": "seeded sloping red awnings over about a third of the east pavilion windows"
+    }
+   ]
+  },
+  {
+   "tag": "w09-268",
+   "bearing": 268,
+   "lengthM": 14.4,
+   "centre": [
+    4.8484775,
+    52.3859375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-88",
+   "bearing": 88,
+   "lengthM": 14.4,
+   "centre": [
+    4.848174,
+    52.3859295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-358",
+   "bearing": 358,
+   "lengthM": 14,
+   "centre": [
+    4.8484145,
+    52.386227
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00712",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w11-358",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      14,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00712",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w11-358",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00712",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w12-178",
+   "bearing": 178,
+   "lengthM": 13.5,
+   "centre": [
+    4.848079,
+    52.3858625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-178",
+   "bearing": 178,
+   "lengthM": 13.5,
+   "centre": [
+    4.848581,
+    52.3858755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-178",
+   "bearing": 178,
+   "lengthM": 13.5,
+   "centre": [
+    4.84903,
+    52.3858875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-178",
+   "bearing": 178,
+   "lengthM": 13.5,
+   "centre": [
+    4.849532,
+    52.3858995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-268",
+   "bearing": 268,
+   "lengthM": 12,
+   "centre": [
+    4.847544,
+    52.386146
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00695",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w16-268",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      12,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00695",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w16-268",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00695",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w17-178",
+   "bearing": 178,
+   "lengthM": 11.7,
+   "centre": [
+    4.849778,
+    52.385979
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-88",
+   "bearing": 88,
+   "lengthM": 11.1,
+   "centre": [
+    4.8496275,
+    52.385952
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-178",
+   "bearing": 178,
+   "lengthM": 9,
+   "centre": [
+    4.847819,
+    52.3859775
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002497_pano_0002_000374",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w19-178",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      9,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002497_pano_0002_000374",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w19-178",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002497_pano_0002_000374",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-sign",
+     "kind": "lettering",
+     "where": "'Kennedy Van der Laan' in white letters on the cornice band over the south-west bay",
+     "approxSizeM": [
+      6.6,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002497_pano_0002_000374",
+     "how": "white block capitals on the bay's cornice band (the sign font has no lower case)"
+    }
+   ]
+  },
+  {
+   "tag": "w20-88",
+   "bearing": 88,
+   "lengthM": 8.1,
+   "centre": [
+    4.8486775,
+    52.3859145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w21-269",
+   "bearing": 269,
+   "lengthM": 8.1,
+   "centre": [
+    4.849431,
+    52.3859335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-268",
+   "bearing": 268,
+   "lengthM": 8,
+   "centre": [
+    4.8489285,
+    52.385921
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-88",
+   "bearing": 88,
+   "lengthM": 8,
+   "centre": [
+    4.8491265,
+    52.385926
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w24-359",
+   "bearing": 359,
+   "lengthM": 7.6,
+   "centre": [
+    4.849103,
+    52.38622
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00721",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w24-359",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      7.6,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00721",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w24-359",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00721",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-n-bay",
+     "kind": "window-shape",
+     "where": "cream stone bay oriels on the north fronts",
+     "approxSizeM": [
+      5.3,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00721",
+     "how": "as the south-west bay"
+    }
+   ]
+  },
+  {
+   "tag": "w25-179",
+   "bearing": 179,
+   "lengthM": 6.9,
+   "centre": [
+    4.8487255,
+    52.385952
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w26-357",
+   "bearing": 357,
+   "lengthM": 6.8,
+   "centre": [
+    4.849424,
+    52.38618
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_00726",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w26-357",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      6.8,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00726",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w26-357",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_00726",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    }
+   ]
+  },
+  {
+   "tag": "w27-178",
+   "bearing": 178,
+   "lengthM": 6.8,
+   "centre": [
+    4.848876,
+    52.3859555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w28-179",
+   "bearing": 179,
+   "lengthM": 6.2,
+   "centre": [
+    4.8476425,
+    52.3859735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_01581",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w28-179",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      6.2,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01581",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w28-179",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01581",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-sw-bay",
+     "kind": "window-shape",
+     "where": "cream stone bay oriel, three storeys of tall lights between piers and panel bands, sloped cream cap, under the lettering",
+     "approxSizeM": [
+      4.5,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01581",
+     "how": "bay walls of the BAG ring in cream to 13.6 m, three lights per storey cut in, panel bands and a sloped cap"
+    }
+   ]
+  },
+  {
+   "tag": "w29-267",
+   "bearing": 267,
+   "lengthM": 6.1,
+   "centre": [
+    4.8475525,
+    52.3860235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_09-03-48_01600",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w29-267",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      6.1,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01600",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w29-267",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01600",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-w-bay",
+     "kind": "window-shape",
+     "where": "cream stone bay at the north end of the west front",
+     "approxSizeM": [
+      4.5,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-01_09-03-48_01600",
+     "how": "as the other bays"
+    }
+   ]
+  },
+  {
+   "tag": "w30-177",
+   "bearing": 177,
+   "lengthM": 5.9,
+   "centre": [
+    4.8479255,
+    52.3860285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0003_000194",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-brick-w30-177",
+     "kind": "other",
+     "where": "dark red-brown brick office front, four storeys, flared brick cornice band at the top",
+     "approxSizeM": [
+      5.9,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "how": "shell walls in the measured brick tint; cornice band flaring 0.4 m out from 16.8 m"
+    },
+    {
+     "id": "hh-windows-w30-177",
+     "kind": "window-shape",
+     "where": "white-framed windows (two casements under a transom) in cream stone surrounds, 2.6 m apart, 3.9 m storeys",
+     "approxSizeM": [
+      2.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "how": "cut into the shell with reveals, glass set back, white casement frame with mullion and transom, cream surround 0.04 m proud"
+    },
+    {
+     "id": "hh-service",
+     "kind": "canopy",
+     "where": "the grey-brown clad service recess: dark-framed windows, white canopy slab over the goods door ('Afgifte goederen')",
+     "approxSizeM": [
+      5.9,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "how": "wall in the measured cladding tint, windows cut in, a 1.8 m white canopy box, goods door set back"
+    },
+    {
+     "id": "hh-entry-sign",
+     "kind": "sign",
+     "where": "free-standing HAARLEMMERHOF name board and brick pier lamp at the drive",
+     "approxSizeM": [
+      3.0,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001040_pano_0003_000194",
+     "skip": {
+      "reason": "not-visible",
+      "note": "a free-standing board on the forecourt, not part of the building"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG",
+   "url": "https://api.data.amsterdam.nl/",
+   "licence": "CC0"
+  }
+ ]
+}

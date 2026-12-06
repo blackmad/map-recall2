@@ -45,6 +45,33 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'haarlemmerhof-molenwerf': {
+    brick: {slot: 'brick', measured: '#4f3734', why: 'the dark purple-red brick (2022 overcast w19 thumbnail #55423e-#5a443e, 2018 dusk w30 #3a2a29-#433332; the first camera-matched render at #5a443e read lighter and browner than the sunlit 2025 w28 photo)'},
+    stone: {slot: 'stone', measured: '#b5aa94', why: 'the cream stone bays, panel bands and window surrounds (w19 overcast #b1a48c; w28 sunlit reads bluish)'},
+    white: {slot: 'frame', measured: '#d9d5c8', why: 'palette name only: the white window casements'},
+    pink: {slot: 'paint', measured: '#e9e6de', why: 'palette name only: the white letters of the Kennedy Van der Laan sign (w19/w28), a cover on the cornice band'},
+    copper: {slot: 'brick', measured: '#573945', why: 'palette name only: the purple-red brick of the north court and its wing ends (w02-358 2025 crop, median of the reddish pixels on the right wing #573945, the sheet photo #583844); lighter and more purple than the street fronts'},
+    greyBrick: {slot: 'stucco', measured: '#6b605c', why: 'palette name only: the grey-brown cladding of the service recess (w30: 1.3x lighter, less red than the brick)'},
+    bronze: {slot: 'brick', measured: '#5d6466', why: 'palette name only: the grey brick of the re-clad east end (w05 2025 #46585c-#485a5d in sun-shade)'},
+    frame: {slot: 'frame', measured: '#4f5a3e', why: 'the olive window frames of the re-clad east end (w05)'},
+    ochre: {slot: 'paint', measured: '#2f3331', why: 'palette name only: the dark parking podium walls (w01/w02/w11 crops)'},
+    dark: {slot: 'paint', measured: '#2f3331', why: 'palette name only: dark frames of the service recess'},
+    red: {slot: 'paint', measured: '#9c3a3c', why: 'palette name only: the red sun awnings (w05/w06/w08)'},
+    green: {slot: 'paint', measured: '#5d6b45', why: 'palette name only: the grass on the podium deck'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    slate: {slot: 'slate', measured: '#7f8385', why: 'the grey zinc hipped roofs (w19 #848990, w30 #7a7d7d)'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+  'molenwerf-2-10': {
+    brick: {slot: 'brick', measured: '#4e403a', why: 'the dark brown brick (2019 overcast w15 thumbnail #423735-#463d38, browner than the Haarlemmerhof next door; the 2025 crops are back-lit, #2e3138 in shade)'},
+    stone: {slot: 'stone', measured: '#c9c2b0', why: 'the cream window surrounds and the light podium walls (w03, w15)'},
+    white: {slot: 'frame', measured: '#dcd9cf', why: 'palette name only: the white window casements'},
+    concrete: {slot: 'bitumen', measured: '#a9a8a2', why: 'palette name only: the grey concrete balcony slabs (w03, w17) and the flat roofs'},
+    canopyGlass: {slot: 'paint', measured: '#9fb2b8', why: 'palette name only: the glass balcony balustrades, hung in front of the wall like a cover, not windows in it'},
+    bronze: {slot: 'paint', measured: '#8a8456', why: 'palette name only: the olive-gold steel of the pergola crowns and the balustrade rails (w03, w15)'},
+    green: {slot: 'paint', measured: '#5d6b45', why: 'palette name only: the planted podium deck'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   'herengracht-475': {
     stone: {slot: 'stone', measured: '#93897d', why: 'the weathered grey-buff sandstone front of 475. White reference: the fresh white trim of 473 in the same crop (cornice and rosette frieze, 85th-percentile pixels: 2023-02-20 #a9a495, 2023-01-16 #9f9a8e, 2022-04-25 #adad9b), drawn #e6e1d4. Piers 0.67-0.73, rusticated corner strips 0.57-0.66, spandrels 0.47-0.59, frieze 0.57-0.71 over the three overcast crops (TMX…002976_pano_0006_000195, …002937_pano_0009_000051, …002542_pano_0000_002566); the area-weighted front is 0.64/0.61/0.59 times the anchor. Was #cbc2a8 (0.88 of the white), which read pale cream beside the photo'},
     sandstone: {slot: 'stone', measured: '#6b6761', why: 'palette name only: the attic balustrade, pedestals, urns and the crest, dark weathered stone in every crop (attic 0.36-0.48, crest 0.34-0.40 of the 473 trim; entablature 0.42-0.56); drawn at 0.47 so the carving still reads'},
