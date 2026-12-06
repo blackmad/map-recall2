@@ -1,0 +1,30 @@
+{
+ "name": "Leonardo Hotel Amsterdam Rembrandtpark",
+ "heightMetres": 71.0,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.1
+ },
+ "bagYear": 1972,
+ "surveyedSource": "Vertex average of the BAG 0363100012148630 footprint (PDOK BAG WFS, CC0), native east/south metres (scripts/landmarks/leonardo-rembrandtpark-footprints.json, bag-shell-prepare.ts); tower, low-rise, courtyards, spine and deck plans and heights from the 3DBAG LoD2.2 shell (CC BY 4.0). Fronts read from Gemeente Amsterdam panoramas 2025_09_25_08_37_35_00743 and 2025_09_25_08_37_35_00753 (tower), 2025_09_25_08_03_55_00864 and TMX7316010203-002500_pano_0000_001142 (low-rise) (CC BY 4.0). Identity: skyscraperpage.com b10439, rvo.nl 'Rembrandtpark Building', leonardo-hotels.com. Per wall in scripts/landmarks/leonardo-rembrandtpark-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6f5c4e",
+  "concrete": "#9a8b78",
+  "glass": "#64798a",
+  "dark": "#3a3632",
+  "slate": "#5f6163",
+  "red": "#c8102e",
+  "greyBrick": "#8a857c",
+  "stone": "#d9d6cd",
+  "sandstone": "#cfccc4",
+  "bronze": "#3a3632"
+ },
+ "attribution": {
+  "title": "Leonardo Hotel Amsterdam Rembrandtpark and Hotelschool The Hague, Staalmeesterslaan 410 (Rembrandtpark Gebouw, ZZDP, 1970-1973; converted by ZZDP Architecten 2010-2012)",
+  "author": "Map Recall",
+  "sourceUrl": "https://www.rvo.nl/transformatievoorbeelden/rembrandtpark-building",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry: the 20-storey tower with a projecting exposed-aggregate band on brackets at every floor over recessed window rows between brown piers, the glazed lobby, entrance canopy and plant crown with the hotel's red logo panels; the low-rise with two rows of deep-framed windows over a recessed glazed ground storey round two courtyards, its HOTELSCHOOL THE HAGUE letters, and the parking deck. Plan from BAG (CC0), heights from 3DBAG (CC BY 4.0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and colour only. No pixels or meshes imported."
+ }
+}
