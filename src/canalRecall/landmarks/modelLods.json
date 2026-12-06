@@ -7879,5 +7879,17 @@
    "bytes": 61200,
    "triangles": 3173
   }
+ },
+ "bos-en-lommerplein-kantoor": {
+  "sourceHash": "c088464ab003c4a4",
+  "buildVersion": 2,
+  "bytes": 98584,
+  "triangles": 6898,
+  "lod2": {
+   "sourceHash": "c088464ab003c4a4",
+   "buildVersion": 6,
+   "bytes": 29660,
+   "triangles": 1463
+  }
  }
 }

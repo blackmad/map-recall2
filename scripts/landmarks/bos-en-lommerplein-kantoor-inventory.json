@@ -1,0 +1,359 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerplein-kantoor",
+ "pand": "0363100012084286",
+ "brief": "scripts/landmarks/bos-en-lommerplein-kantoor-brief.md",
+ "signature": [
+  "bl-truss",
+  "bl-slab-ribbons",
+  "bl-tower-brick",
+  "bl-plein-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-195",
+   "bearing": 195,
+   "lengthM": 74.2,
+   "centre": [
+    4.8439379,
+    52.377559
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-12-23_09-14-39_09395",
+   "capturedAt": "2024-12-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-truss",
+     "kind": "other",
+     "where": "the pale-blue steel truss in front of the slab over the ring road: square sections, a bottom chord over the glazed ground floor, verticals and diagonals with gusset plates rising to the roofline",
+     "approxSizeM": [
+      46,
+      18
+     ],
+     "plan": "modelled",
+     "how": "square steel bars standing on the wall: two chords, nine verticals and alternating diagonals in the measured pale blue; gusset plates left out",
+     "seenIn": "recording_2024-12-23_09-14-39_09395"
+    },
+    {
+     "id": "bl-slab-ribbons",
+     "kind": "window-shape",
+     "where": "the curved slab: continuous ribbon windows storey by storey between light grey-blue metal spandrels",
+     "approxSizeM": [
+      74,
+      2
+     ],
+     "plan": "modelled",
+     "how": "per storey a run of 5.4 m framed bays cut in with reveals, mullions every 1.8 m, in the measured panel tint",
+     "seenIn": "recording_2024-12-23_09-14-39_09395"
+    },
+    {
+     "id": "bl-glazed-base",
+     "kind": "window-shape",
+     "where": "the glazed ground floor over the motorway deck with shop signs (makelaar, hypotheek) on the glass",
+     "approxSizeM": [
+      46,
+      4
+     ],
+     "plan": "modelled",
+     "how": "a row of tall framed bays cut in at the ground floor; the shop signs on the glass skipped below",
+     "seenIn": "recording_2024-12-23_09-14-39_09395"
+    },
+    {
+     "id": "bl-shop-signs",
+     "kind": "sign",
+     "where": "estate agent and mortgage adviser signs on the ground-floor glass",
+     "approxSizeM": [
+      6,
+      1.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant signs"
+     },
+     "seenIn": "recording_2024-12-23_09-14-39_09395"
+    },
+    {
+     "id": "bl-motorway-portal",
+     "kind": "other",
+     "where": "the concrete deck and the A10 tunnel portal under the building",
+     "approxSizeM": [
+      60,
+      6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "below the plein level: the motorway cutting is not drawn by the game ground"
+     },
+     "seenIn": "recording_2024-12-23_09-14-39_09395"
+    }
+   ]
+  },
+  {
+   "tag": "w02-14",
+   "bearing": 14,
+   "lengthM": 57,
+   "centre": [
+    4.8441576,
+    52.3776553
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01500",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-plein-front",
+     "kind": "window-shape",
+     "where": "the curved plein front of the slab: blue-grey metal panel bands with ribbon windows, the truss top chord showing over the roof edge, a glazed ground floor under a glass canopy",
+     "approxSizeM": [
+      57,
+      24
+     ],
+     "plan": "modelled",
+     "how": "ribbon bays per storey in the panel tint, glazed ground floor bays",
+     "seenIn": "recording_2025-06-17_08-04-10_01500"
+    },
+    {
+     "id": "bl-canopy",
+     "kind": "canopy",
+     "where": "a thin glass canopy on steel brackets along the ground floor",
+     "approxSizeM": [
+      30,
+      1.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a glass sheet 1.5 m deep at riding distance"
+     },
+     "seenIn": "recording_2025-06-17_08-04-10_01500"
+    }
+   ]
+  },
+  {
+   "tag": "w03-15",
+   "bearing": 15,
+   "lengthM": 28.9,
+   "centre": [
+    4.843546,
+    52.3777493
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01491",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-tower-brick",
+     "kind": "tower",
+     "where": "the tower at the east end: dark blue-grey brick with long grey-framed ribbon windows, its metal-panelled west part cantilevering over a glazed corner",
+     "approxSizeM": [
+      20,
+      50
+     ],
+     "plan": "modelled",
+     "how": "the tower walls in the measured dark brick, one ribbon of framed bays per storey on every face",
+     "seenIn": "recording_2025-06-17_08-04-10_01491"
+    },
+    {
+     "id": "bl-cantilever",
+     "kind": "other",
+     "where": "the metal-panelled corner of the tower cantilevering about 1 m over the glazed ground floor",
+     "approxSizeM": [
+      12,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_01483",
+     "how": "the 3DBAG shell carries the volume; the 1 m overhang over the glass is not modelled"
+    }
+   ]
+  },
+  {
+   "tag": "w04-105",
+   "bearing": 105,
+   "lengthM": 26.2,
+   "centre": [
+    4.8446873,
+    52.3774521
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00987",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-east-brick",
+     "kind": "window-shape",
+     "where": "the low east part: brown brick with white-framed windows over a glazed and panelled ground floor",
+     "approxSizeM": [
+      26,
+      10
+     ],
+     "plan": "simplified",
+     "how": "drawn as part of the tower in its brick tint with ribbon bays; the brown brick and white frames of this low part are not separated",
+     "seenIn": "2025_09_25_07_44_15_00987"
+    }
+   ]
+  },
+  {
+   "tag": "w05-286",
+   "bearing": 286,
+   "lengthM": 19.3,
+   "centre": [
+    4.844429,
+    52.3773926
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-12-23_09-14-39_09397",
+   "capturedAt": "2024-12-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-west-blank",
+     "kind": "other",
+     "where": "the blank concrete abutment at the west end beside the motorway",
+     "approxSizeM": [
+      19,
+      6
+     ],
+     "plan": "modelled",
+     "how": "shell wall; no openings",
+     "seenIn": "recording_2024-12-23_09-14-39_09397"
+    }
+   ]
+  },
+  {
+   "tag": "w06-195",
+   "bearing": 195,
+   "lengthM": 15.5,
+   "centre": [
+    4.8445025,
+    52.3772915
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002492_pano_0005_002354",
+   "capturedAt": "2022-03-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-tower-blank",
+     "kind": "other",
+     "where": "the blank dark brick south flank of the tower",
+     "approxSizeM": [
+      15,
+      40
+     ],
+     "plan": "modelled",
+     "how": "shell wall in the brick tint; ribbons only where the wall has windows in the crop",
+     "seenIn": "TMX7316010203-002492_pano_0005_002354"
+    }
+   ]
+  },
+  {
+   "tag": "w07-270",
+   "bearing": 270,
+   "lengthM": 14.3,
+   "centre": [
+    4.8432986,
+    52.377718
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01483",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-tower-panels",
+     "kind": "window-shape",
+     "where": "the grey metal-panelled tower face with ribbon windows of four lights a storey over a two-storey glazed base",
+     "approxSizeM": [
+      14,
+      40
+     ],
+     "plan": "simplified",
+     "how": "ribbon bays per storey; the grey panel cladding drawn in the brick tint of the tower",
+     "seenIn": "recording_2025-06-17_08-04-10_01483"
+    }
+   ]
+  },
+  {
+   "tag": "w08-342",
+   "bearing": 342,
+   "lengthM": 5.6,
+   "centre": [
+    4.8446027,
+    52.3776012
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01505",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-corner-glass",
+     "kind": "window-shape",
+     "where": "the glazed double-height ground floor at the tower corner (housing association office) under a glass canopy",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "modelled",
+     "how": "tall framed ground-floor bays",
+     "seenIn": "recording_2025-06-17_08-04-10_01505"
+    }
+   ]
+  },
+  {
+   "tag": "w09-15",
+   "bearing": 15,
+   "lengthM": 5.4,
+   "centre": [
+    4.844697,
+    52.3775723
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01507",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bl-tower-north",
+     "kind": "window-shape",
+     "where": "the north face of the tower: dark brick with ribbons",
+     "approxSizeM": [
+      5,
+      40
+     ],
+     "plan": "modelled",
+     "how": "as bl-tower-brick",
+     "seenIn": "recording_2025-06-17_08-04-10_01507"
+    }
+   ]
+  },
+  {
+   "tag": "w10-105",
+   "bearing": 105,
+   "lengthM": 5.2,
+   "centre": [
+    4.8446223,
+    52.3772965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

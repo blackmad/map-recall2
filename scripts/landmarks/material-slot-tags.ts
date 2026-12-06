@@ -1417,6 +1417,16 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#2e3133', why: 'the dark window frames, mullions and the corten hall\'s glazing bars (w01/w02 crops)'},
   },
+  // Lane big-noord-west-20261206b: the office over the A10 at Bos en Lommerplein (2004). Crops in
+  // artifacts/landmark-briefs/bos-en-lommerplein-kantoor: w01-195 from the ring road (2024-12-23, low sun), w07-270 the tower (2025-06-17).
+  'bos-en-lommerplein-kantoor': {
+    blue: {slot: 'paint', measured: '#93b4bf', why: 'palette name only: the pale-blue steel truss (w01-195 sunlit posts #a7b7b0, shaded flanks #3f6974; the sky-blue between)'},
+    stone: {slot: 'paint', measured: '#a9b4bc', why: 'palette name only: the light grey-blue metal panels of the curved slab (w01-195 overexposed #f8f3fb, w02-14 shade #527587; drawn between)'},
+    greyBrick: {slot: 'brick', measured: '#3d4450', why: 'the dark blue-grey brick of the tower (w07-270 #353f4c in shade, lifted a step)'},
+    concrete: {slot: 'bitumen', measured: '#8e908c', why: 'palette name only: the flat roofs'},
+    glass: {slot: 'glass', why: 'window glass'},
+    frame: {slot: 'frame', measured: '#6d747a', why: 'the grey aluminium ribbon-window frames (w07-270)'},
+  },
 };
 
 /**

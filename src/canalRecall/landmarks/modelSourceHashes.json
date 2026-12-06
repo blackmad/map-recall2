@@ -1,5 +1,5 @@
 {
-  "toolchain": "642498256837ba1c778f20bedaa3e453beef14ccfd8506b08c32a2d48f67ea80",
+  "toolchain": "35b96fe3ca60d7f8886d8fda9cd253b904879d0f3eef4219209d98f327746627",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -71,6 +71,7 @@
     "booking-hq": "5cd107ccbd50000a80013e6f95783d4d5072bfaea466aa5ed4ebde2bad09b43c",
     "boom-chicago": "7b160c7f4c7af890a2cdb70c664d9f8b784d4d6c18c41cd83f5c39db5bffad47",
     "boomkerk": "d6acca3e3b99cb19371185ca162dd4816b46b066dc522c2dfdfe6b2838ef7626",
+    "bos-en-lommerplein-kantoor": "d5e8b0431720ea1ae2b300ee075f5f230d5f1a567ff91121d02f2382b58da063",
     "brakke-grond": "0b065b2689fd6eb8a02c88824c5236bc619672908eb50c53d5fc2b52321acc3f",
     "brand-bij-ca": "5079ffd2e57f7331b5161999514d7e16bc858722cba2e7e15d25c95647a7dc98",
     "brediusbad": "97ef0feda46d76d1e01e5a114a1e37398f67674b03f67ccf7f3f9748b65d47a1",

@@ -1006,6 +1006,21 @@
       "version": "1e712d7828280bc8",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerplein-kantoor": {
+      "updatedAt": "2026-12-06T17:54:28.848Z",
+      "version": "c088464ab003c4a4",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-kantoor.lod1": {
+      "updatedAt": "2026-12-06T17:54:52.859Z",
+      "version": "734f60f151abab97",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-kantoor.lod2": {
+      "updatedAt": "2026-12-06T17:54:53.956Z",
+      "version": "42608b592d1f1915",
+      "dateSource": "asset-update"
+    },
     "brakke-grond": {
       "updatedAt": "2026-12-02T01:25:40.950Z",
       "version": "26b869d033203dff",
