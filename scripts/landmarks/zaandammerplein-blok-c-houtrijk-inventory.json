@@ -1,0 +1,376 @@
+{
+ "schemaVersion": 1,
+ "id": "zaandammerplein-blok-c-houtrijk",
+ "pand": "0363100012062014",
+ "brief": "scripts/landmarks/houtrijkstraat-de-bazel-brief.md",
+ "signature": [
+  "banded-plinth",
+  "window-axes",
+  "loggias",
+  "kink-gablets",
+  "stepped-storeys",
+  "gateway-gablet",
+  "octagonal-lights",
+  "projecting-balconies",
+  "cream-eaves-zigzag"
+ ],
+ "walls": [
+  {
+   "tag": "w01-142",
+   "bearing": 142,
+   "lengthM": 51.9,
+   "centre": [
+    4.8768985,
+    52.392037
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00977",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth",
+     "kind": "other",
+     "where": "near-black footing and grey brick plinth to about 3.4 m banded with dark courses through the ground storey",
+     "approxSizeM": [
+      51.9,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
+     "how": "2025_10_02_08_47_34_00977"
+    },
+    {
+     "id": "window-axes",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom over four storeys; staircases with a green door and small-paned windows",
+     "approxSizeM": [
+      51.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
+     "how": "2025_10_02_08_47_34_00977"
+    },
+    {
+     "id": "kink-gablets",
+     "kind": "other",
+     "where": "three tall pointed cream gablets with an oculus over the staircases at the kinks",
+     "approxSizeM": [
+      4.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "kit gablet with pedestal and oculus",
+     "how": "2025_10_02_08_47_34_00977"
+    },
+    {
+     "id": "stepped-storeys",
+     "kind": "other",
+     "where": "the front steps up pand by pand as the Houtrijkstraat climbs to the dike",
+     "approxSizeM": [
+      51.9,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "front cut at the pand boundaries, each piece lifted to its 3DBAG roof foot (stepped() in the builder)",
+     "how": "2025_10_02_08_47_34_00977"
+    },
+    {
+     "id": "cream-eaves",
+     "kind": "other",
+     "where": "deep cream eaves box",
+     "approxSizeM": [
+      51.9,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "eaves box per piece",
+     "how": "2025_10_02_08_47_34_00977"
+    },
+    {
+     "id": "octagonal-lights",
+     "kind": "window-shape",
+     "where": "octagonal lights (0.55 m) flanking every staircase on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
+     "how": "2025_10_02_08_47_34_00977"
+    }
+   ]
+  },
+  {
+   "tag": "w02-182",
+   "bearing": 182,
+   "lengthM": 46.1,
+   "centre": [
+    4.8759065,
+    52.3923775
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00678",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth-w02",
+     "kind": "other",
+     "where": "near-black footing and grey brick plinth to about 3.4 m banded with dark courses through the ground storey",
+     "approxSizeM": [
+      46.1,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
+     "how": "2025_10_02_08_47_34_00678"
+    },
+    {
+     "id": "window-axes-w02",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom over four storeys; staircases with a green door and small-paned windows",
+     "approxSizeM": [
+      46.1,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
+     "how": "2025_10_02_08_47_34_00678"
+    },
+    {
+     "id": "loggias",
+     "kind": "balcony-ironwork",
+     "where": "four loggia stacks: a brick parapet on the first floor, projecting concrete slabs with bar rails on the second and third",
+     "approxSizeM": [
+      2.6,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "kit loggia bay with brick:1 (parapet in the wall plane) and cream slabs with grey bar rails above",
+     "how": "2025_10_02_08_47_34_00678"
+    },
+    {
+     "id": "cream-eaves-zigzag",
+     "kind": "other",
+     "where": "the cream eaves zigzag up over the loggias",
+     "approxSizeM": [
+      20,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "low gablets on the eaves box",
+     "how": "2025_10_02_08_47_34_00678"
+    },
+    {
+     "id": "round-lights",
+     "kind": "window-shape",
+     "where": "round lights flanking the staircases",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "roundLight.ts mask",
+     "how": "2025_10_02_08_47_34_00678"
+    },
+    {
+     "id": "stair-dormers",
+     "kind": "other",
+     "where": "small hipped tiled dormers over the staircases",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "kit box dormers with a pitched roof",
+     "how": "2025_10_02_08_47_34_00678"
+    }
+   ]
+  },
+  {
+   "tag": "w04-244",
+   "bearing": 244,
+   "lengthM": 31,
+   "centre": [
+    4.876428,
+    52.392036
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00687",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth-w04",
+     "kind": "other",
+     "where": "near-black footing and grey brick plinth to about 3.4 m banded with dark courses through the ground storey",
+     "approxSizeM": [
+      31,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
+     "how": "2025_10_02_08_47_34_00687"
+    },
+    {
+     "id": "window-axes-w04",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom over four storeys; staircases with a green door and small-paned windows",
+     "approxSizeM": [
+      31,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
+     "how": "2025_10_02_08_47_34_00687"
+    },
+    {
+     "id": "gateway-gablet",
+     "kind": "other",
+     "where": "round-arched gateway to the court under a pointed gablet in the projecting corner part",
+     "approxSizeM": [
+      2.7,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "kit gateway arch and a gablet over it",
+     "how": "2025_10_02_08_47_34_00687"
+    },
+    {
+     "id": "octagonal-lights-w04",
+     "kind": "window-shape",
+     "where": "octagonal lights (0.55 m) flanking every staircase on every storey",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
+     "how": "2025_10_02_08_47_34_00687"
+    }
+   ]
+  },
+  {
+   "tag": "w08-244",
+   "bearing": 244,
+   "lengthM": 19.4,
+   "centre": [
+    4.876321,
+    52.392288
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00682",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth-w08",
+     "kind": "other",
+     "where": "near-black footing and grey brick plinth to about 3.4 m banded with dark courses through the ground storey",
+     "approxSizeM": [
+      19.4,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
+     "how": "2025_10_02_08_47_34_00682"
+    },
+    {
+     "id": "window-axes-w08",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom over four storeys; staircases with a green door and small-paned windows",
+     "approxSizeM": [
+      19.4,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
+     "how": "2025_10_02_08_47_34_00682"
+    },
+    {
+     "id": "projecting-balconies",
+     "kind": "balcony-ironwork",
+     "where": "projecting balconies with slabs and rails on the second and third floors",
+     "approxSizeM": [
+      2.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "kit p bay: balcony doors over cream slabs with grey bar rails",
+     "how": "2025_10_02_08_47_34_00682"
+    },
+    {
+     "id": "round-lights-w08",
+     "kind": "window-shape",
+     "where": "round lights by the staircase",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "roundLight.ts mask",
+     "how": "2025_10_02_08_47_34_00682"
+    }
+   ],
+   "note": "2025 crop behind a tree; read from the 2024 alternative crop"
+  },
+  {
+   "tag": "w18-272",
+   "bearing": 272,
+   "lengthM": 7.9,
+   "centre": [
+    4.8754875,
+    52.3924715
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00627",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "banded-plinth-w18",
+     "kind": "other",
+     "where": "near-black footing and grey brick plinth to about 3.4 m banded with dark courses through the ground storey",
+     "approxSizeM": [
+      7.9,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
+     "how": "2025_10_02_08_47_34_00627"
+    },
+    {
+     "id": "window-axes-w18",
+     "kind": "window-shape",
+     "where": "white-framed three- and two-light windows with a transom over four storeys; staircases with a green door and small-paned windows",
+     "approxSizeM": [
+      7.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
+     "how": "2025_10_02_08_47_34_00627"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 526722 (RCE)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/526722",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 14349)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "id": "van-hallstraat-zuid",
+ "pand": "0363100012063497",
+ "brief": "scripts/landmarks/van-hallstraat-de-bazel-brief.md",
+ "signature": [
+  "staircase-gables",
+  "window-axes",
+  "staircases"
+ ],
+ "walls": [
+  {
+   "tag": "w02-258",
+   "bearing": 258,
+   "lengthM": 26.9,
+   "centre": [
+    4.8692999,
+    52.3819843
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_06_04_00707",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "staircase-gables",
+     "kind": "other",
+     "where": "a brick gable with cream coping over each staircase, standing over the eaves, its face patterned in dark brick",
+     "approxSizeM": [
+      3.2,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_06_04_00707",
+     "how": "kit gablet with brick:true (wall brick face, cream rake boards); the dark diaper pattern and the gable window are not drawn"
+    },
+    {
+     "id": "staircases",
+     "kind": "window-shape",
+     "where": "green door and half-landing windows over dark-brick panels",
+     "approxSizeM": [
+      1.1,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_06_04_00707",
+     "how": "kit staircase bay: door and three set-in half-landing windows; the dark panels are not drawn"
+    },
+    {
+     "id": "window-axes",
+     "kind": "window-shape",
+     "where": "white three-light and narrow one-light windows over four storeys",
+     "approxSizeM": [
+      26.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_06_04_00707",
+     "how": "the module bay list scaled to each housing pand (van-hallstraat-de-bazel-builder.ts)"
+    },
+    {
+     "id": "banded-plinth",
+     "kind": "other",
+     "where": "near-black footing and a banded brick plinth to about 2.3 m",
+     "approxSizeM": [
+      26.9,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_06_04_00707",
+     "how": "plinth band with footing and dark courses as proud strips"
+    },
+    {
+     "id": "cream-eaves",
+     "kind": "other",
+     "where": "thin cream eaves under the tiled roof",
+     "approxSizeM": [
+      26.9,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_06_04_00707",
+     "how": "cream band and eaves box at the 3DBAG roof foot"
+    }
+   ],
+   "note": "the clearest crop of the 27 m street module every housing pand repeats; the other sides were checked on _00676, _00684, _00093, _00102, _00248, _00239"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 200763",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/d3d93264-8d4f-4b20-813f-09c97af6572e",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 14525)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

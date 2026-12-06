@@ -31,3 +31,16 @@ test('no frame ring when frame is 0; bad segment counts are refused', () => {
   assert.throws(() => roundLight({w: 0.5, h: 0.5, depth: 0.1, segments: 6}));
   assert.throws(() => roundLight({w: 0.5, h: 0.5, depth: 0.1, fill: 1}));
 });
+
+test('octagon: flat top, bottom and sides, its area that of a regular octagon, refused off multiples of 8', () => {
+  const g = roundLight({w: 0.6, h: 0.6, depth: 0.15, fill: 0.9, octagon: true});
+  assert.equal(g.front.length, 32);
+  const a = 0.27 * Math.cos(Math.PI / 8), octagon = 8 * a * a * Math.tan(Math.PI / 8);
+  assert.ok(Math.abs(area(g.front) - (0.36 - octagon)) < 1e-9);
+  // the inner outline's top edge is flat: every point at the top lies at y = apothem
+  const top = g.reveal.flat().filter(p => p[1] > a - 1e-9);
+  assert.ok(top.length > 0 && top.every(p => Math.abs(p[1] - a) < 1e-9));
+  assert.throws(() => roundLight({w: 0.5, h: 0.5, depth: 0.1, octagon: true, segments: 12}));
+  // absent: the ellipse, unchanged
+  assert.deepEqual(roundLight({w: 0.5, h: 0.5, depth: 0.1, octagon: false}), roundLight({w: 0.5, h: 0.5, depth: 0.1}));
+});

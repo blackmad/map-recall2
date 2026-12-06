@@ -8059,5 +8059,77 @@
    "bytes": 27520,
    "triangles": 1499
   }
+ },
+ "zaandammerplein-blok-c-dijk": {
+  "sourceHash": "a63b40dee2de600c",
+  "buildVersion": 2,
+  "bytes": 101668,
+  "triangles": 6465,
+  "lod2": {
+   "sourceHash": "a63b40dee2de600c",
+   "buildVersion": 6,
+   "bytes": 23364,
+   "triangles": 1342
+  }
+ },
+ "zaandammerplein-blok-c-houtrijk": {
+  "sourceHash": "656637cb1419df25",
+  "buildVersion": 2,
+  "bytes": 106568,
+  "triangles": 6640,
+  "lod2": {
+   "sourceHash": "656637cb1419df25",
+   "buildVersion": 6,
+   "bytes": 26520,
+   "triangles": 1488
+  }
+ },
+ "van-hallstraat-west": {
+  "sourceHash": "6445d3ba314c58df",
+  "buildVersion": 2,
+  "bytes": 59284,
+  "triangles": 3788,
+  "lod2": {
+   "sourceHash": "6445d3ba314c58df",
+   "buildVersion": 6,
+   "bytes": 29728,
+   "triangles": 1493
+  }
+ },
+ "van-hallstraat-zuid": {
+  "sourceHash": "58728c6d0b5d5305",
+  "buildVersion": 2,
+  "bytes": 68256,
+  "triangles": 4342,
+  "lod2": {
+   "sourceHash": "58728c6d0b5d5305",
+   "buildVersion": 6,
+   "bytes": 30884,
+   "triangles": 1500
+  }
+ },
+ "van-hallstraat-oost": {
+  "sourceHash": "54cb9eaa97a75254",
+  "buildVersion": 2,
+  "bytes": 42372,
+  "triangles": 2406,
+  "lod2": {
+   "sourceHash": "54cb9eaa97a75254",
+   "buildVersion": 6,
+   "bytes": 24128,
+   "triangles": 1125
+  }
+ },
+ "van-hallstraat-noord": {
+  "sourceHash": "bff3a90fe5bec336",
+  "buildVersion": 2,
+  "bytes": 49180,
+  "triangles": 2946,
+  "lod2": {
+   "sourceHash": "bff3a90fe5bec336",
+   "buildVersion": 6,
+   "bytes": 28720,
+   "triangles": 1461
+  }
  }
 }

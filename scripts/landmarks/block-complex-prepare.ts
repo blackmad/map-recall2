@@ -17,12 +17,23 @@
  * part's own members' outlines are dropped; a wall against another part of the complex is kept (each part stands closed on
  * its own gallery card) and the builder draws it plain; `complexRings` holds every member's ring (a court test sees the
  * whole court, a seam test the other parts).
+ *
+ * --merge-coplanar (lane blocks-spaarndam2-20261206): two quad walls of neighbouring members that share a vertical edge and
+ * stand in one plane (within 3 cm; tops and feet meeting and continuing within 25 cm, the members' own 3DBAG grounds and
+ * roof feet differ by that much) are one wall. De Bazel's woonblok C puts the party
+ * line through the staircases, so a staircase window straddled two walls and the hand-block kit cut a slit on each side.
+ * Absent: unchanged.
+ *
+ * --foot-to-ground (same lane): a member standing higher than the complex's mean ground (woonblok C's dike corner, 02016,
+ * 1.6 m up) has the feet of its walls brought down to y = 0, so it does not float over the flat game ground. Absent: unchanged.
  */
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
+import {mergeCoplanar} from '../pand-reference/union-footprint.ts';
 
 const ID = process.argv[2], PANDS = (process.argv[3] ?? '').split(',').filter(Boolean);
+const MERGE = process.argv.includes('--merge-coplanar'), FOOT = process.argv.includes('--foot-to-ground');
 const COMPLEX = (process.argv.find(a => a.startsWith('--complex='))?.slice(10) ?? '').split(',').filter(Boolean);
 const ALL = [...PANDS, ...COMPLEX.filter(p => !PANDS.includes(p))];
 if (!ID || !PANDS.length) { console.error('usage: block-complex-prepare.ts <id> <pand>,<pand>,...'); process.exit(2); }
@@ -43,7 +54,7 @@ const movedAll = all.map(s => {
   const dx = s.anchorRD[0] - ax, dz = -(s.anchorRD[1] - ay), dy = s.groundNAP - ground;
   const mv = (p: number[]) => [r3(p[0] + dx), r3(p[1] + dz)];
   return {...s, nativeRing: s.nativeRing.map(mv), facadeRing: s.facadeRing.map(mv),
-    surfaces: s.surfaces.map(f => ({type: f.type, rings: f.rings.map(r => r.map(p => [r3(p[0] + dx), r3(p[1] + dy), r3(p[2] + dz)]))}))};
+    surfaces: s.surfaces.map(f => ({type: f.type, rings: f.rings.map(r => r.map(p => [r3(p[0] + dx), FOOT && dy > 0 && f.type === 'WallSurface' && Math.abs(p[1]) < 0.05 ? 0 : r3(p[1] + dy), r3(p[2] + dz)]))}))};
 });
 /** Distance from (x, z) to a closed ring's outline. */
 const toRing = (ring: number[][], x: number, z: number) => Math.min(...ring.map((a, i) => {
@@ -59,6 +70,7 @@ const surfaces = moved.flatMap((s, k) => s.surfaces.filter(f => {
   if (party) dropped++;
   return !party;
 }));
+const mergedWalls = MERGE ? mergeCoplanar(surfaces) : null;
 const out = {
   id: ID, bagId: PANDS[0], extraBagIds: PANDS.slice(1),
   anchorRD: [ax, ay], anchor: rdToLngLat(ax, ay).map(v => +v.toFixed(8)), groundNAP: r3(ground), groundsNAP: parts.map(s => s.groundNAP),
@@ -68,8 +80,8 @@ const out = {
   nativeRing: moved[0].nativeRing, nativeRings: moved.map(s => s.nativeRing),
   facadeRing: moved[0].facadeRing, facadeRings: moved.map(s => s.facadeRing),
   ...(COMPLEX.length ? {complexBagIds: ALL, complexRings: movedAll.map(s => s.nativeRing)} : {}),
-  surfaces,
+  surfaces: mergedWalls ? mergedWalls.surfaces : surfaces,
 };
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
 const gs = parts.map(s => s.groundNAP);
-console.log(OUT, 'panden', PANDS.length, 'surfaces', surfaces.length, 'party walls dropped', dropped, 'ground', r3(ground), 'spread', r3(Math.max(...gs) - Math.min(...gs)));
+console.log(OUT, 'panden', PANDS.length, 'surfaces', out.surfaces.length, ...(mergedWalls ? ['coplanar walls merged', mergedWalls.merged] : []), 'party walls dropped', dropped, 'ground', r3(ground), 'spread', r3(Math.max(...gs) - Math.min(...gs)));

@@ -399,6 +399,8 @@ import {buildStadhouderskade105} from './stadhouderskade-105-114-builder';
 import {buildZaandammerpleinBlokA} from './zaandammerplein-de-bazel-builder';
 import {buildHoofdwegKramer} from './hoofdweg-kramer-builder';
 import {buildHoofdwegWijdeveldOost, buildHoofdwegWijdeveldWest} from './hoofdweg-wijdeveld-builder';
+import {buildZaandammerpleinBlokC} from './zaandammerplein-blok-c-builder';
+import {buildVanHallstraatBlock} from './van-hallstraat-de-bazel-builder';
 import {buildSumatrakade1101} from './sumatrakade-1101-builder';
 import {buildKlapmutsenveem30} from './klapmutsenveem-30-builder';
 import {buildWesterdok4} from './westerdok-4-builder';
@@ -1382,6 +1384,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='hoofdweg-kramer')buildHoofdwegKramer(helpers);
     else if(id==='hoofdweg-wijdeveld-west')buildHoofdwegWijdeveldWest(helpers);
     else if(id==='hoofdweg-wijdeveld-oost')buildHoofdwegWijdeveldOost(helpers);
+    else if(id==='zaandammerplein-blok-c-dijk'||id==='zaandammerplein-blok-c-houtrijk')buildZaandammerpleinBlokC(id.slice(23) as 'dijk'|'houtrijk',helpers);
+    else if(/^van-hallstraat-(west|zuid|oost|noord)$/.test(id))buildVanHallstraatBlock(id.slice(15) as 'west'|'zuid'|'oost'|'noord',helpers);
     else if(id==='sumatrakade-1101')buildSumatrakade1101(w,d,helpers);
     else if(id==='klapmutsenveem-30')buildKlapmutsenveem30(w,d,helpers);
     else if(id==='westerdok-4')buildWesterdok4(w,d,helpers);

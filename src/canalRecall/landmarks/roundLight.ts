@@ -28,6 +28,12 @@ export interface RoundLightOptions {
   segments?: number;
   /** Frame ring width on the glass (default 0.05 m); 0 draws no ring. */
   frame?: number;
+  /**
+   * A regular octagon with flat top, bottom and sides (scaled to w x h) in place of the ellipse: De Bazel's woonblok C
+   * (Houtrijkstraat / Spaarndammerdijk, lane blocks-spaarndam2-20261206) flanks its staircases with octagonal lights.
+   * Segments default to 16 there and must be a multiple of 8 (the octagon's vertices sit at 22.5 + 45 j degrees).
+   */
+  octagon?: boolean;
 }
 
 export interface RoundLightGeometry {
@@ -40,16 +46,19 @@ export interface RoundLightGeometry {
 }
 
 export function roundLight(o: RoundLightOptions): RoundLightGeometry {
-  const n = o.segments ?? 8, k = o.fill ?? 0.92, fw = o.frame ?? 0.05;
+  const n = o.segments ?? (o.octagon ? 16 : 8), k = o.fill ?? 0.92, fw = o.frame ?? 0.05;
   if (n < 4 || n % 4 !== 0) throw new Error(`roundLight: segments must be a multiple of 4, got ${n}`);
+  if (o.octagon && n % 8 !== 0) throw new Error(`roundLight: an octagon needs a multiple of 8 segments, got ${n}`);
   if (!(k > 0 && k < 1)) throw new Error(`roundLight: fill must be in (0, 1), got ${k}`);
   const rx = k * o.w / 2, ry = k * o.h / 2;
   const angles = Array.from({length: n}, (_, i) => Math.PI / 4 + (2 * Math.PI * i) / n);
-  const ell = angles.map(a => [rx * Math.cos(a), ry * Math.sin(a)] as const);
+  // octagon: radius factor cos(pi/8) / cos(a - nearest multiple of 45 degrees), 1 at the vertices (22.5 + 45 j)
+  const q = Math.PI / 4, rf = o.octagon ? (a: number) => Math.cos(q / 2) / Math.cos(a - Math.round(a / q) * q) : () => 1;
+  const ell = angles.map(a => [rx * rf(a) * Math.cos(a), ry * rf(a) * Math.sin(a)] as const);
   const box = angles.map(a => { const c = Math.cos(a), s = Math.sin(a), m = Math.max(Math.abs(c), Math.abs(s)); return [(o.w / 2) * c / m, (o.h / 2) * s / m] as const; });
   const front: Tri[] = [], reveal: Tri[] = [], ring: Tri[] = [];
   const zb = -o.depth, zr = -o.depth + 0.02;
-  const inner = angles.map(a => [(rx - fw) * Math.cos(a), (ry - fw) * Math.sin(a)] as const);
+  const inner = angles.map(a => [(rx - fw) * rf(a) * Math.cos(a), (ry - fw) * rf(a) * Math.sin(a)] as const);
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n, e0 = ell[i], e1 = ell[j], b0 = box[i], b1 = box[j];
     // counter-clockwise seen from outside (+o): outline point, then ellipse

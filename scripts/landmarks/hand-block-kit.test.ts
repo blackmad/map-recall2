@@ -150,3 +150,73 @@ test('wallFor absent draws as before; present colours each unmeasured wall and i
   assert.ok((w.perColour.get('red') ?? 0) > 0 && !a.perColour.has('red'));
   assert.equal(w.log.filter(l => !l.includes(':red:')).length + w.log.filter(l => l.includes(':red:')).length, a.log.length);
 });
+
+// De Bazel block kit additions (lane blocks-spaarndam2-20261206, woonblok C), each byte-identical when absent.
+import {bazelFront, gablet, LEVELS, PALETTE, plinthBands, shiftLevels, type BazelFront, type Gablet} from './de-bazel-block-kit';
+import {mergeCoplanar} from '../pand-reference/union-footprint';
+
+test('shiftLevels lifts every height and the base; stair rows and extra rows can be replaced', () => {
+  const L = shiftLevels(LEVELS, 2.7, {stair: [[6.7, 8.25]], extra: [[0.9, 2.4]]});
+  assert.deepEqual(L.ground, [3.7, 5.25]);
+  assert.equal(L.eavesTop, LEVELS.eavesTop + 2.7);
+  assert.equal(L.base, 2.7);
+  assert.deepEqual(L.stair, [[6.7, 8.25]]);
+  assert.deepEqual(L.extra, [[0.9, 2.4]]);
+  assert.deepEqual(shiftLevels(LEVELS, 1).rounds, LEVELS.rounds.map(y => y + 1));
+});
+
+test('plinthBands with a base: grey plinth below the lifted footing; absent the bands are unchanged', () => {
+  const flat = plinthBands();
+  assert.equal(flat[0][0], 0.75);
+  const lifted = plinthBands(undefined, shiftLevels(LEVELS, 2));
+  assert.deepEqual(lifted.slice(0, 2).map(b => b[0]), [2, 2.75]);
+  assert.equal(lifted.length, flat.length + 1);
+  assert.deepEqual(plinthBands(undefined, {...LEVELS}), flat);
+});
+
+test('bazelFront: per-front levels, sized octagon columns and projecting-balcony bays', () => {
+  const F: BazelFront = {tag: 't', a: [0, 0], b: [10, 0], n: [0, 1], bays: [{k: 'r', s: 1, oct: true, wh: [0.68, 0.9]}, {k: 'p', s0: 3, s1: 5}]};
+  const wins = bazelFront(F).segs[0].wins;
+  const oct = wins.filter(w => w.s === 1);
+  assert.equal(oct.length, 4);
+  assert.ok(oct.every(w => w.w === 0.68 && Math.abs(w.y[1] - w.y[0] - 0.9) < 1e-9));
+  // the p bay: a ground window, a window on the first floor, balcony doors from the slab up on the second and third
+  const p = wins.filter(w => w.s === 4);
+  assert.equal(p.length, 4);
+  assert.equal(p[2].y[0], LEVELS.loggia[1][0] + 0.1);
+  const lifted = bazelFront({...F, levels: shiftLevels(LEVELS, 2.7)}).segs[0].wins.filter(w => w.s === 1);
+  assert.ok(Math.abs(lifted[0].y[0] - oct[0].y[0] - 2.7) < 1e-9);
+  // absent options: the blok A front as before
+  const plain: BazelFront = {tag: 'u', a: [0, 0], b: [10, 0], n: [0, 1], bays: [{k: 'r', s: 1}, {k: 'l', s0: 3, s1: 5}]};
+  assert.deepEqual(bazelFront(plain), bazelFront({...plain, bays: plain.bays.map(b => ({...b}))}));
+  assert.equal(bazelFront(plain).segs[0].wins[0].w, 0.56);
+});
+
+test('mergeCoplanar joins two in-plane quad walls across a party line and leaves a kinked pair alone', () => {
+  const q = (x0: number, x1: number, z0: number, z1: number, h0 = 15, h1 = 15) => ({type: 'WallSurface', rings: [[[x0, h0, z0], [x0, 0, z0], [x1, 0, z1], [x1, h1, z1]]]});
+  const r = mergeCoplanar([q(0, 2.3, 0, 0), q(2.3, 5.7, 0, 0, 15.1, 15.2), {type: 'RoofSurface', rings: [[[0, 15, 0]]]}]);
+  assert.equal(r.merged, 1);
+  assert.equal(r.surfaces.length, 2);
+  const xs = r.surfaces[0].rings[0].map(p => p[0]);
+  assert.deepEqual([Math.min(...xs), Math.max(...xs)], [0, 5.7]);
+  assert.equal(mergeCoplanar([q(0, 2.3, 0, 0), q(2.3, 5.7, 0, 1.0)]).merged, 0, 'a 17 degree kink is two walls');
+  assert.equal(mergeCoplanar([q(0, 2.3, 0, 0), q(2.3, 5.7, 0, 0, 16, 16)]).merged, 0, 'a 1 m step in the roof foot is two walls');
+});
+
+test('gablet brick: the front and pedestal take the wall colour, the soffit stays cream; absent all cream as before', () => {
+  const draw = (g: Gablet) => {
+    const out: {c: unknown; n: number}[] = [];
+    const b = {add: (geo: {getAttribute: (k: string) => {count: number}}, c: unknown) => out.push({c, n: geo.getAttribute('position').count})} as unknown as BuildingTools;
+    gablet(b, {f: {origin: [0, 0], tangent: [1, 0], n: [0, 1]}, len: 10} as never, g, 12, 0.3);
+    return out;
+  };
+  const g: Gablet = {s: 5, w: 3.2, rise: 1.8, ped: 0.8};
+  const plain = draw(g), brick = draw({...g, brick: true});
+  assert.equal(plain[0].c, PALETTE.cream);
+  assert.equal(brick[0].c, PALETTE.wall);
+  assert.equal(brick[1].c, PALETTE.cream);
+  // the same triangles in all: only their colours split
+  const sum = (o: {n: number}[]) => o.reduce((t, x) => t + x.n, 0);
+  assert.equal(sum(brick), sum(plain));
+  assert.deepEqual(draw({...g}), plain);
+});

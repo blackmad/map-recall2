@@ -13,7 +13,8 @@
  * For every exposed wall of the BAG footprint (party walls are dropped by the pand-reference selector) the nearest
  * Gemeente Amsterdam panorama (5-35 m from the wall, obliquity <= 55 deg) is aimed at the wall centre through the public
  * thumbnail endpoint. The GLB is rendered with a pinhole camera at the panorama's position, heading, pitch and field of
- * view (camera 2.44 m above the model's y = 0 ground), so a wrong window rhythm, a missing wall of windows or an invented
+ * view (camera 2.44 m above the model's y = 0 ground; --eye=<m> for a panorama taken on a dike or quay above the model's
+ * ground, e.g. woonblok C's Spaarndammerdijk front 2.7 m over its court), so a wrong window rhythm, a missing wall of windows or an invented
  * setback shows up as a mismatch tile by tile. Walls with no panorama are labelled "inferred" and rendered from 18 m out.
  *
  * --inventory adds a fourth column from scripts/landmarks/<id>-inventory.json (src/canalRecall/landmarks/ornamentInventory.ts):
@@ -39,6 +40,8 @@ import {directionToPixel, sampleEquirectangular, type EquirectangularImage} from
 import {gameListsModel, routeFreshSignatureBundle, settleHeldWorld} from './fresh-signature-bundle.ts';
 import {matchWall, type InventoryItem, type InventoryWall, type LandmarkInventory} from '../../src/canalRecall/landmarks/ornamentInventory.ts';
 
+/** Camera height above the model's y = 0 (default 2.44 m, the panorama car's camera over a street at the model's ground). */
+const EYE = Number(process.argv.find(a => a.startsWith('--eye='))?.slice(6) ?? 2.44);
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const flag = (k: string) => process.argv.includes(`--${k}`);
@@ -298,7 +301,7 @@ async function main() {
         const fovDeg = Math.round(Math.min(100, Math.max(40, 2 * Math.atan(need / dist) * 180 / Math.PI)));
         const pitchDeg = Math.max(0, Math.min(55, Math.round(Math.atan((gh / 2 - 2.4) / dist) * 180 / Math.PI)));
         const thumb = {jpeg: await perspectiveFromPano(pano.img, headingDeg, pitchDeg, fovDeg, TILE), fovDeg};
-        const cam: Cam = {pos: [e, 2.44, -n], headingDeg, pitchDeg, fovDeg};
+        const cam: Cam = {pos: [e, EYE, -n], headingDeg, pitchDeg, fovDeg};
         const render = await r.shot(cam);
         const photo = thumb.jpeg;
         const overlay = await sharp(photo).composite([{input: await sharp(render).resize(TILE, TILE).ensureAlpha(0.5).png().toBuffer(), blend: 'over'}]).png().toBuffer();
