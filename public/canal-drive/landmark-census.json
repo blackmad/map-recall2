@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T18:25:31.392Z",
+ "generatedAt": "2026-12-06T20:04:28.203Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 761,
+ "headline": 766,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 617,
-   "counts": 603,
+   "models": 622,
+   "counts": 608,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 689,
+  "legacy-gallery": 694,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -9087,6 +9087,34 @@
    "countsStrict": false
   },
   {
+   "key": "model:haarlemmerhof-molenwerf",
+   "name": "Haarlemmerhof (Molenwerf, Sloterdijk)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012119260"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:molenwerf-2-10",
+   "name": "Molenwerf 2-10 (Sloterdijk)",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012151539"
+   ],
+   "namedPoi": true,
+   "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
    "key": "model:oosterdokseiland-wonen",
    "name": "Oosterdokseiland housing block (Oosterdokskade / Harry Banninkstraat)",
    "tier": "bespoke",
@@ -9199,6 +9227,76 @@
    ],
    "namedPoi": true,
    "rideVisible": true,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:zaandammerplein-blok-a-zuid",
+   "name": "Woonblok A, Zaandammerplein (K.P.C. de Bazel): Zaandammerweg and Uitgeeststraat wing",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012067520",
+    "0363100012068362",
+    "0363100012072922",
+    "0363100012100080",
+    "0363100012115849",
+    "0363100012131380"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:zaandammerplein-blok-a-west",
+   "name": "Woonblok A, Zaandammerplein (K.P.C. de Bazel): west Spaarndammerdijk and Zaandammerplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012067869",
+    "0363100012069691",
+    "0363100012070304",
+    "0363100012074744",
+    "0363100012076443",
+    "0363100012077291",
+    "0363100012078763",
+    "0363100012079010",
+    "0363100012085158",
+    "0363100012105616",
+    "0363100012118638",
+    "0363100012127085",
+    "0363100012133459"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:zaandammerplein-blok-a-oost",
+   "name": "Woonblok A, Zaandammerplein (K.P.C. de Bazel): east Spaarndammerdijk and Zaandammerplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012072006",
+    "0363100012091874",
+    "0363100012105669",
+    "0363100012117604",
+    "0363100012129258",
+    "0363100012136859",
+    "0363100012155161",
+    "0363100012065620",
+    "0363100012074814",
+    "0363100012114860",
+    "0363100012135269",
+    "0363100012140055"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
    "held": false,
    "review": "legacy-gallery",
    "counts": true,

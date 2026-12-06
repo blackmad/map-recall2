@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T18:25:31.178Z",
+ "generatedAt": "2026-12-06T20:04:27.833Z",
  "method": "factory-queue.ts: landmark-backlog pending building|review (by queueRank), then dominant-building-backlog by rideVisibility.score; pands drawn by covers.json, the ordinary catalogue, manualCatalogue suppress ids or building-type instances left out; authored recipes keep their house",
  "items": [
   {
@@ -2070,38 +2070,6 @@
    }
   },
   {
-   "id": "0363100012151539",
-   "pand": "0363100012151539",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 384197,
-    "rank": 78
-   },
-   "footprintM2": 4299,
-   "heightM": 29.3,
-   "center": [
-    4.8488145,
-    52.3855325
-   ],
-   "status": "crops",
-   "house": "pand-151539",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:11:08.685Z",
-   "notes": [
-    "2026-10-23T21:11 crops: 13 usable walls in 7 s"
-   ],
-   "updatedAt": "2026-10-23T21:11:15.196Z",
-   "triage": {
-    "verdict": "no-evidence",
-    "reasons": [
-     "1 of 1 street walls judgeable (need 2, and every street wall >= 15 m)"
-    ],
-    "gaps": [],
-    "date": "2026-11-06"
-   }
-  },
-  {
    "id": "0363100012571499",
    "pand": "0363100012571499",
    "name": null,
@@ -2216,40 +2184,6 @@
     ],
     "gaps": [
      "band",
-     "painted-or-clad"
-    ],
-    "date": "2026-11-06"
-   }
-  },
-  {
-   "id": "0363100012119260",
-   "pand": "0363100012119260",
-   "name": null,
-   "source": "dominant",
-   "rideVisibility": {
-    "score": 325789,
-    "rank": 90
-   },
-   "footprintM2": 4909,
-   "heightM": 19.2,
-   "center": [
-    4.848699,
-    52.3860645
-   ],
-   "status": "crops",
-   "house": "pand-119260",
-   "owner": "crops-20261023",
-   "claimedAt": "2026-10-23T21:13:50.698Z",
-   "notes": [
-    "2026-10-23T21:14 crops: 15 usable walls in 26 s"
-   ],
-   "updatedAt": "2026-10-23T21:14:16.482Z",
-   "triage": {
-    "verdict": "kit-gap",
-    "reasons": [
-     "wall family unresolved (dark, neutral, brick courses not resolved) on the main front w01 (Brettenpad, 21 m), 41 % of 52 m of street wall (w01): painted or clad"
-    ],
-    "gaps": [
      "painted-or-clad"
     ],
     "date": "2026-11-06"

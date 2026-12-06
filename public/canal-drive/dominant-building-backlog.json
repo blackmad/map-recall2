@@ -11471,7 +11471,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118264,488737,118428,488796&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 384197,
@@ -11493,7 +11493,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "molenwerf-2-10"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012255088",
@@ -17319,7 +17320,7 @@
         ]
       },
       "priority": "low",
-      "status": "needs-identification-and-research",
+      "status": "manual-model",
       "sourceUrl": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?bbox=118249,488793,118428,488858&bbox-crs=http://www.opengis.net/def/crs/EPSG/0/28992&crs=http://www.opengis.net/def/crs/EPSG/0/28992&f=json&limit=1000",
       "rideVisibility": {
         "score": 325789,
@@ -17341,7 +17342,8 @@
       },
       "nameSource": "bag-address",
       "confidence": 0.3,
-      "lookup": "none found 2026-10-23"
+      "lookup": "none found 2026-10-23",
+      "modelId": "haarlemmerhof-molenwerf"
     },
     {
       "id": "NL.IMBAG.Pand.0363100012242874",
