@@ -22,6 +22,13 @@ import type { ChunkManifest } from '../../src/canalRecall/streetChunks/manifest'
 import { blockName, buurtBboxes, buurtList, modelRow, prepareBoundaries, type Boundary, type RowInput } from '../../src/canalRecall/explorer/indexBuilder';
 import type { ExplorerIndex, ExplorerKind } from '../../src/canalRecall/explorer/types';
 
+// An ordinary model's name is its address followed by a description ("Hoofdweg 578-720, De Baarsjes: 2008 perimeter
+// block in…"). The explorer lists the address; the description is in the model's catalogue entry, not the index.
+export function shortName(kind: string, name: string): string {
+  if (kind !== 'ordinary') return name;
+  const i = name.indexOf(': ');
+  return i > 0 ? name.slice(0, i) : name;
+}
 const root = path.resolve(import.meta.dirname, '../..');
 const canal = path.join(root, 'public/canal-drive');
 const extract = path.join(root, 'public/data/extracts/amsterdam');
@@ -61,7 +68,7 @@ for (const spec of PLACED_MODELS) {
   const pands = [...(covers[spec.id]?.p ?? []), ...spec.suppressOsmIds];
   const licence = spec.attribution?.licence ?? '';
   inputs.push({
-    id: spec.id, kind, name: spec.name, lngLat: anchor as unknown as number[], modelUrl: spec.modelUrl,
+    id: spec.id, kind, name: shortName(kind, spec.name), lngLat: anchor as unknown as number[], modelUrl: spec.modelUrl,
     bytes: statSync(file).size, lodExists: existsSync(file.replace(/\.glb$/, '.lod1.glb')),
     triangles: cat?.triangles, pandIds: pands,
     wiki: kind === 'landmark' ? [spec.landmarkId, ...(spec.relatedLandmarkIds ?? [])].map(wikiUrl).find(Boolean) : undefined,
