@@ -3,6 +3,38 @@
   "notes": [
     {
       "date": "2026-12-06",
+      "title": "De Bazel's block on the Zaandammerplein",
+      "text": "The 1922 housing block by K.P.C. de Bazel around the Zaandammerplein, next to Het Schip, was a patchwork of generic orange houses. It is now one continuous design: dark brown brick over a banded grey plinth, red tiled roofs with dormers, cream gables with round windows, stacked loggias, rows of small round stair windows and the Polanenhof gateway. It is the first of the city's big 1920s housing complexes to be modelled whole.",
+      "where": [
+        4.8739,
+        52.3924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-zaandammerplein-de-bazel.jpg",
+          "alt": "De Bazel's Zaandammerplein block before and after",
+          "caption": "Before | after: from the Oostzaanstraat."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "The Haarlemmerhof at Sloterdijk",
+      "text": "The office block at Molenwerf 12–24 was a plain orange slab. It now has its projecting red-brown brick bays, white casements in stone surrounds, the cream corner bay, zinc hipped roofs and the Kennedy Van der Laan sign. Its neighbour Molenwerf 2–10 now has its dark brick and the steel pergola crowns on its roofs.",
+      "where": [
+        4.8486,
+        52.386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-06-haarlemmerhof-molenwerf.jpg",
+          "alt": "The Haarlemmerhof before and after",
+          "caption": "Before | after: from the Molenwerf."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "title": "The old courthouse on the Parnassusweg",
       "text": "The former kantongerecht at Parnassusweg 220 (1972–75), soon the Hartwig Museum, was a generic brick-and-white office. It now has its board-marked concrete tower in three bays, split by dark glazed stair slots, with ribbon windows and the big \"E\" by the door.",
       "where": [

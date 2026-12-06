@@ -406,6 +406,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The plinth bands are simplified.
 - **haarlemmerhof-molenwerf:** a 9 m court wall is blank because the 3DBAG doubles it. The bays rise at full height where the real ones step back above the cornice.
 - **molenwerf-2-10:**
+  - From above, the roof between the pergolas is ragged (leftover 3DBAG roof pieces). It was left out of What's New for that reason; fix in progress.
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**

@@ -1,0 +1,86 @@
+{
+ "about": "What's New 2026-12-06 round 6 (tests/e2e/whats-new-pair.spec.ts). before.ref 91733bb1e4 is main before the round-6 build. Own engine, cockpit view, HUD off; standpoints on streets-routing.json ways, faced at the model centre. De Bazel block (zaandammerplein-blok-a-zuid/west/oost share one anchor) from the Oostzaanstraat SW of the block at zoom 0.55, target widened to the block, because it fills the frame and the default box called its own wings changed context. Haarlemmerhof from the Molenwerf to its WSW (zoom 0.5), with Molenwerf 2-10 on the right. Molenwerf 2-10 from the Molenwerf SW of it (zoom 0.55).",
+ "pairs": [
+  {
+   "name": "zaandammerplein-de-bazel",
+   "centre": [
+    4.87392272,
+    52.39240417
+   ],
+   "standDeg": 242.03,
+   "standM": 85.7,
+   "before": {
+    "ref": "91733bb1e4"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.55
+  },
+  {
+   "name": "haarlemmerhof-molenwerf",
+   "centre": [
+    4.84860764,
+    52.38604889
+   ],
+   "standDeg": 255.49,
+   "standM": 82.2,
+   "before": {
+    "ref": "91733bb1e4"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.5
+  },
+  {
+   "name": "molenwerf-2-10",
+   "centre": [
+    4.84857088,
+    52.38554909
+   ],
+   "standDeg": 226.93,
+   "standM": 75.3,
+   "before": {
+    "ref": "91733bb1e4"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.25,
+    "y": 0.05,
+    "w": 0.5,
+    "h": 0.65
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "camZoom": 0.55
+  }
+ ]
+}
