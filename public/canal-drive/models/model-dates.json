@@ -3682,8 +3682,8 @@
       "dateSource": "asset-update"
     },
     "houthavenkade-26": {
-      "updatedAt": "2026-11-20T06:41:58.606Z",
-      "version": "27b870dee8dfeae6",
+      "updatedAt": "2026-12-06T10:45:08.983Z",
+      "version": "d24603ae880fedc5",
       "dateSource": "asset-update"
     },
     "houthavenkade-26.lod1": {
@@ -3832,7 +3832,7 @@
       "dateSource": "asset-update"
     },
     "hva-wibautstraat-3": {
-      "updatedAt": "2026-12-06T10:26:08.988Z",
+      "updatedAt": "2026-12-06T10:43:02.089Z",
       "version": "3e989ec7c3a23d0d",
       "dateSource": "asset-update"
     },
@@ -6607,7 +6607,7 @@
       "dateSource": "asset-update"
     },
     "rapenburgerstraat-220": {
-      "updatedAt": "2026-12-06T10:30:23.775Z",
+      "updatedAt": "2026-12-06T10:43:02.089Z",
       "version": "4424ee255e243f61",
       "dateSource": "asset-update"
     },
@@ -8657,18 +8657,18 @@
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215": {
-      "updatedAt": "2026-12-06T10:37:58.278Z",
+      "updatedAt": "2026-12-06T10:43:02.090Z",
       "version": "6c94bf25c5108300",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod1": {
-      "updatedAt": "2026-11-22T15:06:27.994Z",
-      "version": "599bc0b635a31402",
+      "updatedAt": "2026-12-06T10:38:21.141Z",
+      "version": "5ef57c45d52fc3f5",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod2": {
-      "updatedAt": "2026-11-22T15:06:27.996Z",
-      "version": "151ac026f91aabf9",
+      "updatedAt": "2026-12-06T10:38:21.950Z",
+      "version": "0fa16822673bfece",
       "dateSource": "asset-update"
     },
     "westergas-bazenwoning-west": {

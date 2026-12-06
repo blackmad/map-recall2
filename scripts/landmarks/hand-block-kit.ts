@@ -43,6 +43,10 @@ export type BlockOpts = {
   /** inferred grid: storey pitch, first upper sill, window width */ storey?: number; firstSill?: number; gridWin?: number;
   /** opening defaults for measured fronts */ defaults?: OpenOpts;
   /** opening defaults for the inferred grid (absent: the opening's own defaults, a 6 cm frame) */ gridDefaults?: OpenOpts;
+  /** Shell colour by wall, in place of `wall` (and of the front's colour on walls a front owns): for a block of several
+   * buildings whose unmeasured walls (courtyard, party lines) each take their building's brick. Rebuilt front walls keep their
+   * segments' bands; set-back walls keep `setbackColour`. Absent: as before. */
+  wallFor?: (w: WallGeom) => Col;
   /** walls left plain (no inferred grid): party walls against a neighbour, blank ends. `n` the outward normal (x, z). */
   plain?: (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) => boolean;
   /** A storey style by height for walls without a measured front, in place of the inferred grid (absent or null: the grid).
@@ -199,7 +203,7 @@ function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols
     const zone = o.zoned({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
     if (zone) { zonedWall(b, w, zone, o, runCols); return; }
   }
-  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : o.wall]]);
+  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : (o.wallFor?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) ?? o.wall)]]);
   if (w.len < 2.2) return;
   if (o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) { coping(b, w, o.ledge); return; }
   const n = Math.max(1, Math.floor(w.len / 2.7)), pitch = w.len / n;
@@ -258,7 +262,12 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   addShell(b, src as never, {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
-    wallFor: (_s, i) => { const ow = owner.get(i); return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string; },
+    wallFor: (_s, i) => {
+      const w = infos[i];
+      if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;
+      const ow = owner.get(i);
+      return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string;
+    },
   });
   resetFaces();
   const planes = new Map<Front, {sum: number; area: number}>();

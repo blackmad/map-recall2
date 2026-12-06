@@ -139,3 +139,14 @@ test('run grid absent: the inferred grid is unchanged; present: one pitch along 
   for (const g of gaps(after)) assert.ok(Math.abs(g / 2.7 - Math.round(g / 2.7)) < 0.01, `run-grid gap ${g} is whole bays`);
   assert.ok(Math.max(...[...after.values()].map(xs => xs.length)) >= 3, 'at least three columns along the 12 m wall');
 });
+
+test('wallFor absent draws as before; present colours each unmeasured wall and its shell', () => {
+  const a = recorder(), same = recorder(), w = recorder();
+  buildHandBlock(a.b, base());
+  buildHandBlock(same.b, {...base(), wallFor: () => 'brick'});
+  assert.deepEqual(same.log, a.log);
+  buildHandBlock(w.b, {...base(), wallFor: g => (g.n[1] < -0.5 ? 'red' : 'brick')});
+  // the north wall (outward -z) turns red; the others and every opening stay put
+  assert.ok((w.perColour.get('red') ?? 0) > 0 && !a.perColour.has('red'));
+  assert.equal(w.log.filter(l => !l.includes(':red:')).length + w.log.filter(l => l.includes(':red:')).length, a.log.length);
+});

@@ -6449,15 +6449,15 @@
   }
  },
  "houthavenkade-26": {
-  "sourceHash": "27b870dee8dfeae6",
+  "sourceHash": "d24603ae880fedc5",
   "buildVersion": 2,
-  "bytes": 67148,
-  "triangles": 2816,
+  "bytes": 100992,
+  "triangles": 5893,
   "lod2": {
-   "sourceHash": "27b870dee8dfeae6",
+   "sourceHash": "d24603ae880fedc5",
    "buildVersion": 6,
-   "bytes": 17108,
-   "triangles": 585
+   "bytes": 30396,
+   "triangles": 1499
   }
  },
  "park-centraal-stadhouderskade": {
