@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Three centre blocks: Krasnapolsky's Damstraat wing, De Nieuwe Sint Jacob, Stadhouderskade 105–114 (2026-12-06)
+
+- **krasnapolsky:** the 46 m Damstraat front was a blank stone party wall. It now has ten bays of curved-glass oriels over a bronze shop base and a passage under a concrete canopy. Kit: `roundedGlassJamb` in glazing-systems-kit. The other painted Damstraat fronts of the pand are still plain shell.
+- **sint-jacob-plantage** (Pi de Bruijn, 2022, 325 flats; pand 0363100012186093):
+  - 7.05 m units: a brick pier base with loggias, a white band, stepped slabs, balcony stacks and a zinc mansard band.
+  - Cream fronts face the Middenlaan and SE, dark brick faces SW and NW. Pale walls need a measured tint in `material-slot-tags.ts`, or the city look pulls them into its brick range.
+  - The SW 3DBAG walls were repaired in the builder.
+  - `review-sheet.ts --sun=camera` lights walls that face away from the fixed south-west sun.
+- **stadhouderskade-105-114** (one BAG pand of several designs): the red-brick block, the seven narrow fronts over the Albert Heijn passage, the school on the Tweede Jacob van Campenstraat (red brick to 7.6 m, white render above), and the Gerard Doustraat block.
+- **Unused:** the inventories `plantage-middenlaan-52-186093-inventory.json` and `stadhouderskade-111-137448-inventory.json` stay in the repo unused.
+
 ## Eight new landmarks and the modern-front re-grid (2026-12-06)
 
 - **New models:**
