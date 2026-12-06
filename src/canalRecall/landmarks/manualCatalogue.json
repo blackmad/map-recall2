@@ -23953,13 +23953,15 @@
   "facingOffsetDegrees": 0,
   "materialOverrides": {
    "stone": "#b1ab9d",
-   "concrete": "#a8a397",
+   "concrete": "#8c8d88",
    "brick": "#7a4a3b",
    "white": "#e4dfd2",
    "slate": "#4b4f55",
    "glass": "#5f8196",
    "frame": "#d9d6cc",
-   "dark": "#2a2d30"
+   "dark": "#2a2d30",
+   "greyBrick": "#c0bfb6",
+   "bronze": "#57595a"
   },
   "attribution": {
    "title": "Grand Hotel Krasnapolsky",
@@ -23967,7 +23969,7 @@
    "sourceUrl": "https://nl.wikipedia.org/wiki/Grand_Hotel_Krasnapolsky",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam front measured by eye from municipal panoramas, no pixels or meshes imported."
+   "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam front measured by eye from municipal panoramas, the Damstraat wing from the rectified panorama recording_2025-06-16_06-42-40_02261 (Gemeente Amsterdam, CC BY 4.0, 2025-06-16), no pixels or meshes imported."
   },
   "buildingFootprint": {
    "type": "Polygon",

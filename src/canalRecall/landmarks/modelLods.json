@@ -3579,15 +3579,15 @@
   }
  },
  "krasnapolsky": {
-  "sourceHash": "ae8f0cf664772dbe",
+  "sourceHash": "e5d51bc5e692414b",
   "buildVersion": 2,
-  "bytes": 58960,
-  "triangles": 2847,
+  "bytes": 69940,
+  "triangles": 3335,
   "lod2": {
-   "sourceHash": "ae8f0cf664772dbe",
+   "sourceHash": "e5d51bc5e692414b",
    "buildVersion": 6,
-   "bytes": 19652,
-   "triangles": 785
+   "bytes": 21700,
+   "triangles": 854
   }
  },
  "fatih-moskee": {

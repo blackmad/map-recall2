@@ -478,6 +478,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark plinth glazing frames, doors and passages (w01-275, w02-5, w03-185)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'krasnapolsky': {
+    greyBrick: {slot: 'brick', why: 'palette name only: pale grey brick piers and attic of the Damstraat wing (wall 129, recording_2025-06-16_06-42-40_02261)'},
+    concrete: {slot: 'stone', why: 'weathered precast concrete fascias, canopy and parapet brackets of the Damstraat wing'},
+    bronze: {slot: 'stone', why: 'palette name only: dark grey granite-clad columns under the Damstraat wing, not bronze'},
+  },
   'rapenburgerstraat-4': {
     brick: {slot: 'brick', why: 'red-brown brick of the Rapenburgerstraat fronts (w05-149, w06-149, w04-149)'},
     red: {slot: 'brick', why: 'the salmon brick front on Valkenburgerstraat (w01-329); palette red'},

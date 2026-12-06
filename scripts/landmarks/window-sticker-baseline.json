@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -320,7 +320,7 @@
   "krakeling-passeerdersstraat": 0.975,
   "kramatplantsoen": 1,
   "kramatplantsoen-203": 0,
-  "krasnapolsky": 1,
+  "krasnapolsky": 0.863,
   "krijtberg": 1,
   "kriterion": 1,
   "kweekschool-machinisten": 0.992,

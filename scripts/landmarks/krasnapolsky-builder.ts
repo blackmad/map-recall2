@@ -5,6 +5,8 @@ import {wallsOf} from './worship-walls';
 import type {Wall} from './worship-walls';
 import {awning, frameOf, letters, put, setSink, slab} from './nearbar-kit';
 import type {Frame} from './nearbar-kit';
+import {face, flushFaces, opening, resetFaces} from './modern-front-kit';
+import {roundedGlassJamb} from './glazing-systems-kit';
 import source from './krasnapolsky-footprints.json';
 
 /**
@@ -20,12 +22,23 @@ import source from './krasnapolsky-footprints.json';
  *    dark canopy flanked by two lantern turrets, two brick storeys between stone string courses (three double windows, a group of three narrow
  *    windows over the entrance and an end window), a frieze of ornament panels, a top storey of balcony windows and the cornice.
  * t runs along each wall to the viewer's right (towards the south-west).
+ *
+ * The Damstraat wing (wall 129, 46.1 m facing 208 degrees; Damstraat 9-31, the hotel's shop-and-room wing on the Damstraat; added
+ * 2026-12-06, lane blocks-centre-20261206) is measured off the rectified 2025 panorama recording_2025-06-16_06-42-40_02261
+ * (Gemeente Amsterdam, CC BY 4.0; 41.5 px/m, heights scaled to the 17.9 m 3DBAG wall top): ten tall glass bays on a 4.1 m axis
+ * between pale grey brick piers, their glazing curving round the jamb that faces the middle of the front (both jambs on the
+ * middle three), nine transoms; deep weathered-concrete fascias over the mezzanine and over the bays; a low attic with a row
+ * of small windows and concrete brackets standing over the parapet at every pier; dark granite columns under the piers with
+ * shopfronts, a sign band and a glazed mezzanine between them; the passage into the block (fifth bay) under a concrete
+ * canopy. Walls 129 is rebuilt as a holed face so the bays are real recesses; the rest of the wing's walls stay shell.
  */
 const GLASS_FROM = 20.2;
+/** The 3DBAG wall of the Damstraat wing's front (46.1 m, 0..17.9 m). */
+const DAMSTRAAT = 129;
 export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {mark?: (n: string) => void}) {
   setSink(0.1);
   const high = (s: {type: string; rings: number[][][]}) => s.type === 'WallSurface' && Math.min(...s.rings[0].map(p => p[1])) >= GLASS_FROM && Math.max(...s.rings[0].map(p => p[1])) - Math.min(...s.rings[0].map(p => p[1])) >= 1.5;
-  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: s => high(s)});
+  addShell(b, source as never, {wall: 'stone', roof: 'slate', skip: (s: {type: string; rings: number[][][]}, i: number) => high(s) || i === DAMSTRAAT});
   for (const s of source.surfaces as never as {type: string; rings: number[][][]}[]) {
     if (!high(s)) continue;
     const g = planarPolygon(s.rings);
@@ -210,4 +223,54 @@ export function buildKrasnapolsky(_w: number, _d: number, b: BuildingTools & {ma
     slab(b, f, L / 2, 19.9, L + 0.2, 0.5, 0.35, 'white');
   };
   for (const i of [63, 68, 64, 72]) lower(W(i));
+
+  // ============ Damstraat wing (wall 129): glass bays with rounded jambs, concrete fascias, shopfronts ============
+  damstraatWing(b, frameOf(W(DAMSTRAAT)), W(DAMSTRAAT).length);
+}
+
+/** Bay axes of the Damstraat wing, metres from the wall's left end (photo: 41.5 px/m, first bay centred at 165 px). */
+const DS_AXIS0 = 3.98, DS_PITCH = 4.1, DS_BAYS = 10;
+/** Which jambs of glass bay k are rounded: those facing the middle of the front. */
+const dsRound = (k: number): {left: boolean; right: boolean} => ({left: k >= 3, right: k <= 5});
+
+function damstraatWing(b: BuildingTools, f: Frame, len: number) {
+  const F = {f, len}, axis = (k: number) => DS_AXIS0 + DS_PITCH * k, pier = (j: number) => axis(j) + DS_PITCH / 2;
+  const TOP = 17.86, BAY: [number, number] = [6.75, 13.95], BAY_W = 3.0, DEPTH = 0.7, ROWS = 9;
+  resetFaces();
+  // ground and mezzanine between dark granite columns (0.8 m, under the brick piers): shop glass, a sign band, mezzanine glass
+  const ground = face(F, 0, 5.1, 'bronze');
+  for (let k = 0; k < DS_BAYS; k++) {
+    const t = axis(k), w = DS_PITCH - 0.8;
+    if (k === 4) {
+      // the passage into the block, under a concrete canopy; glazed mezzanine over it
+      opening(b, ground, t, 0.05, w, 2.95, {depth: 4.0, back: 'dark', frame: 'dark', edge: 0.08});
+      opening(b, ground, t, 3.25, w, 1.7, {depth: 0.35, frame: 'dark', cols: 3});
+      slab(b, f, t, 2.95, w + 0.5, 0.3, 1.3, 'concrete');
+      continue;
+    }
+    opening(b, ground, t, 0.05, w, 4.9, {depth: 0.35, frame: 'dark', cols: 3, bars: [2.8, 3.1]});
+    slab(b, f, t, 2.75, w - 0.1, 0.4, 0.3, 'dark');
+  }
+  // fascia over the mezzanine: a deep weathered-concrete band
+  face(F, 5.1, 6.7, 'concrete');
+  slab(b, f, 22.4, 5.1, 44.8, 1.6, 0.55, 'concrete');
+  // the glass bays between pale grey brick piers
+  const bays = face(F, 6.7, 14.0, 'greyBrick'), r = DEPTH - 0.02;
+  const transoms = Array.from({length: ROWS - 1}, (_, i) => BAY[0] + (BAY[1] - BAY[0]) * (i + 1) / ROWS);
+  for (let k = 0; k < DS_BAYS; k++) {
+    const t = axis(k), rd = dsRound(k);
+    const colsAt = rd.left && rd.right ? [BAY_W / 2] : rd.right ? [0.95] : [BAY_W - 0.95];
+    opening(b, bays, t, BAY[0], BAY_W, BAY[1] - BAY[0], {depth: DEPTH, frame: 'dark', rows: ROWS, colsAt, edge: 0.07});
+    if (rd.left) roundedGlassJamb(b, f, {t: t - BAY_W / 2, side: 1, y0: BAY[0] + 0.07, y1: BAY[1] - 0.07, depth: DEPTH, r, transoms, glass: 'glass', frame: 'dark'});
+    if (rd.right) roundedGlassJamb(b, f, {t: t + BAY_W / 2, side: -1, y0: BAY[0] + 0.07, y1: BAY[1] - 0.07, depth: DEPTH, r, transoms, glass: 'glass', frame: 'dark'});
+  }
+  // upper fascia, the attic with its row of small windows, and the concrete brackets over every pier
+  const attic = face(F, 14.0, TOP, 'greyBrick');
+  slab(b, f, 22.4, 14.0, 44.8, 1.5, 0.9, 'concrete');
+  for (let k = 0; k < DS_BAYS; k++) opening(b, attic, axis(k), 15.6, 2.8, 0.55, {depth: 0.25, frame: 'dark', cols: 3});
+  for (let j = -1; j < DS_BAYS - 1; j++) {
+    slab(b, f, pier(j), 15.5, 0.45, 3.2, 0.35, 'concrete');
+    slab(b, f, pier(j), 18.45, 0.75, 0.3, 0.55, 'concrete');
+  }
+  flushFaces(b);
 }

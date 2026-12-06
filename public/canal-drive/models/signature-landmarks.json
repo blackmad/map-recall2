@@ -36702,13 +36702,15 @@
       "facingOffsetDegrees": 0,
       "materialOverrides": {
         "stone": "#b1ab9d",
-        "concrete": "#a8a397",
+        "concrete": "#8c8d88",
         "brick": "#7a4a3b",
         "white": "#e4dfd2",
         "slate": "#4b4f55",
         "glass": "#5f8196",
         "frame": "#d9d6cc",
-        "dark": "#2a2d30"
+        "dark": "#2a2d30",
+        "greyBrick": "#c0bfb6",
+        "bronze": "#57595a"
       },
       "attribution": {
         "title": "Grand Hotel Krasnapolsky",
@@ -36716,7 +36718,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Grand_Hotel_Krasnapolsky",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam front measured by eye from municipal panoramas, no pixels or meshes imported."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam front measured by eye from municipal panoramas, the Damstraat wing from the rectified panorama recording_2025-06-16_06-42-40_02261 (Gemeente Amsterdam, CC BY 4.0, 2025-06-16), no pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -37420,22 +37422,22 @@
         "depthMetres": 133.85355377197266,
         "depthCoverage": 1.2675525925376199
       },
-      "triangles": 18384,
-      "bytes": 248384,
+      "triangles": 21222,
+      "bytes": 290344,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ae8f0cf664772dbe",
+        "sourceHash": "e5d51bc5e692414b",
         "buildVersion": 2,
-        "bytes": 58960,
-        "triangles": 2847
+        "bytes": 69940,
+        "triangles": 3335
       },
-      "held": true,
       "lod2": {
-        "sourceHash": "ae8f0cf664772dbe",
+        "sourceHash": "e5d51bc5e692414b",
         "buildVersion": 6,
-        "bytes": 19652,
-        "triangles": 785
-      }
+        "bytes": 21700,
+        "triangles": 854
+      },
+      "held": true
     },
     "fatih-moskee": {
       "id": "fatih-moskee",
