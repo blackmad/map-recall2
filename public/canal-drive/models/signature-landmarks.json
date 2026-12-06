@@ -114663,7 +114663,6 @@
       "triangles": 15449,
       "bytes": 228656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod1": {
         "sourceHash": "27b870dee8dfeae6",
         "buildVersion": 2,
@@ -114675,7 +114674,8 @@
         "buildVersion": 6,
         "bytes": 17108,
         "triangles": 585
-      }
+      },
+      "held": true
     },
     "park-centraal-stadhouderskade": {
       "id": "park-centraal-stadhouderskade",
@@ -120962,19 +120962,19 @@
         "depthMetres": 81.68612289428711,
         "depthCoverage": 0.9632797511118764
       },
-      "triangles": 20326,
-      "bytes": 278260,
+      "triangles": 20270,
+      "bytes": 277372,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f8aad2537ef68d7e",
+        "sourceHash": "4424ee255e243f61",
         "buildVersion": 2,
-        "bytes": 142400,
-        "triangles": 9041
+        "bytes": 141864,
+        "triangles": 9050
       },
       "lod2": {
-        "sourceHash": "f8aad2537ef68d7e",
+        "sourceHash": "4424ee255e243f61",
         "buildVersion": 6,
-        "bytes": 32556,
+        "bytes": 32592,
         "triangles": 1498
       }
     },

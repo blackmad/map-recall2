@@ -56,7 +56,9 @@ export type BlockOpts = {
    * Absent: every piece centres its own `floor(len / bay)` columns, as before.
    * `bay` is the inferred grid's pitch (default 2.7); zoned rows keep their own `pitch` as the bay.
    */
-  runGrid?: {bay?: number; endClear?: number; seamClear?: number; run?: Partial<PlaneRunOptions>};
+  runGrid?: {bay?: number; endClear?: number; seamClear?: number; run?: Partial<PlaneRunOptions>;
+    /** A column clipped at a seam or a wall end is kept when at least this share of it is on the wall (default: 0.45 m or 60 %, the smaller). */
+    minShare?: number};
 };
 /** Run-grid columns for one wall: every column of `bay`/`width` on the wall's plane run that touches it, clipped to it
  * (`t` in the wall's own t, `w` its width, `share` of the full width; `BlockOpts.runGrid`). */
@@ -270,7 +272,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
       const p = place.get(w.i);
       if (!p) return [];
       const run = runs[p.run];
-      return wallSpans(runColumns(run.length, bay, width, rg.endClear ?? 0.6, run.seams, rg.seamClear ?? 0.06).all, p, w.len, width, 0.06, Math.min(0.45, width * 0.6));
+      return wallSpans(runColumns(run.length, bay, width, rg.endClear ?? 0.6, run.seams, rg.seamClear ?? 0.06).all, p, w.len, width, 0.06, rg.minShare !== undefined ? width * rg.minShare : Math.min(0.45, width * 0.6));
     };
   }
   for (const w of infos) {

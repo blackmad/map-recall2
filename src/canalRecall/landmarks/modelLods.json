@@ -6677,14 +6677,14 @@
   }
  },
  "rapenburgerstraat-220": {
-  "sourceHash": "f8aad2537ef68d7e",
+  "sourceHash": "4424ee255e243f61",
   "buildVersion": 2,
-  "bytes": 142400,
-  "triangles": 9041,
+  "bytes": 141864,
+  "triangles": 9050,
   "lod2": {
-   "sourceHash": "f8aad2537ef68d7e",
+   "sourceHash": "4424ee255e243f61",
    "buildVersion": 6,
-   "bytes": 32556,
+   "bytes": 32592,
    "triangles": 1498
   }
  },
