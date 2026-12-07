@@ -8652,40 +8652,40 @@
   }
  },
  "epen-lastmankade": {
-  "sourceHash": "958d09656949e921",
+  "sourceHash": "ec77e934c9a32989",
   "buildVersion": 2,
-  "bytes": 50372,
-  "triangles": 2893,
+  "bytes": 54840,
+  "triangles": 3163,
   "lod2": {
-   "sourceHash": "958d09656949e921",
+   "sourceHash": "ec77e934c9a32989",
    "buildVersion": 6,
-   "bytes": 18272,
+   "bytes": 18764,
    "triangles": 800,
    "cap": 800
   }
  },
  "epen-des-presstraat": {
-  "sourceHash": "ef5bc2f7c6d5a377",
+  "sourceHash": "19589746a74997ae",
   "buildVersion": 2,
-  "bytes": 34036,
-  "triangles": 1717,
+  "bytes": 35464,
+  "triangles": 1805,
   "lod2": {
-   "sourceHash": "ef5bc2f7c6d5a377",
+   "sourceHash": "19589746a74997ae",
    "buildVersion": 6,
-   "bytes": 19460,
+   "bytes": 19700,
    "triangles": 800,
    "cap": 800
   }
  },
  "epen-bertelmanplein-west": {
-  "sourceHash": "009ec0617ab959fe",
+  "sourceHash": "1a9ce257a417999a",
   "buildVersion": 2,
-  "bytes": 41380,
-  "triangles": 2331,
+  "bytes": 45444,
+  "triangles": 2586,
   "lod2": {
-   "sourceHash": "009ec0617ab959fe",
+   "sourceHash": "1a9ce257a417999a",
    "buildVersion": 6,
-   "bytes": 19128,
+   "bytes": 19336,
    "triangles": 800,
    "cap": 800
   }

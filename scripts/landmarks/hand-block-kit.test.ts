@@ -446,17 +446,30 @@ test('stripDormer: a boarded front behind the wall with set-in lights, cheeks ba
 });
 
 // lane blocks-epen-bertelman2-20261207: Van Epen's 1926 Bertelmanplein block (door groups at the party lines) and the arch head
-test('layout1926: a door group at each interior seam, one wide window at each house middle, a seamless run on the 2.9 m grid', async () => {
-  const {layout1926, DOOR_OFF} = await import('./epen-bertelman-builder');
+test('layout1926: a door pair either side of each interior seam, one wide window per house clear of the groups, a seamless run on the 2.9 m grid', async () => {
+  const {layout1926, DOOR_HALF} = await import('./epen-bertelman-builder');
   const a = layout1926({len: 20}, [6.6, 13.3]);
-  assert.deepEqual(a.doors, [6.6 + DOOR_OFF, 13.3 + DOOR_OFF]);
-  for (const d of a.doors) assert.ok(d - 1.85 / 2 > [6.6, 13.3].find(v => Math.abs(d - v) < 2)! + 0.1);   // clear of the seam
-  assert.deepEqual(a.cols.filter(c => !a.doors.includes(c)).map(v => +v.toFixed(2)), [3.3, 9.95, 16.65]);
-  for (const c of a.cols) if (!a.doors.includes(c)) assert.ok(a.doors.every(d => Math.abs(c - d) >= 1.95));
-  assert.deepEqual(layout1926({len: 4}, [2.0]).doors, []);           // a group that does not fit the run stays out
-  assert.equal(layout1926({len: 2.2}, []).cols.length, 1);           // a bowed-corner facet takes one window
-  assert.equal(layout1926({len: 10}, []).doors.length, 0);
+  assert.deepEqual(a.doors.map(v => +v.toFixed(2)), [6.6 - DOOR_HALF, 6.6 + DOOR_HALF, 13.3 - DOOR_HALF, 13.3 + DOOR_HALF].map(v => +v.toFixed(2)));
+  for (const d of a.doors) assert.ok(Math.min(...[6.6, 13.3].map(v => Math.abs(d - v))) - 0.85 / 2 >= 0.12);   // each door on one piece
+  const wins = a.cols.filter(c => !a.doors.includes(c));
+  assert.equal(wins.length, 3);
+  for (const c of wins) assert.ok(a.doors.every(d => Math.abs(c - d) >= 1.95 / 2 + 0.85 / 2 + 0.3));
+  assert.equal(layout1926({len: 18}, [6, 12]).cols.length, 7);           // a 6 m house keeps its window
+  assert.deepEqual(layout1926({len: 4}, [3.0]).doors, []);              // a pair that does not fit the run stays out
+  assert.equal(layout1926({len: 2.2}, []).cols.length, 1);
   assert.equal(layout1926({len: 8.6}, []).cols.length, 3);
+});
+
+test('grounded: a ground surface over y = 0 comes down to it; walls and lower grounds are untouched', async () => {
+  const {grounded} = await import('./epen-bertelman-builder');
+  const src = {surfaces: [
+    {type: 'GroundSurface', rings: [[[0, 1.06, 0], [1, 1.06, 0], [1, 1.06, 1]]]},
+    {type: 'GroundSurface', rings: [[[0, -0.2, 0], [1, -0.2, 0], [1, -0.2, 1]]]},
+    {type: 'WallSurface', rings: [[[0, 0, 0], [1, 0, 0], [1, 9, 0], [0, 9, 0]]]},
+  ]};
+  const g = grounded(src);
+  assert.ok(g.surfaces[0].rings[0].every(p => p[1] === 0));
+  assert.deepEqual(g.surfaces.slice(1), src.surfaces.slice(1));
 });
 
 test('halfRing: a closed half-annulus on its diameter, within its outer radius', async () => {

@@ -4,7 +4,7 @@ import type {BuildingTools} from './cultural-builders';
 import {put, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import type {Win} from './hand-block-kit';
-import {build, columns, roofAt, type Row, type Style} from './harmoniehof-flats-builder';
+import {build, columns, roofAt, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
 import krusemanSource from './epen-krusemanstraat-footprints.json';
 import bertelmanstraatSource from './epen-bertelmanstraat-footprints.json';
@@ -218,37 +218,44 @@ export const buildEpenWillaertstraat = make1921('w', willaertSource, {
  * sides, windows set regularly, some with ladder-divided side lights. A different language from the 1921 blocks beside it:
  * not five storeys under a flat roof but three under a pitched roof, eaves at 8.4 m (rectified crop w01-305 of
  * epen-des-presstraat, 50 px/m), bowed corners, no stair lights.
- * Rows over the pavement (w01-305, Lastmankade-brief w09-305 and w10-306 of the Bertelmanstraat front): the ground openings to
- * 2.25 m, the first-storey windows 3.6-5.15 m, the second 6.35-7.6 m: fractions of the 8.4 m eaves, so the shorter top row keeps
- * its 0.8 m of brick under the eaves (on the camera-matched sheet a 2.75 m storey pitch put it against the eaves band).
+ * Rows over the pavement in metres (w01-305, Lastmankade-brief w09-305 and w10-306 of the Bertelmanstraat front, the 2025
+ * Lastmankade panoramas): the ground openings 0.5-2.25 m, the first-storey windows 3.6-5.15 m, the second 6.35-7.6 m, the same
+ * on every run. Each run gets them as fractions of its own 3DBAG top (rows1926): fractions of one 8.4 m eaves put the ground
+ * openings over the 2.45 m dark band on the 9.9 m corner houses of Lastmankade 69-70, and the kit dropped them (a blank ground
+ * floor on the corner), while the storey lines stepped between houses that stand in one row in the photo.
  */
-export const ROWS_1926: Row[] = [[0.5, 2.25], [3.6, 5.15], [6.35, 7.6]].map(([a, c]): Row => [a / 8.4, c / 8.4]);
+export const ROWS_1926: Row[] = [[0.5, 2.25], [3.6, 5.15], [6.35, 7.6]];
+export const rows1926 = (top: number): Row[] => ROWS_1926.map(([a, c]): Row => [a / top, c / top]);
 
 /**
- * Columns of a 1926 front run (w01-305, w09-305, w10-306): the mirrored houses put their doors together at each party line, a
- * group of two (or three) dark doors in one dark-brick surround, under a narrow two-light window on each storey (drawn just
- * right of the line, DOOR_OFF); between two
- * party lines one wide window per storey at the house's middle (1.95 m, side lights either side of a casement pair). A run with
- * no interior seam takes windows on a 2.9 m grid (the 8.6 m Bernard Kochstraat end of Lastmankade 70, crop 0157 w215: three
- * a storey); a short facet (a bowed corner) one window.
+ * Columns of a 1926 front run (w01-305, w09-305, w10-306, the 2025 Lastmankade panoramas): the mirrored houses put their doors
+ * together at each party line, a pair of dark doors in one dark-brick surround, each door on its own house's side under a narrow
+ * light on each storey; between two party lines one wide window per storey in the middle of the free wall (1.95 m, side lights
+ * either side of a casement pair). A run with no interior seam takes windows on a 2.9 m grid (the 8.6 m Bernard Kochstraat end
+ * of Lastmankade 70, crop 0157 w215: three a storey); a short facet (a bowed corner) one window.
+ *
+ * Each door stands DOOR_HALF either side of the party line: two 0.85 m doors with a 0.35 m pier between, each on its own house's
+ * 3DBAG piece (an opening across two pieces cut both and their reveals z-fought, audit:glb on Lastmankade).
  */
-/** How far right of the party line a 1926 door group stands: its 1.85 m opening clears the seam by 0.18 m. */
-export const DOOR_OFF = 1.1;
+export const DOOR_HALF = 0.6;
+const DOOR_W = 0.85, GROUP = DOOR_HALF + DOOR_W / 2;
 export function layout1926(e: {len: number}, seams: number[]): {cols: number[]; doors: number[]} {
-  // the group stands just right of the party line (DOOR_OFF): an opening across two 3DBAG pieces cut both, and their reveals
-  // overlapped (audit:glb coplanar overlap 3.5 m2 on Lastmankade)
-  const doors = seams.map(v => v + DOOR_OFF).filter(v => v - 0.95 >= 0.5 && v + 0.95 <= e.len - 0.5);
+  const fits = (v: number) => v - GROUP >= 0.5 && v + GROUP <= e.len - 0.5;
+  const pairs = seams.filter(fits), doors = pairs.flatMap(v => [v - DOOR_HALF, v + DOOR_HALF]);
   if (!seams.length) return {cols: columns(e.len, 2.9, 1.95, 1.3), doors: []};
+  // the wide window in the middle of the free wall between two door groups (or a group and the run's end), a 0.3 m pier clear
   const cuts = [0, ...seams, e.len], mids: number[] = [];
   for (let k = 0; k + 1 < cuts.length; k++) {
-    const m = (cuts[k] + cuts[k + 1]) / 2;
-    if (cuts[k + 1] - cuts[k] >= 2.6 && doors.every(d => Math.abs(m - d) >= 1.95)) mids.push(m);
+    const lo = pairs.includes(cuts[k]) ? cuts[k] + GROUP + 0.3 : cuts[k] + 0.3;
+    const hi = pairs.includes(cuts[k + 1]) ? cuts[k + 1] - GROUP - 0.3 : cuts[k + 1] - 0.3;
+    if (hi - lo >= 1.95) mids.push((lo + hi) / 2);
   }
   return {cols: [...mids, ...doors].sort((x, y) => x - y), doors};
 }
 
-/** The narrow two-light window over a 1926 door group, one per storey (w01-305: 1.15 m). */
-const overDoor = (c: number, _top: number, rows: Row[]): Win[] => rows.slice(1).map(y => ({s: c, w: 1.15, y, o: WIN({frame: 'frame', cols: 2})}));
+/** The narrow window over each 1926 door, one per storey: a pair of 0.7 m lights over the door pair, each on its own
+ * house's wall (Lastmankade 2025 panoramas; the earlier single 1.15 m light over the party line could not stand on one piece). */
+const overDoor = (c: number, _top: number, rows: Row[]): Win[] => rows.slice(1).map(y => ({s: c, w: 0.7, y, o: WIN({frame: 'frame', cols: 1, edge: 0.1, bar: 0.08, bars: [0.74 * (y[1] - y[0])], sill: 'greyBrick'})}));
 
 /**
  * The 1926 door parts: the dark-brick surround of each door group (jambs and a head 0.25 m wide, w01-305), and on
@@ -267,22 +274,35 @@ export function halfRing(r0: number, r1: number, depth: number, n = 12): T.Buffe
 const decor1926 = (b: BuildingTools, F: FR, at: {len: number; doors: number[]; kept: Set<number>}) => {
   const br = bearingOf(F), short = (br > 20 && br < 50) || (br > 200 && br < 230);
   for (const d of at.doors) {
-    if (!at.kept.has(Math.round(d * 100))) continue;
-    // jambs up to the head (or the arch's springing), so no two surround pieces share a face (audit:glb coplanar overlap)
-    const hw = 1.85 / 2 + 0.125, spring = short ? 2.4 : 2.25;
-    // 10 cm proud: at 3 cm the surround lay within 2-3 cm of 3DBAG pieces standing a few cm off the run line (audit:glb z-fight)
-    for (const sg of [-1, 1]) slab(b, F.f, d + sg * hw, 0.1, 0.25, spring - 0.1, 0.1, 'greyBrick');
-    if (short) put(b, F.f, halfRing(hw - 0.125, hw + 0.125, 0.1), d, spring, 0, 'greyBrick');
-    else slab(b, F.f, d, spring, 2 * hw + 0.25, 0.3, 0.1, 'greyBrick');
+    const r = at.doors.find(o => Math.abs(o - d - 2 * DOOR_HALF) < 0.02);
+    if (r === undefined || !at.kept.has(Math.round(d * 100)) || !at.kept.has(Math.round(r * 100))) continue;
+    // jambs up to the head (or the arch's springing), so no two surround pieces share a face (audit:glb coplanar overlap);
+    // 10 cm proud: at 3 cm the surround lay within 2-3 cm of 3DBAG pieces standing a few cm off the run line (z-fight)
+    const c = d + DOOR_HALF, hw = GROUP + 0.125, spring = short ? 2.4 : 2.25;
+    for (const sg of [-1, 1]) slab(b, F.f, c + sg * hw, 0.1, 0.25, spring - 0.1, 0.1, 'greyBrick');
+    if (short) put(b, F.f, halfRing(hw - 0.125, hw + 0.125, 0.1), c, spring, 0, 'greyBrick');
+    else slab(b, F.f, c, spring, 2 * hw + 0.25, 0.3, 0.1, 'greyBrick');
   }
 };
 
+/** Distance from (x, z) to a closed ring's outline. */
+const toOutline = (r: number[][], x: number, z: number) => Math.min(...r.map((a, i) => {
+  const c = r[(i + 1) % r.length], dx = c[0] - a[0], dz = c[1] - a[1], L2 = dx * dx + dz * dz || 1e-9;
+  const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2));
+  return Math.hypot(x - a[0] - u * dx, z - a[1] - u * dz);
+}));
+/** A wall on the line between two members (a party wall --party=shell keeps where the neighbour's gable stands higher):
+ * plain. With the court windows' bars its lights read inside the coincident wall of the neighbour (openings gate: poke). */
+export const partyWall = (rings: number[][][]) => (x: number, z: number) => rings.filter(r => toOutline(r, x, z) < 0.3).length > 1;
+
 const style1926 = (tag: string, src: unknown, extra?: Partial<Style>): Style => ({
   tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
-  pitch: 3.3, winW: 1.95, cols: 3, groundW: 1.95, rows: ROWS_1926, towers: [], lean: true, winDepth: 0.16, winEdge: 0.08,
-  facetMin: 1.3, groundBand: 2.45, stairBay: overDoor, door: {w: 1.85, cols: 2, back: 'dark', y: [0.15, 2.25]}, straddle: true,
-  layout: (e: Run, s: number[]) => layout1926(e, s), decor: decor1926, roofFor: () => 'slate',
-  seam: seams(src), isCourt: courtOf((src as {complexRings: number[][][]}).complexRings), ...extra,
+  pitch: 3.3, winW: 1.95, cols: 3, groundW: 1.95, rows: rows1926(8.4), towers: [], winDepth: 0.16, winEdge: 0.1, transom: 0.74, mullion: 0.08,
+  sill: 'greyBrick', gardenRow: {pitch: 3.3, w: 1.4, o: y => ({cols: 2, edge: 0.05, bar: 0.08, bars: [0.74 * (y[1] - y[0])]})},
+  facetMin: 1.3, groundBand: 2.45, stairBay: overDoor, door: {w: DOOR_W, cols: 1, back: 'dark', y: [0.15, 2.25]}, stepW: 0.95,
+  layout: (e: Run, s: number[]) => layout1926(e, s), variant: (e: Run) => ({rows: rows1926(runTop(e) ?? 8.4)}), decor: decor1926, roofFor: () => 'slate',
+  seam: seams(src), isCourt: courtOf((src as {complexRings: number[][][]}).complexRings),
+  plainAt: partyWall((src as {complexRings: number[][][]}).complexRings), ...extra,
 });
 
 /**
@@ -310,17 +330,22 @@ function chimneys1926(b: BuildingTools, src: Shell, court: (x: number, z: number
   }
 }
 
+/**
+ * The complex's ground surfaces brought down to y = 0. block-complex-prepare --foot-to-ground lowers only the walls' feet of a
+ * member standing over the complex's mean ground (Lastmankade 69-70: 0.8 and 1.1 m in 3DBAG); its ground surface stayed up,
+ * the T-junction weld cut every wall over it at that height, and the runs read a 1.06 m eaves: no storey windows, 0.2 m slits.
+ */
+export function grounded<S extends {surfaces: {type: string; rings: number[][][]}[]}>(src: S): S {
+  return {...src, surfaces: src.surfaces.map(f => (f.type === 'GroundSurface' && f.rings.every(r => r.every(p => p[1] > 0)) ? {...f, rings: f.rings.map(r => r.map(p => [p[0], 0, p[2]]))} : f))};
+}
+
 const make1926 = (tag: string, raw: unknown, extra?: Partial<Style>) => (_w: number, _d: number, b: BuildingTools) => {
-  const src = part(raw), st = style1926(tag, raw, extra);
+  const src = grounded(part(raw)), st = style1926(tag, raw, extra);
   build(b, src, st);
   chimneys1926(b, src, st.isCourt!, (raw as {complexRings: number[][][]}).complexRings);
 };
 /** Ordekaart 10179 (1926): the Pieter Lastmankade front 43-70 with both corners (17 panden). */
-export const buildEpenLastmankade = make1926('l', lastmanSource, {
-  // Lastmankade 69's front (3DBAG piece 15, its foot brought down 0.8 m to the complex ground): the door group at the seam with
-  // 70 stood a third behind the wall (openings gate: poke)
-  holdOn: [[[-10.56, 46.79], [-11.26, 47.77]]],
-});
+export const buildEpenLastmankade = make1926('l', lastmanSource);
 /** Ordekaart 10179: Des Presstraat 20-30 and Bertelmanstraat 1-17 (9 panden). */
 export const buildEpenDesPresstraat = make1926('d', desPresSource);
 /** Ordekaart 10179: Bertelmanstraat 19-33, Bertelmanplein 1-13 and Bernard Kochstraat 15-21 (14 panden). */

@@ -116,6 +116,13 @@ export type Style = {
   /** Lane blocks-epen-bertelman2-20261207: a shell wall whose centre (plan x, z) passes is drawn plain, no court windows (Van Epen's
    * 1921 Bernard Kochstraat corner: a lower roof piece leans on a court wall and its top window pierced it). Absent: unchanged. */
   plainAt?: (x: number, z: number) => boolean;
+  /** Same lane: the storey windows' sill colour when not `lean` (absent: 'slate'), and the court walls' window row (pitch, width
+   * and opening options per storey row; absent: 1.4 m lights every 3.6 m with a thin frame). Van Epen's 1926 block: cream
+   * casements with a transom and a dark brick sill on both sides of the block. */
+  sill?: Col;
+  /** the brick step's width under each door (absent: 2.0 m; the 1926 block's paired single doors stand 1.2 m apart) */
+  stepW?: number;
+  gardenRow?: {pitch: number; w: number; o: (y: Row) => Partial<OpenOpts>};
 };
 
 /**
@@ -334,7 +341,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       return;
     }
     if (!st.groundGrid) wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
-    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, (tg?.cols ?? st.cols) - 2) : (tg?.cols ?? st.cols), ...(st.mullion ? {bar: st.mullion} : {}), ...(st.lean ? {} : {bars: [(st.transom ?? 0.72) * (y[1] - y[0])], sill: 'slate' as Col})})});
+    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, (tg?.cols ?? st.cols) - 2) : (tg?.cols ?? st.cols), ...(st.mullion ? {bar: st.mullion} : {}), ...(st.lean ? {} : {bars: [(st.transom ?? 0.72) * (y[1] - y[0])], sill: (st.sill ?? 'slate') as Col})})});
     if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.16})});
   });
   for (const t of towers) {
@@ -372,7 +379,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
         const ph = st.plinthBand ? Math.min(st.plinthBand, rows[0][0] - 0.05) : 0.6, pp = 0.08;
         for (const d of [...doors.filter(d => kept.has(Math.round(d * 100))).sort((x, y) => x - y), e.len + 1]) { const p1 = Math.min(e.len - 0.1, d - 0.85); if (p1 - p0 > 0.2 && ph > 0.3) longBand(b, F, p0, p1, 0.1, ph, pp, st.plinth); p0 = d + 0.85; }
       }
-      for (const d of doors) if (kept.has(Math.round(d * 100))) slab(b, F.f, d, 0, 2.0, 0.1, 0.45, st.plinth);   // the brick step
+      for (const d of doors) if (kept.has(Math.round(d * 100))) slab(b, F.f, d, 0, st.stepW ?? 2.0, 0.1, 0.45, st.plinth);   // the brick step
       // the white stone doorway round a tower door: jambs and a lintel 0.25 m wide, 0.1 m proud
       if (st.towerDoor) for (const d of towerDoors) if (kept.has(Math.round(d * 100))) {
         const hw = st.towerDoor.w / 2;
@@ -422,7 +429,7 @@ function inFront(src: Shell, e: Run, w: Win): boolean {
 
 const garden = (st: Style, yt: number): Zone => ({
   bands: [[0.6, st.plinth], [99, st.brick]],
-  rows: (st.absRows ? absRows(st.absRows, yt) : st.rows.map(([a, c]): Row => [a * yt, c * yt])).slice(1).filter(y => y[1] < yt - 0.3).map(y => ({y, pitch: 3.6, w: 1.4, o: {depth: 0.16, frame: st.frame, edge: 0.05}})),
+  rows: (st.absRows ? absRows(st.absRows, yt) : st.rows.map(([a, c]): Row => [a * yt, c * yt])).slice(1).filter(y => y[1] < yt - 0.3).map(y => (st.gardenRow ? {y, pitch: st.gardenRow.pitch, w: st.gardenRow.w, o: {depth: 0.16, frame: st.frame, edge: 0.05, ...st.gardenRow.o(y)}} : {y, pitch: 3.6, w: 1.4, o: {depth: 0.16, frame: st.frame, edge: 0.05}})),
 });
 
 /** True when pieces `spans` ([s0, s1, top] along the run) at least `minTop` tall cover [a, b] with gaps under 5 cm and `end` m

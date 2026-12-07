@@ -7,8 +7,8 @@
 const EPEN_1926_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#685550', why: 'the purple-brown brick (w01-305 medians #6d6763-#827a7a, warmed off the cyan cast; cooled on the camera-matched sheet)'},
   greyBrick: {slot: 'brick', measured: '#574745', why: 'palette name only: the darker brick ground storey and door surrounds (w01-305 #515153)'},
-  frame: {slot: 'frame', measured: '#e6dfcb', why: 'the cream window frames'},
-  stone: {slot: 'frame', measured: '#e6dfcb', why: 'palette name only: the cream door frames'},
+  frame: {slot: 'frame', measured: '#ece7d8', why: 'the cream-white window frames'},
+  stone: {slot: 'frame', measured: '#ece7d8', why: 'palette name only: the cream door frames'},
   slate: {slot: 'roofTile', measured: '#874c3e', why: 'palette name only: the red pantile saddle roofs (register; w02-37) and the eaves band'},
   concrete: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: unused flat pieces'},
   dark: {slot: 'door', measured: '#24332f', why: 'the dark green doors and chimney caps (w01-305 door median #253334)'},
