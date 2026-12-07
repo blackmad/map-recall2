@@ -31,15 +31,23 @@ import source from './leliman-koekoeksplein-footprints.json';
  *    canted oriels through the two upper storeys, a deeper eaves at 9.8 m and a gabled dormer (3DBAG draws its gable wall).
  * Fronts no crop was read for (the Wielewaalstraat and its return, behind scaffolding or too close in the 2025 and 2022 crops)
  * take the same elements at the 3DBAG piece spacing; the court walls a plain three-storey grid.
- * Not modelled: the small panes of the upper sashes (a meeting rail only), the darker soldier course over the ground floor, downpipes, the iron street lamps, house numbers.
+ * Lane gap-vogelbuurt-20261207 (w01-33 rectified crop, the 2024 alts of w06-123 and w08-102):
+ *  - the darker soldier course of upright bricks over the ground floor, SOLDIER, 5 cm proud on every street wall piece;
+ *  - the ground bays canted (three lights, the side lights turned) under their cream shelves, as the w08-102 and w06-33 crops
+ *    show, instead of a flat window in the wall. w06 and w08 were checked against the 2024 alts: door pair, then canted
+ *    ground bays under cream shelves with canted oriels over them, as laid out (positions not re-measured: scaffolding in
+ *    2025, the 2022 and 2017 views too close).
+ * Not modelled: the small panes of the upper sashes (a meeting rail only), downpipes, the iron street lamps, house numbers.
  */
 const C = {brick: 'brick', board: 'stone', cream: 'ochre', sash: 'frame', door: 'green', mint: 'blue', tile: 'red',
-  flat: 'slate', glass: 'glass'} as const satisfies Record<string, Col>;
+  flat: 'slate', glass: 'glass', soldier: 'greyBrick'} as const satisfies Record<string, Col>;
 
 type Src = Shell & {bagId: string; extraBagIds: string[]};
 
 const GROUND: [number, number] = [1.05, 2.95], FIRST: [number, number] = [4.15, 6.05], SHORT: [number, number] = [5.15, 6.05];
 const DOOR: [number, number] = [0.15, 2.95];
+/** The soldier course over the ground floor (w01-33 at 50 px/m: upright bricks from the ground heads, 0.3 m). */
+const SOLDIER: [number, number] = [3.0, 3.3];
 /** three-storey corner houses (w09-33): ground, first, second */
 const K_ROWS: [number, number][] = [[0.9, 3.0], [4.25, 6.3], [7.25, 9.2]];
 const SASH = (h: number, o: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.2, edge: 0.08, bar: 0.05, frame: C.cream, barCol: C.sash, bars: [h * 0.58], ...o});
@@ -103,20 +111,20 @@ function makeFront(L: Layout): Made {
     else if (k === 'P2' || k === 'P1') { wins.push(door(s - 0.43), door(s + 0.43)); wins.push(k === 'P2' ? w2(s, SHORT, 1.3) : w1(s, SHORT)); }
     else if (k === 'D1') { wins.push(door(s), w1(s, FIRST)); }
     else if (k === 'T1') for (const y of K_ROWS) wins.push(w1(s, y));
-    else if (k === 'K' || k === 'K2') { m.bays.push({s, tall: k === 'K'}); wins.push({s, w: 2.5, y: k === 'K' ? K_ROWS[0] : GROUND, o: SASH(2.0, {colsAt: [0.42, 0.97, 1.53, 2.08], bars: [1.45]})}); }
+    else if (k === 'K' || k === 'K2') m.bays.push({s, tall: k === 'K'});
     else if (k === 'Ca' || k === 'Cn') { m.corner.push({s0: k === 'Ca' ? -0.5 : 0, s1: s}); }
     else if (k === 'Cb') { m.corner.push({s0: s, s1: len + 0.5}); }
     else if (k === 'c') m.shelves.push([s - 1.05, s + 1.05]);
     else if (k === 'd2' || k === 'G3') m.dormers.push({s, gable: k === 'G3'});
   }
-  // a stack of canted bays: the ground bay's glazing is drawn on the bay; the wall behind it is left whole
+  // a stack of canted bays: the ground bay's glazing is drawn on the bay (bayStack); the wall behind it is left whole
   const F: Front = {tag: L.tag, a: L.a, b: L.b, n, ownEdge: true, segs: [{s: [0, len], bands: [[99, C.brick]], wins}]};
   return {F, L, len, u, ...m};
 }
 
 /** The eaves line of a front: the lowest top corner of each 3DBAG wall piece on it (a gable piece's eaves corners). */
-function piecesOf(src: Shell, M: Made): {s0: number; s1: number; y: number}[] {
-  const pcs: {s0: number; s1: number; y: number}[] = [];
+function piecesOf(src: Shell, M: Made): {s0: number; s1: number; y: number; o: number}[] {
+  const pcs: {s0: number; s1: number; y: number; o: number}[] = [];
   for (const sf of src.surfaces) {
     if (sf.type !== 'WallSurface') continue;
     const r = sf.rings[0], foot = r.filter(p => p[1] < 0.4);
@@ -127,7 +135,7 @@ function piecesOf(src: Shell, M: Made): {s0: number; s1: number; y: number}[] {
     const s0 = Math.min(...ss), s1 = Math.max(...ss);
     if (s1 - s0 < 0.3 || s1 < 0 || s0 > M.len) continue;
     const tops = r.filter(p => p[1] > 2).map(p => p[1]);
-    if (tops.length) pcs.push({s0, s1, y: Math.min(...tops)});
+    if (tops.length) pcs.push({s0, s1, y: Math.min(...tops), o: off.reduce((a, v) => a + v, 0) / off.length});
   }
   return pcs;
 }
@@ -153,6 +161,19 @@ function eavesOf(src: Shell, M: Made): (s: number) => number {
     const near = pcs.slice().sort((p, q) => Math.min(Math.abs(s - p.s0), Math.abs(s - p.s1)) - Math.min(Math.abs(s - q.s0), Math.abs(s - q.s1)));
     return near[0]?.y ?? 6.7;
   };
+}
+
+/** The darker soldier course over the ground floor: a band 5 cm proud (2 cm z-fought the wall) on each street wall piece of the front, at its own
+ * plane (the pieces stand up to 1.2 m off the crop line), over its length on the front. */
+function soldier(b: BuildingTools, FF: FR, M: Made, pcs: {s0: number; s1: number; y: number; o: number}[]) {
+  // (FF stands at the front's mean wall plane, `at` off the crop line)
+  const at = (FF.f.origin[0] - M.L.a[0]) * FF.f.n[0] + (FF.f.origin[1] - M.L.a[1]) * FF.f.n[1];
+  for (const p of pcs) {
+    const t0 = Math.max(p.s0, 0) + 0.01, t1 = Math.min(p.s1, M.len) - 0.01;
+    if (t1 - t0 < 0.3 || p.y < SOLDIER[1] + 1) continue;
+    const o = p.o - at, f: Frame = {origin: [FF.f.origin[0] + FF.f.n[0] * o, FF.f.origin[1] + FF.f.n[1] * o], tangent: FF.f.tangent, n: FF.f.n};
+    slab(b, f, (t0 + t1) / 2, SOLDIER[0], t1 - t0, SOLDIER[1] - SOLDIER[0], 0.05, C.soldier);
+  }
 }
 
 /** The deep cream boarded eaves: a box 0.3 m deep in section, 0.8 m out (1.0 m on the three-storey houses), in runs of one height. */
@@ -202,7 +223,11 @@ function dormer(b: BuildingTools, src: Shell, FF: FR, s: number, gable: boolean,
 function bayStack(b: BuildingTools, FF: FR, s: number, tall: boolean) {
   const f: Frame = {origin: [FF.f.origin[0] + FF.f.tangent[0] * s, FF.f.origin[1] + FF.f.tangent[1] * s], tangent: FF.f.tangent, n: FF.f.n};
   const colours = {wall: C.brick as string, trim: C.cream as string, glass: C.glass as string, frame: C.cream as string};
-  // the ground window is flat in the wall (the front's opening); the cream shelf over it carries the oriel
+  // the canted ground bay (w08-102, w06-33): a brick plinth, three cream-framed lights to the shelf, the side lights turned
+  const gy: [number, number] = tall ? [K_ROWS[0][0], 3.0] : [GROUND[0], 3.0];
+  cantedBayOn(b, f, {plan: {t: 0, base: 2.5, front: 1.7, out: 0.4}, body: [0, 3.1],
+    windows: [{y0: gy[0], y1: gy[1], cols: 3, rows: 2, rowWeights: [0.72, 0.28], margin: 0.1, sideCols: 1, out: 0.02}], colours});
+  // the cream shelf over it carries the oriel
   slab(b, FF.f, s, 3.1, 2.9, 0.35, 0.6, C.cream, -0.05);
   const body: [number, number] = tall ? [3.5, 9.45] : [3.5, 6.3];
   cantedBayOn(b, f, {plan: {t: 0, base: 2.5, front: 1.7, out: 0.45}, body,
@@ -319,6 +344,7 @@ function build(b: BuildingTools, raw0: Src) {
   const court = () => ({bands: [[99, C.brick]] as [number, Col][], rows: [GROUND, FIRST, [7.05, 8.7] as [number, number]].map(y => ({y, pitch: 2.7, w: 1.3, o: SASH(y[1] - y[0], {cols: 2})}))});
   for (const M of made) clearSeams(M, piecesOf(src, M));
   const tops = new Map<Made, (s: number) => number>(made.map(M => [M, eavesOf(src, M)]));
+  const pieces = new Map(made.map(M => [M, piecesOf(src, M)]));
   for (const M of made) {
     const top = tops.get(M)!;
     const prev = M.F.extra;
@@ -326,6 +352,7 @@ function build(b: BuildingTools, raw0: Src) {
       prev?.(bb, FF);
       // the darker soldier course over each ground-floor opening
       for (const [p0, p1] of M.shelves) { const t0 = Math.max(p0, 0.05), t1 = Math.min(p1, M.len - 0.05); slab(bb, FF.f, (t0 + t1) / 2, 3.1, t1 - t0, 0.3, 0.45, C.cream); }
+      soldier(bb, FF, M, pieces.get(M)!);
       eaves(bb, FF, M, top);
       for (const d of M.dormers) dormer(bb, src, FF, d.s, d.gable, top(d.s));
       for (const k of M.bays) bayStack(bb, FF, k.s, k.tall);

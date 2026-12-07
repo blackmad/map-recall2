@@ -7,6 +7,7 @@ const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
   ochre: {slot: 'frame', measured: '#d6c995', why: 'the cream-yellow window, door and oriel frames, the eaves boarding, dormer fronts and shelves (w04-191 #b7b48f shade, #e0e4c8 lit)'},
   frame: {slot: 'frame', measured: '#ece9dd', why: 'the white sashes and glazing bars'},
   green: {slot: 'door', measured: '#2f4a40', why: 'the dark green doors (w04-191 #354d46)'},
+  greyBrick: {slot: 'brick', measured: '#563f39', why: 'the darker soldier course of upright bricks over the ground floor (w01-33, lane gap-vogelbuurt-20261207): drawn a step darker than the wall brick #6a524b'},
   blue: {slot: 'paint', measured: '#9fc7a6', why: 'palette name only: the mint-green boarded dormer cheeks and gable tops (w04-191 #b1e1be lit)'},
   red: {slot: 'roofTile', measured: '#8c5446', why: 'the red-brown pantile roofs (w03-192 #917970 under the cast, w04-191); #9a5040 read #a3513d in game, more orange than the photos'},
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
