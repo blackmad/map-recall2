@@ -1,12 +1,13 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {poly, put, slab, type Frame} from './nearbar-kit';
-import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
+import {poly, put, roofHeightAt, slab, type Frame} from './nearbar-kit';
+import {flushFaces, resetFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, longBand, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
 import {outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands} from './multi-pand-shell-prepare';
 import {cantedBayOn} from './canted-bay-kit';
+import {timberWindow} from './wallen-more-kit';
 import tasmanSource from './walenkamp-tasmanstraat-footprints.json';
 import bontekoeSource from './walenkamp-bontekoestraat-footprints.json';
 import zemblaSource from './walenkamp-nova-zemblastraat-footprints.json';
@@ -35,8 +36,11 @@ import zemblaSource from './walenkamp-nova-zemblastraat-footprints.json';
  *    over a white cornice; on the Bontekoestraat it is rendered white like the gabled bays;
  *  - white-framed canted glazed oriels from the first floor to the gable base: under the gables nearest the block ends
  *    and under the middle gable (two on the Tasmanstraat, one on the Bontekoestraat).
+ * Lane gap-vogelbuurt-20261207: the Tasmanstraat set-back bays' third storey as a pantile mansard slope with one dormer of
+ * two lights (`mansard`, where 3DBAG draws a vertical wall), and the white attic dormers over the set-back and stair bays
+ * (`atticDormer`) on the Tasmanstraat fronts.
  * Not modelled: the bargeboards' brackets (a plain board), the hipped tops of some Bontekoestraat gables, the attic
- * dormers in the roof (3DBAG roof kept), the corner erkers' wrap round the corner (the corner bays take the front rows),
+ * dormers on the Bontekoestraat and Nova Zemblastraat (3DBAG roof kept), the corner erkers' wrap round the corner (the corner bays take the front rows),
  * downpipes, house numbers, street signs, the court sides (no public view: a plain grid).
  */
 const C = {brick: 'brick', render: 'stone', tile: 'red', line: 'pink', square: 'ochre', frame: 'frame', door: 'dark', panel: 'slate', sill: 'concrete', glass: 'glass', flat: 'blue'} as const satisfies Record<string, Col>;
@@ -184,6 +188,58 @@ function portal(wins: Win[], extras: Extra[], f: () => Frame, s: number, w: numb
   });
 }
 
+/**
+ * The set-back bays' mansard storey on the Tasmanstraat (lane gap-vogelbuurt-20261207, w02-13 / w04-12): 3DBAG draws it as
+ * the vertical wall up to the roof (13.1 m); in the photos it is a steep pantile slope from the white cornice, 0.55 m out at
+ * its foot to the wall plane at its top, with one tile-cheeked dormer of two lights per bay under a white cap. The slope is
+ * a tile wedge in front of the wall on [r0, r1] (frame f on the wall plane), the dormer a box through it.
+ */
+const MANSARD = {cornice: 0.62, foot: 0.55, dormerW: 2.0, dormerOut: 0.64} as const;
+function mansard(b: BuildingTools, f: Frame, r0: number, r1: number, y0: number, top: number) {
+  const yt = top - 0.03, h = yt - y0;
+  if (h < 1.2 || r1 - r0 < 1.0) return;
+  // the wedge: its section (out, up) extruded along the bay, from the bay's far end back to r0
+  const g: Frame = {origin: [f.origin[0] + f.tangent[0] * r1, f.origin[1] + f.tangent[1] * r1], tangent: f.n, n: [-f.tangent[0], -f.tangent[1]]};
+  poly(b, g, 0, y0, [[-0.1, 0], [MANSARD.foot, 0], [0.02, h], [-0.1, h]], r1 - r0 - 0.02, C.tile, 0.01);
+  // the dormer: a tile box from the wall to its front, the two-light window set in it, a white cap
+  const sm = (r0 + r1) / 2, w = Math.min(MANSARD.dormerW, r1 - r0 - 0.8), d0 = y0 + 0.2, d1 = yt - 0.12;
+  if (w < 1.0) return;
+  slab(b, f, sm, d0, w, d1 - d0, MANSARD.dormerOut, C.tile);
+  const ff: Frame = {origin: [f.origin[0] + f.n[0] * MANSARD.dormerOut, f.origin[1] + f.n[1] * MANSARD.dormerOut], tangent: f.tangent, n: f.n};
+  timberWindow(b, ff, sm, d0 + 0.12, w - 0.24, d1 - d0 - 0.24, {cols: 2, rows: 2, rowWeights: [0.7, 0.3], frame: C.frame, glass: C.glass, sill: null, out: 0.02});
+  slab(b, f, sm, d1, w + 0.16, 0.12, MANSARD.dormerOut + 0.1, C.render);
+}
+/** The rearmost street wall (offset along the frame's normal) over the front's columns t0..t1, within 1.5 m of its plane. */
+function wallBackAt(src: Shell, f: Frame, t0: number, t1: number) {
+  let back = 0;
+  for (const sf of src.surfaces as {type: string; rings: number[][][]}[]) {
+    if (sf.type !== 'WallSurface') continue;
+    const r = sf.rings[0].map(p => [(p[0] - f.origin[0]) * f.tangent[0] + (p[2] - f.origin[1]) * f.tangent[1], (p[0] - f.origin[0]) * f.n[0] + (p[2] - f.origin[1]) * f.n[1]]);
+    if (r.some(p => Math.abs(p[1]) > 1.5) || Math.max(...r.map(p => p[0])) < t0 || Math.min(...r.map(p => p[0])) > t1) continue;
+    back = Math.min(back, ...r.map(p => p[1]));
+  }
+  return back;
+}
+
+/**
+ * An attic dormer in the upper roof over a bay (w02-13: a white dormer of two lights over each set-back bay, one light over
+ * each stair bay): its front 0.9 m behind the wall (at least 0.85 m behind every wall piece under it), 1.2 m of lights, cheeks 1.5 m back.
+ * Needs the slope to rise from the front and bury the back at both cheeks; otherwise left off.
+ */
+function atticDormer(b: BuildingTools, src: Shell, f: Frame, s: number, w: number, n: number) {
+  if (w < 0.7) return;
+  const roofAt = (t: number, o: number) => roofHeightAt(src.surfaces as never, f.origin[0] + f.tangent[0] * t + f.n[0] * o, f.origin[1] + f.tangent[1] * t + f.n[1] * o);
+  // (the front stands 0.85 m behind every wall under it: nearer, the front wall below would read as its host)
+  const t0 = s - w / 2, t1 = s + w / 2, out = Math.min(-0.9, wallBackAt(src, f, t0, t1) - 0.85), depth = 1.5;
+  const yF = roofAt(s, out), yB = roofAt(s, out - depth);
+  if (yF === null || yB === null || yB < yF + 1.5) return;
+  const y0 = yF - 0.12, y1 = yF + 1.15;
+  const ok = [t0 + 0.08, s, t1 - 0.08].every(t => { const p = roofAt(t, out), k = roofAt(t, out - depth); return p !== null && k !== null && Math.abs(p - yF) < 0.2 && k > y1 + 0.15; });
+  if (!ok) return;
+  const lights: Win[] = [{s, w: w - 0.3, y: [y0 + 0.3, y1 - 0.18], o: {depth: 0.1, edge: 0.06, frame: C.frame, cols: n, bars: [0.62 * (y1 - y0 - 0.48)]}}];
+  stripDormer(b, {f, len: 0}, {t0, t1, y0, y1, out, depth, wall: C.render, cap: C.render, lights});
+}
+
 function buildPart(b: BuildingTools, raw: Src, part: Part) {
   const src = prepare(raw);
   const all = raw.complexRings, own = new Set([raw.bagId, ...raw.extraBagIds]);
@@ -243,13 +299,17 @@ function buildPart(b: BuildingTools, raw: Src, part: Part) {
       const g0 = edges[i], g1 = edges[i + 1], w = g1 - g0, sm = (g0 + g1) / 2;
       if (w < 1.2) continue;
       const set = w >= 3.0;
-      if (!set) { narrowCol(sm, [ground, f1, f2, part.mansard && w >= 3 ? Yr(ROWS.mansardWin) : f3], Math.min(1.0, w - 0.4)); continue; }
+      if (!set) {
+        narrowCol(sm, [ground, f1, f2, part.mansard && w >= 3 ? Yr(ROWS.mansardWin) : f3], Math.min(1.0, w - 0.4));
+        if (part.mansard) extras.push(bb => atticDormer(bb, src, frameAt(0), sm, Math.min(1.0, w - 0.5), 1));
+        continue;
+      }
+      if (part.mansard) extras.push(bb => atticDormer(bb, src, frameAt(0), sm, Math.min(1.5, w - 1.2), 2));
       const n = Math.max(2, Math.round(w / 2.2)), pitch = w / n;
       const cols = Array.from({length: n}, (_, j) => g0 + pitch * (j + 0.5));
       for (const s of cols) {
         narrowCol(s, [f1, f2]);
-        if (part.mansard) wins.push({s, w: 0.95, y: Yr(ROWS.mansardWin), o: WIN({bars: [0.55 * (Y(ROWS.mansardWin[1]) - Y(ROWS.mansardWin[0]))]})});
-        else narrowCol(s, [f3]);
+        if (!part.mansard) narrowCol(s, [f3]);
       }
       // the portal pair (an inner pair of a wide bay; the outer columns keep ground windows)
       const pair = n === 2 ? cols : [cols[Math.floor(n / 2) - 1], cols[Math.floor(n / 2)]];
@@ -280,7 +340,7 @@ function buildPart(b: BuildingTools, raw: Src, part: Part) {
         for (let j = 0; j < n; j++) slab(bb, F.f, r0 + p * (j + 0.5), Y(ROWS.squares), 0.24, 0.24, 0.13, C.square);
         const inGable = gs.some(G => sOf(G.s0) < (r0 + r1) / 2 && sOf(G.s1) > (r0 + r1) / 2);
         const mans = mansardSpans.some(([p0, p1]) => p0 < (r0 + r1) / 2 && p1 > (r0 + r1) / 2);
-        if (mans) longBand(bb, F, r0 + 0.01, r1 - 0.01, Y(ROWS.cornice) - 0.22, Y(ROWS.cornice) + 0.02, 0.4, C.render);
+        if (mans) { longBand(bb, F, r0 + 0.01, r1 - 0.01, Y(ROWS.cornice) - 0.22, Y(ROWS.cornice) + 0.02, MANSARD.cornice, C.render); mansard(bb, F.f, r0, r1, Y(ROWS.cornice) + 0.02, top); }
         else if (!inGable) longBand(bb, F, r0 + 0.01, r1 - 0.01, top - 0.25, top + 0.02, 0.4, C.render);
       });
     }
@@ -311,7 +371,10 @@ function buildPart(b: BuildingTools, raw: Src, part: Part) {
     // light-well walls (10 m behind the street line, facing the street) stay plain
     plain: w => lines.some(L => dot(w.n, L.N) > 0.9 && w.cx * L.N[0] + w.cz * L.N[1] < L.off - 2) || w.yt - w.yb < 2.5 || w.len < 2.2 || inOther(w.cx + w.n[0] * 0.3, w.cz + w.n[1] * 0.3) || !streetN.some(N => Math.abs(dot(w.n, N)) > 0.9),
   });
+  // (the attic dormers' fronts are faces: flushed after the extras, on the mansard fronts only)
+  if (part.mansard) resetFaces();
   for (const x of extras) x(b);
+  if (part.mansard) flushFaces(b);
 }
 
 const part = (s: unknown) => s as Src;
