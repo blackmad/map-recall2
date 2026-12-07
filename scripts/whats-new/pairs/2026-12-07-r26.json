@@ -1,0 +1,67 @@
+{
+ "about": "Round 26: Peters Amstelveenseweg complex (from the Amstelveenseweg, looking west-south-west) and Leliman Koekoeksplein block (from the Fazantenweg, looking south-west).",
+ "pairs": [
+  {
+   "name": "peters-amstelveenseweg",
+   "centre": [
+    4.85671625,
+    52.3457306
+   ],
+   "standDeg": 65.27,
+   "standM": 63.2,
+   "before": {
+    "ref": "33924a4ab8"
+   },
+   "after": {
+    "ref": "9a1ee8332d"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 255,
+   "camZoom": 0.8
+  },
+  {
+   "name": "leliman-koekoeksplein",
+   "centre": [
+    4.92118162,
+    52.38717729
+   ],
+   "standDeg": 70.68,
+   "standM": 51.6,
+   "before": {
+    "ref": "33924a4ab8"
+   },
+   "after": {
+    "ref": "9a1ee8332d"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 235,
+   "camZoom": 0.8
+  }
+ ]
+}
