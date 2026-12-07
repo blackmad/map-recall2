@@ -10550,6 +10550,26 @@
       "updatedAt": "2026-12-07T09:16:21.625Z",
       "version": "a730d2fb627f2ef8",
       "dateSource": "asset-update"
+    },
+    "vorkink-bourbonstraat": {
+      "updatedAt": "2026-12-07T13:29:01.834Z",
+      "version": "f06bccfdd024e544",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat-oost": {
+      "updatedAt": "2026-12-07T13:29:01.957Z",
+      "version": "96e9486bf5773e46",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat": {
+      "updatedAt": "2026-12-07T13:22:25.885Z",
+      "version": "fa36a6be677e4524",
+      "dateSource": "asset-update"
+    },
+    "vorkink-doormanstraat": {
+      "updatedAt": "2026-12-07T13:25:26.667Z",
+      "version": "d6e4e84cf44ec210",
+      "dateSource": "asset-update"
     }
   }
 }

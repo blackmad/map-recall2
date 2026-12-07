@@ -196036,5 +196036,1490 @@
     ]
    ]
   }
+ },
+ {
+  "id": "vorkink-burenstraat",
+  "name": "Vorkink housing, Anna van Burenstraat",
+  "modelUrl": "./models/vorkink-burenstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012093548",
+   "NL.IMBAG.Pand.0363100012114268",
+   "NL.IMBAG.Pand.0363100012136421",
+   "NL.IMBAG.Pand.0363100012137410",
+   "NL.IMBAG.Pand.0363100012116752",
+   "NL.IMBAG.Pand.0363100012080546",
+   "NL.IMBAG.Pand.0363100012094325"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85941921,
+    52.38014204
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 79.9,
+   "widthMetres": 83.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.85941921,
+    52.38014204
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14866 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, P. Vorkink 1937), the long wing on the Anna van Burenstraat (7 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 37 panden of the complex into scripts/landmarks/vorkink-burenstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/vorkink-burenstraat-brief.md and scripts/landmarks/vorkink-burenstraat-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6e6256",
+   "dark": "#363636",
+   "frame": "#e9e7e0",
+   "green": "#3f514d",
+   "concrete": "#bdb8b0",
+   "blue": "#6b7878",
+   "stone": "#dedcd5",
+   "red": "#8a5a48",
+   "slate": "#4b4a48",
+   "glass": "#3b4448",
+   "sandstone": "#e6e3dc",
+   "pink": "#a8392f"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (P. Vorkink, 1937): the long wing on the Anna van Burenstraat (7 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a deep pale eaves, portieken with tall stair windows over teal door pairs, three-light windows over small grey-green balconies, charcoal wing heads, one-storey links with pantile hipped roofs and a gateway, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8585827,
+       52.3803359
+      ],
+      [
+       4.8585073,
+       52.3802871
+      ],
+      [
+       4.8585264,
+       52.3802355
+      ],
+      [
+       4.8585272,
+       52.3802334
+      ],
+      [
+       4.8586153,
+       52.3802457
+      ],
+      [
+       4.8586185,
+       52.3802369
+      ],
+      [
+       4.8586758,
+       52.3802448
+      ],
+      [
+       4.8586703,
+       52.3802598
+      ],
+      [
+       4.8586911,
+       52.3802733
+      ],
+      [
+       4.8585827,
+       52.3803359
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8588265,
+       52.3803611
+      ],
+      [
+       4.858718,
+       52.3804237
+      ],
+      [
+       4.8585827,
+       52.3803359
+      ],
+      [
+       4.8586911,
+       52.3802733
+      ],
+      [
+       4.8588265,
+       52.3803611
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8589613,
+       52.3804485
+      ],
+      [
+       4.8588528,
+       52.3805111
+      ],
+      [
+       4.858718,
+       52.3804237
+      ],
+      [
+       4.8588265,
+       52.3803611
+      ],
+      [
+       4.8589613,
+       52.3804485
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8590964,
+       52.3805362
+      ],
+      [
+       4.858988,
+       52.3805988
+      ],
+      [
+       4.8589148,
+       52.3805514
+      ],
+      [
+       4.8588528,
+       52.3805111
+      ],
+      [
+       4.8589613,
+       52.3804485
+      ],
+      [
+       4.8590964,
+       52.3805362
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8592316,
+       52.3806239
+      ],
+      [
+       4.8591232,
+       52.3806865
+      ],
+      [
+       4.858988,
+       52.3805988
+      ],
+      [
+       4.8590965,
+       52.3805362
+      ],
+      [
+       4.8592316,
+       52.3806239
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8593668,
+       52.3807115
+      ],
+      [
+       4.8592584,
+       52.3807742
+      ],
+      [
+       4.8591232,
+       52.3806865
+      ],
+      [
+       4.8592316,
+       52.3806239
+      ],
+      [
+       4.8593668,
+       52.3807115
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8594464,
+       52.3808961
+      ],
+      [
+       4.8593603,
+       52.3808402
+      ],
+      [
+       4.8593509,
+       52.3808342
+      ],
+      [
+       4.8592584,
+       52.3807742
+      ],
+      [
+       4.8593668,
+       52.3807115
+      ],
+      [
+       4.8594144,
+       52.3807424
+      ],
+      [
+       4.8594591,
+       52.3807714
+      ],
+      [
+       4.8595546,
+       52.3808333
+      ],
+      [
+       4.8596009,
+       52.3808633
+      ],
+      [
+       4.8596782,
+       52.3808185
+      ],
+      [
+       4.8597243,
+       52.3808481
+      ],
+      [
+       4.8595386,
+       52.3809559
+      ],
+      [
+       4.8594464,
+       52.3808961
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vorkink-bourbonstraat",
+  "name": "Vorkink housing, Charlotte de Bourbonstraat",
+  "modelUrl": "./models/vorkink-bourbonstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012101399",
+   "NL.IMBAG.Pand.0363100012071389",
+   "NL.IMBAG.Pand.0363100012105274",
+   "NL.IMBAG.Pand.0363100012120033",
+   "NL.IMBAG.Pand.0363100012092237",
+   "NL.IMBAG.Pand.0363100012103844",
+   "NL.IMBAG.Pand.0363100012099685",
+   "NL.IMBAG.Pand.0363100012132076",
+   "NL.IMBAG.Pand.0363100012065013",
+   "NL.IMBAG.Pand.0363100012123100"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85941921,
+    52.38014204
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 73.2,
+   "widthMetres": 54.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.85941921,
+    52.38014204
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14866 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, P. Vorkink 1937), the west U between the Charlotte de Bourbonstraat and the Karel Doormanstraat branch, with its link on the Karel Doormanstraat (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 37 panden of the complex into scripts/landmarks/vorkink-bourbonstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/vorkink-bourbonstraat-brief.md and scripts/landmarks/vorkink-bourbonstraat-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6e6256",
+   "dark": "#363636",
+   "frame": "#e9e7e0",
+   "green": "#3f514d",
+   "concrete": "#bdb8b0",
+   "blue": "#6b7878",
+   "stone": "#dedcd5",
+   "red": "#8a5a48",
+   "slate": "#4b4a48",
+   "glass": "#3b4448",
+   "sandstone": "#e6e3dc",
+   "pink": "#a8392f"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (P. Vorkink, 1937): the west U between the Charlotte de Bourbonstraat and the Karel Doormanstraat branch, with its link on the Karel Doormanstraat (10 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a deep pale eaves, portieken with tall stair windows over teal door pairs, three-light windows over small grey-green balconies, charcoal wing heads, one-storey links with pantile hipped roofs and a gateway, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8581768,
+       52.380026
+      ],
+      [
+       4.8580837,
+       52.380013
+      ],
+      [
+       4.8581103,
+       52.3799413
+      ],
+      [
+       4.8582557,
+       52.3799615
+      ],
+      [
+       4.8582291,
+       52.3800332
+      ],
+      [
+       4.8581768,
+       52.380026
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8582557,
+       52.3799616
+      ],
+      [
+       4.8581103,
+       52.3799414
+      ],
+      [
+       4.8581539,
+       52.3798239
+      ],
+      [
+       4.8582993,
+       52.3798441
+      ],
+      [
+       4.8582557,
+       52.3799616
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8582993,
+       52.3798441
+      ],
+      [
+       4.8581539,
+       52.3798239
+      ],
+      [
+       4.8581976,
+       52.3797063
+      ],
+      [
+       4.8583429,
+       52.3797265
+      ],
+      [
+       4.8582993,
+       52.3798441
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8583984,
+       52.379673
+      ],
+      [
+       4.8583645,
+       52.3796683
+      ],
+      [
+       4.8583589,
+       52.3796836
+      ],
+      [
+       4.8583429,
+       52.3797265
+      ],
+      [
+       4.8581976,
+       52.3797063
+      ],
+      [
+       4.8582422,
+       52.3795859
+      ],
+      [
+       4.8584215,
+       52.3796107
+      ],
+      [
+       4.8583984,
+       52.379673
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8585545,
+       52.3796946
+      ],
+      [
+       4.8585287,
+       52.379691
+      ],
+      [
+       4.8583984,
+       52.379673
+      ],
+      [
+       4.8584215,
+       52.3796107
+      ],
+      [
+       4.8585517,
+       52.3796288
+      ],
+      [
+       4.8585775,
+       52.3796324
+      ],
+      [
+       4.8587078,
+       52.3796505
+      ],
+      [
+       4.8586847,
+       52.3797127
+      ],
+      [
+       4.8585545,
+       52.3796946
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8588424,
+       52.3797958
+      ],
+      [
+       4.8586971,
+       52.3797756
+      ],
+      [
+       4.8587128,
+       52.3797332
+      ],
+      [
+       4.8587186,
+       52.3797174
+      ],
+      [
+       4.8586847,
+       52.3797127
+      ],
+      [
+       4.8587077,
+       52.3796505
+      ],
+      [
+       4.8588871,
+       52.3796754
+      ],
+      [
+       4.8588424,
+       52.3797958
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8587988,
+       52.3799134
+      ],
+      [
+       4.8586534,
+       52.3798932
+      ],
+      [
+       4.8586971,
+       52.3797756
+      ],
+      [
+       4.8588424,
+       52.3797958
+      ],
+      [
+       4.8587988,
+       52.3799134
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8587552,
+       52.3800309
+      ],
+      [
+       4.8586098,
+       52.3800107
+      ],
+      [
+       4.8586534,
+       52.3798932
+      ],
+      [
+       4.8587988,
+       52.3799134
+      ],
+      [
+       4.8587552,
+       52.3800309
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8587117,
+       52.3801482
+      ],
+      [
+       4.8585663,
+       52.380128
+      ],
+      [
+       4.8586099,
+       52.3800107
+      ],
+      [
+       4.8587552,
+       52.3800309
+      ],
+      [
+       4.8587117,
+       52.3801482
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8586911,
+       52.3802036
+      ],
+      [
+       4.8586758,
+       52.3802448
+      ],
+      [
+       4.8586185,
+       52.3802369
+      ],
+      [
+       4.8586153,
+       52.3802457
+      ],
+      [
+       4.8585272,
+       52.3802334
+      ],
+      [
+       4.8585273,
+       52.3802332
+      ],
+      [
+       4.8585663,
+       52.380128
+      ],
+      [
+       4.8587117,
+       52.3801482
+      ],
+      [
+       4.8586911,
+       52.3802036
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vorkink-doormanstraat",
+  "name": "Vorkink housing, Karel Doormanstraat",
+  "modelUrl": "./models/vorkink-doormanstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012062638",
+   "NL.IMBAG.Pand.0363100012149252",
+   "NL.IMBAG.Pand.0363100012112626",
+   "NL.IMBAG.Pand.0363100012101449",
+   "NL.IMBAG.Pand.0363100012074185",
+   "NL.IMBAG.Pand.0363100012087868",
+   "NL.IMBAG.Pand.0363100012068415",
+   "NL.IMBAG.Pand.0363100012124215",
+   "NL.IMBAG.Pand.0363100012151204",
+   "NL.IMBAG.Pand.0363100012095508"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85941921,
+    52.38014204
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 112.7,
+   "widthMetres": 63.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.85941921,
+    52.38014204
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14866 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, P. Vorkink 1937), the middle block: the east wing on the Anna van Burenstraat, the stub and the link on the Karel Doormanstraat (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 37 panden of the complex into scripts/landmarks/vorkink-doormanstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/vorkink-doormanstraat-brief.md and scripts/landmarks/vorkink-doormanstraat-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6e6256",
+   "dark": "#363636",
+   "frame": "#e9e7e0",
+   "green": "#3f514d",
+   "concrete": "#bdb8b0",
+   "blue": "#6b7878",
+   "stone": "#dedcd5",
+   "red": "#8a5a48",
+   "slate": "#4b4a48",
+   "glass": "#3b4448",
+   "sandstone": "#e6e3dc",
+   "pink": "#a8392f"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (P. Vorkink, 1937): the middle block: the east wing on the Anna van Burenstraat, the stub and the link on the Karel Doormanstraat (10 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a deep pale eaves, portieken with tall stair windows over teal door pairs, three-light windows over small grey-green balconies, charcoal wing heads, one-storey links with pantile hipped roofs and a gateway, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8593232,
+       52.3799265
+      ],
+      [
+       4.8591787,
+       52.3799065
+      ],
+      [
+       4.8591778,
+       52.3799064
+      ],
+      [
+       4.8592002,
+       52.3798457
+      ],
+      [
+       4.8593455,
+       52.379866
+      ],
+      [
+       4.8593232,
+       52.3799265
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8594046,
+       52.3798129
+      ],
+      [
+       4.8593671,
+       52.3798076
+      ],
+      [
+       4.8593611,
+       52.3798237
+      ],
+      [
+       4.8593455,
+       52.379866
+      ],
+      [
+       4.8592002,
+       52.3798457
+      ],
+      [
+       4.8592447,
+       52.3797251
+      ],
+      [
+       4.8594276,
+       52.3797506
+      ],
+      [
+       4.8594046,
+       52.3798129
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8595548,
+       52.3798335
+      ],
+      [
+       4.8595307,
+       52.3798305
+      ],
+      [
+       4.8594046,
+       52.3798129
+      ],
+      [
+       4.8594276,
+       52.3797506
+      ],
+      [
+       4.859554,
+       52.3797683
+      ],
+      [
+       4.859578,
+       52.3797713
+      ],
+      [
+       4.8597055,
+       52.3797891
+      ],
+      [
+       4.8596821,
+       52.3798513
+      ],
+      [
+       4.8595548,
+       52.3798335
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8598449,
+       52.3799356
+      ],
+      [
+       4.8596995,
+       52.3799155
+      ],
+      [
+       4.8597154,
+       52.3798725
+      ],
+      [
+       4.8597212,
+       52.3798568
+      ],
+      [
+       4.8596821,
+       52.3798513
+      ],
+      [
+       4.8597055,
+       52.3797891
+      ],
+      [
+       4.8598896,
+       52.3798149
+      ],
+      [
+       4.8598449,
+       52.3799356
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8598018,
+       52.3800524
+      ],
+      [
+       4.8596564,
+       52.3800323
+      ],
+      [
+       4.8596995,
+       52.3799155
+      ],
+      [
+       4.8598449,
+       52.3799356
+      ],
+      [
+       4.8598018,
+       52.3800524
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8597582,
+       52.3801703
+      ],
+      [
+       4.8596128,
+       52.3801502
+      ],
+      [
+       4.8596564,
+       52.3800323
+      ],
+      [
+       4.8598018,
+       52.3800524
+      ],
+      [
+       4.8597582,
+       52.3801703
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8597148,
+       52.3802876
+      ],
+      [
+       4.8595694,
+       52.3802675
+      ],
+      [
+       4.8596128,
+       52.3801502
+      ],
+      [
+       4.8597582,
+       52.3801703
+      ],
+      [
+       4.8597148,
+       52.3802876
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8596709,
+       52.3804064
+      ],
+      [
+       4.8595255,
+       52.3803863
+      ],
+      [
+       4.8595694,
+       52.3802675
+      ],
+      [
+       4.8597148,
+       52.3802876
+      ],
+      [
+       4.8596709,
+       52.3804064
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8596988,
+       52.3804699
+      ],
+      [
+       4.8597094,
+       52.3804637
+      ],
+      [
+       4.859755,
+       52.380493
+      ],
+      [
+       4.8597443,
+       52.3804992
+      ],
+      [
+       4.8596359,
+       52.3805618
+      ],
+      [
+       4.8594942,
+       52.3804707
+      ],
+      [
+       4.8595255,
+       52.3803863
+      ],
+      [
+       4.8596709,
+       52.3804064
+      ],
+      [
+       4.8596573,
+       52.3804432
+      ],
+      [
+       4.8596988,
+       52.3804699
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8597233,
+       52.3806189
+      ],
+      [
+       4.859679,
+       52.3805895
+      ],
+      [
+       4.8596359,
+       52.3805618
+      ],
+      [
+       4.8597443,
+       52.3804992
+      ],
+      [
+       4.859755,
+       52.380493
+      ],
+      [
+       4.8597935,
+       52.3805177
+      ],
+      [
+       4.8597829,
+       52.3805239
+      ],
+      [
+       4.8598326,
+       52.3805559
+      ],
+      [
+       4.8599271,
+       52.3806183
+      ],
+      [
+       4.8599722,
+       52.3806476
+      ],
+      [
+       4.8600497,
+       52.3806029
+      ],
+      [
+       4.8600966,
+       52.3806334
+      ],
+      [
+       4.8599108,
+       52.3807405
+      ],
+      [
+       4.8598186,
+       52.3806808
+      ],
+      [
+       4.8597327,
+       52.3806254
+      ],
+      [
+       4.8597233,
+       52.3806189
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vorkink-burenstraat-oost",
+  "name": "Vorkink housing, Anna van Burenstraat east",
+  "modelUrl": "./models/vorkink-burenstraat-oost.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012080664",
+   "NL.IMBAG.Pand.0363100012098525",
+   "NL.IMBAG.Pand.0363100012099346",
+   "NL.IMBAG.Pand.0363100012074144",
+   "NL.IMBAG.Pand.0363100012138565",
+   "NL.IMBAG.Pand.0363100012129337",
+   "NL.IMBAG.Pand.0363100012136431",
+   "NL.IMBAG.Pand.0363100012116220",
+   "NL.IMBAG.Pand.0363100012078048",
+   "NL.IMBAG.Pand.0363100012078047"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85941921,
+    52.38014204
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 73.3,
+   "widthMetres": 56.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.85941921,
+    52.38014204
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14866 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, P. Vorkink 1937), the east U on the Anna van Burenstraat with its link on the Karel Doormanstraat (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 37 panden of the complex into scripts/landmarks/vorkink-burenstraat-oost-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/vorkink-burenstraat-oost-brief.md and scripts/landmarks/vorkink-burenstraat-oost-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6e6256",
+   "dark": "#363636",
+   "frame": "#e9e7e0",
+   "green": "#3f514d",
+   "concrete": "#bdb8b0",
+   "blue": "#6b7878",
+   "stone": "#dedcd5",
+   "red": "#8a5a48",
+   "slate": "#4b4a48",
+   "glass": "#3b4448",
+   "sandstone": "#e6e3dc",
+   "pink": "#a8392f"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (P. Vorkink, 1937): the east U on the Anna van Burenstraat with its link on the Karel Doormanstraat (10 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a deep pale eaves, portieken with tall stair windows over teal door pairs, three-light windows over small grey-green balconies, charcoal wing heads, one-storey links with pantile hipped roofs and a gateway, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.860405,
+       52.379952
+      ],
+      [
+       4.8603699,
+       52.3799471
+      ],
+      [
+       4.860363,
+       52.379966
+      ],
+      [
+       4.8603484,
+       52.3800053
+      ],
+      [
+       4.860203,
+       52.3799854
+      ],
+      [
+       4.8602475,
+       52.3798646
+      ],
+      [
+       4.8604281,
+       52.3798897
+      ],
+      [
+       4.860405,
+       52.379952
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8605596,
+       52.3799735
+      ],
+      [
+       4.8605338,
+       52.3799699
+      ],
+      [
+       4.860405,
+       52.379952
+      ],
+      [
+       4.8604281,
+       52.3798897
+      ],
+      [
+       4.860557,
+       52.3799077
+      ],
+      [
+       4.8605827,
+       52.3799113
+      ],
+      [
+       4.8607116,
+       52.3799292
+      ],
+      [
+       4.8606885,
+       52.3799914
+      ],
+      [
+       4.8605596,
+       52.3799735
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8608476,
+       52.380075
+      ],
+      [
+       4.8607021,
+       52.3800549
+      ],
+      [
+       4.8607168,
+       52.3800152
+      ],
+      [
+       4.8607237,
+       52.3799963
+      ],
+      [
+       4.8606885,
+       52.3799914
+      ],
+      [
+       4.8607116,
+       52.3799292
+      ],
+      [
+       4.8608921,
+       52.3799543
+      ],
+      [
+       4.8608476,
+       52.380075
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.860815,
+       52.3801631
+      ],
+      [
+       4.8608043,
+       52.3801923
+      ],
+      [
+       4.8606589,
+       52.3801722
+      ],
+      [
+       4.8607021,
+       52.3800549
+      ],
+      [
+       4.8608476,
+       52.380075
+      ],
+      [
+       4.860815,
+       52.3801631
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8607337,
+       52.3802406
+      ],
+      [
+       4.8607323,
+       52.3802444
+      ],
+      [
+       4.8607309,
+       52.3802483
+      ],
+      [
+       4.8607295,
+       52.3802521
+      ],
+      [
+       4.8607281,
+       52.3802559
+      ],
+      [
+       4.8607223,
+       52.3802719
+      ],
+      [
+       4.8606602,
+       52.3802633
+      ],
+      [
+       4.8606219,
+       52.380258
+      ],
+      [
+       4.8606388,
+       52.3802122
+      ],
+      [
+       4.8606438,
+       52.3802129
+      ],
+      [
+       4.8606589,
+       52.3801722
+      ],
+      [
+       4.8608043,
+       52.3801923
+      ],
+      [
+       4.8607889,
+       52.380234
+      ],
+      [
+       4.8607387,
+       52.3802271
+      ],
+      [
+       4.8607337,
+       52.3802406
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8603051,
+       52.3801229
+      ],
+      [
+       4.8601596,
+       52.3801029
+      ],
+      [
+       4.860203,
+       52.3799854
+      ],
+      [
+       4.8603484,
+       52.3800053
+      ],
+      [
+       4.8603051,
+       52.3801229
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8602619,
+       52.3802402
+      ],
+      [
+       4.8601163,
+       52.3802204
+      ],
+      [
+       4.8601596,
+       52.3801029
+      ],
+      [
+       4.8603051,
+       52.3801229
+      ],
+      [
+       4.8602619,
+       52.3802402
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.860257,
+       52.3803719
+      ],
+      [
+       4.8601487,
+       52.3804345
+      ],
+      [
+       4.8600589,
+       52.3803763
+      ],
+      [
+       4.8601163,
+       52.3802204
+      ],
+      [
+       4.8602619,
+       52.3802402
+      ],
+      [
+       4.8602218,
+       52.380349
+      ],
+      [
+       4.860257,
+       52.3803719
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8603949,
+       52.3804612
+      ],
+      [
+       4.8602865,
+       52.3805238
+      ],
+      [
+       4.8601487,
+       52.3804345
+      ],
+      [
+       4.860257,
+       52.3803719
+      ],
+      [
+       4.8603478,
+       52.3804306
+      ],
+      [
+       4.8603949,
+       52.3804612
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8603949,
+       52.3804612
+      ],
+      [
+       4.8603478,
+       52.3804306
+      ],
+      [
+       4.860425,
+       52.380386
+      ],
+      [
+       4.8604721,
+       52.3804166
+      ],
+      [
+       4.8603949,
+       52.3804612
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

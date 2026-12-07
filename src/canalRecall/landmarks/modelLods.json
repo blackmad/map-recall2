@@ -8969,5 +8969,57 @@
    "triangles": 800,
    "cap": 800
   }
+ },
+ "vorkink-burenstraat": {
+  "sourceHash": "fa36a6be677e4524",
+  "buildVersion": 2,
+  "bytes": 59988,
+  "triangles": 3517,
+  "lod2": {
+   "sourceHash": "fa36a6be677e4524",
+   "buildVersion": 6,
+   "bytes": 14092,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "vorkink-bourbonstraat": {
+  "sourceHash": "f06bccfdd024e544",
+  "buildVersion": 2,
+  "bytes": 93876,
+  "triangles": 6026,
+  "lod2": {
+   "sourceHash": "f06bccfdd024e544",
+   "buildVersion": 6,
+   "bytes": 13752,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "vorkink-doormanstraat": {
+  "sourceHash": "d6e4e84cf44ec210",
+  "buildVersion": 2,
+  "bytes": 84420,
+  "triangles": 5275,
+  "lod2": {
+   "sourceHash": "d6e4e84cf44ec210",
+   "buildVersion": 6,
+   "bytes": 13716,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "vorkink-burenstraat-oost": {
+  "sourceHash": "96e9486bf5773e46",
+  "buildVersion": 2,
+  "bytes": 94620,
+  "triangles": 5894,
+  "lod2": {
+   "sourceHash": "96e9486bf5773e46",
+   "buildVersion": 6,
+   "bytes": 14708,
+   "triangles": 592,
+   "cap": 600
+  }
  }
 }

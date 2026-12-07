@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "vorkink-burenstraat",
+ "pand": "0363100012093548",
+ "brief": "scripts/landmarks/vorkink-burenstraat-brief.md",
+ "signature": [
+  "vb-stairs",
+  "vb-eaves",
+  "vb-balconies",
+  "vb-triples"
+ ],
+ "walls": [
+  {
+   "tag": "w01-314",
+   "bearing": 314,
+   "lengthM": 74.5,
+   "centre": [
+    4.8588855,
+    52.3805325
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00088",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "vb-stairs",
+     "kind": "window-shape",
+     "where": "each portiek on the Anna van Burenstraat front: a pair of teal doors under a tall stair window from the landing, and a second stair window rising through the top storeys",
+     "approxSizeM": [
+      1.3,
+      11
+     ],
+     "plan": "modelled",
+     "how": "S elements in LAYOUTS: door pair 1.5 x 2.15 m set 0.3 m in, stair windows 1.3 m wide at 2.45-5.8 and 6.85-13.3 m, two columns of small panes",
+     "seenIn": "2025_09_26_07_41_39_00088"
+    },
+    {
+     "id": "vb-triples",
+     "kind": "window-shape",
+     "where": "the Anna van Burenstraat front: three-light windows with a French door in the middle, white frames with top lights, in pairs between the portieken",
+     "approxSizeM": [
+      3.7,
+      2
+     ],
+     "plan": "modelled",
+     "how": "T elements: one 3.7 m opening per storey, set 0.2 m in, mullions either side of the 1.35 m door, a transom 0.45 m under the head",
+     "seenIn": "2025_09_26_07_41_39_00088"
+    },
+    {
+     "id": "vb-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the Anna van Burenstraat front: a small projecting balcony with a grey-green railing under the middle door of every three-light window, on every storey",
+     "approxSizeM": [
+      1.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "a concrete slab 0.6 m deep and a solid rail panel round three sides in the measured grey-green; the bars are not drawn",
+     "seenIn": "2025_09_26_07_41_39_00088"
+    },
+    {
+     "id": "vb-eaves",
+     "kind": "other",
+     "where": "the roof edge: a deep overhanging eaves with a pale boarded soffit over a flat roof",
+     "approxSizeM": [
+      60,
+      0.3
+     ],
+     "plan": "modelled",
+     "how": "a pale box 0.32 m tall from 0.3 m inside the wall to 0.95 m out along every four-storey wall piece",
+     "seenIn": "2025_09_26_07_41_39_00088"
+    },
+    {
+     "id": "vb-storage",
+     "kind": "other",
+     "where": "the Anna van Burenstraat front: small green storage doors at street level under the single windows next to the portieken",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "rectangular door 0.9 x 1.7 m set in (the round heads are drawn square)",
+     "seenIn": "2025_09_26_07_41_39_00088"
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 69.2,
+   "centre": [
+    4.8590215,
+    52.380488
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court side: open access galleries on the upper storeys (seen past the Bourbonstraat wing end, w01-78 alt of vorkink-bourbonstraat), drawn as concrete decks with pale balustrades"
+  },
+  {
+   "tag": "w03-257",
+   "bearing": 257,
+   "lengthM": 6.1,
+   "centre": [
+    4.85852,
+    52.3802625
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00098",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
