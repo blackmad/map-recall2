@@ -1,0 +1,61 @@
+{
+ "about": "Round 13 (2026-12-07): Kuipers & Ingwersen 1914 Vaartstraat/Vlietstraat block from the Veerstraat, and the 1922 Lutmastraat/Talmastraat block. Before = dacfcd73ca.",
+ "pairs": [
+  {
+   "name": "kuipers-veerstraat",
+   "centre": [
+    4.853354,
+    52.349716
+   ],
+   "standDeg": 349.04,
+   "standM": 34.8,
+   "before": {
+    "ref": "dacfcd73ca"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 235,
+   "camZoom": 0.8
+  },
+  {
+   "name": "kuipers-talmastraat",
+   "centre": [
+    4.90108,
+    52.351255
+   ],
+   "standDeg": 163.96,
+   "standM": 52,
+   "before": {
+    "ref": "dacfcd73ca"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 290,
+   "camZoom": 0.8
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "about": "Round 11 (2026-12-07): Diamantbuurt with hand-drawn mansard and tiled roofs, from the Saffierstraat west end. Before = 83e4bcc9ba (before the Diamantbuurt).",
+ "pairs": [
+  {
+   "name": "diamantbuurt",
+   "centre": [
+    4.907007,
+    52.351248
+   ],
+   "standDeg": 326.17,
+   "standM": 30.3,
+   "before": {
+    "ref": "83e4bcc9ba"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 120,
+   "camZoom": 0.9
+  }
+ ]
+}

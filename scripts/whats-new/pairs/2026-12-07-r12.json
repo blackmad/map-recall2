@@ -1,0 +1,33 @@
+{
+ "about": "Round 12 (2026-12-07): Gulden & Geldmaker 1922 blocks, Tweede Van der Helststraat front from the south. Before = f0f7e960b7.",
+ "pairs": [
+  {
+   "name": "gulden-pijp",
+   "centre": [
+    4.89503,
+    52.350011
+   ],
+   "standDeg": 196.34,
+   "standM": 39.3,
+   "before": {
+    "ref": "f0f7e960b7"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 30,
+   "camZoom": 0.8
+  }
+ ]
+}
