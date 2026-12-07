@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {hexOutline, risesAtBothEnds} from './hand-block-kit';
+import {hexOutline, risesAtBothEnds, type P2} from './hand-block-kit';
 
 test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end does not', () => {
   // Valkenburgerstraat-style step: flat foot 0..10 m, tops at 6 m (left) and 9 m (right)
@@ -337,4 +337,19 @@ test('squareUpperFeet squares a mansard wall\'s sloped foot and leaves ground wa
   // already square: the same object back
   const sq = {type: 'WallSurface', rings: [[[0, 9.1, 0], [0, 15, 0], [5, 15, 0], [5, 9.1, 0]]]};
   assert.equal(squareUpperFeet([sq])[0], sq);
+});
+
+test('cantedBayOn: a window row\'s `out` moves only the facet windows; absent it draws as before', async () => {
+  const {cantedBayOn} = await import('./canted-bay-kit');
+  const F = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, -1] as P2};
+  const draw = (out?: number) => {
+    const r = recorder();
+    cantedBayOn(r.b, F as never, {plan: {t: 5, base: 2.6, front: 1.8, out: 0.5}, body: [3, 9], windows: [{y0: 4, y1: 5.5, cols: 3, rows: 1, margin: 0.2, ...(out !== undefined ? {out} : {})}], colours: {wall: 'brick', trim: 'white', glass: 'glass', frame: 'frame'}});
+    return r.log;
+  };
+  const a = draw(), z = draw(0), m = draw(0.02);
+  assert.deepEqual(z, a);
+  assert.equal(m.length, a.length);
+  assert.ok(m.some((l, i) => l !== a[i]));
+  assert.deepEqual(m.filter(l => l.includes(':brick:')), a.filter(l => l.includes(':brick:')));
 });

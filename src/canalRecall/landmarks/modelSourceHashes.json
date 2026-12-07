@@ -1,5 +1,5 @@
 {
-  "toolchain": "63fde53094ce116d5cefcd66c4b9f9a2c72e561b4355db45a23a86083e0238c0",
+  "toolchain": "fb4818d2b1359f27ead3aadbe4a9f8e6d8b8510fe3f1a7fd14eafd7dc4cb5a78",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -339,6 +339,10 @@
     "krasnapolsky": "57cfe8af42cea1538ce74f3cca83815b3236b577b7da5a5bc8570446e57c4001",
     "krijtberg": "f4c70fcd643be82853013e861cf9ef8a166dad0c970856986d7d123a0e1557d0",
     "kriterion": "cf94a4fe5e6ea475e1b26a4225544cf3ffcf5926151e7aff6d91d6581179c73f",
+    "kuipers-lutmastraat": "4539f7343f4d4e167aaf24b772128049b9d9da5deb045daaf3014c5e85233f76",
+    "kuipers-talmastraat": "f1e2d28990f3bf51ccd8d872b622d0d656af8d3d4601f9b036f5e2e6b703abed",
+    "kuipers-vaartstraat": "b8aa7a729522cf9ef5dadfc4f41f969d66d57664655fc37469cb9db91b8598f2",
+    "kuipers-vlietstraat": "ef486adfaf602389c9477a55712e1a446c8a652553f3ffad35ebb3ddc3bf1303",
     "kweekschool-machinisten": "c0d5c32729820fed8fa2f36666f0f5b5a7ad7050a84da0296ceaabd8fef8bc1f",
     "kweekschool-zeevaart": "79ac92cbf8088357ceb4ad9bdf63cf18774cf2389c1ae9be39180cab9d653a23",
     "lab111": "e8a776699a4daced25a681cc921b7e814933b601a658e63585098018824f9e9b",

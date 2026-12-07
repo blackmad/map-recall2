@@ -123,12 +123,16 @@ function shutters(extras: Extra[], s: number, w: number, y: [number, number]) {
   extras.push((b, F) => {
     for (const sg of [-1, 1]) {
       const t = s + sg * (w / 2 + sw / 2 + 0.05);
-      // 6 cm off the run's mean plane: the run's 3DBAG faces jog up to 4 cm ahead of it
-      slab(b, F.f, t, y[0] + 0.05, sw, h, 0.05, C.shutterFrame, 0.06);
-      slab(b, F.f, t, y[0] + 0.13, sw - 0.12, h - 0.16, 0.02, C.shutter, 0.11);
-      const x = (sw - 0.12) / 2, y0 = y[0] + 0.13, y1 = y0 + h - 0.16, ym = (y0 + y1) / 2;
-      poly(b, F.f, t, 0, [[-x, y0], [x, y0], [0, ym - 0.05]], 0.015, C.roof, 0.13);
-      poly(b, F.f, t, 0, [[0, ym + 0.05], [x, y1], [-x, y1]], 0.015, C.roof, 0.13);
+      // 6 cm off the run's mean plane (the run's 3DBAG faces jog up to 4 cm ahead of it); frame, field and hourglass in one
+      // plane side by side, none over another (stacked 2 cm apart they z-fought: 70 m2 per block in audit:glb)
+      const fw = sw - 0.12, x = fw / 2, y0 = y[0] + 0.13, y1 = y0 + h - 0.16, ym = (y0 + y1) / 2, O = 0.06, D = 0.05;
+      slab(b, F.f, t - sw / 2 + 0.03, y[0] + 0.05, 0.06, h, D, C.shutterFrame, O);
+      slab(b, F.f, t + sw / 2 - 0.03, y[0] + 0.05, 0.06, h, D, C.shutterFrame, O);
+      slab(b, F.f, t, y[0] + 0.05, fw, 0.08, D, C.shutterFrame, O);
+      slab(b, F.f, t, y1, fw, 0.08, D, C.shutterFrame, O);
+      poly(b, F.f, t, 0, [[-x, y0], [x, y0], [0, ym - 0.05]], D, C.roof, O);
+      poly(b, F.f, t, 0, [[0, ym + 0.05], [x, y1], [-x, y1]], D, C.roof, O);
+      for (const sx of [-1, 1]) poly(b, F.f, t, 0, (sx < 0 ? [[-x, y0], [0, ym - 0.05], [0, ym + 0.05], [-x, y1]] : [[x, y1], [0, ym + 0.05], [0, ym - 0.05], [x, y0]]) as P2[], D, C.shutter, O);
     }
   });
 }
@@ -336,7 +340,7 @@ function build(b: BuildingTools, raw: Src, st: Style) {
   const feet0 = raw.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const feet = st === 'talma' ? squareUpperFeet(feet0 as never) as typeof feet0 : feet0;
   const split = feet.map(f => splitSteppedWalls([f])), pandOf = split.flatMap((l, i) => l.map(() => raw.surfacePand[i]));
-  const src: Shell = {...raw, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  const src: Shell = {...raw, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf, raw === (vlietSource as unknown) ? 0.22 : 0.08) as never) as never}; // Vlietstraat: 3DBAG leaves a 0.2 m slit between two panden, ground to ridge (a 30.8 m open loop)
   const all = raw.complexRings, own = raw.nativeRings, ownIds = new Set([raw.bagId, ...raw.extraBagIds]);
   const isCourt = (x: number, z: number) => inCourt(all, x, z);
   const runs = outerRuns({...raw, surfaces: split.flat(), nativeRings: all} as never, isCourt).filter(e => e.len >= 1.6);
@@ -366,7 +370,7 @@ function build(b: BuildingTools, raw: Src, st: Style) {
     const even = (t: number) => [-0.7, -1.7, -2.7].every(o => { const c = roofAt(t, o); return c !== null && [-0.8, 0.8].every(d => { const y = roofAt(t + d, o); return y !== null && Math.abs(y - c) < 0.25; }); });
     if (st === 'veer') for (const [s, h] of dormers.filter(([x]) => even(x))) dormer(b, FR, src as never, s, h - 0.8, {...PALETTE, white: C.white, roof: C.white, glass: C.glass}, {hw: 0.6, back: -0.9, rise: 0.6});
     for (const t of bays) cantedBayOn(b, FR.f, {plan: {t, base: 2.6, front: 1.8, out: 0.5}, body: [3.3, 11.55],
-      windows: TALMA.rows.map(([y0, y1]) => ({y0, y1, cols: 3, rows: 1, margin: 0.2})),
+      windows: TALMA.rows.map(([y0, y1]) => ({y0, y1, cols: 3, rows: 1, margin: 0.2, out: 0.02})),
       bands: [{y: 11.55, h: 0.3, d: 0.15, colour: C.white}, ...TALMA.rows.map(([y0]) => ({y: y0 - 0.12, h: 0.12, d: 0.05, colour: C.white}))],
       corbel: {y0: 2.75, foot: 0.3, colour: C.brick}, colours: {wall: C.brick, trim: C.white, glass: C.glass, frame: C.frame}});
   });

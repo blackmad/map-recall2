@@ -9,7 +9,8 @@ import {cantedBayFacets, cantedBayOutline, facetOpening, offsetOutline, type Bay
  * (t along the wall, y up, o out of the wall). The body is one prism whose back is sunk into the wall; windows, colonnettes
  * and bands follow the facets, so a side facet's glazing is cut to its real width and turned with it.
  */
-export interface BayWindowRow {y0: number; y1: number; cols: number; rows: number; rowWeights?: number[]; margin?: number; sideCols?: number; /** Frame width (timberWindow `fw`). */ fw?: number}
+export interface BayWindowRow {y0: number; y1: number; cols: number; rows: number; rowWeights?: number[]; margin?: number; sideCols?: number; /** Frame width (timberWindow `fw`). */ fw?: number;
+  /** How far the window stands proud of its facet (timberWindow `out`, default 0): 0.02 keeps the frame front 6 cm clear of the facet, out of audit:glb's 2-3 cm z-fight band. */ out?: number}
 export interface CantedBayDraw {
   plan: CantedBayPlan;
   /** Body (bay wall) from y0 to y1. */
@@ -76,7 +77,7 @@ export function cantedBayOn(b: BuildingTools, F: Frame, o: CantedBayDraw) {
       const w = facetOpening(f, r.margin ?? 0.12);
       if (w < 0.2) continue;
       const cols = f.index === 1 ? r.cols : (r.sideCols ?? Math.max(1, r.cols - 1));
-      timberWindow(b, ff, f.width / 2, r.y0, w, r.y1 - r.y0, {cols, rows: r.rows, frame: C.frame, glass: C.glass, sill: null, ...(r.rowWeights ? {rowWeights: r.rowWeights} : {}), ...(r.fw !== undefined ? {fw: r.fw} : {})});
+      timberWindow(b, ff, f.width / 2, r.y0, w, r.y1 - r.y0, {cols, rows: r.rows, frame: C.frame, glass: C.glass, sill: null, ...(r.rowWeights ? {rowWeights: r.rowWeights} : {}), ...(r.fw !== undefined ? {fw: r.fw} : {}), ...(r.out !== undefined ? {out: r.out} : {})});
     }
   }
   // colonnettes: round shafts on the outline's corners

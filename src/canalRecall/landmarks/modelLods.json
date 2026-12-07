@@ -8426,5 +8426,57 @@
    "bytes": 16144,
    "triangles": 699
   }
+ },
+ "kuipers-vaartstraat": {
+  "sourceHash": "ebc423a75b62d91b",
+  "buildVersion": 2,
+  "bytes": 124056,
+  "triangles": 8394,
+  "lod2": {
+   "sourceHash": "ebc423a75b62d91b",
+   "buildVersion": 6,
+   "bytes": 16388,
+   "triangles": 714,
+   "cap": 800
+  }
+ },
+ "kuipers-vlietstraat": {
+  "sourceHash": "ce97513963746d00",
+  "buildVersion": 2,
+  "bytes": 131276,
+  "triangles": 9024,
+  "lod2": {
+   "sourceHash": "ce97513963746d00",
+   "buildVersion": 6,
+   "bytes": 16196,
+   "triangles": 685,
+   "cap": 800
+  }
+ },
+ "kuipers-lutmastraat": {
+  "sourceHash": "4b88de4d7935a26d",
+  "buildVersion": 2,
+  "bytes": 94956,
+  "triangles": 6705,
+  "lod2": {
+   "sourceHash": "4b88de4d7935a26d",
+   "buildVersion": 6,
+   "bytes": 15164,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "kuipers-talmastraat": {
+  "sourceHash": "95c3b3590e32c230",
+  "buildVersion": 2,
+  "bytes": 96732,
+  "triangles": 6768,
+  "lod2": {
+   "sourceHash": "95c3b3590e32c230",
+   "buildVersion": 6,
+   "bytes": 15780,
+   "triangles": 800,
+   "cap": 800
+  }
  }
 }

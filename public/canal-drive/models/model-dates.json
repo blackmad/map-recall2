@@ -4956,6 +4956,66 @@
       "version": "87d810f08162fe82",
       "dateSource": "asset-update"
     },
+    "kuipers-lutmastraat": {
+      "updatedAt": "2026-12-07T02:17:21.616Z",
+      "version": "4b88de4d7935a26d",
+      "dateSource": "asset-update"
+    },
+    "kuipers-lutmastraat.lod1": {
+      "updatedAt": "2026-12-07T01:55:04.114Z",
+      "version": "4408eb1e9ee895b2",
+      "dateSource": "asset-update"
+    },
+    "kuipers-lutmastraat.lod2": {
+      "updatedAt": "2026-12-07T01:55:05.388Z",
+      "version": "ffcab3f8e9c3a654",
+      "dateSource": "asset-update"
+    },
+    "kuipers-talmastraat": {
+      "updatedAt": "2026-12-07T02:17:24.828Z",
+      "version": "95c3b3590e32c230",
+      "dateSource": "asset-update"
+    },
+    "kuipers-talmastraat.lod1": {
+      "updatedAt": "2026-12-07T01:55:04.145Z",
+      "version": "a8de0a4447ca0aae",
+      "dateSource": "asset-update"
+    },
+    "kuipers-talmastraat.lod2": {
+      "updatedAt": "2026-12-07T01:55:06.565Z",
+      "version": "2bbfc876ae8230eb",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vaartstraat": {
+      "updatedAt": "2026-12-07T02:17:09.544Z",
+      "version": "ebc423a75b62d91b",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vaartstraat.lod1": {
+      "updatedAt": "2026-12-07T01:46:16.083Z",
+      "version": "a296881b6845da82",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vaartstraat.lod2": {
+      "updatedAt": "2026-12-07T01:46:17.818Z",
+      "version": "68e18baa153bff69",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vlietstraat": {
+      "updatedAt": "2026-12-07T02:16:31.753Z",
+      "version": "ce97513963746d00",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vlietstraat.lod1": {
+      "updatedAt": "2026-12-07T01:46:16.127Z",
+      "version": "00656352c3f3428b",
+      "dateSource": "asset-update"
+    },
+    "kuipers-vlietstraat.lod2": {
+      "updatedAt": "2026-12-07T01:46:19.403Z",
+      "version": "c63cd566818280e5",
+      "dateSource": "asset-update"
+    },
     "kweekschool-machinisten": {
       "updatedAt": "2026-11-22T11:31:39.030Z",
       "version": "05aa5d4cd93f84f0",
