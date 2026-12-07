@@ -1,0 +1,33 @@
+{
+ "about": "Round 17 (2026-12-07): Lippits & Scholte Jozef Israelskade complex, from the Amstelkade across the Amstelkanaal. Before = 2f864c2faf.",
+ "pairs": [
+  {
+   "name": "lippits-israelskade",
+   "centre": [
+    4.887999,
+    52.34875
+   ],
+   "standDeg": 206.51,
+   "standM": 69.5,
+   "before": {
+    "ref": "2f864c2faf"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 15,
+   "camZoom": 0.8
+  }
+ ]
+}
