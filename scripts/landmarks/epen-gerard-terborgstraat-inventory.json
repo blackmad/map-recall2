@@ -1,0 +1,533 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-gerard-terborgstraat",
+ "pand": "0363100012070169",
+ "brief": "scripts/landmarks/epen-gerard-terborgstraat-brief.md",
+ "signature": [
+  "g-strips",
+  "g-attic",
+  "g-stairs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-197",
+   "bearing": 197,
+   "lengthM": 14.6,
+   "centre": [
+    4.8831725,
+    52.3519865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00358",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "g-strips",
+     "kind": "window-shape",
+     "where": "two tall stair strips 3.1 m apart at each party line, 0.55 m wide from 4.0 to 10.4 m, white frames with horizontal bars and pointed ends (register: '(puntige), staande vensterstroken met horizontale onderverdeling')",
+     "approxSizeM": [
+      0.55,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00358",
+     "how": "two seven-pane openings per strip set in 16 cm, white diamond ends top and bottom"
+    },
+    {
+     "id": "g-doors",
+     "kind": "other",
+     "where": "a pair of black doors with iron grilles in a white frame under each strip, a brick step",
+     "approxSizeM": [
+      1.9,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00358",
+     "how": "a two-leaf dark door opening 1.9 m wide in a white frame, set in 0.25 m, a dark brick step; the grilles left out"
+    },
+    {
+     "id": "g-attic",
+     "kind": "window-shape",
+     "where": "the attic storey: a six-sided pivot window under a hoist beam with a small square window either side at each party line and over the wide windows, small square windows over the others",
+     "approxSizeM": [
+      0.55,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00358",
+     "how": "openings 13.9-14.6 m set in, a white hexagon ring 5 cm proud round each pivot window, a dark hoist beam under the coping"
+    }
+   ]
+  },
+  {
+   "tag": "w02-196",
+   "bearing": 196,
+   "lengthM": 14.5,
+   "centre": [
+    4.8834776,
+    52.351932
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00362",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-196",
+   "bearing": 196,
+   "lengthM": 14.5,
+   "centre": [
+    4.8840875,
+    52.351823
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00371",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-197",
+   "bearing": 197,
+   "lengthM": 14.5,
+   "centre": [
+    4.883783,
+    52.3518775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00367",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-196",
+   "bearing": 196,
+   "lengthM": 10.8,
+   "centre": [
+    4.8846315,
+    52.3517425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00379",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "g-end-strips",
+     "kind": "window-shape",
+     "where": "a single strip over a door pair where the party line falls in a jog (the block's west end, the gate side of Terborgstraat 2)",
+     "approxSizeM": [
+      0.55,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00379",
+     "how": "one strip and door pair placed by hand from the crop"
+    }
+   ]
+  },
+  {
+   "tag": "w06-196",
+   "bearing": 196,
+   "lengthM": 9.9,
+   "centre": [
+    4.884268,
+    52.351784
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00374",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "g-stairs",
+     "kind": "other",
+     "where": "the outside stairs (register: 'twee paar monumentale buitentrappen' parallel to the front): a brick flight from an arched first-floor door down across a 1.24 m recess, the ground door under its landing",
+     "approxSizeM": [
+      4.6,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00374",
+     "how": "a solid brick prism 1.25 m deep (landing at 3.55 m, flight down 3.5 m), a dark brick coping, the arched door as an opening with a dark half-disc head in a dark brick ring; the steps drawn as one slope"
+    },
+    {
+     "id": "g-recess",
+     "kind": "window-shape",
+     "where": "the set-back front between the stairs and the fronts beside it: wide four-light windows, each under a six-sided attic light",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00374",
+     "how": "four-light openings 2.0-2.5 m wide with the attic hexagon over each"
+    }
+   ]
+  },
+  {
+   "tag": "w07-16",
+   "bearing": 16,
+   "lengthM": 7.7,
+   "centre": [
+    4.8845305,
+    52.3518385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-196",
+   "bearing": 196,
+   "lengthM": 7.4,
+   "centre": [
+    4.8829175,
+    52.352032
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00354",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-196",
+   "bearing": 196,
+   "lengthM": 7.4,
+   "centre": [
+    4.884395,
+    52.351773
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00375",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-196",
+   "bearing": 196,
+   "lengthM": 7.3,
+   "centre": [
+    4.8844935,
+    52.351744
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00377",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-17",
+   "bearing": 17,
+   "lengthM": 7.1,
+   "centre": [
+    4.883974,
+    52.351937
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-17",
+   "bearing": 17,
+   "lengthM": 6.8,
+   "centre": [
+    4.883059,
+    52.352099
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-18",
+   "bearing": 18,
+   "lengthM": 6.7,
+   "centre": [
+    4.8833635,
+    52.352045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-18",
+   "bearing": 18,
+   "lengthM": 6.6,
+   "centre": [
+    4.8836655,
+    52.351991
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-16",
+   "bearing": 16,
+   "lengthM": 5.9,
+   "centre": [
+    4.8844315,
+    52.351847
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-197",
+   "bearing": 197,
+   "lengthM": 5.6,
+   "centre": [
+    4.8830165,
+    52.352007
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00356",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "g-oriels",
+     "kind": "window-shape",
+     "where": "canted three-sided oriels on the 5.6 m fronts between the projecting ones, storeys 1-3 over the ground storey, on chamfered concrete consoles",
+     "approxSizeM": [
+      4.0,
+      9.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00356",
+     "how": "cantedBayOn: 4.0 m at the wall, 2.8 m front 0.6 m out, three lights on the front and one on each side per storey, a sandstone-tinted console; not on Terborgstraat 080-082 at x -60.8, where the openings gate read its lights as hidden, drawn flat there"
+    }
+   ]
+  },
+  {
+   "tag": "w17-197",
+   "bearing": 197,
+   "lengthM": 5.6,
+   "centre": [
+    4.8833215,
+    52.351953
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00360",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-196",
+   "bearing": 196,
+   "lengthM": 5.6,
+   "centre": [
+    4.8839325,
+    52.351844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00369",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-196",
+   "bearing": 196,
+   "lengthM": 5.6,
+   "centre": [
+    4.8836266,
+    52.351898
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00364",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-16",
+   "bearing": 16,
+   "lengthM": 5,
+   "centre": [
+    4.8843585,
+    52.351869
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-16",
+   "bearing": 16,
+   "lengthM": 5,
+   "centre": [
+    4.8837429,
+    52.35197
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w22-16",
+   "bearing": 16,
+   "lengthM": 4.9,
+   "centre": [
+    4.8835795,
+    52.351997
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w23-16",
+   "bearing": 16,
+   "lengthM": 4.9,
+   "centre": [
+    4.8831375,
+    52.352077
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w24-15",
+   "bearing": 15,
+   "lengthM": 4.9,
+   "centre": [
+    4.8832785,
+    52.3520515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w25-18",
+   "bearing": 18,
+   "lengthM": 4.9,
+   "centre": [
+    4.883886,
+    52.3519435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w26-17",
+   "bearing": 17,
+   "lengthM": 4.8,
+   "centre": [
+    4.882972,
+    52.352106
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w27-18",
+   "bearing": 18,
+   "lengthM": 4.8,
+   "centre": [
+    4.8841945,
+    52.3518885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w28-16",
+   "bearing": 16,
+   "lengthM": 4.6,
+   "centre": [
+    4.8834395,
+    52.3520225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w29-15",
+   "bearing": 15,
+   "lengthM": 4.5,
+   "centre": [
+    4.884662,
+    52.351828
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w30-16",
+   "bearing": 16,
+   "lengthM": 4.5,
+   "centre": [
+    4.8841265,
+    52.3519105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksdienst voor het Cultureel Erfgoed, rijksmonument 527823 (omschrijving)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527823",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -8895,5 +8895,44 @@
    "triangles": 796,
    "cap": 800
   }
+ },
+ "epen-roelof-hartstraat": {
+  "sourceHash": "de84f944425eada4",
+  "buildVersion": 2,
+  "bytes": 65920,
+  "triangles": 4419,
+  "lod2": {
+   "sourceHash": "de84f944425eada4",
+   "buildVersion": 6,
+   "bytes": 14892,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "epen-hobbemakade": {
+  "sourceHash": "c05179d83d78166b",
+  "buildVersion": 2,
+  "bytes": 74748,
+  "triangles": 4868,
+  "lod2": {
+   "sourceHash": "c05179d83d78166b",
+   "buildVersion": 6,
+   "bytes": 15468,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "epen-gerard-terborgstraat": {
+  "sourceHash": "302a768ce9284304",
+  "buildVersion": 2,
+  "bytes": 79632,
+  "triangles": 5135,
+  "lod2": {
+   "sourceHash": "302a768ce9284304",
+   "buildVersion": 6,
+   "bytes": 14816,
+   "triangles": 799,
+   "cap": 800
+  }
  }
 }

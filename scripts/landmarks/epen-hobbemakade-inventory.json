@@ -1,0 +1,490 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-hobbemakade",
+ "pand": "0363100012078923",
+ "brief": "scripts/landmarks/epen-hobbemakade-brief.md",
+ "signature": [
+  "h-strips",
+  "h-gate",
+  "h-stairs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-197",
+   "bearing": 197,
+   "lengthM": 19,
+   "centre": [
+    4.8855505,
+    52.351555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00147",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 16.6,
+   "centre": [
+    4.885778,
+    52.3516495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02259",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-196",
+   "bearing": 196,
+   "lengthM": 15.9,
+   "centre": [
+    4.884903,
+    52.3517295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00157",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "h-strips",
+     "kind": "window-shape",
+     "where": "two tall stair strips 3.1 m apart at each party line, 0.55 m wide from 4.0 to 10.4 m, white frames with horizontal bars and pointed ends (register: '(puntige), staande vensterstroken met horizontale onderverdeling')",
+     "approxSizeM": [
+      0.55,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00157",
+     "how": "two seven-pane openings per strip set in 16 cm, white diamond ends top and bottom"
+    },
+    {
+     "id": "h-doors",
+     "kind": "other",
+     "where": "a pair of black doors with iron grilles in a white frame under each strip, a brick step",
+     "approxSizeM": [
+      1.9,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00157",
+     "how": "a two-leaf dark door opening 1.9 m wide in a white frame, set in 0.25 m, a dark brick step; the grilles left out"
+    },
+    {
+     "id": "h-attic",
+     "kind": "window-shape",
+     "where": "the attic storey: a six-sided pivot window under a hoist beam with a small square window either side at each party line and over the wide windows, small square windows over the others",
+     "approxSizeM": [
+      0.55,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00157",
+     "how": "openings 13.9-14.6 m set in, a white hexagon ring 5 cm proud round each pivot window, a dark hoist beam under the coping"
+    },
+    {
+     "id": "h-gate",
+     "kind": "other",
+     "where": "the round-arched gate to the garden in the set-back front, a door pair under a strip either side (register: 'gemetselde rondboogvormige doorgang ... aan weerszijden gekoppelde toegangen onder vensterstroken')",
+     "approxSizeM": [
+      2.0,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00157",
+     "how": "a 2.0 m dark opening to 2.6 m under a dark half-disc head in a dark brick ring 0.25 m wide; the barrel vault and the iron gates not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w04-196",
+   "bearing": 196,
+   "lengthM": 10.9,
+   "centre": [
+    4.8851435,
+    52.3516515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00153",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-17",
+   "bearing": 17,
+   "lengthM": 7.6,
+   "centre": [
+    4.8853105,
+    52.3517005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-196",
+   "bearing": 196,
+   "lengthM": 7.4,
+   "centre": [
+    4.88537,
+    52.351599
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00150",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "h-stairs",
+     "kind": "other",
+     "where": "the outside stairs (register: 'twee paar monumentale buitentrappen' parallel to the front): a brick flight from an arched first-floor door down across a 1.24 m recess, the ground door under its landing",
+     "approxSizeM": [
+      4.6,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_09-09-11_00150",
+     "how": "a solid brick prism 1.25 m deep (landing at 3.55 m, flight down 3.5 m), a dark brick coping, the arched door as an opening with a dark half-disc head in a dark brick ring; the steps drawn as one slope"
+    },
+    {
+     "id": "h-recess",
+     "kind": "window-shape",
+     "where": "the set-back front between the stairs and the fronts beside it: wide four-light windows, each under a six-sided attic light",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-09-11_00150",
+     "how": "four-light openings 2.0-2.5 m wide with the attic hexagon over each"
+    }
+   ]
+  },
+  {
+   "tag": "w07-196",
+   "bearing": 196,
+   "lengthM": 7.3,
+   "centre": [
+    4.8852615,
+    52.351607
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00151",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-270",
+   "bearing": 270,
+   "lengthM": 7.2,
+   "centre": [
+    4.885615,
+    52.3518155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-90",
+   "bearing": 90,
+   "lengthM": 7.1,
+   "centre": [
+    4.885767,
+    52.351883
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00525",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "h-single",
+     "kind": "window-shape",
+     "where": "on the Hobbemakade a single pointed stair strip over a single door at the north end of the front (register: 'boven de toegangen ... dezelfde vensterstroken ... hier puntig beeindigd'), and one in the chamfered Terborgstraat corner",
+     "approxSizeM": [
+      0.5,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00525",
+     "how": "a seven-pane strip pair with diamond ends over a single dark door"
+    }
+   ]
+  },
+  {
+   "tag": "w10-90",
+   "bearing": 90,
+   "lengthM": 7,
+   "centre": [
+    4.885767,
+    52.3517555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00523",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-16",
+   "bearing": 16,
+   "lengthM": 6.9,
+   "centre": [
+    4.884946,
+    52.3518195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-271",
+   "bearing": 271,
+   "lengthM": 6.4,
+   "centre": [
+    4.8856295,
+    52.351696
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00151",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-16",
+   "bearing": 16,
+   "lengthM": 6.1,
+   "centre": [
+    4.885404,
+    52.3516765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-90",
+   "bearing": 90,
+   "lengthM": 5.7,
+   "centre": [
+    4.885778,
+    52.3518195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00524",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-18",
+   "bearing": 18,
+   "lengthM": 5.2,
+   "centre": [
+    4.8855525,
+    52.35165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02255",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-18",
+   "bearing": 18,
+   "lengthM": 4.9,
+   "centre": [
+    4.8854845,
+    52.3516695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02256",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-270",
+   "bearing": 270,
+   "lengthM": 4.8,
+   "centre": [
+    4.88563,
+    52.3517615
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001705_pano_0000_004886",
+   "capturedAt": "2020-05-13",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-270",
+   "bearing": 270,
+   "lengthM": 4.7,
+   "centre": [
+    4.88563,
+    52.351869
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-17",
+   "bearing": 17,
+   "lengthM": 4.6,
+   "centre": [
+    4.885188,
+    52.351735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-107",
+   "bearing": 107,
+   "lengthM": 4.5,
+   "centre": [
+    4.8856935,
+    52.3515505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02262",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-179",
+   "bearing": 179,
+   "lengthM": 4.5,
+   "centre": [
+    4.885745,
+    52.3515745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00144",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w22-16",
+   "bearing": 16,
+   "lengthM": 4.5,
+   "centre": [
+    4.8848505,
+    52.3518265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w23-16",
+   "bearing": 16,
+   "lengthM": 4.4,
+   "centre": [
+    4.885032,
+    52.3517945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w24-19",
+   "bearing": 19,
+   "lengthM": 4.2,
+   "centre": [
+    4.8850965,
+    52.351793
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w25-19",
+   "bearing": 19,
+   "lengthM": 4.2,
+   "centre": [
+    4.884794,
+    52.351847
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w26-196",
+   "bearing": 196,
+   "lengthM": 4.1,
+   "centre": [
+    4.884749,
+    52.35175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00380",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w27-196",
+   "bearing": 196,
+   "lengthM": 4.1,
+   "centre": [
+    4.885051,
+    52.351696
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00154",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksdienst voor het Cultureel Erfgoed, rijksmonument 527823 (omschrijving)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527823",
+   "licence": "CC0"
+  }
+ ]
+}

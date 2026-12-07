@@ -123,6 +123,16 @@ export type Style = {
   /** the brick step's width under each door (absent: 2.0 m; the 1926 block's paired single doors stand 1.2 m apart) */
   stepW?: number;
   gardenRow?: {pitch: number; w: number; o: (y: Row) => Partial<OpenOpts>};
+  /** Lane blocks-epen-lippits-hart-20261207: per window column of a run (not a door column), its storey window's width and
+   * lights, the ground window's width, and extra openings over it (Van Epen's Roelof Hartstraat: a three-light window, a coupled
+   * pair of two-light windows and a three-light window per bay; the attic's small windows). Absent or undefined: the style's. */
+  column?: (c: number, e: Run, top: number) => {w?: number; cols?: number; gw?: number; extra?: Win[]; upper?: boolean} | undefined;
+  /** Same lane: a door column's own door (width, lights, colour, sill and head), in place of `door` (the Roelof Hartstraat's red
+   * house doors, the gate under its arch, the single doors under the outside stairs). Absent or undefined: `door`. */
+  doorAt?: (d: number, e: Run) => {w: number; cols: number; back: Col; y: Row} | undefined;
+  /** Same lane: the coping's top over the run's eaves (absent: 0.02 m). At 2 cm it lay in the plane of a 3DBAG roof piece 2 cm over
+   * the run's median top (epen-roelof-hartstraat, coplanar overlap). */
+  copingTop?: number;
 };
 
 /**
@@ -340,8 +350,10 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       else wins.push({s: cd, w: 0.6, y: [0.25 * top, 0.8 * top], o: WIN({frame: st.frame, rows: 8, depth: 0.14})});     // the stair light
       return;
     }
-    if (!st.groundGrid) wins.push({s: c, w: groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, st.cols - 1)})});
-    for (const y of rows.slice(1)) wins.push({s: c, w: winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: facet ? Math.max(1, (tg?.cols ?? st.cols) - 2) : (tg?.cols ?? st.cols), ...(st.mullion ? {bar: st.mullion} : {}), ...(st.lean ? {} : {bars: [(st.transom ?? 0.72) * (y[1] - y[0])], sill: (st.sill ?? 'slate') as Col})})});
+    const cw = st.column?.(c, e, top);
+    if (!st.groundGrid) wins.push({s: c, w: cw?.gw ?? groundW, y: rows[0], o: WIN({frame: st.groundFrame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: Math.max(1, (cw?.cols ?? st.cols) - 1)})});
+    if (cw?.upper !== false) for (const y of rows.slice(1)) wins.push({s: c, w: cw?.w ?? winW, y, o: WIN({frame: st.frame, ...(st.winDepth ? {depth: st.winDepth} : {}), ...(st.winEdge ? {edge: st.winEdge} : {}), cols: cw?.cols ?? (facet ? Math.max(1, (tg?.cols ?? st.cols) - 2) : (tg?.cols ?? st.cols)), ...(st.mullion ? {bar: st.mullion} : {}), ...(st.lean ? {} : {bars: [(st.transom ?? 0.72) * (y[1] - y[0])], sill: (st.sill ?? 'slate') as Col})})});
+    if (cw?.extra) wins.push(...cw.extra);
     if (st.attic) wins.push({s: c + (k % 2 ? 0.45 : -0.45), w: 0.45, y: [st.attic[0] * top, st.attic[1] * top], o: WIN({frame: st.frame, depth: 0.16})});
   });
   for (const t of towers) {
@@ -356,7 +368,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   const towerDoors = new Set(doors.slice(doors.length - towers.filter(t => t.kind !== 'box').length));
   for (const d of doors) wins.push(st.towerDoor && towerDoors.has(d) ? {s: d, w: st.towerDoor.w, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: 'dark', cols: 1, bar: 0.12, bars: [1.75]}}
     : st.doorNudge !== undefined ? {s: d, w: 1.5, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.12, back: 'dark', cols: 2, bar: 0.14}}
-      : {s: d, w: dw, y: st.door?.y ?? [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: st.door?.back ?? 'dark', cols: st.door?.cols ?? 2, bar: 0.12}});
+      : ((dd = st.doorAt?.(d, e)) => ({s: d, w: dd?.w ?? dw, y: dd?.y ?? st.door?.y ?? [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: dd?.back ?? st.door?.back ?? 'dark', cols: dd?.cols ?? st.door?.cols ?? 2, bar: 0.12}}))());
   // the ground row on its own pitch (groundGrid), clear of the doors and the towers
   if (st.groundGrid) {
     const gg = st.groundGrid, n = Math.floor((e.len - 0.6) / gg.pitch);
@@ -405,7 +417,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       // closed boxes in pieces of at most 12 m (longBand): open-backed bands share their end caps and chain into one boundary loop
       if (F.len > 0.5) {
         longBand(b, F, 0.1, F.len - 0.1, top - 0.45, top - 0.2, 0.08, st.brick);
-        longBand(b, F, 0.1, F.len - 0.1, top - 0.2, top + 0.02, 0.14, 'slate');
+        longBand(b, F, 0.1, F.len - 0.1, top - 0.2, top + (st.copingTop ?? 0.02), 0.14, 'slate');
       }
       st.decor?.(b, F, {len: e.len, top, rows, doors, cols, kept});
     },
@@ -510,3 +522,5 @@ const STAAL: Style = {
 export const buildHarmoniehofWest = (_w: number, _d: number, b: BuildingTools) => build(b, westSource as unknown as Shell, WEST);
 export const buildHarmoniehofCoenen = (_w: number, _d: number, b: BuildingTools) => build(b, coenenSource as unknown as Shell, COENEN);
 export const buildHarmoniehofStaal = (_w: number, _d: number, b: BuildingTools) => build(b, staalSource as unknown as Shell, STAAL);
+/** The three Harmoniehof styles, for the kit tests (lane blocks-epen-lippits-hart-20261207). */
+export const FLATS_STYLES = {west: WEST, coenen: COENEN, staal: STAAL};
