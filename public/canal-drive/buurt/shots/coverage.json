@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 63,
+  "buildings": 65,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -118,7 +118,7 @@
  },
  {
   "slug": "diamantbuurt",
-  "buildings": 17,
+  "buildings": 19,
   "kits": 0,
   "facts": 11,
   "origins": 45,
@@ -536,7 +536,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 92,
+  "buildings": 94,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -669,7 +669,7 @@
  },
  {
   "slug": "schinkelbuurt",
-  "buildings": 2,
+  "buildings": 4,
   "kits": 0,
   "facts": 37,
   "origins": 26,
