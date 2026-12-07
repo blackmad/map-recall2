@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 55,
+  "buildings": 59,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -455,7 +455,7 @@
  },
  {
   "slug": "nieuwe-pijp",
-  "buildings": 6,
+  "buildings": 10,
   "kits": 0,
   "facts": 16,
   "origins": 36,
@@ -536,7 +536,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 87,
+  "buildings": 92,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -753,7 +753,7 @@
  },
  {
   "slug": "stadionbuurt",
-  "buildings": 8,
+  "buildings": 13,
   "kits": 0,
   "facts": 36,
   "origins": 59,
