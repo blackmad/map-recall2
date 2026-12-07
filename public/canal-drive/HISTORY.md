@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Round 11: hand mansard roofs for the Diamantbuurt (2026-12-07)
+
+- `mansard-roof.ts` (`mansardShell`): drops a block's upper 3DBAG roof pieces, stops its walls at one eaves height, and draws one roof over the union of the dropped roofs: a slope from every outline edge up to a deck.
+  - The deck outline is smoothed by 1.6 m, so stair jogs widen the slope instead of notching the deck.
+  - It replaces the ragged pieces that had held the What's New note.
+  - All other block GLBs rebuild byte-identical.
+- The bridge-house check timed out at 600 s under a load of 52 (Spotlight indexing at 200 %); rerun, it passes in 2 s.
+
 ## Round 10: Van Epen's Diamantbuurt, Gratama's H.A.G.A. complex, Stuyt's Jozef Israëlskade (2026-12-07)
 
 - **diamantbuurt-{amsteldijk,smaragdstraat,granaatstraat,israelskade}** (J.C. van Epen, 1922–25, 90 pands)

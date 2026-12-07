@@ -3,6 +3,22 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Van Epen's Diamantbuurt blocks",
+      "text": "J.C. van Epen's 1920s housing blocks round the Smaragdstraat, Granaatstraat and Jozef Israëlskade in the Diamantbuurt are now whole blocks. Corbelled twin-drum stair crowns rise above the roofline, with slender stair lights and hexagonal landing lights below them. The tall blocks have a red mansard round a flat deck, and the low ones continuous red tiles.",
+      "where": [
+        4.9076,
+        52.3512
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-diamantbuurt.jpg",
+          "alt": "The Diamantbuurt blocks before and after",
+          "caption": "Before | after: from the Saffierstraat."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Stuyt's blocks on the Jozef Israëlskade",
       "text": "Jan Stuyt's 1923 housing blocks now line the Jozef Israëlskade across the Amstelkanaal. The kade front has paired canted bays, portieken under concrete heads, oval stair lights under brick arches, a balcony stack over an arched gate, and red tiled roofs with dormers behind a white eaves box.",
       "where": [
