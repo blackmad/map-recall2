@@ -8627,15 +8627,15 @@
   }
  },
  "lippits-ruysdaelkade": {
-  "sourceHash": "c23bab501714857e",
+  "sourceHash": "ff6ab80d443082a5",
   "buildVersion": 2,
-  "bytes": 79632,
-  "triangles": 5141,
+  "bytes": 88940,
+  "triangles": 5775,
   "lod2": {
-   "sourceHash": "c23bab501714857e",
+   "sourceHash": "ff6ab80d443082a5",
    "buildVersion": 6,
-   "bytes": 16344,
-   "triangles": 800,
+   "bytes": 16680,
+   "triangles": 798,
    "cap": 800
   }
  },

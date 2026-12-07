@@ -291,7 +291,11 @@ const PLAIN_HOLDOUTS: Record<string, [number, number][]> = {[String((goghNoordSo
  * roof boxes over x.
  */
 type Layout = {a: P2; b: P2; cols: {x: number; w: number; rows: number[]; lights?: number}[]; doors?: number[]; hex?: {x: number; rows: number[]}[];
-  towers?: number[]; risalit?: {x0: number; x1: number; axis: number; passage: [number, number]}; boxes?: number[]};
+  towers?: number[]; risalit?: {x0: number; x1: number; axis: number; passage: [number, number]}; boxes?: number[];
+  /** positions are native z (`z`) or metres along the line from a (`s`) instead of native x */
+  along?: 'z' | 's';
+  /** gabled fronts and stair towers: w wide at position x, d deep, 0.3 m proud, a window `win` wide across the eaves line */
+  gables?: {x: number; w: number; d: number; win: number}[]};
 /**
  * Jozef Israëlskade 6-10 (lane follow-up 2026-12-07; rectified crops lippits-jisix w01-184 _00749, lippits-jiwest w01-185 _00747,
  * lippits-jinegen w01-185 _00745, lippits-jitien w02-185 _00743, measured on a 1 m grid). No. 6 and no. 9: three columns of
@@ -317,11 +321,38 @@ const LAYOUTS: Record<string, {fronts: Layout[]; axes: {p: P2; n: P2; t: P2}[]}>
     ],
     axes: [{p: [-4.77, 52.5], n: [-0.0909, 0.9959], t: [0.9959, 0.0909]}],
   },
+  /**
+   * Ruysdaelkade (positions in metres from each run's north end; rectified crops lippits-ruysdaelkade w13-275, w12-275,
+   * w05-273, w06-275, w10-275, w07-231): the houses either side of the portieken carry one wide three-light per storey
+   * under a roof box, no. 263's narrow stair column rises into a gabled tower, no. 265 has a narrow column over its door
+   * pair, no. 269 is a tower house like Jozef Israëlskade 9, and the chamfered Jozef Israëlskade 1-5 corner is two gabled
+   * fronts round a portiek. The portiek at the seam of nos. 257/259 (3DBAG's V halves 0.25 m apart, under porchAxes' 0.12 m)
+   * and the corner's (3DBAG has none: one 14.35 m wall) are explicit axes, on the seams.
+   */
+  [String((ruysdaelSource as {bagId: string}).bagId)]: {
+    fronts: [
+      {a: [-66.64, -34.68], b: [-67.18, -29.10], along: 's', cols: [{x: 1.9, w: WIDE, rows: [0, 1, 2, 3], lights: 3}], boxes: [1.9]},
+      {a: [-67.38, -26.45], b: [-67.89, -20.83], along: 's', cols: [{x: 4.17, w: WIDE, rows: [0, 1, 2, 3], lights: 3}], boxes: [4.17]},
+      {a: [-68.53, -13.72], b: [-69.04, -8.14], along: 's', cols: [{x: 1.34, w: 1.0, rows: [0, 1, 2, 3]}, {x: 4.14, w: WIDE, rows: [0, 1, 2, 3], lights: 3}],
+        gables: [{x: 1.39, w: 2.5, d: 1.4, win: 0.8}], boxes: [4.14]},
+      {a: [-69.28, -5.49], b: [-69.98, 2.34], along: 's', cols: [{x: 2.84, w: WIDE, rows: [0, 1, 2, 3], lights: 3}, {x: 5.66, w: 0.94, rows: [1, 2, 3]}],
+        doors: [5.19, 6.07], boxes: [2.84]},
+      {a: [-71.41, 6.91], b: [-72.01, 13.65], along: 's',
+        cols: [{x: 1.55, w: 0.94, rows: [0, 1, 2, 3]}, {x: 3.58, w: 1.2, rows: [1, 2, 3]}, {x: 3.63, w: 1.14, rows: [0]}, {x: 5.66, w: 0.96, rows: [1, 2, 3]}],
+        doors: [5.2, 6.18], towers: [3.58]},
+      {a: [-65.69, 30.01], b: [-56.5, 41.03], along: 's',
+        cols: [{x: 1.9, w: WIDE, rows: [0, 1, 2, 3], lights: 3}, {x: 12.45, w: WIDE, rows: [0, 1, 2, 3], lights: 3}],
+        doors: [6.47, 7.87], hex: [{x: 6.47, rows: [1]}, {x: 7.87, rows: [1]}],
+        gables: [{x: 1.99, w: 3.86, d: 1.6, win: 1.7}, {x: 12.36, w: 3.86, d: 1.6, win: 1.7}]},
+    ],
+    axes: [{p: [-67.52, -27.9], n: [-0.9954, -0.0957], t: [-0.0957, 0.9954]}, {p: [-61.1, 35.52], n: [-0.768, 0.6405], t: [0.6405, 0.768]}],
+  },
 };
-const lineOf = (L: Layout) => { const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len]; return {len, u, n: [-u[1], u[0]] as P2, s: (x: number) => (x - L.a[0]) / u[0]}; };
+const lineOf = (L: Layout) => { const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len]; return {len, u, n: [-u[1], u[0]] as P2, s: L.along === 's' ? (x: number) => x : L.along === 'z' ? (z: number) => (z - L.a[1]) / u[1] : (x: number) => (x - L.a[0]) / u[0]}; };
 /** A run the layout replaces: its middle within the layout's x span and 0.6 m of its line. */
 function inSpan(L: Layout, e: Run) {
   const mx = (e.a[0] + e.b[0]) / 2, mz = (e.a[1] + e.b[1]) / 2, {n} = lineOf(L);
+  if (L.along) { const {u, len} = lineOf(L), t = (mx - L.a[0]) * u[0] + (mz - L.a[1]) * u[1]; return t > -0.2 && t < len + 0.2 && Math.abs((mx - L.a[0]) * n[0] + (mz - L.a[1]) * n[1]) < 0.6; }
   return mx > L.a[0] - 0.2 && mx < L.b[0] + 0.2 && Math.abs((mx - L.a[0]) * n[0] + (mz - L.a[1]) * n[1]) < 0.6;
 }
 
@@ -355,7 +386,7 @@ function layoutFront(st: Style, L: Layout): Made {
   }
   for (const x of L.doors ?? []) wins.push({s: ln.s(x), w: 0.62, y: [0.05, 2.7], o: {depth: 0.25, edge: 0.07, frame: C.frame, back: C.door, bars: [2.05]}});
   for (const h of L.hex ?? []) for (const r of h.rows) hexLight(wins, extras, ln.s(h.x), (ys[r][0] + ys[r][1]) / 2);
-  const gaps: [number, number][] = [...(L.towers ?? []).map(x => [ln.s(x) - 1.2, ln.s(x) + 1.2] as [number, number])];
+  const gaps: [number, number][] = [...(L.towers ?? []).map(x => [ln.s(x) - 1.2, ln.s(x) + 1.2] as [number, number]), ...(L.gables ?? []).map(g => [ln.s(g.x) - g.w / 2, ln.s(g.x) + g.w / 2] as [number, number])];
   const R = L.risalit;
   if (R) {
     gaps.push([ln.s(R.x0), ln.s(R.x1)]);
@@ -371,6 +402,13 @@ function layoutFront(st: Style, L: Layout): Made {
       s0 = g1;
     }
     // stair towers: 0.3 m proud, 2.2 m over the eaves, a sash window across the eaves line (in front of the roof), a concrete cap
+    // gabled fronts and gabled stair towers: a proud brick front to 0.9 m over the eaves with its window, a brick gable on it
+    for (const g of L.gables ?? []) {
+      const s = ln.s(g.x);
+      lightBox(b, F, s, g.w, top - 0.8, top + 0.9, 0.3, -g.d, {w: g.win, y: [top - 0.1, top + 0.8]});
+      poly(b, F.f, s, top + 0.9, [[-g.w / 2, 0], [g.w / 2, 0], [0, 0.55 * g.w]], g.d + 0.3, C.brick, -g.d);
+      for (const sg of [-1, 1]) poly(b, F.f, s, top + 0.9, (sg < 0 ? [[-g.w / 2 - 0.08, -0.04], [0, 0.55 * g.w - 0.04], [0, 0.55 * g.w + 0.12], [-g.w / 2 - 0.08, 0.12]] : [[0, 0.55 * g.w - 0.04], [g.w / 2 + 0.08, -0.04], [g.w / 2 + 0.08, 0.12], [0, 0.55 * g.w + 0.12]]) as [number, number][], g.d + 0.4, C.band, -g.d);
+    }
     for (const x of L.towers ?? []) {
       const s = ln.s(x);
       lightBox(b, F, s, 2.4, top - 0.8, top + 2.2, 0.3, -1.4, {w: 0.84, y: [top - 0.2, top + 1.1]});
