@@ -3,7 +3,15 @@
  "id": "nieuwen-amstel-maasstraat",
  "pand": "0363100012135457",
  "brief": "scripts/landmarks/nieuwen-amstel-maasstraat-brief.md",
- "signature": [],
+ "signature": [
+  "na-towers",
+  "na-strips",
+  "na-doors",
+  "na-eaves",
+  "na-windows",
+  "na-mansard",
+  "na-corner-tower"
+ ],
  "walls": [
   {
    "tag": "w01-5",
@@ -16,8 +24,97 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01443",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-windows",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-eaves",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-dormers",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-corner-tower",
+     "kind": "tower",
+     "where": "the brick stair tower at the Churchill-laan / Maasstraat corner rising to 18.9 m, small windows up its face, a white canopy at 5.8 m",
+     "approxSizeM": [
+      5.6,
+      18.9
+     ],
+     "plan": "modelled",
+     "how": "the 3DBAG tower prism; windows and canopy from the crop",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-mansard",
+     "kind": "other",
+     "where": "the pantile mansard storey of the Maasstraat corner block over white eaves at 9.6-9.75 m, attic windows set in it, a dormer above",
+     "approxSizeM": [
+      29.0,
+      4.3
+     ],
+     "plan": "simplified",
+     "how": "pantile panels 5 cm proud of the 3DBAG wall around set-in attic windows; the eaves a white slab",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-shops",
+     "kind": "window-shape",
+     "where": "white-framed shop windows and doors at Churchill-laan 73-75 under a white canopy, the upper storeys set back over a pantile pent",
+     "approxSizeM": [
+      9.0,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "set-in shop openings with white frames and red-brown doors; a white canopy slab; the pent left to the 3DBAG roof",
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    },
+    {
+     "id": "na-flagboxes",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-14_12-49-24_01443"
+    }
+   ],
+   "note": "Churchill-laan 105-113 and the corner block"
   },
   {
    "tag": "w02-275",
@@ -30,8 +127,46 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_01617",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-shops-w02",
+     "kind": "window-shape",
+     "where": "white-framed shop windows and doors at Churchill-laan 73-75 under a white canopy, the upper storeys set back over a pantile pent",
+     "approxSizeM": [
+      9.0,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "set-in shop openings with white frames and red-brown doors; a white canopy slab; the pent left to the 3DBAG roof",
+     "seenIn": "recording_2025-07-15_08-32-06_01617"
+    },
+    {
+     "id": "na-windows-w02",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-15_08-32-06_01617"
+    },
+    {
+     "id": "na-mansard-w02",
+     "kind": "other",
+     "where": "the pantile mansard storey of the Maasstraat corner block over white eaves at 9.6-9.75 m, attic windows set in it, a dormer above",
+     "approxSizeM": [
+      29.0,
+      4.3
+     ],
+     "plan": "simplified",
+     "how": "pantile panels 5 cm proud of the 3DBAG wall around set-in attic windows; the eaves a white slab",
+     "seenIn": "recording_2025-07-15_08-32-06_01617"
+    }
+   ],
+   "note": "Maasstraat 27-31"
   },
   {
    "tag": "w03-185",
@@ -58,8 +193,9 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01454",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [],
+   "note": "the seam with the Churchill-laan 97 part (west): the crop shows that part's fronts obliquely"
   },
   {
    "tag": "w05-185",
@@ -86,8 +222,22 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01445",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-side-windows",
+     "kind": "window-shape",
+     "where": "white-framed windows on the side return of the projecting shop block",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "the zoned window grid of the plain walls",
+     "seenIn": "recording_2025-07-14_12-49-24_01445"
+    }
+   ],
+   "note": "a court-side return, plain windows"
   },
   {
    "tag": "w07-95",
@@ -142,8 +292,73 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01450",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-windows-b02",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01450"
+    },
+    {
+     "id": "na-eaves-b02",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01450"
+    },
+    {
+     "id": "na-dormers-b02",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01450"
+    },
+    {
+     "id": "na-course",
+     "kind": "other",
+     "where": "a projecting brick course under the top storey at 9.6 m",
+     "approxSizeM": [
+      12.6,
+      0.15
+     ],
+     "plan": "modelled",
+     "how": "a brick band 5 cm proud",
+     "seenIn": "recording_2025-07-14_12-49-24_01450"
+    },
+    {
+     "id": "na-flagboxes-b02",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-14_12-49-24_01450"
+    }
+   ],
+   "note": "Churchill-laan 101-103"
   },
   {
    "tag": "b03-5",
@@ -156,8 +371,73 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01453",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-windows-b03",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01453"
+    },
+    {
+     "id": "na-eaves-b03",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01453"
+    },
+    {
+     "id": "na-dormers-b03",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01453"
+    },
+    {
+     "id": "na-course-b03",
+     "kind": "other",
+     "where": "a projecting brick course under the top storey at 9.6 m",
+     "approxSizeM": [
+      12.6,
+      0.15
+     ],
+     "plan": "modelled",
+     "how": "a brick band 5 cm proud",
+     "seenIn": "recording_2025-07-14_12-49-24_01453"
+    },
+    {
+     "id": "na-flagboxes-b03",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-14_12-49-24_01453"
+    }
+   ],
+   "note": "the end of the Churchill-laan 99 bay"
   },
   {
    "tag": "b04-6",
@@ -170,8 +450,45 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01452",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-towers",
+     "kind": "tower",
+     "where": "stair towers 5.5 m wide standing 1.6 m proud of the bays, rising into a steep brick gable to 17.9 m over the eaves",
+     "approxSizeM": [
+      5.5,
+      17.9
+     ],
+     "plan": "modelled",
+     "how": "the 3DBAG tower prisms and gables kept, the tower fronts laid out from the crop (T module)",
+     "seenIn": "recording_2025-07-14_12-49-24_01452"
+    },
+    {
+     "id": "na-strips",
+     "kind": "window-shape",
+     "where": "two slender strips of small white-framed lights from 4.5 to 12.05 m up each stair tower, toothed brick on both sides, a brick corbel under them and a brick lintel over them",
+     "approxSizeM": [
+      1.3,
+      7.6
+     ],
+     "plan": "simplified",
+     "how": "two set-in openings 0.4 m wide with 22 rows of lights; the toothed brick a column of 0.12 m blocks every 0.3 m either side; corbel and lintel as brick slabs; the white blank panels at the landings drawn as lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01452"
+    },
+    {
+     "id": "na-doors",
+     "kind": "canopy",
+     "where": "four red-brown doors with top lights in a recess at the foot of each stair tower under a white concrete canopy at 3.1-3.3 m",
+     "approxSizeM": [
+      5.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "how": "one recess 0.45 m deep with four door lights and a transom, red-brown back; the canopy a white slab 0.55 m out",
+     "seenIn": "recording_2025-07-14_12-49-24_01452"
+    }
+   ]
   }
  ],
  "sources": [

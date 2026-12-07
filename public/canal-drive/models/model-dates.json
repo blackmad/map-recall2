@@ -10717,8 +10717,8 @@
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-oost": {
-      "updatedAt": "2026-12-07T20:22:47.568Z",
-      "version": "085592ded5e72557",
+      "updatedAt": "2026-12-07T20:34:15.789Z",
+      "version": "aa4bd984ad597784",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-oost.lod1": {
@@ -10729,6 +10729,16 @@
     "nieuwen-amstel-churchill-oost.lod2": {
       "updatedAt": "2026-12-07T20:23:02.457Z",
       "version": "b3a052ed3b1d3d31",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-west": {
+      "updatedAt": "2026-12-07T20:34:25.314Z",
+      "version": "b450951395edb396",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-maasstraat": {
+      "updatedAt": "2026-12-07T20:34:06.888Z",
+      "version": "b70559f96bede9e9",
       "dateSource": "asset-update"
     }
   }
