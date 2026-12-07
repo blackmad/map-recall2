@@ -144,7 +144,7 @@ function porchGroup(b: BuildingTools, f: Frame, st: Style) {
 }
 
 type Made = {F: Front; boxes: number[]};
-function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boolean]): Made {
+function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boolean], wideV = false): Made {
   const u = unit(e);
   const pieces = (e.pieces ?? []).map(([p, q, h]) => {
     const [s0, s1] = [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y);
@@ -159,7 +159,7 @@ function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boo
     wins.push({s: f.s, w, y, o});
     return f.s;
   };
-  if (L < 1.9 && axes.length) {
+  if ((L < 1.9 || (wideV && L < 2.6)) && axes.length) {
     // a half of a portiek's V: a ground door under the platform
     putWin(axes[0], 0.9, [0.05, 2.2], {depth: 0.25, edge: 0.07, frame: C.frame, back: C.door, bars: [1.75]}, 0.2);
     const hw: Win[] = [], he: Extra[] = [];
@@ -187,8 +187,9 @@ function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boo
   }
   // inner street: the 3DBAG walls stop at many heights (stair risalits, dormer cheeks, steps of 0.5-1.5 m between runs); a box on
   // each run's own top read as white crenellations in game (2026-12-07 frame). The eaves box goes on the main eaves line
-  // (9.2-10.1 m) and the four-storey corners (12.2 m and up) only.
-  const eavesHere = st.name === 'outer' || (top >= 9.2 && top <= 10.1) || top >= 12.2;
+  // (9.2-10.1 m) and the four-storey corners (12.2 m and up) only, and only on runs of 3 m and more: on the canted faces of the
+  // stair bays (1.5-2.5 m) it stood as short white blocks along the street (2026-12-07 frame); the photos show plain brick there.
+  const eavesHere = st.name === 'outer' || (((top >= 9.2 && top <= 10.1) || top >= 12.2) && L >= 3);
   if (eavesHere) extras.push((b, F) => {
     longBand(b, F, 0.02, L - 0.02, top - 0.75, top - 0.4, 0.1, C.band);  // the patterned brick band under the eaves (10 cm proud: at 5 cm it lay in the plane of a duplicate 3DBAG wall 5 cm ahead, Van Hilligaertstraat 4)
     longBand(b, F, 0.02, L - 0.02, top - 0.4, top + 0.04, 0.7, C.eaves);  // the deep white eaves box
@@ -230,9 +231,36 @@ const MISSING_WALLS: Record<string, {pand: string; ring: number[][]}[]> = {
   [String((goghZuidSource as {bagId: string}).bagId)]: [{pand: '0363100012073888', ring: [[-15.56, -0.1, 20.78], [-15.04, -0.1, 14.9], [-15.04, 12.5, 14.9], [-15.56, 12.4, 20.78]]}],
 };
 
+/**
+ * Door niches 3DBAG cuts full height into the kade front (by the part's first pand): at Jozef Israëlskade 7 (pand
+ * 0363100012081378, 0.35 m deep at the seam with no. 6) and no. 9 (0363100012064284, 1 m deep with a slanted back). The
+ * rectified crops (lippits-jiwest w01-185, lippits-jinegen w01-185) show a flat front there with the door pair at the
+ * pavement and windows over it: the niche's ground-floor walls go, a wall closes its mouth on the front line and a cap
+ * (removed with the other upper roofs) carries the mansard across it.
+ */
+type Niche = {pand: string; box: [number, number, number, number]; mouth: [P2, P2]; cap: P2[]};
+const NICHES: Record<string, Niche[]> = {
+  [String((israelsSource as {bagId: string}).bagId)]: [
+    {pand: '0363100012081378', box: [-34.78, -33.65, 50.44, 50.94], mouth: [[-34.76, 50.83], [-33.671, 50.925]],
+      cap: [[-34.76, 50.83], [-33.671, 50.925], [-33.67, 50.58], [-33.75, 50.58], [-34.73, 50.46], [-34.76, 50.46]]},
+    {pand: '0363100012064284', box: [-13.66, -11.94, 51.72, 52.88], mouth: [[-13.64, 52.73], [-12.12, 52.86]],
+      cap: [[-13.64, 52.73], [-12.12, 52.86], [-11.96, 52.56], [-12.99, 51.77], [-13.48, 51.74], [-13.64, 51.74]]},
+  ],
+};
+
 function prepare(raw0: Src, st: Style): Shell {
-  const ids = [raw0.bagId, ...raw0.extraBagIds], add = MISSING_WALLS[raw0.bagId] ?? [];
-  const raw: Src = add.length ? {...raw0, surfaces: [...raw0.surfaces, ...add.map(w => ({type: 'WallSurface', rings: [w.ring]}))] as never, surfacePand: [...raw0.surfacePand, ...add.map(w => ids.indexOf(w.pand))]} : raw0;
+  const ids = [raw0.bagId, ...raw0.extraBagIds], add = MISSING_WALLS[raw0.bagId] ?? [], niches = NICHES[raw0.bagId] ?? [];
+  let raw: Src = add.length ? {...raw0, surfaces: [...raw0.surfaces, ...add.map(w => ({type: 'WallSurface', rings: [w.ring]}))] as never, surfacePand: [...raw0.surfacePand, ...add.map(w => ids.indexOf(w.pand))]} : raw0;
+  if (niches.length) {
+    const inNiche = (f: Shell['surfaces'][number]) => f.type === 'WallSurface' && Math.min(...f.rings[0].map(p => p[1])) < 1 &&
+      niches.some(({box: [x0, x1, z0, z1]}) => f.rings[0].every(p => p[0] >= x0 && p[0] <= x1 && p[2] >= z0 && p[2] <= z1));
+    const keep = raw.surfaces.map(f => !inNiche(f));
+    const extra = niches.flatMap(({pand, mouth: [[ax, az], [bx, bz]], cap}) => [
+      {s: {type: 'WallSurface', rings: [[[ax, 13, az], [ax, -0.05, az], [bx, -0.05, bz], [bx, 13, bz]]]}, p: ids.indexOf(pand)},
+      {s: {type: 'RoofSurface', rings: [cap.map(([x, z]) => [x, 13, z])]}, p: ids.indexOf(pand)},
+    ]);
+    raw = {...raw, surfaces: [...raw.surfaces.filter((_, i) => keep[i]), ...extra.map(e => e.s)] as never, surfacePand: [...raw.surfacePand.filter((_, i) => keep[i]), ...extra.map(e => e.p)]};
+  }
   const feet = raw.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const split = feet.map(f => splitSteppedWalls([f] as never)), pandOf = split.flatMap((l, i) => l.map(() => raw.surfacePand[i]));
   // Vincent van Goghstraat even side: 3DBAG leaves slits between panden up to 0.2 m wide (a 30.8 m open loop at 0.08 m), as on
@@ -255,6 +283,120 @@ function prepare(raw0: Src, st: Style): Shell {
  */
 const PLAIN_HOLDOUTS: Record<string, [number, number][]> = {[String((goghNoordSource as {bagId: string}).bagId)]: [[-7.8, -9.5], [-7.42, -7.07]]};
 
+/**
+ * A front drawn from an explicit layout read off its rectified crops, in place of the generic runs it spans (native x along the
+ * BAG front line a -> b, west to east). `cols`: a window column at x, w wide, on the style's rows (0 the ground floor), `lights`
+ * panes; `doors`: door leaves at the pavement; `hex`: stair lights on rows; `towers`: the raised stair tower (2.4 m) over x;
+ * `risalit`: the stair risalit (pilaster block, pointed gable, canted stair bay on corbels over a through passage); `boxes`:
+ * roof boxes over x.
+ */
+type Layout = {a: P2; b: P2; cols: {x: number; w: number; rows: number[]; lights?: number}[]; doors?: number[]; hex?: {x: number; rows: number[]}[];
+  towers?: number[]; risalit?: {x0: number; x1: number; axis: number; passage: [number, number]}; boxes?: number[]};
+/**
+ * Jozef Israëlskade 6-10 (lane follow-up 2026-12-07; rectified crops lippits-jisix w01-184 _00749, lippits-jiwest w01-185 _00747,
+ * lippits-jinegen w01-185 _00745, lippits-jitien w02-185 _00743, measured on a 1 m grid). No. 6 and no. 9: three columns of
+ * narrow sash windows (1.0, 1.2, 1.0 m) under a raised stair tower, the door pair at one end; nos. 7-8: two wings of wide
+ * three-lights round the stair risalit over the passage to the court, a door pair and a column of hexagonal stair lights at
+ * each outer end; no. 10: one wide three-light per storey under a roof box, then the portiek it shares with no. 11 (3DBAG
+ * draws no V there: `axes`, on the BAG seam, 14 m from the next portiek like every other pair).
+ */
+const LAYOUTS: Record<string, {fronts: Layout[]; axes: {p: P2; n: P2; t: P2}[]}> = {
+  [String((israelsSource as {bagId: string}).bagId)]: {
+    fronts: [
+      {a: [-41.47, 50.23], b: [-11.64, 52.91],
+        cols: [
+          {x: -40.29, w: 0.96, rows: [1, 2, 3]}, {x: -38.3, w: 1.18, rows: [0, 1, 2, 3]}, {x: -36.2, w: 0.97, rows: [0, 1, 2, 3]},
+          {x: -31.12, w: WIDE, rows: [0, 1, 2, 3], lights: 3}, {x: -22.28, w: WIDE, rows: [0, 1, 2, 3], lights: 3},
+          {x: -17.08, w: 0.98, rows: [0, 1, 2, 3]}, {x: -15.0, w: 1.2, rows: [1, 2, 3]}, {x: -14.95, w: 0.9, rows: [0]}, {x: -13.06, w: 0.96, rows: [1, 2, 3]},
+        ],
+        doors: [-40.45, -39.7, -34.31, -33.25, -20.0, -19.16, -13.22, -12.6],
+        hex: [{x: -34.24, rows: [1, 2, 3]}, {x: -19.56, rows: [1, 2, 3]}],
+        towers: [-38.31, -15.04],
+        risalit: {x0: -29.32, x1: -24.06, axis: -26.66, passage: [-28.06, -25.36]}},
+      {a: [-11.55, 51.91], b: [-7.06, 52.32], cols: [{x: -10.18, w: WIDE, rows: [0, 1, 2, 3], lights: 3}], boxes: [-10.0]},
+    ],
+    axes: [{p: [-4.77, 52.5], n: [-0.0909, 0.9959], t: [0.9959, 0.0909]}],
+  },
+};
+const lineOf = (L: Layout) => { const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len]; return {len, u, n: [-u[1], u[0]] as P2, s: (x: number) => (x - L.a[0]) / u[0]}; };
+/** A run the layout replaces: its middle within the layout's x span and 0.6 m of its line. */
+function inSpan(L: Layout, e: Run) {
+  const mx = (e.a[0] + e.b[0]) / 2, mz = (e.a[1] + e.b[1]) / 2, {n} = lineOf(L);
+  return mx > L.a[0] - 0.2 && mx < L.b[0] + 0.2 && Math.abs((mx - L.a[0]) * n[0] + (mz - L.a[1]) * n[1]) < 0.6;
+}
+
+/** A box standing proud of the front with one set-in window (the raised stair tower), cap left to the caller. */
+function lightBox(b: BuildingTools, F: FR, t: number, w: number, y0: number, y1: number, o0: number, o1: number, g: {w: number; y: [number, number]}) {
+  const t0 = t - w / 2, t1 = t + w / 2, g0 = t - g.w / 2, g1 = t + g.w / 2, [gy0, gy1] = g.y, oG = o0 - 0.14;
+  addPolys(b, F.f, [
+    {pts: [[t0, y0, o0], [t1, y0, o0], [t1, gy0, o0], [t0, gy0, o0]]},
+    {pts: [[t0, gy0, o0], [g0, gy0, o0], [g0, gy1, o0], [t0, gy1, o0]]},
+    {pts: [[g1, gy0, o0], [t1, gy0, o0], [t1, gy1, o0], [g1, gy1, o0]]},
+    {pts: [[t0, gy1, o0], [t1, gy1, o0], [t1, y1, o0], [t0, y1, o0]]},
+    {pts: [[t0, y0, o1], [t0, y0, o0], [t0, y1, o0], [t0, y1, o1]]},
+    {pts: [[t1, y0, o0], [t1, y0, o1], [t1, y1, o1], [t1, y1, o0]]},
+  ], C.brick);
+  addPolys(b, F.f, [
+    {pts: [[g0, gy0, oG], [g0, gy0, o0], [g0, gy1, o0], [g0, gy1, oG]]},
+    {pts: [[g1, gy0, o0], [g1, gy0, oG], [g1, gy1, oG], [g1, gy1, o0]]},
+    {pts: [[g0, gy0, o0], [g0, gy0, oG], [g1, gy0, oG], [g1, gy0, o0]]},
+    {pts: [[g0, gy1, oG], [g0, gy1, o0], [g1, gy1, o0], [g1, gy1, oG]]},
+  ], C.frame);
+  addPolys(b, F.f, [{pts: [[g0, gy0, oG], [g1, gy0, oG], [g1, gy1, oG], [g0, gy1, oG]]}], C.glass);
+  slab(b, F.f, t, gy0 + 0.7 * (gy1 - gy0), g.w, 0.06, 0.05, C.frame, oG);
+}
+
+/** The explicit front: openings on the walls it owns, eaves gapped round towers and risalit, towers, risalit group. */
+function layoutFront(st: Style, L: Layout): Made {
+  const ln = lineOf(L), ys = [st.ground, ...st.rows], top = st.eaves, wins: Win[] = [], extras: Extra[] = [];
+  for (const c of L.cols) for (const r of c.rows) {
+    const y = ys[r], wide = (c.lights ?? 1) > 1;
+    wins.push({s: ln.s(c.x), w: c.w, y, o: WIN({cols: c.lights ?? 1, bars: [0.7 * (y[1] - y[0])], ...(wide ? {} : {edge: 0.08})})});
+  }
+  for (const x of L.doors ?? []) wins.push({s: ln.s(x), w: 0.62, y: [0.05, 2.7], o: {depth: 0.25, edge: 0.07, frame: C.frame, back: C.door, bars: [2.05]}});
+  for (const h of L.hex ?? []) for (const r of h.rows) hexLight(wins, extras, ln.s(h.x), (ys[r][0] + ys[r][1]) / 2);
+  const gaps: [number, number][] = [...(L.towers ?? []).map(x => [ln.s(x) - 1.2, ln.s(x) + 1.2] as [number, number])];
+  const R = L.risalit;
+  if (R) {
+    gaps.push([ln.s(R.x0), ln.s(R.x1)]);
+    const [p0, p1] = R.passage.map(ln.s);
+    wins.push({s: (p0 + p1) / 2, w: p1 - p0, y: [0.05, 3.3], o: {depth: 1.2, edge: 0.1, frame: C.concrete, back: C.flat}});
+  }
+  gaps.sort((g, h) => g[0] - h[0]);
+  extras.push((b, F) => {
+    // the band and eaves box between the gaps
+    let s0 = 0.02;
+    for (const [g0, g1] of [...gaps, [ln.len - 0.02, ln.len] as [number, number]]) {
+      if (g0 - s0 > 0.1) { longBand(b, F, s0, g0, top - 0.75, top - 0.4, 0.1, C.band); longBand(b, F, s0, g0, top - 0.4, top + 0.04, 0.7, C.eaves); }
+      s0 = g1;
+    }
+    // stair towers: 0.3 m proud, 2.2 m over the eaves, a sash window across the eaves line (in front of the roof), a concrete cap
+    for (const x of L.towers ?? []) {
+      const s = ln.s(x);
+      lightBox(b, F, s, 2.4, top - 0.8, top + 2.2, 0.3, -1.4, {w: 0.84, y: [top - 0.2, top + 1.1]});
+      slab(b, F.f, s, top + 2.17, 2.6, 0.18, 1.95, C.concrete, -1.5);
+    }
+    if (R) {
+      const [r0, r1] = [R.x0, R.x1].map(ln.s), sm = (r0 + r1) / 2, sb = ln.s(R.axis), [p0, p1] = R.passage.map(ln.s);
+      // the risalit's parapet block with white shoulder caps, the pointed gable with its white coping
+      slab(b, F.f, sm, top - 0.8, r1 - r0, 1.6, 0.6, C.brick, -0.5);
+      slab(b, F.f, sm, top + 0.78, r1 - r0 + 0.1, 0.12, 0.7, C.eaves, -0.55);
+      poly(b, F.f, sb, top + 0.8, [[-1.45, 0], [1.45, 0], [0, 2.4]], 0.45, C.brick, -0.35);
+      for (const sg of [-1, 1]) poly(b, F.f, sb, top + 0.8, (sg < 0 ? [[-1.55, -0.02], [0, 2.38], [0, 2.56], [-1.55, 0.16]] : [[0, 2.38], [1.55, -0.02], [1.55, 0.16], [0, 2.56]]) as [number, number][], 0.55, C.eaves, -0.4);
+      // the passage's concrete surround: two jambs and a deep lintel
+      slab(b, F.f, p0 - 0.2, 0, 0.4, 3.7, 0.12, C.concrete);
+      slab(b, F.f, p1 + 0.2, 0, 0.4, 3.7, 0.12, C.concrete);
+      slab(b, F.f, (p0 + p1) / 2, 3.3, p1 - p0 + 0.8, 0.55, 0.14, C.concrete);
+      // the canted stair bay over the passage, its windows at the half landings, on a concrete corbel
+      cantedBayOn(b, F.f, {plan: {t: sb, base: 2.0, front: 1.2, out: 0.5}, body: [4.3, top + 0.6],
+        windows: [[4.65, 6.6], [7.85, 10.1], [10.95, 12.9]].map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.14, out: 0.02})),
+        corbel: {y0: 3.85, foot: 0.3, colour: C.concrete}, colours: {wall: C.brick, trim: C.concrete, glass: C.glass, frame: C.frame}});
+    }
+  });
+  const segs: Seg[] = [{s: [0, ln.len], bands: [[99, C.brick]], wins}];
+  return {F: {tag: `x${L.a[0]}`, a: L.a, b: L.b, n: ln.n, ownEdge: true, segs, extra: (b, F) => extras.forEach(x => x(b, F))}, boxes: (L.boxes ?? []).map(ln.s)};
+}
+
 function build(b: BuildingTools, raw: Src, st: Style) {
   const holds = PLAIN_HOLDOUTS[raw.bagId] ?? [];
   const src = prepare(raw, st);
@@ -262,15 +404,19 @@ function build(b: BuildingTools, raw: Src, st: Style) {
   const isCourt = courtOf(all);
   const inOther = (x: number, z: number) => all.some((r, k) => !ownIds.has(raw.complexBagIds[k]) && inRing(r, x, z));
   const runs = outerRuns({...src, nativeRings: all} as never, isCourt).filter(e => e.len >= 0.8 && !inOther((e.a[0] + e.b[0]) / 2 + e.n[0] * 0.3, (e.a[1] + e.b[1]) / 2 + e.n[1] * 0.3) && !holds.some(([hx, hz]) => segDist(hx, hz, e.a, e.b) < 0.8));
-  const axes = st.name === 'outer' ? porchAxes(runs) : [];
+  const lay = LAYOUTS[raw.bagId], laid = (e: Run) => !!lay && lay.fronts.some(L => inSpan(L, e));
+  const extraAxes = (lay?.axes ?? []).map(x => ({...x, extra: true}));
+  const axes: {p: P2; n: P2; t: P2; extra?: boolean}[] = st.name === 'outer' ? [...porchAxes(runs).filter(a => !lay || !lay.fronts.some(L => a.p[0] > L.a[0] && a.p[0] < L.b[0])), ...extraAxes] : [];
   const near = (p: P2) => axes.some(a => Math.hypot(a.p[0] - p[0], a.p[1] - p[1]) < 1.6);
   const made = runs.map((e, i) => {
-    const u = unit(e), local = axes.filter(a => Math.hypot(a.p[0] - e.a[0], a.p[1] - e.a[1]) < 0.15 || Math.hypot(a.p[0] - e.b[0], a.p[1] - e.b[1]) < 0.15)
+    const at = (a: {p: P2; extra?: boolean}, q: P2) => Math.hypot(a.p[0] - q[0], a.p[1] - q[1]) < (a.extra ? 0.4 : 0.15);
+    const u = unit(e), mine = axes.filter(a => at(a, e.a) || at(a, e.b)), local = mine
       .map(a => { const s = (a.p[0] - e.a[0]) * u[0] + (a.p[1] - e.a[1]) * u[1]; return s < e.len / 2 ? Math.max(0.6, s + 0.7) : Math.min(e.len - 0.6, s - 0.7); });
-    return front(st, i, e, local, [near(e.a), near(e.b)]);
-  });
+    return front(st, i, e, local, [near(e.a), near(e.b)], mine.some(a => a.extra));
+  }).filter((_, i) => !laid(runs[i]));
+  const laidOut = (lay?.fronts ?? []).map(L => layoutFront(st, L));
   buildHandBlock(b, {
-    src, fronts: made.map(m => m.F), wall: C.brick, roof: C.roof, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
+    src, fronts: [...laidOut.map(m => m.F), ...made.map(m => m.F)], wall: C.brick, roof: C.roof, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
     gridDefaults: {depth: 0.16, edge: 0.06, frame: C.frame},
     roofFor: s => (roofSlope(s) < 0.1 ? C.flat : C.roof),
     // every wall no front owns (court sides, risalit cheeks, ends) takes the style's own storeys, never the kit's inferred grid
@@ -278,7 +424,7 @@ function build(b: BuildingTools, raw: Src, st: Style) {
     plain: w => w.yt - w.yb < 2.5 || w.len < 2.2 || holds.some(([hx, hz]) => segDist(hx, hz, [w.cx + w.n[1] * w.len / 2, w.cz - w.n[0] * w.len / 2], [w.cx - w.n[1] * w.len / 2, w.cz + w.n[0] * w.len / 2]) < 0.8) || inOther(w.cx + w.n[0] * 0.3, w.cz + w.n[1] * 0.3),
   });
   for (const a of axes) porchGroup(b, {origin: a.p, tangent: a.t, n: a.n}, st);
-  made.forEach(({F, boxes}) => {
+  [...laidOut, ...made].forEach(({F, boxes}) => {
     const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
     const FR: FR = {f: {origin: F.a, tangent: u, n: F.n}, len: L};
     for (const s of boxes) roofBox(b, FR, src, s, st.name === 'outer' ? 2.5 : 1.4);
