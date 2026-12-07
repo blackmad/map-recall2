@@ -4018,7 +4018,7 @@
         "buildVersion": 6,
         "bytes": 4364,
         "triangles": 66,
-        "cap": 800
+        "cap": 600
       }
     },
     "de-balie": {
@@ -4871,9 +4871,9 @@
       "lod2": {
         "sourceHash": "6b781592a63cd5d7",
         "buildVersion": 6,
-        "bytes": 17276,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 13932,
+        "triangles": 595,
+        "cap": 600
       }
     },
     "rialto": {
@@ -12726,7 +12726,7 @@
         "buildVersion": 6,
         "bytes": 7828,
         "triangles": 249,
-        "cap": 800
+        "cap": 600
       }
     },
     "amsterdam-in-motion": {
@@ -12823,7 +12823,7 @@
         "buildVersion": 6,
         "bytes": 5760,
         "triangles": 129,
-        "cap": 800
+        "cap": 600
       }
     },
     "de-krakeling": {
@@ -12916,7 +12916,7 @@
         "buildVersion": 6,
         "bytes": 6024,
         "triangles": 174,
-        "cap": 800
+        "cap": 600
       }
     },
     "sloterdijk-station": {
@@ -16715,7 +16715,7 @@
         "buildVersion": 6,
         "bytes": 12296,
         "triangles": 449,
-        "cap": 800
+        "cap": 600
       }
     },
     "centrale-markthal": {
@@ -30552,7 +30552,7 @@
         "buildVersion": 6,
         "bytes": 17528,
         "triangles": 520,
-        "cap": 800
+        "cap": 600
       }
     },
     "klimhal": {
@@ -51656,7 +51656,7 @@
         "buildVersion": 6,
         "bytes": 12216,
         "triangles": 482,
-        "cap": 800
+        "cap": 600
       }
     },
     "slavernijmonument": {
@@ -71021,7 +71021,7 @@
         "buildVersion": 6,
         "bytes": 14472,
         "triangles": 488,
-        "cap": 800
+        "cap": 600
       }
     },
     "marinekazerne-kattenburgerstraat": {
@@ -75491,9 +75491,9 @@
       "lod2": {
         "sourceHash": "88f8d6b71cee5717",
         "buildVersion": 6,
-        "bytes": 16140,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 14036,
+        "triangles": 597,
+        "cap": 600
       }
     },
     "byzantium": {
@@ -95683,9 +95683,9 @@
       "lod2": {
         "sourceHash": "a15d9642bdab352f",
         "buildVersion": 6,
-        "bytes": 18212,
-        "triangles": 689,
-        "cap": 800
+        "bytes": 16368,
+        "triangles": 593,
+        "cap": 600
       }
     },
     "nieuw-engeland": {
@@ -110088,7 +110088,7 @@
         "buildVersion": 6,
         "bytes": 8792,
         "triangles": 328,
-        "cap": 800
+        "cap": 600
       }
     },
     "brediusbad": {
@@ -149848,7 +149848,7 @@
         "buildVersion": 6,
         "bytes": 61200,
         "triangles": 3173,
-        "cap": 800
+        "cap": 600
       }
     },
     "bos-en-lommerplein-kantoor": {
@@ -151458,9 +151458,9 @@
       "lod2": {
         "sourceHash": "ffe130605cb6b971",
         "buildVersion": 6,
-        "bytes": 19248,
-        "triangles": 762,
-        "cap": 800
+        "bytes": 16700,
+        "triangles": 572,
+        "cap": 600
       }
     },
     "zaandammerplein-blok-a-west": {
@@ -152498,9 +152498,9 @@
       "lod2": {
         "sourceHash": "1e94871057779e86",
         "buildVersion": 6,
-        "bytes": 20292,
-        "triangles": 763,
-        "cap": 800
+        "bytes": 20356,
+        "triangles": 765,
+        "cap": 600
       }
     },
     "zaandammerplein-blok-a-oost": {
@@ -153437,9 +153437,9 @@
       "lod2": {
         "sourceHash": "ecaf2982dedd1d91",
         "buildVersion": 6,
-        "bytes": 19248,
-        "triangles": 754,
-        "cap": 800
+        "bytes": 16232,
+        "triangles": 576,
+        "cap": 600
       }
     },
     "haarlemmerhof-molenwerf": {
@@ -156594,9 +156594,9 @@
       "lod2": {
         "sourceHash": "0b1b69bbc830b6ad",
         "buildVersion": 6,
-        "bytes": 18220,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 14976,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "hoofdweg-wijdeveld-west": {
@@ -158232,9 +158232,9 @@
       "lod2": {
         "sourceHash": "ebe273fc065021a0",
         "buildVersion": 6,
-        "bytes": 19112,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 18520,
+        "triangles": 734,
+        "cap": 600
       }
     },
     "hoofdweg-wijdeveld-oost": {
@@ -159561,9 +159561,9 @@
       "lod2": {
         "sourceHash": "e55ecd038a4aca86",
         "buildVersion": 6,
-        "bytes": 18436,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 16540,
+        "triangles": 632,
+        "cap": 600
       }
     },
     "zaandammerplein-blok-c-dijk": {
@@ -160480,9 +160480,9 @@
       "lod2": {
         "sourceHash": "a63b40dee2de600c",
         "buildVersion": 6,
-        "bytes": 17392,
-        "triangles": 751,
-        "cap": 800
+        "bytes": 15168,
+        "triangles": 549,
+        "cap": 600
       }
     },
     "zaandammerplein-blok-c-houtrijk": {
@@ -161291,9 +161291,9 @@
       "lod2": {
         "sourceHash": "656637cb1419df25",
         "buildVersion": 6,
-        "bytes": 18424,
-        "triangles": 734,
-        "cap": 800
+        "bytes": 15180,
+        "triangles": 536,
+        "cap": 600
       }
     },
     "van-hallstraat-west": {
@@ -161709,9 +161709,9 @@
       "lod2": {
         "sourceHash": "6445d3ba314c58df",
         "buildVersion": 6,
-        "bytes": 16952,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 14272,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "van-hallstraat-zuid": {
@@ -165061,9 +165061,9 @@
       "lod2": {
         "sourceHash": "c1f4f65291579725",
         "buildVersion": 6,
-        "bytes": 18112,
-        "triangles": 794,
-        "cap": 800
+        "bytes": 15880,
+        "triangles": 578,
+        "cap": 600
       }
     },
     "harmoniehof-zuid": {
@@ -167594,9 +167594,9 @@
       "lod2": {
         "sourceHash": "0e8f157eafc3a61c",
         "buildVersion": 6,
-        "bytes": 18620,
-        "triangles": 791,
-        "cap": 800
+        "bytes": 17248,
+        "triangles": 630,
+        "cap": 600
       }
     },
     "harmoniehof-west": {
@@ -169110,9 +169110,9 @@
       "lod2": {
         "sourceHash": "dd5818c73421184e",
         "buildVersion": 6,
-        "bytes": 18372,
-        "triangles": 766,
-        "cap": 800
+        "bytes": 18428,
+        "triangles": 741,
+        "cap": 600
       }
     },
     "harmoniehof-coenen": {
@@ -169840,9 +169840,9 @@
       "lod2": {
         "sourceHash": "3343e0ab1aadd38d",
         "buildVersion": 6,
-        "bytes": 17048,
-        "triangles": 794,
-        "cap": 800
+        "bytes": 14344,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "harmoniehof-staal": {
@@ -171215,9 +171215,9 @@
       "lod2": {
         "sourceHash": "6504ddddb43bf013",
         "buildVersion": 6,
-        "bytes": 19584,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 17856,
+        "triangles": 701,
+        "cap": 600
       }
     },
     "cooperatiehof": {
@@ -172571,9 +172571,9 @@
       "lod2": {
         "sourceHash": "cb77626dd4d48408",
         "buildVersion": 6,
-        "bytes": 18500,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 14920,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "cooperatiehof-noord": {
@@ -174187,9 +174187,9 @@
       "lod2": {
         "sourceHash": "472706a9d383d7f2",
         "buildVersion": 6,
-        "bytes": 16296,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 13176,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "cooperatiehof-west": {
@@ -174931,9 +174931,9 @@
       "lod2": {
         "sourceHash": "60bd6e1205cc2149",
         "buildVersion": 6,
-        "bytes": 16788,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 13476,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "cooperatiehof-oost": {
@@ -175759,9 +175759,9 @@
       "lod2": {
         "sourceHash": "722f4a2eb6c1eec3",
         "buildVersion": 6,
-        "bytes": 16320,
-        "triangles": 797,
-        "cap": 800
+        "bytes": 13640,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "diamantbuurt-granaatstraat": {
@@ -177367,9 +177367,9 @@
       "lod2": {
         "sourceHash": "9de279763ad6e86c",
         "buildVersion": 6,
-        "bytes": 17288,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 15884,
+        "triangles": 570,
+        "cap": 600
       }
     },
     "diamantbuurt-israelskade": {
@@ -178763,9 +178763,9 @@
       "lod2": {
         "sourceHash": "619db4a01baf0eaa",
         "buildVersion": 6,
-        "bytes": 17488,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 13920,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "diamantbuurt-amsteldijk": {
@@ -181734,9 +181734,9 @@
       "lod2": {
         "sourceHash": "8117c0cad7e7f100",
         "buildVersion": 6,
-        "bytes": 18800,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 18036,
+        "triangles": 729,
+        "cap": 600
       }
     },
     "diamantbuurt-smaragdstraat": {
@@ -185124,9 +185124,9 @@
       "lod2": {
         "sourceHash": "e3f7a2f231766437",
         "buildVersion": 6,
-        "bytes": 18484,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 16628,
+        "triangles": 659,
+        "cap": 600
       }
     },
     "sportstraat-gratama-noord": {
@@ -186011,7 +186011,8 @@
         "sourceHash": "d38dc0e4157de67b",
         "buildVersion": 6,
         "bytes": 18928,
-        "triangles": 677
+        "triangles": 677,
+        "cap": 700
       }
     },
     "sportstraat-gratama-west": {
@@ -187031,7 +187032,8 @@
         "sourceHash": "1c61afbdffadd6fa",
         "buildVersion": 6,
         "bytes": 18988,
-        "triangles": 695
+        "triangles": 695,
+        "cap": 700
       }
     },
     "sportstraat-gratama-oost": {
@@ -188091,7 +188093,8 @@
         "sourceHash": "c344f5d09ab4bd15",
         "buildVersion": 6,
         "bytes": 18292,
-        "triangles": 696
+        "triangles": 696,
+        "cap": 700
       }
     },
     "theseusstraat-gratama-noord": {
@@ -189048,7 +189051,8 @@
         "sourceHash": "ccd8d3b42df1acbb",
         "buildVersion": 6,
         "bytes": 18904,
-        "triangles": 684
+        "triangles": 684,
+        "cap": 700
       }
     },
     "theseusstraat-gratama-zuid": {
@@ -189940,7 +189944,8 @@
         "sourceHash": "4d8f020dbc46c185",
         "buildVersion": 6,
         "bytes": 18400,
-        "triangles": 691
+        "triangles": 691,
+        "cap": 700
       }
     },
     "stuyt-israelskade": {
@@ -191088,7 +191093,8 @@
         "sourceHash": "3a6a5c75bd3ffff7",
         "buildVersion": 6,
         "bytes": 15300,
-        "triangles": 700
+        "triangles": 700,
+        "cap": 700
       }
     },
     "stuyt-hilligaert-noord": {
@@ -192246,7 +192252,8 @@
         "sourceHash": "a516a68f768542ac",
         "buildVersion": 6,
         "bytes": 15480,
-        "triangles": 636
+        "triangles": 636,
+        "cap": 700
       }
     },
     "stuyt-israelskade-noord": {
@@ -193316,7 +193323,8 @@
         "sourceHash": "d175e2bbe252af44",
         "buildVersion": 6,
         "bytes": 14808,
-        "triangles": 684
+        "triangles": 684,
+        "cap": 700
       }
     },
     "stuyt-hilligaert-zuid": {
@@ -194358,7 +194366,8 @@
         "sourceHash": "9cd015deecd5fda1",
         "buildVersion": 6,
         "bytes": 16144,
-        "triangles": 699
+        "triangles": 699,
+        "cap": 700
       }
     },
     "gulden-helst-noord": {
@@ -195203,9 +195212,9 @@
       "lod2": {
         "sourceHash": "6b4645edf2dd522e",
         "buildVersion": 6,
-        "bytes": 16956,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 15460,
+        "triangles": 595,
+        "cap": 600
       }
     },
     "gulden-mesdag-noord": {
@@ -196083,9 +196092,9 @@
       "lod2": {
         "sourceHash": "6fa4931f41843fd0",
         "buildVersion": 6,
-        "bytes": 14044,
-        "triangles": 630,
-        "cap": 800
+        "bytes": 13560,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "gulden-helst-zuid": {
@@ -197021,9 +197030,9 @@
       "lod2": {
         "sourceHash": "81e291826ef967cc",
         "buildVersion": 6,
-        "bytes": 16696,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 13772,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "gulden-mesdag-zuid": {
@@ -198005,9 +198014,9 @@
       "lod2": {
         "sourceHash": "81e2386e769f3ee6",
         "buildVersion": 6,
-        "bytes": 16508,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 15196,
+        "triangles": 559,
+        "cap": 600
       }
     },
     "kuipers-vaartstraat": {
@@ -198868,9 +198877,9 @@
       "lod2": {
         "sourceHash": "ebc423a75b62d91b",
         "buildVersion": 6,
-        "bytes": 16388,
-        "triangles": 714,
-        "cap": 800
+        "bytes": 15196,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "kuipers-vlietstraat": {
@@ -199699,9 +199708,9 @@
       "lod2": {
         "sourceHash": "ce97513963746d00",
         "buildVersion": 6,
-        "bytes": 16196,
-        "triangles": 685,
-        "cap": 800
+        "bytes": 15416,
+        "triangles": 574,
+        "cap": 600
       }
     },
     "kuipers-lutmastraat": {
@@ -200595,9 +200604,9 @@
       "lod2": {
         "sourceHash": "4b88de4d7935a26d",
         "buildVersion": 6,
-        "bytes": 15164,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 11924,
+        "triangles": 598,
+        "cap": 600
       }
     },
     "kuipers-talmastraat": {
@@ -201567,9 +201576,9 @@
       "lod2": {
         "sourceHash": "95c3b3590e32c230",
         "buildVersion": 6,
-        "bytes": 15780,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 12832,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "epen-krusemanstraat": {
@@ -202488,9 +202497,9 @@
       "lod2": {
         "sourceHash": "e24354916abbd9e3",
         "buildVersion": 6,
-        "bytes": 16228,
-        "triangles": 797,
-        "cap": 800
+        "bytes": 14368,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "epen-bertelmanstraat": {
@@ -203185,9 +203194,9 @@
       "lod2": {
         "sourceHash": "91a16f1f9854817a",
         "buildVersion": 6,
-        "bytes": 15672,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 13432,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "epen-bertelmanplein": {
@@ -204074,9 +204083,9 @@
       "lod2": {
         "sourceHash": "d1f6325265f56570",
         "buildVersion": 6,
-        "bytes": 16600,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 14196,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "gulden-aurikel-zuid": {
@@ -205255,9 +205264,9 @@
       "lod2": {
         "sourceHash": "c162afb1e613e021",
         "buildVersion": 6,
-        "bytes": 20096,
-        "triangles": 771,
-        "cap": 800
+        "bytes": 18020,
+        "triangles": 647,
+        "cap": 600
       }
     },
     "gulden-aurikel-noord": {
@@ -206633,9 +206642,9 @@
       "lod2": {
         "sourceHash": "06d6dc6dd06199c8",
         "buildVersion": 6,
-        "bytes": 20712,
-        "triangles": 790,
-        "cap": 800
+        "bytes": 18804,
+        "triangles": 690,
+        "cap": 600
       }
     },
     "gulden-nigellestraat": {
@@ -207726,9 +207735,9 @@
       "lod2": {
         "sourceHash": "10441c2a1d4b3b24",
         "buildVersion": 6,
-        "bytes": 18356,
-        "triangles": 794,
-        "cap": 800
+        "bytes": 73780,
+        "triangles": 3992,
+        "cap": 600
       }
     },
     "epen-amstelveenseweg": {
@@ -208500,9 +208509,9 @@
       "lod2": {
         "sourceHash": "23b595cb6ed92ecc",
         "buildVersion": 6,
-        "bytes": 14648,
-        "triangles": 797,
-        "cap": 800
+        "bytes": 11668,
+        "triangles": 597,
+        "cap": 600
       }
     },
     "epen-bernard-kochstraat": {
@@ -209743,9 +209752,9 @@
       "lod2": {
         "sourceHash": "9423051c3118c98a",
         "buildVersion": 6,
-        "bytes": 15004,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 11748,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "epen-lastmankade": {
@@ -210469,9 +210478,9 @@
       "lod2": {
         "sourceHash": "ec77e934c9a32989",
         "buildVersion": 6,
-        "bytes": 18764,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 14288,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "epen-des-presstraat": {
@@ -210983,9 +210992,9 @@
       "lod2": {
         "sourceHash": "19589746a74997ae",
         "buildVersion": 6,
-        "bytes": 19700,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 15892,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "epen-bertelmanplein-west": {
@@ -211666,9 +211675,9 @@
       "lod2": {
         "sourceHash": "1a9ce257a417999a",
         "buildVersion": 6,
-        "bytes": 19336,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 14988,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "lippits-israelskade": {
@@ -212567,9 +212576,9 @@
       "lod2": {
         "sourceHash": "e1fe945dae0080f8",
         "buildVersion": 6,
-        "bytes": 16276,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 13212,
+        "triangles": 597,
+        "cap": 600
       }
     },
     "lippits-ruysdaelkade": {
@@ -213663,9 +213672,9 @@
       "lod2": {
         "sourceHash": "ff6ab80d443082a5",
         "buildVersion": 6,
-        "bytes": 16680,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 13284,
+        "triangles": 592,
+        "cap": 600
       }
     },
     "lippits-hilligaert": {
@@ -214966,9 +214975,9 @@
       "lod2": {
         "sourceHash": "398402cfa9c1c769",
         "buildVersion": 6,
-        "bytes": 15256,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 11944,
+        "triangles": 542,
+        "cap": 600
       }
     },
     "lippits-vangogh-noord": {
@@ -215755,9 +215764,9 @@
       "lod2": {
         "sourceHash": "e3cf0a9b2cb8cbb2",
         "buildVersion": 6,
-        "bytes": 15752,
-        "triangles": 797,
-        "cap": 800
+        "bytes": 13536,
+        "triangles": 595,
+        "cap": 600
       }
     },
     "lippits-vangogh-zuid": {
@@ -216740,9 +216749,9 @@
       "lod2": {
         "sourceHash": "0e0f857a8dc978b1",
         "buildVersion": 6,
-        "bytes": 16668,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 13480,
+        "triangles": 597,
+        "cap": 600
       }
     },
     "walenkamp-tasmanstraat": {
@@ -217929,9 +217938,9 @@
       "lod2": {
         "sourceHash": "697ad9122efaa5c8",
         "buildVersion": 6,
-        "bytes": 18092,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 14848,
+        "triangles": 594,
+        "cap": 600
       }
     },
     "walenkamp-bontekoestraat": {
@@ -218415,9 +218424,9 @@
       "lod2": {
         "sourceHash": "426b34f9a4e57d6e",
         "buildVersion": 6,
-        "bytes": 19296,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 15432,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "walenkamp-nova-zemblastraat": {
@@ -219478,9 +219487,9 @@
       "lod2": {
         "sourceHash": "71385877b7d00982",
         "buildVersion": 6,
-        "bytes": 17852,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 15124,
+        "triangles": 594,
+        "cap": 600
       }
     },
     "gulden-nigelle-aurikel": {
@@ -220649,9 +220658,9 @@
       "lod2": {
         "sourceHash": "b3a39d156d6fa73e",
         "buildVersion": 6,
-        "bytes": 20700,
-        "triangles": 780,
-        "cap": 800
+        "bytes": 17372,
+        "triangles": 594,
+        "cap": 600
       }
     },
     "gulden-nigelle-fresia": {
@@ -221646,9 +221655,9 @@
       "lod2": {
         "sourceHash": "62cc4047cc5fba1a",
         "buildVersion": 6,
-        "bytes": 20920,
-        "triangles": 796,
-        "cap": 800
+        "bytes": 74720,
+        "triangles": 4026,
+        "cap": 600
       }
     },
     "hamers-israelskade": {
@@ -222393,9 +222402,9 @@
       "lod2": {
         "sourceHash": "95ce7ba968291ca5",
         "buildVersion": 6,
-        "bytes": 16228,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 14568,
+        "triangles": 589,
+        "cap": 600
       }
     },
     "hamers-granaatstraat": {
@@ -223163,9 +223172,9 @@
       "lod2": {
         "sourceHash": "cd83b6171e0fd693",
         "buildVersion": 6,
-        "bytes": 15808,
-        "triangles": 798,
-        "cap": 800
+        "bytes": 12976,
+        "triangles": 595,
+        "cap": 600
       }
     },
     "hamers-jan-lievensstraat": {
@@ -224312,9 +224321,9 @@
       "lod2": {
         "sourceHash": "c04c95b10ccc55d7",
         "buildVersion": 6,
-        "bytes": 17936,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 15612,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "leliman-tugela-oost": {
@@ -225019,9 +225028,9 @@
       "lod2": {
         "sourceHash": "afd8994284e89fe7",
         "buildVersion": 6,
-        "bytes": 18676,
-        "triangles": 796,
-        "cap": 800
+        "bytes": 15384,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "epen-roelof-hartstraat": {
@@ -225596,9 +225605,9 @@
       "lod2": {
         "sourceHash": "de84f944425eada4",
         "buildVersion": 6,
-        "bytes": 14892,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 12308,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "epen-hobbemakade": {
@@ -226201,9 +226210,9 @@
       "lod2": {
         "sourceHash": "c05179d83d78166b",
         "buildVersion": 6,
-        "bytes": 15468,
-        "triangles": 800,
-        "cap": 800
+        "bytes": 12368,
+        "triangles": 599,
+        "cap": 600
       }
     },
     "epen-gerard-terborgstraat": {
@@ -226895,9 +226904,9 @@
       "lod2": {
         "sourceHash": "302a768ce9284304",
         "buildVersion": 6,
-        "bytes": 14816,
-        "triangles": 799,
-        "cap": 800
+        "bytes": 12772,
+        "triangles": 585,
+        "cap": 600
       }
     }
   }
