@@ -1,0 +1,425 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-amstelveenseweg",
+ "pand": "0363100012121640",
+ "brief": "scripts/landmarks/epen-amstelveenseweg-brief.md",
+ "signature": [
+  "amst-portiek",
+  "amst-bays",
+  "amst-lanterns",
+  "amst-canopy"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 11,
+   "centre": [
+    4.858083,
+    52.3493175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00847",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-89",
+   "bearing": 89,
+   "lengthM": 9.4,
+   "centre": [
+    4.858057,
+    52.348872
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-89",
+   "bearing": 89,
+   "lengthM": 9.4,
+   "centre": [
+    4.858051,
+    52.349
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-88",
+   "bearing": 88,
+   "lengthM": 9.2,
+   "centre": [
+    4.8580445,
+    52.3491275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-89",
+   "bearing": 89,
+   "lengthM": 8.7,
+   "centre": [
+    4.858064,
+    52.348747
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-89",
+   "bearing": 89,
+   "lengthM": 7,
+   "centre": [
+    4.8580385,
+    52.3492455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00845",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-269",
+   "bearing": 269,
+   "lengthM": 6.2,
+   "centre": [
+    4.8578965,
+    52.34932
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00680",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-306",
+   "bearing": 306,
+   "lengthM": 5.3,
+   "centre": [
+    4.8579696,
+    52.3493685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01003",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-89",
+   "bearing": 89,
+   "lengthM": 5,
+   "centre": [
+    4.8580779,
+    52.3488085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-89",
+   "bearing": 89,
+   "lengthM": 5,
+   "centre": [
+    4.8580651,
+    52.3490645
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000012_pano_0000_006146",
+   "capturedAt": "2016-08-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-89",
+   "bearing": 89,
+   "lengthM": 4.9,
+   "centre": [
+    4.858059,
+    52.349192
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-89",
+   "bearing": 89,
+   "lengthM": 4.9,
+   "centre": [
+    4.858072,
+    52.348936
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-89",
+   "bearing": 89,
+   "lengthM": 4.8,
+   "centre": [
+    4.85806,
+    52.3486605
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002120_pano_0000_005643",
+   "capturedAt": "2021-04-28",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-269",
+   "bearing": 269,
+   "lengthM": 4.3,
+   "centre": [
+    4.85791,
+    52.3490615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00674",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-269",
+   "bearing": 269,
+   "lengthM": 4.3,
+   "centre": [
+    4.857929,
+    52.3486795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00666",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-269",
+   "bearing": 269,
+   "lengthM": 4.3,
+   "centre": [
+    4.857923,
+    52.3488055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00669",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "amst-portiek",
+     "kind": "window-shape",
+     "where": "the portieken: paired dark doors at each party line in a recess between canted bays, narrow stair lights half a storey between the window rows above them",
+     "approxSizeM": [
+      3.4,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "portiekLayout (as the Bertelmanplein block): a door pair 2.3 m apart astride every interior pand seam, each under stairLights 0.62 x 1.5 m",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-casements",
+     "kind": "window-shape",
+     "where": "cream casements set in on five rows, the top row shorter",
+     "approxSizeM": [
+      1.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "how": "set-in three-light openings on a centred 2.4 m grid with 16 cm reveals; canted bay facets take one window each",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-bays",
+     "kind": "other",
+     "where": "canted bays rising from the ground through all five storeys",
+     "approxSizeM": [
+      3,
+      15
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline: each facet a run with one window per storey",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-lanterns",
+     "kind": "lamp",
+     "where": "six-sided dark iron lanterns, elongated with pointed ends, flat on the wall over each portiek door",
+     "approxSizeM": [
+      0.36,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "hexLantern: a six-sided prism with cone ends, 0.36 x 0.8 m, centred 3.75 m up over each kept door",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-coping",
+     "kind": "other",
+     "where": "the parapet under a red tiled coping, flat roof behind",
+     "approxSizeM": [
+      30,
+      0.5
+     ],
+     "plan": "modelled",
+     "how": "the flats kit soldier band and coping in the tile colour; 3DBAG flat decks",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks over the parapet",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "one stack per pand at its centroid (positions not surveyed)",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-vents",
+     "kind": "other",
+     "where": "small dark square vents (about 0.3 m) on the canted bays beside the windows",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m dark squares; drawn they would be flat stickers"
+     },
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    },
+    {
+     "id": "amst-canopy",
+     "kind": "canopy",
+     "where": "thin flat canopy over each door pair on the Amstelveenseweg",
+     "approxSizeM": [
+      3.6,
+      0.15
+     ],
+     "plan": "modelled",
+     "how": "decor1921: a 3.6 x 0.6 m slab at 2.55-2.7 m over each kept pair on fronts facing 255-285 degrees",
+     "seenIn": "recording_2025-07-29_13-17-11_00669"
+    }
+   ]
+  },
+  {
+   "tag": "w17-269",
+   "bearing": 269,
+   "lengthM": 4.2,
+   "centre": [
+    4.857916,
+    52.348933
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00672",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-269",
+   "bearing": 269,
+   "lengthM": 4.2,
+   "centre": [
+    4.857903,
+    52.349189
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00677",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-268",
+   "bearing": 268,
+   "lengthM": 4.1,
+   "centre": [
+    4.857913,
+    52.3489975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00673",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-269",
+   "bearing": 269,
+   "lengthM": 4.1,
+   "centre": [
+    4.857907,
+    52.3491255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00676",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-270",
+   "bearing": 270,
+   "lengthM": 4.1,
+   "centre": [
+    4.8579195,
+    52.3488695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00670",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10182)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

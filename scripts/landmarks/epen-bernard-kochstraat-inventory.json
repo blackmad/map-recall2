@@ -1,0 +1,301 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-bernard-kochstraat",
+ "pand": "0363100012064901",
+ "brief": "scripts/landmarks/epen-bernard-kochstraat-brief.md",
+ "signature": [
+  "koch-portiek",
+  "koch-bays",
+  "koch-lanterns",
+  "koch-coping"
+ ],
+ "walls": [
+  {
+   "tag": "w01-35",
+   "bearing": 35,
+   "lengthM": 11.1,
+   "centre": [
+    4.8581845,
+    52.3494325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01115",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-305",
+   "bearing": 305,
+   "lengthM": 10.2,
+   "centre": [
+    4.858349,
+    52.3491445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-215",
+   "bearing": 215,
+   "lengthM": 8,
+   "centre": [
+    4.8582205,
+    52.3493085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00679",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "koch-portiek",
+     "kind": "window-shape",
+     "where": "the portieken: paired dark doors at each party line in a recess between canted bays, narrow stair lights half a storey between the window rows above them",
+     "approxSizeM": [
+      3.4,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "portiekLayout (as the Bertelmanplein block): a door pair 2.3 m apart astride every interior pand seam, each under stairLights 0.62 x 1.5 m",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-casements",
+     "kind": "window-shape",
+     "where": "cream casements set in on five rows, the top row shorter",
+     "approxSizeM": [
+      1.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "how": "set-in three-light openings on a centred 2.4 m grid with 16 cm reveals; canted bay facets take one window each",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-bays",
+     "kind": "other",
+     "where": "canted bays rising from the ground through all five storeys",
+     "approxSizeM": [
+      3,
+      15
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline: each facet a run with one window per storey",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-lanterns",
+     "kind": "lamp",
+     "where": "six-sided dark iron lanterns, elongated with pointed ends, flat on the wall over each portiek door",
+     "approxSizeM": [
+      0.36,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "hexLantern: a six-sided prism with cone ends, 0.36 x 0.8 m, centred 3.75 m up over each kept door",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-coping",
+     "kind": "other",
+     "where": "the parapet under a red tiled coping, flat roof behind",
+     "approxSizeM": [
+      30,
+      0.5
+     ],
+     "plan": "modelled",
+     "how": "the flats kit soldier band and coping in the tile colour; 3DBAG flat decks",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks over the parapet",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "one stack per pand at its centroid (positions not surveyed)",
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    },
+    {
+     "id": "koch-vents",
+     "kind": "other",
+     "where": "small dark square vents (about 0.3 m) on the canted bays beside the windows",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m dark squares; drawn they would be flat stickers"
+     },
+     "seenIn": "recording_2025-07-29_13-17-11_00679"
+    }
+   ]
+  },
+  {
+   "tag": "w04-125",
+   "bearing": 125,
+   "lengthM": 7.6,
+   "centre": [
+    4.858553,
+    52.349131
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00867",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-215",
+   "bearing": 215,
+   "lengthM": 7.6,
+   "centre": [
+    4.8581345,
+    52.3493555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00678",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-215",
+   "bearing": 215,
+   "lengthM": 6.5,
+   "centre": [
+    4.858422,
+    52.3492325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-305",
+   "bearing": 305,
+   "lengthM": 5.8,
+   "centre": [
+    4.8584365,
+    52.3491945
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002464_pano_0001_000598",
+   "capturedAt": "2022-03-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-35",
+   "bearing": 35,
+   "lengthM": 5.6,
+   "centre": [
+    4.858379,
+    52.3493495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01112",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-125",
+   "bearing": 125,
+   "lengthM": 5.3,
+   "centre": [
+    4.8586309,
+    52.3491985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00872",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-35",
+   "bearing": 35,
+   "lengthM": 5.2,
+   "centre": [
+    4.8586185,
+    52.3492465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01108",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-216",
+   "bearing": 216,
+   "lengthM": 4.5,
+   "centre": [
+    4.858286,
+    52.349268
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-35",
+   "bearing": 35,
+   "lengthM": 4.5,
+   "centre": [
+    4.8585319,
+    52.3492835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01109",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-216",
+   "bearing": 216,
+   "lengthM": 4.4,
+   "centre": [
+    4.8583485,
+    52.3492535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10182)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

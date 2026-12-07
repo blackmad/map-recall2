@@ -1,6 +1,19 @@
 /** Lane blocks-epen-bertelman-20261207: J.C. van Epen's Bertelmanplein block (ordekaart 10180, 1921). Brick read off the
  * 2025 rectified crops (medians #6b6c69-#877b70 in shade and overcast, the sunlit 2022 crop much lighter), drawn warm as the
  * contact sheet reads it; without tags the city look re-dresses the palette. */
+/** Lane blocks-epen-bertelman2-20261207: J.C. van Epen's 1926 block (ordekaart 10179, rijksmonument 504924). The 2025 crops
+ * are desaturated with a cyan cast (brick medians #6d6763-#827a7a on epen-des-presstraat w01-305, ground band #515153, door
+ * #253334); the brick drawn purple-brown at that lightness, the register's red pantiles as the w02-37 thumb reads them. */
+const EPEN_1926_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#685550', why: 'the purple-brown brick (w01-305 medians #6d6763-#827a7a, warmed off the cyan cast; cooled on the camera-matched sheet)'},
+  greyBrick: {slot: 'brick', measured: '#574745', why: 'palette name only: the darker brick ground storey and door surrounds (w01-305 #515153)'},
+  frame: {slot: 'frame', measured: '#ece7d8', why: 'the cream-white window frames'},
+  stone: {slot: 'frame', measured: '#ece7d8', why: 'palette name only: the cream door frames'},
+  slate: {slot: 'roofTile', measured: '#874c3e', why: 'palette name only: the red pantile saddle roofs (register; w02-37) and the eaves band'},
+  concrete: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: unused flat pieces'},
+  dark: {slot: 'door', measured: '#24332f', why: 'the dark green doors and chimney caps (w01-305 door median #253334)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 const EPEN_BERTELMAN_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#7c6256', why: 'the red-brown brick (2025 crops w01-215, w10-171, w07-337; drawn warmer than the shaded medians)'},
   greyBrick: {slot: 'brick', measured: '#5a4a44', why: 'palette name only: the darker brick plinth band'},
@@ -728,6 +741,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'epen-krusemanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanplein': EPEN_BERTELMAN_TAGS,
+  'epen-amstelveenseweg': EPEN_BERTELMAN_TAGS,
+  'epen-bernard-kochstraat': EPEN_BERTELMAN_TAGS,
+  'epen-willaertstraat': EPEN_BERTELMAN_TAGS,
+  'epen-lastmankade': EPEN_1926_TAGS,
+  'epen-des-presstraat': EPEN_1926_TAGS,
+  'epen-bertelmanplein-west': EPEN_1926_TAGS,
   'kuipers-vaartstraat': KUIPERS_VEER_TAGS,
   'kuipers-vlietstraat': KUIPERS_VEER_TAGS,
   'kuipers-lutmastraat': KUIPERS_TALMA_TAGS,

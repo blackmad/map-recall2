@@ -444,3 +444,40 @@ test('stripDormer: a boarded front behind the wall with set-in lights, cheeks ba
   // the lights are set in behind the front, inside their openings
   assert.ok(glass.length > 0 && glass.every(([x, y, z]) => z < -1.6 - 0.05 && y >= 7.0 - 1e-6 && y <= 8.1 + 1e-6 && ((x >= 1.75 && x <= 4.25) || (x >= 5.75 && x <= 8.25))));
 });
+
+// lane blocks-epen-bertelman2-20261207: Van Epen's 1926 Bertelmanplein block (door groups at the party lines) and the arch head
+test('layout1926: a door pair either side of each interior seam, one wide window per house clear of the groups, a seamless run on the 2.9 m grid', async () => {
+  const {layout1926, DOOR_HALF} = await import('./epen-bertelman-builder');
+  const a = layout1926({len: 20}, [6.6, 13.3]);
+  assert.deepEqual(a.doors.map(v => +v.toFixed(2)), [6.6 - DOOR_HALF, 6.6 + DOOR_HALF, 13.3 - DOOR_HALF, 13.3 + DOOR_HALF].map(v => +v.toFixed(2)));
+  for (const d of a.doors) assert.ok(Math.min(...[6.6, 13.3].map(v => Math.abs(d - v))) - 0.85 / 2 >= 0.12);   // each door on one piece
+  const wins = a.cols.filter(c => !a.doors.includes(c));
+  assert.equal(wins.length, 3);
+  for (const c of wins) assert.ok(a.doors.every(d => Math.abs(c - d) >= 1.95 / 2 + 0.85 / 2 + 0.3));
+  assert.equal(layout1926({len: 18}, [6, 12]).cols.length, 7);           // a 6 m house keeps its window
+  assert.deepEqual(layout1926({len: 4}, [3.0]).doors, []);              // a pair that does not fit the run stays out
+  assert.equal(layout1926({len: 2.2}, []).cols.length, 1);
+  assert.equal(layout1926({len: 8.6}, []).cols.length, 3);
+});
+
+test('grounded: a ground surface over y = 0 comes down to it; walls and lower grounds are untouched', async () => {
+  const {grounded} = await import('./epen-bertelman-builder');
+  const src = {surfaces: [
+    {type: 'GroundSurface', rings: [[[0, 1.06, 0], [1, 1.06, 0], [1, 1.06, 1]]]},
+    {type: 'GroundSurface', rings: [[[0, -0.2, 0], [1, -0.2, 0], [1, -0.2, 1]]]},
+    {type: 'WallSurface', rings: [[[0, 0, 0], [1, 0, 0], [1, 9, 0], [0, 9, 0]]]},
+  ]};
+  const g = grounded(src);
+  assert.ok(g.surfaces[0].rings[0].every(p => p[1] === 0));
+  assert.deepEqual(g.surfaces.slice(1), src.surfaces.slice(1));
+});
+
+test('halfRing: a closed half-annulus on its diameter, within its outer radius', async () => {
+  const {halfRing} = await import('./epen-bertelman-builder');
+  const g = halfRing(0.9, 1.15, 0.04);
+  g.computeBoundingBox();
+  const bb = g.boundingBox!;
+  assert.ok(Math.abs(bb.min.y) < 1e-6 && Math.abs(bb.max.y - 1.15) < 1e-6);
+  assert.ok(Math.abs(bb.max.x - 1.15) < 1e-6 && Math.abs(bb.min.x + 1.15) < 1e-6);
+  assert.ok(Math.abs(bb.max.z - 0.04) < 1e-6);
+});

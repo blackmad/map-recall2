@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-des-presstraat",
+ "pand": "0363100012132068",
+ "brief": "scripts/landmarks/epen-des-presstraat-brief.md",
+ "signature": [
+  "pres-roof",
+  "pres-doors",
+  "pres-corners",
+  "pres-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-305",
+   "bearing": 305,
+   "lengthM": 14,
+   "centre": [
+    4.860241,
+    52.3498885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00982",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pres-doors",
+     "kind": "window-shape",
+     "where": "dark green glazed doors grouped two or three at each party line in a dark-brick surround, under a narrow two-light window on each storey",
+     "approxSizeM": [
+      1.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "layout1926: one 1.85 m two-leaf door opening at every interior pand seam, a 1.15 m two-light window over it on each storey, a dark-brick surround (jambs and head, 3 cm proud)",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-windows",
+     "kind": "window-shape",
+     "where": "cream windows, a wide one with ladder-divided side lights at each house middle on every storey",
+     "approxSizeM": [
+      1.95,
+      1.55
+     ],
+     "plan": "simplified",
+     "how": "one 1.95 m three-light opening per house middle per storey; the ladder side lights read as the outer lights",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-ground",
+     "kind": "other",
+     "where": "the ground storey in darker brick",
+     "approxSizeM": [
+      30,
+      2.45
+     ],
+     "plan": "modelled",
+     "how": "groundBand 2.45 m in the dark plinth brick",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-roof",
+     "kind": "other",
+     "where": "saddle roofs of red pantiles behind a thin eaves gutter, three storeys of wall",
+     "approxSizeM": [
+      30,
+      3.5
+     ],
+     "plan": "modelled",
+     "how": "3DBAG roof planes in the measured tile colour, the kit eaves band at the wall head",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-corners",
+     "kind": "other",
+     "where": "bowed corners carrying the eaves round",
+     "approxSizeM": [
+      6,
+      8.4
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline: each facet a run with one window per storey",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-chimneys",
+     "kind": "other",
+     "where": "brick chimneys at regular intervals on the street slope near the eaves",
+     "approxSizeM": [
+      0.6,
+      1.6
+     ],
+     "plan": "simplified",
+     "how": "chimneys1926: one 0.6 x 0.5 m stack per house 1.4 m in from its longest street edge, capped",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-lintels",
+     "kind": "other",
+     "where": "brick soldier lintels over the windows and dark brick sills",
+     "approxSizeM": [
+      1.9,
+      0.2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a brick course; the reveal shadow carries the opening"
+     },
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-arch",
+     "kind": "window-shape",
+     "where": "round-arched portiek heads over the door groups on the short sides",
+     "approxSizeM": [
+      2.3,
+      1.2
+     ],
+     "plan": "simplified",
+     "how": "decor1926: a dark-brick half-ring over the door surround on fronts facing 20-50 and 200-230 degrees",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    },
+    {
+     "id": "pres-oriel",
+     "kind": "other",
+     "where": "a triangular oriel over all storeys at the Bertelmanstraat / Des Presstraat corner, the wall above raised",
+     "approxSizeM": [
+      3,
+      10
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline and wall pieces",
+     "seenIn": "recording_2025-07-30_07-40-42_00982"
+    }
+   ]
+  },
+  {
+   "tag": "w02-37",
+   "bearing": 37,
+   "lengthM": 13.8,
+   "centre": [
+    4.8604495,
+    52.349952
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01003",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-126",
+   "bearing": 126,
+   "lengthM": 12.4,
+   "centre": [
+    4.8603315,
+    52.3498415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01434",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-125",
+   "bearing": 125,
+   "lengthM": 8.3,
+   "centre": [
+    4.860496,
+    52.3498845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01432",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-215",
+   "bearing": 215,
+   "lengthM": 8,
+   "centre": [
+    4.8602305,
+    52.3498165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00976",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-301",
+   "bearing": 301,
+   "lengthM": 6.1,
+   "centre": [
+    4.8603225,
+    52.3499635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00983",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10179)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 504924",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/504924",
+   "licence": "CC0"
+  }
+ ]
+}

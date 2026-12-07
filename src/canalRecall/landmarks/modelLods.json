@@ -8612,5 +8612,82 @@
    "triangles": 794,
    "cap": 800
   }
+ },
+ "epen-amstelveenseweg": {
+  "sourceHash": "23b595cb6ed92ecc",
+  "buildVersion": 2,
+  "bytes": 73372,
+  "triangles": 4704,
+  "lod2": {
+   "sourceHash": "23b595cb6ed92ecc",
+   "buildVersion": 6,
+   "bytes": 14648,
+   "triangles": 797,
+   "cap": 800
+  }
+ },
+ "epen-bernard-kochstraat": {
+  "sourceHash": "eca8c774f4a643fc",
+  "buildVersion": 2,
+  "bytes": 64460,
+  "triangles": 3851,
+  "lod2": {
+   "sourceHash": "eca8c774f4a643fc",
+   "buildVersion": 6,
+   "bytes": 29920,
+   "triangles": 1492
+  }
+ },
+ "epen-willaertstraat": {
+  "sourceHash": "9423051c3118c98a",
+  "buildVersion": 2,
+  "bytes": 95636,
+  "triangles": 6365,
+  "lod2": {
+   "sourceHash": "9423051c3118c98a",
+   "buildVersion": 6,
+   "bytes": 15004,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "epen-lastmankade": {
+  "sourceHash": "ec77e934c9a32989",
+  "buildVersion": 2,
+  "bytes": 54840,
+  "triangles": 3163,
+  "lod2": {
+   "sourceHash": "ec77e934c9a32989",
+   "buildVersion": 6,
+   "bytes": 18764,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "epen-des-presstraat": {
+  "sourceHash": "19589746a74997ae",
+  "buildVersion": 2,
+  "bytes": 35464,
+  "triangles": 1805,
+  "lod2": {
+   "sourceHash": "19589746a74997ae",
+   "buildVersion": 6,
+   "bytes": 19700,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "epen-bertelmanplein-west": {
+  "sourceHash": "1a9ce257a417999a",
+  "buildVersion": 2,
+  "bytes": 45444,
+  "triangles": 2586,
+  "lod2": {
+   "sourceHash": "1a9ce257a417999a",
+   "buildVersion": 6,
+   "bytes": 19336,
+   "triangles": 800,
+   "cap": 800
+  }
  }
 }
