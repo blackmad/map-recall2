@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T18:58:21.852Z",
+ "generatedAt": "2026-12-07T21:32:21.013Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 849,
+ "headline": 857,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 705,
-   "counts": 691,
+   "models": 713,
+   "counts": 699,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 777,
+  "legacy-gallery": 785,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11663,6 +11663,189 @@
     "0363100012136264",
     "0363100012122894",
     "0363100012130190"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwen-amstel-waalstraat",
+   "name": "Van den Nieuwen Amstel complex, Waalstraat 40-46, Jekerstraat 4-8 and Churchill-laan 41-45",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012072417",
+    "0363100012085576",
+    "0363100012095896",
+    "0363100012104794",
+    "0363100012107005",
+    "0363100012119672",
+    "0363100012119685",
+    "0363100012133840",
+    "0363100012079080",
+    "0363100012135703"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwen-amstel-churchill-oost",
+   "name": "Van den Nieuwen Amstel complex, Churchill-laan 47-75",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012065286",
+    "0363100012068435",
+    "0363100012071814",
+    "0363100012076269",
+    "0363100012086262",
+    "0363100012093610",
+    "0363100012095749",
+    "0363100012103283",
+    "0363100012103962",
+    "0363100012104175",
+    "0363100012115233",
+    "0363100012133150",
+    "0363100012141009"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwen-amstel-churchill-west",
+   "name": "Van den Nieuwen Amstel complex, Churchill-laan 77-97",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012083108",
+    "0363100012104128",
+    "0363100012139773",
+    "0363100012149251",
+    "0363100012073863",
+    "0363100012110265",
+    "0363100012127182",
+    "0363100012151764"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:nieuwen-amstel-maasstraat",
+   "name": "Van den Nieuwen Amstel complex, Churchill-laan 99-113 and Maasstraat 27-31",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076445",
+    "0363100012092692",
+    "0363100012100587",
+    "0363100012120364",
+    "0363100012122942",
+    "0363100012133952",
+    "0363100012135457",
+    "0363100012138195",
+    "0363100012146700",
+    "0363100012147312",
+    "0363100012108338"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:baanders-roosevelt-oost",
+   "name": "Baanders complex, Rooseveltlaan 69-99",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012119692",
+    "0363100012072073",
+    "0363100012113192",
+    "0363100012130523",
+    "0363100012116515",
+    "0363100012098758",
+    "0363100012067807",
+    "0363100012086352"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:baanders-roosevelt-midden",
+   "name": "Baanders complex, Rooseveltlaan 101-131",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012150153",
+    "0363100012078541",
+    "0363100012102545",
+    "0363100012093800",
+    "0363100012127609",
+    "0363100012138155",
+    "0363100012084707",
+    "0363100012066407"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:baanders-roosevelt-west",
+   "name": "Baanders complex, Rooseveltlaan 133-163",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012128805",
+    "0363100012087434",
+    "0363100012124240",
+    "0363100012146230",
+    "0363100012131383",
+    "0363100012128446",
+    "0363100012094837",
+    "0363100012071451"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:baanders-roosevelt-maasstraat",
+   "name": "Baanders complex, Rooseveltlaan 165-189, Maasstraat 135-151",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012112338",
+    "0363100012095575",
+    "0363100012080589",
+    "0363100012063082",
+    "0363100012068086",
+    "0363100012117805",
+    "0363100012123521",
+    "0363100012101808",
+    "0363100012125360",
+    "0363100012114223",
+    "0363100012088708",
+    "0363100012148277",
+    "0363100012072751"
    ],
    "namedPoi": true,
    "rideVisible": false,
