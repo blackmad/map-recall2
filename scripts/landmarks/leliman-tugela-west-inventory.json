@@ -1,0 +1,223 @@
+{
+ "schemaVersion": 1,
+ "id": "leliman-tugela-west",
+ "pand": "0363100012107351",
+ "brief": "scripts/landmarks/leliman-tugela-west-brief.md",
+ "signature": [
+  "wt-eaves",
+  "wt-frieze",
+  "wt-windows",
+  "wt-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-334",
+   "bearing": 334,
+   "lengthM": 36.5,
+   "centre": [
+    4.920646,
+    52.355642
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01820",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "wt-eaves",
+     "kind": "other",
+     "where": "very deep eaves along every street front: a white boarded soffit about 1.2 m out with an ochre fascia board",
+     "approxSizeM": [
+      30,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01820",
+     "how": "per wall piece: a white box 0.2 m deep from 0.4 m inside the wall to 1.2 m out at the eaves, an ochre fascia 0.34 m tall on its edge, carried past the line ends"
+    },
+    {
+     "id": "wt-frieze",
+     "kind": "other",
+     "where": "a frieze of darker brick headers in a lattice under the eaves, the top-storey windows cut into it, over a toothed corbel course",
+     "approxSizeM": [
+      30,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01820",
+     "how": "a darker brick band from 1.25 m under the eaves (scaled) and a 14 cm corbel strip 7 cm proud at its foot; the lattice drawn as the darker tone"
+    },
+    {
+     "id": "wt-windows",
+     "kind": "window-shape",
+     "where": "two-light and single windows with deep ochre outer frames and white sashes with top lights, set in",
+     "approxSizeM": [
+      1.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01820",
+     "how": "set-in openings 0.18 m deep, ochre 10 cm frames, white mullion and transom (new opening barCol), positions read off the crop in metres"
+    },
+    {
+     "id": "wt-dormers",
+     "kind": "other",
+     "where": "dormers on the pantile roof, white fronts with a two-light window, flat ochre-edged caps",
+     "approxSizeM": [
+      2.3,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01820",
+     "how": "stripDormer per dormer position read off the crop, white front and cheeks, ochre cap, fitted to the 3DBAG roof slope"
+    },
+    {
+     "id": "wt-doors",
+     "kind": "window-shape",
+     "where": "pairs of green doors with top lights in ochre frames at each stair",
+     "approxSizeM": [
+      1.7,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01820",
+     "how": "set-in door pairs 0.25 m deep, green back, ochre frame, transom"
+    }
+   ]
+  },
+  {
+   "tag": "w02-153",
+   "bearing": 153,
+   "lengthM": 23.7,
+   "centre": [
+    4.9207876,
+    52.3555995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; nothing beyond the storey windows"
+  },
+  {
+   "tag": "w03-243",
+   "bearing": 243,
+   "lengthM": 16,
+   "centre": [
+    4.920461,
+    52.355504
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01798",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws-hip",
+     "kind": "other",
+     "where": "the corner house rises a storey over the three-storey Spitskopstraat row under a hipped pantile roof with one dormer",
+     "approxSizeM": [
+      8,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01798",
+     "how": "the 3DBAG hipped roof kept in red tile; the eaves box and frieze drawn at the corner house's own eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w04-61",
+   "bearing": 61,
+   "lengthM": 8.5,
+   "centre": [
+    4.9205855,
+    52.3555055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01823",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; nothing beyond the storey windows"
+  },
+  {
+   "tag": "w05-153",
+   "bearing": 153,
+   "lengthM": 7.7,
+   "centre": [
+    4.9205655,
+    52.355456
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01785",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "wr-canopy-w05-153",
+     "kind": "canopy",
+     "where": "an ochre boarded canopy on small stone brackets over the ground-floor lights of the end house by the Smitstraat",
+     "approxSizeM": [
+      5,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01750",
+     "how": "an ochre box 0.42 m out at 2.9-3.1 m with light stone brackets every 0.85 m"
+    }
+   ]
+  },
+  {
+   "tag": "w06-153",
+   "bearing": 153,
+   "lengthM": 4.6,
+   "centre": [
+    4.9205848,
+    52.3555484
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01785",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "x01-243",
+   "bearing": 243,
+   "lengthM": 34,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01785",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "Spitskopstraat three-storey middle (leliman-tmp-sw w01-243)",
+   "items": [
+    {
+     "id": "ws-three",
+     "kind": "other",
+     "where": "three storeys under the eaves, wide three-light windows and single lights, two stairs with landing lights, no frieze",
+     "approxSizeM": [
+      34,
+      9.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01785",
+     "how": "explicit layout off the crop; three-storey stretches keep the storey heights and drop the frieze"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 12971)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

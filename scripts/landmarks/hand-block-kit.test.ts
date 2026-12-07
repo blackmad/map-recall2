@@ -525,3 +525,18 @@ test('houseModule upPair: each wide upstairs light becomes two 1.1 m single ligh
   // the ground storey is the mirrored module either way
   assert.deepEqual(pair.filter(w => w.y[0] <= 3).map(w => w.s), houseModule(10, 18.5, 6.4, true).filter(w => w.y[0] <= 3).map(w => w.s));
 });
+
+// ---- glazing bar colour (lane blocks-leliman-tugela-20261207) -----------------------------------------------------------
+import {face, opening} from './modern-front-kit';
+
+test('opening barCol: absent or equal to the frame draws as before; set, only the glazing bars change colour', () => {
+  const F = {f: {origin: [0, 0] as [number, number], tangent: [1, 0] as [number, number], n: [0, 1] as [number, number]}, len: 6};
+  const draw = (o: Parameters<typeof opening>[6]) => { const r = recorder(); opening(r.b, face(F, 0, 4, 'brick'), 3, 1, 1.8, 2, o); return r; };
+  const o = {frame: 'ochre', cols: 2, bars: [1.4], edge: 0.1} as const;
+  const a = draw(o), same = draw({...o, barCol: 'ochre'}), w = draw({...o, barCol: 'frame'});
+  assert.deepEqual(same.log, a.log);
+  assert.equal(w.log.length, a.log.length);
+  // four frame strips stay ochre; the mullion and the transom turn white
+  assert.equal(w.log.filter(l => l.includes(':frame:')).length, 2);
+  assert.equal(w.log.filter(l => l.includes(':ochre:')).length, 4);
+});

@@ -1,0 +1,366 @@
+{
+ "schemaVersion": 1,
+ "id": "leliman-tugela-oost",
+ "pand": "0363100012236876",
+ "brief": "scripts/landmarks/leliman-tugela-oost-brief.md",
+ "signature": [
+  "om-eaves",
+  "om-frieze",
+  "ob-oriel-w13-243",
+  "om-windows",
+  "ob-gable-crest"
+ ],
+ "walls": [
+  {
+   "tag": "w01-63",
+   "bearing": 63,
+   "lengthM": 50.2,
+   "centre": [
+    4.9219,
+    52.3557875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01843",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "om-eaves",
+     "kind": "other",
+     "where": "very deep eaves along every street front: a white boarded soffit about 1.2 m out with an ochre fascia board",
+     "approxSizeM": [
+      30,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "per wall piece: a white box 0.2 m deep from 0.4 m inside the wall to 1.2 m out at the eaves, an ochre fascia 0.34 m tall on its edge, carried past the line ends"
+    },
+    {
+     "id": "om-frieze",
+     "kind": "other",
+     "where": "a frieze of darker brick headers in a lattice under the eaves, the top-storey windows cut into it, over a toothed corbel course",
+     "approxSizeM": [
+      30,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "a darker brick band from 1.25 m under the eaves (scaled) and a 14 cm corbel strip 7 cm proud at its foot; the lattice drawn as the darker tone"
+    },
+    {
+     "id": "om-windows",
+     "kind": "window-shape",
+     "where": "two-light and single windows with deep ochre outer frames and white sashes with top lights, set in",
+     "approxSizeM": [
+      1.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "set-in openings 0.18 m deep, ochre 10 cm frames, white mullion and transom (new opening barCol), positions read off the crop in metres"
+    },
+    {
+     "id": "om-dormers",
+     "kind": "other",
+     "where": "dormers on the pantile roof, white fronts with a two-light window, flat ochre-edged caps",
+     "approxSizeM": [
+      2.3,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "stripDormer per dormer position read off the crop, white front and cheeks, ochre cap, fitted to the 3DBAG roof slope"
+    },
+    {
+     "id": "om-doors",
+     "kind": "window-shape",
+     "where": "pairs of green doors with top lights in ochre frames at each stair",
+     "approxSizeM": [
+      1.7,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "set-in door pairs 0.25 m deep, green back, ochre frame, transom"
+    },
+    {
+     "id": "om-gate",
+     "kind": "window-shape",
+     "where": "a green panelled double door in a light natural-stone surround",
+     "approxSizeM": [
+      2.1,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "a set-in green double door 0.3 m deep with a 12 cm green frame and transom; the stone surround drawn as the plain stone-framed doors beside it"
+    },
+    {
+     "id": "om-stair",
+     "kind": "window-shape",
+     "where": "stair columns of small lights at the half landings, one pair under a brick arch",
+     "approxSizeM": [
+      0.75,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01843",
+     "how": "landing lights between the storey rows, single or a pair 0.66 m apart"
+    }
+   ]
+  },
+  {
+   "tag": "w02-154",
+   "bearing": 154,
+   "lengthM": 30.5,
+   "centre": [
+    4.9218676,
+    52.355526
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01719",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "same front language as w01-63 (eaves, frieze, windows, doors, dormers), layout read in metres"
+  },
+  {
+   "tag": "w03-333",
+   "bearing": 333,
+   "lengthM": 16.1,
+   "centre": [
+    4.9217375,
+    52.355572
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_13-17-06_00497",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w04-245",
+   "bearing": 245,
+   "lengthM": 15.2,
+   "centre": [
+    4.921805,
+    52.3557425
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w05-333",
+   "bearing": 333,
+   "lengthM": 12.2,
+   "centre": [
+    4.9214975,
+    52.35591
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01833",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w06-333",
+   "bearing": 333,
+   "lengthM": 12.1,
+   "centre": [
+    4.9216535,
+    52.355963
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01835",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w07-153",
+   "bearing": 153,
+   "lengthM": 11.5,
+   "centre": [
+    4.92155,
+    52.3558405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01844",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-248",
+   "bearing": 248,
+   "lengthM": 10.8,
+   "centre": [
+    4.9217205,
+    52.355847
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01829",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w09-240",
+   "bearing": 240,
+   "lengthM": 8.5,
+   "centre": [
+    4.9218896,
+    52.3556498
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01723",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-155",
+   "bearing": 155,
+   "lengthM": 7.4,
+   "centre": [
+    4.921603,
+    52.3554435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01727",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-288",
+   "bearing": 288,
+   "lengthM": 6.5,
+   "centre": [
+    4.9215265,
+    52.355495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w12-333",
+   "bearing": 333,
+   "lengthM": 4.6,
+   "centre": [
+    4.9218911,
+    52.3556075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01841",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "w13-243",
+   "bearing": 243,
+   "lengthM": 4.5,
+   "centre": [
+    4.9215389,
+    52.355447
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01749",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "ob-oriel-w13-243",
+     "kind": "window-shape",
+     "where": "two-storey ochre canted oriels with a zinc cap on stone corbels round the gabled forecourt at the Smitstraat",
+     "approxSizeM": [
+      2.8,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_09-22-37_01749",
+     "how": "cantedBayOn from 3.6 to 9.2 m on a stone corbel, brick body, ochre trim, white sashes, a zinc band at the top"
+    }
+   ]
+  },
+  {
+   "tag": "w14-334",
+   "bearing": 334,
+   "lengthM": 4.4,
+   "centre": [
+    4.921607,
+    52.355525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or a short return; storey windows only"
+  },
+  {
+   "tag": "x01-152",
+   "bearing": 152,
+   "lengthM": 8.4,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_09-22-37_01748",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "forecourt gable (leliman-tmp-bend w04-152)",
+   "items": [
+    {
+     "id": "ob-gable-crest",
+     "kind": "crest",
+     "where": "a monogram stone in a wreath at the top of the forecourt gable",
+     "approxSizeM": [
+      1.4,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01748",
+     "how": "a light stone lozenge 1.4 x 1.3 m under the 3DBAG apex on a stone ledge"
+    },
+    {
+     "id": "ob-gable",
+     "kind": "other",
+     "where": "the brick gable over the forecourt centre with a passage door under the oriel",
+     "approxSizeM": [
+      8.4,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_09-22-37_01748",
+     "how": "the 3DBAG gable kept in brick; the oriel and the door pair below it drawn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 12971)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

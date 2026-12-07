@@ -124,6 +124,23 @@ const WALENKAMP_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'bitumen', measured: '#4a4c4e', why: 'palette name only: the flat roof decks'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-leliman-tugela-20261207: J.H.W. Leliman's Transvaalbuurt block (ordekaart 12971, 1919-21), one palette for the
+ * two parts. The 2025-06-20 crops are sunlit and warm (brick #6f5047-#8a6a5e in shade on west w01-334 and oost w01-63,
+ * lighter in sun); the frames a deep ochre, the sashes white. */
+const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6e5048', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50)'},
+  greyBrick: {slot: 'brick', measured: '#4f3d3a', why: 'the darker header lattice of the frieze under the eaves and its corbel course (w02-154 #4a3b39-#5a4744)'},
+  ochre: {slot: 'frame', measured: '#b98a2e', why: 'the ochre outer window frames, door frames and oriel frames (w02-154 #b48a34-#c99a3d sunlit)'},
+  pink: {slot: 'paint', measured: '#b98a2e', why: 'palette name only: the ochre eaves fascia, dormer caps and canopies, the same paint as the frames (leliman-tmp-bend w06-149 canopy #c39432)'},
+  stone: {slot: 'stucco', measured: '#ebe8df', why: 'the white boarded eaves soffit and the dormer fronts (w01-63 soffit #e6e4da)'},
+  frame: {slot: 'frame', measured: '#ebe8df', why: 'the white sashes and glazing bars'},
+  green: {slot: 'door', measured: '#2f5a48', why: 'the green doors and the panelled double door (w02-154 doors #2f4a33; w01-63 gate #2f6d5c)'},
+  concrete: {slot: 'stone', measured: '#c9c5bb', why: 'the light natural-stone door surrounds and oriel corbels (w01-63 #c2c3bd)'},
+  red: {slot: 'roofTile', measured: '#b0583d', why: 'the red-orange pantile roofs (w10-155, w13-243 thumbs)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat roof decks behind the slopes'},
+  blue: {slot: 'slate', measured: '#8c9396', why: 'the zinc caps of the corner oriels (w13-243)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-lippits-israels-20261207: M.J.E. Lippits & N.H.W. Scholte's complex (ordekaart 10727, 1922), one palette for the
  * five fronts. The 2025 crops share Stuyt's cyan cast next door (white frames #aec9cc): brick #958f86-#a0948a neutral (mortar
  * excluded), drawn red-brown at that lightness a shade under Stuyt's. */
@@ -809,6 +826,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lippits-vangogh-noord': LIPPITS_TAGS,
   'lippits-vangogh-zuid': LIPPITS_TAGS,
   'walenkamp-tasmanstraat': WALENKAMP_TAGS,
+  'leliman-tugela-west': LELIMAN_TAGS,
+  'leliman-tugela-oost': LELIMAN_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,
   'walenkamp-nova-zemblastraat': WALENKAMP_TAGS,
   'stuyt-israelskade': STUYT_TAGS,
