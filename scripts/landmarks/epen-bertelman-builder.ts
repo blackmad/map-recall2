@@ -4,8 +4,9 @@ import type {BuildingTools} from './cultural-builders';
 import {put, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import type {Win} from './hand-block-kit';
-import {build, columns, roofAt, runTop, type Row, type Style} from './harmoniehof-flats-builder';
+import {build, columns, roofAt, runSeams, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
+import {cantedBayOn} from './canted-bay-kit';
 import krusemanSource from './epen-krusemanstraat-footprints.json';
 import bertelmanstraatSource from './epen-bertelmanstraat-footprints.json';
 import bertelmanpleinSource from './epen-bertelmanplein-footprints.json';
@@ -15,6 +16,9 @@ import willaertSource from './epen-willaertstraat-footprints.json';
 import lastmanSource from './epen-lastmankade-footprints.json';
 import desPresSource from './epen-des-presstraat-footprints.json';
 import pleinWestSource from './epen-bertelmanplein-west-footprints.json';
+import hartSource from './epen-roelof-hartstraat-footprints.json';
+import hobbemaSource from './epen-hobbemakade-footprints.json';
+import terborgSource from './epen-gerard-terborgstraat-footprints.json';
 
 /**
  * J.C. van Epen's housing block round the Bertelmanplein (Amsterdam-Zuid, Hoofddorppleinbuurt/Bertelmanpleinbuurt; ordekaart
@@ -350,3 +354,292 @@ export const buildEpenLastmankade = make1926('l', lastmanSource);
 export const buildEpenDesPresstraat = make1926('d', desPresSource);
 /** Ordekaart 10179: Bertelmanstraat 19-33, Bertelmanplein 1-13 and Bernard Kochstraat 15-21 (14 panden). */
 export const buildEpenBertelmanpleinWest = make1926('e', pleinWestSource);
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+ * Lane blocks-epen-lippits-hart-20261207: Van Epen's woon/winkelblok on the Roelof Hartstraat, Hobbemakade and Gerard
+ * Terborgstraat (ordekaart 10111, orde 1, J.C. van Epen with M.J.E. Lippits 1920-23 for 'De Samenwerking'; rijksmonument
+ * 527823, the north-east block of the Harmoniehof complex; 23 BAG panden). Everything below is new; the models above draw
+ * unchanged. Split per front on the whole complex's frame (block-complex-prepare --complex --surface-pand --party=shell
+ * [--foot-to-ground]):
+ *  - epen-roelof-hartstraat: the Roelof Hartstraat front (N, 29 window axes over shops) with the octagonal corner tower
+ *    (6 panden);
+ *  - epen-hobbemakade: the Hobbemakade front (O) from the tower to the Gerard Terborgstraat corner and the Terborgstraat's
+ *    east end with the set-back part round the gate (6 panden);
+ *  - epen-gerard-terborgstraat: the rest of the long Gerard Terborgstraat front (Z, 11 panden).
+ * The register 527823 (verbatim in the briefs): five storeys of red/grey brick in cross bond under a flat roof; straight
+ * windows of one height and unequal width, single or coupled in twos, threes or fours; the stairs lit by tall, pointed
+ * window strips with horizontal glazing bars; the attic storey has small square windows with a six-sided pivot window in the
+ * middle under a hoist beam; the doors paired; on the Roelof Hartstraat a fifth full storey over the shops, the window
+ * rhythm three, two, two, three lights, and beside each stair strip three steps of brick corbelled out at 45 degrees that
+ * break through the eaves.
+ * Heights read off the rectified Gemeente Amsterdam panoramas (CC BY 4.0): epen-gerard-terborgstraat w01-197
+ * (recording_2025-07-30_09-09-11_00358, 50 px/m) and epen-roelof-hartstraat w01-7 (recording_2025-07-30_09-09-11_00111,
+ * 30.7 px/m); the rows agree to 0.1 m on both fronts.
+ */
+
+/** Storey rows over the pavement (m): ground, then storeys 1-3 (Terborgstraat w01-197, Roelof Hartstraat w01-7). */
+export const ROWS_HART: Row[] = [[1.2, 2.8], [4.5, 6.0], [7.6, 9.1], [10.7, 12.2]];
+/** The Roelof Hartstraat's full fifth storey (w01-7: 13.8-15.0 m). */
+const FIFTH: Row = [13.8, 15.0];
+/** The attic storey's small windows elsewhere (w01-197, epen-hobbemakade w03-196: 13.95-14.55 m). */
+const ATTIC: Row = [13.95, 14.55];
+/** The older four-storey house at the Roelof Hartstraat's west end inside pand 076662 (w02-13: a shop under three storeys of
+ * paired sashes, cornice 13.2 m): rows in metres. */
+const ROWS_OLD: Row[] = [[0.6, 2.8], [4.0, 5.6], [6.9, 8.4], [9.7, 11.2]];
+const W3 = 1.75, PAIR_H = 1.55, DOOR2 = 1.9;
+
+type Face = 'roelof' | 'kade' | 'terborg' | 'other';
+const faceOf = (e: {n: number[]}): Face => {
+  const br = (Math.atan2(e.n[0], -e.n[1]) * 180 / Math.PI + 360) % 360;
+  return br >= 340 || br < 40 ? 'roelof' : br >= 60 && br < 130 ? 'kade' : br >= 160 && br < 235 ? 'terborg' : 'other';
+};
+
+/** Centres of `w`-wide windows on a `pitch` grid centred in [lo, hi] (window edges inside). */
+export function fillCols(lo: number, hi: number, w: number, pitch: number): number[] {
+  if (hi - lo < w) return [];
+  const n = Math.floor((hi - lo - w) / pitch) + 1, s0 = (lo + hi) / 2 - (n - 1) * pitch / 2;
+  return Array.from({length: n}, (_, k) => s0 + k * pitch);
+}
+
+/** What a door column of this complex carries: a portiek pair under a pointed strip (Terborgstraat), a red house door under a
+ * Roelof Hartstraat strip, a single door under a pointed strip (Hobbemakade), the ground door under an outside stair whose
+ * landing serves an arched door (`dir`: the side the flight descends to), or the round-arched gate. */
+type DoorKind = {kind: 'pair' | 'roelof' | 'single' | 'gate'} | {kind: 'flight'; dir: 1 | -1; strip: number};
+type ColInfo = {w: number; cols: number; attic: 'squares' | 'hex' | 'one' | 'none'; upper?: boolean};
+export type HartLayout = {cols: number[]; doors: number[]; info: Map<number, ColInfo>; kinds: Map<number, DoorKind>; bay?: boolean; old?: boolean};
+type RunLike = {a: number[]; b: number[]; n: number[]; len: number};
+
+/** The Roelof Hartstraat stairs, complex x (w01-7 at 30.7 px/m, the 83.9 m crop from x = -14.5; the fifth behind the tree,
+ * where its piers show over the roof): one at the middle of each pand's front but the tower's. */
+const ROELOF_X = [-5.5, 11.2, 27.8, 44.5, 61.1], BAY = 16.65;
+/** The outside stairs (register: "twee paar monumentale buitentrappen", evenwijdig aan de gevel): each landing at the end of a
+ * front beside a recess 1.24 m deep, the flight descending across the recess (epen-gerard-terborgstraat w06-196, w09-196,
+ * w10-196; epen-hobbemakade w06-196, w07-196). Keyed by the run's middle (complex x, z) and the end that has the door. */
+const FLIGHTS: {x: number; z: number; end: 'a' | 'b'}[] = [{x: -17.1, z: 16.5, end: 'b'}, {x: -1.8, z: 21.0, end: 'a'}, {x: 50.4, z: 36.6, end: 'b'}, {x: 71.3, z: 43.0, end: 'a'}];
+/** The recesses between them: two four-light windows (w09-196: 2.0 m, 2.4 m from each end). */
+const RECESSES: {x: number; z: number}[] = [{x: -8.6, z: 17.7}, {x: 57.8, z: 37.5}];
+/** The set-back front round the gate in the axis of the Cornelis van der Lindenstraat (epen-hobbemakade w03-196). */
+const GATE = {x: 26.1, z: 22.9};
+/** Hobbemakade: a single pointed strip over a door 0.9 m from the north end (epen-hobbemakade w09-90), and in the chamfered
+ * Gerard Terborgstraat corner (register: "in de afgeschuinde hoek een vensterstrook van het trappenhuis boven de toegang"). */
+const SINGLES: {x: number; z: number; at: 'b' | 'mid'}[] = [{x: 85.05, z: 6.15, at: 'b'}, {x: 79.7, z: 43.35, at: 'mid'}];
+/** Fronts whose party line falls in a jog, not inside the front: one strip over a pair of doors this far from the front's
+ * start (a) or end (b) (epen-gerard-terborgstraat w05-196 at Terborgstraat 2.4 m from the west end, w08-196 at the block's west
+ * end 1.9 m; epen-hobbemakade w04-196 2.0 m from the east end). */
+const END_PAIRS: {x: number; z: number; from: 'a' | 'b'; at: number}[] = [{x: 7.6, z: 21.25, from: 'a', at: 2.4}, {x: -109.0, z: -11.75, from: 'a', at: 1.9}, {x: 42.4, z: 31.65, from: 'b', at: 2.0}];
+
+export function hartLayout(e: RunLike, seams: number[]): HartLayout {
+  const info = new Map<number, ColInfo>(), kinds = new Map<number, DoorKind>(), key = (v: number) => Math.round(v * 100);
+  const cols: number[] = [], doors: number[] = [];
+  const add = (c: number, w: number, n: number, attic: ColInfo['attic'], upper = true) => {
+    if (c - w / 2 >= 0.4 && c + w / 2 <= e.len - 0.4 && cols.every(o => Math.abs(o - c) > 0.3)) { cols.push(c); info.set(key(c), {w, cols: n, attic, ...(upper ? {} : {upper: false})}); }
+  };
+  const door = (d: number, k: DoorKind) => { doors.push(d); kinds.set(key(d), k); };
+  const mx = (e.a[0] + e.b[0]) / 2, mz = (e.a[1] + e.b[1]) / 2, at = (p: {x: number; z: number}) => Math.hypot(p.x - mx, p.z - mz) < 1.5;
+  const face = faceOf(e), done = () => ({cols: [...cols, ...doors].sort((x, y) => x - y), doors: doors.sort((x, y) => x - y), info, kinds});
+  if (face === 'roelof') {
+    if (mx < -14.3) {   // the older house: paired sashes on a 1.9 m pitch
+      for (const c of fillCols(0.5, e.len - 0.5, 1.1, 1.9)) add(c, 1.1, 2, 'none');
+      return {...done(), old: true};
+    }
+    const ux = (e.b[0] - e.a[0]) / e.len, sOf = (x: number) => (x - e.a[0]) / ux;
+    const stairs = ROELOF_X.map(sOf).filter(s => s > 0.8 && s < e.len - 0.8 && mx < 68.5);
+    for (const d of stairs) door(d, {kind: 'roelof'});
+    for (let k = -2; k <= 7; k++) {
+      const x0 = ROELOF_X[0] + k * BAY, s0 = sOf(x0);
+      if (!stairs.some(d => Math.abs(d - s0) < 0.5) && !(k >= 0 && k < ROELOF_X.length && mx < 68.5)) add(s0, 2.1, 3, 'none');
+      for (const [o, w, n] of [[4.5, 2.1, 3], [7.55, 1.3, 2], [9.05, 1.3, 2], [12.15, 2.1, 3]] as const) add(sOf(x0 + o), w, n, 'none');
+    }
+    for (let k = cols.length - 1; k >= 0; k--) if (doors.some(d => Math.abs(cols[k] - d) < 1.0 + info.get(key(cols[k]))!.w / 2)) cols.splice(k, 1);
+    return done();
+  }
+  const fl = FLIGHTS.find(at);
+  if (fl) {
+    // the ground door and the arched landing door 1.9 m from the end, the strip 0.8 m from it, one big four-light window
+    // 4.85 m from that end (w06-196: 2.5 m wide), the rest of the front on the 2.6 m grid
+    const fromEnd = (v: number) => (fl.end === 'a' ? v : e.len - v), dir: 1 | -1 = fl.end === 'a' ? -1 : 1;
+    door(fromEnd(1.9), {kind: 'flight', dir, strip: fromEnd(0.8)});
+    add(fromEnd(4.85), 2.5, 4, 'hex');
+    const lo = fl.end === 'a' ? 6.4 : 0.4, hi = fl.end === 'a' ? e.len - 0.4 : e.len - 6.4;
+    for (const c of fillCols(lo, hi, 1.3, 1.9)) add(c, 1.3, 2, 'one');
+    return done();
+  }
+  if (RECESSES.some(at)) { add(2.4, 2.0, 4, 'hex'); add(e.len - 2.4, 2.0, 4, 'hex'); return done(); }
+  const sg = SINGLES.find(at);
+  if (sg) door(sg.at === 'b' ? e.len - 0.9 : e.len / 2, {kind: 'single'});
+  const ep = END_PAIRS.find(at);
+  if (ep) door(ep.from === 'a' ? ep.at : e.len - ep.at, {kind: 'pair'});
+  if (at(GATE)) {
+    door(e.len / 2, {kind: 'gate'});
+    door(e.len / 2 - 3.0, {kind: 'pair'}); door(e.len / 2 + 3.0, {kind: 'pair'});
+  } else if (face !== 'kade' && e.len >= 9 && !ep) for (const v of seams) {
+    const fits = (d: number) => d - DOOR2 / 2 >= 0.4 && d + DOOR2 / 2 <= e.len - 0.4;
+    if (fits(v - PAIR_H) && fits(v + PAIR_H)) { door(v - PAIR_H, {kind: 'pair'}); door(v + PAIR_H, {kind: 'pair'}); }
+  }
+  // Terborgstraat runs 5-6.2 m long between the projecting fronts: a canted oriel over the ground storey (w16-197 .. w19-196),
+  // two ground windows under it
+  // (not on the 5.6 m front of Gerard Terborgstraat 080-082 at x = -60.8: the openings gate reads its oriel lights as behind
+  // the plane of the projecting fronts either side, which stand 0.78 m out there; drawn with plain windows instead)
+  const bay = face === 'terborg' && e.len >= 5 && e.len <= 6.2 && !doors.length && Math.hypot(mx + 60.75, mz - 3.5) > 1.5;
+  doors.sort((x, y) => x - y);
+  const free: [number, number][] = [];
+  let lo = 0.4;
+  for (const d of doors) { const half = kinds.get(key(d))!.kind === 'single' ? 0.5 : DOOR2 / 2; const l = d - half - 1.25; if (l > lo) free.push([lo, l]); lo = Math.max(lo, d + half + 1.25); }
+  if (e.len - 0.4 > lo) free.push([lo, e.len - 0.4]);
+  for (const [a, b] of free) for (const c of fillCols(a, b, W3, 2.6)) add(c, W3, 3, bay ? 'none' : 'squares', !bay);
+  if (!cols.length && !doors.length && e.len >= 1.3) add(e.len / 2, Math.min(W3, e.len - 0.8), e.len - 0.8 >= 1.5 ? 3 : 2, 'none');
+  return {...done(), ...(bay ? {bay: true} : {})};
+}
+
+/** A pointed end of a stair strip: a white diamond `w` across, its centre `y`, standing 4 cm proud. */
+const pointEnd = (b: BuildingTools, F: FR, s: number, y: number, w: number) => put(b, F.f, new T.BoxGeometry(w / Math.SQRT2, w / Math.SQRT2, 0.04).rotateZ(Math.PI / 4).translate(0, 0, 0.02), s, y, 0, 'frame');
+/** A pointed strip's panes (two stacked openings with horizontal bars). */
+const stripWins = (s: number, w: number, y0: number, y1: number): Win[] => {
+  const m = (y0 + y1) / 2, rows = Math.max(3, Math.round((m - y0) / 0.45));
+  return [[y0, m - 0.1], [m + 0.1, y1]].map(y => ({s, w, y: y as Row, o: WIN({frame: 'frame', rows, edge: 0.06})}));
+};
+/** A half disc (radius r) standing in the wall plane, `depth` thick: the dark head of an arched door. */
+const halfDisc = (r: number, depth: number) => new T.ExtrudeGeometry(new T.Shape(Array.from({length: 13}, (_, k) => new T.Vector2(r * Math.cos(Math.PI * k / 12), r * Math.sin(Math.PI * k / 12)))), {depth, bevelEnabled: false, curveSegments: 1});
+
+const hartStyle = (tag: string, raw: unknown): Style => {
+  const rings = (raw as {nativeRings: number[][][]}).nativeRings;
+  const runs: {e: Run; L: HartLayout}[] = [];
+  const lay = (e: Run) => {
+    let r = runs.find(x => x.e.a[0] === e.a[0] && x.e.a[1] === e.a[1] && x.e.len === e.len);
+    if (!r) { r = {e, L: hartLayout(e, runSeams(rings, e))}; runs.push(r); }
+    return r.L;
+  };
+  const layF = (F: FR) => runs.find(x => Math.hypot(x.e.a[0] - F.f.origin[0], x.e.a[1] - F.f.origin[1]) < 0.3 && Math.abs(x.e.len - F.len) < 0.3 && x.e.n[0] * F.f.n[0] + x.e.n[1] * F.f.n[1] > 0.99)?.L;
+  const kindAt = (L: HartLayout | undefined, d: number) => L?.kinds.get(Math.round(d * 100));
+  const rowsFor = (top: number, five: boolean, old: boolean): Row[] => (old ? ROWS_OLD.filter(r => r[1] < top - 0.6) : [...ROWS_HART, ...(five && top > FIFTH[1] + 0.6 ? [FIFTH] : [])]).map(([a, c]): Row => [a / top, c / top]);
+  return {
+    tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'concrete',
+    pitch: 2.6, winW: W3, cols: 3, groundW: W3, rows: rowsFor(15.8, false, false), towers: [], winDepth: 0.16, winEdge: 0.07, mullion: 0.07,
+    transom: 0.7, sill: 'greyBrick', facetMin: 1.3, straddle: true, stepW: 2.3, copingTop: 0.07,
+    door: {w: DOOR2, cols: 2, back: 'dark', y: [0.2, 2.4]},
+    layout: (e: Run) => lay(e),
+    doorAt: (d, e) => {
+      const k = kindAt(lay(e), d)?.kind;
+      return k === 'roelof' ? {w: 1.05, cols: 1, back: 'red', y: [0.15, 2.5]} : k === 'single' || k === 'flight' ? {w: 1.0, cols: 1, back: 'dark', y: [0.2, 2.4]}
+        : k === 'gate' ? {w: 2.0, cols: 1, back: 'dark', y: [0.05, 2.6]} : undefined;
+    },
+    column: (c, e, top) => {
+      const L = lay(e), inf = L.info.get(Math.round(c * 100));
+      if (!inf) return undefined;
+      const sq = (s: number): Win => ({s, w: 0.42, y: ATTIC, o: WIN({frame: 'frame', edge: 0.05})});
+      const extra: Win[] = top < ATTIC[1] + 0.6 ? [] : inf.attic === 'squares' ? [sq(c - 0.6), sq(c + 0.6)] : inf.attic === 'one' ? [sq(c)]
+        : inf.attic === 'hex' ? [sq(c - 0.85), sq(c + 0.85), {s: c, w: 0.55, y: [13.9, 14.6], o: WIN({frame: 'frame', edge: 0.05})}] : [];
+      return {w: inf.w, cols: inf.cols, gw: faceOf(e) === 'roelof' && !L.old ? Math.max(inf.w, 1.9) : inf.w, extra, ...(inf.upper === false ? {upper: false} : {})};
+    },
+    variant: (e: Run) => {
+      const top = runTop(e) ?? 15.8, L = lay(e), roelof = faceOf(e) === 'roelof' && !L.old;
+      return {
+        rows: rowsFor(top, roelof, !!L.old),
+        ...(roelof ? {groundBand: 3.25} : {}),
+        stairBay: (c: number): Win[] => {
+          const k = kindAt(L, c);
+          if (!k || k.kind === 'gate') return [];
+          if (k.kind === 'roelof') return [...stripWins(c, 0.45, 3.9, 12.9), ...(top > 15.6 ? [{s: c, w: 0.5, y: [14.3, 14.8] as Row, o: WIN({frame: 'frame', edge: 0.05})}] : [])];
+          if (k.kind === 'single') return stripWins(c, 0.5, 4.0, 10.4);
+          if (k.kind === 'flight') return [...stripWins(k.strip, 0.5, 5.7, 12.4), {s: c, w: 0.9, y: [3.65, 5.25], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: 'dark', cols: 1, bar: 0.1}}];
+          const out = stripWins(c, 0.55, 4.0, 10.4);
+          // the attic over a pair (left door only): the six-sided pivot window at the party line, a small square either side
+          const r = L.doors.find(d => Math.abs(d - c - 2 * PAIR_H) < 0.05 && kindAt(L, d)?.kind === 'pair');
+          if (r !== undefined && top > ATTIC[1] + 0.6) { const v = c + PAIR_H; out.push({s: v, w: 0.55, y: [13.9, 14.6], o: WIN({frame: 'frame', edge: 0.05})}, ...[-0.8, 0.8].map(o => ({s: v + o, w: 0.42, y: ATTIC, o: WIN({frame: 'frame', edge: 0.05})}))); }
+          return out;
+        },
+      };
+    },
+    decor: (b, F, at) => {
+      const L = layF(F), roelof = faceOf(F.f) === 'roelof';
+      for (const d of at.doors) {
+        if (!at.kept.has(Math.round(d * 100))) continue;
+        const k = kindAt(L, d);
+        if (k?.kind === 'roelof') {
+          // the stepped brick either side of the stair strip, corbelled out in three steps and rising 1.0 m through the
+          // eaves as pointed piers (w01-7: 0.6 m wide, 0.75 m off the strip's axis, from 9.4 m; the first step 0.22 m proud, clear of the 0.14 m coping)
+          for (const sg of [-1, 1]) {
+            const x = d + sg * 0.75;
+            // each step stops under the coping and starts again over it (a step through the coping band z-fought its faces)
+            for (const [y0, dd] of [[9.4, 0.22], [10.3, 0.32], [11.2, 0.42]] as const) { slab(b, F.f, x, y0, 0.6, at.top - 0.25 - y0, dd, 'brick'); slab(b, F.f, x, at.top + 0.12, 0.6, 0.88, dd, 'brick'); }
+            put(b, F.f, new T.ConeGeometry(0.42, 0.9, 4).rotateY(Math.PI / 4).translate(0, 0.45, 0), x, at.top + 1.0, 0.21, 'brick');
+          }
+          if (at.top > 15.6) put(b, F.f, polyRingHex(0.36, 0.08, 0.05), d, 14.55, 0, 'frame');
+        } else if (k?.kind === 'gate') {
+          // the round-arched gate: a dark head over the opening and a brick arch ring round it
+          put(b, F.f, halfDisc(1.0, 0.09), d, 2.6, 0.005, 'dark');
+          put(b, F.f, halfRing(1.0, 1.25, 0.08), d, 2.6, 0, 'greyBrick');
+        } else if (k?.kind === 'flight') {
+          pointEnd(b, F, k.strip, 5.65, 0.5); pointEnd(b, F, k.strip, 12.45, 0.5);
+          put(b, F.f, halfDisc(0.45, 0.09), d, 5.25, 0.005, 'dark');
+          put(b, F.f, halfRing(0.45, 0.62, 0.06), d, 5.25, 0, 'greyBrick');
+          // the flight: a solid brick stair parallel to the front, 1.25 m deep, from the landing at the door (3.55 m, over the
+          // ground door) down 3.5 m to the pavement; the landing slab spans the ground door
+          const t = (v: number) => d + k.dir * v, sh = new T.Shape([[t(-0.55), 3.55], [t(0.75), 3.55], [t(4.3), 0.1], [t(4.3), 0], [t(1.05), 0], [t(1.05), 2.75], [t(-0.55), 3.1]].map(([x, y]) => new T.Vector2(x, y)));
+          put(b, F.f, new T.ExtrudeGeometry(sh, {depth: 1.25, bevelEnabled: false}), 0, 0, 0, 'brick');
+          // the dark brick coping along the flight's top
+          const len = Math.hypot(3.55, 3.45);
+          put(b, F.f, new T.BoxGeometry(len, 0.12, 1.3).rotateZ(-k.dir * Math.atan2(3.45, 3.55)).translate(0, 0, 0.625), t(0.75 + 3.55 / 2), 3.55 / 2 + 0.15, 0, 'greyBrick');
+        } else if (k?.kind === 'single' || k?.kind === 'pair') {
+          pointEnd(b, F, d, 3.95, k.kind === 'pair' ? 0.55 : 0.5);
+          pointEnd(b, F, d, 10.45, k.kind === 'pair' ? 0.55 : 0.5);
+        }
+      }
+      if (!roelof) for (let k = 0; k + 1 < at.doors.length; k++) {
+        const v = (at.doors[k] + at.doors[k + 1]) / 2;
+        if (kindAt(L, at.doors[k])?.kind !== 'pair' || Math.abs(at.doors[k + 1] - at.doors[k] - 2 * PAIR_H) > 0.05 || at.top < ATTIC[1] + 0.6) continue;
+        // the six-sided surround of the attic pivot window and the hoist beam over it (register 527823)
+        put(b, F.f, polyRingHex(0.42, 0.09, 0.05), v, 14.25, 0, 'frame');
+        slab(b, F.f, v, at.top - 0.62, 0.16, 0.18, 0.6, 'dark');
+      }
+      if (L) for (const c of at.cols) if (L.info.get(Math.round(c * 100))?.attic === 'hex' && at.top > ATTIC[1] + 0.6 && at.kept.has(Math.round(c * 100))) {
+        put(b, F.f, polyRingHex(0.42, 0.09, 0.05), c, 14.25, 0, 'frame');
+        slab(b, F.f, c, at.top - 0.62, 0.16, 0.18, 0.6, 'dark');
+      }
+      // the canted oriel over the ground storey (register: "driezijdige erkers ... rustende op betonnen afgeschuinde consoles";
+      // w16-197 .. w19-196: 4.0 m at the wall, a 2.8 m front 0.6 m out, storeys 1-4, three lights on the front)
+      if (L?.bay) {
+        cantedBayOn(b, F.f, {
+          plan: {t: F.len / 2, base: 4.0, front: 2.8, out: 0.6}, body: [3.6, 12.6],
+          windows: ROWS_HART.slice(1).map(([y0, y1]) => ({y0, y1, cols: 3, rows: 2, sideCols: 1, margin: 0.15, out: 0.02})),
+          bands: [{y: 12.6, h: 0.15, d: 0.06, colour: 'greyBrick'}], corbel: {y0: 3.0, foot: 0.4, colour: 'sandstone'},
+          colours: {wall: 'brick', trim: 'greyBrick', glass: 'glass', frame: 'frame'},
+        });
+      }
+    },
+    roofFor: () => 'concrete', seam: seams(raw), isCourt: hartCourt((raw as {complexRings: number[][][]}).complexRings),
+    // a 4.9 m garden wall at the west end whose window row ran past their 3DBAG silhouette (openings gate: outside)
+    plainAt: (x, z) => partyWall((raw as {complexRings: number[][][]}).complexRings)(x, z) || [[-105.2, -20.0]].some(([px, pz]) => Math.hypot(x - px, z - pz) < 2.6),
+  };
+};
+
+/**
+ * The block's garden: the wedge between the Gerard Terborgstraat row, the Roelof Hartstraat row and the Hobbemakade row (complex
+ * frame). It is closed on the west by the older buildings of the block (register: "in de aansluiting op de oudere bebouwing van
+ * het bouwblok een poort"), so the members' union has no hole and courtOf alone reads the garden sides as street fronts. A point
+ * north of the Terborgstraat row's court face (z < -20.2 + 0.2746 (x + 107), east of x = 15 z < 13.3 + 0.353 (x - 15): the face line plus 0.8 m), west of the Hobbemakade row (x < 76) and south of
+ * the middle of the Roelof Hartstraat row (z > -26.5 + 0.07 x, east of x = -34) is in the garden.
+ */
+export const hartCourt = (rings: number[][][]) => {
+  const hole = courtOf(rings);
+  return (x: number, z: number) => hole(x, z) || (x > -118 && x < 76 && z < (x < 15 ? -20.2 + 0.2746 * (x + 107) : 13.3 + 0.353 * (x - 15)) && z > (x > -34 ? -26.5 + 0.07 * x : -45));
+};
+
+/** A six-sided ring (outer radius r, band wb) standing in the wall plane, `depth` proud: a hexagonal window surround. */
+function polyRingHex(r: number, wb: number, depth: number): T.BufferGeometry {
+  const pt = (rr: number, k: number) => new T.Vector2(rr * Math.sin(k * Math.PI / 3), rr * Math.cos(k * Math.PI / 3));
+  const outer = new T.Shape(Array.from({length: 6}, (_, k) => pt(r, k)));
+  outer.holes.push(new T.Path(Array.from({length: 6}, (_, k) => pt(r - wb, 6 - k))));
+  return new T.ExtrudeGeometry(outer, {depth, bevelEnabled: false});
+}
+
+const makeHart = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {
+  const src = grounded(part(raw));
+  build(b, src, hartStyle(tag, raw));
+};
+/** Ordekaart 10111: the Roelof Hartstraat front with the octagonal tower on the Hobbemakade corner (6 panden). */
+export const buildEpenRoelofHartstraat = makeHart('r', hartSource);
+/** Ordekaart 10111: the Hobbemakade front and the Gerard Terborgstraat's east end round the gate (6 panden). */
+export const buildEpenHobbemakade = makeHart('h', hobbemaSource);
+/** Ordekaart 10111: the Gerard Terborgstraat front west of the gate (11 panden). */
+export const buildEpenGerardTerborgstraat = makeHart('g', terborgSource);

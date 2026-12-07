@@ -41,6 +41,22 @@ const EPEN_BERTELMAN_TAGS: Readonly<Record<string, SlotTag>> = {
   dark: {slot: 'door', measured: '#262d31', why: 'the dark front doors, lanterns and chimney caps (w01-215 door median #303b3e)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-epen-lippits-hart-20261207: J.C. van Epen's woon/winkelblok on the Roelof Hartstraat (ordekaart 10111,
+ * rijksmonument 527823), one palette for the three fronts. The 2025-07-30 crops are desaturated with a cyan cast (brick
+ * #847a70 neutral on the sunlit Terborgstraat w01-197, #787a79 on the Roelof Hartstraat w01-7); the register's "rood/grauw
+ * kruisverband" is drawn red-brown at that lightness, a shade under Lippits & Scholte's #846659. */
+const EPEN_HART_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7a5f55', why: 'the red/grey cross-bond brick (epen-gerard-terborgstraat w01-197 #847a70, epen-roelof-hartstraat w01-7 #787a79 neutral; cast-corrected warm)'},
+  greyBrick: {slot: 'brick', measured: '#5a4642', why: 'the darker purple-brown brick of the shop storey and plinth (w01-7 #4e4f52-#535b5b neutral; register: "rood paarse baksteen")'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window, door and stair-strip frames'},
+  stone: {slot: 'frame', measured: '#ebe9e2', why: 'the white door frames'},
+  slate: {slot: 'roofTile', measured: '#6e4a40', why: 'palette name only: the dark brick parapet coping'},
+  concrete: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen roofs'},
+  dark: {slot: 'door', measured: '#262d31', why: 'the black doors with iron grilles and the hoist beams (w01-197)'},
+  red: {slot: 'door', measured: '#8c3a30', why: 'the red house and shop doors on the Roelof Hartstraat (w01-7)'},
+  sandstone: {slot: 'stone', measured: '#b5b0a6', why: 'the concrete oriel consoles (register: "betonnen afgeschuinde consoles")'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-kuipers-rivieren-20261207: T. Kuipers & A.U. Ingwersen's Schinkelbuurt complex (1914, monument 222106). The
  * 2025-07-30 recording crops are desaturated with a cyan cast (brick #5b5b59-#868076 neutral); the register calls the brick
  * rose-brown ("rosebruine baksteen"), drawn as that at their lightness. */
@@ -814,6 +830,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
+  'epen-roelof-hartstraat': EPEN_HART_TAGS,
+  'epen-hobbemakade': EPEN_HART_TAGS,
+  'epen-gerard-terborgstraat': EPEN_HART_TAGS,
   'epen-krusemanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanplein': EPEN_BERTELMAN_TAGS,

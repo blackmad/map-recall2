@@ -411,6 +411,7 @@ import {buildLelimanTugela, LELIMAN_TUGELA_IDS} from './leliman-tugela-builder';
 import {buildLippitsHilligaert, buildLippitsIsraelskade, buildLippitsRuysdaelkade, buildLippitsVangoghNoord, buildLippitsVangoghZuid} from './lippits-scholte-builder';
 import {buildEpenBertelmanplein, buildEpenBertelmanstraat, buildEpenKrusemanstraat} from './epen-bertelman-builder';
 import {buildEpenAmstelveenseweg, buildEpenBernardKochstraat, buildEpenBertelmanpleinWest, buildEpenDesPresstraat, buildEpenLastmankade, buildEpenWillaertstraat} from './epen-bertelman-builder';
+import {buildEpenGerardTerborgstraat, buildEpenHobbemakade, buildEpenRoelofHartstraat} from './epen-bertelman-builder';
 import {buildDiamantbuurtAmsteldijk, buildDiamantbuurtGranaatstraat, buildDiamantbuurtIsraelskade, buildDiamantbuurtSmaragdstraat} from './diamantbuurt-epen-builder';
 import {buildCooperatiehof} from './cooperatiehof-builder';
 import {buildCooperatiehofNoord, buildCooperatiehofOost, buildCooperatiehofWest} from './cooperatiehof-outer-builder';
@@ -1463,6 +1464,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='epen-lastmankade')buildEpenLastmankade(w,d,helpers);
     else if(id==='epen-des-presstraat')buildEpenDesPresstraat(w,d,helpers);
     else if(id==='epen-bertelmanplein-west')buildEpenBertelmanpleinWest(w,d,helpers);
+    else if(id==='epen-roelof-hartstraat')buildEpenRoelofHartstraat(w,d,helpers);
+    else if(id==='epen-hobbemakade')buildEpenHobbemakade(w,d,helpers);
+    else if(id==='epen-gerard-terborgstraat')buildEpenGerardTerborgstraat(w,d,helpers);
     else if(id==='diamantbuurt-amsteldijk')buildDiamantbuurtAmsteldijk(w,d,helpers);
     else if(id==='diamantbuurt-smaragdstraat')buildDiamantbuurtSmaragdstraat(w,d,helpers);
     else if(id==='diamantbuurt-granaatstraat')buildDiamantbuurtGranaatstraat(w,d,helpers);

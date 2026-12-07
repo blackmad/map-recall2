@@ -540,3 +540,45 @@ test('opening barCol: absent or equal to the frame draws as before; set, only th
   assert.equal(w.log.filter(l => l.includes(':frame:')).length, 2);
   assert.equal(w.log.filter(l => l.includes(':ochre:')).length, 4);
 });
+
+// ---- the flats builder's column / doorAt / copingTop, the 1921 Hart complex layout (lane blocks-epen-lippits-hart-20261207) ----
+test('flats build: column and doorAt returning undefined and copingTop 0.02 draw exactly as absent; set, they change the draw', async () => {
+  const {build, FLATS_STYLES} = await import('./harmoniehof-flats-builder');
+  const src = (await import('./harmoniehof-west-footprints.json', {with: {type: 'json'}})).default as never;
+  const a = recorder(), u = recorder(), c = recorder();
+  build(a.b, src, FLATS_STYLES.west);
+  build(u.b, src, {...FLATS_STYLES.west, column: () => undefined, doorAt: () => undefined, copingTop: 0.02});
+  assert.ok(a.log.length > 100);
+  assert.deepEqual(u.log, a.log);
+  build(c.b, src, {...FLATS_STYLES.west, column: () => ({cols: 1, upper: false}), doorAt: () => ({w: 1.0, cols: 1, back: 'red', y: [0.05, 2.6]}), copingTop: 0.07});
+  assert.notDeepEqual(c.log, a.log);
+  assert.ok((c.perColour.get('glass') ?? 0) < (a.perColour.get('glass') ?? 0), 'upper: false leaves the upper storeys out');
+});
+
+test('fillCols: centred columns on the pitch, none when the span is narrower than a window', async () => {
+  const {fillCols} = await import('./epen-bertelman-builder');
+  assert.deepEqual(fillCols(0, 10, 1.75, 2.6).map(v => +v.toFixed(2)), [1.1, 3.7, 6.3, 8.9]);
+  assert.deepEqual(fillCols(2, 3.5, 1.75, 2.6), []);
+  assert.deepEqual(fillCols(0, 1.75, 1.75, 2.6), [0.875]);
+});
+
+test('hartLayout: Roelof Hartstraat stairs at the measured x, the older house, a recess front from its table, the court wedge', async () => {
+  const {hartLayout, hartCourt} = await import('./epen-bertelman-builder');
+  // a Roelof Hartstraat front (faces N) from x = 0 to 30: stairs at x 11.2 and 27.8, three-light windows clear of them
+  const r = hartLayout({a: [0, -30], b: [30, -30], n: [0, -1], len: 30}, []);
+  assert.deepEqual(r.doors.map(v => +v.toFixed(2)), [11.2, 27.8]);
+  for (const c of r.cols) if (!r.doors.includes(c)) assert.ok(r.doors.every(d => Math.abs(c - d) >= 1.0));
+  assert.ok(r.doors.every(d => r.kinds.get(Math.round(d * 100))?.kind === 'roelof'));
+  // the older house west of x = -14.3: paired sashes only, no doors
+  const o = hartLayout({a: [-28, -28], b: [-16, -28], n: [0, -1], len: 12}, []);
+  assert.equal(o.old, true); assert.equal(o.doors.length, 0);
+  // a recess front on the Terborgstraat (faces S): two four-light windows 2.4 m from each end
+  const ux = Math.cos(17 * Math.PI / 180), uz = -Math.sin(17 * Math.PI / 180), half = 3.5;
+  const re = hartLayout({a: [-8.6 + ux * half, 17.7 + uz * half], b: [-8.6 - ux * half, 17.7 - uz * half], n: [-uz, ux], len: 7}, []);
+  assert.deepEqual(re.cols.map(v => +v.toFixed(2)), [2.4, 4.6]);
+  assert.equal(re.doors.length, 0);
+  // the court: a point in the garden wedge is court, a point in the street south of the Terborgstraat row is not
+  const court = hartCourt([[[500, 500], [510, 500], [510, 510], [500, 510]]]);
+  assert.equal(court(-40, -15), true);
+  assert.equal(court(-40, 30), false);
+});
