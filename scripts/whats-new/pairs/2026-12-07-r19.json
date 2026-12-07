@@ -1,0 +1,36 @@
+{
+ "about": "Round 19 (2026-12-07): Gulden & Geldmaker Nigellestraat triangular rings in Noord, from the Nigellestraat south-west. Before = b40fe5b4fd, after = a5b3b741e1 (Round 19 build).",
+ "pairs": [
+  {
+   "name": "gulden-nigelle",
+   "centre": [
+    4.916555,
+    52.39637
+   ],
+   "standDeg": 251.63,
+   "standM": 42.2,
+   "before": {
+    "ref": "b40fe5b4fd"
+   },
+   "after": {
+    "ref": "a5b3b741e1"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 45,
+   "camZoom": 0.7
+  }
+ ]
+}

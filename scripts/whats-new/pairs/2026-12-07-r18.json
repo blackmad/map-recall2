@@ -1,0 +1,36 @@
+{
+ "about": "Round 18 (2026-12-07): Walenkamp Tasmanstraat complex, from the Tasmanstraat east end. Before = 938a4db6fc, after = 8d01e07bc7 (Round 18 build).",
+ "pairs": [
+  {
+   "name": "walenkamp-tasman",
+   "centre": [
+    4.882653,
+    52.390865
+   ],
+   "standDeg": 75.18,
+   "standM": 36.4,
+   "before": {
+    "ref": "938a4db6fc"
+   },
+   "after": {
+    "ref": "8d01e07bc7"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 230,
+   "camZoom": 0.8
+  }
+ ]
+}
