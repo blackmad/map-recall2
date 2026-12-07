@@ -46,6 +46,18 @@ test('zoned absent and zoned returning null draw the same inferred grid', () => 
   assert.deepEqual(n.log, a.log);
 });
 
+test('roofFor and shellWallFor: absent or undefined draw as before; set, they recolour only shell roofs and shell walls', () => {
+  const a = recorder(), u = recorder(), r = recorder();
+  buildHandBlock(a.b, base());
+  buildHandBlock(u.b, {...base(), shellWallFor: () => undefined});
+  assert.deepEqual(u.log, a.log);
+  buildHandBlock(r.b, {...base(), roofFor: () => 'red', shellWallFor: () => 'green'});
+  assert.equal(r.log.length, a.log.length);
+  assert.ok((r.perColour.get('red') ?? 0) > 0 && !a.perColour.has('red'));
+  // the box's walls are rebuilt as fronts, not left in the shell: no shell wall to recolour
+  assert.equal(r.perColour.get('green') ?? 0, a.perColour.get('green') ?? 0);
+});
+
 test('a zone draws its bands and spaces each row evenly along every wall', () => {
   const r = recorder(), seen: number[] = [];
   buildHandBlock(r.b, {...base(), zoned: w => {

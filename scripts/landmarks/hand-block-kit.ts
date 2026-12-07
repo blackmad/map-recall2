@@ -53,6 +53,9 @@ export type BlockOpts = {
   /** Shell colour by roof surface, in place of `roof` (lane blocks-gratama-olympia-20261206: the red pantiles of a broken
    * saddle roof beside the grey flat roofs of one block; `roofSlope` gives a roof polygon's pitch). Absent: as before. */
   roofFor?: (s: Surface) => Col;
+  /** Colour of a 3DBAG wall left in the shell (not redrawn), ahead of `wallFor` and the owner front; undefined: as before.
+   * For the short step walls between roof shards, which read as roof from above, not as facade. */
+  shellWallFor?: (s: Surface) => Col | undefined;
   /** walls left plain (no inferred grid): party walls against a neighbour, blank ends. `n` the outward normal (x, z). */
   plain?: (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) => boolean;
   /** A storey style by height for walls without a measured front, in place of the inferred grid (absent or null: the grid).
@@ -290,7 +293,9 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
     ...(o.roofFor ? {roofFor: (s: Surface) => o.roofFor!(s) as string} : {}),
-    wallFor: (_s, i) => {
+    wallFor: (s, i) => {
+      const own = o.shellWallFor?.(s);
+      if (own !== undefined) return own as string;
       const w = infos[i];
       if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;
       const ow = owner.get(i);
