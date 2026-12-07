@@ -1,0 +1,61 @@
+{
+ "about": "Rounds 14-15 (2026-12-07): Van Epen Bertelmanplein ring from the Bertelmanplein, Gulden & Geldmaker Aurikelstraat rows in Noord from the Wingerdweg. Before = 7605214f58.",
+ "pairs": [
+  {
+   "name": "epen-bertelmanplein",
+   "centre": [
+    4.8593,
+    52.3499
+   ],
+   "standDeg": 203.05,
+   "standM": 65.6,
+   "before": {
+    "ref": "7605214f58"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 30,
+   "camZoom": 0.7
+  },
+  {
+   "name": "gulden-aurikel",
+   "centre": [
+    4.9172,
+    52.3967
+   ],
+   "standDeg": 113.91,
+   "standM": 69.5,
+   "before": {
+    "ref": "7605214f58"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 290,
+   "camZoom": 0.7
+  }
+ ]
+}
