@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "bloemgracht-20-36",
+ "pand": "0363100012169905",
+ "brief": "scripts/landmarks/bloemgracht-20-36-brief.md",
+ "signature": [
+  "bg20-center-gable",
+  "bg20-quoins-keystones",
+  "bg20-canal-shopfronts",
+  "bg20-dormers",
+  "bg20-niuewlelie-brick"
+ ],
+ "walls": [
+  {
+   "tag": "w01-340",
+   "bearing": 340,
+   "lengthM": 17.3,
+   "centre": [4.8807401, 52.375049],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00079",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg20-niuewlelie-brick",
+     "kind": "other",
+     "where": "Nieuwe Leliestraat warm buff-sand brick rear front with concrete ground lintel beam, tiled piers and wide aluminum sliders",
+     "approxSizeM": [17.3, 12.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00079",
+     "how": "sand-brick front with grey concrete fascia band, tiled ground piers and wide horizontal two-column upper windows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-160",
+   "bearing": 160,
+   "lengthM": 17.2,
+   "centre": [4.8808545, 52.3748585],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00684",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg20-center-gable",
+     "kind": "other",
+     "where": "central steep brick gable rising above the eaves with sandstone raking coping, pointed attic window, flanking sandstone frieze plaques and brick chimney",
+     "approxSizeM": [5.7, 5.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00684",
+     "how": "triangular brick gable crown over the central house with sandstone coping, lancet attic opening, recessed frieze blocks and chimneys"
+    },
+    {
+     "id": "bg20-quoins-keystones",
+     "kind": "other",
+     "where": "alternating sandstone corner quoins down the east pier plus yellow-sandstone keystones, lintel bands and iron anchors over 9 bays of 2-pane sash windows",
+     "approxSizeM": [17.2, 12.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00684",
+     "how": "quoin blocks on east edge, sandstone keystones above each upper window and dark iron wall anchor bars across storeys"
+    },
+    {
+     "id": "bg20-canal-shopfronts",
+     "kind": "other",
+     "where": "three distinct ground storefronts across Bloemgracht: left black-and-cream shopfront, center ivory glazed storefront, right grey limestone arched base",
+     "approxSizeM": [17.2, 3.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00684",
+     "how": "split lower facade segments with black, cream and limestone bases, continuous cornice fascia, arched doors and wide storefront glazing"
+    },
+    {
+     "id": "bg20-dormers",
+     "kind": "other",
+     "where": "two pitched roof dormers on the red terracotta roof slopes flanking the center gable",
+     "approxSizeM": [1.8, 1.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00684",
+     "how": "white-framed pitched dormers placed on left and right house slopes above the cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-340",
+   "bearing": 340,
+   "lengthM": 5.5,
+   "centre": [4.880574, 52.3750245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00081",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg20-lelie-west",
+     "kind": "other",
+     "where": "Nieuwe Leliestraat 93-95 red-brown brick front with recessed brown entrance door porch and wide white casement shop window",
+     "approxSizeM": [5.5, 11.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00081",
+     "how": "red-brown brick front with brown recessed entrance door, white-framed storefront glazing and upper casements"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

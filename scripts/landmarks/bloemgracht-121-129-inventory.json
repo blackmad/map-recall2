@@ -1,0 +1,303 @@
+{
+ "schemaVersion": 1,
+ "id": "bloemgracht-121-129",
+ "pand": "0363100012167950",
+ "brief": "scripts/landmarks/bloemgracht-121-129-brief.md",
+ "signature": [
+  "bg-127-arch-portal",
+  "bg-black-brick-sash",
+  "bg-bloems-shopfronts",
+  "bg-green-carriage-doors",
+  "bg-pointed-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-69",
+   "bearing": 69,
+   "lengthM": 33.5,
+   "centre": [4.87885, 52.3737875],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00589",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-terracotta-arches",
+     "kind": "window-shape",
+     "where": "warm terracotta brick upper facades along Tweede Leliedwarsstraat with segmental brick relieving arches over tall cream-framed upper sash windows",
+     "approxSizeM": [33.5, 10.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00589",
+     "how": "red-brick band and regular cream-framed two-column upper sash windows over ground cream shopfront cornice"
+    },
+    {
+     "id": "bg-cream-shopfront-east",
+     "kind": "other",
+     "where": "continuous cream timber storefront pilasters, deep cornice fascia and paneled wood entrance doors with transoms along ground floor",
+     "approxSizeM": [33.5, 3.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00589",
+     "how": "cream plaster/timber ground zone with continuous cornice beam, deep shop glazing and paneled brown entrance doors"
+    }
+   ]
+  },
+  {
+   "tag": "w02-160",
+   "bearing": 160,
+   "lengthM": 17.3,
+   "centre": [4.8785855, 52.3735645],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002044_pano_0000_001647",
+   "capturedAt": "2021-03-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-bloems-shopfronts",
+     "kind": "other",
+     "where": "smooth slate-grey rendered ground base with white timber shopfront architraves, paneled mahogany doors, glazed transom lights and continuous eaves cornice on Bloemstraat",
+     "approxSizeM": [17.3, 3.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002044_pano_0000_001647",
+     "how": "grey plastered base band, white cornice/pilasters, paneled mahogany entrance doors and wide mullioned shop windows under red-brown brick upper stories"
+    }
+   ]
+  },
+  {
+   "tag": "w03-69",
+   "bearing": 69,
+   "lengthM": 16.1,
+   "centre": [4.87864, 52.3738615],
+   "evidence": "photo",
+   "panoId": "b_20241217_0841_Track27_Sphere_00062",
+   "capturedAt": "2024-12-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-black-brick-sash",
+     "kind": "window-shape",
+     "where": "dark charcoal painted brick flank of Bloemgracht 121-127 with cream outer window surrounds, cream sills and slender black 6-pane cross-bars",
+     "approxSizeM": [16.1, 14.0],
+     "plan": "modelled",
+     "seenIn": "b_20241217_0841_Track27_Sphere_00062",
+     "how": "charcoal-black brick walls, multi-pane dark-barred cream-boxed sash windows and cream lower shopfront trim"
+    }
+   ]
+  },
+  {
+   "tag": "w04-249",
+   "bearing": 249,
+   "lengthM": 12,
+   "centre": [4.878651, 52.3738445],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001674_pano_0000_001305",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-west-return",
+     "kind": "other",
+     "where": "cream timber lower facade below warm red-brown brick upper walls with dark grey cornice divider",
+     "approxSizeM": [12, 16],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001674_pano_0000_001305",
+     "how": "cream lower shopfront band with dark-framed transoms and mahogany door under red-brick upper storeys"
+    }
+   ]
+  },
+  {
+   "tag": "w05-340",
+   "bearing": 340,
+   "lengthM": 10.4,
+   "centre": [4.8786905, 52.3739115],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01110",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-127-arch-portal",
+     "kind": "other",
+     "where": "Bloemgracht 127 white rusticated chamfered stone entrance archway with keystone and carved dark foliate corbels below a cream cornice belt",
+     "approxSizeM": [3.6, 3.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01110",
+     "how": "white chamfered rustication pier surround with deep dark vestibule recess, arched top rail, wedge keystone, corbels and continuous cream belt cornice"
+    },
+    {
+     "id": "bg-pointed-gable",
+     "kind": "other",
+     "where": "XVIII-XIX black-painted brick canal facade rising to a steep pointed top gable (punttop) with cream cornice fascia, loft shutter and cream-trimmed 6-pane sashes",
+     "approxSizeM": [10.4, 21.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01110",
+     "how": "3DBAG pointed gable silhouette preserved in charcoal brick with cream raking bargeboard trim, upper attic sashes and cream-boxed 6-pane canal windows"
+    }
+   ]
+  },
+  {
+   "tag": "w06-70",
+   "bearing": 70,
+   "lengthM": 9,
+   "centre": [4.8785207, 52.3737401],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001674_pano_0000_001312",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-green-carriage-doors",
+     "kind": "other",
+     "where": "double moss-green paneled timber warehouse/carriage doors under a pale cream wooden fascia beam in medium warm brick",
+     "approxSizeM": [3.2, 3.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001674_pano_0000_001312",
+     "how": "recessed moss-green door opening under cream beam in warm brown-brick wall with cream-framed upper casements"
+    }
+   ]
+  },
+  {
+   "tag": "w07-69",
+   "bearing": 69,
+   "lengthM": 7.6,
+   "centre": [4.8786905, 52.373759],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00587",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-alley-return-e",
+     "kind": "other",
+     "where": "cream-white painted brick ground passage and dark transom doors under buff/warm-brown upper brick",
+     "approxSizeM": [7.6, 11.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_08-35-58_00587",
+     "how": "warm brick upper wall with regular cream-framed sash bays and cream passage surround"
+    }
+   ]
+  },
+  {
+   "tag": "w08-249",
+   "bearing": 249,
+   "lengthM": 7.6,
+   "centre": [4.8786255, 52.373743],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00575",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-charcoal-shop-w",
+     "kind": "other",
+     "where": "charcoal painted brick facade (no. 150 corner) over paneled black shopfront inside white pilaster frame with upper 6-pane white sashes",
+     "approxSizeM": [7.6, 11.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00575",
+     "how": "charcoal brick front over cream-framed dark shopfront glazing and white multi-pane upper windows"
+    }
+   ]
+  },
+  {
+   "tag": "w09-159",
+   "bearing": 159,
+   "lengthM": 6.7,
+   "centre": [4.878559, 52.373764],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00580",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-blue-stucco-146",
+     "kind": "other",
+     "where": "pale grey-blue plastered ground bay (no. 146) with cream architrave frame, dark door and window under grey string course",
+     "approxSizeM": [6.7, 10.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00580",
+     "how": "pale blue-grey plastered ground band, white architrave door/window opening and grey belt course under warm brick"
+    }
+   ]
+  },
+  {
+   "tag": "w10-249",
+   "bearing": 249,
+   "lengthM": 6.1,
+   "centre": [4.8786865, 52.3737655],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00576",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-seam-charcoal-stucco",
+     "kind": "other",
+     "where": "material junction between dark charcoal brick and pale grey-blue stucco no. 148 ground shopfront",
+     "approxSizeM": [6.1, 10.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00576",
+     "how": "per-pand material split matching charcoal corner brick against pale grey plaster base"
+    }
+   ]
+  },
+  {
+   "tag": "w11-341",
+   "bearing": 341,
+   "lengthM": 5.6,
+   "centre": [4.878583, 52.3737105],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-159",
+   "bearing": 159,
+   "lengthM": 5.5,
+   "centre": [4.8789005, 52.373638],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002044_pano_0000_001651",
+   "capturedAt": "2021-03-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-brown-brick-12-159",
+     "kind": "other",
+     "where": "warm brown brick facade next to moss-green carriage doors with wide modern cream-framed casements",
+     "approxSizeM": [5.5, 11.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002044_pano_0000_001651",
+     "how": "brown brick upper wall with wide cream casement openings"
+    }
+   ]
+  },
+  {
+   "tag": "w13-158",
+   "bearing": 158,
+   "lengthM": 4.8,
+   "centre": [4.8786784, 52.373719],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00581",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg-alley-garage",
+     "kind": "other",
+     "where": "brown brick passage facade with cream cornice over dark wide service door and dark upper sashes",
+     "approxSizeM": [4.8, 11.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_08-35-58_00581",
+     "how": "brown brick wall with cream cornice band, wide ground opening and cream-framed upper sash windows"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

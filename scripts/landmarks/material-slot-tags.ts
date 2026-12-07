@@ -2029,6 +2029,47 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     frame: {slot: 'frame', measured: '#6d747a', why: 'the grey aluminium ribbon-window frames (w07-270)'},
   },
+  // Plan 2026-12-07 Oud-Oost: Kraaipanstraat / Schalk Burgerstraat Transvaalbuurt housing ensemble (1921).
+  'transvaal-kraaipan-noord': {
+    brick: {slot: 'brick', measured: '#6d4b3f', why: 'warm red-brown Transvaalbuurt brick of the walls and stepped gables (w01-324, w08-234 crops)'},
+    stone: {slot: 'stucco', measured: '#e4dec9', why: 'cream painted timber overhanging eaves (overstek), 1st-floor erker horizontal boarding, and extension fascias (w01-324, w10-54, w12-234)'},
+    frame: {slot: 'frame', measured: '#e4dec9', why: 'cream timber window sashes, mullions and continuous triple-door surrounds (w01-324)'},
+    blue: {slot: 'door', measured: '#1d2f4d', why: 'deep navy-blue front and balcony doors inside cream frames (w01-324, w10-54, w12-234)'},
+    red: {slot: 'roofTile', measured: '#8d4838', why: 'warm terracotta clay pan-tile pitched roofs (w01-324, w10-54, w12-234)'},
+    slate: {slot: 'bitumen', measured: '#4f4e4c', why: 'dark gravel flat roofs on 1-storey bay terraces and ridges'},
+    bronze: {slot: 'paint', measured: '#25272a', why: 'black slotted iron balcony balustrades, wall anchors and skylight frames (w08-234, w09-54; bronze palette key so openings gate knows ironwork extends past the 1-storey terrace roof edge)'},
+    concrete: {slot: 'stone', measured: '#d5c7a7', why: 'buff-cream alternating dentil brick frieze headers and stepped-gable vertical slot trim (w01-324, w09-54)'},
+    glass: {slot: 'glass', why: 'window and skylight glass'},
+  },
+  // Plan 2026-12-07 Centrum: Bloemgracht 121-129 / Bloemstraat 146-150 corner ensemble (incl. Rijksmonument 541).
+  'bloemgracht-121-129': {
+    brick: {slot: 'brick', measured: '#7a5a4e', why: 'warm purple-brown and brown-red Jordaan brick of Bloemstraat / Tweede Leliedwarsstraat (w02-160, w06-70, w12-159)'},
+    red: {slot: 'brick', measured: '#945d4a', why: 'warm red-terracotta upper brick of the east wing (w01-69, w04-249)'},
+    greyBrick: {slot: 'brick', measured: '#323538', why: 'charcoal-black painted XVIII-XIX canal brick of Bloemgracht 127 & 121 corner (w05-340, w03-69, w08-249)'},
+    stone: {slot: 'stucco', measured: '#e5e3dc', why: 'cream rusticated archway portal at Bloemgracht 127, shopfront pilasters, cornices and gable bargeboards (w05-340, w01-69)'},
+    sandstone: {slot: 'stucco', measured: '#868b90', why: 'smooth medium slate-grey plastered shopfront base along Bloemstraat 148-150 (w02-160)'},
+    concrete: {slot: 'stucco', measured: '#b9c6d0', why: 'pale grey-blue plastered ground bay no. 146 (w09-159)'},
+    frame: {slot: 'frame', measured: '#e4dfd0', why: 'cream outer window boxes, mullions and shopfront frames (w02-160, w05-340)'},
+    green: {slot: 'door', measured: '#4b543b', why: 'moss-green timber carriage/warehouse doors and dark shop doors (w06-70, w05-340)'},
+    bronze: {slot: 'door', measured: '#4b2d22', why: 'mahogany paneled entrance doors and interior dark glazing bars (w02-160, w01-69)'},
+    ochre: {slot: 'roofTile', measured: '#854534', why: 'terracotta clay roof tiles on pitched roof slopes'},
+    slate: {slot: 'bitumen', measured: '#4c4c4a', why: 'dark slate roofs of Bloemgracht 127 and flat bitumen deck caps'},
+    glass: {slot: 'glass', why: 'multi-pane sash and shop window glass'},
+  },
+  // Plan 2026-12-07 Centrum: Bloemgracht 20-36 waterfront canal row (incl. Rijksmonument 563, C.C. van der Heide).
+  'bloemgracht-20-36': {
+    brick: {slot: 'brick', measured: '#6e5147', why: 'rich dark brown-purple 1882 Bloemgracht canal brick (w02-160)'},
+    sandstone: {slot: 'brick', measured: '#8f857a', why: 'warm buff-sand Nieuwe Leliestraat brick rear front (w01-340)'},
+    red: {slot: 'brick', measured: '#7e5344', why: 'warm red-brown brick of Nieuwe Leliestraat 93-95 (w03-340)'},
+    stone: {slot: 'stucco', measured: '#ebe6d5', why: 'cream timber storefronts, cornices, keystones, sandstone corner quoins and center gable coping (w02-160)'},
+    concrete: {slot: 'stucco', measured: '#a4a199', why: 'smooth limestone-grey ground base on right canal house and Nieuwe Leliestraat lintel beam (w02-160, w01-340)'},
+    frame: {slot: 'frame', measured: '#e8e4d8', why: 'white timber sash window boxes and dormers (w02-160)'},
+    dark: {slot: 'frame', measured: '#232629', why: 'black painted storefront framing on left Bloemgracht house (w02-160)'},
+    bronze: {slot: 'door', measured: '#4a2c22', why: 'dark walnut/black painted canal entrance doors and iron wall anchors'},
+    ochre: {slot: 'roofTile', measured: '#b5523b', why: 'warm orange-red clay pan tiles on front canal roof slopes (w02-160.alt)'},
+    slate: {slot: 'bitumen', measured: '#4d4d4b', why: 'dark bitumen flat rear deck roofs'},
+    glass: {slot: 'glass', why: 'sash and storefront glass'},
+  },
 };
 
 /**

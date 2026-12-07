@@ -1,0 +1,355 @@
+{
+ "schemaVersion": 1,
+ "id": "transvaal-kraaipan-noord",
+ "pand": "0363100012061216",
+ "brief": "scripts/landmarks/transvaal-kraaipan-noord-brief.md",
+ "signature": [
+  "tk-gables",
+  "tk-erkers",
+  "tk-eaves-dentil",
+  "tk-triple-doors",
+  "tk-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-324",
+   "bearing": 324,
+   "lengthM": 18.1,
+   "centre": [
+    4.9200269,
+    52.352493
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000248_pano_0000_002594",
+   "capturedAt": "2017-04-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-eaves-dentil",
+     "kind": "other",
+     "where": "deep cream overhanging timber eaves (overstek) at 6.1 m over an alternating terracotta-and-buff vertical dentil brick frieze along the Kraaipanstraat street wing",
+     "approxSizeM": [18.1, 0.65],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000248_pano_0000_002594",
+     "how": "continuous cream cantilevered fascia slab proud of the eaves and alternating cream dentil blocks along the brick frieze course"
+    },
+    {
+     "id": "tk-triple-doors",
+     "kind": "other",
+     "where": "two recessed groups of three navy-blue panel doors set inside one continuous cream wooden surround with three rectangular glazed transom fanlights",
+     "approxSizeM": [2.4, 2.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000248_pano_0000_002594",
+     "how": "three recessed navy door panels per entrance group inside a shared cream casing with transom bars and flanked by small black wall lanterns"
+    },
+    {
+     "id": "tk-tripartite-windows",
+     "kind": "window-shape",
+     "where": "wide three-light cream-framed living room windows (wide central pane with narrow sidelights and brick sills) on ground and first floor, alternating with small square landing windows",
+     "approxSizeM": [2.1, 1.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000248_pano_0000_002594",
+     "how": "three-column casement openings with cream frames, glass panes, projecting brick sills, and 0.72 m square stair lights on upper floor"
+    }
+   ]
+  },
+  {
+   "tag": "w02-54",
+   "bearing": 54,
+   "lengthM": 17.9,
+   "centre": [
+    4.9200805,
+    52.3523165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-16_12-05-31_00692",
+   "capturedAt": "2024-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-courtyard-return",
+     "kind": "other",
+     "where": "long red-brown brick wing framing the garden forecourt with one-storey extension junction and black first-floor balcony fence",
+     "approxSizeM": [17.9, 6.2],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-16_12-05-31_00692",
+     "how": "zoned brick wall with regular three-part casement bays and cream overhanging eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w03-234",
+   "bearing": 234,
+   "lengthM": 17.9,
+   "centre": [
+    4.9202883,
+    52.3524097
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-16_12-05-31_00699",
+   "capturedAt": "2024-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-courtyard-wing-sw",
+     "kind": "other",
+     "where": "matching red-brown brick wing with black roof-terrace balustrade over the one-storey garden bay and cylindrical wall lamp",
+     "approxSizeM": [17.9, 6.2],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-16_12-05-31_00699",
+     "how": "zoned brick wall with casement openings and terrace fascia junction; wall lamp omitted at street scale"
+    }
+   ]
+  },
+  {
+   "tag": "w04-144",
+   "bearing": 144,
+   "lengthM": 17.6,
+   "centre": [
+    4.9201063,
+    52.3524277
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-144",
+   "bearing": 144,
+   "lengthM": 9.1,
+   "centre": [
+    4.920105,
+    52.352228
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-144",
+   "bearing": 144,
+   "lengthM": 9,
+   "centre": [
+    4.920419,
+    52.352369
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-237",
+   "bearing": 237,
+   "lengthM": 6.5,
+   "centre": [
+    4.919949,
+    52.3522855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04545",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-south-terrace",
+     "kind": "other",
+     "where": "south-west garden wing showing terracotta roof slope with dark solar array and casement windows",
+     "approxSizeM": [6.5, 11.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_08-09-45_04545",
+     "how": "terracotta pantile slope over brick front with three-part cream casement openings"
+    }
+   ]
+  },
+  {
+   "tag": "w08-234",
+   "bearing": 234,
+   "lengthM": 4.4,
+   "centre": [
+    4.9199309,
+    52.352401
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04543",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-gables",
+     "kind": "other",
+     "where": "tall paired brick 5-stepped gables (trapgevels) rising to 12.1-13.0 m with brick coping steps, black iron wall anchors, vertical top slot and twin square white attic windows",
+     "approxSizeM": [4.4, 9.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04543",
+     "how": "stepped gable masonry blocks on the backing tall walls, dark coping caps per step, vertical sandstone crest strip, black wall anchor bars, and twin square attic windows"
+    },
+    {
+     "id": "tk-balconies",
+     "kind": "balcony-ironwork",
+     "where": "1-storey projecting brick garden bay topped by a white wooden fascia and a black vertical-slat balcony fence enclosing the first-floor terrace",
+     "approxSizeM": [4.4, 1.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04543",
+     "how": "white fascia slab along the extension top plus black posts, top rail and slatted balustrade fence around the terrace edge"
+    }
+   ]
+  },
+  {
+   "tag": "w09-54",
+   "bearing": 54,
+   "lengthM": 4.3,
+   "centre": [
+    4.9201998,
+    52.3525216
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04529",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-gables-ne",
+     "kind": "other",
+     "where": "sibling paired 5-stepped brick gable above the north-east 1-storey bay with vertical sandstone crest strip, twin square attic windows and balcony terrace",
+     "approxSizeM": [4.3, 9.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04529",
+     "how": "stepped gable masonry tiers, coping caps, twin square attic windows, first-floor terrace fence and three-part ground window"
+    }
+   ]
+  },
+  {
+   "tag": "w10-54",
+   "bearing": 54,
+   "lengthM": 4.3,
+   "centre": [
+    4.9204245,
+    52.3524335
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002142_pano_0000_001909",
+   "capturedAt": "2021-05-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-erkers",
+     "kind": "other",
+     "where": "projecting 1st-floor cream horizontally-clad timber bay windows (erkers) wrapping the faceted corner bays beside triple navy-blue front doors",
+     "approxSizeM": [2.4, 2.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002142_pano_0000_001909",
+     "how": "cream clad upper bay cladding and tripartite bay windows on the faceted bay fronts and angled cheeks over brick ground storey, under cream eaves and red pantile roof with skylights"
+    }
+   ]
+  },
+  {
+   "tag": "w11-324",
+   "bearing": 324,
+   "lengthM": 4.3,
+   "centre": [
+    4.9202438,
+    52.3525176
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04533",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-gables-nw-east",
+     "kind": "other",
+     "where": "5-stepped brick gable rising behind the 1-storey extension with white fascia, black balcony fence and first-floor balcony door",
+     "approxSizeM": [4.3, 9.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04533",
+     "how": "stepped gable masonry crown behind white extension fascia and black balustrade"
+    }
+   ]
+  },
+  {
+   "tag": "w12-234",
+   "bearing": 234,
+   "lengthM": 4.3,
+   "centre": [
+    4.9200025,
+    52.3522435
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002142_pano_0000_001892",
+   "capturedAt": "2021-05-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-erkers-sw",
+     "kind": "other",
+     "where": "triple navy door group and small square window beside the SW curving cream timber bay windows under overhanging white eaves",
+     "approxSizeM": [4.3, 6.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002142_pano_0000_001892",
+     "how": "triple navy entrance doors, upper square stair window, adjacent cream timber bay cladding and overhanging cream eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w13-325",
+   "bearing": 325,
+   "lengthM": 4.2,
+   "centre": [
+    4.9199244,
+    52.352374
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04539",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-gables-nw-west",
+     "kind": "other",
+     "where": "western paired 5-stepped brick gable behind the 1-storey garden extension with twin attic windows and iron wall anchors",
+     "approxSizeM": [4.2, 9.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04539",
+     "how": "stepped brick gable crown, coping caps, twin square attic lights, black balcony balustrade and ground three-part window"
+    }
+   ]
+  },
+  {
+   "tag": "w14-55",
+   "bearing": 55,
+   "lengthM": 4.2,
+   "centre": [
+    4.920364,
+    52.3524835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_04527",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tk-ent-east-2",
+     "kind": "other",
+     "where": "second NE entrance bay between cream timber bay windows with triple navy doors and small square upper window",
+     "approxSizeM": [4.2, 6.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_04527",
+     "how": "triple navy door group under cream transom surround, small upper square light, dentil frieze and overhanging eaves"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

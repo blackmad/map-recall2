@@ -9059,5 +9059,42 @@
    "bytes": 14512,
    "triangles": 516
   }
+ },
+ "transvaal-kraaipan-noord": {
+  "sourceHash": "86c63dea709cc745",
+  "buildVersion": 2,
+  "bytes": 59348,
+  "triangles": 3105,
+  "lod2": {
+   "sourceHash": "86c63dea709cc745",
+   "buildVersion": 6,
+   "bytes": 16256,
+   "triangles": 595,
+   "cap": 600
+  }
+ },
+ "bloemgracht-121-129": {
+  "sourceHash": "c8868fac87e810bb",
+  "buildVersion": 2,
+  "bytes": 56636,
+  "triangles": 2967,
+  "lod2": {
+   "sourceHash": "c8868fac87e810bb",
+   "buildVersion": 6,
+   "bytes": 33920,
+   "triangles": 1499
+  }
+ },
+ "bloemgracht-20-36": {
+  "sourceHash": "af950e7a604aee2e",
+  "buildVersion": 2,
+  "bytes": 51628,
+  "triangles": 2661,
+  "lod2": {
+   "sourceHash": "af950e7a604aee2e",
+   "buildVersion": 6,
+   "bytes": 27600,
+   "triangles": 1144
+  }
  }
 }

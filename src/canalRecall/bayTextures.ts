@@ -139,7 +139,7 @@ function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archet
     ctx.beginPath(); ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
     for(let x=(row%2)*24;x<w;x+=48){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+14);ctx.stroke();}
   }
-  if (archetype === 'school') { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0, 0, w, h); }
+  if (archetype === 'school') { ctx.fillStyle = 'rgba(20,10,5,0.08)'; ctx.fillRect(0, 0, w, h); }
 }
 
 /** A shallow segmental head, distinct from a semicircular arch or rounded rectangle. */

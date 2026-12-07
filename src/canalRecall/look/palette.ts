@@ -262,7 +262,7 @@ export const CONTEXTUAL_BUILDING_COLOURS = {
   // is redder and richer, buff is ochre, grey is a blue slate, a rare canal
   // green joins, and flat caps mix bitumen, terracotta, slate and gravel.
   priorBrickRed: '#a4523b', priorBrickBrown: '#84503a', priorBrickDark: '#6a3b2e', priorBrickBuff: '#c49a5c',
-  priorPlaster: '#d3c3a0', priorModernLight: '#c2bdb2', priorModernGrey: '#7a8a94', priorCanalGreen: '#557260',
+  priorPlaster: '#e0d6c2', priorModernLight: '#cfc9be', priorModernGrey: '#868279', priorCanalGreen: '#557260',
   // Mood pass (2026-10-13, "the whole city is a little dark/dour"; were #7c8080, #56606a, #a59e8f):
   // seen from the chase the caps are most of the frame.
   // Later the same day ("so much grey"): the caps follow FLAT_ROOF_TONES' three kinds
@@ -282,7 +282,7 @@ function stableVariant(id: string, values: ContextualBuildingColour[]): Contextu
  * buildings stable restrained variation without pretending an unknown build
  * year or facade material was observed. */
 export function citywideBuildingWallPrior(id: string): string {
-  return CONTEXTUAL_BUILDING_COLOURS[stableVariant(id, ['priorBrickRed', 'priorBrickRed', 'priorBrickBrown', 'priorBrickDark', 'priorBrickBuff', 'priorPlaster', 'priorModernLight', 'priorModernGrey', 'priorCanalGreen'])];
+  return CONTEXTUAL_BUILDING_COLOURS[stableVariant(id, ['priorBrickRed', 'priorBrickRed', 'priorBrickBrown', 'priorBrickBrown', 'priorBrickDark', 'priorBrickBuff', 'priorPlaster', 'priorCanalGreen'])];
 }
 export function citywideBuildingRoofPrior(id: string): string {
   return CONTEXTUAL_BUILDING_COLOURS[stableVariant(`${id}:roof`, ['roof', 'priorRoofWarm', 'priorRoofDark', 'priorRoofGravel'])];
