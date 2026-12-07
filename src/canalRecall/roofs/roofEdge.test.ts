@@ -18,16 +18,19 @@ const chunk = () => {
   return { n: c.positions.length, h, t, lips: c.kinds['flat-lip'] ?? 0 };
 };
 
-test('flag off: every hook returns the old value, and a chunk is byte-identical with the flag unset or false', () => {
+test('flag off: every hook returns the old value, and an unset default matches explicit on', () => {
   delete g.__canalRecallRoofEdge;
+  assert.equal(roofEdgeOn(), true);
+  g.__canalRecallRoofEdge = false;
   assert.equal(roofEdgeOn(), false);
   assert.equal(lipMinAreaM2(100), 100);
   assert.deepEqual(lipStyle('#a85a44'), { hex: '#a85a44', opts: {} });
   assert.equal(lipRoomBonus(10_000, false), 0);
   assert.equal(parapetCopingHex('#f0eee8'), '#f0eee8');
   assert.equal(kitRoofEdge(true, 1500), null);
+  delete g.__canalRecallRoofEdge;
   const unset = chunk();
-  g.__canalRecallRoofEdge = false;
+  g.__canalRecallRoofEdge = true;
   assert.deepEqual(chunk(), unset);
   delete g.__canalRecallRoofEdge;
 });

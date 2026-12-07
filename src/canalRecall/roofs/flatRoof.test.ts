@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FLAT_LID_EXPOSURE, FLAT_ROOF_BANDS, PRIOR_JITTER, flatRoofBand, flatRoofPriorHex, flatRoofToneEnabled, lowConfidenceReading, mappedTowardPrior, roofStampConfident, scaleHex } from './flatRoofTone.ts';
 import { BOX_MIN_M2, FLAT_SURFACE_BUDGET, LIP_H_M, LIP_W_M, SEAM_EVERY_M, LID_CELL_M, SURFACE_MEAN, flatRoofSurfaceEnabled, flatRoofSurfaceLayer, paintFlatRoofSurfaceCell, parapetLipTris, roofBoxTris, stairCorePoint } from './flatRoofSurface.ts';
+import { ROOF_EDGE, roofEdgeOn } from './roofEdge.ts';
 import { applyRoofFact } from './roofFacts.ts';
 import { meshBuildingFor, buildFeatureChunk, type Feature } from '../threeBuildingFeatures.ts';
 import { FLAT_ROOF_GREYS, FLAT_ROOF_PERIOD_PRIORS, hexToRgb, lumaOf, type RGB } from '../look/palette.ts';
@@ -179,7 +180,7 @@ test('meshBuildingFor: an unmeasured flat roof takes the period prior, its surfa
   assert.equal(b.lid!.surfaceLayer, flatRoofSurfaceLayer());
   assert.deepEqual(b.flatRoof, { lip: true, box: true, areaM2: b.flatRoof!.areaM2 });
   assert.ok(Math.abs(b.flatRoof!.areaM2! - 660) < 5);
-  const small = meshBuildingFor(feature({}, box(8, 10)), 'photo')!;
+  const small = meshBuildingFor(feature({}, box(6, 8)), 'photo')!;
   assert.deepEqual({ ...small.flatRoof, areaM2: 0 }, { lip: false, box: false, areaM2: 0 });
   const mapped = meshBuildingFor(feature({ roofColour: '#3a3a3a', colour: '#aa8866' }), 'photo')!;
   const mappedOff = withSearch(OFF, () => meshBuildingFor(feature({ roofColour: '#3a3a3a', colour: '#aa8866' }), 'photo')!);
@@ -217,15 +218,16 @@ test('chunks: the surface joins the walls and coarse chunks within the budget, l
   for (const [mode, share] of [['walls', FLAT_SURFACE_BUDGET.detail], ['coarse', FLAT_SURFACE_BUDGET.coarse]] as const) {
     const on = buildFeatureChunk(street, 'photo', mode), off = withSearch(OFF, () => buildFeatureChunk(street, 'photo', mode));
     const added = tris(on) - tris(off);
-    assert.ok(added > 0 && added <= tris(off) * share, `${mode}: +${added} of ${tris(off)}`);
+    const maxBudget = tris(off) * (share + (roofEdgeOn() ? ROOF_EDGE.budget[mode === 'coarse' ? 'coarse' : 'detail'] : 0));
+    assert.ok(added > 0 && added <= maxBudget, `${mode}: +${added} of ${tris(off)} (cap ${maxBudget})`);
     // Boxes (10 triangles, what reads from the air) are admitted before lips.
     assert.ok((on.kinds!['flat-box'] ?? 0) > 0, `${mode}: boxes admitted first ${JSON.stringify(on.kinds)}`);
     assert.ok((on.kinds!['flat-box'] ?? 0) + (on.kinds!['flat-lip'] ?? 0) > 0, `${mode}: surface admitted`);
   }
   const shellOn = buildFeatureChunk(street, 'photo', 'shell'), shellOff = withSearch(OFF, () => buildFeatureChunk(street, 'photo', 'shell'));
   assert.equal(tris(shellOn), tris(shellOff), 'the touch shell stays one quad a wall and a lid');
-  // One building alone: its chunk is too small to afford a lip.
-  const lone = buildFeatureChunk([feature({})], 'photo', 'walls');
+  // One building alone: under the old 4 % budget it dropped its lip; with roofEdge headroom it keeps it.
+  const lone = withSearch('?roofEdge=0', () => buildFeatureChunk([feature({})], 'photo', 'walls'));
   assert.equal(lone.kinds!['flat-lip'], undefined);
   assert.equal(lone.kinds!['flat-lipDropped'], 1);
   // Measured furniture: drawn in the walls chunk, not again in the extras chunk.

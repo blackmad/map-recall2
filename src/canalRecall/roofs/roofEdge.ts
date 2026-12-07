@@ -27,9 +27,11 @@ export function roofEdgeOn(): boolean {
   if (typeof g.__canalRecallRoofEdge === 'boolean') return g.__canalRecallRoofEdge;
   try {
     const q = new URLSearchParams(g.location?.search ?? '').get('roofEdge');
-    if (q !== null) return q === '1';
+    if (q !== null) return q !== '0' && q !== 'false' && q !== 'off';
   } catch { /* no location */ }
-  return g.process?.env?.ROOF_EDGE === '1';
+  const env = g.process?.env?.ROOF_EDGE;
+  if (env !== undefined) return env !== '0' && env !== 'false' && env !== 'off';
+  return true;
 }
 
 /** The coping colour for a wall: `copingMix` of the way from the wall to the coping grey, in sRGB. */
