@@ -412,7 +412,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Cadence (user, 2026-12-07): two new-complex rounds, then a gap-fix round on the follow-ups below and the older block entries. The first gap-fix round is round 28, after Churchill-laan and Rooseveltlaan (round 27).
   - Peters 10203 follow-ups: the cantilevered band and canted corners are flat; the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247 follow-ups: the soldier course over the ground floor (left off); flat ground bays; w06/w08 layouts inferred.
-  - Next, by ranked list: Van den Nieuwen Amstel Churchill-laan 10821, Baanders Rooseveltlaan 10884, Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
+  - Round 28 (gap fixes, lanes gap-colours / gap-oriels / gap-vogelbuurt / gap-drift): in-game retints; canted oriels on baanders/peters/epen/kuipers; Koekoeksplein, Walenkamp and Gulden Nigelle details; the herengracht-475/straat-museum rebuild drift.
+  - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
+  - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat roof dormers; café lettering.
+  - Next, by ranked list: Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.

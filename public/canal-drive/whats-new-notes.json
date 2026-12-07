@@ -3,6 +3,38 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Van den Nieuwen Amstel's Churchill-laan complex",
+      "text": "B. van den Nieuwen Amstel jr.'s 1927 flats on the Churchill-laan in the Rivierenbuurt, from the Waalstraat to the Maasstraat, now stand as built: red-brown brick under red tile roofs with white dormers and a deep cream eaves, stair towers rising into steep brick gables with slender strips of lights over four-door entrances, and the tall centrepiece tower over the shops.",
+      "where": [
+        4.8977,
+        52.3464
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-nieuwen-amstel-churchill.jpg",
+          "alt": "Before and after along the Churchill-laan: a grey-roofed flat block and a slate-roofed row become one red-brown brick front under a red tile roof with white dormers, cut by a tall brick stair-tower gable",
+          "caption": "Churchill-laan, looking west"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Baanders' Rooseveltlaan complex",
+      "text": "H.A.J. and J. Baanders' 1933 flats on the Rooseveltlaan and Maasstraat in the Rivierenbuurt now stand as built: dark brown brick under a broad white eaves, open stair entrances with stone stoops and surrounds, grilled stair lights, small black balconies on the second floor and regular sash bays.",
+      "where": [
+        4.8987,
+        52.3433
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-baanders-roosevelt.jpg",
+          "alt": "Before and after along the Rooseveltlaan: a flat brown-roofed row with blue glazing becomes a dark brick front with a continuous white eaves, pale stone entrances and small black balconies",
+          "caption": "Rooseveltlaan, looking east"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Peters' Amstelveenseweg complex",
       "text": "The 1928 Amsterdam School flats on the Amstelveenseweg, Eosstraat and Laan der Hesperiden in the Stadionbuurt now stand as one dark purple-brown brick complex round two courts: a glazed ribbon band under the eaves, small attic squares, a shop storey with black glazed fronts, an angled bay-window stack on the stair tower and the corner tower gate.",
       "where": [

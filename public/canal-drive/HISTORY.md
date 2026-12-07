@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Round 27: Van den Nieuwen Amstel's Churchill-laan complex and Baanders' Rooseveltlaan complex (2026-12-07)
+
+- **nieuwen-amstel-{waalstraat,churchill-oost,churchill-west,maasstraat}** (B. van den Nieuwen Amstel jr. 1927, ordekaart 10821, Rivierenbuurt; 42 pands, 8–13 per piece):
+  - Three-bay fronts with four- and two-light windows under a deep cream boarded eaves, a pantile skirt and white dormers.
+  - Stair towers rising into steep brick gables: a four-door recess under a white canopy, two slender strips of lights with toothed brick.
+  - The centrepiece: steep gables with white corner slabs and a square tower to 21.8 m over the shops at Churchill-laan 73–75; the mansard block over the gate at 77–85.
+  - Corner blocks with stacked loggias, a pantile mansard storey and shop fronts on the Waalstraat and Maasstraat.
+  - Brick #765f56, pantile #8f6253; in game the brick measures a dark red-brown close to the photo.
+  - Not drawn: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the café awning; mansard storeys where 3DBAG's wall runs up are panels 5 cm proud. The centrepiece tower was scaffolded in the photo, so its windows are approximate; Jekerstraat 4–8 is the plain grid (hidden by a tree).
+- **baanders-roosevelt-{oost,midden,west,maasstraat}** (H.A.J. and J. Baanders 1933, ordekaart 10884, gemeentelijk monument 222206; 37 pands):
+  - Portiek units laid out from the rectified crop: a stone base to 2.7 m with a three-step stoop into the open stair, a dark grille light between rusticated blocks, a second-floor balcony with a black rail, six sashes per storey, the mezzanine row and the broad white eaves.
+  - One hand roof (mansardShell, eaves 15.6 m, deck 18.4 m) replaces 3DBAG's shards; the corner tower keeps its 3DBAG mass.
+  - Maasstraat: shops in a stone storey to 3.6 m. The candidate list's OSM way w277307550 is pand 123521, the corner tower.
+  - Brick #6a5246, stone #c9c4b6, eaves #e9e8e0, smoked pantile #4d4846.
+  - Not drawn: the canted oriels are flat windows between dark strips (gap round 28); the tower's half-round balcony and arched door; the Maasstraat roof dormers; the café lettering; the garden side is inferred.
+- **Rebuild check:** the eight new models only (no shared kit changed); nothing else changed. A lane reported the noorlander lod2 records stale against its base, but `check:landmark-lods` passes on the integration branch.
+- **Gate:** 158 + 7 + 77, all first time.
+- **CI:** the round 26 push (f0d9dc2c39) started no Canal CI run, and its Firebase deploy ended in `startup_failure` though neither workflow changed; githubstatus showed Actions operational.
+
 ## Round 26: Peters' Amstelveenseweg complex and Leliman's Koekoeksplein (2026-12-07)
 
 - **peters-{amstelveenseweg,eosstraat,hesperiden}** (ordekaart 10203, 1928, Stadionbuurt; 17 blocks of flats):
