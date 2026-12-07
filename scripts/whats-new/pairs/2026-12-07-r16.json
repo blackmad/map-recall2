@@ -1,0 +1,61 @@
+{
+ "about": "Round 16 (2026-12-07): Van Epen 1926 Pieter Lastmankade block from across the water (Olympiakade), and the 1921 Amstelveenseweg fronts. Before = 30ed3bd0f1.",
+ "pairs": [
+  {
+   "name": "epen-lastmankade",
+   "centre": [
+    4.860282,
+    52.349423
+   ],
+   "standDeg": 120.57,
+   "standM": 63.9,
+   "before": {
+    "ref": "30ed3bd0f1"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 295,
+   "camZoom": 0.7
+  },
+  {
+   "name": "epen-amstelveenseweg",
+   "centre": [
+    4.858002,
+    52.34902
+   ],
+   "standDeg": 201.73,
+   "standM": 59,
+   "before": {
+    "ref": "30ed3bd0f1"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 15,
+   "camZoom": 0.7
+  }
+ ]
+}

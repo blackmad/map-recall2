@@ -108,6 +108,20 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+/** Lane blocks-lippits-israels-20261207: M.J.E. Lippits & N.H.W. Scholte's complex (ordekaart 10727, 1922), one palette for the
+ * five fronts. The 2025 crops share Stuyt's cyan cast next door (white frames #aec9cc): brick #958f86-#a0948a neutral (mortar
+ * excluded), drawn red-brown at that lightness a shade under Stuyt's. */
+const LIPPITS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#846659', why: 'the red-brown brick (lippits-israelskade w02-185/w03-185, lippits-ruysdaelkade w06-275: #958f86-#a0948a neutral, cast-corrected warm); first tint #8e7368 read pink-salmon in the ?engine=own frame beside the photos, darkened'},
+  greyBrick: {slot: 'brick', measured: '#5e4a42', why: 'the darker patterned brick band under the eaves'},
+  concrete: {slot: 'stone', measured: '#a7a59d', why: 'the concrete portiek platform and oriel sill bands'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window, door and stair-light frames'},
+  dark: {slot: 'door', measured: '#2c4038', why: 'the dark green doors (w01-95, w06-275)'},
+  stone: {slot: 'stucco', measured: '#e6e4dd', why: 'the white eaves box and the white roof boxes'},
+  slate: {slot: 'roofTile', measured: '#55585a', why: 'the anthracite pantile roofs (lippits-hilligaert w02-95 #6c7c7d with the cyan cast)'},
+  blue: {slot: 'bitumen', measured: '#4a4c4e', why: 'palette name only: the flat roof decks and risalit tops'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-stuyt-israels-20261206: J. Stuyt's Jozef Israëlskade blocks (1923), one palette for the four fronts. The 2025
  * recording crops are desaturated with a cyan cast (brick #858378-#8f8b82 neutral, white eaves #aae5e1): the brick is drawn as
  * the red-brown at their lightness, warmed by the grey concrete's cast (R x 1.14). */
@@ -760,6 +774,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'van-hallstraat-zuid': VAN_HALLSTRAAT,
   'van-hallstraat-oost': VAN_HALLSTRAAT,
   'van-hallstraat-noord': VAN_HALLSTRAAT,
+  'lippits-israelskade': LIPPITS_TAGS,
+  'lippits-ruysdaelkade': LIPPITS_TAGS,
+  'lippits-hilligaert': LIPPITS_TAGS,
+  'lippits-vangogh-noord': LIPPITS_TAGS,
+  'lippits-vangogh-zuid': LIPPITS_TAGS,
   'stuyt-israelskade': STUYT_TAGS,
   'stuyt-israelskade-noord': STUYT_TAGS,
   'stuyt-hilligaert-zuid': STUYT_TAGS,

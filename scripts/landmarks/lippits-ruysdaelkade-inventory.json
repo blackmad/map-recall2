@@ -1,0 +1,445 @@
+{
+ "schemaVersion": 1,
+ "id": "lippits-ruysdaelkade",
+ "pand": "0363100012063324",
+ "brief": "scripts/landmarks/lippits-ruysdaelkade-brief.md",
+ "signature": [
+  "ruysda-portiek",
+  "ruysda-oriels",
+  "ruysda-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 13.5,
+   "centre": [
+    4.8869305,
+    52.349452
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00776",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-portiek",
+     "kind": "other",
+     "where": "the portiek every second pand seam: a double brick stair rising from both sides to a platform at 2.75 m behind a brick parapet, two dark green doors under the platform and one on it",
+     "approxSizeM": [
+      6.5,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "a brick platform on piers with its parapet, two solid brick flights under sloping parapets, the two ground doors set in on the V of the front, the upper door as a framed dark panel"
+    },
+    {
+     "id": "ruysda-oriels",
+     "kind": "tower",
+     "where": "a pair of canted oriels side by side over each portiek, on brick corbels from 5.8 m to the eaves, one light per facet on the top two storeys",
+     "approxSizeM": [
+      3.4,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "canted-bay-kit prisms (base 1.6, front 0.9, out 0.45 m) on tapered corbels with a concrete sill band, set-in windows on every facet"
+    },
+    {
+     "id": "ruysda-hexlights",
+     "kind": "window-shape",
+     "where": "an upright hexagonal stair light in a white frame under each oriel",
+     "approxSizeM": [
+      0.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "a set-in pane in a white hexagon frame 6 cm proud"
+    },
+    {
+     "id": "ruysda-windows",
+     "kind": "window-shape",
+     "where": "white three-light windows 2.6 m wide, two per house front, on four storeys, the upper lights with a transom",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "set-in three-light openings on a 3.5 m pitch centred between the portieken, 16 cm reveals"
+    },
+    {
+     "id": "ruysda-eaves",
+     "kind": "other",
+     "where": "a deep white eaves box over a band of darker patterned brick",
+     "approxSizeM": [
+      30,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "a white box 0.7 m proud along every front, the dentil band as a flat dark brick band"
+    },
+    {
+     "id": "ruysda-roofboxes",
+     "kind": "other",
+     "where": "flat white roof boxes over the window pairs on the anthracite pantile roof",
+     "approxSizeM": [
+      2.5,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00776",
+     "how": "one white box with a set-in glazed front per window axis, on the hand-drawn roof"
+    }
+   ]
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 10.6,
+   "centre": [
+    4.8869025,
+    52.3490285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 9.9,
+   "centre": [
+    4.886976,
+    52.348855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00752",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w1",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00752",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w04-95",
+   "bearing": 95,
+   "lengthM": 8,
+   "centre": [
+    4.8869405,
+    52.349199
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-273",
+   "bearing": 273,
+   "lengthM": 7.9,
+   "centre": [
+    4.886803,
+    52.3492535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00768",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w2",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00768",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w06-275",
+   "bearing": 275,
+   "lengthM": 7.8,
+   "centre": [
+    4.886792,
+    52.349159
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00766",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w3",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00766",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w07-231",
+   "bearing": 231,
+   "lengthM": 7.2,
+   "centre": [
+    4.886887,
+    52.348851
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00757",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w4",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00757",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w08-95",
+   "bearing": 95,
+   "lengthM": 7,
+   "centre": [
+    4.8869275,
+    52.3491055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-95",
+   "bearing": 95,
+   "lengthM": 6.8,
+   "centre": [
+    4.8869535,
+    52.3492934
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-275",
+   "bearing": 275,
+   "lengthM": 6.8,
+   "centre": [
+    4.8867629,
+    52.3490525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00763",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w5",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00763",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w11-51",
+   "bearing": 51,
+   "lengthM": 5.9,
+   "centre": [
+    4.886974,
+    52.3489385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-275",
+   "bearing": 275,
+   "lengthM": 5.7,
+   "centre": [
+    4.886819,
+    52.3493575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00771",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w6",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00771",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w13-275",
+   "bearing": 275,
+   "lengthM": 5.6,
+   "centre": [
+    4.886829,
+    52.349432
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00772",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w7",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00772",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w14-231",
+   "bearing": 231,
+   "lengthM": 4.8,
+   "centre": [
+    4.8867855,
+    52.3489345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00759",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ruysda-w8",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00759",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w15-49",
+   "bearing": 49,
+   "lengthM": 4.1,
+   "centre": [
+    4.887011,
+    52.348898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-50",
+   "bearing": 50,
+   "lengthM": 4.1,
+   "centre": [
+    4.8869155,
+    52.348967
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-95",
+   "bearing": 95,
+   "lengthM": 4,
+   "centre": [
+    4.8870056,
+    52.349404
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10727)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

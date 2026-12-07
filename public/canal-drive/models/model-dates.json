@@ -5401,6 +5401,31 @@
       "version": "d62f857e6bd4cd77",
       "dateSource": "asset-update"
     },
+    "lippits-hilligaert": {
+      "updatedAt": "2026-12-07T04:47:21.027Z",
+      "version": "398402cfa9c1c769",
+      "dateSource": "asset-update"
+    },
+    "lippits-israelskade": {
+      "updatedAt": "2026-12-07T05:10:13.933Z",
+      "version": "e1fe945dae0080f8",
+      "dateSource": "asset-update"
+    },
+    "lippits-ruysdaelkade": {
+      "updatedAt": "2026-12-07T05:39:04.297Z",
+      "version": "ff6ab80d443082a5",
+      "dateSource": "asset-update"
+    },
+    "lippits-vangogh-noord": {
+      "updatedAt": "2026-12-07T05:25:24.099Z",
+      "version": "e3cf0a9b2cb8cbb2",
+      "dateSource": "asset-update"
+    },
+    "lippits-vangogh-zuid": {
+      "updatedAt": "2026-12-07T05:25:24.191Z",
+      "version": "0e0f857a8dc978b1",
+      "dateSource": "asset-update"
+    },
     "ljg-synagoge": {
       "updatedAt": "2026-10-20T10:16:34.583Z",
       "version": "f5b69000082caa49",

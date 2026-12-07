@@ -1,0 +1,470 @@
+{
+ "schemaVersion": 1,
+ "id": "lippits-hilligaert",
+ "pand": "0363100012064787",
+ "brief": "scripts/landmarks/lippits-hilligaert-brief.md",
+ "signature": [
+  "hillig-portiek",
+  "hillig-oriels",
+  "hillig-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-275",
+   "bearing": 275,
+   "lengthM": 13.2,
+   "centre": [
+    4.888171,
+    52.349504
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00818",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-portiek",
+     "kind": "other",
+     "where": "the portiek every second pand seam: a double brick stair rising from both sides to a platform at 2.75 m behind a brick parapet, two dark green doors under the platform and one on it",
+     "approxSizeM": [
+      6.5,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "a brick platform on piers with its parapet, two solid brick flights under sloping parapets, the two ground doors set in on the V of the front, the upper door as a framed dark panel"
+    },
+    {
+     "id": "hillig-oriels",
+     "kind": "tower",
+     "where": "a pair of canted oriels side by side over each portiek, on brick corbels from 5.8 m to the eaves, one light per facet on the top two storeys",
+     "approxSizeM": [
+      3.4,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "canted-bay-kit prisms (base 1.6, front 0.9, out 0.45 m) on tapered corbels with a concrete sill band, set-in windows on every facet"
+    },
+    {
+     "id": "hillig-hexlights",
+     "kind": "window-shape",
+     "where": "an upright hexagonal stair light in a white frame under each oriel",
+     "approxSizeM": [
+      0.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "a set-in pane in a white hexagon frame 6 cm proud"
+    },
+    {
+     "id": "hillig-windows",
+     "kind": "window-shape",
+     "where": "white three-light windows 2.6 m wide, two per house front, on four storeys, the upper lights with a transom",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "set-in three-light openings on a 3.5 m pitch centred between the portieken, 16 cm reveals"
+    },
+    {
+     "id": "hillig-eaves",
+     "kind": "other",
+     "where": "a deep white eaves box over a band of darker patterned brick",
+     "approxSizeM": [
+      30,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "a white box 0.7 m proud along every front, the dentil band as a flat dark brick band"
+    },
+    {
+     "id": "hillig-roofboxes",
+     "kind": "other",
+     "where": "flat white roof boxes over the window pairs on the anthracite pantile roof",
+     "approxSizeM": [
+      2.5,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00818",
+     "how": "one white box with a set-in glazed front per window axis, on the hand-drawn roof"
+    }
+   ]
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 13.2,
+   "centre": [
+    4.888875,
+    52.349464
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00921",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w1",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00921",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 12.6,
+   "centre": [
+    4.888773,
+    52.349541
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00832",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w2",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00832",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 11.3,
+   "centre": [
+    4.8883835,
+    52.3495525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00827",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w3",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00827",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w05-185",
+   "bearing": 185,
+   "lengthM": 7.9,
+   "centre": [
+    4.888474,
+    52.34946
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-184",
+   "bearing": 184,
+   "lengthM": 7,
+   "centre": [
+    4.888214,
+    52.349443
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 6.5,
+   "centre": [
+    4.8886236,
+    52.3494525
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002115_pano_0000_005993",
+   "capturedAt": "2021-04-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w4",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002115_pano_0000_005993",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 6,
+   "centre": [
+    4.88837,
+    52.349454
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-274",
+   "bearing": 274,
+   "lengthM": 5.8,
+   "centre": [
+    4.8887381,
+    52.349438
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00827",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w5",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00827",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w10-95",
+   "bearing": 95,
+   "lengthM": 5.7,
+   "centre": [
+    4.888849,
+    52.3493505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00918",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w6",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00918",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w11-5",
+   "bearing": 5,
+   "lengthM": 5.7,
+   "centre": [
+    4.8885465,
+    52.349544
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00829",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w7",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00829",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w12-5",
+   "bearing": 5,
+   "lengthM": 5.6,
+   "centre": [
+    4.88822,
+    52.349561
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00824",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w8",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00824",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w13-275",
+   "bearing": 275,
+   "lengthM": 5.2,
+   "centre": [
+    4.888698,
+    52.3493575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-5",
+   "bearing": 5,
+   "lengthM": 5.1,
+   "centre": [
+    4.8887617,
+    52.3494103
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00832",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w9",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00832",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w15-185",
+   "bearing": 185,
+   "lengthM": 4.6,
+   "centre": [
+    4.8887071,
+    52.3494655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00844",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w10",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00844",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  },
+  {
+   "tag": "w16-185",
+   "bearing": 185,
+   "lengthM": 4.4,
+   "centre": [
+    4.8887672,
+    52.3494103
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00843",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hillig-w11",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-275",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00843",
+     "how": "the same front rules as w01-275"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10727)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
