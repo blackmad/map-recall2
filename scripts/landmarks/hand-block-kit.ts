@@ -206,8 +206,10 @@ export function chevronOutline(W: number, H: number, c: number): [number, number
  * back into the roof, and a flat cap 12 cm thick overhanging the front by 12 cm and the cheeks by 8 cm. The front is a `face`:
  * the caller runs it between `resetFaces` and `flushFaces`. y0 should lie a little under the roof at the front and the roof at
  * `out - depth` above y1, so the open bottom and back are buried. `lights[].s` (centres) run along F like t0 / t1.
+ * `cheek` (lane blocks-leliman-koekoeksplein-20261207, Leliman's cream dormer fronts between mint-green boarded cheeks): the
+ * cheeks' colour; absent, the wall's, as before.
  */
-export type StripDormer = {t0: number; t1: number; y0: number; y1: number; out: number; depth: number; wall: Col; cap: Col; lights: Win[]};
+export type StripDormer = {t0: number; t1: number; y0: number; y1: number; out: number; depth: number; wall: Col; cap: Col; lights: Win[]; cheek?: Col};
 export function stripDormer(b: BuildingTools, F: FR, d: StripDormer) {
   const {t0, t1, y0, y1, out, depth} = d, oB = out - depth, oFr = out + 0.12, yt = y1 + 0.12, c0 = t0 - 0.08, c1 = t1 + 0.08;
   const fc = face(sub(F, t0, t1 - t0, out), y0, y1, d.wall);
@@ -215,7 +217,7 @@ export function stripDormer(b: BuildingTools, F: FR, d: StripDormer) {
   addPolys(b, F.f, [
     {pts: [[t0, y0, oB], [t0, y0, out], [t0, y1, out], [t0, y1, oB]]},
     {pts: [[t1, y0, out], [t1, y0, oB], [t1, y1, oB], [t1, y1, out]]},
-  ], d.wall);
+  ], d.cheek ?? d.wall);
   addPolys(b, F.f, [
     {pts: [[c0, yt, oFr], [c1, yt, oFr], [c1, yt, oB], [c0, yt, oB]]},
     {pts: [[c0, y1, oFr], [c1, y1, oFr], [c1, yt, oFr], [c0, yt, oFr]]},

@@ -10655,6 +10655,11 @@
       "updatedAt": "2026-12-07T13:48:59.440Z",
       "version": "f5d84c41e997f19c",
       "dateSource": "asset-update"
+    },
+    "leliman-koekoeksplein": {
+      "updatedAt": "2026-12-07T15:26:33.890Z",
+      "version": "ddd8d0e330714e41",
+      "dateSource": "asset-update"
     }
   }
 }
