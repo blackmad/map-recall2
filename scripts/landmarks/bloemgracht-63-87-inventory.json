@@ -1,0 +1,283 @@
+{
+ "schemaVersion": 1,
+ "id": "bloemgracht-63-87",
+ "pand": "0363100012174017",
+ "brief": "scripts/landmarks/bloemgracht-63-87-brief.md",
+ "signature": [
+  "bg63_neck_and_spout_gables",
+  "bg63_box_1628_shop",
+  "bg63_red_brick_speklagen",
+  "bg63_side_pilaster_shops",
+  "bg63_crimson_stoop_doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-249",
+   "bearing": 249,
+   "lengthM": 25.4,
+   "centre": [4.881354, 52.3745695],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00683",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_side_pilaster_shops",
+     "kind": "relief",
+     "where": "Long purple-brown Jordaan side street elevation with continuous white classical timber pilaster storefronts and multi-pane sashes",
+     "approxSizeM": [25.4, 14.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00683",
+     "how": "brick facade over cream shopfront pilasters, continuous fascia band and cream 4-pane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-250",
+   "bearing": 250,
+   "lengthM": 21.7,
+   "centre": [4.8818717, 52.3744182],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01162",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_south_west_brick_row",
+     "kind": "other",
+     "where": "Alternating dark charcoal and red-brown brick row houses over white shopfront fascia",
+     "approxSizeM": [21.7, 13.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01162",
+     "how": "greyBrick and warm brick segments above white timber shopfront fascia"
+    }
+   ]
+  },
+  {
+   "tag": "w03-341",
+   "bearing": 341,
+   "lengthM": 18.7,
+   "centre": [4.881426, 52.3747205],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00847",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_neck_and_spout_gables",
+     "kind": "sculpture",
+     "where": "Bloemgracht canal front with sandstone scrolled neck gable (halsgevel), 1628 black-brick gable shop, and tall red-brick spout gable warehouse with hoist beam",
+     "approxSizeM": [18.7, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00847",
+     "how": "white sandstone neck gable, spout gable with sandstone cap and hoist beam, and 1628 pitched gable"
+    },
+    {
+     "id": "bg63_box_1628_shop",
+     "kind": "gable-stone",
+     "where": "Low 2-storey dark brick 1628 canal house with white signboard cornice and white Ao 1628 tablet",
+     "approxSizeM": [5.4, 9.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00847",
+     "how": "greyBrick front with white ground shop fascia, upper frieze band, gable plaque and dormer gable"
+    }
+   ]
+  },
+  {
+   "tag": "w04-250",
+   "bearing": 250,
+   "lengthM": 15.1,
+   "centre": [4.881594, 52.3746865],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00856",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_modern_stair_slot",
+     "kind": "window-shape",
+     "where": "Modern grey steel staircase infill slot between brick canal houses",
+     "approxSizeM": [2.2, 13.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00856",
+     "how": "recessed glazed infill slot framed in slate steel piers"
+    }
+   ]
+  },
+  {
+   "tag": "w05-70",
+   "bearing": 70,
+   "lengthM": 15,
+   "centre": [4.881594, 52.374686],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00696",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_crimson_stoop_doors",
+     "kind": "relief",
+     "where": "Eerste Rozendwarsstraat row with stone speklagen bands, keystones, crimson doors and crimson window frames beside dark brick house",
+     "approxSizeM": [15.0, 14.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00696",
+     "how": "brick facade with sandstone bands, white cornice, crimson entrance doors and dark house segment"
+    }
+   ]
+  },
+  {
+   "tag": "w06-159",
+   "bearing": 159,
+   "lengthM": 10.2,
+   "centre": [4.8819991, 52.3743435],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002538_pano_0000_002052",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_south_white_shop",
+     "kind": "relief",
+     "where": "South front with white wooden shopfront cornice, tall dark showroom windows and red-brick upper storeys",
+     "approxSizeM": [10.2, 13.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002538_pano_0000_002052",
+     "how": "white pilaster shopfront base under warm brick upper storeys with sandstone keystones"
+    }
+   ]
+  },
+  {
+   "tag": "w07-69",
+   "bearing": 69,
+   "lengthM": 9.5,
+   "centre": [4.8818819, 52.3745712],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002967_pano_0004_000010",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_molded_shop_frieze",
+     "kind": "other",
+     "where": "Cream painted pilastered shopfront with projecting frieze cornice and 6-pane sashes",
+     "approxSizeM": [9.5, 4.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002967_pano_0004_000010",
+     "how": "white storefront piers and cornice band below brick upper wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-341",
+   "bearing": 341,
+   "lengthM": 9.2,
+   "centre": [4.8816186, 52.3747635],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00844",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_red_brick_speklagen",
+     "kind": "other",
+     "where": "Three distinct canal houses: warm brick, dark charcoal-teal 6-pane house, and red-brick house with horizontal white speklagen and bracketed cornice",
+     "approxSizeM": [9.2, 16.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00844",
+     "how": "three colour segments (brick, greyBrick, red with sandstone speklagen bands) and bracket cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w09-160",
+   "bearing": 160,
+   "lengthM": 7.6,
+   "centre": [4.881628, 52.374466],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01163",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_courtyard_bow_transom",
+     "kind": "other",
+     "where": "White timber ground floor transom bay under brick wall",
+     "approxSizeM": [7.6, 7.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01163",
+     "how": "white timber shop frame and cornice band"
+    }
+   ]
+  },
+  {
+   "tag": "w10-70",
+   "bearing": 70,
+   "lengthM": 6.8,
+   "centre": [4.8816625, 52.3745065],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01168",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_transom_double_door",
+     "kind": "other",
+     "where": "White-framed glazed double doors with 3-pane upper transom",
+     "approxSizeM": [6.8, 4.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01168",
+     "how": "multi-pane dark timber doors inside cream transom surround"
+    }
+   ]
+  },
+  {
+   "tag": "w11-159",
+   "bearing": 159,
+   "lengthM": 5.9,
+   "centre": [4.8818345, 52.3743055],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002938_pano_0000_000048",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_dark_brick_south_door",
+     "kind": "other",
+     "where": "Dark charcoal brick house with crimson ground door and white multipane storefront",
+     "approxSizeM": [5.9, 13.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002938_pano_0000_000048",
+     "how": "greyBrick facade with crimson door and wide white shop window"
+    }
+   ]
+  },
+  {
+   "tag": "w12-339",
+   "bearing": 339,
+   "lengthM": 4.6,
+   "centre": [4.8818255, 52.3746035],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00694",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg63_twin_red_doors",
+     "kind": "other",
+     "where": "Twin crimson-red panelled entrance doors with wrought-iron grilles below sandstone keystone",
+     "approxSizeM": [2.2, 3.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00694",
+     "how": "twin recessed crimson doors inside cream frame with keystone lintel"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-29-39",
+ "pand": "0363100012177718",
+ "brief": "scripts/landmarks/kloveniersburgwal-29-39-brief.md",
+ "signature": [
+  "w04_scroll_cornice",
+  "w06_twin_neck_gables",
+  "w12_neck_gable_oculus",
+  "w02_neoclassical_arches",
+  "w07_sandstone_neck_gable",
+  "w08_pilaster_shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-121",
+   "bearing": 121,
+   "lengthM": 17,
+   "centre": [4.8987295, 52.370173],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03200",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w01_hijsbalk_casements",
+     "kind": "other",
+     "where": "Long warm red-brown brick elevation along Bethaniendwarsstraat with projecting iron hoist beam under eaves",
+     "approxSizeM": [17.0, 10.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03200",
+     "how": "red brick front with fascia cornice, multi-bay windows and projecting bronze hijsbalk beam"
+    }
+   ]
+  },
+  {
+   "tag": "w02-21",
+   "bearing": 21,
+   "lengthM": 15.5,
+   "centre": [4.8986855, 52.370264],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03184",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_neoclassical_arches",
+     "kind": "relief",
+     "where": "White rusticated stucco palazzo facade (#53) beside red-brick townhouse (#51) along Bethanienstraat",
+     "approxSizeM": [9.3, 12.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03184",
+     "how": "white stucco rusticated piers, paired door portals, heavy stone architrave cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 8.1,
+   "centre": [4.8983865, 52.3702195],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003044_pano_0005_000011",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_stucco_ground_and_cornice",
+     "kind": "other",
+     "where": "Paired canal fronts: white rusticated arched ground beside deep charcoal facade with bracket cornice",
+     "approxSizeM": [8.1, 13.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003044_pano_0005_000011",
+     "how": "stucco ground storey under warm brick upper storeys, beside dark greyBrick with scrolled cornice brackets"
+    }
+   ]
+  },
+  {
+   "tag": "w04-301",
+   "bearing": 301,
+   "lengthM": 7.3,
+   "centre": [4.898296, 52.3701235],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track20_Sphere_00171",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_scroll_cornice",
+     "kind": "relief",
+     "where": "Dark charcoal canal house above grey souterrain plinth with white sculpted console brackets beside brown brick facade",
+     "approxSizeM": [7.3, 15.0],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track20_Sphere_00171",
+     "how": "white bracketed cornice slabs, grey souterrain plinth, and upper French Juliet rails"
+    }
+   ]
+  },
+  {
+   "tag": "w05-196",
+   "bearing": 196,
+   "lengthM": 6.9,
+   "centre": [4.8983245, 52.3700155],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03537",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_dark_brick_dormer",
+     "kind": "other",
+     "where": "Dark brown-charcoal return wall with white cornice and pantile sloped roof dormer",
+     "approxSizeM": [6.9, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03537",
+     "how": "greyBrick elevation with white cornice band and stripDormer roof light"
+    }
+   ]
+  },
+  {
+   "tag": "w06-197",
+   "bearing": 197,
+   "lengthM": 5.8,
+   "centre": [4.898437, 52.3699945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03538",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_twin_neck_gables",
+     "kind": "sculpture",
+     "where": "Twin red-brown brick canal facades topped by symmetrical carved white sandstone neck gables over grey basement",
+     "approxSizeM": [5.8, 13.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03538",
+     "how": "paired addNeckGable crowns with white claw scrolls and sandstone basement band"
+    }
+   ]
+  },
+  {
+   "tag": "w07-300",
+   "bearing": 300,
+   "lengthM": 5.8,
+   "centre": [4.898233, 52.3700575],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002992_pano_0003_000004",
+   "capturedAt": "2023-03-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_sandstone_neck_gable",
+     "kind": "sculpture",
+     "where": "Kloveniersburgwal 67: dark charcoal canal facade crowned by white sandstone neck gable",
+     "approxSizeM": [5.8, 16.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002992_pano_0003_000004",
+     "how": "greyBrick facade over concrete plinth with carved white neck gable crown"
+    }
+   ]
+  },
+  {
+   "tag": "w08-21",
+   "bearing": 21,
+   "lengthM": 5.7,
+   "centre": [4.8985125, 52.370303],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03185",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08_pilaster_shopfront",
+     "kind": "relief",
+     "where": "Corner brick elevation with classical white pilaster shopfront surround and spandrel plaques",
+     "approxSizeM": [5.7, 10.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03185",
+     "how": "vertical white stone pilaster piers, continuous fascia band and window spandrel reliefs"
+    }
+   ]
+  },
+  {
+   "tag": "w09-18",
+   "bearing": 18,
+   "lengthM": 5.5,
+   "centre": [4.8986025, 52.3700325],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03193",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w09_mottled_brick",
+     "kind": "other",
+     "where": "Mottled warm brick alley elevation with white cornice and multi-pane casements",
+     "approxSizeM": [5.5, 9.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03193",
+     "how": "brick elevation with continuous stone cornice and cream sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w10-115",
+   "bearing": 115,
+   "lengthM": 5.3,
+   "centre": [4.8986151, 52.3700955],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03215",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w10_erker_overhang",
+     "kind": "canopy",
+     "where": "Alley elevation with double warehouse doors below cantilevered cream wooden erker bay",
+     "approxSizeM": [1.85, 2.35],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03215",
+     "how": "projecting frame slab erker box and sill console above ground entrance"
+    }
+   ]
+  },
+  {
+   "tag": "w11-301",
+   "bearing": 301,
+   "lengthM": 4.7,
+   "centre": [4.8983246, 52.370176],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002953_pano_0000_000389",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "w11_fanlight_stoep_cornice",
+     "kind": "window-shape",
+     "where": "Dark charcoal canal front above concrete plinth with raised stoep, wheel fanlight door and scroll bracket cornice",
+     "approxSizeM": [4.7, 15.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002953_pano_0000_000389",
+     "how": "charcoal brick, grey plinth, cream doorway surrounds and top console bracket cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w12-300",
+   "bearing": 300,
+   "lengthM": 4.6,
+   "centre": [4.898417, 52.370274],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001207",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "w12_neck_gable_oculus",
+     "kind": "gable-stone",
+     "where": "Corner canal house with arched ground windows, white rusticated arched portal, oval oculus frame and sandstone neck gable",
+     "approxSizeM": [4.6, 16.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001207",
+     "how": "white portal surround, oculus plaque and carved sandstone neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w13-123",
+   "bearing": 123,
+   "lengthM": 4.5,
+   "centre": [4.8985815, 52.370057],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03217",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w13_recessed_portico",
+     "kind": "other",
+     "where": "Cream classical corner doorway surround recessed in brick alley elevation",
+     "approxSizeM": [1.55, 3.35],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03217",
+     "how": "stone pilaster doorway surround framing recessed bronze entrance"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

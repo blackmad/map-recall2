@@ -1,5 +1,5 @@
 {
-  "toolchain": "30060bb33a4d64e4d8d1bc91e9a4a823eab351bafb296f666329b0cba4930571",
+  "toolchain": "4c847fdc038f92167993ed258acfad1b228e91a3597389b0d84ba1ba57cbb94b",
   "models": {
     "abn-amro-hoofdkantoor": "59b88ef4108111c40741354596637d6338c99dcc89e84a78c2f022e9bfd94895",
     "academie-theater-dans": "6534b24545dd317c0c8cd01f51e799ff8c82964bffb8abb373ae8040da1fbc9d",
@@ -66,6 +66,9 @@
     "blauwbrug": "00f77fdd3552242df7ebbda263eba9a6b84d9cd5515aaf94d719e406dd315668",
     "blauwe-theehuis": "d5ed887186cf23ecbfa5f15f6870cb31e9163c86fcd7582c7c80f9322c547b60",
     "bloemenmarkt-stalls": "d592065809cd4a86c88da607546eb5ad65cea1b23413986549b5c8ef5df26f0b",
+    "bloemgracht-121-129": "c15261a950a52bcdf473cd12943b48078fa2069439704955dbaf1ca6d44dc838",
+    "bloemgracht-20-36": "4be985ac377e9ab78b43bd2397f4919396e57ea72b85bd01849cb4ad1850c122",
+    "bloemgracht-63-87": "6612a1f07fa287eeea557bcfd0a97ad60d217e5b83b6570c93f05d5af7a945df",
     "blok0-ij4you": "89aa4bbfc7c62ad837997e4861fd6f314b39e575525ad325ae1a2969789e911f",
     "bogortuin-101": "d4dc65269412eec19ebd555aa5979aa308556bb02e53f5fdfafcc72616c193f0",
     "booking-hq": "5a359a68ac197d4eb11dfaf2f603e5fbe675dcb78a12d3451073cf3c4237034b",
@@ -352,6 +355,7 @@
     "kleine-trippenhuis": "97be1a9b5fc14ada9cde3bddd16c882a12d85337b09086d05315d9a0a50ca25b",
     "klimhal": "574c2689087f10ce3120df1fb43a67b224c4e523d66d4a8f994afd1a9d76cd1a",
     "klimmuur-centraal": "c7cb4a05e3ff1a301ec1d65b6d7d0fe81adb9dcfb85aa99fa629800f4eb6b80b",
+    "kloveniersburgwal-29-39": "cc21c8c7c160ed71873993b57178f28de86b2e193e3c778bc0d0b6ed98ddbc6a",
     "koetshuis-keizersgracht-607": "fb1f9b406b7d9efa3c65774909b6b0af653bbc97335b19a8405e201791543e54",
     "kohnstammhuis": "138525049fab415f7ff15b68cdc8bca868c97cf1811118313c26c10b895a0c34",
     "koningskerk": "f6dbe85720e4164a89025473b3608da30842feb80226679db369471e1ff13d48",
@@ -633,6 +637,7 @@
     "tolstraat-160-tempel": "f7a512903536922c59c06a4956a0a18d33b7d641ec9f7c6302064ad4aea7fba3",
     "torture-museum": "96844e9b498c6c24329ba9539d61be01508583f182a13011f935a5251efa5c06",
     "tramremise-lekstraat": "8a5d37663380daaaaec1b821aa697a55b79f7d85576876b96408b50c54087bbc",
+    "transvaal-kraaipan-noord": "e1edf146c20ddc4a0fa40dd772cc20cdb6e6686af1ed5d1edd9f8fa85e020a4a",
     "treehouse-ndsm": "2066fbe2add1d155a8dc0632cf7f0e05d3facb1065634c3895237143e888aa64",
     "trippenhuis": "46fcdda3ecef9d4867486f4898711ecebd55b2547bf94ee248de1698150b541a",
     "tropenmuseum": "10f06e44bdbda007114505c818e4029d68b9412662e35c73736b8f1887d69c71",
@@ -732,9 +737,6 @@
     "zuiderbad": "f6484df99fa2b08550a70dd79470de7ee7794a3b5f01d253b4abd99989269cc2",
     "zuiderkerk": "7cac07619ded2da82eb0f2c3b2df4468165dfaa5302d03bbcf04e8f8ff2ca4a0",
     "zuiveringshal-west": "b2f496171ffbfc3b749dfd39c4cbf1ab6cfe51b627e9021fb55f76b60d050b18",
-    "zwembad-bijlmer": "a59b961edc91a617ed6e9109e6872eb0ed471452e5c9f577eb328672ada1288e",
-    "bloemgracht-121-129": "c15261a950a52bcdf473cd12943b48078fa2069439704955dbaf1ca6d44dc838",
-    "bloemgracht-20-36": "4be985ac377e9ab78b43bd2397f4919396e57ea72b85bd01849cb4ad1850c122",
-    "transvaal-kraaipan-noord": "e1edf146c20ddc4a0fa40dd772cc20cdb6e6686af1ed5d1edd9f8fa85e020a4a"
+    "zwembad-bijlmer": "a59b961edc91a617ed6e9109e6872eb0ed471452e5c9f577eb328672ada1288e"
   }
 }

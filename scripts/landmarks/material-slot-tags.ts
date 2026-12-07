@@ -2102,6 +2102,34 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#4d4d4b', why: 'dark bitumen flat rear deck roofs'},
     glass: {slot: 'glass', why: 'sash and storefront glass'},
   },
+  // Plan 2026-12-07 Centrum: Kloveniersburgwal 29-67 / Bethaniënstraat / Bethaniëndwarsstraat block (Rijksmonument 2992).
+  'kloveniersburgwal-29-39': {
+    brick: {slot: 'brick', measured: '#664d44', why: 'warm purple-brown historic canal brick along Kloveniersburgwal and Bethaniëndwarsstraat (w04-301, w10-115, w12-300)'},
+    red: {slot: 'brick', measured: '#7d4c3e', why: 'warmer red-brown brickwork of Bethaniënstraat 51, twin neck-gable houses w06-197 and east wing (w01-121)'},
+    greyBrick: {slot: 'brick', measured: '#2e2c2a', why: 'deep charcoal painted brick of Kloveniersburgwal canal fronts (w04-301 left, w07-300, w11-301, w03-300 right)'},
+    stone: {slot: 'stucco', measured: '#e8e5dc', why: 'white sculpted sandstone neck gables, scrolled console brackets and rusticated #53 palazzo stucco (w02-21, w04-301, w06-197, w12-300)'},
+    concrete: {slot: 'stucco', measured: '#8a8d8f', why: 'smooth grey souterrain plinths and lower canal bases (w04-301, w06-197, w07-300)'},
+    frame: {slot: 'frame', measured: '#e5e0d1', why: 'cream and white timber sash boxes, mullions and fascia cornices'},
+    dark: {slot: 'frame', measured: '#25282c', why: 'dark charcoal inner sashes and doors'},
+    bronze: {slot: 'paint', measured: '#2f2724', why: 'dark mahogany/charcoal canal doors, wrought-iron balcony rails and hijsbalk hoist beams'},
+    ochre: {slot: 'roofTile', measured: '#884737', why: 'terracotta clay roof tiles on sloped canal roofs'},
+    slate: {slot: 'bitumen', measured: '#48494b', why: 'dark slate/bitumen flat roof decks and dormer caps'},
+    glass: {slot: 'glass', why: 'multi-pane sash window glass'},
+  },
+  // Plan 2026-12-07 Centrum: Bloemgracht 63-87 / Tweede & Eerste Rozendwarsstraat block (Rijksmonument 519).
+  'bloemgracht-63-87': {
+    brick: {slot: 'brick', measured: '#6d5248', why: 'warm purple-brown historic Jordaan canal brick across Bloemgracht and side streets (w01-249, w03-341 left, w05-70)'},
+    red: {slot: 'brick', measured: '#7a493c', why: 'warm terracotta-red brick of the tall spout-gable warehouse and east corner speklagen house (w03-341, w08-341)'},
+    greyBrick: {slot: 'brick', measured: '#2e3133', why: 'deep charcoal painted brick of the 1628 BOX shop and dark canal facades (w03-341, w08-341, w11-159)'},
+    stone: {slot: 'stucco', measured: '#ebe6d8', why: 'white painted wooden shopfront pilasters, sandstone neck/spout gable coping and speklagen bands (w03-341, w07-69, w08-341)'},
+    concrete: {slot: 'stucco', measured: '#8a8d8f', why: 'smooth grey stone canal plinths and modern steel stairwell slot frame (w03-341, w04-250)'},
+    frame: {slot: 'frame', measured: '#e5e0d1', why: 'cream timber sash window boxes and mullions'},
+    dark: {slot: 'frame', measured: '#24272b', why: 'dark painted inner mullions, warehouse doors and glass slot framing'},
+    bronze: {slot: 'paint', measured: '#7d2824', why: 'crimson painted entrance doors and crimson ground frames (w12-339, w05-70) plus hoist beams'},
+    ochre: {slot: 'roofTile', measured: '#8d4838', why: 'terracotta clay roof tiles on pitched Jordaan slopes'},
+    slate: {slot: 'bitumen', measured: '#4b4c4e', why: 'dark bitumen flat roofs and dormer caps'},
+    glass: {slot: 'glass', why: 'sash and storefront window glass'},
+  },
 };
 
 /**

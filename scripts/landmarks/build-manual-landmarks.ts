@@ -33,6 +33,8 @@ import {buildToekomstmuziek} from './toekomstmuziek-builder';
 import {buildTransvaalKraaipanNoord} from './transvaal-kraaipan-builder';
 import {buildBloemgracht121129} from './bloemgracht-121-129-builder';
 import {buildBloemgracht2036} from './bloemgracht-20-36-builder';
+import {buildKloveniersburgwal2939} from './kloveniersburgwal-29-39-builder';
+import {buildBloemgracht6387} from './bloemgracht-63-87-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1592,6 +1594,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='transvaal-kraaipan-noord')buildTransvaalKraaipanNoord(w,d,helpers);
     else if(id==='bloemgracht-121-129')buildBloemgracht121129(w,d,helpers);
     else if(id==='bloemgracht-20-36')buildBloemgracht2036(w,d,helpers);
+    else if(id==='kloveniersburgwal-29-39')buildKloveniersburgwal2939(w,d,helpers);
+    else if(id==='bloemgracht-63-87')buildBloemgracht6387(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
