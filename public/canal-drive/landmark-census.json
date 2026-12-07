@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T12:10:45.377Z",
+ "generatedAt": "2026-12-07T14:00:07.508Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 838,
+ "headline": 842,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 694,
-   "counts": 680,
+   "models": 698,
+   "counts": 684,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 766,
+  "legacy-gallery": 770,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11405,6 +11405,95 @@
     "0363100012106506",
     "0363100012070257",
     "0363100012109332"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:vorkink-burenstraat",
+   "name": "Vorkink housing, Anna van Burenstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012093548",
+    "0363100012114268",
+    "0363100012136421",
+    "0363100012137410",
+    "0363100012116752",
+    "0363100012080546",
+    "0363100012094325"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:vorkink-bourbonstraat",
+   "name": "Vorkink housing, Charlotte de Bourbonstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012101399",
+    "0363100012071389",
+    "0363100012105274",
+    "0363100012120033",
+    "0363100012092237",
+    "0363100012103844",
+    "0363100012099685",
+    "0363100012132076",
+    "0363100012065013",
+    "0363100012123100"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:vorkink-doormanstraat",
+   "name": "Vorkink housing, Karel Doormanstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012062638",
+    "0363100012149252",
+    "0363100012112626",
+    "0363100012101449",
+    "0363100012074185",
+    "0363100012087868",
+    "0363100012068415",
+    "0363100012124215",
+    "0363100012151204",
+    "0363100012095508"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:vorkink-burenstraat-oost",
+   "name": "Vorkink housing, Anna van Burenstraat east",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012080664",
+    "0363100012098525",
+    "0363100012099346",
+    "0363100012074144",
+    "0363100012138565",
+    "0363100012129337",
+    "0363100012136431",
+    "0363100012116220",
+    "0363100012078048",
+    "0363100012078047"
    ],
    "namedPoi": true,
    "rideVisible": false,
