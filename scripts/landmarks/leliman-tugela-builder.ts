@@ -228,7 +228,9 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][]): Mad
   const spans = pandSpans({a: L.a, b: L.b, n: L.n, len: L.len} as Run, rings);
   // a generic window only on one wall piece of the line (a stretch stepped back off it has none)
   const fits = (s: number, w: number) => pcs.some(p => s - w / 2 > p.s0 + 0.1 && s + w / 2 < p.s1 - 0.1);
-  const wins = [...parts.flatMap(p => p.wins), ...generic(L, hAt, spans, free, fits)];
+  // two adjacent crops may both read the opening on their shared edge: keep the first
+  const wins = [...parts.flatMap(p => p.wins), ...generic(L, hAt, spans, free, fits)]
+    .filter((w, k, all) => !all.slice(0, k).some(v => Math.abs(v.s - w.s) < 0.5 && Math.abs(v.y[0] - w.y[0]) < 0.3 && Math.abs(v.w - w.w) < 0.2));
   // one segment per stretch of one storey count, cut halfway across the step between them
   const segs: Seg[] = [];
   for (const pc of pcs) {
@@ -243,18 +245,26 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][]): Mad
     // per piece: the corbel course under the frieze and the deep eaves, a white soffit box with an ochre fascia; the line's
     // first and last pieces carried past the corners
     pcs.forEach((pc, j) => {
-      const s0 = j === 0 ? -PROJ : pc.s0, s1 = j === pcs.length - 1 ? L.len + PROJ : pc.s1, top = pc.h;
+      // interior ends 4 cm past the step wall between pieces (an end cap on it would z-fight)
+      const s0 = j === 0 ? -PROJ : pc.s0 - 0.04, s1 = j === pcs.length - 1 ? L.len + PROJ : pc.s1 + 0.04, top = pc.h;
       if (isFour(top)) longBand(b, FF, Math.max(0.02, pc.s0), Math.min(L.len - 0.02, pc.s1), top - FRIEZE * scaleOf(top) - 0.14, top - FRIEZE * scaleOf(top), 0.07, C.frieze);
-      for (let a = s0; a < s1 - 0.01; a += 12) {
-        const c1 = Math.min(s1, a + 12), w = c1 - a, c = (a + c1) / 2;
-        slab(b, FF.f, c, top - 0.08, w, 0.2, PROJ + 0.4, C.white, -0.4);
+      // the eaves stop at the forecourt gable, which rises through them
+      const cuts = parts.flatMap(x => x.crests).map(c => [c - 4.35, c + 4.35]);
+      const runs: [number, number][] = [[s0, s1]];
+      for (const [p, q] of cuts) for (let r = runs.length - 1; r >= 0; r--) {
+        const [u, v] = runs[r]; if (q <= u || p >= v) continue;
+        runs.splice(r, 1, ...([[u, p], [q, v]] as [number, number][]).filter(([x, y]) => y - x > 0.05));
+      }
+      for (const [u, v] of runs) for (let a = u; a < v - 0.01; a += 12) {
+        const c1 = Math.min(v, a + 12), w = c1 - a, c = (a + c1) / 2;
+        slab(b, FF.f, c, top - 0.27, w, 0.2, PROJ + 0.4, C.white, -0.4); // under the wall tops (their caps vary +-0.15 m)
         slab(b, FF.f, c, top - 0.12, w, 0.34, 0.1, C.fascia, PROJ - 0.02);
       }
     });
     // the ochre canopies: a boarded box on stone brackets every 0.85 m (w06-149)
     for (const [p, q] of parts.flatMap(x => x.canopies)) {
       longBand(b, FF, p, q, 2.88, 3.12, 0.42, C.fascia);
-      for (let t = p + 0.3; t <= q - 0.25; t += 0.85) slab(b, FF.f, t, 2.45, 0.22, 0.43, 0.3, C.surround);
+      for (let t = p + 0.3; t <= q - 0.25; t += 0.85) if (!pcs.some(pc => [pc.s0, pc.s1].some(e => Math.abs(e - t) < 0.2))) slab(b, FF.f, t, 2.45, 0.22, 0.43, 0.3, C.surround);
     }
   }};
   return {F, line: L, dormers: parts.flatMap(p => p.dormers), oriels: parts.flatMap(p => p.oriels), tops: hAt, crests: parts.flatMap(p => p.crests)};
@@ -386,13 +396,13 @@ function build(b: BuildingTools, raw0: Src, part: 'west' | 'oost') {
     const A = Math.max(4.2, apex - top), H = 4.2, R = 1.6, yR = A * (1 - R / H), o = 0.35;
     const F: Frame = {origin: [L.a[0] + L.n[0] * o, L.a[1] + L.n[1] * o], tangent: L.u, n: L.n};
     const mid = face({f: {origin: [F.origin[0] + L.u[0] * (s - R), F.origin[1] + L.u[1] * (s - R)], tangent: L.u, n: L.n}, len: 2 * R}, top - 0.1, top + yR, C.brick);
-    opening(b, mid, R, top + 0.45, 1.8, Math.min(1.6, yR - 0.75), WIN({bars: [0.68 * Math.min(1.6, yR - 0.75)]}));
+    opening(b, mid, R, top + 0.35, 1.8, Math.min(1.3, yR - 1.0), WIN({bars: [0.68 * Math.min(1.3, yR - 1.0)]}));
     poly(b, F, s, top - 0.1, [[-H, 0], [-R, 0], [-R, yR + 0.1]], 0.75, C.brick);
     poly(b, F, s, top - 0.1, [[R, 0], [H, 0], [R, yR + 0.1]], 0.75, C.brick);
     poly(b, F, s, top + yR, [[-R, 0], [R, 0], [0, A - yR]], 0.75, C.brick);
     for (const sg of [-1, 1]) {
       const pts: [number, number][] = [[sg * (H + 0.15), -0.1], [0, A + 0.05], [0, A + 0.32], [sg * (H + 0.15), 0.17]];
-      poly(b, F, s, top - 0.1, sg < 0 ? pts : pts.slice().reverse(), 0.5, C.surround, 0.04);
+      poly(b, F, s, top - 0.1, sg < 0 ? pts : pts.slice().reverse(), 0.45, C.surround, 0.04);
     }
     poly(b, F, s, top + A - 1.05, [[0, -0.65], [0.7, 0], [0, 0.65], [-0.7, 0]], 0.1, C.surround, 0.02);
   }

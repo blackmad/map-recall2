@@ -8821,25 +8821,25 @@
   }
  },
  "leliman-tugela-west": {
-  "sourceHash": "2dcc6980de7b49d9",
+  "sourceHash": "c04c95b10ccc55d7",
   "buildVersion": 2,
-  "bytes": 75876,
-  "triangles": 4570,
+  "bytes": 75908,
+  "triangles": 4571,
   "lod2": {
-   "sourceHash": "2dcc6980de7b49d9",
+   "sourceHash": "c04c95b10ccc55d7",
    "buildVersion": 6,
-   "bytes": 17932,
+   "bytes": 17936,
    "triangles": 800,
    "cap": 800
   }
  },
  "leliman-tugela-oost": {
-  "sourceHash": "d389de7d8faac2b2",
+  "sourceHash": "afd8994284e89fe7",
   "buildVersion": 2,
-  "bytes": 92212,
-  "triangles": 5641,
+  "bytes": 92032,
+  "triangles": 5631,
   "lod2": {
-   "sourceHash": "d389de7d8faac2b2",
+   "sourceHash": "afd8994284e89fe7",
    "buildVersion": 6,
    "bytes": 18676,
    "triangles": 796,

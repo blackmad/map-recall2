@@ -1,5 +1,5 @@
 {
-  "toolchain": "6495c77b0b5a31fc7ee78d081d7d560701633d7ab3c5b5c23485bdec3113854f",
+  "toolchain": "ad1447da6e91f9fe1640c0b50bd732269c5283297fbe8f378cebb21565cf5943",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -367,8 +367,8 @@
     "leidsestraat-1": "e0036011f3c09f6d51ae234a130dfe7de00b4366443c3e820fef648190bc1701",
     "leidsestraat-40": "638810d6cba49b1f5be2d44afc2e4751dc7ddda27333ed4b0883d8e0725da13e",
     "lekstraat-synagoge": "60df838954e3081af4df98e997fa60399ce4072444328c4ed9706d8749c40f6a",
-    "leliman-tugela-oost": "c7af63e74dad5ca189f2f5299eee33eccf0328b4987d567808d3a1232852619b",
-    "leliman-tugela-west": "1d45c6f98ca5f770fdb40f862cf4b2f3f5f60be6c4a520ba7e6c7d9476ef5b46",
+    "leliman-tugela-oost": "82379e8deedc168d787142360f924f4a6a9184399bfaacb83782e1340c5a2068",
+    "leliman-tugela-west": "76459207162debd1c1c23486bd02509c8b7d5afa924686b9ce11dff88339365c",
     "lensbomen": "dfedfa7d4a09d29b2ee92140ecf87c255c436173326cfe6ab3255bce539976c8",
     "leonardo-rembrandtpark": "584ea71d97e0c7953607479cb3b463cd46d7d852ab1083ed96a17a7b6b061d10",
     "levend-paardenmuseum": "a244129d0cd77d6a5274d619cff3d09420a413f916e677a2876cd9537abf58a8",
