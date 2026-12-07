@@ -1,3 +1,17 @@
+/** Lane blocks-noorlander-hasebroek-20261207: W. Noorlander's Kinkerbuurt block (ordekaart 15511, 1915), one palette for
+ * both parts. Brick read off the brief crops: the 2025 overcast crops read cool (#5c6467, w02-298), the 2024 leaf-off alt warm
+ * (#6f5c42, w02-159.alt) and the sunlit 2018 crop lighter (#846e64, tmp-sw w01-159); drawn as the dark purple-brown between. */
+const NOORLANDER_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#584b46', why: 'the dark purple-brown brick (w02-298 #5c6467 overcast, w02-159.alt #6f5c42, tmp-sw w01-159 #846e64 sunlit); #6e5a50 read light and red on the sun=camera sheet, #5c4b45 still red-purple in the ?engine=own oblique, so less red'},
+  greyBrick: {slot: 'brick', measured: '#3f3532', why: 'the darker string course over the ground floor and the gable-window sills (w02-298)'},
+  stone: {slot: 'stucco', measured: '#ece9df', why: 'the white boxed eaves, its brackets and the dormers (w02-298, w05-336)'},
+  frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white sash windows and door frames (w02-159 #b5b2a5 in shade)'},
+  green: {slot: 'door', measured: '#33463f', why: 'the dark green door pairs (w02-298 #39494b)'},
+  red: {slot: 'roofTile', measured: '#9c6a50', why: 'the red pantile saddle roofs (w02-159.alt #a27759)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat roof decks behind the slopes'},
+  blue: {slot: 'accent', measured: '#6f9aa0', why: 'the green glazed tiles under the stair lights (w05-336 #84a1a6)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-leliman-tugela-20261207: J.H.W. Leliman's Transvaalbuurt block (ordekaart 12971, 1919-21), one palette for the
  * two parts. The 2025-06-20 crops are sunlit and warm (brick #6f5047-#8a6a5e in shade on west w01-334 and oost w01-63,
  * lighter in sun); the frames a deep ochre, the sashes white. */
@@ -828,6 +842,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'noorlander-bellamystraat': NOORLANDER_TAGS,
+  'noorlander-hasebroekstraat': NOORLANDER_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

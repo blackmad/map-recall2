@@ -10520,6 +10520,36 @@
       "updatedAt": "2026-12-07T09:45:54.857Z",
       "version": "302a768ce9284304",
       "dateSource": "asset-update"
+    },
+    "noorlander-bellamystraat": {
+      "updatedAt": "2026-12-07T09:51:24.784Z",
+      "version": "a42a83736069ed67",
+      "dateSource": "asset-update"
+    },
+    "noorlander-hasebroekstraat": {
+      "updatedAt": "2026-12-07T09:16:18.220Z",
+      "version": "920e07e2cc74f8dc",
+      "dateSource": "asset-update"
+    },
+    "noorlander-bellamystraat.lod1": {
+      "updatedAt": "2026-12-07T09:16:19.937Z",
+      "version": "ad667832bce04a54",
+      "dateSource": "asset-update"
+    },
+    "noorlander-bellamystraat.lod2": {
+      "updatedAt": "2026-12-07T09:16:20.746Z",
+      "version": "c38380e97b0b8179",
+      "dateSource": "asset-update"
+    },
+    "noorlander-hasebroekstraat.lod1": {
+      "updatedAt": "2026-12-07T09:16:19.969Z",
+      "version": "a422c5557b8cc189",
+      "dateSource": "asset-update"
+    },
+    "noorlander-hasebroekstraat.lod2": {
+      "updatedAt": "2026-12-07T09:16:21.625Z",
+      "version": "a730d2fb627f2ef8",
+      "dateSource": "asset-update"
     }
   }
 }

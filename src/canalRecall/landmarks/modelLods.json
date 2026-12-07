@@ -8943,5 +8943,31 @@
    "triangles": 585,
    "cap": 600
   }
+ },
+ "noorlander-bellamystraat": {
+  "sourceHash": "a42a83736069ed67",
+  "buildVersion": 2,
+  "bytes": 91944,
+  "triangles": 5898,
+  "lod2": {
+   "sourceHash": "a42a83736069ed67",
+   "buildVersion": 6,
+   "bytes": 17016,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "noorlander-hasebroekstraat": {
+  "sourceHash": "920e07e2cc74f8dc",
+  "buildVersion": 2,
+  "bytes": 74192,
+  "triangles": 4662,
+  "lod2": {
+   "sourceHash": "920e07e2cc74f8dc",
+   "buildVersion": 6,
+   "bytes": 16880,
+   "triangles": 800,
+   "cap": 800
+  }
  }
 }

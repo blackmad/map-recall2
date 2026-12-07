@@ -1,0 +1,36 @@
+{
+ "about": "Round 21 (2026-12-07): Leliman Tugelaweg block, Smitstraat forecourt from the Smitstraat. Before = 952d37d6a3, after = 84015b3c2e (Round 21 build).",
+ "pairs": [
+  {
+   "name": "leliman-tugela",
+   "centre": [
+    4.9212,
+    52.35556
+   ],
+   "standDeg": 148.46,
+   "standM": 41.4,
+   "before": {
+    "ref": "952d37d6a3"
+   },
+   "after": {
+    "ref": "84015b3c2e"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 333,
+   "camZoom": 0.7
+  }
+ ]
+}

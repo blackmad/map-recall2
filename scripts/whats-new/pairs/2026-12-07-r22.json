@@ -1,0 +1,36 @@
+{
+ "about": "Round 22 (2026-12-07): Van Epen & Lippits Roelof Hartstraat block, Gerard Terborgstraat front from the west. Before = 952d37d6a3, after = 611bd4a99d (Round 22 build).",
+ "pairs": [
+  {
+   "name": "epen-roelof-hartstraat",
+   "centre": [
+    4.8843,
+    52.35195
+   ],
+   "standDeg": 253.53,
+   "standM": 51.6,
+   "before": {
+    "ref": "952d37d6a3"
+   },
+   "after": {
+    "ref": "611bd4a99d"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 75,
+   "camZoom": 0.8
+  }
+ ]
+}
