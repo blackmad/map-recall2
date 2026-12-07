@@ -157,6 +157,25 @@ export function markDarkTympana(group: T.Group, whitePoint?: string): number {
   return markMeasured(group, o => o.userData.surface === 'accent' && /(?:^|\/)ornament\/[^/]*tympanum-/.test(o.name), whitePoint);
 }
 
+/**
+ * Measured roof colour (`palette.roofTint`): every pitched roof mesh of the house's roof material (the kit's steep and low
+ * classes, fit.ts `ROOF_COLOURS`; the flat class stays) takes `hex` and exports it as a measured tint, so the look draws it
+ * as given instead of lifting an unmeasured pantile into the city's bright tile range. Returns the meshes recoloured.
+ */
+export function markRoofTint(group: T.Group, hex: string, classes: {steep: string; low: string}): number {
+  const want = new T.Color(hex), pitched = new Set([classes.steep, classes.low].map(c => new T.Color(c).getHexString()));
+  let marked = 0;
+  const clones = new Map<T.Material, T.Material>();
+  group.traverse(o => {
+    if (!(o instanceof T.Mesh) || o.userData.surface !== 'roof' || Array.isArray(o.material) || !(o.material instanceof T.MeshStandardMaterial)) return;
+    if (!pitched.has(o.material.color.getHexString())) return;
+    let m = clones.get(o.material);
+    if (!m) { const c = o.material.clone(); c.color.copy(want); c.userData = {...o.material.userData, tintSource: 'measured'}; clones.set(o.material, c); m = c; }
+    o.material = m; marked++;
+  });
+  return marked;
+}
+
 /** Painted stone: every stone-surface material (the white stucco dressings) exports its colour as a measured tint. */
 export function markPaintedStone(group: T.Group): number {
   return markMeasured(group, o => o.userData.surface === 'stone');

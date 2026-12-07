@@ -27,7 +27,7 @@ import {addWindowCanopies} from './windowCanopies.ts';
 import {addPierBlocks} from './pierBlocks.ts';
 import {addEavesOverhangs} from './eavesOverhang.ts';
 import {addGroundCanopies} from './groundCanopy.ts';
-import {applyOudWest} from './oudWest.ts';
+import {applyOudWest, markRoofTint} from './oudWest.ts';
 import {addStoops} from './stoopMesh.ts';
 import {applyOrielHoist} from './orielHoist.ts';
 import {houseFrontRoofFacts} from './houseFrontRoof.ts';
@@ -250,6 +250,8 @@ export function compileBuilding(intent: BuildingIntent, facts: BuildingFacts): C
   applyOrielHoist(built.group, intent, recipe, report);
   // Historic fronts (opt-in): cornice/shutter paint, mansards, towers, party-wall clipping, lean.
   applyHistoricPasses(built.group, intent, recipe, report);
+  // Measured roof colour (opt-in `palette.roofTint`): the tiled roof meshes drawn as measured.
+  if (intent.palette.roofTint) markRoofTint(built.group, intent.palette.roofTint, ROOF_COLOURS[intent.roof.material]);
   return {group: built.group, recipe, anchorRD, fit: report, roofClasses, vergeTriangles, facts: fitted};
 }
 

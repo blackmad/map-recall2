@@ -24,7 +24,7 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-marnix-124-138': {white: [178, 178, 171], stripOverDrawn: 0.952},
   'face-hasebroek-52-88-r1': {white: [190, 172, 157], stripOverDrawn: 1.872},
   'face-hasebroek-43-101-r1': {white: [197, 176, 164], stripOverDrawn: 2.244},
-  'face-hasebroek-90-98-r1': {white: [193, 184, 159], stripOverDrawn: 1.352},
+  'face-hasebroek-90-98-r1': {white: [193, 184, 159], stripOverDrawn: 1},
   'face-hasebroek-2-46-r1': {white: [230, 234, 235], stripOverDrawn: 0.791},
   'face-bellamydwars-4-12': {white: [166, 168, 154], stripOverDrawn: 0.526},
   'face-bellamyplein-18-38-r1': {white: [196, 207, 197], stripOverDrawn: 0.44},
