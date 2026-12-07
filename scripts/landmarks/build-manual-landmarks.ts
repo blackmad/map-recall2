@@ -406,6 +406,7 @@ import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder
 import {buildHarmoniehofCoenen, buildHarmoniehofStaal, buildHarmoniehofWest} from './harmoniehof-flats-builder';
 import {buildKuipers} from './kuipers-ingwersen-builder';
 import {buildWalenkampBontekoestraat, buildWalenkampNovaZemblastraat, buildWalenkampTasmanstraat} from './walenkamp-tasman-builder';
+import {buildHamersDiamantstraat, buildHamersGranaatstraat, buildHamersIsraelskade, buildHamersJanLievensstraat} from './hamers-granaat-builder';
 import {buildLippitsHilligaert, buildLippitsIsraelskade, buildLippitsRuysdaelkade, buildLippitsVangoghNoord, buildLippitsVangoghZuid} from './lippits-scholte-builder';
 import {buildEpenBertelmanplein, buildEpenBertelmanstraat, buildEpenKrusemanstraat} from './epen-bertelman-builder';
 import {buildEpenAmstelveenseweg, buildEpenBernardKochstraat, buildEpenBertelmanpleinWest, buildEpenDesPresstraat, buildEpenLastmankade, buildEpenWillaertstraat} from './epen-bertelman-builder';
@@ -763,6 +764,7 @@ for(const g of ['gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','
 for(const g of ['gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','gulden-nigelle-aurikel','gulden-nigelle-fresia'])THIN_SLIVER_IDS.add(g);
 for(const g of ['lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid'])THIN_SLIVER_IDS.add(g);
 for(const g of ['walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat'])THIN_SLIVER_IDS.add(g);
+for(const g of ['hamers-israelskade','hamers-granaatstraat','hamers-jan-lievensstraat','hamers-diamantstraat'])THIN_SLIVER_IDS.add(g);
 for(const g of ['kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat'])THIN_SLIVER_IDS.add(g);
 for(const g of ['sportstraat-gratama-west','sportstraat-gratama-noord','sportstraat-gratama-oost','theseusstraat-gratama-noord','theseusstraat-gratama-zuid'])THIN_SLIVER_IDS.add(g);
 function dropNeedles(id:string){
@@ -1440,6 +1442,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='walenkamp-tasmanstraat')buildWalenkampTasmanstraat(w,d,helpers);
     else if(id==='walenkamp-bontekoestraat')buildWalenkampBontekoestraat(w,d,helpers);
     else if(id==='walenkamp-nova-zemblastraat')buildWalenkampNovaZemblastraat(w,d,helpers);
+    else if(id==='hamers-israelskade')buildHamersIsraelskade(w,d,helpers);
+    else if(id==='hamers-granaatstraat')buildHamersGranaatstraat(w,d,helpers);
+    else if(id==='hamers-jan-lievensstraat')buildHamersJanLievensstraat(w,d,helpers);
+    else if(id==='hamers-diamantstraat')buildHamersDiamantstraat(w,d,helpers);
     else if(id==='lippits-israelskade')buildLippitsIsraelskade(w,d,helpers);
     else if(id==='lippits-ruysdaelkade')buildLippitsRuysdaelkade(w,d,helpers);
     else if(id==='lippits-hilligaert')buildLippitsHilligaert(w,d,helpers);

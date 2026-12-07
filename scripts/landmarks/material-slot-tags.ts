@@ -108,6 +108,20 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+/** Lane blocks-hamers-granaat-20261207: Ph.J. Hamers' Jozef Israëlskade / Granaatstraat block (ordekaart 10772, 1925), one
+ * palette for the four fronts. The 2025-07-14 recording crops are desaturated with a cyan cast (brick medians #8d928c-#939290
+ * sunlit, #746b63 in shade; door #a6c7cf); the brick drawn dark red-brown at that lightness, as the contact sheet reads it. */
+const HAMERS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7f675c', why: 'the dark red-brown brick (S chords _01406/_01400 #8d928c-#90887e sunlit with a cyan cast, w06-347 #746b63 in shade), warmed to the red-brown the contact sheet reads'},
+  greyBrick: {slot: 'brick', measured: '#574842', why: 'palette name only: the dark header courses, the rowlocks over the corner arches, the links\' parapet coping'},
+  stone: {slot: 'stucco', measured: '#c8c2b6', why: 'the light plaster inside the loggias (shaded in every crop)'},
+  frame: {slot: 'frame', measured: '#ece8de', why: 'the white window frames and the attic lights\' diamond glazing'},
+  white: {slot: 'frame', measured: '#ece8de', why: 'palette name only: the thin white canopies over the doors'},
+  blue: {slot: 'door', measured: '#c5cfd2', why: 'the pale grey-blue double doors (S chord _01406 #a6c7cf with the cyan cast)'},
+  slate: {slot: 'bitumen', measured: '#55524f', why: 'palette name only: the flat roof decks (3DBAG pieces under 10 degrees)'},
+  red: {slot: 'roofTile', measured: '#6f6460', why: 'the grey-red pantile edge over the eaves and the pier caps'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-walenkamp-tasman-20261207: H.J.M. Walenkamp's Het Westen complex (ordekaart 14373, 1913-16), one palette for the
  * three fronts. The sunlit 2025 Tasmanstraat crops carry a strong cyan cast (white render #8bebf2); measured on the overcast
  * Bontekoestraat crop 2025_10_02_09_32_34_00146 (render #eff0e9): brick #7a6053-#886f65. */
@@ -809,6 +823,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lippits-vangogh-noord': LIPPITS_TAGS,
   'lippits-vangogh-zuid': LIPPITS_TAGS,
   'walenkamp-tasmanstraat': WALENKAMP_TAGS,
+  'hamers-israelskade': HAMERS_TAGS,
+  'hamers-granaatstraat': HAMERS_TAGS,
+  'hamers-jan-lievensstraat': HAMERS_TAGS,
+  'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,
   'walenkamp-nova-zemblastraat': WALENKAMP_TAGS,
   'stuyt-israelskade': STUYT_TAGS,
