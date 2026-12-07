@@ -214,6 +214,20 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+/** Lane blocks-nieuwen-amstel-churchill-20261207: B. van den Nieuwen Amstel jr.'s Churchill-laan complex (ordekaart 10821, 1927), one
+ * palette for the four parts. The 2025-07-14 recording_12-49-24 crops are desaturated (brick medians #757271-#7c7877 on the sunlit
+ * bays, #54514d on the shaded tower cheeks); the brick drawn the dark purple-brown it reads as at that lightness. */
+const NIEUWEN_AMSTEL_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#765f56', why: 'the dark purple-brown brick (oost w02-5/w03-5 medians #757271-#7c7877 with the cast removed)'},
+  greyBrick: {slot: 'brick', measured: '#4e413c', why: 'the dark brick plinth and the tower feet'},
+  stone: {slot: 'stucco', measured: '#e4dfcc', why: 'the cream boarded eaves soffits and fascias'},
+  concrete: {slot: 'stucco', measured: '#e2e0d8', why: 'the white concrete canopies over the tower doors and the slabs on the centrepiece'},
+  frame: {slot: 'frame', measured: '#ebe8de', why: 'the white window frames and dormers'},
+  red: {slot: 'roofTile', measured: '#8f6253', why: 'the red-brown pantile roofs and the eaves skirts'},
+  dark: {slot: 'door', measured: '#6b3326', why: 'the red-brown doors in the tower recesses (w08-359)'},
+  slate: {slot: 'bitumen', measured: '#55524f', why: 'palette name only: the flat roof decks behind the ridge (3DBAG pieces under 12 degrees)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-hamers-granaat-20261207: Ph.J. Hamers' Jozef Israëlskade / Granaatstraat block (ordekaart 10772, 1925), one
  * palette for the four fronts. The 2025-07-14 recording crops are desaturated with a cyan cast (brick medians #8d928c-#939290
  * sunlit, #746b63 in shade; door #a6c7cf); the brick drawn dark red-brown at that lightness, as the contact sheet reads it. */
@@ -949,6 +963,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'walenkamp-tasmanstraat': WALENKAMP_TAGS,
   'hamers-israelskade': HAMERS_TAGS,
   'hamers-granaatstraat': HAMERS_TAGS,
+  'nieuwen-amstel-waalstraat': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-churchill-oost': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-churchill-west': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-maasstraat': NIEUWEN_AMSTEL_TAGS,
   'hamers-jan-lievensstraat': HAMERS_TAGS,
   'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,

@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwen-amstel-churchill-west",
+ "pand": "0363100012104128",
+ "brief": "scripts/landmarks/nieuwen-amstel-churchill-west-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 26.3,
+   "centre": [
+    4.8973635,
+    52.3465285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01467",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 22.6,
+   "centre": [
+    4.8967535,
+    52.3465745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01459",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 18.3,
+   "centre": [
+    4.8970645,
+    52.346584
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01463",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-276",
+   "bearing": 276,
+   "lengthM": 18.2,
+   "centre": [
+    4.896374,
+    52.3465115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01448",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-185",
+   "bearing": 185,
+   "lengthM": 17.4,
+   "centre": [
+    4.8967795,
+    52.34648
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-185",
+   "bearing": 185,
+   "lengthM": 12.8,
+   "centre": [
+    4.8971965,
+    52.3463975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 9.7,
+   "centre": [
+    4.896579,
+    52.3464675
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-186",
+   "bearing": 186,
+   "lengthM": 9.6,
+   "centre": [
+    4.897474,
+    52.346426
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-185",
+   "bearing": 185,
+   "lengthM": 9.4,
+   "centre": [
+    4.896431,
+    52.3464265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-185",
+   "bearing": 185,
+   "lengthM": 8.8,
+   "centre": [
+    4.8969725,
+    52.3464805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-95",
+   "bearing": 95,
+   "lengthM": 8.8,
+   "centre": [
+    4.897399,
+    52.3463905
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002797_pano_0000_001241",
+   "capturedAt": "2022-09-05",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-95",
+   "bearing": 95,
+   "lengthM": 7.9,
+   "centre": [
+    4.896505,
+    52.3464585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01460",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-5",
+   "bearing": 5,
+   "lengthM": 7.5,
+   "centre": [
+    4.8964405,
+    52.3465905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01454",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-10",
+   "bearing": 10,
+   "lengthM": 5.4,
+   "centre": [
+    4.8965511,
+    52.346599
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01456",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-185",
+   "bearing": 185,
+   "lengthM": 5.2,
+   "centre": [
+    4.89707,
+    52.346447
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-274",
+   "bearing": 274,
+   "lengthM": 4.8,
+   "centre": [
+    4.8971055,
+    52.3464235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-05_05-59-45_06015",
+   "capturedAt": "2024-09-05",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-95",
+   "bearing": 95,
+   "lengthM": 4.5,
+   "centre": [
+    4.8971955,
+    52.346557
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01469",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

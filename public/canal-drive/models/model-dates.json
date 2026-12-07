@@ -10715,6 +10715,21 @@
       "updatedAt": "2026-12-07T17:49:25.470Z",
       "version": "f071d9322e99c62b",
       "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost": {
+      "updatedAt": "2026-12-07T20:22:47.568Z",
+      "version": "085592ded5e72557",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost.lod1": {
+      "updatedAt": "2026-12-07T20:22:58.688Z",
+      "version": "536a09d425f9723e",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost.lod2": {
+      "updatedAt": "2026-12-07T20:23:02.457Z",
+      "version": "b3a052ed3b1d3d31",
+      "dateSource": "asset-update"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "toolchain": "30060bb33a4d64e4d8d1bc91e9a4a823eab351bafb296f666329b0cba4930571",
+  "toolchain": "8b3a6c6d695551899c1268f7fd402264a10a5a87eb27f12e89812a6a12c0ad49",
   "models": {
     "abn-amro-hoofdkantoor": "59b88ef4108111c40741354596637d6338c99dcc89e84a78c2f022e9bfd94895",
     "academie-theater-dans": "6534b24545dd317c0c8cd01f51e799ff8c82964bffb8abb373ae8040da1fbc9d",
@@ -447,6 +447,7 @@
     "nieuwe-achtergracht-129": "a3fbd63535da36f33625ed0a30ffea49f56abfc5a98edad7b094166fa7d63c4e",
     "nieuwe-doelenstraat-12": "08fb466dd399a2e434bc6490ceaeb779e9a5cff8199bd8bc899127c1156e7d56",
     "nieuwe-kerk": "2fdf77580813e4a107431d83f93cefa00729456ab484e3e46b969045e885a4f4",
+    "nieuwen-amstel-churchill-oost": "1ccc4ced468699ade66d662adc2f0e2869f7502b9dc0cc1f9754264f466b88be",
     "nieuwendammerkerk": "5d4da686a5d22b471cdebb01ec3480f96d5c19b7f0f14b017b413693382de8a8",
     "nikolaas-myrakerk": "7080e6623ba3b02dd7f72bf79fd0e372f52f7a35853caeef1c88319b4beb6901",
     "niod": "0694f0d2d3baf0195576edab73d11b9405e53d81b0c7c9ee230e655800b1f99b",

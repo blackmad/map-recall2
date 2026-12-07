@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwen-amstel-waalstraat",
+ "pand": "0363100012072417",
+ "brief": "scripts/landmarks/nieuwen-amstel-waalstraat-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-95",
+   "bearing": 95,
+   "lengthM": 33.9,
+   "centre": [
+    4.8997476,
+    52.346181
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_02140",
+   "capturedAt": "2025-07-15",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 19,
+   "centre": [
+    4.899516,
+    52.34604
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_02206",
+   "capturedAt": "2025-07-15",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 14.2,
+   "centre": [
+    4.899402,
+    52.346347
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-275",
+   "bearing": 275,
+   "lengthM": 11.6,
+   "centre": [
+    4.8993835,
+    52.346099
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_02214",
+   "capturedAt": "2025-07-15",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-95",
+   "bearing": 95,
+   "lengthM": 11.2,
+   "centre": [
+    4.899789,
+    52.346382
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_02145",
+   "capturedAt": "2025-07-15",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 10.7,
+   "centre": [
+    4.8996404,
+    52.34644
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01498",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-6",
+   "bearing": 6,
+   "lengthM": 8.7,
+   "centre": [
+    4.8993755,
+    52.3464535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01495",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-2",
+   "bearing": 2,
+   "lengthM": 8.5,
+   "centre": [
+    4.8995015,
+    52.346449
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01496",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-274",
+   "bearing": 274,
+   "lengthM": 7.6,
+   "centre": [
+    4.8995655,
+    52.346179
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_02210",
+   "capturedAt": "2025-07-15",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-274",
+   "bearing": 274,
+   "lengthM": 7,
+   "centre": [
+    4.8995815,
+    52.3462945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01493",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-275",
+   "bearing": 275,
+   "lengthM": 5.7,
+   "centre": [
+    4.8995885,
+    52.3462375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-5",
+   "bearing": 5,
+   "lengthM": 4.4,
+   "centre": [
+    4.899422,
+    52.3461495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
