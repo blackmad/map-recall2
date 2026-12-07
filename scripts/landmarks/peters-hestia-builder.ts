@@ -49,7 +49,9 @@ const near = (e: Run, x: number, z: number, tol = 1.5) => Math.hypot((e.a[0] + e
  * portiek with open stairs, D door, L tall stair light, Q attic squares from..to on a pitch, A attic window, B glazed band
  * from..to (lights `pane` wide).
  */
-type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; band?: Row; attic?: Row; els: string};
+type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; band?: Row; attic?: Row; els: string;
+  /** The glazed band cantilevers this far out of the wall as a box with canted ends (absent: the band is drawn in the wall). */
+  cantilever?: number};
 
 const LAYOUTS: Layout[] = [
   /** peters-amstelveenseweg run 0 (w01-89, recording_2025-07-29_13-17-11_00796, 39.5 px/m): south end at the left. */
@@ -79,7 +81,7 @@ const LAYOUTS: Layout[] = [
       + 'G:29.35:1.3 G:37.8:1.4 G:40.85:1.5 G:44.45:0.7 G:47.3:2.6 O:44.4:2.2 W:45.7:1.2 Q:28.2:39.9:1.3'},
   /** peters-hesperiden run 1 and run 0 (w03-168, recording_2025-07-30_05-50-45_00152, 50 px/m, west end at the left; run 0 from
    * crop 9.5 m). */
-  ...[[-11.4, 42.25, 0], [6.05, 38.5, 9.5]].map(([x, z, off]): Layout => ({x, z, off, rows: [[4.64, 6.5], [7.66, 9.6]], ground: [1.6, 3.44], band: [10.9, 12.3],
+  ...[[-11.4, 42.25, 0], [6.05, 38.5, 9.5]].map(([x, z, off]): Layout => ({x, z, off, rows: [[4.64, 6.5], [7.66, 9.6]], ground: [1.6, 3.44], band: [10.9, 12.3], cantilever: 0.5,
     els: 'W:1.16 W:4.65:2.4 W:9.1:0.55 W:11.7 W:16.0 W:18.95:1.6 W:23.25 W:26.4 W:30.8 W:33.3:0.55 '
       + 'G:1.16:1.9 G:4.65:2.6 G:8.7:1.4 G:11.7:1.9 G:16.0:1.9 P:20.7:1.3 G:23.3:2.0 G:26.4:1.9 G:30.8:1.9 G:33.6:1.5 '
       + 'L:7.35:1.0 L:20.95:0.7 K:2.7:6.3 K:7.0:9.7 K:22.0:24.6 B:0.1:5.9 B:8.5:19.4 B:22.6:32.9'})),
@@ -112,7 +114,8 @@ function layoutWins(L: Layout) {
     else if (k === 'Q' && L.attic) for (let t = s, p = d ? Number(d) : 1.06; t <= Number(c) - off + 1e-6; t += p) wins.push({s: t, w: p > 1.2 ? 0.6 : 0.36, y: L.attic, o: WIN({frame: 'frame', depth: 0.14, edge: 0.06})});
     else if (k === 'B' && L.band) {
       const s1 = Number(c) - off, n = Math.round((s1 - s) / 1.0), p = (s1 - s) / n;
-      for (let j = 0; j < n; j++) wins.push({s: s + (j + 0.5) * p, w: p - 0.16, y: L.band, o: WIN({frame: 'frame', cols: 1, bars: [0.78 * (L.band[1] - L.band[0])], depth: 0.12, edge: 0.05})});
+      // a cantilevered band carries its lights on the box's facets (decorLayout), not in the wall behind it
+      if (!L.cantilever) for (let j = 0; j < n; j++) wins.push({s: s + (j + 0.5) * p, w: p - 0.16, y: L.band, o: WIN({frame: 'frame', cols: 1, bars: [0.78 * (L.band[1] - L.band[0])], depth: 0.12, edge: 0.05})});
       bands.push([s, s1]);
     } else if (k === 'C') chains.push(s);
     else if (k === 'L') wins.push({s, w, y: [3.45, 6.3], o: WIN({frame: 'frame', cols: Math.max(1, Math.round(w / 0.33)), rows: 6, depth: 0.14, edge: 0.06})});
@@ -153,7 +156,7 @@ const style = (tag: string, raw: unknown): Style => {
     runWins: (e: Run) => layoutsOf(e).flatMap(L => layoutWins(L).wins),
     bandsFor: (e: Run) => {
       const L = layoutsOf(e).find(l => l.band);
-      if (!L?.band) return undefined;
+      if (!L?.band || L.cantilever) return undefined;
       return [[0.1, 'greyBrick'], [L.band[0] - 0.05, 'brick'], [L.band[1] + 0.05, 'frame'], [99, 'brick']];
     },
     riserZone: w => riser(w), setbackAbove: 12.4,
@@ -175,6 +178,7 @@ function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
     if (!L.band) continue;
     const a = Math.max(0.1, s0 - 0.1), c = Math.min(F.len - 0.1, s1 + 0.1);
     if (c - a < 0.5) continue;
+    if (L.cantilever) { cantileverBand(b, F, L.band, a, c, L.cantilever); continue; }
     // the band's ends: cream cheeks 0.55 m out (the cantilevered stretches of the Laan der Hesperiden)
     for (const t of [a, c]) if (on(t)) slab(b, F.f, t, L.band[0] - 0.22, 0.12, L.band[1] - L.band[0] + 0.5, 0.55, 'frame');
     // the band's sill ledge and its cap, the cap a deck under the railing
@@ -214,6 +218,22 @@ function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
   });
   // toothed pilaster strips: brick blocks 0.24 m proud every 0.5 m from 3.3 to 10.4 m (w01-89)
   for (const s of chains) for (let y = 4.3; y < 10.3; y += 0.5) slab(b, F.f, s, y, 0.24, 0.25, 0.12, 'brick');
+}
+
+/**
+ * The Laan der Hesperiden's cantilevered third storey (recording_2025-07-30_05-50-45_00152/00153/00156, thumbnails heading 348,
+ * 15 and 330): each stretch a glazed box `out` proud of the wall with its ends canted back to it at 45 degrees, cream posts
+ * about 1 m apart on every facet over a deep cream fascia, under a grey zinc cap. Lane gap-oriels-20261207: before, the band was
+ * glazed in the wall plane between two cream cheeks and read flat.
+ */
+function cantileverBand(b: BuildingTools, F: FR, band: Row, a: number, c: number, out: number) {
+  const base = c - a, front = Math.max(0.5, base - 2 * out);
+  cantedBayOn(b, F.f, {
+    plan: {t: (a + c) / 2, base, front, out}, body: [band[0] - 0.3, band[1] + 0.12],
+    windows: [{y0: band[0], y1: band[1], cols: Math.max(1, Math.round(front / 1.0)), rows: 1, rowWeights: [1], sideCols: 1, margin: 0.06, out: 0.02}],
+    bands: [{y: band[0] - 0.3, h: 0.22, d: 0.03, colour: 'frame'}, {y: band[1] + 0.12, h: 0.14, d: 0.08, colour: 'slate'}],
+    colours: {wall: 'frame', trim: 'frame', glass: 'glass', frame: 'frame'},
+  });
 }
 
 /** A half disc (radius r) standing in the wall plane, `depth` thick. */

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {longBand, roofSlope, type Win} from './hand-block-kit';
+import {longBand, orielFacetBands, orielFacetLedges, orielFacetWins, roofSlope, type OrielFacetStack, type Win} from './hand-block-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
 import {grounded, partyWall} from './epen-bertelman-builder';
@@ -155,19 +155,25 @@ function unitWins(e: Run): Win[] {
   return out;
 }
 
-const orielFront = (_e: Run, s: number, w: number): Win[] => [
-  {s, w: Math.min(1.4, w - 0.4), y: H.ground, o: SASH(H.ground[1] - H.ground[0])},
-  ...H.rows.map((y): Win => ({s, w: Math.min(1.4, w - 0.4), y, o: SASH(y[1] - y[0])})),
-];
-const orielSide = (_e: Run, s: number, w: number): Win[] => [H.ground, ...H.rows].map((y): Win => ({s, w: Math.max(0.3, w - 0.3), y, o: WIN({frame: 'frame', cols: 1, bars: [0.55 * (y[1] - y[0])]})}));
+/**
+ * The Rooseveltlaan oriels' storeys (recording_2025-07-14_11-54-16_02052, thumbnail heading 150, 108 px/m on the front facet):
+ * the window fills the facet but for 0.2 m granite piers at its canted corners, a granite zone 0.12 m round each window with a
+ * 10 cm ledge 5 cm proud at its head and foot, and brick spandrels between; the white frames have a top light (bar 0.8 of the
+ * height up the upper storeys, 0.72 on the ground). Lane gap-oriels-20261207: before, a 1.4 m two-light sash on brick and a
+ * 0.3 m strip on each cheek read as flat windows between dark strips.
+ */
+const ORIEL: OrielFacetStack = {wins: [H.ground, ...H.rows], pad: [0.12, 0.12], zone: 'stone', field: 'brick', base: [[H.stone, 'stone']], pier: 0.2, ledge: {h: 0.1, d: 0.05}};
+const orielSash = (h: number): OpenOpts => WIN({frame: 'frame', cols: 1, edge: 0.08, depth: 0.14, bars: [(h < 1.7 ? 0.72 : 0.8) * h]});
+const orielFront = (e: Run): Win[] => orielFacetWins(e.len, ORIEL, orielSash);
+const orielSide = (e: Run): Win[] => orielFacetWins(e.len, ORIEL, orielSash);
 
 function runWins(e: Run): Win[] {
   const k = kindOf(e);
   if (process.env.BAANDERS_DEBUG) console.log('run', bearing(e).toFixed(0), e.len.toFixed(2), k, runTop(e)?.toFixed(1), e.a.map(v => v.toFixed(1)).join(','));
   switch (k) {
     case 'unit': return unitWins(e);
-    case 'orielFront': return orielFront(e, e.len / 2, e.len);
-    case 'orielSide': return orielSide(e, e.len / 2, e.len);
+    case 'orielFront': return orielFront(e);
+    case 'orielSide': return orielSide(e);
     case 'maasOriel': return M.rows.map((y): Win => ({s: e.len / 2, w: Math.min(1.4, e.len - 0.4), y, o: SASH(y[1] - y[0])}));
     case 'maasOrielSide': return M.rows.map((y): Win => ({s: e.len / 2, w: Math.max(0.3, e.len - 0.3), y, o: WIN({frame: 'frame', cols: 1, bars: [0.55 * (y[1] - y[0])]})}));
     case 'glassOriel': return glassWins(e);
@@ -413,6 +419,7 @@ const style = (tag: string, raw: unknown): Style => {
       if (k === 'back') return [[0.6, 'stone'], [99, 'brick']];
       if (k === 'maas' || k === 'kop' || k === 'wing' || k === 'glassOriel' || k === 'maasOriel' || k === 'maasOrielSide') return [[M.stone, 'stone'], [99, 'brick']];
       if (k === 'waal' || k === 'corner') return [[3.5, 'stone'], [99, 'brick']];
+      if (k === 'orielFront' || k === 'orielSide') return orielFacetBands(ORIEL);
       return [[H.stone, 'stone'], [99, 'brick']];
     },
     decor: (b, F, at) => {
@@ -429,6 +436,7 @@ const style = (tag: string, raw: unknown): Style => {
 /** Stoop, rusticated blocks, lintel and balcony of a portiek unit; the white eaves on every front run. */
 function decorRun(b: BuildingTools, F: FR, e: Run, top: number, oriels: Oriel[]) {
   const k = kindOf(e);
+  if (k === 'orielFront' || k === 'orielSide') orielFacetLedges(b, F, ORIEL);
   if (k === 'unit') {
     const c = F.len / 2;
     // the stone stoop: three steps up to the stair, 2.4 m wide at the foot
