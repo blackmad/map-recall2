@@ -64,7 +64,9 @@ const has = k => argv.includes(`--${k}`);
 let REAL;
 try { REAL = poseIsReal(argv); } catch (e) { console.error(String(e.message ?? e)); process.exit(2); }
 const optR = (k, real, d) => opt(k, REAL ? real : d);
-const FROM_SPAWN = REAL || has('from-spawn');
+const FROM_SPAWN = REAL || has('from-spawn') || has('cold-start');
+const COLD_START = has('cold-start');
+const VIEW_MODE = opt('view', null);
 // --zoom m: the chase camera's zoom multiplier (game.camera.zoom, the mouse-wheel zoom) from the start of riding. David's
 // dumps put the eye ~75-100 m (horizontal) from the view centre (eye swing over the bearing while parked, recorder ex/ey);
 // log.treeSamples[].eyeM is the same reading here. Rides 5, 4 and 2 read 99, 74 and 92 m, flat through each ride (no wheel
@@ -288,7 +290,7 @@ log.startSettleS = (Date.now() - tSettle) / 1000;
 await page.waitForTimeout(3000);
 say(`start settled after ${log.startSettleS} s`);
 } else {
-  log.spawn = await page.evaluate(() => { const g = window.canalRecallGame, l = g.osmLoader, p = g.player; g._quizFreezesRide = () => false; p.handleInput = () => {}; const ll = l.worldToLatLng?.(p.x, p.y) ?? null; return { viewMode: g.camera.viewMode, intro: !!g.camera.introOverview, zoom: g.camera.zoom, ll }; });
+  log.spawn = await page.evaluate(viewMode => { const g = window.canalRecallGame, l = g.osmLoader, p = g.player; g._quizFreezesRide = () => false; p.handleInput = () => {}; if (viewMode) g.camera.viewMode = viewMode; const ll = l.worldToLatLng?.(p.x, p.y) ?? null; return { viewMode: g.camera.viewMode, intro: !!g.camera.introOverview, zoom: g.camera.zoom, ll }; }, VIEW_MODE);
   say(`riding from the spawn: ${JSON.stringify(log.spawn)}`);
 }
 
@@ -296,7 +298,7 @@ say(`start settled after ${log.startSettleS} s`);
 // --from-spawn: the first leg starts where the spawn put the rider, who stays parked until the landing flight ends and 3 s
 // after (David's rides start moving a few seconds after the reveal). --stops a:b: a b-second stop every a seconds of riding.
 // A road reload re-projects the world (osmLoader's centre and offset): the rails follow it (log.rails.reprojections).
-log.rails = await page.evaluate(({ wps, speedOpt, fromSpawn, stops, zoom }) => {
+log.rails = await page.evaluate(({ wps, speedOpt, fromSpawn, stops, zoom, viewMode }) => {
   const g = window.canalRecallGame, l = g.osmLoader, p = g.player;
   const pts = [];
   const legs = [];
@@ -335,7 +337,7 @@ log.rails = await page.evaluate(({ wps, speedOpt, fromSpawn, stops, zoom }) => {
     if (R.done) return park();
     if (fromSpawn && R.goAt == null) { if (!g.camera.introOverview) R.goAt = performance.now() + 3000; return park(); }
     if (R.goAt != null && performance.now() < R.goAt) return park();
-    if (R.goAt != null && R.goAt > 0) { R.goAt = -performance.now(); if (g.camera.viewMode !== 'chase') g.camera.viewMode = 'chase'; if (zoom != null) g.camera.zoom = zoom; }
+    if (R.goAt != null && R.goAt > 0) { R.goAt = -performance.now(); const wantView = viewMode || 'chase'; if (g.camera.viewMode !== wantView) g.camera.viewMode = wantView; if (zoom != null && wantView === 'chase') g.camera.zoom = zoom; }
     rode += dt;
     if (stops && rode % stops[0] > stops[0] - stops[1]) return park();
     R.moving += dt;
@@ -349,7 +351,7 @@ log.rails = await page.evaluate(({ wps, speedOpt, fromSpawn, stops, zoom }) => {
   };
   const ppm = (0, eval)('PIXELS_PER_METER');
   return { points: pts.length, legs, failedLegs: legs.filter(n => !n).length, lengthM: Math.round(total / ppm), speedPxS: v, speedMS: +(v / ppm).toFixed(1), seconds: +(total / v).toFixed(1) };
-}, { wps: WAYPOINTS, speedOpt: optR('speed', '264', 'max'), fromSpawn: FROM_SPAWN, stops: STOPS, zoom: CAM_ZOOM });
+}, { wps: WAYPOINTS, speedOpt: optR('speed', '264', 'max'), fromSpawn: FROM_SPAWN, stops: STOPS, zoom: CAM_ZOOM, viewMode: VIEW_MODE });
 say(`rails: ${JSON.stringify(log.rails)}`);
 
 // Trace (optional): main-thread and GPU-process slices over 2 ms and every GC slice, kept as they stream in.
@@ -560,6 +562,35 @@ if (recorder.rafs.length) {
   log.publishLong = { ms: Math.round(pub), perMin: rs.minutes > 0 ? Math.round(pub / rs.minutes) : 0, share: rs.longMs > 0 ? +(pub / rs.longMs).toFixed(4) : 0 };
   const h = log.summary, r = rs;
   log.agreement = { harness: { minutes: h.minutes, perMin: h.perMin, counts: h.counts, longestMs: h.longestMs, cadenceBreaks: h.cadenceBreaks }, recorder: { minutes: r.minutes, perMin: r.perMin, counts: r.counts, longestMs: r.longestMs, cadenceBreaks: r.cadenceBreaks, slotOverruns: r.slotOverruns, byClass: r.byClass.slice(0, 6) } };
+  // Lane 0 per-run counters: frame-time tails, upload max/frame, GPU-idle stall ms, label-place max/p99, cold/settled windows.
+  const windowMetrics = (rows, marksSlice) => {
+    let over20 = 0, over33 = 0, over50 = 0, over100 = 0, uploadMaxB = 0;
+    for (let i = 1; i < rows.length; i++) {
+      const dt = rows[i].t - rows[i - 1].t;
+      if (dt > 1000) continue;
+      if (dt > 20) over20++;
+      if (dt > 33.3) over33++;
+      if (dt > 50) over50++;
+      if (dt > 100) over100++;
+      const upB = (rows[i].upKB ?? 0) * 1024;
+      if (upB > uploadMaxB) uploadMaxB = upB;
+    }
+    const lp = marksSlice.filter(m => m.kind === 'label-place').map(m => m.ms).sort((a, b) => a - b);
+    const labelPlace = lp.length ? { count: lp.length, p99: +lp[Math.min(lp.length - 1, Math.floor(lp.length * 0.99))].toFixed(1), max: +lp[lp.length - 1].toFixed(1) } : { count: 0, p99: 0, max: 0 };
+    return { frames: rows.length, over20, over33, over50, over100, uploadBytesMaxPerFrame: uploadMaxB, labelPlace };
+  };
+  const gpuPresentEntry = rs.byClass.find(x => x.class === 'gpu present');
+  log.lane0 = {
+    ...windowMetrics(rafs, ev.marks),
+    gpuIdleStallMs: gpuPresentEntry ? Math.round(gpuPresentEntry.ms) : 0,
+    notchTransitions: raw.notches.length,
+    dprTransitions: raw.pr.length,
+  };
+  if (COLD_START || FROM_SPAWN) {
+    const tStart = rafs[0]?.t ?? raw.t0;
+    log.lane0.coldWindow = windowMetrics(rafs.filter(x => x.t - tStart <= 60_000), ev.marks.filter(m => m.t - tStart <= 60_000));
+    log.lane0.settledWindow = windowMetrics(rafs.filter(x => x.t - tStart >= 15_000 && x.t - tStart <= 75_000), ev.marks.filter(m => m.t - tStart >= 15_000 && m.t - tStart <= 75_000));
+  }
   if (has('raw')) raw.recorder = ev;
 }
 log.resident = residentSummary(residentSamples);
@@ -660,5 +691,5 @@ if (has('stale')) {
 }
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, reach: log.reach ? { ...log.reach, glByOwner: undefined } : null, dumps: dumpN, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, view: VIEW_MODE ?? 'chase', origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, lane0: log.lane0 ?? null, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, reach: log.reach ? { ...log.reach, glByOwner: undefined } : null, dumps: dumpN, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

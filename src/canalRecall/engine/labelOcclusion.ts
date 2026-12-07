@@ -88,21 +88,23 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
   readonly stats = { tests: 0, indexes: 0, indexMs: 0 };
 
   private centre: LngLat | null = null;
+  private radiusM = INDEX_RADIUS_M;
 
   /**
-   * (Re)index the residents within INDEX_RADIUS_M of `centre` (the camera eye). Rebuilt only when the resident list
-   * object changes (the tile source caches it) or the eye has moved REINDEX_M from the last centre.
+   * (Re)index the residents within `radiusM` (default INDEX_RADIUS_M) of `centre` (the camera eye). Rebuilt only when
+   * the resident list object changes (the tile source caches it), the radius grows, or the eye has moved REINDEX_M.
    */
-  index(features: readonly F[], centre: LngLat): void {
+  index(features: readonly F[], centre: LngLat, radiusM = INDEX_RADIUS_M): void {
     const mLng = 111320 * Math.cos(centre[1] * Math.PI / 180);
-    if (!this.needsIndex(features, centre)) return;
+    if (!this.needsIndex(features, centre, radiusM)) return;
     const t0 = performance.now();
     this.indexed = features;
     this.centre = centre;
+    this.radiusM = radiusM;
     this.grid.clear();
     this.cellTop.clear();
     this.tallest = 0;
-    const rLng = INDEX_RADIUS_M / mLng, rLat = INDEX_RADIUS_M / 111320;
+    const rLng = radiusM / mLng, rLat = radiusM / 111320;
     for (const f of features) {
       const b = featureBox(f);
       if (!b || b[2] < centre[0] - rLng || b[0] > centre[0] + rLng || b[3] < centre[1] - rLat || b[1] > centre[1] + rLat) continue;
@@ -118,9 +120,9 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     this.stats.indexes++; this.stats.indexMs += performance.now() - t0;
   }
 
-  /** Whether `index(features, centre)` would rebuild the grid (the idle prewarm asks before it schedules one). */
-  needsIndex(features: readonly F[], centre: LngLat): boolean {
-    if (features !== this.indexed || !this.centre) return true;
+  /** Whether `index(features, centre, radiusM)` would rebuild the grid (the idle prewarm asks before it schedules one). */
+  needsIndex(features: readonly F[], centre: LngLat, radiusM = INDEX_RADIUS_M): boolean {
+    if (features !== this.indexed || !this.centre || radiusM > this.radiusM) return true;
     const mLng = 111320 * Math.cos(centre[1] * Math.PI / 180);
     return Math.hypot((centre[0] - this.centre[0]) * mLng, (centre[1] - this.centre[1]) * 111320) >= REINDEX_M;
   }

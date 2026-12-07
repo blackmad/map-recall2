@@ -28,22 +28,33 @@ test('fogFar packs the limit and the gentle ratio; float32 round trip within 0.5
   }
 });
 
-test('street: the gentle fade starts at 180 m, keeps the depth fade far edge, and is opaque at the limit', () => {
-  const gentle = depthFadeRange(50, [0.8, 4], 200); // chase: near 200, far 400
-  const r = drawLimitFogRange(gentle, 2000, false);
-  assert.equal(r.near, 180);
-  const w = drawLimitWeights(400, r.near, r.far);
-  assert.ok(Math.abs(w.gentleFar - 400) < 2, `gentle far ${w.gentleFar}`);
-  assert.equal(drawLimitWeights(100, r.near, r.far).gentle, 0, 'the clear band is untouched');
-  assert.equal(drawLimitWeights(100, r.near, r.far).opaque, 0);
-  assert.equal(drawLimitWeights(899, r.near, r.far).opaque, 0, 'the opaque ramp starts at 45 % of the limit');
-  assert.equal(drawLimitWeights(2000, r.near, r.far).opaque, 1);
-  const haze: [number, number, number] = [0.8, 0.85, 0.9];
-  assert.deepEqual(drawLimitColour([0.2, 0.4, 0.1], haze, 2100, r.near, r.far, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE).map(x => +x.toFixed(6)), haze, 'past the limit: the haze colour');
+test('street: the gentle fade starts at 500 m, keeps the depth fade far edge, and is opaque at the limit', () => {
+  const gentle = depthFadeRange(50, [1.35, 5.5], 500); // chase: near 500, far 1000
+  const r = drawLimitFogRange(gentle, 2800, false);
+  assert.equal(r.near, 500);
+  const w = drawLimitWeights(1000, r.near, r.far);
+  assert.ok(Math.abs(w.gentleFar - 1000) < 4, `gentle far ${w.gentleFar}`);
+  assert.equal(drawLimitWeights(450, r.near, r.far).gentle, 0, 'the 0-500 m clear band is untouched');
+  assert.equal(drawLimitWeights(450, r.near, r.far).opaque, 0);
+  assert.equal(drawLimitWeights(2000, r.near, r.far).opaque, 0, 'the opaque ramp starts at 72 % of the 2800 m limit');
+  assert.equal(drawLimitWeights(2800, r.near, r.far).opaque, 1);
+  const haze: [number, number, number] = [0.85, 0.90, 0.94];
+  assert.deepEqual(drawLimitColour([0.2, 0.4, 0.1], haze, 2900, r.near, r.far, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE).map(x => +x.toFixed(6)), haze, 'past the limit: the haze colour');
   // Under the opaque ramp the colour is the depth fade's own (same gentle edges).
-  const own = depthFadeColour([0.2, 0.4, 0.1], haze, 350, { near: 180, far: 400 }, 1);
-  const lim = drawLimitColour([0.2, 0.4, 0.1], haze, 350, r.near, r.far, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE);
+  const own = depthFadeColour([0.2, 0.4, 0.1], haze, 750, { near: 500, far: 1000 }, 1);
+  const lim = drawLimitColour([0.2, 0.4, 0.1], haze, 750, r.near, r.far, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE);
   lim.forEach((c, i) => assert.ok(Math.abs(c - own[i]) < 2e-3));
+});
+
+test('?hazeV2=0 restores legacy 180 m near, 2000 m limit, and 45 % ramp', () => {
+  withSearch('?hazeV2=0', () => {
+    assert.equal(drawLimitM(false, 60), 2000);
+    const gentle = depthFadeRange(50, [0.8, 4], 200);
+    const r = drawLimitFogRange(gentle, 2000, false);
+    assert.equal(r.near, 180);
+    assert.equal(drawLimitWeights(899, r.near, r.far).opaque, 0);
+    assert.ok(drawLimitWeights(1200, r.near, r.far).opaque > 0);
+  });
 });
 
 test('aerial: the depth fade range is kept, the limit packed on top', () => {

@@ -23,6 +23,7 @@
 import { FrameCap } from './frameCap';
 import { framePhases } from './framePhases';
 import { hitchRecorder, HR_FLAG, PH } from './hitchRecorder';
+import { uploadCoordinator } from './uploadCoordinator';
 
 export type FrameListener = (event?: unknown) => void;
 
@@ -301,6 +302,8 @@ export class FrameHost {
       this.schedule();
       return;
     }
+    const coveredStart = this.hooks.coveredFrameMs?.() ?? null;
+    uploadCoordinator().beginFrame(coveredStart != null);
     const dt = this.lastT == null ? 0 : (t - this.lastT) / 1000;
     this.lastT = t;
     const { steps, alpha } = this.clock.advance(dt);

@@ -75,6 +75,7 @@ import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
 import { hitchBegin, hitchEnd, hitchMark } from '../engine/hitchRecorder.js';
+import { uploadCoordinator } from '../engine/uploadCoordinator.js';
 
 export interface GroundHost {
   /** Ask for another frame. */
@@ -813,10 +814,12 @@ export class OwnGround {
     // One cell per frame: geometry upload is the cost, not the build (that is in the worker).
     // Under the loading screen several (startHold.ts COVERED_GROUND_INSTALLS_PER_FRAME): nobody sees the frame's hitch.
     // Roads-first stand-ins (roadsFirst.ts): one a frame beside the cell install (a stand-in is a few thousand triangles).
-    for (let n = this.covered() ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.standInQueue.length; n--) this.installStandIn(this.standInQueue.shift()!);
-    for (let n = this.covered() ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0; n--) {
-      const next = this.installQueue.shift();
-      if (!next) break;
+    const isCovered = this.covered();
+    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.standInQueue.length; n--) this.installStandIn(this.standInQueue.shift()!);
+    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.installQueue.length; n--) {
+      const next = this.installQueue[0];
+      if (!uploadCoordinator().tryConsume(next.stats?.bytes ?? 0, isCovered)) break;
+      this.installQueue.shift();
       this.install(next);
     }
     if (this.installQueue.length || this.standInQueue.length) this.host.repaint();

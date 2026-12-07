@@ -56,7 +56,16 @@ const luma = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * 
  * 300 views whose top band is clear, median of the top tenth of the frame (158,195,237) and of the sky just above the
  * roofline (161,198,229). The panoramas look only ~30° up, so `zenith` is the upper sky, not the zenith.
  */
-export const SKY = { zenith: '#9ec3ed', horizon: '#a1c6e5' } as const;
+export const SKY = { zenith: '#9ec3ed', horizon: '#a1c6e5', haze: '#d8e5f0' } as const;
+
+/** `?hazeV2=0` (or `window.__canalRecallHazeV2 = false`) restores the legacy 180-900 m heavy haze & flat sky. */
+export function hazeV2Flag(): boolean {
+  const g = globalThis as { __canalRecallHazeV2?: boolean | string; location?: { search?: string } };
+  const m = /[?&]hazeV2=([^&]*)/.exec(g.location?.search ?? '');
+  const asked = g.__canalRecallHazeV2 ?? (m ? decodeURIComponent(m[1]) : null);
+  if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
+  return true;
+}
 
 /** MapLibre's sky (map.setSky) for the sunny look: the measured gradient above the horizon, no fog on the ground. */
 export function mapLibreSky(look: SceneLook = sceneLookFrom()): Record<string, string | number> | null {

@@ -51,7 +51,7 @@ test('complementary bands: every hash is drawn by exactly one level at every t, 
   const inClone = inMesh.material as any, outClone = (outMesh.material as any[])[0];
   assert.notEqual(inClone, a);
   assert.equal((outMesh.material as any[])[1], outClone, 'one clone per source material');
-  for (const now of [0, 150, 300, 599]) {
+  for (const now of [0, LEVEL_DISSOLVE_MS * 0.25, LEVEL_DISSOLVE_MS * 0.5, LEVEL_DISSOLVE_MS - 1]) {
     fades.step(now);
     // Read the bands through a compiled shader's uniforms.
     const si = { uniforms: {} as any, fragmentShader: 'void main() {}' }, so = { uniforms: {} as any, fragmentShader: 'void main() {}' };
@@ -161,7 +161,7 @@ test('landmarkYield: progress follows the arrival band (the held building yields
   const seen: number[] = []; let done = 0;
   fades.start('m', root(m), NO_LEVEL as any, () => { done++; assert.equal(seen.at(-1), 1, 'progress reaches 1 before done'); }, 0, t => seen.push(t));
   const clone = m.material as any;
-  for (const now of [150, 300, 450]) {
+  for (const now of [LEVEL_DISSOLVE_MS * 0.25, LEVEL_DISSOLVE_MS * 0.5, LEVEL_DISSOLVE_MS * 0.75]) {
     fades.step(now);
     const sh = { uniforms: {} as any, fragmentShader: 'void main() {}' }; clone.onBeforeCompile(sh);
     const under = seen.at(-1)!;

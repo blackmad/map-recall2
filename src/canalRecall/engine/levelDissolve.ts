@@ -17,8 +17,8 @@
 import { popFadeFlag } from './popFade.js';
 
 export const LANDMARK_DISSOLVE_DEFAULT = true;
-/** The swap's dissolve, the far tiers' length class (POP_FADE_MS). */
-export const LEVEL_DISSOLVE_MS = 600;
+/** The swap's dissolve (shortened from 600 ms to 350 ms in Lane 3 so stipple clears promptly). */
+export const LEVEL_DISSOLVE_MS = 350;
 
 export function landmarkDissolveFlag(): boolean {
   if (!popFadeFlag()) return false;

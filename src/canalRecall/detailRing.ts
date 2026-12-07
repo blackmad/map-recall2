@@ -30,10 +30,10 @@ export type DetailOptions = {
   maxTiles?: number;
 };
 
-export const DETAIL_LEAD_M = 110;
+export const DETAIL_LEAD_M = 150;
 export const DETAIL_SIDE_MARGIN = 0.12;
 export const DETAIL_LINGER_M = 160;
-export const DETAIL_MAX_TILES = 6;
+export const DETAIL_MAX_TILES = 8;
 /**
  * A touch device's z17 tiles are a quarter of a z16 tile: six left room for the 2×2 block and two lingering tiles only,
  * so a tile beside the rider went back to coarse shells 90-115 m away, on screen (lane E4, #217: the seeded ride's

@@ -268,7 +268,8 @@ export class InventoryTrees {
     const thin=this.thin;return (lng,lat)=>treeKept(lng,lat,c,thin);
   }
   pump() {
-    while(this.pending.size<2&&this.queue?.length){const key=this.queue.shift();void this.fetchTile(key);}
+    const maxPending = (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches) ? 3 : 6;
+    while(this.pending.size<maxPending&&this.queue?.length){const key=this.queue.shift();void this.fetchTile(key);}
   }
   async fetchTile(key) {
     const controller=new AbortController(),generation=this.generation;this.pending.set(key,controller);

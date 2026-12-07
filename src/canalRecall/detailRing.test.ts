@@ -24,7 +24,7 @@ function ride(maxTiles: number, leadM: number) {
 }
 
 test('touch: eight tiles and the longer lead keep detail swaps further from the rider than six did', () => {
-  const before = ride(DETAIL_MAX_TILES, DETAIL_LEAD_M), after = ride(DETAIL_MAX_TILES_TOUCH, DETAIL_LEAD_M_TOUCH);
+  const before = ride(6, 110), after = ride(DETAIL_MAX_TILES_TOUCH, DETAIL_LEAD_M_TOUCH);
   assert.ok(after.most <= DETAIL_MAX_TILES_TOUCH);
   // Metres from the rider to the nearest tile that left / joined (a tile's edge, so its buildings are further still).
   assert.ok(before.nearestDrop < 100 && after.nearestDrop > 150, `drops: ${before.nearestDrop.toFixed(0)} → ${after.nearestDrop.toFixed(0)} m`);

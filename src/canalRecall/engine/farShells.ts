@@ -18,6 +18,7 @@ import { shellOrigin } from '../world/shellMesh.js';
 import { LeavingFades, farHandFadeFlag, popFadeFlag } from './popFade.js';
 import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
 import { hitchBegin, hitchEnd } from './hitchRecorder.js';
+import { uploadCoordinator } from './uploadCoordinator.js';
 
 /** A cell's SW corner in chunk metres (the far meshes' position). */
 export function farCellOrigin(key: string): [number, number] { const [i, j] = parseCellKey(key); return shellOrigin(i, j); }
@@ -119,7 +120,7 @@ export class FarShells {
   /** The rider (or camera anchor) and the own ground's far radius (0: the far ring is off at this view). */
   update(lng: number, lat: number, farRadiusM: number): void {
     if (!this.enabled) return;
-    const moved = !this.at || Math.hypot((lng - this.at[0]) * CELL_GRID.metresPerDegree[0], (lat - this.at[1]) * CELL_GRID.metresPerDegree[1]) >= 200;
+    const moved = !this.at || Math.hypot((lng - this.at[0]) * CELL_GRID.metresPerDegree[0], (lat - this.at[1]) * CELL_GRID.metresPerDegree[1]) >= 80;
     if (!moved && farRadiusM === this.radiusM) return;
     this.radiusM = farRadiusM; this.at = [lng, lat];
     const available = this.host.available();
@@ -131,6 +132,7 @@ export class FarShells {
   }
 
   private queue: string[] = [];
+  private readyQueue: FarCellData[] = [];
   /** `?fastBounds` (geometryBounds.ts): the install's bounding sphere from the plain array. */
   private readonly fastBounds = fastBoundsFlag();
   private pump(want?: string[]): void {
@@ -143,7 +145,9 @@ export class FarShells {
       this.host.fetchFar(key, controller.signal).then(data => {
         if (this.inflight.get(key) !== controller) return;
         this.inflight.delete(key);
-        this.install(data);
+        const bytes = data.positions.byteLength + data.layers.byteLength + data.tints.byteLength + data.indices.byteLength;
+        if (uploadCoordinator().tryConsume(bytes)) this.install(data);
+        else { this.readyQueue.push(data); this.host.repaint(); }
         this.pump();
       }, error => {
         if (this.inflight.get(key) !== controller) return;
@@ -285,6 +289,14 @@ export class FarShells {
   /** Per frame: the dissolve and the per-tile hand-over to the resident coarse shells. */
   frame(now = performance.now()): void {
     let repaint = false;
+    while (this.readyQueue.length) {
+      const next = this.readyQueue[0];
+      const bytes = next.positions.byteLength + next.layers.byteLength + next.tints.byteLength + next.indices.byteLength;
+      if (!uploadCoordinator().tryConsume(bytes)) { repaint = true; break; }
+      this.readyQueue.shift();
+      this.install(next);
+      repaint = true;
+    }
     const material = this.host.material();
     for (const r of this.residents.values()) {
       if (r.fade) {

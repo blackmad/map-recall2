@@ -423,8 +423,13 @@ export class LabelLayer {
     let full = !pose || !this.fullPose || rev !== this.fullRev || (panning ? now - this.fullAt > this.movingCadenceMs! : movedEnough(pose, this.fullPose) || now - this.fullAt > 400);
     this.zoom = zoom;
     const seen = new Set<LabelCandidate>();
-    // Lazy policy: a draw before the idle slices finished the overview's structure finishes it now.
-    if (this.structureSteps) { drain(this.structureSteps); this.structureSteps = null; }
+    // Never synchronously drain all 86,000 street pieces inside draw(): advance at most a 1.5 ms slice,
+    // and let scheduleStructure() finish the rest across idle slices (bumping rev++ when done).
+    if (this.structureSteps) {
+      const s0 = performance.now();
+      while (performance.now() - s0 < 1.5) if (this.structureSteps.next().done) { this.structureSteps = null; break; }
+      if (this.structureSteps && !this.structureScheduled) this.scheduleStructure();
+    }
     const cap = this.aerialCap && pose ? this.aerialCap : null;
     const reach = cap ? frame.distance * 5 : 0;
     const bx0 = cap ? Math.max(bounds[0], pose![0] - reach) : bounds[0], bx1 = cap ? Math.min(bounds[2], pose![0] + reach) : bounds[2];
@@ -479,18 +484,31 @@ export class LabelLayer {
       project, width: vp.width, height: vp.height, zoom,
       advance: (ch: string, kind: LabelCandidate['kind']) => this.advance(ch, kind), fontSize, maxDepth: frame.distance * 4, repeatDistance: 260, clipTries: this.clipTries,
     };
-    // Budgeted (no occlusion): a full placement is started, or a pending one continued, in slices of `placeBudgetMs`.
-    const budgeted = this.placeBudgetMs !== null && !this.occludedTest && !!pose;
+    // Budgeted (aerial, or street-level with inline occlusion): a full placement is started, or a pending one
+    // continued, in slices of `placeBudgetMs` while re-projecting previous winners smoothly in between.
+    const budgeted = this.placeBudgetMs !== null && (!this.occludedTest || this.occlusionInline) && !!pose;
     if (!budgeted || (this.pendingFull && this.pendingFull.rev !== rev)) this.pendingFull = null;
-    let sliced: { placement: LabelPlacement; candidates: LabelCandidate[]; startedAt: number; frames: number } | null = null;
+    let sliced: { placement: LabelPlacement; candidates: LabelCandidate[]; startedAt: number; frames: number; tested?: Set<string>; hidden?: Set<string> } | null = null;
+    const shifted = (list: LabelCandidate[]) => list.map(c => { const at = this.drawAt.get(c.id); return at && c.at ? { ...c, at } : c; });
     if (budgeted && (full || this.pendingFull)) {
       if (!this.pendingFull) {
         let all = this.stickied([...seen]);
         this.stats.candidates = all.length;
         if (cap && all.length > cap.count) all = all.sort((a, b) => b.priority - a.priority).slice(0, cap.count);
-        this.pendingFull = { placement: new LabelPlacement(all, options), candidates: all, rev, startedAt: now, frames: 0 };
+        const origMap = new Map(all.map(c => [c.id, c] as const));
+        const sliceTested = new Set<string>(), sliceHidden = new Set<string>();
+        const sliceOpts = this.occludedTest && this.occlusionInline
+          ? { ...options, admit: (c: LabelCandidate) => {
+              const o = origMap.get(c.id);
+              if (!o || o.priority >= 1e6 || o.kind !== 'poi' || !o.at || sliceTested.has(o.id)) return true;
+              sliceTested.add(o.id);
+              if (this.testOcclusion(o).hidden) { sliceHidden.add(o.id); return false; }
+              return this.drawAt.get(o.id) ?? o.at;
+            } }
+          : options;
+        this.pendingFull = { placement: new LabelPlacement(this.occludedTest ? shifted(all) : all, sliceOpts), candidates: all, rev, startedAt: now, frames: 0, tested: sliceTested, hidden: sliceHidden } as any;
       }
-      const pf = this.pendingFull;
+      const pf = this.pendingFull as any;
       pf.frames++;
       lap('collect (full)');
       if (pf.placement.step(now + this.placeBudgetMs!)) { this.pendingFull = null; sliced = pf; full = true; }
@@ -502,14 +520,13 @@ export class LabelLayer {
     if (cap && full && !sliced && candidates.length > cap.count) candidates = candidates.sort((a, b) => b.priority - a.priority).slice(0, cap.count);
     const original = new Map(candidates.map(c => [c.id, c] as const));
     // POIs tested for occlusion in this full placement, and those found hidden.
-    const tested = new Set<string>(), hidden = new Set<string>();
-    const shifted = (list: LabelCandidate[]) => list.map(c => { const at = this.drawAt.get(c.id); return at && c.at ? { ...c, at } : c; });
+    const tested = sliced?.tested ?? new Set<string>(), hidden = sliced?.hidden ?? new Set<string>();
     if (!sliced) lap(full ? 'collect (full)' : 'collect');
     if (sliced) {
       // Finished in its first frame: exactly the unbudgeted result. Over several frames: its winners, placed at this
       // frame's camera (the walk projected each slice at its own frame's camera).
       if (sliced.frames === 1) this.placed = sliced.placement.out;
-      else { const won = new Set(sliced.placement.out.map(l => l.id)); this.placed = placeLabels(candidates.filter(c => won.has(c.id)), options); }
+      else { const won = new Set(sliced.placement.out.map(l => l.id)); const winList = candidates.filter(c => won.has(c.id)); this.placed = placeLabels(this.occludedTest ? shifted(winList) : winList, options); }
       lap('place (full, sliced)');
     } else if (full && this.occludedTest && this.occlusionInline) {
       // Occlusion inside the walk: a POI that has room is tested before it is placed, so a hidden one leaves its room

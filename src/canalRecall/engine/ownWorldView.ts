@@ -23,7 +23,7 @@ import { tierProbe } from './tierProbe';
 import { GlCounters, GlResident, objectLabel } from './glCounters';
 import { PerfHud, type PerfSnapshot } from './perfHud';
 import { SharedFrame } from '../rendererShared/sharedFrame';
-import { mapLibreSky } from '../look/sunny';
+import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny';
 import { FrameHost, type FrameSimulation } from './frameHost';
 import { guardFrameHost } from './frameGuards';
 import { SETTLE_GROUND_RADIUS_M, settleChecks } from './settle';
@@ -50,6 +50,7 @@ import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } fro
 import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
 import { DetailGovernor, governDetail } from './detailGovernor';
 import { GovernorExcuse } from './governorExcuse';
+import { UPLOAD_LIMIT_DESKTOP_BYTES, UPLOAD_LIMIT_TOUCH_BYTES, uploadCoordinator } from './uploadCoordinator';
 import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
 import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
@@ -381,7 +382,8 @@ export class OwnWorldView implements WorldViewOracles {
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
     if (Number.isFinite(askedDpr) && askedDpr > 0) cap = askedDpr;
     const sky = mapLibreSky() as Record<string, unknown> | null;
-    const clear = typeof sky?.['sky-color'] === 'string' ? new THREE.Color(sky['sky-color']).getHex() : 0xbfd8ee;
+    const clearHex = hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
+    const clear = new THREE.Color(clearHex).getHex();
     this.host = new FrameHost(THREE, container, {
       render: () => this.renderFrame(),
       // The game's loading screen (GameState.LOADING, presentationRuntime.ts) paints over the world opaquely.
@@ -601,6 +603,7 @@ export class OwnWorldView implements WorldViewOracles {
   private notchAlwaysFar = false;
 
   private installFrameBudget(governorOn: boolean, ladderOptions: { fixedPixelRatio: boolean; maxPixelRatio?: number; setShadows?: (on: boolean) => void }): void {
+    uploadCoordinator().setLimitBytes(coarse() || (this.qualityTier?.tier === 'low') ? UPLOAD_LIMIT_TOUCH_BYTES : UPLOAD_LIMIT_DESKTOP_BYTES);
     const pinned = pinnedNotch();
     this.notchAlwaysFar = farLevelsAlwaysFlag();
     this.setDetailNotch(pinned ?? 0, 'boot');
@@ -610,10 +613,15 @@ export class OwnWorldView implements WorldViewOracles {
     if (!governorOn || pinned != null) return;
     const ladder = new RenderGovernor({ initialPixelRatio: this.host.getPixelRatio(), fixedPixelRatio: ladderOptions.fixedPixelRatio, shadows: !!ladderOptions.setShadows, maxPixelRatio: ladderOptions.maxPixelRatio });
     this._renderGovernor = ladder;
+    let governorV2 = true;
+    try { governorV2 = new URLSearchParams(W().location?.search ?? '').get('governorV2') !== '0'; } catch (_) { /* no window */ }
     const governor = new DetailGovernor({
       ladder,
       capFps: () => this.host.maxFps ?? null,
       budget: () => TIER_BUDGETS[this.qualityTier?.tier ?? 'high'],
+      uploadQuietMs: governorV2 ? 250 : null,
+      softMaxNotch: governorV2 && (this.qualityTier?.tier ?? 'high') === 'high' ? 1 : null,
+      renderLoadMs: governorV2 ? () => this.frameCensus()?.predictedMs ?? null : undefined,
     });
     this._detailGovernor = governor;
     // The excuse rule (governorExcuse.ts, cp1 §4): arrivals, unnamed entry lag and phase excess are not judged;
@@ -1217,8 +1225,8 @@ export class OwnWorldView implements WorldViewOracles {
     const city = this._completeCity;
     const aerial = this.labelAerial = this.labelAerialCapOn && isAerialView(zoom, cam.pitch, cam.lat);
     this._labels.aerialCap = aerial ? AERIAL_LABEL_CAP : null;
-    // From the air only (no occlusion there): full placements in slices, and at most every 800 ms while panning.
-    this._labels.placeBudgetMs = aerial ? this.labelBudgetMs : null;
+    // Slice full placements across frames at both aerial (labelBudgetMs) and street level (<= 2.5 ms).
+    this._labels.placeBudgetMs = aerial ? this.labelBudgetMs : (this.labelBudgetMs !== null ? Math.min(this.labelBudgetMs, 2.5) : null);
     this._labels.clipTries = this.labelClipTriesOn;
     this._labels.occlusionInline = this.labelOcclusionInlineOn;
     // At eye level: near street names and a few near POIs only (engine/fpsCamera.ts FPS_LABEL_CAPS, `?fpsLabels=0`).
@@ -1231,13 +1239,14 @@ export class OwnWorldView implements WorldViewOracles {
     this._labels.movingCadenceMs = aerial && this.labelBudgetMs !== null ? AERIAL_LABEL_CADENCE_MS : null;
     if (this.labelOcclusionOn && !aerial && city?.residentFeatures) {
       const eye = cam.eye();
+      const occRadiusM = this.fpsDrawn ? 250 : 600;
       let indexed = false;
       this._labels.setOcclusion(c => {
-        if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat]); }
+        if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat], occRadiusM); }
         const [lng, lat] = fromLocal(c.at![0], c.at![1]);
         return this.labelOcclusion.occluded(c.id, [lng, lat], eye);
       }, id => { const f = this.labelOcclusion.front.get(id); return f ? toLocal(f[0], f[1]) : null; }, (id, anchors) => {
-        if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat]); }
+        if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat], occRadiusM); }
         // Any blocked point hides the name (the default engine's street-name rule, labels/streetLabelOcclusion.ts).
         let blocked = false;
         anchors.forEach((a, k) => { if (this.labelOcclusion.occluded(`${id}#${k}`, fromLocal(a[0], a[1]), eye)) blocked = true; });
@@ -1253,9 +1262,9 @@ export class OwnWorldView implements WorldViewOracles {
     if (rec) { rec.end('label-place'); rec.close(PH.labels); }
   }
 
-  private indexLabelOcclusion(features: Parameters<LabelOcclusion['index']>[0], centre: [number, number]): void {
+  private indexLabelOcclusion(features: Parameters<LabelOcclusion['index']>[0], centre: [number, number], radiusM?: number): void {
     const phases = framePhases(), t0 = phases ? performance.now() : 0;
-    this.labelOcclusion.index(features, centre);
+    this.labelOcclusion.index(features, centre, radiusM);
     if (phases) phases.add('labels: occlusion index (inside occlusion)', performance.now() - t0);
   }
 
@@ -1425,6 +1434,7 @@ export class OwnWorldView implements WorldViewOracles {
    * reveal. Nothing with `?startSettle=0`.
    */
   holdRidePose(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
+    if (!this.poisLoading) { this.poisLoading = true; void this.loadPois(); }
     if (!this.startSettleOn || this._startSettle.done) return;
     this._startPose = { camera, loader, canvas };
     this._startHeld = true;
