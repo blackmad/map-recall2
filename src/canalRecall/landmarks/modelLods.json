@@ -8971,53 +8971,53 @@
   }
  },
  "vorkink-burenstraat": {
-  "sourceHash": "fa36a6be677e4524",
+  "sourceHash": "e81bd6250b8e9628",
   "buildVersion": 2,
-  "bytes": 59988,
-  "triangles": 3517,
+  "bytes": 60516,
+  "triangles": 3533,
   "lod2": {
-   "sourceHash": "fa36a6be677e4524",
+   "sourceHash": "e81bd6250b8e9628",
    "buildVersion": 6,
-   "bytes": 14092,
-   "triangles": 599,
-   "cap": 600
-  }
- },
- "vorkink-bourbonstraat": {
-  "sourceHash": "f06bccfdd024e544",
-  "buildVersion": 2,
-  "bytes": 93876,
-  "triangles": 6026,
-  "lod2": {
-   "sourceHash": "f06bccfdd024e544",
-   "buildVersion": 6,
-   "bytes": 13752,
+   "bytes": 14176,
    "triangles": 600,
    "cap": 600
   }
  },
- "vorkink-doormanstraat": {
-  "sourceHash": "d6e4e84cf44ec210",
+ "vorkink-bourbonstraat": {
+  "sourceHash": "8c7272360c40a2af",
   "buildVersion": 2,
-  "bytes": 84420,
-  "triangles": 5275,
+  "bytes": 94120,
+  "triangles": 6047,
   "lod2": {
-   "sourceHash": "d6e4e84cf44ec210",
+   "sourceHash": "8c7272360c40a2af",
    "buildVersion": 6,
-   "bytes": 13716,
+   "bytes": 13732,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "vorkink-doormanstraat": {
+  "sourceHash": "c4ae1bf8b14a3e36",
+  "buildVersion": 2,
+  "bytes": 85060,
+  "triangles": 5311,
+  "lod2": {
+   "sourceHash": "c4ae1bf8b14a3e36",
+   "buildVersion": 6,
+   "bytes": 13824,
    "triangles": 599,
    "cap": 600
   }
  },
  "vorkink-burenstraat-oost": {
-  "sourceHash": "96e9486bf5773e46",
+  "sourceHash": "3f720aea1de9c6c1",
   "buildVersion": 2,
-  "bytes": 94620,
-  "triangles": 5894,
+  "bytes": 94872,
+  "triangles": 5917,
   "lod2": {
-   "sourceHash": "96e9486bf5773e46",
+   "sourceHash": "3f720aea1de9c6c1",
    "buildVersion": 6,
-   "bytes": 14708,
+   "bytes": 14668,
    "triangles": 592,
    "cap": 600
   }

@@ -217,8 +217,9 @@ function balconyMark(b: BuildingTools, F: FR, m: Mark) {
   } else slab(b, F.f, m.s, m.y - 0.1, m.w, 0.7, 0.03, C.rail, 0.1);
 }
 
-/** The deep eaves: a pale box 0.3 m tall from 0.3 m inside the wall to 0.95 m out, under the roof edge. */
-const eaves = (b: BuildingTools, F: FR, s0: number, s1: number, top: number) => slab(b, F.f, (s0 + s1) / 2, top - 0.32, s1 - s0, 0.32, 1.25, C.soffit, -0.3);
+/** The deep eaves: a pale box 0.32 m tall to 0.95 m out, its top 13 cm over the roof edge (flush with the
+ * 3DBAG roof it z-fought the deck; its back 12 cm inside the wall, which it z-fought at the plane). */
+const eaves = (b: BuildingTools, F: FR, s0: number, s1: number, top: number) => slab(b, F.f, (s0 + s1) / 2, top - 0.19, s1 - s0, 0.32, 1.07, C.soffit, -0.12);
 
 function makeFront(lay: Layout, surfaces: Surf[]): Front {
   const a = lay.a, b = lay.b, n = normalOf(a, b), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
@@ -255,6 +256,8 @@ function build(b: BuildingTools, raw0: Src, part: Part) {
   const fronts = LAYOUTS[part].map(lay => makeFront(lay, src.surfaces as Surf[]));
   const exposed = EXPOSED[part].map(([a, c]) => ({a, c, n: normalOf(a, c)}));
   const isExposed = (w: {n: P2; cx: number; cz: number}) => exposed.some(e => onLine(e.a, e.c, e.n, w.cx, w.cz, w.n));
+  const pv = PAVILION[part];
+  const inPavilion = (w: {cx: number; cz: number; yt: number}) => !!pv && w.yt < 5 && w.cx > pv[0] && w.cx < pv[2] && w.cz > pv[1] && w.cz < pv[3];
   const gridOnly = (w: {n: P2; cx: number; cz: number}) => GRID_ONLY[part].some(([a, c]) => onLine(a, c, normalOf(a, c), w.cx, w.cz, w.n));
   const gallery = (): Zone => ({bands: [[99, C.brick]], rows: ROWS.map((y, r) => ({y: r === 0 ? y : [y[0] - 0.9, y[1]] as [number, number], pitch: 3.6, w: r === 0 ? 1.6 : 2.4,
       o: WIN(r === 0 ? 2 : 2.9, r === 0 ? {} : {colsAt: [0.9, 0.95], bars: [2.45]})})),
@@ -270,19 +273,18 @@ function build(b: BuildingTools, raw0: Src, part: Part) {
   const plainGrid = (h: number): Zone => ({bands: [[99, C.brick]], rows: h > LINK_TOP ? ROWS.map(y => ({y, pitch: 2.8, w: 1.2, o: WIN(y[1] - y[0])}))
     : [{y: LINK, pitch: 3.4, w: 1.2, o: WIN(2)}], extra: (bb, F, w) => { if (w.yt > LINK_TOP) eaves(bb, F, 0, F.len, w.yt); }});
   buildHandBlock(b, {
-    src, fronts, wall: C.brick, roof: C.flat, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
+    src, fronts, wall: C.brick, roof: C.flat, ledge: C.soffit, setbackAbove: 99, setbackColour: C.brick,
     gridDefaults: {depth: 0.2, edge: 0.07, frame: C.sash},
     roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flat),
     zoned: w => {
-      const pv = PAVILION[part];
-      if (pv && w.yt < 5 && w.cx > pv[0] && w.cx < pv[2] && w.cz > pv[1] && w.cz < pv[3] && w.len > 1.5)
+      if (inPavilion(w) && w.len > 1.5)
         return {bands: [[99, C.render]], rows: [{y: [0.45, 2.75], pitch: 3.2, w: 2.5, o: {depth: 0.15, edge: 0.07, frame: C.render, bars: [2.0]}}],
           extra: (bb, F) => slab(bb, F.f, F.len / 2, 2.95, F.len, 0.35, 0.12, C.fascia)};
       if (!isExposed(w) || w.yb > 1 || w.len < 2.2) return null;
       if (w.yt > LINK_TOP && w.len >= 4 && !gridOnly(w)) return gallery();
       return plainGrid(w.yt);
     },
-    plain: w => (!isExposed(w) && !(PAVILION[part] && w.yt < 5 && w.cx > PAVILION[part]![0] && w.cx < PAVILION[part]![2] && w.cz > PAVILION[part]![1] && w.cz < PAVILION[part]![3])) || w.yt - w.yb < 2.6 || w.len < 2.2,
+    plain: w => (!isExposed(w) && !inPavilion(w)) || w.yt - w.yb < 2.6 || w.len < 2.2,
   });
   resetFaces();
   flushFaces(b);

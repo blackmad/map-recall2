@@ -196048,7 +196048,10 @@
    "NL.IMBAG.Pand.0363100012137410",
    "NL.IMBAG.Pand.0363100012116752",
    "NL.IMBAG.Pand.0363100012080546",
-   "NL.IMBAG.Pand.0363100012094325"
+   "NL.IMBAG.Pand.0363100012094325",
+   "passage:NL.IMBAG.Pand.0363100012094325:0",
+   "passage:NL.IMBAG.Pand.0363100012094325:1",
+   "passage:NL.IMBAG.Pand.0363100012094325:2"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -196077,7 +196080,7 @@
   },
   "bagYear": 1937,
   "materialOverrides": {
-   "brick": "#6e6256",
+   "brick": "#75685b",
    "dark": "#363636",
    "frame": "#e9e7e0",
    "green": "#3f514d",
@@ -196371,7 +196374,7 @@
   },
   "bagYear": 1937,
   "materialOverrides": {
-   "brick": "#6e6256",
+   "brick": "#75685b",
    "dark": "#363636",
    "frame": "#e9e7e0",
    "green": "#3f514d",
@@ -196712,7 +196715,10 @@
    "NL.IMBAG.Pand.0363100012068415",
    "NL.IMBAG.Pand.0363100012124215",
    "NL.IMBAG.Pand.0363100012151204",
-   "NL.IMBAG.Pand.0363100012095508"
+   "NL.IMBAG.Pand.0363100012095508",
+   "passage:NL.IMBAG.Pand.0363100012095508:0",
+   "passage:NL.IMBAG.Pand.0363100012095508:1",
+   "passage:NL.IMBAG.Pand.0363100012095508:2"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -196741,7 +196747,7 @@
   },
   "bagYear": 1937,
   "materialOverrides": {
-   "brick": "#6e6256",
+   "brick": "#75685b",
    "dark": "#363636",
    "frame": "#e9e7e0",
    "green": "#3f514d",
@@ -197159,7 +197165,7 @@
   },
   "bagYear": 1937,
   "materialOverrides": {
-   "brick": "#6e6256",
+   "brick": "#75685b",
    "dark": "#363636",
    "frame": "#e9e7e0",
    "green": "#3f514d",

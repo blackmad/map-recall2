@@ -2,7 +2,7 @@
  * four parts. Brick read off the brief crops: overcast 2025 #6d6258 (vorkink-burenstraat w01-314) and #746a5a (doorman w01-78),
  * the sunlit 2025 east front lighter (#99a191, oost w04-78); drawn as the overcast grey-brown. */
 const VORKINK_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#6e6256', why: 'the grey-brown brick (w01-314 #6d6258, doorman w01-78 #746a5a overcast; oost w04-78 #99a191 sunlit)'},
+  brick: {slot: 'brick', measured: '#75685b', why: 'the grey-brown brick (w01-314 #6d6258, doorman w01-78 #746a5a overcast; oost w04-78 #99a191 sunlit)'},
   dark: {slot: 'stucco', measured: '#363636', why: 'the charcoal render of the wing heads and ends (doorman w03-168 #373737)'},
   frame: {slot: 'frame', measured: '#e9e7e0', why: 'the white window and door frames'},
   green: {slot: 'door', measured: '#3f514d', why: 'the teal portiek doors and storage doors (w01-314 #404e49)'},

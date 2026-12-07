@@ -10552,23 +10552,63 @@
       "dateSource": "asset-update"
     },
     "vorkink-bourbonstraat": {
-      "updatedAt": "2026-12-07T13:29:01.834Z",
-      "version": "f06bccfdd024e544",
+      "updatedAt": "2026-12-07T13:36:35.640Z",
+      "version": "8c7272360c40a2af",
       "dateSource": "asset-update"
     },
     "vorkink-burenstraat-oost": {
-      "updatedAt": "2026-12-07T13:29:01.957Z",
-      "version": "96e9486bf5773e46",
+      "updatedAt": "2026-12-07T13:36:35.788Z",
+      "version": "3f720aea1de9c6c1",
       "dateSource": "asset-update"
     },
     "vorkink-burenstraat": {
-      "updatedAt": "2026-12-07T13:22:25.885Z",
-      "version": "fa36a6be677e4524",
+      "updatedAt": "2026-12-07T13:36:35.552Z",
+      "version": "e81bd6250b8e9628",
       "dateSource": "asset-update"
     },
     "vorkink-doormanstraat": {
-      "updatedAt": "2026-12-07T13:25:26.667Z",
-      "version": "d6e4e84cf44ec210",
+      "updatedAt": "2026-12-07T13:36:35.731Z",
+      "version": "c4ae1bf8b14a3e36",
+      "dateSource": "asset-update"
+    },
+    "vorkink-bourbonstraat.lod1": {
+      "updatedAt": "2026-12-07T13:36:49.738Z",
+      "version": "6818db678d740cfc",
+      "dateSource": "asset-update"
+    },
+    "vorkink-bourbonstraat.lod2": {
+      "updatedAt": "2026-12-07T13:36:50.709Z",
+      "version": "cacd5e17b0c8513b",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat-oost.lod1": {
+      "updatedAt": "2026-12-07T13:36:49.796Z",
+      "version": "e5974ae0b606b35c",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat-oost.lod2": {
+      "updatedAt": "2026-12-07T13:36:51.710Z",
+      "version": "160e4e975472c894",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat.lod1": {
+      "updatedAt": "2026-12-07T13:36:49.705Z",
+      "version": "ca1b94ea09b9e85d",
+      "dateSource": "asset-update"
+    },
+    "vorkink-burenstraat.lod2": {
+      "updatedAt": "2026-12-07T13:36:50.342Z",
+      "version": "ef57d04c3d3442e4",
+      "dateSource": "asset-update"
+    },
+    "vorkink-doormanstraat.lod1": {
+      "updatedAt": "2026-12-07T13:36:49.768Z",
+      "version": "44958d92e4c7a8b7",
+      "dateSource": "asset-update"
+    },
+    "vorkink-doormanstraat.lod2": {
+      "updatedAt": "2026-12-07T13:36:51.348Z",
+      "version": "c237a99143113784",
       "dateSource": "asset-update"
     }
   }
