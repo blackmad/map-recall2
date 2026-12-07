@@ -10552,18 +10552,48 @@
       "dateSource": "asset-update"
     },
     "walenkamp-ganzenweg": {
-      "updatedAt": "2026-12-07T13:32:29.302Z",
-      "version": "93a09dc525964c98",
+      "updatedAt": "2026-12-07T13:48:52.265Z",
+      "version": "6f596a16665cd3e1",
       "dateSource": "asset-update"
     },
     "walenkamp-meeuwenlaan": {
-      "updatedAt": "2026-12-07T13:34:13.396Z",
-      "version": "7b129b3af936d095",
+      "updatedAt": "2026-12-07T13:48:51.760Z",
+      "version": "52c724270846e110",
       "dateSource": "asset-update"
     },
     "walenkamp-mezenstraat": {
-      "updatedAt": "2026-12-07T13:34:13.563Z",
-      "version": "b74a9029249211f4",
+      "updatedAt": "2026-12-07T13:48:52.092Z",
+      "version": "dfe7970d2e12cfc4",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-ganzenweg.lod1": {
+      "updatedAt": "2026-12-07T13:34:54.297Z",
+      "version": "7eb66282fcac40c1",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-ganzenweg.lod2": {
+      "updatedAt": "2026-12-07T13:34:56.497Z",
+      "version": "d9c873ac276d3c47",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-meeuwenlaan.lod1": {
+      "updatedAt": "2026-12-07T13:34:54.247Z",
+      "version": "400f36fb54951b6f",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-meeuwenlaan.lod2": {
+      "updatedAt": "2026-12-07T13:34:55.385Z",
+      "version": "121c328f0ef1a616",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-mezenstraat.lod1": {
+      "updatedAt": "2026-12-07T13:34:54.277Z",
+      "version": "7ca523ef7ef7b41b",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-mezenstraat.lod2": {
+      "updatedAt": "2026-12-07T13:34:56.308Z",
+      "version": "ea19cd19cb0aeb3c",
       "dateSource": "asset-update"
     }
   }

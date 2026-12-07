@@ -2,7 +2,7 @@
  * the three parts. The 2025 crops carry a strong cyan cast (the cream oriels read #b7cbba on w01-243); brick measured there
  * and corrected by the cream, against the 2018 overcast crop (w03-77) and the 2020 sunlit one (w05-77). */
 const WALENKAMP_MEEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#8a5d4c', why: 'the red-brown brick: w01-243 piers #867b72 (cast; #ac8b83 corrected by the cream oriel), w03-77 2018 overcast #584741, w05-77 2020 sunlit #cf9f7e'},
+  brick: {slot: 'brick', measured: '#7c5c4e', why: 'the red-brown brick (in game #8a5d4c read #9d664f, redder and lighter than the panorama brick #866a59-#8a796d, so dulled): w01-243 piers #867b72 (cast; #ac8b83 corrected by the cream oriel), w03-77 2018 overcast #584741, w05-77 2020 sunlit #cf9f7e'},
   stone: {slot: 'stucco', measured: '#ebe6d6', why: 'the white eaves box and brackets, bargeboards, boarded gable tops, dormers and cream oriels (w01-243 oriel #b7cbba under the cast)'},
   frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white window and door frames'},
   green: {slot: 'door', measured: '#34503f', why: 'the dark green doors (w01-243 #5b7578 under the cast)'},

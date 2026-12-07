@@ -227987,7 +227987,7 @@
       },
       "bagYear": 1921,
       "materialOverrides": {
-        "brick": "#8a5d4c",
+        "brick": "#7c5c4e",
         "stone": "#ebe6d6",
         "frame": "#ebe6d6",
         "green": "#34503f",
@@ -228988,8 +228988,21 @@
         "depthCoverage": 0.41245710301792116
       },
       "triangles": 15727,
-      "bytes": 221628,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "bytes": 221632,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "52c724270846e110",
+        "buildVersion": 2,
+        "bytes": 68892,
+        "triangles": 3930
+      },
+      "lod2": {
+        "sourceHash": "52c724270846e110",
+        "buildVersion": 6,
+        "bytes": 15820,
+        "triangles": 596,
+        "cap": 600
+      }
     },
     "walenkamp-mezenstraat": {
       "id": "walenkamp-mezenstraat",
@@ -229043,7 +229056,7 @@
       },
       "bagYear": 1921,
       "materialOverrides": {
-        "brick": "#8a5d4c",
+        "brick": "#7c5c4e",
         "stone": "#ebe6d6",
         "frame": "#ebe6d6",
         "green": "#34503f",
@@ -229797,7 +229810,20 @@
       },
       "triangles": 14238,
       "bytes": 199700,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "dfe7970d2e12cfc4",
+        "buildVersion": 2,
+        "bytes": 61600,
+        "triangles": 3418
+      },
+      "lod2": {
+        "sourceHash": "dfe7970d2e12cfc4",
+        "buildVersion": 6,
+        "bytes": 14288,
+        "triangles": 599,
+        "cap": 600
+      }
     },
     "walenkamp-ganzenweg": {
       "id": "walenkamp-ganzenweg",
@@ -229836,7 +229862,7 @@
       },
       "bagYear": 1921,
       "materialOverrides": {
-        "brick": "#8a5d4c",
+        "brick": "#7c5c4e",
         "stone": "#ebe6d6",
         "frame": "#ebe6d6",
         "green": "#34503f",
@@ -230070,7 +230096,19 @@
       },
       "triangles": 4410,
       "bytes": 79228,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6f596a16665cd3e1",
+        "buildVersion": 2,
+        "bytes": 32988,
+        "triangles": 1318
+      },
+      "lod2": {
+        "sourceHash": "6f596a16665cd3e1",
+        "buildVersion": 6,
+        "bytes": 14572,
+        "triangles": 520
+      }
     }
   }
 }
