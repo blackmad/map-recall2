@@ -9111,5 +9111,57 @@
    "triangles": 593,
    "cap": 600
   }
+ },
+ "baanders-roosevelt-midden": {
+  "sourceHash": "f6557155f3576c71",
+  "buildVersion": 2,
+  "bytes": 75204,
+  "triangles": 4210,
+  "lod2": {
+   "sourceHash": "f6557155f3576c71",
+   "buildVersion": 6,
+   "bytes": 13656,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "baanders-roosevelt-west": {
+  "sourceHash": "e4b5c63bc1c1a352",
+  "buildVersion": 2,
+  "bytes": 85152,
+  "triangles": 4999,
+  "lod2": {
+   "sourceHash": "e4b5c63bc1c1a352",
+   "buildVersion": 6,
+   "bytes": 13348,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "baanders-roosevelt-oost": {
+  "sourceHash": "bb63013c47182ca8",
+  "buildVersion": 2,
+  "bytes": 83256,
+  "triangles": 4815,
+  "lod2": {
+   "sourceHash": "bb63013c47182ca8",
+   "buildVersion": 6,
+   "bytes": 14492,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "baanders-roosevelt-maasstraat": {
+  "sourceHash": "e0d807e499575c7d",
+  "buildVersion": 2,
+  "bytes": 106552,
+  "triangles": 6593,
+  "lod2": {
+   "sourceHash": "e0d807e499575c7d",
+   "buildVersion": 6,
+   "bytes": 14360,
+   "triangles": 598,
+   "cap": 600
+  }
  }
 }

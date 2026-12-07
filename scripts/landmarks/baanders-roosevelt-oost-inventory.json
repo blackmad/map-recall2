@@ -24,7 +24,45 @@
    "panoId": "recording_2025-07-14_11-54-16_02046",
    "capturedAt": "2025-07-14",
    "checked": true,
-   "items": []
+   "items": [
+    {
+     "id": "oo-waal-sashes",
+     "kind": "window-shape",
+     "where": "the Waalstraat end: five columns of two-light sashes on three storeys and the mezzanine",
+     "approxSizeM": [
+      13.7,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_11-54-16_02046",
+     "how": "set-in white sashes at 2.2-10.6 m from the south-east end, 1.4 m wide"
+    },
+    {
+     "id": "oo-cafe",
+     "kind": "other",
+     "where": "the corner cafe's painted shop storey on the Waalstraat end and the corner front",
+     "approxSizeM": [
+      13.7,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_11-54-16_02046",
+     "how": "three dark shop windows with ochre frames and a transom in a stone-coloured base to 3.5 m; the cafe's lettering and awnings are not drawn"
+    },
+    {
+     "id": "oo-canted-corner",
+     "kind": "window-shape",
+     "where": "the canted corner oriel at the Rooseveltlaan corner",
+     "approxSizeM": [
+      3.7,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_11-54-16_02046",
+     "how": "the corner front piece carries two sash columns and the cafe window; the cant itself is 3DBAG's"
+    }
+   ],
+   "note": "Waalstraat end and the corner pand (Rooseveltlaan 69, cafe on the ground floor)"
   },
   {
    "tag": "w02-329",

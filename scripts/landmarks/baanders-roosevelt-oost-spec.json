@@ -31,6 +31,7 @@
   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): five storeys of brown brick over a high natural-stone base, the top a mezzanine under a broad white eaves, canted oriels through four storeys with a balcony on top, portieken with stone stoops under tall open stair lights between rusticated stone blocks, white sash windows set in. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
  },
  "extraSuppressOsmIds": [
+  "w1283367760",
   "w277307514"
  ]
 }

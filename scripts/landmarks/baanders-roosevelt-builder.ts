@@ -1,11 +1,12 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
-import {type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {longBand, roofSlope, type Win} from './hand-block-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
 import {grounded, partyWall} from './epen-bertelman-builder';
 import polygonClipping, {type Polygon} from 'polygon-clipping';
+import {mansardShell} from './mansard-roof';
 import oostSource from './baanders-roosevelt-oost-footprints.json';
 import middenSource from './baanders-roosevelt-midden-footprints.json';
 import westSource from './baanders-roosevelt-west-footprints.json';
@@ -177,7 +178,8 @@ function runWins(e: Run): Win[] {
     case 'waal': return waalWins(e);
     case 'corner': return cornerWins(e);
     case 'back': return backWins(e);
-    default: return [];
+    // court walls of other facings (the Uiterwaardenstraat wing's back): the inferred garden grid
+    default: return e.len > 5 ? backWins(e) : [];
   }
 }
 
@@ -186,7 +188,10 @@ function backWins(e: Run): Win[] {
   const out: Win[] = [], n = Math.max(1, Math.round((e.len - 0.8) / 3.2)), p = e.len / n;
   for (let k = 0; k < n; k++) {
     const s = (k + 0.5) * p;
-    for (const y of [[1.1, 2.7] as Row, ...H.rows]) out.push({s, w: Math.min(1.5, p - 0.8), y, o: SASH(y[1] - y[0])});
+    // the back of the Waalstraat corner steps down to 12 m in 3DBAG: no top storey there
+    const low = (runTop(e) ?? 99) < 12.5;
+    if (e.a[0] > 138 && e.a[0] < 141 && e.a[1] < -75) break; // its 3DBAG wall is a sloped piece the kit keeps plain
+    for (const y of [[1.1, 2.7] as Row, ...H.rows].filter(y => !(low && y === H.rows[2]))) out.push({s, w: Math.min(1.5, p - 0.8), y, o: SASH(y[1] - y[0])});
   }
   return out;
 }
@@ -314,6 +319,79 @@ const seams = (src: unknown): number[][][] => {
   const own = new Set(s.nativeRings.map(r => JSON.stringify(r)));
   return (s.complexRings ?? []).filter(r => !own.has(JSON.stringify(r)));
 };
+/**
+ * One roof in place of 3DBAG's shards (their back dormers and steps read as notched slabs from above): the register's flat roof
+ * with a pantile slope to the street (monument 222206), here a 2 m slope from the 15.6 m wall top to an 18.4 m deck (3DBAG ridge
+ * 18.6 m) on every outline edge. Seams with the other three parts take no slope, so the decks meet. The oriels (walls and
+ * caps to 12.75 m) stay aside; the corner tower (surfaces over 19.3 m) stays as 3DBAG drew it and its walls are seams too. The
+ * Uiterwaardenstraat wing's 12.4-12.9 m walls rise to the common eaves.
+ */
+function roofed(src: Shell, seamRings: number[][][]): Shell {
+  // The court annex behind Maasstraat (3DBAG: a 8.2-10.3 m roof with ramped walls up to the eaves, which left open seams in the
+  // shell, audit holes 34-42 m) is filled to the eaves: it is out of sight from every street and the roof then closes over it.
+  const annex = (x: number, z: number) => x > -87 && x < -71.5 && z > 72 && z < 84.2;
+  const inAnnex = (sf: Shell['surfaces'][number]) => sf.rings[0].every(p => annex(p[0], p[2]));
+  src = {...src, surfaces: src.surfaces.map(sf => !inAnnex(sf) ? sf : {...sf, rings: sf.rings.map(r => r.map(p => [p[0], sf.type === 'WallSurface' ? (p[1] > 0.5 ? 15.6 : p[1]) : 15.6, p[2]]))})};
+  // Walls inside the plan on both sides (3DBAG fins under a roof valley, e.g. the Uiterwaardenstraat corner's inner one) are
+  // unseen and leave a free vertical edge (audit holes): those with a free foot go.
+  const inPlan = (x: number, z: number) => src.nativeRings.some(r => {
+    let c = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c;
+    return c;
+  });
+  const fin = (sf: Shell['surfaces'][number]) => {
+    if (sf.type !== 'WallSurface') return false;
+    const lo = sf.rings[0].filter(p => p[1] < 0.5);
+    if (lo.length < 2) return false;
+    const [a, c] = [lo[0], lo[lo.length - 1]], L = Math.hypot(c[0] - a[0], c[2] - a[2]);
+    if (L < 0.5) return false;
+    const mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2, nx = -(c[2] - a[2]) / L * 0.4, nz = (c[0] - a[0]) / L * 0.4;
+    const free = (p: number[]) => !src.surfaces.some(o => o !== sf && o.type === 'WallSurface' && o.rings[0].some(q => q[1] < 0.5 && Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.03));
+    return (free(a) || free(c)) && inPlan(mx + nx, mz + nz) && inPlan(mx - nx, mz - nz);
+  };
+  // A slot under 30 cm wide between two panden (3DBAG: a wall in and a wall back out, midden's back at 49.9, -26.2) is closed
+  // by a wall across its mouth.
+  {
+    type Sf = Shell['surfaces'][number];
+    const foot = (sf: Sf) => { const lo = sf.rings[0].filter(p => p[1] < 0.5); return lo.length === 2 ? lo : undefined; };
+    const walls = src.surfaces.map((sf, i) => ({sf, i, lo: sf.type === 'WallSurface' ? foot(sf) : undefined}));
+    const drop = new Set<number>(), add: {sf: Sf; pand: number}[] = [];
+    for (const A of walls) for (const B of walls) {
+      if (!A.lo || !B.lo || A === B || drop.has(A.i) || drop.has(B.i)) continue;
+      const [a0, a1] = A.lo, [b0, b1] = B.lo, la = Math.hypot(a1[0] - a0[0], a1[2] - a0[2]), lb = Math.hypot(b1[0] - b0[0], b1[2] - b0[2]);
+      if (la < 0.5 || lb < 0.5 || Math.hypot(b0[0] - a1[0], b0[2] - a1[2]) > 0.06 || Math.hypot(b1[0] - a0[0], b1[2] - a0[2]) > 0.3) continue;
+      if (((a1[0] - a0[0]) * (b1[0] - b0[0]) + (a1[2] - a0[2]) * (b1[2] - b0[2])) / (la * lb) > -0.98) continue;
+      const top = Math.max(...A.sf.rings[0].map(p => p[1]), ...B.sf.rings[0].map(p => p[1]));
+      drop.add(A.i); drop.add(B.i);
+      add.push({sf: {...A.sf, rings: [[[a0[0], top, a0[2]], [a0[0], a0[1], a0[2]], [b1[0], b1[1], b1[2]], [b1[0], top, b1[2]]]]}, pand: src.surfacePand?.[A.i] ?? 0});
+    }
+    if (drop.size) {
+      const keepI = src.surfaces.map((_, i) => i).filter(i => !drop.has(i));
+      src = {...src, surfaces: [...keepI.map(i => src.surfaces[i]), ...add.map(x => x.sf)], surfacePand: src.surfacePand ? [...keepI.map(i => src.surfacePand![i]), ...add.map(x => x.pand)] : undefined};
+    }
+  }
+  {
+    const keepI = src.surfaces.map((_, i) => i).filter(i => !fin(src.surfaces[i]));
+    src = {...src, surfaces: keepI.map(i => src.surfaces[i]), surfacePand: src.surfacePand ? keepI.map(i => src.surfacePand![i]) : undefined};
+  }
+  const pands = src.surfacePand ?? src.surfaces.map(() => 0);
+  const tall = src.surfaces.map(sf => { const t = Math.max(...sf.rings[0].map(p => p[1])); return t > 19.3 || Math.abs(t - ORIEL_TOP) < 0.02; });
+  const segs = seamRings.flatMap(r => r.map((p, i) => [p, r[(i + 1) % r.length]]));
+  for (const [i, sf] of src.surfaces.entries()) if (tall[i] && sf.type === 'WallSurface') {
+    const r = sf.rings[0], lo = r.filter(p => p[1] < 0.5);
+    if (lo.length >= 2) segs.push([[lo[0][0], lo[0][2]], [lo[1][0], lo[1][2]]]);
+  }
+  const near = (x: number, z: number, a: number[], c: number[]) => {
+    const dx = c[0] - a[0], dz = c[1] - a[1], L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2));
+    return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz);
+  };
+  const isSeam = (a: number[], c: number[]) => segs.some(([p, q]) => near(a[0], a[2], p, q) < 0.3 && near(c[0], c[2], p, q) < 0.3);
+  const keep = src.surfaces.map((_, i) => i).filter(i => !tall[i]);
+  const r = mansardShell(keep.map(i => src.surfaces[i]) as never, keep.map(i => pands[i]), {eaves: 15.6, top: 18.4, depth: 2.0, keepBelow: 3.3, isSeam});
+  const surfaces = [...r.surfaces as unknown as Shell['surfaces'], ...src.surfaces.filter((_, i) => tall[i])];
+  const surfacePand = [...r.pands.map(p => (p < 0 ? pands[keep[0]] : p)), ...pands.filter((_, i) => tall[i])];
+  return {...src, surfaces, surfacePand};
+}
 const part = (src: unknown): Shell => ({...(src as Shell), groundsNAP: undefined});
 
 const ROWS: Row[] = [H.ground, ...H.rows];
@@ -388,14 +466,16 @@ function decorRun(b: BuildingTools, F: FR, e: Run, top: number, oriels: Oriel[])
     if (Math.hypot(TOWER[0] - x, TOWER[1] - z) < 1.5) return -0.3;
     return oriels.some(o => [o.p[0], o.p[3]].some(q => Math.hypot(q[0] - x, q[1] - z) < 0.6)) ? EAVES_REACH : 0.05;
   };
-  if (k === 'unit' && top > 13.5) longBand(b, F, -end(0), F.len + end(F.len), H.eaves, top + 0.06, 0.9, 'pink');
-  if (k === 'corner' && top > 13.5) longBand(b, F, 0.05, F.len - 0.05, H.eaves, top + 0.06, 0.9, 'pink');
+  // an open-backed box (band): a back face would lie in the wall plane (audit z-fight)
+  const eaves = (t0: number, t1: number) => { const n = Math.max(1, Math.ceil((t1 - t0) / 12)), st = (t1 - t0) / n; for (let i = 0; i < n; i++) band(b, F, t0 + i * st, t0 + (i + 1) * st, H.eaves, top - 0.05, 0.9, 'pink'); };
+  if (k === 'unit' && top > 13.5) eaves(-end(0), F.len + end(F.len));
+  if (k === 'corner' && top > 13.5) eaves(0.05, F.len - 0.05);
   void runTop;
 }
 
 const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {
   const src = grounded(part(raw));
-  build(b, cutOriels(src, findOriels(src.nativeRings), ORIEL_TOP), style(tag, raw));
+  build(b, roofed(cutOriels(src, findOriels(src.nativeRings), ORIEL_TOP), seams(raw)), style(tag, raw));
 };
 
 export const BAANDERS_ROOSEVELT_IDS = ['baanders-roosevelt-oost', 'baanders-roosevelt-midden', 'baanders-roosevelt-west', 'baanders-roosevelt-maasstraat'] as const;

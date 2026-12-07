@@ -627,23 +627,63 @@
       "dateSource": "asset-update"
     },
     "baanders-roosevelt-maasstraat": {
-      "updatedAt": "2026-12-07T20:19:21.104Z",
-      "version": "5410bcdf0df4d3c4",
+      "updatedAt": "2026-12-07T20:44:24.497Z",
+      "version": "e0d807e499575c7d",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-maasstraat.lod1": {
+      "updatedAt": "2026-12-07T20:21:20.040Z",
+      "version": "f634f4cdd848daf5",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-maasstraat.lod2": {
+      "updatedAt": "2026-12-07T20:21:23.176Z",
+      "version": "07c92d3a855a1ade",
       "dateSource": "asset-update"
     },
     "baanders-roosevelt-midden": {
-      "updatedAt": "2026-12-07T20:19:05.640Z",
-      "version": "b825c905d07f4727",
+      "updatedAt": "2026-12-07T20:40:50.863Z",
+      "version": "f6557155f3576c71",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-midden.lod1": {
+      "updatedAt": "2026-12-07T20:21:19.894Z",
+      "version": "bdf2714a34e17325",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-midden.lod2": {
+      "updatedAt": "2026-12-07T20:21:20.868Z",
+      "version": "47eb8be56fac4f2b",
       "dateSource": "asset-update"
     },
     "baanders-roosevelt-oost": {
-      "updatedAt": "2026-12-07T20:18:58.069Z",
-      "version": "5dd9485d1691f41b",
+      "updatedAt": "2026-12-07T20:41:08.931Z",
+      "version": "bb63013c47182ca8",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-oost.lod1": {
+      "updatedAt": "2026-12-07T20:21:19.993Z",
+      "version": "acaf1d49b9025f7a",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-oost.lod2": {
+      "updatedAt": "2026-12-07T20:21:22.395Z",
+      "version": "ef40225d699f100e",
       "dateSource": "asset-update"
     },
     "baanders-roosevelt-west": {
-      "updatedAt": "2026-12-07T20:19:13.238Z",
-      "version": "42ce0289c4ceacf8",
+      "updatedAt": "2026-12-07T20:41:44.008Z",
+      "version": "e4b5c63bc1c1a352",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-west.lod1": {
+      "updatedAt": "2026-12-07T20:21:19.946Z",
+      "version": "4a664ae0178dd2dc",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-west.lod2": {
+      "updatedAt": "2026-12-07T20:21:21.640Z",
+      "version": "0d37d3cd668044ed",
       "dateSource": "asset-update"
     },
     "badhuistheater": {

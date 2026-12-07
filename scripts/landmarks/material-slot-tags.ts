@@ -25,7 +25,7 @@ const BAANDERS_ROOSEVELT_TAGS: Readonly<Record<string, SlotTag>> = {
   red: {slot: 'roofTile', measured: '#4d4846', why: 'the smoked (gesmoorde) Hollandse pantiles of the sloped roof fronts and the Maasstraat roofs (register)'},
   dark: {slot: 'door', measured: '#2a2b2c', why: 'the open stairs, the dark stair grilles and the black balcony and stoop rails'},
   ochre: {slot: 'door', measured: '#8a5230', why: 'the stained wooden house doors in the stone base (w05-330)'},
-  bronze: {slot: 'door', measured: '#2a2c2d', why: 'palette name only: the black bar rails of the balconies and stoops (w05-330)'},
+  bronze: {slot: 'paint', measured: '#2a2c2d', why: 'palette name only: the black bar rails of the balconies and stoops (w05-330); railings, not openings'},
   pink: {slot: 'paint', measured: '#e9e8e0', why: 'palette name only: the broad white boarded eaves (w05-330; register: wide wooden overhang); not a frame, so the openings audit does not judge the eaves boxes as windows'},
   glass: {slot: 'glass', why: 'window glass'},
 };

@@ -4,12 +4,14 @@
  "pand": "0363100012112338",
  "brief": "scripts/landmarks/baanders-roosevelt-maasstraat-brief.md",
  "signature": [
-  "ma-portiek",
-  "ma-oriels",
-  "ma-grille",
   "ma-balcony",
+  "ma-base",
   "ma-eaves",
-  "ma-base"
+  "ma-grille",
+  "ma-maas-front",
+  "ma-oriels",
+  "ma-portiek",
+  "ma-tower"
  ],
  "walls": [
   {
@@ -147,6 +149,66 @@
       "note": "hooks under 0.3 m"
      },
      "seenIn": "recording_2025-07-14_11-54-16_02023"
+    },
+    {
+     "id": "ma-tower",
+     "kind": "tower",
+     "where": "the brick corner tower at Rooseveltlaan 189 / Maasstraat 135, to 21 m",
+     "approxSizeM": [
+      4,
+      21
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002914_pano_0001_000092",
+     "how": "3DBAG's tower mass kept as drawn (not under the new roof); its half-round barred balcony, round-arched door and round window (register) are not drawn"
+    },
+    {
+     "id": "ma-glass-oriel",
+     "kind": "window-shape",
+     "where": "the tower's three-sided oriel on the Maasstraat side through four storeys with window strips",
+     "approxSizeM": [
+      1.9,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002914_pano_0001_000092",
+     "how": "a band of white-framed lights on each storey of the 3DBAG oriel front"
+    },
+    {
+     "id": "ma-maas-front",
+     "kind": "other",
+     "where": "the Maasstraat front: a natural-stone shop storey to 3.6 m, three storeys of two-light sashes, canted oriels",
+     "approxSizeM": [
+      30,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002914_pano_0001_000092",
+     "how": "dark shop windows set in the stone base at a 2.7 m pitch, sashes over them, sashes on the 3DBAG oriel faces"
+    },
+    {
+     "id": "ma-kop",
+     "kind": "balcony-ironwork",
+     "where": "the Uiterwaardenstraat gable: shop windows, balconies with two doors flanked by sash windows",
+     "approxSizeM": [
+      8.9,
+      12.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_11-54-16_01048",
+     "how": "tall doors and sashes on three storeys over two shop windows; the balcony slabs and the stepped gable top are not drawn"
+    },
+    {
+     "id": "ma-dormers",
+     "kind": "other",
+     "where": "broad wooden dormers on the Maasstraat roof",
+     "approxSizeM": [
+      3,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002914_pano_0001_000092",
+     "how": "the pantile slope of the hand roof only; the dormer volumes are not drawn (kit gap: mansardShell takes no dormer on its slope)"
     }
    ]
   },

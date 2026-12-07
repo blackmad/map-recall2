@@ -234447,14 +234447,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          9.834046363830566,
+          9.834144592285156,
           -0.23800000548362732,
-          -56.55351257324219
+          -56.55335235595703
         ],
         "max": [
           83.83307647705078,
-          18.554000854492188,
-          -6.429562091827393
+          18.399999618530273,
+          -6.429643154144287
         ]
       },
       "placement": {
@@ -234468,14 +234468,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 73.99903011322021,
-        "heightMetres": 18.792000859975815,
-        "depthMetres": 50.123950481414795,
-        "depthCoverage": 0.6819585099512216
+        "widthMetres": 73.99893188476562,
+        "heightMetres": 18.6379996240139,
+        "depthMetres": 50.123709201812744,
+        "depthCoverage": 0.6819552272355476
       },
-      "triangles": 17338,
-      "bytes": 244288,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 16511,
+      "bytes": 231348,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f6557155f3576c71",
+        "buildVersion": 2,
+        "bytes": 75204,
+        "triangles": 4210
+      },
+      "lod2": {
+        "sourceHash": "f6557155f3576c71",
+        "buildVersion": 6,
+        "bytes": 13656,
+        "triangles": 599,
+        "cap": 600
+      }
     },
     "baanders-roosevelt-west": {
       "id": "baanders-roosevelt-west",
@@ -235003,13 +235016,13 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -56.23310089111328,
+          -56.233001708984375,
           -0.1860000044107437,
-          -17.00702476501465
+          -17.00678253173828
         ],
         "max": [
-          15.977999687194824,
-          18.620128631591797,
+          16.04709243774414,
+          18.399999618530273,
           32.11752700805664
         ]
       },
@@ -235024,14 +235037,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 72.2111005783081,
-        "heightMetres": 18.80612863600254,
-        "depthMetres": 49.12455177307129,
-        "depthCoverage": 0.6851401920930444
+        "widthMetres": 72.28009414672852,
+        "heightMetres": 18.585999622941017,
+        "depthMetres": 49.12430953979492,
+        "depthCoverage": 0.6851368136652011
       },
-      "triangles": 18380,
-      "bytes": 259088,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 18416,
+      "bytes": 258052,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e4b5c63bc1c1a352",
+        "buildVersion": 2,
+        "bytes": 85152,
+        "triangles": 4999
+      },
+      "lod2": {
+        "sourceHash": "e4b5c63bc1c1a352",
+        "buildVersion": 6,
+        "bytes": 13348,
+        "triangles": 600,
+        "cap": 600
+      }
     },
     "baanders-roosevelt-oost": {
       "id": "baanders-roosevelt-oost",
@@ -235046,6 +235072,7 @@
         "NL.IMBAG.Pand.0363100012098758",
         "NL.IMBAG.Pand.0363100012067807",
         "NL.IMBAG.Pand.0363100012086352",
+        "w1283367760",
         "w277307514"
       ],
       "spatialSuppression": false,
@@ -235576,13 +235603,13 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          77.62313079833984,
+          77.62326049804688,
           -0.25,
           -97.18561553955078
         ],
         "max": [
-          152.566650390625,
-          18.584999084472656,
+          152.56661987304688,
+          18.399999618530273,
           -45.979488372802734
         ]
       },
@@ -235597,14 +235624,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 74.94351959228516,
-        "heightMetres": 18.834999084472656,
+        "widthMetres": 74.943359375,
+        "heightMetres": 18.649999618530273,
         "depthMetres": 51.20612716674805,
         "depthCoverage": 0.6882543974025275
       },
-      "triangles": 19144,
-      "bytes": 269528,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 18205,
+      "bytes": 254268,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bb63013c47182ca8",
+        "buildVersion": 2,
+        "bytes": 83256,
+        "triangles": 4815
+      },
+      "lod2": {
+        "sourceHash": "bb63013c47182ca8",
+        "buildVersion": 6,
+        "bytes": 14492,
+        "triangles": 599,
+        "cap": 600
+      }
     },
     "baanders-roosevelt-maasstraat": {
       "id": "baanders-roosevelt-maasstraat",
@@ -236456,10 +236496,10 @@
         "min": [
           -114.83551025390625,
           -1.1920929132713809e-8,
-          21.53634262084961
+          21.536399841308594
         ],
         "max": [
-          -50.090999603271484,
+          -50.02190017700195,
           21.104000091552734,
           94.89264678955078
         ]
@@ -236475,14 +236515,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 73.35630416870117,
+        "widthMetres": 73.35624694824219,
         "heightMetres": 21.104000103473663,
-        "depthMetres": 64.74451065063477,
-        "depthCoverage": 0.997604170271722
+        "depthMetres": 64.8136100769043,
+        "depthCoverage": 0.99866887637757
       },
-      "triangles": 21908,
-      "bytes": 307912,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 23611,
+      "bytes": 327968,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e0d807e499575c7d",
+        "buildVersion": 2,
+        "bytes": 106552,
+        "triangles": 6593
+      },
+      "lod2": {
+        "sourceHash": "e0d807e499575c7d",
+        "buildVersion": 6,
+        "bytes": 14360,
+        "triangles": 598,
+        "cap": 600
+      }
     }
   }
 }

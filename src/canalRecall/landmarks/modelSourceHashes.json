@@ -1,5 +1,5 @@
 {
-  "toolchain": "cf43aaea64ca2a32262f149467e3df3cf778ac4bff3eb1c0e27f35131044438a",
+  "toolchain": "9527d849b89866e39bb6817b9f99e4e76851633e370bcff324aa3ba1c60cda8d",
   "models": {
     "abn-amro-hoofdkantoor": "59b88ef4108111c40741354596637d6338c99dcc89e84a78c2f022e9bfd94895",
     "academie-theater-dans": "6534b24545dd317c0c8cd01f51e799ff8c82964bffb8abb373ae8040da1fbc9d",
@@ -45,10 +45,10 @@
     "aurora-overtoom": "27bc5c0f8570f779aaea03faed19a26e24b768d2ef6e9dc7ced9007908969b39",
     "auschwitz-monument": "4425f04d7fe4d6a231bc0f6659d2f7cf3b2e9fcd7017870fa3ea4ee9cb129607",
     "autopon": "cc7c5b1380ed5eb60694819f4669b1f08b9e5019dcfcca6b9ae02bfa8d3786dd",
-    "baanders-roosevelt-maasstraat": "3528b2991bf6e97ae7672afa64b314af41f18e68e9fbc082c1890e9d246ae3ac",
-    "baanders-roosevelt-midden": "dfe59984c8a01c381f29d766cd4f52f8ca48ebd79ca3165ded4fe6f27aaccc26",
-    "baanders-roosevelt-oost": "74dd62631ddaca966ef1ed139ff87259aead5f8df0d2e772917f3cf410e132ee",
-    "baanders-roosevelt-west": "c7a441b1cdbe38563aa400f3a3727ace138db6cf303504e2586fb565c607dbad",
+    "baanders-roosevelt-maasstraat": "3a5dad8c833ed3276087dec9c14c18c59774076c3981336e5effe99784e83337",
+    "baanders-roosevelt-midden": "3e891f7b47f0b552ca47177155a7cb44d363c7b2b6a51b4309f043998f32faf2",
+    "baanders-roosevelt-oost": "77adda5057e3ac7315aa2c3242cb657dc314541bacccb57367328204b62b2c20",
+    "baanders-roosevelt-west": "4b80a05d524829c044072fff29c65f2835734f8bf10e7537835c011267c8f48f",
     "badhuistheater": "639f0df957d3b37170f25981f11d7b7cb4760b93b3e54d08ca63cc1faac0ef39",
     "banana-bar": "c2eecb1d1cc2afeb9becc3fd97dffd1d5e19b74059cde5e3e9bb1936a4599def",
     "banks-mansion": "9ddfe62118a34e17e01d474d80adfef03b536635e754239a07a91aa03a52e5f2",
